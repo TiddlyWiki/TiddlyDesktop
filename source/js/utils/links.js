@@ -3,6 +3,7 @@ Utilities concerned with handling TiddlyDesktop links
 */
 
 "use strict";
+var child_process = require("child_process");
 
 // Helper to trap wikilinks within a window
 exports.trapLinks = function(doc) {
@@ -21,7 +22,24 @@ exports.trapLinks = function(doc) {
 				href = link.href;
 			}
 			if(href && href.slice(0,11) !== "javascript:" && href.slice(0,5) !== "blob:" && href.slice(0,5) !== "data:" && href.split("#")[0] !== doc.location.href.split("#")[0]) {
-				$tw.desktop.gui.Shell.openExternal(href);
+				if(process.platform === "linux" && /^file:\/\//i.test(href)) {
+					var env = Object.assign({},process.env);
+					delete env.LD_LIBRARY_PATH;
+
+					var externalApp = child_process.spawn("xdg-open",[href],{
+						detached: true,
+						stdio: "ignore",
+						env: env
+					});
+
+					externalApp.on("error",function(error) {
+						console.error("Error opening external file:",error);
+					});
+
+					externalApp.unref();
+				} else {
+					$tw.desktop.gui.Shell.openExternal(href);
+				}
 				event.preventDefault();
 				event.stopPropagation();
 				return false;
