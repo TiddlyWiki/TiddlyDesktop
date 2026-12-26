@@ -49,6 +49,8 @@ function showLanding() {
 		try { fs.writeFileSync(path.join(data, "landing-window.json"), JSON.stringify(landing.getNormalBounds())); } catch(e) { /* cosmetic */ }
 	});
 	landing.on("closed", () => { landing = null; });
+	// Keep our name: TiddlyWiki would put its default site title here
+	landing.on("page-title-updated", event => event.preventDefault());
 	landing.loadFile(path.join(__dirname, "landing", "landing.html"));
 	if(shell) { shell.adoptLanding(landing); }
 	return landing;

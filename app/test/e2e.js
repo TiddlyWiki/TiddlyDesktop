@@ -200,6 +200,7 @@ async function windows() {
 async function landing() {
 	const page = c => shell.landing.webContents.executeJavaScript(c);
 	ok("real TiddlyWiki 5 on Node and the DOM", await until(() => page("!!($tw.node && $tw.browser && $tw.pageContainer && $tw.version)")));
+	ok("the window keeps its name", shell.landing.getTitle() === "TiddlyDesktop", shell.landing.getTitle());
 	ok("the ghost was up before TiddlyWiki", await page("window.early.ghost && !window.early.tw"));
 	ok("a click in the ghost opens the wiki", await until(() => shell.windows.size === 1, 5000));
 	ok("the ghost is gone", await page("!document.getElementById('td-ghost') && !!document.querySelector('.td-landing')"));
