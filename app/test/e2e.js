@@ -53,12 +53,20 @@ async function until(test, ms = 10000) {
 		await sleep(20);
 	}
 }
-const js = (r, code) => r.win.webContents.executeJavaScript(code);
+const askPage = require("../src/ask-page");
+// What the test is waiting for, so that one that gets stuck can say so
+let doing = "";
+const js = (r, code) => { doing = "asks " + path.basename(r.path || "a page") + ": " + code.slice(0, 160); return askPage(r.win.webContents, code); };
+setTimeout(() => {
+	const windows = [...shell.windows.values()].map(r => path.basename(r.path) + (r.win.isDestroyed() ? " destroyed" : " live " + r.isLive + ", watched " + r.watched + ", loading " + r.win.webContents.isLoadingMainFrame() + ", crashed " + r.win.webContents.isCrashed()));
+	console.log("NOTE stuck: " + JSON.stringify({doing, windows, asked: asked.slice(-4)}));
+}, 50000 * PATIENCE).unref();
 const READY = {
 	tw5: "!!(window.$tw && $tw.wiki && $tw.rootWidget && document.querySelector('.tc-page-container'))",
 	classic: "!!(window.store && window.story && document.getElementById('sidebarOptions') && document.getElementById('sidebarOptions').childNodes.length)"
 };
 async function open(target) {
+	doing = "opens " + target;
 	shell.openPaths([target]);
 	const record = [...shell.windows.values()].find(r => r.path === target);
 	if(!record) { throw new Error("no window for " + target); }
@@ -68,10 +76,17 @@ async function open(target) {
 	return record;
 }
 async function close(record) {
-	const gone = new Promise(r => record.win.once("closed", r));
+	const gone = new Promise(r => record.win.once("closed", () => r(true))), before = asked.length;
+	doing = "closes " + record.path;
 	record.win.close();
-	await gone;
+	if(!await Promise.race([gone, sleep(15000 * PATIENCE)])) {
+		const dirty = await Promise.race([shell.care.inPage(record, "dirty").catch(e => e.message), sleep(2000)]);
+		record.win.destroy();
+		throw new Error("did not close: " + record.path + " " + JSON.stringify({dirty, asked: asked.slice(before), kept: kept().slice(0, 300)}));
+	}
+	doing = "waits for the server of " + record.path;
 	if(record.server) { await record.server.stop(); }
+	doing = "";
 }
 const TEXT = "</script> <b>& ünï 日本 \\u0041 $& ok", LIT = JSON.stringify(TEXT);
 
@@ -747,7 +762,7 @@ async function rest() {
 	await close(r);
 	shell.openPaths([file]);
 	r = recordOf(file);
-	ok("the next start shows it at once", !!r.cover && r.win.isVisible() && !r.isLive);
+	ok("the next start shows it at once", !!r.cover && r.win.isVisible() && !r.isLive, JSON.stringify({cover: !!r.cover, visible: r.win.isVisible(), live: r.isLive, bytes: fs.statSync(picture(r)).size, bounds: r.win.getContentBounds(), picture: electron.nativeImage.createFromPath(picture(r)).getSize()}));
 	ok("and takes it away when the wiki is there", await until(() => r.isLive && !r.cover, 10000));
 	// Sleep
 	await js(r, "$tw.wiki.addTiddler({title: '$:/StoryList', list: ['Note 5', 'Note 7', 'Note 9']}); 1");
@@ -843,12 +858,12 @@ const fixture = v => path.join(FIX, "tw5-" + v + ".html");
 const DRAFTS = path.join(DATA, "drafts"), kept = () => { try { return fs.readdirSync(DRAFTS).filter(f => f.endsWith(".json")).map(f => fs.readFileSync(path.join(DRAFTS, f), "utf8")).join(""); } catch(e) { return ""; } };
 const offers = () => asked.filter(a => /before everything was saved/.test(a[1])).length;
 // The way it ends when the memory runs out. The window stays, and loads its wiki again.
-async function crash(r) {
+async function crash(r, back = () => r.isLive && r.watched) {
 	const before = offers();
 	r.isLive = false;
 	process.kill(r.win.webContents.getOSProcessId(), "SIGKILL");
-	await until(() => r.isLive && r.watched, 15000);
-	return () => until(() => offers() > before, 6000);
+	await until(back, 15000);
+	return Object.assign(() => until(() => offers() > before, 6000), {before});
 }
 async function unsaved() {
 	for(const [name, from] of [["5.1.0", fixture("5.1.0")], ["current", EMPTY]]) {
@@ -896,6 +911,28 @@ async function unsaved() {
 		await close(r);
 	}
 
+	// Whoever asks a page something that is just going away has to hear about it
+	const plain = path.join(WORK, "going.html"), told = async act => {
+		const p = await open(plain), after = async ms => { await sleep(ms); return "nothing"; }, wait = code => Promise.race([(async() => js(p, code))().then(() => "answer", () => "error"), after(8000)]);
+		const waiting = wait("new Promise(() => {})");
+		await sleep(100);
+		act(p);
+		const next = wait("1"), all = [await waiting, await next];
+		if(!p.win.isDestroyed()) {
+			await until(() => p.isLive && p.watched);
+			all.push(await wait("1"));
+			await close(p);
+		}
+		return all.join();
+	};
+	fs.copyFileSync(EMPTY, plain);
+	const crashed = await told(p => { p.isLive = false; process.kill(p.win.webContents.getOSProcessId(), "SIGKILL"); });
+	ok("whoever asks a page that crashes is told so", /^error,(error|answer),answer$/.test(crashed), crashed);
+	const reloaded = await told(p => { p.isLive = false; p.win.webContents.reload(); });
+	ok("the same when it is loaded again", /^error,(error|answer),answer$/.test(reloaded), reloaded);
+	const closed = await told(p => p.win.destroy());
+	ok("and when it is closed", closed === "error,error", closed);
+
 	const secret = path.join(WORK, "unsaved secret.html");
 	fs.copyFileSync(EMPTY, secret);
 	let r = await open(secret);
@@ -905,8 +942,8 @@ async function unsaved() {
 	await until(() => /encryptedStoreArea/.test(fs.readFileSync(secret, "utf8")));
 	await add(r, "Hidden", "nor this");
 	ok("of an encrypted wiki, it is encrypted", await until(kept) && !/Hidden|nor this/.test(kept()), kept().slice(0, 200));
-	const offered = await crash(r);
-	ok("and nothing is asked before the password is there", await until(() => js(r, "!!document.querySelector('.tc-password-wrapper')")) && (await sleep(700), kept()));
+	const locked = () => js(r, "!!document.querySelector('.tc-password-wrapper')"), offered = await crash(r, locked);
+	ok("and nothing is asked before the password is there", await until(locked) && (await sleep(700), kept() && offers() === offered.before));
 	await js(r, "document.querySelector('.tc-password-wrapper input[type=password]').value = 'x'; document.querySelector('.tc-password-wrapper button[type=submit], .tc-password-wrapper form button').click(); 1");
 	ok("but then it comes back", await offered() && await until(async() => await textIn(r, "Hidden") === "nor this", 5000));
 	await saveNow(r);
@@ -972,6 +1009,8 @@ async function view() {
 
 	// Find
 	const count = () => inBar("document.getElementById('count').textContent");
+	// A tiddler is unfolded for 0.4 s, and whoever searches it meanwhile gets no further than the page is long at that moment
+	await add(r, "$:/config/AnimationDuration", "0");
 	await add(r, "Text", "needle one\n\nneedle two\n\nNeedle three\n\n" + "line\n\n".repeat(80) + "needle four");
 	await js(r, "$tw.wiki.addTiddler({title: '$:/StoryList', list: 'Text'}); 1");
 	await until(() => js(r, "document.body.textContent.includes('needle four')"));

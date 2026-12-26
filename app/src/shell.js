@@ -5,7 +5,7 @@ The desktop shell: wiki windows, the windows of the backstage wiki, menus, dialo
 const {app, BrowserWindow, Menu, Tray, clipboard, dialog, globalShortcut, ipcMain, nativeImage, nativeTheme, net, session, shell: os} = require("electron"),
 	crypto = require("crypto"), fs = require("fs"), path = require("path"), {pathToFileURL, fileURLToPath} = require("url"),
 	{format, written} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
-	{FolderServer, stopAll} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"),
+	{FolderServer, stopAll} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"), askPage = require("./ask-page"),
 	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {split} = require("./brain/links"), createView = require("./view");
 
 const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"),
@@ -89,7 +89,7 @@ function forget(url) {
 async function saved(record) {
 	if(!record || record.asleep) { return; }
 	await care.live(record);
-	if(record.server) { await record.win.webContents.executeJavaScript("(" + finishSyncing + ")()"); }
+	if(record.server) { await askPage(record.win.webContents, "(" + finishSyncing + ")()"); }
 	if(record.kind !== "folder" && await care.inPage(record, "dirty")) { throw new Error("“" + record.title + "” has changes that are not saved. Save it first."); }
 }
 
@@ -218,7 +218,7 @@ function guard(contents, record) {
 		if(record.kind === "folder" && !record.flushed && contents === record.win.webContents) {
 			const again = record.closing ? () => record.win.close() : () => contents.reload();
 			record.flushed = true;
-			contents.executeJavaScript("(" + finishSyncing + ")()").catch(() => { /* then we ask */ }).then(() => { if(!record.win.isDestroyed()) { again(); } });
+			askPage(contents, "(" + finishSyncing + ")()").catch(() => { /* then we ask */ }).then(() => { if(!record.win.isDestroyed()) { again(); } });
 			return;
 		}
 		record.closing = record.flushed = false;

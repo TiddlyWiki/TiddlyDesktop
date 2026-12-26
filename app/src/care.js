@@ -4,14 +4,14 @@ still starting, and putting wikis to sleep that nobody has used for a while.
 */
 "use strict";
 const electron = require("electron"), {dialog, nativeImage, ipcMain} = electron, fs = require("fs"), path = require("path"),
-	createKeeper = require("./brain/keeper"), files = require("./brain/files"), tasks = require("./shim/page-tasks"), finishSyncing = require("./shim/finish-syncing");
+	createKeeper = require("./brain/keeper"), files = require("./brain/files"), tasks = require("./shim/page-tasks"), askPage = require("./ask-page"), finishSyncing = require("./shim/finish-syncing");
 // On the Electron for older Macs there is nothing to show a picture with, so there wikis start and stay awake as they always did
 const {ImageView} = electron;
 
 module.exports = ({state, data, tell, byContents}) => {
 	const keeper = createKeeper({data, settings: () => state.data.settings, tell}), option = (name, fallback) => state.data.settings.quicksilver[name] || fallback, pictureOf = record => path.join(data, "pictures", record.id + ".jpg");
 	const source = "({" + Object.entries(tasks).map(([name, f]) => (/^\w+\(/.test(f) ? "" : name + ": ") + f).join(",\n") + "})",
-		inPage = (record, name, ...args) => record.win.webContents.executeJavaScript(source + "." + name + "(" + args.map(a => JSON.stringify(a)).join(",") + ")");
+		inPage = (record, name, ...args) => askPage(record.win.webContents, source + "." + name + "(" + args.map(a => JSON.stringify(a)).join(",") + ")");
 
 	// ---- A picture in front of the page ----
 
@@ -36,7 +36,7 @@ module.exports = ({state, data, tell, byContents}) => {
 	looks like when it starts. How it looks when it is closed is something else, as TiddlyWiki starts with its default tiddlers.
 	Never of an encrypted wiki. Its picture would show what the password protects.
 	*/
-	const secret = async record => (record.guard && record.guard.encrypted) || record.win.webContents.executeJavaScript("!!(window.$tw && $tw.crypto && $tw.crypto.hasPassword && $tw.crypto.hasPassword())");
+	const secret = async record => (record.guard && record.guard.encrypted) || askPage(record.win.webContents, "!!(window.$tw && $tw.crypto && $tw.crypto.hasPassword && $tw.crypto.hasPassword())");
 	async function takePicture(record) {
 		const file = pictureOf(record);
 		try {
@@ -45,7 +45,8 @@ module.exports = ({state, data, tell, byContents}) => {
 			const image = await record.win.webContents.capturePage();
 			if(image.isEmpty()) { return; }
 			fs.mkdirSync(path.dirname(file), {recursive: true});
-			fs.writeFile(file, image.toJPEG(82), () => { /* only a picture */ });
+			// Beside it first: one that is only half there would be shown at the next start
+			fs.writeFile(file + ".new", image.toJPEG(82), e => { if(e || (record.guard && record.guard.encrypted)) { files.tidy(file + ".new"); } else { fs.rename(file + ".new", file, () => { /* only a picture */ }); } });
 		} catch(e) { /* the window has been closed meanwhile */ }
 	}
 	const forget = record => files.tidy(pictureOf(record));
@@ -68,8 +69,8 @@ module.exports = ({state, data, tell, byContents}) => {
 	async function sleep(record) {
 		const {win} = record, contents = win.webContents;
 		if(!ImageView || record.asleep || !record.isLive || record.children || contents.isCurrentlyAudible() || contents.isDevToolsOpened() || (record.server && record.server.network) || (record.guard && record.guard.stale)) { return false; }
-		if(record.server) { await contents.executeJavaScript("(" + finishSyncing + ")()"); }
-		if(await inPage(record, "dirty") || await secret(record) || await contents.executeJavaScript("!!document.querySelector('.tc-tiddler-edit-frame, .editor')")) { return false; }
+		if(record.server) { await askPage(contents, "(" + finishSyncing + ")()"); }
+		if(await inPage(record, "dirty") || await secret(record) || await askPage(contents, "!!document.querySelector('.tc-tiddler-edit-frame, .editor')")) { return false; }
 		const place = await inPage(record, "place"), image = await contents.capturePage();
 		if(image.isEmpty() || win.isDestroyed()) { return false; }
 		record.asleep = {place};

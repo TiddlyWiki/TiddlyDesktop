@@ -137,6 +137,8 @@ Traps already found:
 
 - TiddlyWiki's external attachments switch themselves on only when the address starts with `file:`. A private
   origin for single-file wikis, as first built, silently disabled them.
+- In Electron 32, a call into a page that crashes, is loaded again or is closed at that moment never ends. Newer ones report
+  an error. `ask-page.js` does so in all of them, and everything that asks a page goes through it.
 - Electron 32 stops all asynchronous file access in windows that share a process once the first of them is
   destroyed. The backstage family is therefore only ever hidden, never closed, until the program ends.
 - A file dropped on a row of the wiki list is swallowed by the droppable widget that reorders the rows, in the

@@ -3,7 +3,7 @@ How a window shows its page: larger or smaller, and the bar that finds text in i
 of their own, and for the windows of TiddlyDesktop itself.
 */
 "use strict";
-const {BrowserWindow, WebContentsView} = require("electron"), path = require("path");
+const {BrowserWindow, WebContentsView} = require("electron"), path = require("path"), askPage = require("./ask-page");
 const STEPS = [25, 33, 50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300, 400, 500], SPACE = 10, FIND = {width: 380, height: 66}, SIZE = {width: 236, height: 66};
 
 module.exports = state => {
@@ -70,7 +70,7 @@ module.exports = state => {
 					place();
 					page.on("found-in-page", found);
 					// What is selected is most likely what is looked for
-					const selected = step ? "" : await page.executeJavaScript("String(window.getSelection())").catch(() => "");
+					const selected = step ? "" : await askPage(page, "String(window.getSelection())").catch(() => "");
 					await loaded;
 					if(ended) { return; }
 					if(selected.trim() && !/\n/.test(selected.trim()) && selected.length < 200) { last = selected.trim(); }

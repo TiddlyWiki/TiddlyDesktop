@@ -90,7 +90,7 @@ async function servers() {
 	const ask = (server, method, title, text) => server.handle(new Request("http://wiki/" + (method === "DELETE" ? "bags" : "recipes") + "/default/tiddlers/" + encodeURIComponent(title), {method, headers: {"x-requested-with": "TiddlyWiki", "content-type": "application/json"}, body: text === undefined ? undefined : JSON.stringify({title, text})}));
 	console.error = () => {}; // it says that a server has ended
 	try {
-		const dying = make("dying", real), file = title => path.join(dying.folder, "tiddlers", title + ".tid"), there = async title => { for(let i = 0; i < 200 * patience && !fs.existsSync(file(title)); i++) { await new Promise(done => setTimeout(done, 20)); } return fs.existsSync(file(title)) && fs.readFileSync(file(title), "utf8"); };
+		const dying = make("dying", real), file = title => path.join(dying.folder, "tiddlers", title + ".tid"), on = title => fs.existsSync(file(title)) ? fs.readFileSync(file(title), "utf8") : "";
 		for(let i = 0; i < 4; i++) {
 			assert.equal((await ask(dying, "PUT", "Twice " + i, "first")).status, 204);
 			assert.equal((await ask(dying, "PUT", "Twice " + i, "second")).status, 204);
@@ -100,7 +100,9 @@ async function servers() {
 			dying.child.kill("SIGKILL");
 			await exited;
 			assert.equal(JSON.parse(await (await ask(dying, "GET", "Twice " + i)).text()).text, "second", "the new server has what the old one had accepted");
-			assert.match(await there("Twice " + i), /second$/);
+			// The old one may have written the first of the two already
+			for(let n = 0; n < 200 * patience && !/second$/.test(on("Twice " + i)); n++) { await new Promise(done => setTimeout(done, 20)); }
+			assert.match(on("Twice " + i), /second$/);
 			assert.equal((await ask(dying, "GET", "Gone " + i)).status, 404);
 		}
 		await dying.stop();
