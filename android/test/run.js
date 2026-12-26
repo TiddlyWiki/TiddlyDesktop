@@ -539,6 +539,35 @@ const groups = {
 		ok("it saves there", await until(() => phone.exists(dir + "/tiddlers/Neu.tid")));
 		phone.back();
 		await gone(dir);
+		// New ones, from the menu of "Create new wiki"
+		const docs = "/storage/emulated/0/Documents", fresh = docs + "/My Wiki", entry = async name => {
+			phone.start();
+			await until(() => page("!!document.querySelector('.td-wikilist-item')"));
+			await page("document.querySelector('.td-create-wiki-dropdown')||[...document.querySelectorAll('.td-toolbar button')].find(b=>b.textContent.trim()==='Create new wiki').click();1");
+			await until(() => page("!!document.querySelector('.td-create-new')"));
+			await page("[...document.querySelectorAll('.td-create-new')].find(e=>e.textContent.includes('" + name + "')).querySelector('input').click();1");
+		};
+		phone.sh("rm -rf " + Phone.q(fresh) + " " + Phone.q(docs + "/My Wiki.html"));
+		await entry("Create new wiki folder");
+		await phone.tap(/^Use this folder$|^Allow access to/i);
+		if(await until(() => phone.see(/^Allow$/i), 4000)) { await phone.tap(/^Allow$/i); }
+		ok("a new wiki folder needs a name", !!await until(() => phone.see(/^My Wiki$/)));
+		await phone.tap(/^OK$/i);
+		const made = await opened(fresh, "folder");
+		ok("Create new wiki folder opens it", !!made && await until(() => back("$tw.wiki.tiddlerExists(" + JSON.stringify("wikifolder://" + fresh) + ")")));
+		await phone.js(made, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'Neu',text:'x'}));1");
+		ok("and a tiddler becomes a file in it", await until(() => phone.exists(fresh + "/tiddlers/Neu.tid")));
+		phone.back();
+		await gone(fresh);
+		await entry("Create new wiki file");
+		await until(() => phone.screen().find(i => /EditText/.test(i.kind) && /documentsui/.test(i.pkg)));
+		await phone.tap(/^Save$/i);
+		const single = await opened(docs + "/My Wiki.html", "tw5");
+		ok("Create new wiki file opens it, complete", !!single && phone.read(docs + "/My Wiki.html").length === fs.readFileSync(EMPTY, "utf8").length);
+		ok("and the menu has closed", await page("!document.querySelector('.td-create-wiki-dropdown')"));
+		phone.back();
+		await gone(docs + "/My Wiki.html");
+		phone.sh("rm -rf " + Phone.q(fresh) + " " + Phone.q(docs + "/My Wiki.html"));
 		phone.sh("rm -rf " + Phone.q(dir));
 	},
 	// Needs the internet. Does YouTube play in each kind of page?

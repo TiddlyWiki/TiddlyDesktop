@@ -39,6 +39,15 @@ exports.startup = function() {
 	// The look needs what browsers have learned by 2023. On a phone, the browser may be older.
 	if($tw.browser && !(window.CSS && window.CSS.supports("color", "color-mix(in srgb, red, blue)") && window.CSS.supports("selector(:has(a))"))) { put({title: TEMP + "browser", text: "old"}); }
 
+	// ---- New wikis ----
+
+	$tw.rootWidget.addEventListener("quicksilver-create", ({param, files}) => {
+		if(files && files[0]) { desktop.windowList.createAtPath(param, files[0].path); }
+		return false;
+	});
+	// Once the place for a new wiki has been chosen, the menu has done its work
+	for(const message of ["quicksilver-create", "tiddlydesktop-clone-wiki"]) { $tw.rootWidget.addEventListener(message, () => { $tw.popup.cancel(0); }); }
+
 	// ---- Search ----
 
 	let searching = 0, timer = null;

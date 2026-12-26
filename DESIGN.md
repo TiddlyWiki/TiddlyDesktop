@@ -187,6 +187,9 @@ All of them are built. What turned out different from the plan is said here.
     Its first run (26 December 2026) found three faults in the app, all of them corrected, and several habits of a fast
     Linux computer in the tests. macOS has not been tested yet: GitHub had no free machine.
 
+*Create new wiki* begins with an empty wiki file and an empty wiki folder, both made from the TiddlyWiki that comes with the
+program, so they need no network. The templates and the clones of the original follow below, unchanged.
+
 Traps found on the way:
 
 - A wiki has to be asked about unsaved changes *before* its file is compared. The other way round, a save between the

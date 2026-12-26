@@ -61,7 +61,7 @@ const calls = {
 		if(!Object.hasOwn(answers, name)) { throw new Error("Nobody knows how to answer " + name); }
 		return answers[name](...args);
 	},
-	create: ({path: target, kind}) => { wikis.create(target, kind, empty); return target; },
+	create: ({path: target, kind}) => wikis.create(target, kind, empty),
 	// `text` is what the app has found at a web address, nothing if it could not be reached
 	copy: ({source, dest, open}, text) => wikis.copy(source, dest, {empty, version: require("./tiddlywiki/package.json").version, backupPath: state.data.settings.backupPath,
 		isOpen: p => open.includes(p), fetch: async() => { if(!text) { throw new Error(source + " could not be reached."); } return {ok: true, text: async() => text}; }}),

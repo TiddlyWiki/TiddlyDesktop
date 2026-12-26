@@ -197,6 +197,7 @@ object Shell {
             "external" -> if (Page.elsewhere(first!!)) external(from, first)
             "internal-page" -> tellUser(null, app.getString(R.string.no_page, first))
             "clone" -> clone(from, first!!, args.getString(2))
+            "create" -> create(from, first!!, args.getString(2))
             "settings" -> { Options.remember(args.getJSONObject(1).optJSONObject("quicksilver")); later { quietly { Brain.call("state", mapOf("section" to "settings", "value" to args.getJSONObject(1))) } } }
             // The colour of our pages, for the space around them and before they are there
             "background" -> { Options.ground(first!!); screens.filterIsInstance<PartActivity>().forEach { it.ground() } }
@@ -321,11 +322,19 @@ object Shell {
         (from ?: app).startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NEW_DOCUMENT))
     }
 
+    /** Android's dialog has already made an empty file with the new name. That is no wiki to keep a backup of. */
+    private fun clear(dest: String) { File(dest).let { if (it.isFile && it.length() == 0L) it.delete() } }
+
+    /** kind: "file" or "folder" */
+    private fun create(from: Page, kind: String, dest: String) = work(from, R.string.not_created) {
+        clear(dest)
+        Brain.call("create", mapOf("path" to dest, "kind" to kind)) as String
+    }.then { open(from.screen, it) }
+
     private fun clone(from: Page, source: String, dest: String) {
         val open = windows.keys.toList()
         work(from, R.string.not_created) {
-            // Android's dialog has already made an empty file with the new name. That is no wiki to keep a backup of.
-            File(dest).let { if (it.isFile && it.length() == 0L) it.delete() }
+            clear(dest)
             Brain.call("copy", mapOf("source" to source, "dest" to dest, "open" to JSONArray(open)), if (Page.elsewhere(source)) download(source) else null) as JSONObject
         }.then { made ->
             if (!made.isNull("note")) tellUser(null, made.getString("note"))

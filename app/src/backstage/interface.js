@@ -41,7 +41,9 @@ module.exports = function({$tw, data, isFolder}) {
 		removeByUrl(url) { send("remove", url); },
 		revealByUrl(url) { send("reveal", address(url).pathname); },
 		revealBackupsByUrl(url) { if(address(url).type === "file") { send("backups", address(url).pathname); } },
-		cloneToPath(source, dest) { send("clone", source, dest); }
+		cloneToPath(source, dest) { send("clone", source, dest); },
+		// kind: "file" or "folder"
+		createAtPath(kind, dest) { send("create", kind, dest); }
 	};
 	$tw.desktop = {
 		windowList, send, ask, platform: process.platform,

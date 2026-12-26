@@ -342,12 +342,14 @@ async function wikilist() {
 	await new Promise(d => server.listen(0, "127.0.0.1", d));
 	const web = "http://127.0.0.1:" + server.address().port;
 	await back("$tw.wiki.addTiddler({title: 'T1', caption: 'Test', source: '" + web + "/template.html', tags: 'template'}); $tw.wiki.addTiddler({title: 'T2', caption: 'Gone', source: '" + web + "/gone.html', tags: 'template'}); 1");
+	let closed = false;
 	const create = async(source, dest) => {
 		dialog.showSaveDialog = async() => ({filePath: dest});
 		await page("document.querySelector('.td-create-wiki-dropdown') || [...document.querySelectorAll('.td-toolbar button')].find(b => /Create new wiki/.test(b.textContent)).click(); 1");
 		const item = "[...document.querySelectorAll('.td-create-wiki-dropdown .td-file-input-wrapper')].find(w => w.textContent.includes(" + JSON.stringify(source) + "))";
 		await until(() => page("!!" + item), 2000);
 		await page("(" + item + ").querySelector('input').click(); 1");
+		closed = await until(async() => !await page("!!document.querySelector('.td-create-wiki-dropdown')"), 2000);
 	};
 	const made = path.join(WORK, "made.html"), copy = path.join(WORK, "copy.html"), copied = path.join(WORK, "Ordner Kopie");
 	await create(web + "/template.html", made);
@@ -362,6 +364,20 @@ async function wikilist() {
 	await create("(from wikifolder://" + folder + ")", copied);
 	ok("clone a wiki folder", await until(() => recordOf(copied) && fs.existsSync(path.join(copied, "tiddlywiki.info")), 5000));
 	server.close();
+	// Empty ones, which need no template
+	const fresh = path.join(WORK, "Neu ü"), newFolder = path.join(WORK, "Neuer Ordner"), errorsBefore = asked.length;
+	await create("Create new wiki file", fresh);
+	ok("create a new wiki file", await until(() => recordOf(fresh + ".html") && page("!!" + row("wikifile://" + fresh + ".html")), 5000) && fs.readFileSync(fresh + ".html").equals(fs.readFileSync(EMPTY)));
+	ok("the menu closes", closed);
+	await create("Create new wiki folder", newFolder);
+	const made2 = await until(() => recordOf(newFolder), 5000);
+	ok("create a new wiki folder", !!made2 && made2.kind === "folder" && await until(() => page("!!" + row("wikifolder://" + newFolder)), 4000) && await until(() => js(made2, READY.tw5)));
+	await js(made2, "$tw.wiki.addTiddler(new $tw.Tiddler({title: 'Erster', text: 'in einer Datei'})); 1");
+	ok("where a tiddler becomes a file", await until(() => fs.readdirSync(path.join(newFolder, "tiddlers")).includes("Erster.tid"), 6000));
+	ok("without a word about it", asked.length === errorsBefore, JSON.stringify(asked.slice(errorsBefore)));
+	const same2 = JSON.stringify(fs.readdirSync(folder));
+	await create("Create new wiki folder", folder);
+	ok("never in a folder that has something in it", await until(() => asked.length > errorsBefore && /already exists/.test(asked[asked.length - 1][1]), 4000) && JSON.stringify(fs.readdirSync(folder)) === same2);
 
 	// The buttons of a row
 	await click(url, "reveal");

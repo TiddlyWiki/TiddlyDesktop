@@ -7,15 +7,18 @@ const fs = require("fs"), path = require("path"), {parse} = require("./address")
 
 const FOLDER_WIKI = {plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]};
 
-// Never writes over something that is already there, even if the system's dialog offered to
+// Returns where the wiki is. Never writes over something that is already there, even if the system's dialog offered to
 function create(target, kind, empty) {
+	if(kind !== "folder" && !/\.(?:html?|hta)$/i.test(target)) { target += ".html"; }
 	try {
 		if(kind === "folder") {
-			fs.mkdirSync(target);
+			// An empty folder will do
+			try { fs.mkdirSync(target); } catch(e) { if(e.code !== "EEXIST" || !fs.statSync(target).isDirectory() || fs.readdirSync(target).length) { throw e; } }
 			fs.writeFileSync(path.join(target, "tiddlywiki.info"), JSON.stringify(Object.assign({description: path.basename(target)}, FOLDER_WIKI), null, "\t"));
 		} else {
 			fs.copyFileSync(empty, target, fs.constants.COPYFILE_EXCL);
 		}
+		return target;
 	} catch(e) {
 		throw e.code === "EEXIST" ? new Error(target + " already exists. Choose another name, or open it instead.") : e;
 	}

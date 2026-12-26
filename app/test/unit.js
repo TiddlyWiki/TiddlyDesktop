@@ -101,6 +101,18 @@ for(const name of ["RUNNER~1", "a [b] ^c^ {d}", "50% ü & b+c, d;e='f' (g)!", "x
 	assert.equal(require("url").fileURLToPath(url), at);
 	assert.equal(new URL(url).pathname.split("/").slice(-2)[0], encodeURI(name).replace("?", "%3F").replace("#", "%23"), name);
 }
+// New wikis, which never take the place of something
+const {create} = require("../src/brain/wikis"), blank = path.join(__dirname, "..", "resources", "empty.html"), full = path.join(dir, "full"), bare = path.join(dir, "bare");
+assert.equal(create(path.join(dir, "new"), "file", blank), path.join(dir, "new.html"));
+assert.equal(fs.readFileSync(path.join(dir, "new.html"), "utf8"), EMPTY);
+assert.throws(() => create(path.join(dir, "new.html"), "file", blank), /already exists/);
+for(const f of [full, bare]) { fs.mkdirSync(f); }
+fs.writeFileSync(path.join(full, "letter.txt"), "precious");
+assert.throws(() => create(full, "folder"), /already exists/);
+assert.deepEqual(fs.readdirSync(full), ["letter.txt"]);
+assert.throws(() => create(path.join(dir, "new.html"), "folder"), /already exists/);
+assert.equal(create(bare, "folder"), bare);
+assert.equal(files.inspect(bare).kind, "folder");
 const reset = () => fs.writeFileSync(file, "old"), left = () => fs.readdirSync(dir).filter(n => n.endsWith(".tdsave"));
 try {
 	reset();

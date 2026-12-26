@@ -63,6 +63,9 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-create-wiki-dropdown .td-file-input-wrapper button { display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; text-align: left; color: var(--ink); font-size: calc(var(--size) * 0.933); line-height: 1.4; }
 .td-backstage-tiddler-window .td-create-wiki-dropdown .td-file-input-wrapper button .tc-muted { overflow: hidden; text-overflow: ellipsis; font-size: calc(var(--size) * 0.833); }
 .td-backstage-tiddler-window .td-create-wiki-dropdown .td-file-input-wrapper:hover button { background: var(--hover); color: var(--ink); }
+.td-backstage-tiddler-window .td-create-wiki-dropdown .td-create-new button { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 10px; align-items: start; font-weight: 500; }
+.td-backstage-tiddler-window .td-create-wiki-dropdown .td-create-new button svg { width: 16px; height: 16px; margin-top: 2px; fill: var(--muted); }
+.td-backstage-tiddler-window .td-create-wiki-dropdown .td-create-new button .tc-muted { font-weight: 400; white-space: normal; }
 
 /* ---- Search and tags ---- */
 

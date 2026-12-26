@@ -256,7 +256,7 @@ function contextMenu(contents, p) {
 const openPaths = targets => targets.forEach(target => openWiki(target));
 
 function createWiki(target, kind) {
-	try { wikis.create(target, kind, EMPTY); } catch(e) { return dialog.showErrorBox("The wiki could not be created", e.message); }
+	try { target = wikis.create(target, kind, EMPTY); } catch(e) { return dialog.showErrorBox("The wiki could not be created", e.message); }
 	openWiki(target);
 }
 
@@ -402,6 +402,7 @@ const actions = {
 	"internal-page": url => { dialog.showMessageBox({type: "info", message: "This version has no page for " + url,
 		detail: "Chromium's switches still work: add them to the command line when you start TiddlyDesktop, for example --force-device-scale-factor=1.5"}); },
 	clone,
+	create: (kind, target) => createWiki(target, kind),
 	settings(settings) {
 		state.set("settings", settings);
 		hotkeys();
@@ -474,7 +475,7 @@ function listen() {
 		if(!isOwn(event.sender)) { return null; }
 		const html = accept === ".html";
 		return (await (saveAs === null ? choose({properties: ["openDirectory", "createDirectory"]}) :
-			choose({defaultPath: documents(saveAs + (html ? ".html" : "")), filters: html ? HTML : [], properties: ["showOverwriteConfirmation", "createDirectory"]}, true)))[0];
+			choose({defaultPath: documents(saveAs + (html ? ".html" : "")), filters: html ? HTML : [], buttonLabel: html ? undefined : "Create folder", properties: ["showOverwriteConfirmation", "createDirectory"]}, true)))[0];
 	});
 
 	// Synchronous on purpose: when TiddlyWiki is told "saved", the bytes are on the disk
@@ -515,7 +516,7 @@ function menu() {
 		{label: "File", submenu: [
 			{label: "Wiki List", click: showWikiList},
 			{type: "separator"},
-			{label: "New Wiki…", click: async() => { for(const f of await choose({title: "New wiki", defaultPath: documents("My Wiki.html"), filters: HTML}, true)) { createWiki(/\.html?$/i.test(f) ? f : f + ".html", "tw5"); } }},
+			{label: "New Wiki…", click: async() => { for(const f of await choose({title: "New wiki", defaultPath: documents("My Wiki.html"), filters: HTML}, true)) { createWiki(f, "file"); } }},
 			{label: "New Folder Wiki…", click: async() => { for(const f of await choose({title: "New folder wiki", defaultPath: documents("My Wiki"), buttonLabel: "Create folder"}, true)) { createWiki(f, "folder"); } }},
 			{label: "Open File…", accelerator: "CmdOrCtrl+O", click: async() => openPaths(await choose({properties: ["openFile", "multiSelections"], filters: HTML}))},
 			{label: "Open Folder…", click: async() => openPaths(await choose({properties: ["openDirectory"]}))},
