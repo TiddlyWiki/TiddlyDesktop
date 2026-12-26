@@ -247,6 +247,8 @@ assert.equal(files.inspect(bare).kind, "folder");
 const reset = () => fs.writeFileSync(file, "old"), left = () => fs.readdirSync(dir).filter(n => n.endsWith(".tdsave"));
 (async() => {
 try {
+	// The old wikis that some of these read. On a new computer they are not there yet.
+	await require("./fixtures")();
 	reset();
 	writeWiki(file, "new 日本");
 	assert.equal(fs.readFileSync(file, "utf8"), "new 日本");
