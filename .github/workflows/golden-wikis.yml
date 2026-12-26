@@ -46,11 +46,6 @@ jobs:
       # Before the tests, so that it also sees the very first start on a new computer
       - run: npm run bench
         continue-on-error: true
-      # Does macOS give a hidden window too little time while the computer is busy? During the tests, the backstage takes 13 s there.
-      - if: runner.os == 'macOS'
-        run: npm run bench
-        env: {TD_LOAD: 3, TD_COMPARE: --disable-renderer-backgrounding}
-        continue-on-error: true
       - run: npm test
         # These machines are slow
         env: {TD_PATIENCE: 3}
