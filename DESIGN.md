@@ -185,7 +185,9 @@ All of them are built. What turned out different from the plan is said here.
    password. Android does this by itself.
 10. **Golden wikis.** `.github/workflows/golden-wikis.yml` runs all tests on Linux, Windows, macOS and an Android emulator.
     Its first run (26 December 2026) found three faults in the app, all of them corrected, and several habits of a fast
-    Linux computer in the tests. macOS has not been tested yet: GitHub had no free machine.
+    Linux computer in the tests. On macOS all but two checks passed at once. One did not
+    know that a Mac program stays in the Dock when its last window closes. The other waited 24 s for the backstage, once;
+    the tests now say how long it takes. Before them, each computer measures how long the program takes to start.
 
 *Create new wiki* begins with an empty wiki file and an empty wiki folder, both made from the TiddlyWiki that comes with the
 program, so they need no network. The templates and the clones of the original follow below, unchanged.

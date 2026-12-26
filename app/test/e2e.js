@@ -435,7 +435,10 @@ function same(from, to) {
 async function lifecycle() {
 	ok("a wiki on the command line opens at once, without the wiki list", !!recordOf(seeded) && !shell.family.has(LIST));
 	const r = recordOf(seeded), url = "wikifile://" + seeded;
-	ok("the backstage boots behind it", await until(() => shell.ready, 8000) && !win("backstage").isVisible());
+	const began = Date.now(), booted = await until(() => shell.ready, 8000);
+	ok("the backstage boots behind it", booted);
+	console.log("NOTE backstage ready after " + (Date.now() - began) + " ms");
+	ok("and stays hidden", booted && !win("backstage").isVisible());
 	ok("the wiki goes on the list", await until(() => onDisk("title: " + url), 5000));
 	const item = label => shell.tray.menu.items.find(i => i.label === label), HELP = "backstage://$:/TiddlyDesktop/Help", SETTINGS = "backstage://$:/TiddlyDesktop/Settings", up = name => until(() => shell.family.has(name) && win(name).isVisible(), 5000);
 	ok("the tray has its menu", await until(() => shell.tray, 3000) && shell.tray.menu.items.map(i => i.type === "separator" ? "-" : i.label).join("|") === "TiddlyDesktop v" + app.getVersion() + "|Wiki List|Search|New Note|Settings|-|Help|-|Quit");
@@ -472,14 +475,23 @@ async function lifecycle() {
 	ok("closing the wiki list leaves an open wiki alone", !r.win.isDestroyed());
 	// The very last change, a moment before the last window closes
 	await back("$tw.wiki.addTiddler({title: 'Last words', text: 'on disk'}); 1");
+	const mac = process.platform === "darwin", ends = mac ? "the program ends when it is told to" : "the program ends with its last window";
 	app.once("quit", () => {
-		ok("the program ends with its last window", true);
+		ok(ends, true);
 		ok("after writing the last change", onDisk("on disk"));
 		console.log("DONE");
 	});
 	r.win.close();
+	if(mac) {
+		await until(() => r.win.isDestroyed(), 3000);
+		await sleep(1000);
+		ok("on a Mac, the program stays in the Dock without a window", r.win.isDestroyed() && BrowserWindow.getAllWindows().every(w => !w.isVisible()));
+		app.emit("activate");
+		ok("and a click there brings the wiki list", await until(() => win(LIST).isVisible(), 4000));
+		item("Quit").click();
+	}
 	await sleep(9000 * PATIENCE);
-	ok("the program ends with its last window", false);
+	ok(ends, false);
 }
 
 async function attachments() {

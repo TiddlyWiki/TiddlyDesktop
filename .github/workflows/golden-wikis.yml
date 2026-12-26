@@ -43,6 +43,9 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/electron" && cd "$RUNNER_TEMP/electron" && npm init -y >/dev/null && npm install "electron@${{ matrix.electron }}"
           echo "TD_ELECTRON=$(node -p 'require("electron")')" >> "$GITHUB_ENV"
+      # Before the tests, so that it also sees the very first start on a new computer
+      - run: npm run bench
+        continue-on-error: true
       - run: npm test
         # These machines are slow
         env: {TD_PATIENCE: 3}

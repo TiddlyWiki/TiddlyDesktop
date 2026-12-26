@@ -1,5 +1,5 @@
 /*
-npm run bench: how long from launch until the window, the ghost and the live TiddlyWiki? Medians of 7.
+npm run bench: how long from launch until the window, the ghost and the live TiddlyWiki? Medians of 7, and the first start.
 TD_APP=<packaged program> measures that instead of the source. On Linux it uses a virtual display.
 */
 "use strict";
@@ -15,14 +15,14 @@ for(let i = 0; i < 20; i++) {
 	fs.writeFileSync(path.join(tiddlers, i + "b.tid"), "title: $:/TiddlyDesktop/Config/title/" + url + "\n\nWiki " + i);
 }
 
-function launch(command, last, extra) {
+function launch(command, last, extra, limit = 6000) {
 	return new Promise(resolve => {
 		const marks = {}, child = spawn(command[0], command.slice(1).concat(extra), {env: Object.assign(env, {TD_TRACE: String(Date.now())})});
-		const done = () => { clearTimeout(timer); child.once("close", () => resolve(marks)); setTimeout(() => child.kill(), 700); }, timer = setTimeout(done, 6000);
+		const done = () => { clearTimeout(timer); child.once("close", () => resolve(marks)); setTimeout(() => child.kill(), 700); setTimeout(() => child.kill("SIGKILL"), 6000).unref(); }, timer = setTimeout(done, limit);
 		child.stdout.on("data", d => { for(const [, name, ms] of String(d).matchAll(/TRACE (.+) (\d+)/g)) { marks[name] = +ms; if(name === last) { done(); } } });
 	});
 }
-const median = list => list.sort((a, b) => a - b)[list.length >> 1];
+const median = list => { const known = list.filter(n => n !== undefined).sort((a, b) => a - b); return known[known.length >> 1]; };
 
 (async() => {
 	let display = null;
@@ -36,12 +36,12 @@ const median = list => list.sort((a, b) => a - b)[list.length >> 1];
 		await new Promise(r => setTimeout(r, 500));
 	}
 	for(const [title, last, extra] of [["Start with the wiki list", "TiddlyWiki live", []], ["Start with a wiki", "wiki window", [wiki]]]) {
-		await launch(command, last, extra); // the first start has no ghost and cold caches
+		const first = await launch(command, last, extra, 60000); // has no ghost and cold caches
 		const runs = [];
 		for(let i = 0; i < RUNS; i++) { runs.push(await launch(command, last, extra)); }
 		console.log(title);
-		for(const name of Object.keys(runs[0])) { console.log("  " + name.padEnd(18) + String(median(runs.map(r => r[name]))).padStart(5) + " ms"); }
+		for(const name of Object.keys(runs[0])) { console.log("  " + name.padEnd(18) + String(median(runs.map(r => r[name]))).padStart(5) + " ms   first start " + String(first[name] === undefined ? "-" : first[name]).padStart(6)); }
 	}
 	if(display) { display.kill(); }
-	fs.rmSync(data, {recursive: true, force: true});
+	try { fs.rmSync(data, {recursive: true, force: true, maxRetries: 10, retryDelay: 200}); } catch(e) { /* only a temporary folder */ }
 })();
