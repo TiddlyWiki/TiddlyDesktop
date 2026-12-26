@@ -90,6 +90,7 @@ on Linux; no Mac has been tried yet.
 - **What the plugin needs from its host**, `$tw.desktop`, is rebuilt in `src/backstage/`: `windowList`,
   `backstageWindow`, `gui`. So are three things of NW.js: `File.path`, and the browse widget's `nwsaveas` and
   `nwdirectory`. `File.path` also works inside wikis, where TiddlyWiki's external attachments depend on it.
+- **Tray**: the original's icon and menu. As in the original, the program ends with its last window.
 - **Instant start**: the main process puts the wiki list window up before it loads anything else. The window
   first shows its *ghost*, the list as last seen (at the very first start, an empty list rendered when the app
   was built). Opening a wiki works at once; any other click, and anything typed into the search, is passed on
@@ -186,4 +187,4 @@ Must be proven first, on a device:
 3. Windows and macOS builds, including the legacy Mac build.
 4. Ghost frame, save guard, time machine.
 5. Search, quick capture, hibernation.
-6. Port from the preview what is still wanted: the tray icon, translations, plugin chooser, collaboration.
+6. Port from the preview what is still wanted: translations, plugin chooser, collaboration.

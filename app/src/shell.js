@@ -2,7 +2,7 @@
 The desktop shell: wiki windows, the windows of the backstage wiki, menus, dialogs, and the messages between them.
 */
 "use strict";
-const {app, BrowserWindow, Menu, clipboard, dialog, ipcMain, nativeTheme, net, session, shell: os} = require("electron"),
+const {app, BrowserWindow, Menu, Tray, clipboard, dialog, ipcMain, nativeImage, nativeTheme, net, session, shell: os} = require("electron"),
 	crypto = require("crypto"), fs = require("fs"), path = require("path"), {pathToFileURL, fileURLToPath} = require("url"),
 	{format, parse} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"),
 	{FolderServer, stopAll} = require("./brain/folder-server");
@@ -501,6 +501,30 @@ function menu() {
 	]));
 }
 
+// The icon in the system tray, with the pictures and the menu it has always had
+let tray = null;
+function createTray() {
+	const mac = process.platform === "darwin", image = nativeImage.createFromPath(path.join(__dirname, "tray", mac ? "tray_icon_mono.png" : "tray_icon_color.png")),
+		open = url => () => { startBackstage(); tell("open", url); };
+	image.setTemplateImage(mac);
+	const menu = Menu.buildFromTemplate([
+		{label: "TiddlyDesktop v" + app.getVersion(), enabled: false},
+		{label: "Wiki List", click: showWikiList},
+		{label: "Settings", click: open("backstage://$:/TiddlyDesktop/Settings")},
+		{type: "separator"},
+		{label: "Help", click: open("backstage://$:/TiddlyDesktop/Help")},
+		{type: "separator"},
+		{label: "Quit", click: () => app.quit()}
+	]);
+	// Without a tray to go to, as on some Linux desktops, there is simply no icon
+	try {
+		tray = {icon: new Tray(image), menu};
+		tray.icon.setToolTip("TiddlyDesktop");
+		tray.icon.setContextMenu(menu);
+	} catch(e) { console.error("No tray icon: " + e.message); }
+	trace("tray");
+}
+
 // ---- Start and finish ----
 
 function maybeQuit() {
@@ -557,7 +581,9 @@ function start(options) {
 			setTimeout(startBackstage, 2000);
 		}
 	}
+	// Nobody waits for the tray icon, so it comes after the window
+	setTimeout(createTray, 400);
 	return {openPaths, showWikiList};
 }
 
-module.exports = {start, openPaths, createWiki, clone, actions, windows, family, get state() { return state; }, get ready() { return ready; }};
+module.exports = {start, openPaths, createWiki, clone, actions, windows, family, get tray() { return tray; }, get state() { return state; }, get ready() { return ready; }};
