@@ -42,6 +42,18 @@ function whenLive() {
 whenLive();
 
 /* global window, document, location */
+/*
+A link opens something else and never takes the place of the wiki. One without a target, as written by hand, would make the browser ask
+the wiki first whether it may go, and the user about changes that are not saved. So it gets the target that TiddlyWiki gives its own.
+*/
+window.addEventListener("click", ({target}) => {
+	const link = target && target.closest && target.closest("a[href]"), bare = url => url.split("#")[0];
+	if(!link || typeof link.href !== "string" || link.hasAttribute("download") || !/^(?:_self|_top|_parent)?$/i.test(link.target) || /^(?:javascript|blob|data):/i.test(link.href) || bare(link.href) === bare(location.href)) { return; }
+	const was = link.getAttribute("target");
+	link.target = "_blank";
+	setTimeout(() => { if(was === null) { link.removeAttribute("target"); } else { link.target = was; } });
+}, true);
+
 function inPage(kind) {
 	const host = window.tiddlydesktop, save = (claimed, text) => {
 		const result = host.save(claimed, text);
