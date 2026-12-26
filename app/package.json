@@ -29,6 +29,7 @@
   "build": {
     "appId": "com.tiddlywiki.tiddlydesktop.quicksilver",
     "directories": { "output": "dist", "buildResources": "build" },
+    "artifactName": "TiddlyDesktop-Quicksilver-${version}-${os}-${arch}.${ext}",
     "files": [
       "src/**/*",
       "resources/**/*",
@@ -37,9 +38,10 @@
       "!node_modules/tiddlywiki/community/**"
     ],
     "electronLanguages": ["en-US"],
+    "toolsets": { "appimage": "1.0.3" },
     "fileAssociations": [{ "ext": ["html", "htm"], "name": "TiddlyWiki", "role": "Editor", "rank": "Alternate" }],
     "linux": { "target": ["AppImage", "tar.gz"], "category": "Office", "icon": "../icons/app-icon512.png" },
-    "mac": { "target": ["dmg", "zip"], "category": "public.app-category.productivity", "icon": "../icons/app-icon1024.png" },
+    "mac": { "identity": "-", "hardenedRuntime": false, "target": ["dmg", "zip"], "category": "public.app-category.productivity", "icon": "../icons/app-icon1024.png" },
     "win": { "target": ["nsis", "zip"], "icon": "../icons/app-icon256.png" }
   }
 }

@@ -11,6 +11,13 @@ npm run pack            # unpacked build for this platform in dist/
 npm run dist            # installers for this platform
 ```
 
+`node test/packaged.js <program>` starts a finished package and checks that it works.
+
+A test build for all systems: push to the branch `quicksilver-build` of a fork (`git push fork quicksilver:quicksilver-build`).
+`.github/workflows/test-build.yml` puts the files into a draft release there. Only people who can write to that repository see it,
+until somebody publishes it. Nothing is signed. For the Mac, `identity` and `hardenedRuntime` in `package.json` say so, because
+a Mac does not start programs without any signature. With a certificate, both have to go.
+
 It keeps its data in its own folder, `TiddlyDesktop-Quicksilver`, and does not touch an installed TiddlyDesktop.
 Inside it, `user-config-tiddlywiki` is the backstage wiki with the wiki list and all settings, in the same format as
 ever. To take over the list of an installed TiddlyDesktop, copy its folder of that name there while the app is closed.

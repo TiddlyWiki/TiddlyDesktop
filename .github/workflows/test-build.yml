@@ -1,0 +1,124 @@
+# A test build in a fork, for nobody but its owner. Push to the branch quicksilver-build to get one:
+#   git push fork quicksilver:quicksilver-build
+# The files go straight into a draft release, which only people who can write to the repository can see. Never use
+# actions/upload-artifact here: in a public repository, everybody who is signed in to GitHub can download those files.
+name: Test build
+
+on:
+  push:
+    branches: [quicksilver-build]
+
+# What a build runs must not be able to write, only the steps that make the draft and fill it
+permissions:
+  contents: read
+
+env:
+  TAG: quicksilver-test-${{ github.run_number }}
+  VERSION: 0.1.0-test.${{ github.run_number }}
+
+jobs:
+  draft:
+    if: github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Make an empty draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: |
+            Test build of TiddlyDesktop Quicksilver, only visible to people who can write to this repository. **Do not publish it**, that would make the files public.
+
+            It keeps its settings apart from other versions of TiddlyDesktop. Keep a copy of your wikis all the same.
+
+            None of the files is signed, so every system warns about them once:
+
+            - **Windows:** `win-x64.exe` installs it, `win-x64.zip` runs without. In the blue window: *More info*, then *Run anyway*.
+            - **Mac, macOS 13 or newer:** `mac-arm64.dmg` for Apple processors, `mac-x64.dmg` for Intel.
+            - **Mac, macOS 10.15 to 12:** `older-mac-x64.dmg`.
+              After the first try to open it: *System Settings*, *Privacy & Security*, *Open Anyway*. On older ones, open it with the right mouse button.
+            - **Linux:** make the `AppImage` executable and start it, or unpack the `tar.gz` and start `tiddlydesktop-quicksilver`.
+            - **Android 7 or newer:** open the `apk` on the phone and allow it to be installed. Remove the test build before it first, because each build has a key of its own.
+        run: gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --prerelease --target "$GITHUB_SHA" --title "Quicksilver test build ${{ github.run_number }}" --notes "$NOTES" >/dev/null
+
+  desktop:
+    needs: draft
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
+      - name: What Electron needs on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: npm ci
+      - name: Build for Linux
+        if: runner.os == 'Linux'
+        run: |
+          npm run dist -- --linux --x64 --publish never -c.extraMetadata.version="$VERSION"
+          node test/packaged.js dist/linux-unpacked/tiddlydesktop-quicksilver
+      - name: Build for Windows
+        if: runner.os == 'Windows'
+        run: |
+          npm run dist -- --win --x64 --publish never -c.extraMetadata.version="$VERSION"
+          node test/packaged.js "dist/win-unpacked/TiddlyDesktop Quicksilver.exe"
+      - name: Build for Macs
+        if: runner.os == 'macOS'
+        run: |
+          npm run dist -- --mac dmg --arm64 --x64 --publish never -c.extraMetadata.version="$VERSION"
+          npm run dist -- --mac dmg --x64 --publish never -c.extraMetadata.version="$VERSION" -c.electronVersion=32.3.3 -c.directories.output=older \
+            -c.artifactName='TiddlyDesktop-Quicksilver-${version}-older-mac-${arch}.${ext}'
+          name="TiddlyDesktop Quicksilver"
+          node test/packaged.js "dist/mac-arm64/$name.app/Contents/MacOS/$name"
+          # These machines have Apple processors, and run programs for Intel only with Rosetta
+          if arch -x86_64 /usr/bin/true; then
+            for folder in dist older; do node test/packaged.js "$folder/mac/$name.app/Contents/MacOS/$name"; done
+          else
+            echo "::warning::The packages for Intel Macs have been built, but not started"
+          fi
+      - name: Into the draft
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          shopt -s nullglob
+          files=()
+          for f in {dist,older}/TiddlyDesktop-Quicksilver-*; do case "$f" in *.AppImage|*.tar.gz|*.exe|*.zip|*.dmg) files+=("$f");; esac; done
+          ls -l "${files[@]}"
+          gh release upload "$TAG" "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+
+  android:
+    needs: draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: 21}
+      - run: cd app && npm ci
+      - run: cd android && ./gradlew assembleDebug
+      - name: Into the draft
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          file="TiddlyDesktop-Quicksilver-$VERSION-android-arm64.apk"
+          cp android/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk "$file"
+          ls -l "$file"
+          gh release upload "$TAG" "$file" --clobber --repo "$GITHUB_REPOSITORY"
