@@ -1005,7 +1005,9 @@ async function view() {
 	press("Zoom In", list.win);
 	ok("the wiki list has a size of its own", await until(() => near(list.win.webContents.getZoomFactor(), 1.1) && near(factor(r), 1), 4000) && shell.state.data.zoom.backstage === 110);
 	press("Find…", list.win);
-	ok("and can be searched as well", await until(() => shell.view.bars.get(list.win) && shell.view.bars.get(list.win).view.webContents.executeJavaScript("document.body.className === 'find'"), 4000));
+	// It looks for the last word again, which the list does not have
+	const inList = () => shell.view.bars.get(list.win).view.webContents.executeJavaScript("(c => c.contains('find') && !c.contains('size') && document.getElementById('text').value + ': ' + document.getElementById('count').textContent)(document.body.classList)");
+	ok("and can be searched as well", await until(async() => await inList() === "Text: not found", 4000), await inList());
 	for(const w of [r, other]) { await close(w); }
 }
 

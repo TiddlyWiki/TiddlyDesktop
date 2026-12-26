@@ -1,11 +1,12 @@
 /*
 npm run bench: how long from launch until the window, the ghost and the live TiddlyWiki? Medians of 7, and the first start.
 TD_APP=<packaged program> measures that instead of the source, TD_SWITCHES=<switches> starts it with these, and
-TD_LOAD=3 keeps three processors busy meanwhile, with fewer starts. On Linux it uses a virtual display.
+TD_LOAD=3 keeps three processors busy meanwhile. TD_COMPARE=<switches> takes turns between starts without and with these, because
+the speed of a computer changes from one minute to the next. On Linux it uses a virtual display.
 */
 "use strict";
 const {spawn} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
-const LOAD = +process.env.TD_LOAD || 0, RUNS = LOAD ? 3 : 7, data = fs.mkdtempSync(path.join(os.tmpdir(), "td-bench-")), empty = path.join(__dirname, "..", "resources", "empty.html");
+const LOAD = +process.env.TD_LOAD || 0, RUNS = LOAD ? 5 : 7, data = fs.mkdtempSync(path.join(os.tmpdir(), "td-bench-")), empty = path.join(__dirname, "..", "resources", "empty.html");
 const wiki = path.join(data, "wiki.html"), linux = process.platform === "linux", env = Object.assign({}, process.env);
 fs.copyFileSync(empty, wiki);
 const tiddlers = path.join(data, "user-config-tiddlywiki", "tiddlers");
@@ -41,10 +42,17 @@ const median = list => { const known = list.filter(n => n !== undefined).sort((a
 	}
 	for(const [title, last, extra] of [["Start with the wiki list", "TiddlyWiki live", []], ["Start with a wiki", "backstage", [wiki]]]) {
 		const first = await launch(command, last, extra, 60000); // has no ghost and cold caches
-		const runs = [];
-		for(let i = 0; i < RUNS; i++) { runs.push(await launch(command, last, extra)); }
+		const others = (process.env.TD_COMPARE || "").split(" ").filter(Boolean), runs = [], turns = [];
+		for(let i = 0; i < RUNS; i++) {
+			runs.push(await launch(command, last, extra));
+			if(others.length) { turns.push(await launch(command.concat(others), last, extra)); }
+		}
 		console.log(title);
-		for(const name of Object.keys(runs[0])) { console.log("  " + name.padEnd(18) + String(median(runs.map(r => r[name]))).padStart(5) + " ms   first start " + String(first[name] === undefined ? "-" : first[name]).padStart(6)); }
+		for(const name of Object.keys(runs[0])) {
+			console.log("  " + name.padEnd(18) + String(median(runs.map(r => r[name]))).padStart(5) + " ms   first start " + String(first[name] === undefined ? "-" : first[name]).padStart(6) +
+				(others.length ? "   " + others.join(" ") + String(median(turns.map(r => r[name]))).padStart(6) + " ms" : ""));
+		}
+		if(others.length) { for(const [name, list] of [["without", runs], ["with", turns]]) { console.log("  every " + last + ", " + name + ": " + list.map(r => r[last]).join(" ")); } }
 	}
 	for(const b of busy) { b.kill(); }
 	if(display) { display.kill(); }
