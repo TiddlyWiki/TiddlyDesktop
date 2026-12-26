@@ -215,7 +215,8 @@ async function windows() {
 	// prompt()
 	const answer = js(r, "prompt('Name?', 'you')");
 	const box = await until(() => BrowserWindow.getAllWindows().find(w => w.webContents.getURL().includes("prompt.html") && !w.webContents.isLoading()), 4000);
-	if(box) { await box.webContents.executeJavaScript("document.querySelector('input').value += ' too'; document.querySelector('form').requestSubmit(); 1").catch(() => {}); }
+	// The answer closes the box, sometimes before it can say that the script has run
+	if(box) { box.webContents.executeJavaScript("document.querySelector('input').value += ' too'; document.querySelector('form').requestSubmit(); 1").catch(() => {}); }
 	ok("prompt()", await Promise.race([answer, sleep(3000)]) === "you too");
 	// Closing with unsaved changes. Chromium only honours the warning after a real key press or click.
 	await js(r, "$tw.wiki.addTiddler({title: 'unsaved', text: 'x'}); 1");
@@ -246,6 +247,42 @@ async function drop(contents, x, y, files) {
 	d.detach();
 }
 const onDisk = text => fs.existsSync(TIDDLERS) && fs.readdirSync(TIDDLERS).some(f => fs.readFileSync(path.join(TIDDLERS, f), "utf8").includes(text));
+
+// The palette and the theme of the backstage wiki decide how the landing page looks, the system does not
+async function look() {
+	await until(() => shell.ready);
+	const {nativeTheme} = require("electron"), $ = JSON.stringify, set = fields => back("$tw.wiki.addTiddler(new $tw.Tiddler(" + $(fields) + ")); 1"), palette = name => set({title: "$:/palette", text: "$:/palettes/" + name});
+	// What the palette says, with its references to other entries followed
+	const colour = (name, entry) => back("(() => { let v = '<<colour " + entry + ">>', m; while((m = /^<<colour ([^>]+)>>$/.exec(v))) { v = $tw.wiki.extractTiddlerDataItem('$:/palettes/" + name + "', m[1]); } const d = document.createElement('i'); d.style.color = v; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; })()");
+	const seen = () => page("JSON.stringify([['body', 'backgroundColor'], ['.td-toolbar', 'color'], ['.td-toolbar .td-button', 'backgroundColor'], ['.td-search input', 'backgroundColor'], ['.td-search input', 'color'], ['.td-wikilist', 'backgroundColor'], ['body', 'fontFamily'], ['body', 'fontSize']].map(([s, p]) => getComputedStyle(document.querySelector(s))[p]))").then(JSON.parse), scheme = () => page("getComputedStyle(document.documentElement).colorScheme");
+	const system = async dark => { nativeTheme.themeSource = dark ? "dark" : "light"; return until(() => page("matchMedia('(prefers-color-scheme: dark)').matches === " + dark)); };
+	for(const [name, dark] of [["Vanilla", false], ["GruvboxDark", true], ["SolarizedLight", false], ["Nord", true]]) {
+		await palette(name);
+		const ground = await colour(name, "page-background");
+		ok(name + ": the page has its colour", await until(async() => (await seen())[0] === ground), (await seen())[0] + " " + ground);
+		ok(name + ": its fields too", (await seen())[3] === await colour(name, "tiddler-editor-background"), (await seen())[3]);
+		await system(false);
+		await sleep(200);
+		const light = await seen();
+		await system(true);
+		await sleep(200);
+		ok(name + ": a dark system changes none of it", $(await seen()) === $(light), $(await seen()));
+		ok(name + ": it says itself whether controls are light or dark", await scheme() === (dark ? "dark" : "light"), await scheme());
+	}
+	nativeTheme.themeSource = "system";
+	await set({title: "$:/themes/tiddlywiki/vanilla/settings/fontfamily", text: "Georgia, serif"});
+	await set({title: "$:/themes/tiddlywiki/vanilla/metrics/bodyfontsize", text: "19px"});
+	ok("the font and its size come from the theme", await until(async() => { const now = await seen(); return now[6] === "Georgia, serif" && now[7] === "19px"; }), $(await seen()));
+	const files = () => fs.readdirSync(path.join(DATA, "user-config-tiddlywiki", "tiddlers")).map(f => fs.readFileSync(path.join(DATA, "user-config-tiddlywiki", "tiddlers", f), "utf8")).join("\n");
+	ok("the choice is kept", await until(() => files().includes("$:/palettes/Nord")));
+	ok("the next start begins with these colours", await until(async() => shell.state.data.background === (await seen())[0] && fs.readFileSync(path.join(DATA, "wiki-list.ghost.html"), "utf8").includes("Georgia, serif")), shell.state.data.background);
+	await page("[...document.querySelectorAll('.td-toolbar button')].find(b => b.textContent.trim() === 'Settings').click(); 1");
+	const settings = "$:/TiddlyDesktop/Settings";
+	await sees(settings, "[...document.querySelectorAll('.tc-table-of-contents a')].find(a => a.textContent.trim() === 'Look').click() || 1");
+	await sees(settings, "{ const s = document.querySelector('.td-setting select'); s.value = '$:/palettes/Vanilla'; s.dispatchEvent(new Event('change', {bubbles: true})); 1 }");
+	ok("the palette can be chosen in the settings", await until(async() => (await seen())[0] === "rgb(244, 244, 244)"), (await seen())[0]);
+	win("backstage://" + settings).close();
+}
 
 async function wikilist() {
 	await until(() => shell.ready);
@@ -540,7 +577,9 @@ async function guard() {
 		elsewhere(file, t => { set(t, "B", "b once more"); });
 		r.win.emit("focus");
 		ok(name + ": a look at the file when the window is used again", await until(async() => await textIn(r, "B") === "b once more", 8000));
-		win("backstage://" + MERGE).close();
+		ok(name + ": the question goes when it is answered", !win("backstage://" + MERGE).isVisible());
+		// Nothing agreed to before may let later changes go
+		ok(name + ": a wiki that has been loaded again asks about new changes", !r.discard);
 		await close(r);
 	}
 }
@@ -729,7 +768,7 @@ async function rest() {
 
 const fixture = v => path.join(FIX, "tw5-" + v + ".html");
 const GROUPS = {
-	wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest,
+	look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

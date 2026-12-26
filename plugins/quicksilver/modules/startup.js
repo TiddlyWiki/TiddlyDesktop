@@ -33,6 +33,12 @@ exports.startup = function() {
 		return (days === 0 ? "Today " : days === 1 ? "Yesterday " : $tw.utils.formatDateString(date, days < 300 ? "DD MMM " : "DD MMM YYYY ")) + clock;
 	};
 
+	// Some settings make no sense on a phone
+	put({title: TEMP + "platform", text: desktop.platform === "android" ? "phone" : "computer"});
+
+	// The look needs what browsers have learned by 2023. On a phone, the browser may be older.
+	if($tw.browser && !(window.CSS && window.CSS.supports("color", "color-mix(in srgb, red, blue)") && window.CSS.supports("selector(:has(a))"))) { put({title: TEMP + "browser", text: "old"}); }
+
 	// ---- Search ----
 
 	let searching = 0, timer = null;
@@ -55,7 +61,7 @@ exports.startup = function() {
 	on("open-found", (param, {wiki: url, tiddler}) => desktop.ask("open-at", url, tiddler));
 	desktop.on("search", () => {
 		const list = desktop.windowList.windows.get("WikiListWindow"), input = list && list.doc.querySelector(".td-search input");
-		if(input) { input.focus(); input.select(); }
+		if(input) { input.focus(); input.select(); desktop.send("searching"); }
 	});
 
 	// ---- Earlier versions ----
@@ -108,9 +114,9 @@ exports.startup = function() {
 	// ---- Two versions of a wiki that was changed in two places ----
 
 	const MERGE = TEMP + "merge", textOf = f => f ? (f.tags ? "tags: " + f.tags + "\n\n" : "") + (f.text || "") : "";
-	desktop.on("conflict", ({url, title, whole, rows, kept}) => {
+	desktop.on("conflict", ({url, whole, rows, kept}) => {
 		clear("merge");
-		put({title: MERGE, wiki: url, "wiki-title": title, whole: whole ? "yes" : "no", kept: kept ? "yes" : "no"});
+		put({title: MERGE, wiki: url, "wiki-title": titleOf(url), whole: whole ? "yes" : "no", kept: kept ? "yes" : "no"});
 		rows.forEach(({title: tiddler, mine, theirs}, i) => put({title: MERGE + "/" + String(i).padStart(4, "0"), tiddler, mine: textOf(mine), theirs: textOf(theirs), "mine-there": mine ? "yes" : "no", "theirs-there": theirs ? "yes" : "no",
 			choice: !theirs || (mine && (mine.modified || "") >= (theirs.modified || "")) ? "mine" : "theirs"}));
 		desktop.windowList.openTiddler("$:/Quicksilver/Merge");
@@ -119,8 +125,9 @@ exports.startup = function() {
 		const {wiki: url} = wiki.getTiddler(MERGE).fields, choices = {};
 		if(whole) { choices.whole = whole; } else { wiki.each(({fields}, title) => { if(title.startsWith(MERGE + "/")) { choices[fields.tiddler] = fields.choice; } }); }
 		const beside = await desktop.ask("decide", url, choices);
-		put({title: MERGE, text: beside ? "Your version is now in a file of its own: " + beside : "Saved. You can close this window."});
+		put({title: MERGE, text: beside ? "Your version is now in a file of its own: " + beside : "Saved."});
 		clear("merge/");
+		if(!beside) { desktop.send("hide", "backstage://$:/Quicksilver/Merge"); }
 	});
 
 	// ---- The inbox: notes that have no place yet ----
@@ -128,20 +135,27 @@ exports.startup = function() {
 	const INBOX = "$:/Quicksilver/Inbox", DRAFT = TEMP + "note", leaving = new Map(); // wiki -> notes that are in it, but not saved yet
 	function note(fields) {
 		// The title says when, so a note that arrives twice is there once
-		put(Object.assign({}, wiki.getCreationFields(), fields, {title: INBOX + "/" + (fields.id || $tw.utils.stringifyDate(new Date())), tags: [INBOX], caption: fields.caption || ""}, wiki.getModificationFields()));
+		const {id, ...others} = fields;
+		put(Object.assign({}, wiki.getCreationFields(), others, {title: INBOX + "/" + (id || $tw.utils.stringifyDate(new Date())), tags: [INBOX], caption: fields.caption || ""}, wiki.getModificationFields()));
 	}
 	on("note-keep", () => {
 		const {text = "", caption = ""} = (wiki.getTiddler(DRAFT) || {fields: {}}).fields;
 		if(text.trim() || caption.trim()) { note({text, caption: caption.trim()}); }
 		wiki.deleteTiddler(DRAFT);
-		desktop.send("hide-note");
+		desktop.send("hide", "backstage://$:/Quicksilver/Note");
 	});
 	desktop.on("note", () => {
 		const shown = desktop.windowList.windows.get("$:/Quicksilver/Note"), input = shown && shown.doc.querySelector("textarea");
 		if(input) { input.focus(); }
 	});
 	// From the share menu and the widget on Android
-	desktop.on("notes", notes => { notes.forEach(note); });
+	desktop.on("notes", async notes => {
+		notes.forEach(note);
+		// They may go from there as soon as they are on the disk here
+		const {syncer} = $tw;
+		await new Promise(done => (function check() { if(!syncer || !(syncer.isDirty() || syncer.numTasksInProgress > 0)) { done(); } else { setTimeout(check, 100); } })());
+		await desktop.ask("notes-taken", notes.map(n => n.id));
+	});
 	on("note-put", async(title, {wiki: url}) => {
 		const {fields} = wiki.getTiddler(title), text = fields.text || "", name = fields.caption || text.trim().split("\n")[0].slice(0, 60).trim() || "Note " + $tw.utils.formatDateString(fields.created, "YYYY-0MM-0DD 0hh:0mm");
 		const tiddler = {title: name, text};

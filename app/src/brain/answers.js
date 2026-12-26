@@ -13,6 +13,7 @@ module.exports = data => {
 		search: (query, urls) => ask("search", {query, wikis: urls.map(wikiAt).filter(Boolean)}),
 		"history-list": url => ask("list", {folder: folder(url)}),
 		"history-tiddler": (url, n, title) => ask("tiddler", {folder: folder(url), n, title}),
+		"history-text": (url, n) => ask("text", {folder: folder(url), n}),
 		"history-of": (url, title) => ask("of", {folder: folder(url), title}),
 		"history-forget": url => ask("forget", {folder: folder(url)})
 	};

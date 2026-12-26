@@ -307,7 +307,7 @@ function adopt(win, name) {
 	win.on("closed", () => { if(family.has(name) && family.get(name).win === win) { family.delete(name); } });
 	contents.on("will-navigate", event => { if(event.url !== BACKSTAGE_PAGE || contents.getURL() === BACKSTAGE_PAGE) { event.preventDefault(); } });
 	contents.setWindowOpenHandler(({url, frameName}) => {
-		const blank = !url || url === "about:blank", look = {show: false, autoHideMenuBar: true, icon: ICON, backgroundColor: state.data.background[nativeTheme.shouldUseDarkColors ? "dark" : "light"], webPreferences: own()};
+		const blank = !url || url === "about:blank", look = {show: false, autoHideMenuBar: true, icon: ICON, backgroundColor: state.data.background, webPreferences: own()};
 		if(frameName === BACKSTAGE || (frameName.startsWith("backstage://") && blank)) {
 			return {action: "allow", outlivesOpener: true, overrideBrowserWindowOptions: Object.assign(frameName === NOTE ? {width: 560, height: 380, alwaysOnTop: true, minimizable: false, maximizable: false} : {width: 980, height: 700}, state.data.bounds[frameName], look)};
 		}
@@ -406,9 +406,10 @@ const actions = {
 		state.set("settings", settings);
 		hotkeys();
 	},
-	"quicksilver-ready"() { /* nothing is waiting for this here */ },
-	"hide-note"() { if(family.has(NOTE)) { hide(NOTE); } },
-	background: (mode, colour) => state.set("background", Object.assign({}, state.data.background, {[mode]: colour}))
+	// These two are for the phone
+	"quicksilver-ready"() {}, searching() {},
+	hide: name => { if(family.has(name)) { hide(name); } },
+	background: colour => state.set("background", colour)
 };
 
 /*
@@ -426,7 +427,7 @@ const windowAnswers = {
 	decide: async(url, choices) => care.decide(await opened(url), choices),
 	"history-back": async(url, n) => {
 		const record = await opened(url);
-		await care.goBack(record, await ask("text", {folder: historyOf(app.getPath("userData"), record.path), n}));
+		await care.goBack(record, n);
 		return null;
 	},
 	"history-save": async(url, n, name) => {

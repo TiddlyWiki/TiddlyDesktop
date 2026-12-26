@@ -1,0 +1,36 @@
+title: $:/Quicksilver/look/colours
+
+\rules only filteredtranscludeinline transcludeinline macrodef macrocallinline
+
+\define pick(name,instead)
+<$list filter="[{$:/palette}getindex[$name$]!is[blank]]" variable="ignore" emptyMessage='<$text text="var(--$instead$)"/>'><<colour $name$>></$list>
+\end
+\define own(name,vanilla,instead)
+<$list filter="[{$:/palette}getindex[$name$]!is[blank]!match[$vanilla$]]" variable="ignore" emptyMessage='<$text text="var(--$instead$)"/>'><<colour $name$>></$list>
+\end
+\define readable(on)
+<$wikify name="on" text="<<colour $on$>>"><$wikify name="one" text="<<colour foreground>>"><$wikify name="other" text="<<colour background>>"><$macrocall $name="contrastcolour" target=<<on>> fallbackTarget="" colourA=<<one>> colourB=<<other>>/></$wikify></$wikify></$wikify>
+\end
+\define readable-open()
+<$list filter="[{$:/palette}getindex[wikilist-button-open]!is[blank]!match[#4fb82b]]" variable="ignore" emptyMessage="<<readable primary>>"><<readable wikilist-button-open>></$list>
+\end
+/*
+All colours come from the palette of the backstage wiki, light or dark as it is. What a palette does not have is mixed from what it has.
+Some palettes have colours made for the wiki list. They are used, except for those of Vanilla, which belong to the look of earlier versions.
+*/
+.td-backstage-tiddler-window {
+	--clear: transparent; --ink: <<colour foreground>>; --paper: <<colour background>>; --surface-plain: <<pick tiddler-background "paper">>; --ground-plain: <<pick page-background "paper">>;
+	--surface: <<own wikilist-item "#ffffff" "surface-plain">>; --raised: <<pick dropdown-background "surface-plain">>; --field: <<pick tiddler-editor-background "surface-plain">>;
+	--hover: color-mix(in srgb, var(--ink) 6%, var(--surface));
+	--line: color-mix(in srgb, var(--ink) 14%, var(--surface)); --line-strong: color-mix(in srgb, var(--ink) 30%, var(--surface));
+	--muted: color-mix(in srgb, var(--ink) 74%, var(--surface)); --faint: color-mix(in srgb, var(--ink) 58%, var(--surface));
+	--title: <<own wikilist-title "#666666" "ink">>; --url: <<own wikilist-url "#aaaaaa" "faint">>;
+	--bar: <<own wikilist-toolbar-background "#d3d3d3" "clear">>; --bar-ink: <<own wikilist-toolbar-foreground "#888888" "muted">>;
+	--button-plain: <<pick button-background "surface">>; --button-ink-plain: <<pick button-foreground "ink">>;
+	--button: <<own wikilist-button-background "#acacac" "button-plain">>; --button-ink: <<own wikilist-button-foreground "#000000" "button-ink-plain">>; --button-line: <<pick button-border "line-strong">>;
+	--accent: <<pick primary "ink">>; --accent-ink: <<readable primary>>; --open-ink: <<readable-open>>; --focus: var(--accent); --link: <<pick tiddler-link-foreground "accent">>;
+	--open: <<own wikilist-button-open "#4fb82b" "accent">>; --danger: <<colour wikilist-button-remove>>; --danger-ground: color-mix(in srgb, var(--danger) 16%, var(--surface));
+	--shadow: 0 1px 2px rgba(0, 0, 0, .05); --shadow-raised: 0 12px 32px rgba(0, 0, 0, .2), 0 2px 6px rgba(0, 0, 0, .1);
+	--size: {{$:/themes/tiddlywiki/vanilla/metrics/bodyfontsize}}; --code: {{$:/themes/tiddlywiki/vanilla/settings/codefontfamily}};
+}
+.td-backstage-tiddler-window .tc-droplink { background: <<own wikilist-background "#e5e5e5" "clear">>; }

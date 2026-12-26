@@ -4,12 +4,12 @@ still starting, and putting wikis to sleep that nobody has used for a while.
 */
 "use strict";
 const electron = require("electron"), {dialog, nativeImage, ipcMain} = electron, fs = require("fs"), path = require("path"),
-	{Guard} = require("./brain/guard"), {ask, historyOf} = require("./brain/helper"), saving = require("./brain/save"), tasks = require("./shim/page-tasks"), finishSyncing = require("./shim/finish-syncing");
+	createKeeper = require("./brain/keeper"), tasks = require("./shim/page-tasks"), finishSyncing = require("./shim/finish-syncing");
 // On the Electron for older Macs there is nothing to show a picture with, so there wikis start and stay awake as they always did
 const {ImageView} = electron;
 
 module.exports = ({state, data, tell, byContents}) => {
-	const option = (name, fallback) => state.data.settings.quicksilver[name] || fallback, pictureOf = record => path.join(data, "pictures", record.id + ".jpg");
+	const keeper = createKeeper({data, settings: () => state.data.settings, tell}), option = (name, fallback) => state.data.settings.quicksilver[name] || fallback, pictureOf = record => path.join(data, "pictures", record.id + ".jpg");
 	const inPage = (record, name, ...args) => record.win.webContents.executeJavaScript("(" + String(tasks[name]).replace(/^(?=\w+\()/, "function ") + ")(" + args.map(a => JSON.stringify(a)).join(",") + ")");
 
 	// ---- A picture in front of the page ----
@@ -133,26 +133,14 @@ module.exports = ({state, data, tell, byContents}) => {
 
 	// ---- The save guard ----
 
-	const settings = record => ({backups: !state.data.settings.noBackups.includes(record.url), backupPath: state.data.settings.backupPath});
 	const listed = titles => titles.slice(0, 8).join("\n") + (titles.length > 8 ? "\n… and " + (titles.length - 8) + " more" : "");
 
 	function save(record, claimed, text) {
-		const {guard} = record, options = settings(record);
-		const result = guard ? guard.save(claimed, text, options) : saving.save(Object.assign({own: record.path, claimed, text, kind: record.kind}, options));
-		if(guard && result !== true && guard.conflict) {
-			const {whole, rows} = guard.conflict;
-			// Whatever is chosen, both sides can be found again
-			keepVersion(record);
-			keepVersion(record, guard.copy + ".mine");
-			tell("conflict", {url: record.url, title: record.title, whole, rows, kept: options.backups});
-		}
+		const result = keeper.save(record, claimed, text);
+		if(record.guard && record.guard.encrypted) { forget(record); }
 		if(result === true) {
 			record.saves++;
-			tell("wiki-saved", record.url);
-			if(guard && guard.encrypted) { forget(record); }
-			if(guard && guard.kept) { keepVersion(record, guard.kept); }
-			keepVersion(record);
-			if(guard && guard.taken.length) { setImmediate(bringIn, record, guard.taken); }
+			if(record.taken.length) { setImmediate(bringIn, record, record.taken); }
 		}
 		return result;
 	}
@@ -172,10 +160,12 @@ module.exports = ({state, data, tell, byContents}) => {
 	// The user comes back to a window: has its file been changed meanwhile?
 	async function look(record) {
 		const {guard} = record;
-		if(!guard || !record.isLive || record.asking.has("look") || !guard.changed() || guard.seen === fs.statSync(guard.file).mtimeMs) { return; }
-		guard.seen = fs.statSync(guard.file).mtimeMs;
-		// With unsaved changes, both sides are brought together when the wiki is saved
+		if(!guard || !record.isLive || record.asking.has("look")) { return; }
+		// With unsaved changes, both sides are brought together when the wiki is saved. Ask for these first: a save
+		// between the two questions would look like a change from outside.
 		if(await inPage(record, "dirty")) { return; }
+		if(record.guard !== guard || record.asking.has("look") || !guard.changed() || guard.seen === fs.statSync(guard.file).mtimeMs) { return; }
+		guard.seen = fs.statSync(guard.file).mtimeMs;
 		record.asking.set("look", true);
 		const r = await dialog.showMessageBox(record.win, {type: "info", message: "“" + record.title + "” has been changed outside this window.",
 			detail: "Load it again to see the changes. If you go on without, they are brought together with yours when you save.", buttons: ["Load it again", "Go on"], defaultId: 0, cancelId: 1});
@@ -201,19 +191,8 @@ module.exports = ({state, data, tell, byContents}) => {
 		return null;
 	}
 
-	// ---- Versions ----
-
-	function keepVersion(record, file = record.path) {
-		if(record.kind === "folder" || state.data.settings.noBackups.includes(record.url)) { return; }
-		ask("keep", {folder: historyOf(data, record.path), file}).catch(e => console.error("This version could not be kept: " + e.message));
-	}
-	// Make an earlier version the present one. The present one is a version itself, and a backup.
-	async function goBack(record, text) {
-		if(record.kind === "folder") { throw new Error("In a folder wiki, tiddlers are restored one at a time."); }
-		await ask("keep", {folder: historyOf(data, record.path), file: record.path});
-		saving.backup(record.path, state.data.settings.backupPath);
-		saving.writeWiki(record.path, text);
-		keepVersion(record);
+	async function goBack(record, n) {
+		await keeper.goBack(record, n);
 		record.discard = true;
 		record.win.webContents.reload();
 	}
@@ -227,13 +206,9 @@ module.exports = ({state, data, tell, byContents}) => {
 		contents.on("did-start-navigation", event => {
 			if(!event.isMainFrame || event.isSameDocument || event.url === "about:blank") { return; }
 			record.isLive = false;
-			if(record.kind === "folder") { return; }
-			try {
-				if(record.guard) { record.guard.loaded(); } else {
-					record.guard = new Guard(record.path, record.kind, path.join(data, "open", record.id));
-					keepVersion(record);
-				}
-			} catch(e) { console.error("The save guard could not start: " + e.message); }
+			// It was only for the page that is going now. The next one may have changes nobody has agreed to lose.
+			record.discard = false;
+			keeper.loaded(record);
 		});
 		contents.on("input-event", (event, input) => { if(/Down|gesture.*Tap/i.test(input.type) || input.type === "mouseWheel") { record.touched = true; } });
 		contents.on("did-create-window", child => { record.children++; child.once("closed", () => { record.children--; }); });

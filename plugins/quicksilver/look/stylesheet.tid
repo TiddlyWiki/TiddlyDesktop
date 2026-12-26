@@ -1,4 +1,4 @@
 title: $:/Quicksilver/stylesheet
 tags: $:/tags/Stylesheet
 
-<$list filter="[{$:/config/Quicksilver/Look}!match[original]]" variable="ignore"><$list filter="[{$:/palette}!match[$:/palettes/Vanilla]]" emptyMessage="{{$:/Quicksilver/look/colours.css}}">{{$:/Quicksilver/look/colours-from-palette}}</$list>{{$:/Quicksilver/look/look.css}}</$list>
+<$list filter="[{$:/config/Quicksilver/Look}!match[original]] :intersection[{$:/temp/Quicksilver/browser}!match[old]then{$:/config/Quicksilver/Look}]" variable="ignore">{{$:/Quicksilver/look/colours}}{{$:/Quicksilver/look/look.css}}</$list>

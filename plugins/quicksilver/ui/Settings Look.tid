@@ -2,7 +2,17 @@ title: $:/TiddlyDesktop/Settings/Look
 caption: Look
 tags: $:/TiddlyDesktop/Settings
 
-The landing page follows the system between light and dark. If you choose another palette in the backstage wiki, it takes its colours from there.
+<$list filter="[{$:/temp/Quicksilver/browser}match[old]]" variable="ignore">
+
+The browser engine of this device is too old for the new look, so you see the look of earlier versions. An update of “Android System WebView” or Chrome from the Play Store changes that.
+
+</$list>
+The landing page has the palette and the theme of the backstage wiki. You can choose them here as well.
+
+<div class="td-setting"><label><span>Palette</span> <$select tiddler="$:/palette" default="$:/palettes/Vanilla"><$list filter="[all[shadows+tiddlers]tag[$:/tags/Palette]!has[draft.of]sort[name]]"><option value=<<currentTiddler>>><$view field="name"><$view field="title"/></$view></option></$list></$select></label></div>
+<div class="td-setting"><label><span>Theme</span> <$select tiddler="$:/theme" default="$:/themes/tiddlywiki/vanilla"><$list filter="[plugin-type[theme]sort[name]]"><option value=<<currentTiddler>>><$view field="name"><$view field="title"/></$view></option></$list></$select></label></div>
+
+More themes are in the plugin library of the backstage wiki.
 
 <$radio tiddler="$:/config/Quicksilver/Look" value="automatic"> The new look</$radio><br>
 <$radio tiddler="$:/config/Quicksilver/Look" value="original"> The look of earlier versions</$radio>

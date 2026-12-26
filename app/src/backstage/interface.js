@@ -44,7 +44,7 @@ module.exports = function({$tw, data, isFolder}) {
 		cloneToPath(source, dest) { send("clone", source, dest); }
 	};
 	$tw.desktop = {
-		windowList, send, ask,
+		windowList, send, ask, platform: process.platform,
 		// What the main process tells the plugins: $tw.desktop.on(name, function)
 		on(name, listener) { events[name] = listener; },
 		backstageWindow: {show: () => send("show", "backstage")},
