@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="note" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/new_note">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.tiddlywiki.tiddlydesktop.quicksilver" android:targetClass="com.tiddlywiki.tiddlydesktop.NoteActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="search" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/search">
+        <intent android:action="search" android:targetPackage="com.tiddlywiki.tiddlydesktop.quicksilver" android:targetClass="com.tiddlywiki.tiddlydesktop.MainActivity" />
+    </shortcut>
+</shortcuts>

@@ -24,6 +24,7 @@ It installs beside the preview app and beside the old one: its id is `com.tiddly
 | `…/Activities.kt`, `Screen.kt` | The wiki list, one screen per wiki, Settings, Help and Backstage |
 | `…/Brain.kt`, `Http.kt` | Starts Node and talks to it over a socket in the app's private folder |
 | `…/Paths.kt`, `Chooser.kt`, `Downloads.kt` | Android's file pickers, real paths for picked files (`File.path`), exports |
+| `…/Notes.kt`, `Pictures.kt` | Notes from the share menu and the widget, and the picture a wiki shows while it starts |
 | `node/main.js` | The Node side, around the desktop version's `app/src/brain` |
 | `page/host.js` | Gives the desktop version's page scripts the few parts of Electron they use |
 | `scripts/` | Gradle runs these: fetch Node, pack TiddlyWiki and the plugin |
@@ -32,8 +33,8 @@ It installs beside the preview app and beside the old one: its id is `com.tiddly
 ## Testing
 
 `node test/run.js <device> [group…]` clears the app's data and works in `Documents/TiddlyDesktop test`, which it
-empties. Groups: `list`, `old`, `current`, `classic`, `folder`, `choose`, `attachments`, `system`, `quick`, `crash`, `folders`,
-and `video`, which needs the internet. It expects a debug build and a phone set to English.
+empties. Groups: `list`, `old`, `current`, `classic`, `folder`, `choose`, `attachments`, `system`, `quick`, `guard`,
+`history`, `find`, `look`, `picture`, `crash`, `folders`, and `video`, which needs the internet. It expects a debug build and a phone set to English.
 
 The Android 10 emulator image without Google Play carries WebView 74, which can not draw text properly there, not
 even in its own test browser, and sometimes ends the app over it. This helps on such an image:

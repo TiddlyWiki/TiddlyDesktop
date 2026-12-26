@@ -21,7 +21,21 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
+        <activity android:name=".NoteActivity" android:exported="true" android:label="@string/new_note" android:theme="@style/Note" android:excludeFromRecents="true" android:taskAffinity=""
+            android:windowSoftInputMode="stateVisible|adjustResize" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".NoteWidget" android:exported="false" android:label="@string/new_note">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/note_widget" />
+        </receiver>
         <activity android:name=".PartActivity" android:exported="false" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection" />
         <activity android:name=".WikiActivity" android:exported="false" android:documentLaunchMode="intoExisting" android:taskAffinity="" android:windowSoftInputMode="adjustResize"

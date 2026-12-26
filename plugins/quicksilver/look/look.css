@@ -174,6 +174,8 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents li > button svg { width: 9px; height: 9px; vertical-align: top; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content { box-sizing: border-box; width: auto; max-width: 760px; margin: 0; padding: 26px 34px 60px; border: 0; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content > :first-child { margin-top: 0; }
+/* Both begin with a space */
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents a, .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content > * > h1:first-child, .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content > h1 { text-indent: -.27em; }
 .td-backstage-tiddler-window .td-big-textarea { width: 100%; margin-bottom: 10px; }
 /* The templates in the settings have their colours written into them */
 .td-backstage-tiddler-window [style*="background:white"] { padding: 12px 14px !important; border: 1px solid var(--line); border-radius: 10px; background: var(--surface) !important; overflow: hidden; }

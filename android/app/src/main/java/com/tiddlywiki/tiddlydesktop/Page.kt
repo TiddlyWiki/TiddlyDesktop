@@ -47,6 +47,8 @@ class Wiki(val path: String, val url: String, val kind: String, twice: Boolean) 
     @Volatile var socket: String? = null
     @Volatile var refused = false
     var remove = false
+    /** What the helper process needs to know about a wiki. */
+    val names get() = mapOf("window" to window, "id" to id, "path" to path, "url" to url, "kind" to kind)
     val asking = HashMap<String, java.util.concurrent.CountDownLatch>()
 }
 
@@ -74,11 +76,20 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
     val screen get() = if (role == "backstage") Shell.front ?: place else place
     var opener: Page? = null
     var leaving = false
+    /** Whether there is something to see and to work with. */
+    @Volatile var live = false
+    @Volatile var saves = 0
+    /** The user has just chosen between two versions, so the page is loaded again without another question. */
+    @Volatile var decided = false
+    /** The user has already said that what is in this page may go. */
+    @Volatile var discard = false
     var onLeft: () -> Unit = {}
     private val atFile = wiki != null && wiki.kind != "folder"
     private val bodies = ConcurrentHashMap<String, ByteArray>()
     private val counter = AtomicInteger()
     @Volatile private var nextName = ""
+    /** Why the wiki has not been saved, when a page of ours is already asking the user about it. */
+    @Volatile private var asked: String? = null
 
     init {
         view.settings.apply {
@@ -105,6 +116,16 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
     fun run(code: String, then: (String?) -> Unit = {}) = view.evaluateJavascript(code) { then(it) }
     /** Hands a message to the page's scripts, the way Electron would. */
     fun tell(channel: String, vararg args: Any?) = run("window.__td&&__td.receive(" + (listOf(token, channel) + args).joinToString(",") { literal(it) } + ")")
+    /** Runs one of the desktop's page-tasks.js in a wiki. For any thread but the main one, which has to do it. */
+    fun task(name: String, vararg args: Any?): Any? {
+        val done = java.util.concurrent.CountDownLatch(1)
+        var result: Any? = null
+        Shell.main { run("window.__td?__td.task(" + literal(token) + "," + literal(name) + "," + JSONArray(args.map { it ?: JSONObject.NULL }) + "):null") { result = decoded(it); done.countDown() } }
+        done.await(10, java.util.concurrent.TimeUnit.SECONDS)
+        return result
+    }
+    fun answered(id: Int, reply: Any?) = run("__td.answer(" + literal(token) + "," + id + "," + literal(reply) + ")")
+    fun reload() { live = false; view.reload() }
     private fun literal(value: Any?) = when (value) {
         null -> "null"
         is Map<*, *> -> JSONObject(value).toString()
@@ -123,7 +144,12 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
         @JavascriptInterface fun save(token: String, claimed: String?, text: String): String? {
             if (token != this@Page.token || wiki == null || wiki.kind == "folder") return "This window has no wiki file"
             return try {
-                Brain.call("save", mapOf("own" to wiki.path, "claimed" to claimed, "kind" to wiki.kind, "url" to wiki.url), text).let { if (it == true) null else it.toString() }
+                val reply = Brain.call("save", wiki.names + mapOf("claimed" to claimed), text) as JSONObject
+                Pictures.saved(wiki, reply.getBoolean("encrypted"))
+                if (reply.get("saved") != true) return reply.getString("saved").also { if (reply.getBoolean("asking")) asked = it }
+                saves++
+                reply.optJSONArray("taken")?.let { if (it.length() > 0) Shell.bringIn(this@Page, it) }
+                null
             } catch (e: Exception) { e.message ?: e.toString() }
         }
         @JavascriptInterface fun load(token: String, file: String): String? {
@@ -157,9 +183,11 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             "desktop-choose" -> if (own) Shell.main {
                 val options = args.getJSONObject(1)
                 Chooser.saveAsOrFolder(this, if (options.isNull("saveAs")) null else options.getString("saveAs"), options.optString("accept") == ".html") {
-                    run("__td.answer(" + literal(token) + "," + args.getInt(0) + "," + literal(it) + ")")
+                    answered(args.getInt(0), it)
                 }
             }
+            "desktop-ask" -> if (own) Shell.ask(this, args.getInt(0), args.getString(1), JSONArray((2 until args.length()).map { args.get(it) }))
+            "wiki-live" -> if (role == "wiki" && !leaving) { live = true; Shell.main { (place as? WikiActivity)?.live() } }
             "synced" -> Shell.main { if (leaving) view.loadUrl("about:blank") }
             "is-folder" -> return own && File(args.getString(0)).isDirectory
             "trace" -> Trace.mark(args.getString(0))
@@ -259,7 +287,10 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
         val root = File(wiki.path).parentFile!!
         val seenRoot = File(wiki.seen).parentFile!!
         val file = if (seenRoot == root || !asked.startsWith(seenRoot)) asked else File(root, asked.relativeTo(seenRoot).path)
-        if (request.isForMainFrame && request.url.path == wiki.seen) return html(200, "OK", withScript(File(wiki.path).inputStream()))
+        if (request.isForMainFrame && request.url.path == wiki.seen) {
+            Shell.loaded(wiki)
+            return html(200, "OK", withScript(File(wiki.path).inputStream()))
+        }
         if (File(Shell.app.applicationInfo.dataDir).let { file.startsWith(it) || file.startsWith(it.canonicalFile) }) return refuse("Private")
         if (!file.startsWith(root.canonicalOrSame()) && !file.startsWith(root) && !Shell.mayShow(this, wiki, file)) return refuse("Outside this wiki's folder")
         if (!file.exists()) return WebResourceResponse("text/plain", "utf-8", 404, "Not found", emptyMap(), ByteArrayInputStream(ByteArray(0)))
@@ -289,7 +320,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             return true
         }
 
-        override fun onPageStarted(view: WebView, url: String, icon: Bitmap?) { if (leaving && url == "about:blank") { leaving = false; onLeft() } }
+        override fun onPageStarted(view: WebView, url: String, icon: Bitmap?) { discard = false; if (leaving && url == "about:blank") { leaving = false; onLeft() } }
 
         override fun onPageFinished(view: WebView, url: String) {
             if (role == "wiki" && url != "about:blank") Trace.mark("wiki loaded")
@@ -329,6 +360,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
 
         private fun title() = wiki?.title ?: "TiddlyDesktop"
         override fun onJsAlert(view: WebView, url: String, message: String, result: JsResult): Boolean {
+            // While a wiki shows a message, all pages stand still, and with them the one that asks
+            if (asked?.let { message.contains(it) } == true) { asked = null; result.confirm(); return true }
             val screen = screen ?: return false
             screen.dialog(title(), message, R.string.ok, 0) { result.confirm() }
             return true
@@ -346,6 +379,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
         override fun onJsBeforeUnload(view: WebView, url: String, message: String, result: JsResult): Boolean {
             // A reload of the backstage would orphan the windows it has filled. It has asked for a fresh start instead.
             if (role == "backstage") { result.cancel(); return true }
+            if (discard) { discard = false; result.confirm(); return true }
             val screen = screen ?: return false
             screen.dialog(screen.getString(R.string.unsaved, title()), screen.getString(R.string.unsaved_text), R.string.close_anyway, R.string.keep_open) {
                 if (it) result.confirm() else { leaving = false; wiki?.remove = false; result.cancel() }

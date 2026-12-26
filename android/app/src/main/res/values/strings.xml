@@ -29,4 +29,19 @@
     <string name="saved_to">Saved to Downloads: %1$s</string>
     <string name="use">Allow “%1$s” to use: %2$s?</string>
     <string name="not_saved">“%s” could not be saved.</string>
+    <string name="takes_nothing">This is not a TiddlyWiki that can take tiddlers.</string>
+    <string name="still_not_saved">The wiki has not been saved.</string>
+    <string name="changed_elsewhere">“%1$s” has been changed outside this window</string>
+    <string name="brought_in">Your changes are saved, and these tiddlers from the other side are in the file as well:\n\n%1$s\n\nYou see them when the wiki is loaded again.</string>
+    <string name="changed_text">Load it again to see the changes. If you go on without, they are brought together with yours when you save.</string>
+    <string name="load_again">Load it again</string>
+    <string name="later">Later</string>
+    <string name="go_on">Go on</string>
+    <string name="new_note">New note</string>
+    <string name="search">Search</string>
+    <string name="note_title">Title, if it needs one</string>
+    <string name="note_text">Write something down</string>
+    <string name="note_keep">Keep</string>
+    <string name="note_kept">In the inbox of the wiki list</string>
+    <string name="note_large">This picture is too large for a note.</string>
 </resources>

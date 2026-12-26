@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar" />
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ground</item>
+    </style>
+    <style name="Note" parent="@android:style/Theme.Material.Light.Dialog.NoActionBar">
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:windowBackground">@drawable/note</item>
+    </style>
+    <!-- For the moment before the wiki list is there -->
+    <style name="App.Light"><item name="android:windowBackground">#F4F4F4</item></style>
+    <style name="App.Dark"><item name="android:windowBackground">#202124</item></style>
 </resources>

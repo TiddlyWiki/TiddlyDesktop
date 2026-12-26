@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+    <EditText android:id="@+id/caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@null" android:hint="@string/note_title" android:importantForAutofill="no"
+        android:inputType="textCapSentences" android:maxLines="1" android:minHeight="44dp" android:textSize="18sp" android:textStyle="bold" />
+    <ImageView android:id="@+id/picture" android:layout_width="match_parent" android:layout_height="220dp" android:contentDescription="@null" android:scaleType="fitCenter" android:visibility="gone" />
+    <EditText android:id="@+id/text" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@null" android:gravity="top" android:hint="@string/note_text" android:importantForAutofill="no"
+        android:inputType="textMultiLine|textCapSentences" android:maxLines="10" android:minLines="4" android:textSize="16sp" />
+    <Button android:id="@+id/keep" android:layout_width="wrap_content" android:layout_height="44dp" android:layout_gravity="end" android:layout_marginTop="8dp" android:background="@drawable/primary" android:paddingStart="24dp" android:paddingEnd="24dp"
+        android:stateListAnimator="@null" android:text="@string/note_keep" android:textAllCaps="false" android:textColor="#1B1C20" android:textSize="15sp" />
+</LinearLayout>

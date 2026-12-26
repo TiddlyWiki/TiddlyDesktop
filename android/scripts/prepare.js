@@ -51,7 +51,7 @@ fs.cpSync(path.join(desktop, "src", "brain"), path.join(tree, "brain"), {recursi
 fs.copyFileSync(path.join(here, "node", "main.js"), path.join(tree, "main.js"));
 
 const src = path.join(desktop, "src"), scripts = {address: "brain/address.js", "backstage-window": "backstage/backstage-window.js", interface: "backstage/interface.js", "wiki-list": "backstage/wiki-list.js",
-	preload: "shim/preload.js", "finish-syncing": "shim/finish-syncing.js"};
+	"page-tasks": "shim/page-tasks.js", preload: "shim/preload.js", "finish-syncing": "shim/finish-syncing.js"};
 const modules = Object.entries(scripts).map(([name, file]) => JSON.stringify(name) + ": function(require, module, exports, process, __dirname) {\n" + read(src, file) + "\n}").join(",\n");
 const page = "(function(config, modules) {\n" + read(here, "page", "host.js") + "\n})(__CONFIG__, {\n" + modules + "\n});";
 new Function(page.replace("__CONFIG__", "{}")); // throws if it is not JavaScript

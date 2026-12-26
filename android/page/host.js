@@ -21,7 +21,9 @@ Object.defineProperty(window, "__td", {value: Object.freeze({
 	answer(key, id, value) { if(key === token && waiting.has(id)) { waiting.get(id)(value); waiting.delete(id); } },
 	// The app wants to close this wiki. Unlike a program on the desktop, it can not wait for a promise.
 	leave(key) { if(key === token) { load("finish-syncing")().then(() => call("synced")); } },
-	download: () => downloading
+	download: () => downloading,
+	// Something the app does inside the wiki, see page-tasks.js
+	task(key, name, args) { return key === token ? some(load("page-tasks")[name](...args)) : null; }
 })});
 
 const path = {

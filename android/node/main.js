@@ -8,7 +8,7 @@ is when the app has gone, and only after the last write.
 "use strict";
 const http = require("http"), fs = require("fs"), path = require("path");
 const app = __dirname, boot = path.join(app, "tiddlywiki", "boot", "boot.js"), empty = path.join(app, "resources", "empty.html"), {TD_DATA: data, TD_SOCKET: socket} = process.env;
-const {State} = require("./brain/state"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"), {FolderServer, stopAll} = require("./brain/folder-server");
+const {State} = require("./brain/state"), saving = require("./brain/save"), {settled} = require("./brain/helper"), files = require("./brain/files"), wikis = require("./brain/wikis"), {FolderServer, stopAll} = require("./brain/folder-server");
 
 const state = new State(path.join(data, "state.json")), servers = new Map(); // window, or "backstage" -> FolderServer
 const tell = (event, value) => process.stdout.write("@" + JSON.stringify([event, value]) + "\n");
@@ -17,17 +17,49 @@ process.env.TIDDLYWIKI_PLUGIN_PATH = path.join(app, "resources", "plugins");
 
 async function serve(window, folder, network, onProblem) {
 	let server = servers.get(window);
-	if(!server) { servers.set(window, server = new FolderServer(folder, boot, network, onProblem)); }
+	if(!server) { servers.set(window, server = new FolderServer(folder, {bootPath: boot, data, network, onNetworkError: onProblem, keep: window !== "backstage"})); }
 	await server.start();
 	return server.socket;
 }
 
+// Wikis that are open, by their window: {id, path, url, kind, guard}
+const open = new Map(), answers = require("./brain/answers")(data), keeper = require("./brain/keeper")({data, settings: () => state.data.settings, tell});
+const wikiIn = window => { if(!open.has(window)) { throw new Error("This wiki is not open any more."); } return open.get(window); };
+// Copies that were left behind when Android ended the app
+fs.rmSync(path.join(data, "open"), {recursive: true, force: true});
+
 const calls = {
 	inspect: ({path: target}) => ({found: files.inspect(target), exists: fs.existsSync(target), folder: fs.existsSync(target) && fs.statSync(target).isDirectory()}),
-	// Resolves with true, or with the reason why not, like on the desktop
-	save({own, claimed, kind, url}, text) {
-		const {noBackups, backupPath} = state.data.settings;
-		return saving.save({own, claimed, text, kind, backups: !noBackups.includes(url), backupPath});
+	// The page of a wiki is being loaded
+	loaded({window, id, path: target, url, kind}) {
+		if(!open.has(window)) { open.set(window, {id, path: target, url, kind}); }
+		keeper.loaded(open.get(window));
+	},
+	// saved: true, or the reason why not, like on the desktop. taken: titles of what has come from elsewhere.
+	save({window, id, path: target, url, kind, claimed}, text) {
+		const wiki = open.get(window) || {id, path: target, url, kind}, saved = keeper.save(wiki, claimed, text);
+		return {saved, taken: wiki.taken, encrypted: !!wiki.guard && wiki.guard.encrypted, asking: saved !== true && !!wiki.guard && !!wiki.guard.conflict};
+	},
+	// Has something else changed the file of this wiki? Says so once for each change.
+	changed({window}) {
+		const {guard} = wikiIn(window);
+		if(!guard || !guard.changed()) { return false; }
+		const {mtimeMs} = fs.statSync(guard.file), fresh = guard.seen !== mtimeMs;
+		guard.seen = mtimeMs;
+		return fresh;
+	},
+	decide({window, choices}) { wikiIn(window).guard.decide(choices); },
+	beside: ({window}) => wikiIn(window).guard.keepBeside(),
+	"go-back": ({window, n}) => keeper.goBack(wikiIn(window), n),
+	version: ({url, n, target}) => answers["history-text"](url, n).then(text => { saving.writeWiki(target, text); }),
+	closed({window}) {
+		const wiki = open.get(window);
+		open.delete(window);
+		if(wiki && wiki.guard) { wiki.guard.close(); }
+	},
+	answer({name, args}) {
+		if(!Object.hasOwn(answers, name)) { throw new Error("Nobody knows how to answer " + name); }
+		return answers[name](...args);
 	},
 	create: ({path: target, kind}) => { wikis.create(target, kind, empty); return target; },
 	// `text` is what the app has found at a web address, nothing if it could not be reached
@@ -76,5 +108,6 @@ process.stdin.resume();
 process.stdin.on("end", async() => {
 	state.flush();
 	await stopAll();
+	await settled();
 	process.exit(0);
 });

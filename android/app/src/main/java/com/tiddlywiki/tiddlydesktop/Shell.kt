@@ -51,7 +51,10 @@ object Shell {
         ghost = File(app.filesDir, "wiki-list.ghost.html")
         if (app.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) WebView.setWebContentsDebuggingEnabled(true)
         Brain.prepare(app)
-        Brain.onEvent = { event, value -> if (event == "network-problem") main { (value as JSONObject).let { tellUser(app.getString(R.string.not_reachable, it.getString("title")), it.getString("message")) } } }
+        Brain.onEvent = { event, value ->
+            if (event == "network-problem") main { (value as JSONObject).let { tellUser(app.getString(R.string.not_reachable, it.getString("title")), it.getString("message")) } }
+            else tell(event, value)
+        }
         // The wiki list needs both sooner or later, so start with it before anybody asks
         later { try { backstageSocket() } catch (e: Exception) { android.util.Log.e("TiddlyDesktop", "Node", e) } }
     }
@@ -64,7 +67,9 @@ object Shell {
         wiki.socket ?: (Brain.call("folder", mapOf("window" to wiki.window, "path" to wiki.path, "url" to wiki.url, "title" to wiki.title)) as String).also { wiki.socket = it }
     }
     /** The window has gone, and its server may go once it has written everything. */
-    fun stopServer(wiki: Wiki) { if (wiki.kind == "folder") later { quietly { Brain.call("stop-folder", mapOf("window" to wiki.window)) } } }
+    fun stopServer(wiki: Wiki) = later { quietly { Brain.call(if (wiki.kind == "folder") "stop-folder" else "closed", mapOf("window" to wiki.window)) } }
+    /** The page of a file wiki is being loaded: from now on, the save guard looks after the file. */
+    fun loaded(wiki: Wiki) = later { quietly { Brain.call("loaded", wiki.names) } }
 
     fun tell(event: String, value: Any?) = main { if (ready) family["backstage"]?.tell("desktop", event, value) else queue.add(event to value) }
 
@@ -171,13 +176,20 @@ object Shell {
                 for ((event, value) in queue.toList()) tell(event, value)
                 queue.clear()
             }
+            // A field that a page puts the cursor into gets the keyboard only if the page has it
+            "searching" -> list?.view?.let { view ->
+                view.requestFocus()
+                view.post { (app.getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager).showSoftInput(view, 0) }
+            }
+            "quicksilver-ready" -> Notes.deliver()
             "restart" -> restart()
             "open" -> open(from.screen, first!!, if (args.isNull(2)) null else args.getString(2))
             "drop" -> args.getJSONArray(1).let { for (i in 0 until it.length()) open(from.screen, it.getString(i)) }
             "show" -> show(first!!)
+            "hide" -> screens.filterIsInstance<PartActivity>().filter { it.name == first }.forEach { it.finish() }
             "remove" -> {
                 val page = windows.values.find { it.wiki!!.url == first }
-                if (page == null) tell("wiki-removed", first) else { page.wiki!!.remove = true; (page.screen as? WikiActivity)?.leave() }
+                if (page == null) { Pictures.forget(first!!.substringAfter("://")); tell("wiki-removed", first) } else { page.wiki!!.remove = true; (page.screen as? WikiActivity)?.leave() }
             }
             "reveal" -> reveal(from, File(first!!).let { if (it.isDirectory) it else it.parentFile!! })
             "backups" -> work(from, 0) { Brain.call("backups", mapOf("path" to first)) as String }.then { reveal(from, File(it)) }
@@ -185,9 +197,9 @@ object Shell {
             "external" -> if (Page.elsewhere(first!!)) external(from, first)
             "internal-page" -> tellUser(null, app.getString(R.string.no_page, first))
             "clone" -> clone(from, first!!, args.getString(2))
-            "settings" -> later { quietly { Brain.call("state", mapOf("section" to "settings", "value" to args.getJSONObject(1))) } }
-            // The colour behind the desktop version's windows
-            "background" -> {}
+            "settings" -> { Options.remember(args.getJSONObject(1).optJSONObject("quicksilver")); later { quietly { Brain.call("state", mapOf("section" to "settings", "value" to args.getJSONObject(1))) } } }
+            // The colour of our pages, for the space around them and before they are there
+            "background" -> { Options.ground(first!!); screens.filterIsInstance<PartActivity>().forEach { it.ground() } }
         }
     }
     private fun quietly(what: () -> Unit) { try { what() } catch (e: Exception) { android.util.Log.w("TiddlyDesktop", e) } }
@@ -219,7 +231,87 @@ object Shell {
         } catch (e: Exception) { tellUser(null, folder.path) }
     }
 
-    // ---- Wikis ----
+    // ---- Wikis: what the backstage asks and waits for, the same as on the desktop ----
+
+    fun ask(from: Page, id: Int, name: String, args: JSONArray) = later {
+        val reply = JSONObject()
+        try { reply.put("result", answerTo(from, name, args) ?: JSONObject.NULL) } catch (e: Exception) { reply.put("error", e.message ?: e.toString()) }
+        main { from.answered(id, reply) }
+    }
+
+    private fun answerTo(from: Page, name: String, args: JSONArray): Any? {
+        when (name) {
+            "open-at" -> opened(from, args.getString(0)).task("open", args.getString(1))
+            "put" -> return opened(from, args.getString(0)).task("put", args.getJSONArray(1), args.optBoolean(2)) ?: throw Brain.Problem(app.getString(R.string.takes_nothing))
+            "decide" -> return decide(opened(from, args.getString(0)), args.getJSONObject(1))
+            "history-back" -> {
+                val page = opened(from, args.getString(0))
+                Brain.call("go-back", mapOf("window" to page.wiki!!.window, "n" to args.getInt(1)))
+                again(page)
+            }
+            "history-save" -> {
+                val done = CountDownLatch(1)
+                var target: String? = null
+                main { Chooser.saveAsOrFolder(from, args.getString(2), true) { target = it; done.countDown() } }
+                done.await()
+                if (target != null) Brain.call("version", mapOf("url" to args.getString(0), "n" to args.getInt(1), "target" to target))
+                return target
+            }
+            "notes-taken" -> Notes.taken(args.getJSONArray(0))
+            else -> return Brain.call("answer", mapOf("name" to name, "args" to args))
+        }
+        return null
+    }
+
+    /** The page of a wiki in the list, opened if need be, once it can be worked with. Not for the main thread. */
+    private fun opened(from: Page, url: String): Page {
+        val path = url.substringAfter("://")
+        main { open(from.screen, path, url) }
+        for (i in 0 until 500) {
+            windows[path]?.let { if (it.live) return it }
+            Thread.sleep(50)
+        }
+        throw Brain.Problem(app.getString(R.string.not_opened))
+    }
+
+    /** Loads a wiki again whose file is the one that counts. */
+    private fun again(page: Page) = main { page.discard = true; page.reload() }
+
+    private fun decide(page: Page, choices: JSONObject): Any? {
+        val window = mapOf("window" to page.wiki!!.window)
+        if (choices.optString("whole") == "both") return Brain.call("beside", window).also { again(page) }
+        Brain.call("decide", window + mapOf("choices" to choices))
+        val saves = page.saves
+        page.decided = true
+        page.task("save")
+        for (i in 0 until 100) if (page.saves == saves) Thread.sleep(50)
+        if (page.saves == saves) { page.decided = false; throw Brain.Problem(app.getString(R.string.still_not_saved)) }
+        // Nothing has come from the other side, so there is nothing to load
+        main { handler.postDelayed({ page.decided = false }, 1000) }
+        return null
+    }
+
+    /** Both sides are in the file now, but the page shows only its own. */
+    fun bringIn(page: Page, titles: JSONArray) = main {
+        if (page.decided) { page.decided = false; again(page); return@main }
+        val names = (0 until minOf(8, titles.length())).joinToString("\n") { titles.getString(it) } + if (titles.length() > 8) "\n…" else ""
+        page.screen?.dialog(app.getString(R.string.changed_elsewhere, page.wiki!!.title), app.getString(R.string.brought_in, names), R.string.load_again, R.string.later) { if (it) page.reload() }
+    }
+
+    /** The user comes back to a wiki: has something else changed its file meanwhile? */
+    fun look(page: Page) {
+        val wiki = page.wiki ?: return
+        if (wiki.kind == "folder" || !page.live) return
+        later {
+            quietly {
+                // With unsaved changes, both sides are brought together when the wiki is saved. Ask for these first: a save
+                // between the two questions would look like a change from outside.
+                if (page.task("dirty") != false || Brain.call("changed", mapOf("window" to wiki.window)) != true) return@quietly
+                main { page.screen?.dialog(app.getString(R.string.changed_elsewhere, wiki.title), app.getString(R.string.changed_text), R.string.load_again, R.string.go_on) { if (it) page.reload() } }
+            }
+        }
+    }
+
 
     /** `listed` is the address the wiki has in the list, if it is there already. */
     fun open(from: Screen?, path: String, listed: String? = null) {

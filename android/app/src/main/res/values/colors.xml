@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="icon">#FFE91D</color>
+    <!-- The page background of TiddlyWiki's own palette, until the wiki list says which one it has -->
+    <color name="ground">#F4F4F4</color>
+    <color name="widget">#FFFFFF</color>
+    <color name="widget_text">#666A73</color>
 </resources>

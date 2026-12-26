@@ -33,10 +33,13 @@ abstract class Screen : Activity() {
         if (Build.VERSION.SDK_INT >= 33) onBackInvokedDispatcher.registerOnBackInvokedCallback(0) { back() }
     }
 
+    val night get() = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
+
+    fun light(colour: Int) = Color.red(colour) * 299 + Color.green(colour) * 587 + Color.blue(colour) * 114 > 150000
     /** The colour of the page behind the clock and the navigation bar. */
     fun colour(colour: Int) {
         root.setBackgroundColor(colour)
-        val light = Color.red(colour) * 299 + Color.green(colour) * 587 + Color.blue(colour) * 114 > 150000
+        val light = light(colour)
         @Suppress("DEPRECATION")
         if (Build.VERSION.SDK_INT < 35) { window.statusBarColor = if (light && Build.VERSION.SDK_INT < 26) Color.DKGRAY else colour; if (Build.VERSION.SDK_INT >= 26) window.navigationBarColor = colour }
         if (Build.VERSION.SDK_INT >= 30) {

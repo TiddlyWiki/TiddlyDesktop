@@ -12,6 +12,9 @@ import java.io.File
 class MainActivity : Screen() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
+        colour(Options.ground)
+        // What Android shows before this window is there, from the next start on
+        if (android.os.Build.VERSION.SDK_INT >= 31) splashScreen.setSplashScreenTheme(if (light(Options.ground)) R.style.App_Light else R.style.App_Dark)
         Trace.mark("window")
     }
     // Here and not in onCreate: while this screen was out of sight, Android may have ended the pages
@@ -19,6 +22,17 @@ class MainActivity : Screen() {
         super.onStart()
         val list = Shell.openList()
         if (list.place !== this) show(list)
+        wanted(intent)
+    }
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        wanted(intent)
+    }
+    /** From the menu that a long press on the app's icon opens. */
+    private fun wanted(intent: Intent) {
+        if (intent.action != "search") return
+        intent.action = Intent.ACTION_MAIN
+        Shell.tell("search", null)
     }
     // Leaves the app without ending it, as Android does by itself from version 12
     override fun back() { moveTaskToBack(true) }
@@ -30,11 +44,11 @@ class MainActivity : Screen() {
 
 /** Settings, help, the backstage wiki itself, and windows that wikis open. */
 class PartActivity : Screen() {
-    private val name get() = intent.getStringExtra("name") ?: ""
+    val name get() = intent.getStringExtra("name") ?: ""
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         val page = Shell.part(name) ?: return finish()
-        colour(Color.WHITE)
+        ground()
         show(page)
         page.run("document.title") { title = decoded(it) as? String ?: "" }
     }
@@ -42,6 +56,8 @@ class PartActivity : Screen() {
         super.onStart()
         if (Shell.part(name) == null) finish()
     }
+    /** Our own pages have the colour of the wiki list. What a wiki opens is white, like any page that says nothing about it. */
+    fun ground() = colour(if (name.startsWith("backstage://")) Options.ground else Color.WHITE)
     override fun back() { finish() }
     override fun finish() {
         super.finish()
@@ -55,17 +71,26 @@ class WikiActivity : Screen() {
     private var page: Page? = null
     private var path = ""
     private var again = false
+    private var picture: android.widget.ImageView? = null
+    private var touched = false
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         Trace.mark("wiki window")
         path = intent.data?.path ?: return finish()
-        colour(if (resources.configuration.isNightModeActiveCompat()) Color.BLACK else Color.WHITE)
+        picture = Pictures.of(path)?.let { bitmap ->
+            Trace.mark("picture shown")
+            android.widget.ImageView(this).also {
+                it.setImageBitmap(bitmap)
+                root.addView(it, android.widget.FrameLayout.LayoutParams(-1, -1))
+                // Of another size, for example from before the phone was turned, it would be a distorted picture
+                it.addOnLayoutChangeListener { _, left, top, right, bottom, _, _, _, _ -> if (right - left != bitmap.width || bottom - top != bitmap.height) root.post { uncover() } }
+            }
+        }
+        colour(if (night) Color.BLACK else Color.WHITE)
         named(File(path).name)
         Paths.whenAllowed(this, denied = { refuse(getString(R.string.no_access, path)) }) { start() }
     }
-
-    private fun android.content.res.Configuration.isNightModeActiveCompat() = uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
 
     private fun start() = Shell.later {
         val answer = try { Brain.call("inspect", mapOf("path" to path)) as JSONObject } catch (e: Exception) { return@later Shell.main { refuse(e.message ?: e.toString()) } }
@@ -80,6 +105,7 @@ class WikiActivity : Screen() {
             fresh.onLeft = { Shell.stopServer(wiki); finishAndRemoveTask(); if (again) reopen() }
             fresh.view.loadUrl(wiki.address)
             show(fresh)
+            if (found.optBoolean("encrypted")) { Pictures.forget(wiki); uncover() } else picture?.bringToFront()
             Shell.tell("wiki-opened", mapOf("url" to wiki.url, "kind" to kind))
             // Let the wiki the user is waiting for go first
             root.postDelayed({ Shell.startBackstage() }, 1500)
@@ -92,6 +118,20 @@ class WikiActivity : Screen() {
         if (isFinishing) reopen() else if (page?.leaving == true) again = true
     }
     private fun reopen() { again = false; Shell.open(null, path, intent.getStringExtra("listed")) }
+
+    private fun uncover() { picture?.let { root.removeView(it) }; picture = null }
+    /** The wiki is there. A moment later is the time for the picture that the next start shows. */
+    fun live() {
+        Trace.mark("wiki live")
+        uncover()
+        val page = page ?: return
+        if (!touched) root.postDelayed({ if (!touched && Shell.front === this && !page.leaving) Pictures.take(this, page) }, 1500)
+    }
+    override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean { touched = true; return super.dispatchTouchEvent(event) }
+    override fun onResume() {
+        super.onResume()
+        page?.let { Shell.look(it) }
+    }
 
     private fun refuse(why: String) = dialog(R.string.not_opened, why, R.string.ok, 0) { finishAndRemoveTask() }
 
@@ -123,7 +163,7 @@ class WikiActivity : Screen() {
             page.view.destroy()
             val wiki = page.wiki!!
             Shell.stopServer(wiki)
-            if (wiki.remove) Shell.tell("wiki-removed", wiki.url)
+            if (wiki.remove) { Pictures.forget(wiki); Shell.tell("wiki-removed", wiki.url) }
         }
         super.onDestroy()
     }
