@@ -2,7 +2,7 @@
 Telling wikis apart, and serving a wiki's own folder to it.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {Readable} = require("stream"), {isEncrypted} = require("./tiddlers");
+const fs = require("fs"), path = require("path"), {Readable} = require("stream"), {pathToFileURL} = require("url"), {isEncrypted} = require("./tiddlers");
 
 const MIME = {html: "text/html", htm: "text/html", js: "text/javascript", mjs: "text/javascript", css: "text/css", json: "application/json",
 	txt: "text/plain", tid: "text/plain", md: "text/markdown", xml: "text/xml", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg",
@@ -64,4 +64,10 @@ async function serveFile(file, request) {
 	return new Response(body, {status, headers});
 }
 
-module.exports = {inspect, isMedia, contains, inside, serveFile};
+/*
+Where a file is, written the way TiddlyWiki writes it. TiddlyWiki compares its own address with that of a file to find the
+way from one to the other. Node encodes other characters than encodeURI does, and with a "~" in the path it found none.
+*/
+const fileUrl = file => pathToFileURL(file).href.split("/").map(part => encodeURI(decodeURIComponent(part)).replace(/[#?]/g, encodeURIComponent)).join("/");
+
+module.exports = {inspect, isMedia, contains, inside, serveFile, fileUrl};

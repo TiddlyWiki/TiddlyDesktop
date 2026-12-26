@@ -102,4 +102,7 @@ function fromPiece(piece) {
 	return m && fromDiv(m);
 }
 
-module.exports = {read, split, titleOf, fromPiece, toJson, isEncrypted};
+// TiddlyWiki has the fields in another order once it has read a tiddler from its own file. That is not a change.
+const inOrder = fields => Object.fromEntries(Object.keys(fields).sort().map(name => [name, fields[name]]));
+
+module.exports = {read, split, titleOf, fromPiece, toJson, inOrder, isEncrypted};

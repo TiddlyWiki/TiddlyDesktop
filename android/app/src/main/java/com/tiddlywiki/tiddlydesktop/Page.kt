@@ -41,9 +41,10 @@ class Wiki(val path: String, val url: String, val kind: String, twice: Boolean) 
     /*
      * A single-file wiki lives at its real file:// address, as it always has: Classic only saves there, and TiddlyWiki 5 only
      * offers external attachments there. TW5 before 5.1.23 trips over a % in its address, so it sees one without.
+     * Written with the characters that TiddlyWiki leaves as they are: it compares this address with those of other files.
      */
     val seen = if (twice) path.replace("%", "_") else path
-    val address = if (kind == "folder") "https://$id${Page.DOMAIN}/" else Uri.fromFile(File(seen)).toString()
+    val address = if (kind == "folder") "https://$id${Page.DOMAIN}/" else "file://" + Uri.encode(seen, "/;,:@&=+\$")
     @Volatile var socket: String? = null
     @Volatile var refused = false
     var remove = false

@@ -142,7 +142,7 @@ function serve(ses, record) {
 		return files.contains(root, file) || await mayShow(record, file) ? files.serveFile(file, request) : new Response("Outside this wiki's folder", {status: 403});
 	});
 	if(kind !== "folder") {
-		record.address = pathToFileURL(seen).href;
+		record.address = files.fileUrl(seen);
 		return;
 	}
 	record.address = SCHEME + "://" + record.id + "/";

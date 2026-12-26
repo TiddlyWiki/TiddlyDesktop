@@ -10,15 +10,18 @@ const running = new Set();
 const flags = process.allowedNodeEnvironmentFlags, asNode = env => Object.assign({}, process.env, {ELECTRON_RUN_AS_NODE: "1"}, env);
 
 // What V8 has compiled for one version of TiddlyWiki and of Node, see compile-cache.js. Made once, when nobody is waiting.
+// Not in a folder named "cache": Chromium has a "Cache" at the same place, and on Windows and macOS that is the same name.
 let making = false;
-const cacheFile = (data, bootPath) => path.join(data, "cache", "server-" + require(path.join(path.dirname(bootPath), "..", "package.json")).version + "-" + process.versions.v8 + "-" + process.arch);
+const cacheFile = (data, bootPath) => path.join(data, "compiled", "server-" + require(path.join(path.dirname(bootPath), "..", "package.json")).version + "-" + process.versions.v8 + "-" + process.arch);
 function makeCache(data, bootPath) {
-	const file = cacheFile(data, bootPath), folder = path.join(data, "cache", "empty");
+	const file = cacheFile(data, bootPath), folder = path.join(data, "compiled", "empty");
 	if(making || fs.existsSync(file)) { return; }
 	making = true;
-	fs.rmSync(path.dirname(file), {recursive: true, force: true});
-	fs.mkdirSync(folder, {recursive: true});
-	fs.writeFileSync(path.join(folder, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
+	try {
+		fs.rmSync(path.dirname(file), {recursive: true, force: true});
+		fs.mkdirSync(folder, {recursive: true});
+		fs.writeFileSync(path.join(folder, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
+	} catch(e) { return console.error("The compiled code could not be kept: " + e.message); }
 	const child = spawn(process.execPath, [path.join(__dirname, "compile-cache-maker.js"), bootPath, folder, file], {env: asNode({}), stdio: "ignore", windowsHide: true});
 	child.on("error", () => { /* it works without */ });
 	child.unref();

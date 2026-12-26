@@ -6,7 +6,7 @@ of the wiki, if they are wanted, and TD_CACHE the file with what V8 has compiled
 */
 "use strict";
 require("./compile-cache").install(process.env.TD_CACHE);
-const {History} = require("./history"), {toJson} = require("./tiddlers");
+const {History} = require("./history"), {toJson, inOrder} = require("./tiddlers");
 const [boot, folder, ...network] = process.argv.slice(2);
 const $tw = require(boot).TiddlyWiki();
 
@@ -33,7 +33,7 @@ function keepVersion() {
 	timer = null;
 	if(!history || !$tw.wiki) { return; }
 	const all = [];
-	$tw.wiki.each((tiddler, title) => { if(!PASSING.test(title)) { all.push(tiddler.getFieldStrings()); } });
+	$tw.wiki.each((tiddler, title) => { if(!PASSING.test(title)) { all.push(inOrder(tiddler.getFieldStrings())); } });
 	try {
 		history.add("<script class=\"tiddlywiki-tiddler-store\" type=\"application/json\">" + toJson(all.sort((a, b) => a.title < b.title ? -1 : 1)) + "</script>");
 	} catch(e) { console.error("This version could not be kept: " + e.message); }

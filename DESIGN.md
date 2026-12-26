@@ -184,7 +184,8 @@ All of them are built. What turned out different from the plan is said here.
    270 MB for a small wiki; it is back in about 0.4 s, at the same place. Never with unsaved changes, an open editor, sound, or a
    password. Android does this by itself.
 10. **Golden wikis.** `.github/workflows/golden-wikis.yml` runs all tests on Linux, Windows, macOS and an Android emulator.
-    It has not run yet.
+    Its first run (26 December 2026) found three faults in the app, all of them corrected, and several habits of a fast
+    Linux computer in the tests. macOS has not been tested yet: GitHub had no free machine.
 
 Traps found on the way:
 
@@ -192,6 +193,12 @@ Traps found on the way:
   two questions looks like a change from outside.
 - On Android all pages share one thread. A message box in a wiki also stops the page that asks which version to keep.
 - TiddlyWiki turns `--` into a dash, in stylesheets too when they contain wikitext with its usual rules.
+- Our cache was in a folder named `cache`. Chromium keeps its own in `Cache`, which on Windows and macOS is the same
+  folder, and ours is emptied before it is filled. Names in the data folder must differ in more than their case.
+- TiddlyWiki compares its address with that of a file as text, to store the way from one to the other. Node writes `~`
+  as `%7E` and Android writes `&` as `%26`, TiddlyWiki does neither. So the address is written as `encodeURI` does it.
+- A tiddler of a folder wiki has its fields in another order after the wiki has been opened again. The history puts them
+  in order first, otherwise every such tiddler looks changed.
 
 ## Android
 
