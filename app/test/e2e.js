@@ -3,8 +3,11 @@ Golden wikis: open real files in the real app, change them the way a user's Tidd
 open again, and compare. Run through run.js.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), http = require("http"), electron = require("electron"), {app, BrowserWindow, dialog} = electron;
+const fs = require("fs"), path = require("path"), http = require("http"), {pathToFileURL} = require("url"), electron = require("electron"), {app, BrowserWindow, dialog} = electron;
 const group = process.argv.find(a => a.startsWith("--group=")).slice(8), WORK = process.env.TD_WORK, FIX = process.env.TD_FIXTURES;
+
+// A file that is no business of any wiki
+const PRIVATE = process.platform === "win32" ? "file:///C:/Windows/win.ini" : "file:///etc/hostname";
 
 // Dialogs would wait for a person. Record them and give the answer the test has set.
 const asked = [], opened = [], answers = {close: 0};
@@ -33,12 +36,16 @@ if(group === "lifecycle") {
 	fs.copyFileSync(EMPTY, seeded);
 	process.argv.push(seeded);
 }
+// On Windows only one program at a time can have a key, and the other groups run at the same time
+if(process.platform === "win32" && group !== "find") { electron.globalShortcut.register = () => true; }
 require("../src/main.js");
 const shell = require("../src/shell");
 
+// How much longer than on a fast computer to wait for something before it counts as failed
+const PATIENCE = +process.env.TD_PATIENCE || 1;
 const sleep = ms => new Promise(r => setTimeout(r, ms)), ok = (name, good, note) => console.log((good ? "PASS " : "FAIL ") + name + (note && !good ? "  [" + note + "]" : ""));
 async function until(test, ms = 10000) {
-	const end = Date.now() + ms;
+	const end = Date.now() + ms * PATIENCE;
 	for(;;) {
 		let r = false;
 		try { r = await test(); } catch(e) { /* not there yet */ }
@@ -197,7 +204,7 @@ async function windows() {
 	ok("local storage", await js(r, "localStorage.setItem('a', 'b'), localStorage.getItem('a')") === "b");
 	fs.writeFileSync(path.join(WORK, "pic ü.svg"), "<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7'/>");
 	ok("pictures beside the wiki load", await js(r, "new Promise(d => { const i = new Image(); i.onload = () => d(i.width); i.onerror = () => d(0); i.src = 'pic ü.svg'; })") === 7);
-	ok("files elsewhere do not", await js(r, "fetch('file:///etc/hostname').then(x => x.status, () => 403)") === 403);
+	ok("files elsewhere do not", await js(r, "fetch('" + PRIVATE + "').then(x => x.status, () => 403)") === 403);
 	ok("at its real address", await js(r, "location.protocol") === "file:");
 	ok("parts of files, for video", await js(r, "fetch('pic ü.svg', {headers: {range: 'bytes=1-3'}}).then(async x => x.status + await x.text())") === "206svg");
 	const server = http.createServer((q, s) => { s.setHeader("access-control-allow-origin", "*"); s.end("hello"); });
@@ -226,8 +233,9 @@ async function windows() {
 	r.win.close();
 	ok("asks before losing changes", await until(() => asked.some(a => a[0] === "close"), 3000) && !r.win.isDestroyed());
 	answers.close = 1;
-	r.win.close();
-	ok("closes when told to", await until(() => r.win.isDestroyed(), 3000));
+	// Chromium ignores another attempt while the first is still being called off, a moment that nobody but a test can hit
+	for(let i = 0; i < 12 && !r.win.isDestroyed(); i++) { r.win.close(); await until(() => r.win.isDestroyed(), 250); }
+	ok("closes when told to", r.win.isDestroyed());
 }
 
 const LIST = "backstage://WikiListWindow", win = name => shell.family.get(name).win, page = code => win(LIST).webContents.executeJavaScript(code), back = code => win("backstage").webContents.executeJavaScript(code);
@@ -255,6 +263,8 @@ async function look() {
 	// What the palette says, with its references to other entries followed
 	const colour = (name, entry) => back("(() => { let v = '<<colour " + entry + ">>', m; while((m = /^<<colour ([^>]+)>>$/.exec(v))) { v = $tw.wiki.extractTiddlerDataItem('$:/palettes/" + name + "', m[1]); } const d = document.createElement('i'); d.style.color = v; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; })()");
 	const seen = () => page("JSON.stringify([['body', 'backgroundColor'], ['.td-toolbar', 'color'], ['.td-toolbar .td-button', 'backgroundColor'], ['.td-search input', 'backgroundColor'], ['.td-search input', 'color'], ['.td-wikilist', 'backgroundColor'], ['body', 'fontFamily'], ['body', 'fontSize']].map(([s, p]) => getComputedStyle(document.querySelector(s))[p]))").then(JSON.parse), scheme = () => page("getComputedStyle(document.documentElement).colorScheme");
+	// Buttons take a moment to change their colour
+	const still = () => until(() => page("!document.getAnimations().length"), 3000);
 	const system = async dark => { nativeTheme.themeSource = dark ? "dark" : "light"; return until(() => page("matchMedia('(prefers-color-scheme: dark)').matches === " + dark)); };
 	for(const [name, dark] of [["Vanilla", false], ["GruvboxDark", true], ["SolarizedLight", false], ["Nord", true]]) {
 		await palette(name);
@@ -263,9 +273,11 @@ async function look() {
 		ok(name + ": its fields too", (await seen())[3] === await colour(name, "tiddler-editor-background"), (await seen())[3]);
 		await system(false);
 		await sleep(200);
+		await still();
 		const light = await seen();
 		await system(true);
 		await sleep(200);
+		await still();
 		ok(name + ": a dark system changes none of it", $(await seen()) === $(light), $(await seen()));
 		ok(name + ": it says itself whether controls are light or dark", await scheme() === (dark ? "dark" : "light"), await scheme());
 	}
@@ -365,7 +377,7 @@ async function wikilist() {
 	await until(() => shell.state.data.settings.noBackups.length === 1, 2000);
 	await save();
 	ok("backups off", await until(() => first.saves === 2, 4000) && backups() === 1);
-	await back("$tw.wiki.addTiddler({title: '$:/TiddlyDesktop/BackupPath', text: './sicher/$filename$'}); $tw.wiki.deleteTiddler('$:/TiddlyDesktop/Config/disable-backups/" + url + "'); 1");
+	await back("$tw.wiki.addTiddler({title: '$:/TiddlyDesktop/BackupPath', text: './sicher/$filename$'}); $tw.wiki.deleteTiddler(" + JSON.stringify("$:/TiddlyDesktop/Config/disable-backups/" + url) + "); 1");
 	await until(() => /sicher/.test(shell.state.data.settings.backupPath), 2000);
 	await save();
 	ok("backups in the folder from the settings", await until(() => first.saves === 3, 4000) && fs.readdirSync(path.join(WORK, "sicher", "seeded.html")).length === 1);
@@ -450,12 +462,12 @@ async function lifecycle() {
 		console.log("DONE");
 	});
 	r.win.close();
-	await sleep(9000);
+	await sleep(9000 * PATIENCE);
 	ok("the program ends with its last window", false);
 }
 
 async function attachments() {
-	const dir = path.join(WORK, "50% ü"), file = path.join(dir, "Wiki #1.html"), png = n => electron.nativeImage.createFromBitmap(Buffer.alloc(n * 4 * 7, 200), {width: n, height: 7}).toPNG(), tw = path.dirname(require.resolve("tiddlywiki/package.json"));
+	const dir = path.join(WORK, "50% ü ~ [a] & b"), file = path.join(dir, "Wiki #1.html"), png = n => electron.nativeImage.createFromBitmap(Buffer.alloc(n * 4 * 7, 200), {width: n, height: 7}).toPNG(), tw = path.dirname(require.resolve("tiddlywiki/package.json"));
 	const inside = path.join(dir, "Bilder", "innen 1.png"), outside = path.join(WORK, "anderswo", "aussen ü.png"), other = path.join(WORK, "privat", "nie gegeben.png");
 	for(const [f, n] of [[inside, 11], [outside, 12], [other, 13]]) { fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, png(n)); }
 	require("child_process").execFileSync(process.execPath, [path.join(tw, "tiddlywiki.js"), "+plugins/tiddlywiki/external-attachments", path.join(tw, "editions", "empty"), "--output", dir, "--render", "$:/core/save/all", "[[" + path.basename(file) + "]]", "text/plain"], {env: Object.assign({}, process.env, {ELECTRON_RUN_AS_NODE: "1"}), stdio: "ignore"});
@@ -471,10 +483,10 @@ async function attachments() {
 	ok("addressed relative to the wiki", near === "Bilder/innen%201.png", near);
 	ok("one inside the wiki's folder shows", await width(near) === 11);
 	ok("one from elsewhere shows, because it was given", await width(given) === 12, given);
-	const before = asked.length;
-	ok("a file from elsewhere is asked about, and stays hidden", await width("file://" + encodeURI(other)) === 0 && asked.length === before + 1, JSON.stringify(asked));
-	ok("no means no", await width("file://" + encodeURI(other) + "?2") === 0 && asked.length === before + 1);
-	ok("documents elsewhere are not even asked about", await js(r, "fetch('file:///etc/hostname').then(x => x.status, () => 403)") === 403 && asked.length === before + 1);
+	const before = asked.length, there = pathToFileURL(other).href;
+	ok("a file from elsewhere is asked about, and stays hidden", await width(there) === 0 && asked.length === before + 1, JSON.stringify(asked));
+	ok("no means no", await width(there + "?2") === 0 && asked.length === before + 1);
+	ok("documents elsewhere are not even asked about", await js(r, "fetch('" + PRIVATE + "').then(x => x.status, () => 403)") === 403 && asked.length === before + 1);
 	ok("a made-up file has no path", await js(r, "new File(['x'], 'x.txt').path") === "");
 	await js(r, "{const i = document.createElement('input'); i.type = 'file'; i.id = 'pick'; document.body.appendChild(i); 1}");
 	await pick(r.win.webContents, "#pick", [inside]);
@@ -486,7 +498,7 @@ async function attachments() {
 	await close(r);
 	r = await open(file);
 	ok("after reopening, the given file still shows", await width(given) === 12);
-	ok("yes opens that folder", await width("file://" + encodeURI(other)) === 13);
+	ok("yes opens that folder", await width(there) === 13);
 	await close(r);
 }
 
@@ -523,7 +535,11 @@ function elsewhere(file, change) {
 	const wiki = read(fs.readFileSync(file, "utf8"));
 	change(wiki.tiddlers);
 	fs.writeFileSync(file + ".sync", wiki.build(wiki.tiddlers));
-	fs.renameSync(file + ".sync", file);
+	// Windows does not replace a file that something is reading at that moment. Sync services try again, too.
+	for(let i = 0; ; i++) {
+		try { return fs.renameSync(file + ".sync", file); } catch(e) { if(i === 40 || !["EPERM", "EACCES", "EBUSY"].includes(e.code)) { throw e; } }
+		Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+	}
 }
 const set = (tiddlers, title, text) => tiddlers.set(title, Object.assign({}, tiddlers.get(title), {text}));
 const texts = file => Object.fromEntries([...read(fs.readFileSync(file, "utf8")).tiddlers].map(([t, f]) => [t, f.text]));
@@ -623,6 +639,8 @@ async function history() {
 	await sleep(300);
 	await close(r);
 	r = await open(dir);
+	// Long enough for its first version, which is no other than the last one
+	await sleep(2500 * PATIENCE);
 	await add(r, "Leaf", "brown");
 	await sleep(300);
 	await close(r);
@@ -631,7 +649,7 @@ async function history() {
 	await ask("put", folderUrl, [states[0].fields], true);
 	ok("and get a tiddler back", await until(() => fs.readdirSync(path.join(dir, "tiddlers")).some(f => /green/.test(fs.readFileSync(path.join(dir, "tiddlers", f), "utf8"))), 6000));
 	await close(recordOf(dir));
-	ok("the compiled code is kept for the next start", await until(() => fs.readdirSync(path.join(DATA, "cache")).some(f => /^server-[^.]*\.\d+\.\d+.*\d$/.test(f) || /^server-/.test(f)), 9000));
+	ok("the compiled code is kept for the next start", await until(() => fs.readdirSync(path.join(DATA, "compiled")).some(f => /^server-[^.]*\.\d+\.\d+.*\d$/.test(f) || /^server-/.test(f)), 9000));
 }
 
 async function find() {
@@ -723,7 +741,8 @@ async function rest() {
 	await sleep(400);
 	await js(r, "window.scrollTo(0, 900); 1");
 	const title = r.win.getTitle();
-	ok("an unused wiki goes to sleep", await care.sleep(r) && !!r.cover);
+	// Without a picture it stays awake. The app tries again later, and so does this.
+	ok("an unused wiki goes to sleep", await until(() => care.sleep(r), 5000) && !!r.cover);
 	ok("and gives its memory back", await until(() => memory() === 0, 4000), before + " MB, then " + memory());
 	console.log("NOTE " + Math.round(before) + " MB freed");
 	ok("its window looks the same", r.win.getTitle() === title && !r.win.isDestroyed());
@@ -736,7 +755,7 @@ async function rest() {
 	await add(r, "After", "sleep");
 	await saveNow(r);
 	ok("it still saves", await until(() => texts(file).After === "sleep", 4000));
-	await care.sleep(r);
+	await until(() => care.sleep(r), 5000);
 	await close(r);
 	ok("a sleeping wiki can be closed", !recordOf(file));
 	// A folder wiki lets go of its server, too

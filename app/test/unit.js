@@ -2,7 +2,7 @@
 "use strict";
 const assert = require("assert"), fs = require("fs"), os = require("os"), path = require("path"), {save, writeWiki, resolveTarget} = require("../src/brain/save"), files = require("../src/brain/files"), {parse} = require("../src/brain/address"), {State} = require("../src/brain/state");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "td-unit-")), file = path.join(dir, "wiki ü.html"), posix = process.platform !== "win32";
-const {Guard} = require("../src/brain/guard"), {History, keep} = require("../src/brain/history"), {read} = require("../src/brain/tiddlers"), {merge} = require("../src/brain/merge");
+const {Guard} = require("../src/brain/guard"), {History, keep} = require("../src/brain/history"), {read, inOrder, titleOf} = require("../src/brain/tiddlers"), {merge} = require("../src/brain/merge");
 const EMPTY = fs.readFileSync(path.join(__dirname, "..", "resources", "empty.html"), "utf8");
 // The same wiki with these texts, in the format of TiddlyWiki 5 or of Classic
 const json = texts => { const w = read(EMPTY), all = new Map(w.tiddlers); for(const [title, text] of Object.entries(texts)) { all.set(title, {title, text}); } return w.build(all); };
@@ -91,6 +91,15 @@ function timeMachine() {
 	const thin = h.thin(now, 20);
 	assert.ok(thin.versions.length < 5 && thin.tiddler(thin.versions.length - 1, "A").text === "v29");
 	assert.deepEqual(fs.readdirSync(path.join(dir, "history")).sort(), ["div", "json", "thin"]);
+	// A folder wiki that was only closed and opened again
+	assert.equal(JSON.stringify(inOrder({title: "Leaf", text: "green", modified: "1"})), JSON.stringify(inOrder({title: "Leaf", modified: "1", text: "green"})));
+	assert.equal(titleOf(JSON.stringify(inOrder({title: "Leaf", text: "\"title\":\"no\"", subtitle: "x"}))), "Leaf");
+}
+// As TiddlyWiki itself would write it, and still the way to the same file
+for(const name of ["RUNNER~1", "a [b] ^c^ {d}", "50% ü & b+c, d;e='f' (g)!", "x@y$z", "日本"].concat(posix ? ["a|b\"<c>*", "back\\slash", "q?u#e"] : [])) {
+	const at = path.join(dir, name, "wiki.html"), url = files.fileUrl(at);
+	assert.equal(require("url").fileURLToPath(url), at);
+	assert.equal(new URL(url).pathname.split("/").slice(-2)[0], encodeURI(name).replace("?", "%3F").replace("#", "%23"), name);
 }
 const reset = () => fs.writeFileSync(file, "old"), left = () => fs.readdirSync(dir).filter(n => n.endsWith(".tdsave"));
 try {

@@ -1,6 +1,7 @@
 /*
-npm test [group…]: unit tests, then every end-to-end group at the same time, each in its own copy of the
-real app. TD_ELECTRON=<path> tests against another Electron, such as the one for older Macs.
+npm test [group…]: unit tests, then the end-to-end groups, each in its own copy of the real app and as many at
+the same time as there are processors. TD_ELECTRON=<path> tests against another Electron, such as the one for
+older Macs. TD_PATIENCE=<number> waits so many times longer before something counts as failed, for slow machines.
 */
 "use strict";
 const {spawn, execFileSync} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
@@ -13,7 +14,7 @@ async function group(name, electron, fixtures, index) {
 		delete env.WAYLAND_DISPLAY;
 		env.XDG_SESSION_TYPE = "x11";
 		// Not only -a: xvfb-run's own search for a free display is a race when several start together
-		args = ["-a", "-n", String(200 + process.pid % 400 * 10 + index), "-s", "-screen 0 1280x900x24", electron, "--ozone-platform=x11"].concat(args);
+		args = ["-a", "-n", String(200 + process.pid % 400 * 20 + index), "-s", "-screen 0 1280x900x24", electron, "--ozone-platform=x11"].concat(args);
 		command = "xvfb-run";
 	}
 	const out = await new Promise(resolve => {
@@ -21,7 +22,7 @@ async function group(name, electron, fixtures, index) {
 		let text = "";
 		child.stdout.on("data", d => { text += d; });
 		child.stderr.on("data", d => { text += d; });
-		const timer = setTimeout(() => { text += "\nFAIL " + name + " timed out"; try { process.kill(linux ? -child.pid : child.pid); } catch(e) { /* gone */ } }, 55000);
+		const timer = setTimeout(() => { text += "\nFAIL " + name + " timed out"; try { process.kill(linux ? -child.pid : child.pid); } catch(e) { /* gone */ } }, 55000 * (+process.env.TD_PATIENCE || 1));
 		child.on("close", () => { clearTimeout(timer); resolve(text); });
 	});
 	fs.rmSync(work, {recursive: true, force: true});
@@ -33,7 +34,10 @@ async function group(name, electron, fixtures, index) {
 (async() => {
 	execFileSync(process.execPath, [path.join(__dirname, "unit.js")], {stdio: "inherit"});
 	const electron = process.env.TD_ELECTRON || require("electron"), fixtures = await require("./fixtures")();
-	const results = await Promise.all(ALL.filter(g => !only.length || only.includes(g)).map(async(g, i) => [g, await group(g, electron, fixtures, i)]));
+	const wanted = ALL.filter(g => !only.length || only.includes(g)), results = wanted.map(g => [g, null]);
+	let next = 0;
+	const work = async() => { while(next < wanted.length) { const i = next++; results[i][1] = await group(wanted[i], electron, fixtures, i); } };
+	await Promise.all(Array.from({length: Math.max(2, os.availableParallelism())}, work));
 	let pass = 0, fail = 0;
 	for(const [name, lines] of results) {
 		console.log("\n" + name);

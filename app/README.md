@@ -20,7 +20,7 @@ Backups go where the setting *Backups* says, by default `<wiki>.html_backup` bes
 desktops where programs can not have keys of their own (Hyprland, Sway).
 
 `npm test <group>…` runs only some of the tests, and `TD_ELECTRON=<path>` runs them with another Electron, such as the
-one for older Macs (32.3.3).
+one for older Macs (32.3.3). `TD_PATIENCE=3` waits three times as long before something counts as failed, for slow machines.
 
 | Path | What |
 |---|---|

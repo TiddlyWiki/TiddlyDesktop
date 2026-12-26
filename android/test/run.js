@@ -109,7 +109,7 @@ const groups = {
 			// Classic takes its old file and replaces only the tiddlers in it, the title and the markup from its MarkupPre… tiddlers
 			const around = text => [text.slice(0, text.search(/<title>|<!--PRE-HEAD-START-->/)), text.slice(text.indexOf("<!--POST-STOREAREA-->"))].join("|").replace(/\n+/g, "\n"), was = fs.readFileSync(path.join(FIX, "classic-" + v + ".html"), "utf8"), now = phone.read(file);
 			ok(v + ": nothing of ours is in the file", !/TDBridge|__td\b/.test(now) && around(now) === around(was), around(now).length + " " + around(was).length);
-			ok(v + ": makes its own backup", phone.sh("ls " + Phone.q(path.posix.dirname(file)) + " | grep -c " + Phone.q("classic " + v + ".*\\.[0-9]*\\.html")).trim() === "1", phone.sh("ls " + Phone.q(path.posix.dirname(file))));
+			ok(v + ": makes its own backup", phone.sh("ls " + Phone.q(path.posix.dirname(file))).split("\n").filter(n => n.startsWith("classic " + v) && /\.\d+\.html$/.test(n.trim())).length === 1, phone.sh("ls " + Phone.q(path.posix.dirname(file))));
 			phone.back();
 			ok(v + ": closes", await gone(file));
 			wiki = await open(file, "classic");
@@ -193,7 +193,7 @@ const groups = {
 	},
 	async attachments() {
 		phone.fresh(); phone.start(); await live();
-		const dir = HOME + "/Bilder", file = dir + "/wiki.html", png = "/tmp/td-pic-" + process.pid + ".png", other = "/storage/emulated/0/Pictures/td test/andere ü.png";
+		const dir = HOME + "/Bilder ~ [a] & b+c", file = dir + "/wiki.html", png = "/tmp/td-pic-" + process.pid + ".png", other = "/storage/emulated/0/Pictures/td test/andere ü.png";
 		fs.writeFileSync(png, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAIAAABLMMCEAAAADklEQVR42mNgGAWDEwAAAZQAAZ4k4esAAAAASUVORK5CYII=", "base64"));
 		phone.push(EMPTY, file);
 		phone.push(png, dir + "/neben ü.png");
@@ -202,6 +202,7 @@ const groups = {
 		let wiki = await open(file, "tw5");
 		const load = src => "new Promise(d=>{const i=new Image();i.onload=()=>d(i.width);i.onerror=()=>d(0);i.src=" + JSON.stringify(src) + "})";
 		ok("the wiki runs at its real address", await phone.js(wiki, "location.protocol") === "file:");
+		ok("written as TiddlyWiki writes it, so it finds the way to other files", await phone.js(wiki, "location.pathname") === encodeURI(file), await phone.js(wiki, "location.pathname"));
 		ok("pictures beside it show", await phone.js(wiki, load("neben ü.png")) === 7);
 		ok("the app's private files are out of reach", await phone.js(wiki, load("file:///data/data/" + APP + "/files/state.json")) === 0 && await phone.js(wiki, "fetch('file:///data/data/" + APP + "/files/state.json').then(r=>r.status,()=>0)") !== 200);
 		phone.js(wiki, "window.shown=null;" + load("file://" + encodeURI(other)) + ".then(w=>window.shown=w);1");
@@ -267,7 +268,10 @@ const groups = {
 		await phone.js(wiki, "{const a=document.createElement('a');a.href='http://127.0.0.1:9/';a.target='_blank';a.rel='noopener noreferrer';a.textContent='x';document.body.appendChild(a);a.click();1}");
 		ok("a link opens in the browser", await until(() => !top().includes(APP), 8000), top());
 		const parts = () => +phone.sh("dumpsys activity activities | grep 'Hist.*PartActivity' | grep -vc ' f}'; true").trim();
-		ok("and leaves no empty window behind", await until(() => parts() === 0, 3000), parts());
+		let none = await until(() => parts() === 0, 3000);
+		// When the browser is faster, Android creates the window only as the user comes back, and then it closes itself at once
+		if(!none) { phone.back(); none = await until(() => /WikiActivity/.test(top()) && parts() === 0, 6000); }
+		ok("and leaves no empty window behind", none, parts());
 		phone.start();
 		await live();
 		const behind = async() => (await phone.pages()).filter(p => /backstage\.tiddlydesktop\.internal\/(?:backstage\.html)?$/.test(p.url)).length;
