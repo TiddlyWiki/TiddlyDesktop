@@ -9,7 +9,7 @@ Linux machine.
 1. Very fast.
 2. Full TiddlyWiki5 functionality, with the TiddlyWiki core unmodified.
 3. The landing page is the original one: the `plugins/tiddlydesktop` plugin, unmodified, in a TiddlyWiki5 that
-   the hidden backstage window boots on Node.
+   the hidden backstage window boots on Node. The palette and theme chosen there style it.
 4. Saving works for TW5 single files, TiddlyWiki Classic single files, and folder wikis through the Node server.
 5. Windows, macOS (including older versions) and Linux.
 6. An excellent Android app.
@@ -142,30 +142,56 @@ Traps already found:
 - Classic decodes its URL with `unescape()`, which mangles non-ASCII paths. The host supplies the path.
 - Classic up to 2.6 redeclares its save functions, so the shim sets them again at `DOMContentLoaded`.
 
+## The look
+
+The landing page keeps its original structure. A second plugin, `plugins/quicksilver`, is loaded beside the original one,
+which stays unmodified. It gives the page its look and adds what is new.
+
+- **The palette and the theme of the backstage wiki decide.** All colours come from the palette, also those that some
+  palettes have for the wiki list. Fonts, sizes and a page picture come from the theme. The look itself is only shape
+  and space.
+- **Light or dark** only decides how the browser draws controls and scrollbars. It follows the palette's `color-scheme`,
+  as in TiddlyWiki, not the system.
+- *Settings → Look* offers palette, theme, and the look of earlier versions. A browser without `color-mix()` and `:has()`
+  (before Chrome 111, on phones that get no updates) shows that one by itself.
+
 ## Ideas
 
-Proven in the spike:
+All of them are built. What turned out different from the plan is said here.
 
 1. **Portless wikis.** The unmodified TiddlyWiki server listens on a Unix socket (named pipe on Windows,
    untested) instead of a TCP port. Other machines, browsers and apps have no port to connect to.
 2. **Wikis at home.** Single-file wikis run at their true `file://` URL, so Classic's "am I local?" checks and
    TW5's external attachments are right. This replaces most of the preview's Classic workarounds.
-3. **Compile cache from outside.** Wrapping Node's `vm` before boot gives about 40 ms with no core patch.
-   For folder-wiki servers only: the backstage has not been measured with it. Not built yet.
+3. **Compile cache from outside.** Node's `vm` is wrapped before a folder wiki's server boots, with no core patch. It gives
+   15 to 23 ms, less than the 40 ms expected. One process makes the cache, the servers only read it. Desktop only.
+4. **Ghost frame for wikis.** A picture stands in while a wiki starts. It is taken a moment after the start, not when the
+   wiki closes, because that is what the next start looks like. Never of encrypted wikis, and a wiki that gets a
+   password loses its picture. Needs Android 8 there.
+5. **Save guard** (`brain/guard.js`, `merge.js`). A copy of the file as it was loaded is kept while a wiki is open. If something
+   else has changed the file, saving merges the two tiddler by tiddler, and asks only about those changed on
+   both sides. If they can not be compared (encrypted, or another form), nothing is overwritten without asking. A wiki
+   the user comes back to offers to load what has changed. Not for folder wikis: their server owns the files.
+6. **Time machine** (`brain/history.js`). Each saved version is stored as the pieces that were new in it: 2.2 MB for a first
+   version of 10 MB, then only the changes. Older versions are thinned out. One tiddler or the whole wiki can go back.
+   The plain copies in the backup folder are made as before.
+7. **Search everywhere** (`brain/search.js`). The search field also looks through the tiddlers of all wikis in the list, open or
+   not, in a thread of its own. 80 MB in 8 wikis: 0.5 s the first time, 20 to 40 ms after that.
+8. **Quick capture.** A key, the tray, or `--note` opens a small window. On Android: the share menu, a widget, and the menu of the
+   app's icon. Notes wait in the inbox of the landing page and leave it once the wiki they went to is saved.
+   Wayland desktops such as Hyprland give programs no keys of their own, hence `--note` and `--search`.
+9. **Hibernation.** After 30 minutes without use, a saved wiki's process ends and its picture stays. That frees about
+   270 MB for a small wiki; it is back in about 0.4 s, at the same place. Never with unsaved changes, an open editor, sound, or a
+   password. Android does this by itself.
+10. **Golden wikis.** `.github/workflows/golden-wikis.yml` runs all tests on Linux, Windows, macOS and an Android emulator.
+    It has not run yet.
 
-To build and measure:
+Traps found on the way:
 
-4. **Ghost frame for wikis.** Built for the wiki list. For wikis: save a picture when one closes and show
-   it the moment it is reopened, while the live wiki boots behind it. Never for encrypted wikis.
-5. **Save guard.** Remember the file's hash when it is opened. If Dropbox or Syncthing changed it
-   meanwhile, offer a tiddler-by-tiddler merge instead of overwriting.
-6. **Time machine.** Deduplicated backups, a timeline, and restoring one tiddler from any version.
-7. **Search everywhere.** One hotkey searches the tiddlers of all known wikis, open or not.
-8. **Quick capture.** A global hotkey on desktop, and the share sheet and widget on Android, feeding the
-   same inbox.
-9. **Hibernation.** Idle, saved wikis release their memory and leave a ghost frame.
-10. **Golden wikis.** The save spike becomes a CI gate: many Classic and TW5 versions are opened, edited,
-    saved, reopened and compared on every platform. No release if one fails.
+- A wiki has to be asked about unsaved changes *before* its file is compared. The other way round, a save between the
+  two questions looks like a change from outside.
+- On Android all pages share one thread. A message box in a wiki also stops the page that asks which version to keep.
+- TiddlyWiki turns `--` into a dash, in stylesheets too when they contain wikitext with its usual rules.
 
 ## Android
 
@@ -192,6 +218,8 @@ landing page is the original plugin, booted by the backstage wiki, exactly as on
   embeds, the app fetches the player's page itself and adds the `Referer` YouTube asks for.
 - **Android ends things.** Node may go, the pages may go, or the whole app. Each comes back by itself. What was not saved
   is lost, as in a browser: an open idea is to keep drafts of unsaved changes.
+- **Notes** are written to a file of their own first, because the backstage may not be running, and are deleted once they
+  are in the backstage wiki and on the disk.
 - **Packed plugins.** TiddlyWiki is thousands of small files, slow to unpack on a phone. The build gives every plugin the
   one-file form that TiddlyWiki's own loader accepts, and loads each both ways to make sure they are the same.
 
@@ -202,7 +230,6 @@ has taken over after 1.7 to 2.4 s. The first start, which unpacks, takes 2 to 3 
 
 1. Desktop skeleton: the original landing page and backstage, the three wiki types, the save engine, golden-wiki tests. **Done, on Linux.**
 2. Android on the same brain. **Done, on emulators with Android 10 and 16.** To do: real phones, 32-bit ARM.
-3. Windows and macOS builds, including the legacy Mac build.
-4. Ghost frame, save guard, time machine.
-5. Search, quick capture, hibernation.
-6. Port from the preview what is still wanted: translations, plugin chooser, collaboration.
+3. Ghost frame, save guard, time machine, search, quick capture, hibernation. **Done.**
+4. Windows and macOS builds, including the legacy Mac build.
+5. Port from the preview what is still wanted: translations, plugin chooser, collaboration.
