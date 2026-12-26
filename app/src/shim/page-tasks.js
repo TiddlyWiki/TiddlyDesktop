@@ -215,9 +215,43 @@ module.exports = {
 		return title && !/^Draft (?:\d+ )?of '/.test(title) ? title : null;
 	},
 
-	// The tiddlers that are open
-	titles() {
-		const titles = [];
+	// The text with the cursor, also within the frame that TiddlyWiki 5 has for its editor. Not where one searches: TiddlyWiki starts there.
+	field() {
+		let at = document.activeElement;
+		while(at && at.tagName === "IFRAME" && at.contentDocument) { at = at.contentDocument.activeElement; }
+		const text = at && (at.tagName === "TEXTAREA" || (at.tagName === "INPUT" && at.type === "text" && !at.classList.contains("searchField")));
+		return at && (text ? !at.readOnly && !at.disabled : at.isContentEditable) ? at : null;
+	},
+	// Where a link would go: what is selected there, if that can be its text, and how links are written there
+	writing() {
+		const at = this.field(), {$tw, store, story} = window, frame = $tw && $tw.wiki && at && document.activeElement.closest("[data-tiddler-title]"), tiddler = frame && $tw.wiki.getTiddler(frame.getAttribute("data-tiddler-title"));
+		const how = tiddler && /markdown/.test(tiddler.fields.type) ? "markdown" : !$tw && store && story ? "classic" : "tw5";
+		if(!at) { return {field: false, how, selected: "", start: 0, end: 0}; }
+		const inText = typeof at.selectionStart === "number", all = inText ? at.value.slice(at.selectionStart, at.selectionEnd) : String(at.ownerDocument.getSelection()), short = all.trim();
+		if(!short || short.length > 200 || /\n/.test(short)) { return {field: true, how, selected: "", start: at.selectionEnd || 0, end: at.selectionEnd || 0}; }
+		const start = inText ? at.selectionStart + all.indexOf(short) : 0;
+		return {field: true, how, selected: short, start, end: start + short.length};
+	},
+	focused: () => document.hasFocus(),
+	// Write the link there, as if it had been typed. It takes the place of what is its text now, and of nothing else.
+	// Some editors, such as CodeMirror, notice that only while the page has the focus.
+	type(link, {selected, start, end}) {
+		const at = this.field();
+		if(!at) { return false; }
+		if(typeof at.selectionStart === "number") {
+			if(at.value.slice(start, end) === selected) { at.setSelectionRange(start, end); } else { at.setSelectionRange(at.selectionEnd, at.selectionEnd); }
+		} else if(!selected) { at.ownerDocument.getSelection().collapseToEnd(); }
+		return at.ownerDocument.execCommand("insertText", false, link);
+	},
+
+	// The tiddlers that are open, or all that have these words in their title, the best first
+	titles(query = "") {
+		const titles = [], words = query.toLowerCase().split(/\s+/).filter(Boolean), {$tw, store} = window;
+		if(words.length) {
+			if($tw && $tw.wiki) { titles.push(...$tw.wiki.getTiddlers().filter(t => !$tw.wiki.getTiddler(t).fields["draft.of"])); } else if(store && store.forEachTiddler) { store.forEachTiddler(title => titles.push(title)); }
+			const rank = t => t === query.trim().toLowerCase() ? 0 : t.startsWith(words[0]) ? 1 : 2;
+			return titles.map(t => [t, t.toLowerCase()]).filter(([, low]) => words.every(w => low.includes(w))).sort(([, a], [, b]) => rank(a) - rank(b) || a.length - b.length).slice(0, 100).map(([t]) => t);
+		}
 		if(window.$tw && window.$tw.wiki) { return window.$tw.wiki.getTiddlerList("$:/StoryList").filter(t => !((window.$tw.wiki.getTiddler(t) || {fields: {}}).fields["draft.of"])); }
 		if(window.story && window.story.forEachTiddler) { window.story.forEachTiddler(title => titles.push(title)); }
 		return titles;

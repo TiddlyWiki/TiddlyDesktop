@@ -23,6 +23,7 @@ It installs beside the preview app and beside the old one: its id is `com.tiddly
 | `…/Page.kt` | A web view, what it may load, and the bridge between its page and the app |
 | `…/Activities.kt`, `Screen.kt` | The wiki list, one screen per wiki, Settings, Help and Backstage |
 | `…/Panel.kt` | What a pull at the top of a wiki brings: finding text, its size, links |
+| `…/Picker.kt` | A list with a search field: tiddlers to link to. Also the entry in the menu for a selected text |
 | `…/Brain.kt`, `Http.kt` | Starts Node and talks to it over a socket in the app's private folder |
 | `…/Paths.kt`, `Chooser.kt`, `Downloads.kt` | Android's file pickers, real paths for picked files (`File.path`), exports |
 | `…/Notes.kt`, `Pictures.kt` | Notes from the share menu and the widget, and the picture a wiki shows while it starts |
@@ -35,7 +36,7 @@ It installs beside the preview app and beside the old one: its id is `com.tiddly
 
 `node test/run.js <device> [group…]` clears the app's data and works in `Documents/TiddlyDesktop test`, which it
 empties. Groups: `list`, `old`, `current`, `classic`, `folder`, `choose`, `attachments`, `system`, `quick`, `guard`,
-`history`, `find`, `unsaved`, `view`, `renew`, `links`, `look`, `picture`, `crash`, `folders`, and `video`, which needs the internet. It expects a debug build and a phone set to English.
+`history`, `find`, `unsaved`, `view`, `renew`, `links`, `pick`, `writing`, `look`, `picture`, `crash`, `folders`, and `video`, which needs the internet. It expects a debug build and a phone set to English.
 
 The Android 10 emulator image without Google Play carries WebView 74, which can not draw text properly there, not
 even in its own test browser, and sometimes ends the app over it. This helps on such an image:

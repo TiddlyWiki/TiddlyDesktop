@@ -39,7 +39,7 @@ async function drafts() {
 }
 
 function links() {
-	const {linkTo, written} = require("../src/brain/address"), {find, split, target, inText} = require("../src/brain/links"), {links} = require("../src/brain/search");
+	const {linkTo, written, compose} = require("../src/brain/address"), {find, addressOf, split, target, inText} = require("../src/brain/links"), {links} = require("../src/brain/search");
 	assert.equal(linkTo("/a/My cook book.html", "Pan [cakes] | 100% (süß)"), "tiddlydesktop:My%20cook%20book.html#Pan%20%5Bcakes%5D%20%7C%20100%25%20%28süß%29");
 	assert.deepEqual(split(linkTo("/a/My cook book.html", "Pan [cakes] | 100% (süß)")), {name: "My cook book.html", title: "Pan [cakes] | 100% (süß)"});
 	assert.equal(split("file:///a/B.html#One%20two:[tag[x]]").title, "One two");
@@ -47,6 +47,19 @@ function links() {
 	assert.equal(split("tiddlydesktop:B.html#a:b").title, "a:b");
 	assert.equal(written("C:\\x\\Book.html", "A|b", false), "[ext[A b|tiddlydesktop:Book.html#A%7Cb]]");
 	assert.equal(written("/x/Folder/", "", true), "[[Folder|tiddlydesktop:Folder]]");
+	assert.equal(compose("tiddlydesktop:B.html#A%20%28b%29", "A [b]", "markdown"), "[A \\[b\\]](tiddlydesktop:B.html#A%20%28b%29)");
+	// A link leads to the wiki that was meant, whatever others there are of that name
+	const W = [{path: path.resolve("/w/Notes.html"), url: "1"}, {path: path.resolve("/w/deep (x)/[a]/Notes.html"), url: "2"}, {path: path.resolve("/w/deep (x)/Book.html"), url: "3"}, {path: path.resolve("/w/Folder"), url: "4"}];
+	for(const from of W) {
+		for(const to of W.filter(w => w !== from)) {
+			for(const title of ["Plain", "a: b #c", "$:/config: x", ""]) {
+				const address = addressOf(to, title, from.path, W), got = find(address, from.path, W);
+				assert.ok(got && got.wiki === to && got.title === title, address + " in " + from.path + " leads to " + JSON.stringify(got));
+				assert.ok(!/[\s|[\]()]/.test(address), address);
+			}
+		}
+	}
+	assert.equal(addressOf(W[2], "Pie", W[0].path, W), "tiddlydesktop:Book.html#Pie");
 	const at = (...p) => path.join(dir, "links", ...p), wikis = [at("far", "Book.html"), at("near", "Book.html"), at("near", "Notes.html"), at("Folder")].map(p => ({path: p, url: "wikifile://" + p}));
 	assert.equal(find("tiddlydesktop:book.HTML#A", at("near", "Notes.html"), wikis).wiki, wikis[1], "the one that is closer");
 	assert.equal(find("tiddlydesktop://Folder", at("near", "Notes.html"), wikis).wiki, wikis[3]);

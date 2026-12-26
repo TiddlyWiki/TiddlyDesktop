@@ -24,6 +24,6 @@ page-title: Links of <$text text={{$:/temp/Quicksilver/links!!wiki-title}}/>
 <<links in "Linked from other wikis" "No other wiki in the list has a link to this one.">>
 <<links out "Links to other wikis" "This wiki has no links to others in the list.">>
 </$list>
-<p class="tc-muted">To make a link,<$text text=" "/><$list filter="[{$:/temp/Quicksilver/platform}match[phone]]" variable="ignore" emptyMessage="right-click a tiddler, choose “Copy link”,">pull a wiki down at its top, tap “Copy link”,</$list><$text text=" "/>and paste it into a tiddler of another wiki. It goes by the name of the wiki, so it still works when both have been moved, or are on another computer or a phone.</p>
+<p class="tc-muted">To make a link,<$text text=" "/><$list filter="[{$:/temp/Quicksilver/platform}match[phone]]" variable="ignore" emptyMessage="right-click the text you are writing and choose “Link to a tiddler in another wiki”. Or right-click a tiddler, choose “Copy link”,">hold your finger on the text you are writing and tap “Link to other wiki”. Or pull a wiki down at its top, tap “Copy link”,</$list><$text text=" "/>and paste it into a tiddler of another wiki. A link goes by the name of the wiki, so it still works when both have been moved, or are on another computer or a phone.</p>
 </div>
 </$let>

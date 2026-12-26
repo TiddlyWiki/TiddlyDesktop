@@ -105,15 +105,16 @@ class Phone {
 		this.clearWay();
 		return this.dump();
 	}
-	dump() {
+	// windows: also those that lie above the one in use, such as the menu for a selected text. Android 10 can not tell about these.
+	dump(windows) {
 		const clean = text => text.replace(/&#(\d+);/g, (x, n) => String.fromCodePoint(n)).replace(/&quot;/g, "\"").replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 		for(let i = 0; i < 4; i++) {
 			try {
-				const xml = this.sh("uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; cat /data/local/tmp/ui.xml");
+				const xml = this.sh("uiautomator dump " + (windows ? "--windows " : "") + "/data/local/tmp/ui.xml >/dev/null 2>&1; cat /data/local/tmp/ui.xml");
 				return [...xml.matchAll(/<node [^>]*>/g)].map(m => {
 					const get = name => { const found = new RegExp(" " + name + "=(?:\"([^\"]*)\"|'([^']*)')").exec(m[0]) || []; return clean(found[1] || found[2] || ""); },
 						b = get("bounds").match(/\d+/g) || [0, 0, 0, 0];
-					return {text: get("text") || get("content-desc"), name: get("content-desc"), id: get("resource-id"), kind: get("class"), pkg: get("package"), x: (+b[0] + +b[2]) >> 1, y: (+b[1] + +b[3]) >> 1};
+					return {text: get("text") || get("content-desc"), name: get("content-desc"), id: get("resource-id"), kind: get("class"), pkg: get("package"), left: +b[0], top: +b[1], x: (+b[0] + +b[2]) >> 1, y: (+b[1] + +b[3]) >> 1};
 				});
 			} catch(e) { /* the screen was moving */ }
 		}
@@ -129,6 +130,21 @@ class Phone {
 		if(!item) { throw new Error("Not on the screen: " + match + "\n" + this.screen().map(i => i.text).filter(Boolean).join(" | ").slice(0, 900)); }
 		this.tapAt(item.x, item.y);
 		return item;
+	}
+	// Taps the last thing in the menu that Android shows for a selected text
+	async tapInMenu(match) {
+		if(+this.sh("getprop ro.build.version.sdk") < 30) {
+			const [l, t, r, b] = await until(() => [...this.sh("dumpsys window windows").matchAll(/PopupWindow[^]*? mFrame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]/g)].map(m => m.slice(1).map(Number)).find(f => f[2] - f[0] > 400), 6000) || [];
+			if(!r) { return false; }
+			this.tapAt(r - (r - l) * .13, (t + b) / 2);
+			return true;
+		}
+		const find = what => this.dump(true).find(i => what.test(i.text)), first = await until(() => find(match) || find(/^More options$/), 6000);
+		if(!first) { return false; }
+		if(!match.test(first.text)) { this.tapAt(first.x, first.y); }
+		const item = match.test(first.text) ? first : await until(() => find(match), 4000);
+		if(item) { this.tapAt(item.x, item.y); }
+		return !!item;
 	}
 	back() {
 		this.clearWay();

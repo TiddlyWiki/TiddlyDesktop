@@ -27,10 +27,11 @@ const format = (kind, pathname) => (kind === "folder" ? "wikifolder://" : "wikif
 A link to a tiddler in another wiki, see links.js. Encoded is only what would end it in the text of a tiddler, or mean something else in
 an address: it should stay readable.
 */
-const encode = s => s.replace(/[%\s#?|[\]<>"'`{}\\^()]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0"));
+const code = c => "%" + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0"), encode = s => s.replace(/[%\s#?|[\]<>"'`{}\\^()]/g, code);
 const nameOf = target => target.replace(/[\\/]+$/, "").split(/[\\/]/).pop();
 const linkTo = (target, title) => "tiddlydesktop:" + encode(nameOf(target)) + (title ? "#" + encode(title) : "");
-// How TiddlyWiki 5 and Classic write it
-const written = (target, title, classic) => (classic ? "[[" : "[ext[") + (title || nameOf(target)).replace(/[|\]]/g, " ") + "|" + linkTo(target, title) + "]]";
+// How TiddlyWiki 5, Classic and Markdown write a link. how: "tw5", "classic" or "markdown"
+const compose = (address, text, how) => how === "markdown" ? "[" + text.replace(/[[\]\\]/g, "\\$&") + "](" + address + ")" : (how === "classic" ? "[[" : "[ext[") + text.replace(/[|\]]/g, " ") + "|" + address + "]]";
+const written = (target, title, classic) => compose(linkTo(target, title), title || nameOf(target), classic ? "classic" : "tw5");
 
-module.exports = {parse, format, nameOf, linkTo, written};
+module.exports = {parse, format, nameOf, code, encode, linkTo, compose, written};

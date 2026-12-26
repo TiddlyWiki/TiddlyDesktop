@@ -11,10 +11,18 @@ input{flex:1;min-width:0;height:32px;padding:0 8px;border:0;border-radius:7px;ou
 button{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:7px;background:none;color:inherit;font:inherit}
 button:hover{background:var(--hover)}button:disabled{opacity:.35;background:none}button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body>#link{height:auto;padding:0}.link #link{display:block}#link>div{display:flex;align-items:center;gap:2px;height:44px;padding:0 6px}
+#hits{max-height:336px;margin:0;padding:5px;border-top:1px solid var(--line);overflow-y:auto;list-style:none}#hits:empty{display:none}
+#hits li{display:grid;grid-template-columns:1fr auto;gap:1px 12px;padding:6px 9px;border-radius:7px;cursor:default}
+#hits li>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hits li[aria-selected=true]{background:var(--hover);box-shadow:inset 0 0 0 1px var(--line)}
+#hits b{font-weight:600}#hits i{max-width:200px;color:var(--muted);font-size:13px;font-style:normal}#hits small{grid-column:1/-1;color:var(--muted);font-size:13px}
+mark{background:none;color:var(--ink);font-weight:600}#say{margin:0;padding:9px 14px 11px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}#say:empty{display:none}
 #percent{flex:1;text-align:center;font-variant-numeric:tabular-nums}#reset{width:auto;padding:0 10px}
 </style></head>
 <body>
 <div id="find" role="search"><input id="text" placeholder="Find in page" aria-label="Find in page" spellcheck="false"><span id="count" role="status"></span>
 <button id="previous" title="Previous (Shift+Enter)" disabled><svg viewBox="0 0 16 16"><path d="M3.5 10 8 5.5l4.500 4.500"/></svg></button><button id="next" title="Next (Enter)" disabled><svg viewBox="0 0 16 16"><path d="M3.500 6 8 10.500 12.500 6"/></svg></button><button id="close" title="Close (Esc)"><svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div>
 <div id="size"><button id="smaller" title="Smaller"><svg viewBox="0 0 16 16"><path d="M3.500 8h9"/></svg></button><span id="percent" role="status"></span><button id="larger" title="Larger"><svg viewBox="0 0 16 16"><path d="M3.500 8h9M8 3.500v9"/></svg></button><button id="reset">Reset</button></div>
+<div id="link" role="search"><div><input id="query" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" placeholder="Link to a tiddler in another wiki" aria-label="Link to a tiddler in another wiki" spellcheck="false">
+<button id="leave" title="Close (Esc)"><svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div><ul id="hits" role="listbox" aria-label="Tiddlers"></ul><p id="say" role="status"></p></div>
 </body></html>

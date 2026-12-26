@@ -5,7 +5,7 @@ The wiki is named by its file or folder, not by where that is. So a link still w
 computer or a phone. A plain link to the file, Cookbook.html#Pancakes, is understood as well.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {parse, nameOf} = require("./address"), {inspect} = require("./files"), {fileURLToPath} = require("url");
+const fs = require("fs"), path = require("path"), {parse, nameOf, code, encode, linkTo} = require("./address"), {inspect} = require("./files"), {fileURLToPath, pathToFileURL} = require("url");
 const SCHEME = /^tiddlydesktop:(?:\/\/)?/i, isFolder = p => { try { return fs.statSync(p).isDirectory(); } catch(e) { return false; } };
 const decode = s => { try { return decodeURIComponent(s); } catch(e) { return s; } };
 
@@ -37,6 +37,15 @@ function find(url, from, wikis) {
 	return found && {wiki: found, title};
 }
 
+/*
+The address of a tiddler for a link in the wiki at the path `from`: with the name of its wiki, or with the whole path if that name would
+lead to another wiki, one that is closer.
+*/
+function addressOf(wiki, title, from, wikis) {
+	const address = linkTo(wiki.path, title), found = find(address, from, wikis);
+	return found && found.wiki.path === wiki.path ? address : pathToFileURL(wiki.path).href.replace(/[\s|[\]()'^]/g, code) + (title ? "#" + encode(title).replace(/:/g, code) : "");
+}
+
 // For the wiki list: {url, title}, or {url: null, name, title}. A wiki that lies beside the one with the link need not be in the list.
 function target(link, from, urls) {
 	const at = url => { const a = parse(url, isFolder); return a && a.pathname ? {path: path.resolve(a.pathname), url} : null; }, source = at(from), found = source && find(link, source.path, urls.map(at).filter(Boolean));
@@ -52,4 +61,4 @@ function target(link, from, urls) {
 const ANY = /tiddlydesktop:[^\s|\]<>"'`)]+|(?:file:\/\/)?[^\s|[\]<>"'`(){}=]+\.(?:html?|hta)#[^\s|\]<>"'`)]+/gi;
 const inText = text => /tiddlydesktop:|\.(?:html?|hta)#/i.test(text) ? [...new Set(text.match(ANY) || [])] : [];
 
-module.exports = {split, find, target, inText};
+module.exports = {split, find, addressOf, target, inText};

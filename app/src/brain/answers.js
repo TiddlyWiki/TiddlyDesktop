@@ -3,7 +3,7 @@ What the backstage wiki can ask that has nothing to do with windows. The same on
 Wikis are named by their address in the wiki list.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {parse} = require("./address"), {ask, historyOf} = require("./helper"), {target} = require("./links"), {versionOf} = require("./files"), {written} = require("./address");
+const fs = require("fs"), path = require("path"), {parse} = require("./address"), {ask, historyOf} = require("./helper"), {target, addressOf} = require("./links"), {versionOf} = require("./files"), {written, compose, nameOf} = require("./address");
 const isFolder = p => { try { return fs.statSync(p).isDirectory(); } catch(e) { return false; } };
 const wikiAt = url => { const a = parse(url, isFolder); return a && a.pathname ? {path: path.resolve(a.pathname), kind: a.type, url} : null; };
 
@@ -17,6 +17,17 @@ module.exports = data => {
 		links: urls => ask("links", {wikis: urls.map(wikiAt).filter(Boolean)}),
 		"link-target": (link, from, urls) => target(link, from, urls),
 		"link-text": (url, title) => { const {path} = wikiAt(url); return written(path, title, (versionOf(path) || {}).kind === "classic"); },
+		/*
+		Tiddlers in other wikis than the one at `from`, to link to from there. `whole` are the wikis that are meant themselves, `writing`
+		is what page-tasks.js says about the place for the link. `link` is what to write there.
+		*/
+		"link-search": async(query, urls, whole, from, {how, selected}) => {
+			const here = (wikiAt(from) || {path: ""}).path, all = urls.map(wikiAt).filter(Boolean), others = all.filter(w => w.path !== here), named = q => ({path: p}) => nameOf(p).toLowerCase() === q || nameOf(p).toLowerCase().replace(/\.[^.]*$/, "") === q;
+			const {hits} = await ask("search", {query, wikis: others, limit: 20}), wikis = others.filter(w => whole.includes(w.url)), exact = wikis.filter(named(query.trim().toLowerCase()));
+			const row = hit => { const {path} = all.find(w => w.url === hit.url); return Object.assign({file: nameOf(path), link: compose(addressOf({path}, hit.title, here, all), selected || hit.title || nameOf(path), how)}, hit); };
+			// The wiki itself comes first only if that is what somebody has written
+			return [...exact.map(w => ({url: w.url, title: ""})), ...hits, ...wikis.filter(w => !exact.includes(w)).map(w => ({url: w.url, title: ""}))].map(row);
+		},
 		"history-list": url => ask("list", {folder: folder(url)}),
 		"history-tiddler": (url, n, title) => ask("tiddler", {folder: folder(url), n, title}),
 		"history-text": (url, n) => ask("text", {folder: folder(url), n}),

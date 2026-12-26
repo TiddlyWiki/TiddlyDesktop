@@ -238,6 +238,10 @@ All of these are on the desktop and on Android.
 6. **Links between wikis** (`brain/links.js`). `tiddlydesktop:<file name>#<tiddler>` opens that tiddler in the wiki of this name: the one
    beside the wiki with the link, or else one in the list. So links survive a move of the whole folder and mean the
    same on a phone. *Links* in the list shows which wikis link to one. `file:` links with a tiddler work as well.
+   **Making one while writing:** Ctrl+K, or a right click on the text, looks for a tiddler in all other wikis and writes the link at
+   the cursor, the way TiddlyWiki 5, Classic or Markdown need it. What was selected becomes its text. If two wikis have the same file
+   name, it gets the whole address. On Android the menu for a text that is held down has it, and the panel while somebody writes.
+   **Copying one:** a right click on a tiddler. On Android from the panel, which can search all tiddlers of the wiki.
 
 **The panel on Android** has no button of its own, because a wiki should have the whole screen. It comes when a wiki is pulled down at
 its top, or with Ctrl+F on a keyboard. A message says so once.
@@ -252,6 +256,11 @@ Traps found on the way:
   that. A tiddler "Filter error" opens instead. So the program puts a tiddler into the story itself.
 - On Android a page that is given the focus lets TiddlyWiki's search field call the keyboard, and the next step back only closes that.
 - Android may take seconds to end a closed screen. A wiki counts as closed when its page has been left, not when the screen is gone.
+- CodeMirror takes no text while the page does not have the focus, so the focus goes back to the page before the link is written.
+- TiddlyWiki starts with the cursor in its search field. That does not mean that somebody is writing.
+- A link without a `target` makes Chromium ask the wiki whether it may go before anybody can say that it stays, and the user is asked
+  about changes that are not saved. So such links get the target that TiddlyWiki gives its own.
+- On Android the menu for a selected text ends the selection when it closes. Where it was is kept, and checked before it is replaced.
 - On Android a link that opens a new window is first asked about in that window, not in the wiki with the link.
 
 ## Android

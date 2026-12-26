@@ -256,6 +256,30 @@ function openLink(url, record) {
 		.then(r => { if(r.response === 1 && !file && !/^(?:javascript|data|file|http-wiki):/i.test(url)) { os.openExternal(url); } });
 }
 
+/*
+A link that somebody is writing, see view.js: where it goes, what it may lead to, and the link itself. The backstage wiki knows which
+wikis there are, and what they are called.
+*/
+const looking = new Map(); // number of a question -> who waits for the answer
+let looked = 0;
+const linking = {
+	writing: contents => care.inPage({win: {webContents: contents}}, "writing").catch(() => ({field: false, how: "tw5", selected: "", start: 0, end: 0})),
+	search: (query, from, writing) => new Promise(done => {
+		const n = ++looked;
+		looking.set(n, done);
+		startBackstage();
+		tell("link-search", {n, query, from, writing});
+	}),
+	async type(contents, link, writing) {
+		const page = {win: {webContents: contents}};
+		contents.focus();
+		try {
+			for(const end = Date.now() + 1000; !await care.inPage(page, "focused") && Date.now() < end;) { await new Promise(done => setTimeout(done, 20)); }
+			return await care.inPage(page, "type", link, writing);
+		} catch(e) { return false; }
+	}
+};
+
 // Open a wiki, and a tiddler in it
 async function openAt(file, title) {
 	const record = openWiki(file);
@@ -283,6 +307,7 @@ async function contextMenu(contents, p, record) {
 	if(p.isEditable || p.selectionText) { items.push({role: "copy"}); }
 	if(p.isEditable) { items.push({role: "paste"}, {role: "pasteAndMatchStyle"}); }
 	items.push({role: "selectAll"});
+	if(p.isEditable) { items.push({type: "separator"}); add("Link to a tiddler in another wiki…", () => view.link(BrowserWindow.fromWebContents(contents))); }
 	if(title) {
 		const name = title.length > 40 ? title.slice(0, 40) + "…" : title;
 		items.push({type: "separator"});
@@ -458,6 +483,11 @@ const actions = {
 		const [file] = await choose(/\.(?:html?|hta)$/i.test(name) ? {properties: ["openFile"], filters: HTML} : {properties: ["openDirectory"]});
 		if(file) { openAt(file, title); }
 	},
+	"link-found"({n, hits}) {
+		const done = looking.get(n);
+		looking.delete(n);
+		if(done) { done(hits); }
+	},
 	// These two are for the phone
 	"quicksilver-ready"() {}, searching() {},
 	hide: name => { if(family.has(name)) { hide(name); } },
@@ -602,6 +632,7 @@ function menu() {
 		]},
 		{label: "Edit", submenu: [
 			{role: "undo"}, {role: "redo"}, {type: "separator"}, {role: "cut"}, {role: "copy"}, {role: "paste"}, {role: "pasteAndMatchStyle"}, {role: "delete"}, {role: "selectAll"}, {type: "separator"},
+			{label: "Link to a Tiddler in Another Wiki…", accelerator: "CmdOrCtrl+K", click: focused(win => view.link(win))}, {type: "separator"},
 			find("Find…", 0, "CmdOrCtrl+F"), find("Find Next", 1, mac ? "Cmd+G" : "F3"), find("Find Previous", -1, mac ? "Shift+Cmd+G" : "Shift+F3")
 		]},
 		{label: "View", submenu: [
@@ -680,7 +711,7 @@ function start(options) {
 	const data = app.getPath("userData");
 	answers = require("./brain/answers")(data);
 	care = require("./care")({state, data, tell, byContents});
-	view = createView(state);
+	view = createView(state, linking);
 	listen();
 	menu();
 	introduce(session.defaultSession);

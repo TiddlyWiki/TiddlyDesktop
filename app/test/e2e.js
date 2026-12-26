@@ -1166,8 +1166,136 @@ async function links() {
 	for(const w of [n, b, c]) { await close(w); }
 }
 
+// A link to a tiddler in another wiki, from the text that somebody is writing
+async function writing() {
+	await until(() => shell.ready);
+	const place = path.join(WORK, "Writing"), notes = path.join(place, "Notes.html"), book = path.join(place, "Cook book.html"), twin = path.join(place, "other", "Notes.html"), old = path.join(place, "Classic.html"), dir = path.join(place, "Folder");
+	const make = (file, tiddlers) => { const w = read(fs.readFileSync(EMPTY, "utf8")), all = new Map(w.tiddlers); for(const [t, text] of Object.entries(tiddlers)) { all.set(t, Object.assign({title: t}, typeof text === "string" ? {text} : text)); } fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file, w.build(all)); };
+	make(notes, {Today: "We ate well.", Mark: {text: "Read ", type: "text/x-markdown"}, "Apple of my own": "here"});
+	make(book, {"Apple pie [old]": "Peel them", "Apple: crumble": "Butter", Pancakes: "with apple sauce"});
+	make(twin, {"A: twin": "of the same name"});
+	fs.copyFileSync(path.join(FIX, "classic-2.10.2.html"), old);
+	fs.mkdirSync(path.join(dir, "tiddlers"), {recursive: true});
+	fs.writeFileSync(path.join(dir, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
+	fs.writeFileSync(path.join(dir, "tiddlers", "Quince.tid"), "title: Quince jam\n\nSugar");
+	for(const file of [book, twin, dir]) { await close(await open(file)); }
+
+	const n = await open(notes), c = await open(old), item = Menu.getApplicationMenu().items.find(i => i.label === "Edit").submenu.items.find(i => i.label.startsWith("Link to a Tiddler"));
+	const bar = r => shell.view.bars.get(r.win), inBar = (r, code) => askPage(bar(r).view.webContents, code);
+	const start = async r => { r.win.moveTop(); item.click(item, r.win); await until(() => inBar(r, "document.body.className === 'link' && document.activeElement.id === 'query'")); };
+	const type = (r, text) => inBar(r, "Object.assign(document.getElementById('query'), {value: " + JSON.stringify(text) + "}).dispatchEvent(new Event('input')); 1");
+	const rows = r => inBar(r, "[...document.querySelectorAll('#hits li')].map(li => li.querySelector('b').textContent).join('~')"), key = (r, name) => inBar(r, "document.getElementById('query').dispatchEvent(new KeyboardEvent('keydown', {key: '" + name + "', bubbles: true, cancelable: true})); 1");
+	const edit = async(title, from, to) => {
+		await js(n, "$tw.wiki.addTiddler({title: '$:/StoryList', list: [" + JSON.stringify(title) + "]}); 1");
+		await until(() => js(n, "document.querySelectorAll('.tc-title').length === 1"));
+		await js(n, "[...document.querySelectorAll('.tc-tiddler-controls button')].find(b => /edit/i.test(b.getAttribute('aria-label'))).click(); 1");
+		return until(() => js(n, "(f => { const t = f.contentDocument.querySelector('textarea'); f.contentWindow.focus(); t.focus(); t.setSelectionRange(" + from + ", " + to + "); return document.activeElement === f; })(document.querySelector('.tc-tiddler-edit-frame iframe'))"));
+	};
+	const text = () => js(n, "document.querySelector('.tc-tiddler-edit-frame iframe').contentDocument.querySelector('textarea').value"), gone = r => until(() => !bar(r), 4000);
+
+	ok("there are keys for it", item.accelerator === "CmdOrCtrl+K");
+	await edit("Today", 6, 7);
+	await start(n);
+	await type(n, "apple");
+	const all = await until(() => rows(n));
+	ok("tiddlers of the other wikis are found, best first, and none of this one", all === "Apple: crumble~Apple pie [old]~Pancakes" || all === "Apple pie [old]~Apple: crumble~Pancakes", all);
+	await type(n, "apple pie");
+	await key(n, "Enter");
+	ok("Enter takes the first, even before it is shown", await gone(n));
+	ok("the link is where the cursor was, and the space that was selected has stayed", await until(async() => await text() === "We ate [ext[Apple pie [old |tiddlydesktop:Cook%20book.html#Apple%20pie%20%5Bold%5D]]well."), await text());
+	ok("and TiddlyWiki has noticed", await until(() => js(n, "$tw.wiki.getTiddlerText(\"Draft of 'Today'\").includes('tiddlydesktop:Cook')")));
+	await js(n, "document.querySelector('.tc-tiddler-edit-frame iframe').contentDocument.execCommand('undo'); 1");
+	ok("one step back takes it away", await text() === "We ate well.", await text());
+
+	// The words that are selected become the text of the link
+	await js(n, "document.querySelector('.tc-tiddler-edit-frame iframe').contentDocument.querySelector('textarea').setSelectionRange(3, 7); 1");
+	await start(n);
+	ok("what is selected is looked for", await inBar(n, "document.getElementById('query').value") === "ate");
+	await type(n, "quince");
+	ok("in folder wikis, too", await until(async() => await rows(n) === "Quince jam"), await rows(n));
+	await key(n, "ArrowDown");
+	await key(n, "Enter");
+	await gone(n);
+	ok("and becomes the text of the link", await text() === "We [ext[ate|tiddlydesktop:Folder#Quince%20jam]] well.", await text());
+
+	let items = [];
+	Menu.prototype.popup = function() { items = this.items; };
+	const at = await js(n, "(r => ({x: Math.round(r.left + 60), y: Math.round(r.top + 14)}))(document.querySelector('.tc-tiddler-edit-frame iframe').getBoundingClientRect())");
+	n.win.moveTop();
+	for(const what of ["mouseDown", "mouseUp"]) { n.win.webContents.sendInputEvent({type: what, button: "right", clickCount: 1, ...at}); }
+	const entry = await until(() => items.find(i => /^Link to a tiddler/.test(i.label)), 4000);
+	ok("a right click on a text offers it", !!entry, items.map(i => i.label).join());
+	if(entry) {
+		entry.click();
+		ok("and opens it", !!await until(() => inBar(n, "document.body.className === 'link'")));
+		await key(n, "Escape");
+		await gone(n);
+	}
+
+	// A wiki of the same name is closer than the one that is meant: this one itself
+	await js(n, "(t => { t.value = ''; t.dispatchEvent(new Event('input')); })(document.querySelector('.tc-tiddler-edit-frame iframe').contentDocument.querySelector('textarea')); 1");
+	await start(n);
+	await type(n, "twin");
+	await until(async() => await rows(n) === "A: twin");
+	await inBar(n, "(li => { li.click(); li.click(); })(document.querySelector('#hits li')); 1");
+	await gone(n);
+	const far = /^\[ext\[A: twin\|(file:.*#A%3A%20twin)\]\]$/.exec(await text());
+	ok("another wiki of the same name gets its whole address, once for a double click", !!far && far[1].includes("/other/Notes.html"), await text());
+	const before = asked.length;
+	if(far) { await js(n, "Object.assign(document.body.appendChild(document.createElement('a')), {href: " + JSON.stringify(far[1]) + "}).click(); 1"); }
+	const t = await until(() => [...shell.windows.values()].find(r => r.path === twin), 6000);
+	ok("which leads there", !!t && await until(() => js(t, "[...document.querySelectorAll('.tc-title')].some(e => e.textContent.trim() === 'A: twin')"), 12000), t ? await js(t, "document.title + ' ' + document.readyState + ' ' + location.href + ' ' + (window.$tw && $tw.wiki.getTiddlerText('$:/HistoryList')) + ' ' + document.querySelectorAll('.tc-title').length") + " live " + t.isLive : "not open " + asked.concat(opened).join());
+	// A link by hand has no target. The wiki has changes that are not saved, and stays.
+	ok("without a question about the wiki it is in", asked.length === before, JSON.stringify(asked.slice(before)));
+	if(t) { await close(t); }
+
+	await start(n);
+	await type(n, "cook book");
+	ok("a wiki itself can be linked to", await until(async() => /The wiki itself, Cook book\.html/.test(await inBar(n, "document.getElementById('hits').textContent"))));
+	await type(n, "nowhere to be found");
+	ok("nothing found is said", await until(async() => /^No tiddler/.test(await inBar(n, "document.getElementById('say').textContent"))));
+	await key(n, "Enter");
+	const seen = await text();
+	await key(n, "Escape");
+	ok("Escape leaves everything as it is", await gone(n) && await text() === seen);
+
+	await edit("Mark", 5, 5);
+	await start(n);
+	await type(n, "pancakes");
+	await until(() => rows(n));
+	await key(n, "Enter");
+	await gone(n);
+	ok("Markdown gets a link of its own kind", await text() === "Read [Pancakes](tiddlydesktop:Cook%20book.html#Pancakes)", await text());
+
+	await js(n, "$tw.wiki.addTiddler({title: '$:/StoryList', list: ''}); document.querySelector('.tc-sidebar-search input').focus(); 1");
+	ok("the field that TiddlyWiki searches with has the cursor", await until(() => js(n, "document.activeElement.type === 'search'")));
+	electron.clipboard.writeText("");
+	await start(n);
+	ok("which is no place for a link, and it says what will happen", /will be copied/.test(await inBar(n, "document.getElementById('say').textContent")));
+	await type(n, "pancakes");
+	await until(() => rows(n));
+	await key(n, "Enter");
+	ok("and copies the link", await until(async() => await electron.clipboard.readText() === "[ext[Pancakes|tiddlydesktop:Cook%20book.html#Pancakes]]", 4000), await electron.clipboard.readText());
+	await until(() => inBar(n, "/copied/.test(document.getElementById('say').textContent)"));
+	const page = n.win.webContents, focus = page.focus;
+	let taken = 0;
+	page.focus = () => { taken++; };
+	ok("then goes by itself, without coming to the front again", await until(() => !bar(n), 6000) && !taken, taken);
+	page.focus = focus;
+
+	await js(c, "story.displayTiddler(null, 'GettingStarted', DEFAULT_EDIT_TEMPLATE); (t => { t.value = 'See '; t.focus(); t.setSelectionRange(4, 4); })(document.querySelector('.editor textarea')); 1");
+	await start(c);
+	await type(c, "pancakes");
+	await until(() => rows(c));
+	await key(c, "Enter");
+	await gone(c);
+	ok("Classic gets a link of its own kind", await js(c, "document.querySelector('.editor textarea').value") === "See [[Pancakes|tiddlydesktop:Cook%20book.html#Pancakes]]", await js(c, "document.querySelector('.editor textarea').value"));
+	answers.close = 1;
+	for(const r of [n, c]) { await close(r); }
+}
+
 const GROUPS = {
-	look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, links,
+	look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, links, writing,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

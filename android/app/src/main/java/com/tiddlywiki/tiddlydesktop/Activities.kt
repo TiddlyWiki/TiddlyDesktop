@@ -109,6 +109,7 @@ class WikiActivity : Screen() {
             show(fresh)
             panel = Panel(this, fresh)
             fresh.view.onPulled = { panel?.open(false) }
+            fresh.view.onLink = { mode -> link { mode.finish() } }
             if (found.optBoolean("encrypted")) { Pictures.forget(wiki); uncover() } else picture?.bringToFront()
             Shell.tell("wiki-opened", mapOf("url" to wiki.url, "kind" to kind))
             // Let the wiki the user is waiting for go first
@@ -146,12 +147,45 @@ class WikiActivity : Screen() {
         setTaskDescription(ActivityManager.TaskDescription(name))
     }
 
+    /** Looks for a tiddler in the other wikis, and writes a link to it at the cursor. ready: the page has said where that is. */
+    fun link(ready: () -> Unit = {}) {
+        val page = page ?: return
+        Shell.later {
+            val writing = page.task("writing") as? JSONObject
+            Shell.main {
+                ready()
+                if (writing == null || isFinishing) return@main
+                Picker(this, R.string.link_to_tiddler, R.string.search_wikis, R.string.no_tiddler_there, { query, then ->
+                    if (query.isEmpty()) then(emptyList()) else Shell.lookUp(query, page.wiki!!.url, writing) { hits ->
+                        then((0 until hits.length()).map { hits.getJSONObject(it) }.map {
+                            val title = it.getString("title")
+                            if (title.isEmpty()) Picker.Row(it.getString("wiki"), "", getString(R.string.wiki_itself, it.getString("file")), it.getString("link"))
+                            else Picker.Row(title, it.getString("wiki"), (it.getString("before") + it.getString("match") + it.getString("after")).trim(), it.getString("link"))
+                        })
+                    }
+                }) { row -> write(page, row, writing) }.open(writing.getString("selected"), true)
+            }
+        }
+    }
+    private fun write(page: Page, row: Picker.Row, writing: JSONObject) = Shell.later {
+        // Some editors take no text while the page does not have the focus
+        Shell.main { page.view.requestFocus() }
+        for (i in 0 until 50) if (page.task("focused") == true) break else Thread.sleep(20)
+        val written = writing.getBoolean("field") && page.task("type", row.value, writing) == true
+        Shell.main {
+            if (!written) return@main Shell.copy(row.title, row.value)
+            page.view.requestFocus()
+            page.view.postDelayed({ (getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager).showSoftInput(page.view, 0) }, 150)
+        }
+    }
+
     /** On a keyboard. A wiki that has a use of its own for these keys comes first. */
     fun shortcut(event: android.view.KeyEvent): Boolean {
         val panel = panel ?: return false
         if (!event.isCtrlPressed || event.isAltPressed) return false
         when (event.keyCode) {
             android.view.KeyEvent.KEYCODE_F -> if (event.isShiftPressed) return false else panel.open(true)
+            android.view.KeyEvent.KEYCODE_K -> if (event.isShiftPressed) return false else link()
             android.view.KeyEvent.KEYCODE_PLUS, android.view.KeyEvent.KEYCODE_EQUALS, android.view.KeyEvent.KEYCODE_NUMPAD_ADD -> panel.resize(1)
             android.view.KeyEvent.KEYCODE_MINUS, android.view.KeyEvent.KEYCODE_NUMPAD_SUBTRACT -> panel.resize(-1)
             android.view.KeyEvent.KEYCODE_0, android.view.KeyEvent.KEYCODE_NUMPAD_0 -> panel.resize(0)

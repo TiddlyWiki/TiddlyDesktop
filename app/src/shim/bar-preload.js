@@ -1,8 +1,21 @@
-// The small bar in the upper right corner of a window, see view.js. It has only our own page in it.
+// The small bar over the page of a window, see view.js. It has only our own page in it.
 "use strict";
 const {ipcRenderer} = require("electron");
 window.addEventListener("DOMContentLoaded", () => {
-	const $ = id => document.getElementById(id), tell = (action, value) => ipcRenderer.send("bar", action, value), input = $("text"), count = $("count");
+	const $ = id => document.getElementById(id), tell = (action, value) => ipcRenderer.send("bar", action, value), input = $("text"), count = $("count"), query = $("query"), list = $("hits"), say = $("say");
+	const HINT = "There is no cursor in a text, so the link will be copied. Paste it where you want it.";
+	// hits: what the list shows. current: whether that is for what is in the field now. wanted: Enter came before the answer did.
+	let hits = [], at = 0, current = true, wanted = false, timer = null, hint = "";
+	const fit = () => tell("height", $("link").offsetHeight + 20);
+	const pick = () => { if(hits[at]) { tell("pick", hits[at].link); } };
+	const select = n => {
+		at = n;
+		[...list.children].forEach((li, i) => li.setAttribute("aria-selected", String(i === at)));
+		const li = list.children[at];
+		if(li) { li.scrollIntoView({block: "nearest"}); query.setAttribute("aria-activedescendant", li.id); } else { query.removeAttribute("aria-activedescendant"); }
+	};
+	const look = () => { current = false; clearTimeout(timer); timer = setTimeout(() => tell("look", query.value), 120); };
+	const part = (name, text) => Object.assign(document.createElement(name), {textContent: text});
 	const show = {
 		find(text) {
 			document.body.className = "find";
@@ -20,16 +33,55 @@ window.addEventListener("DOMContentLoaded", () => {
 			document.body.className = "size";
 			$("percent").textContent = percent + " %";
 			$("reset").disabled = percent === 100;
+		},
+		link(text, field) {
+			document.body.className = "link";
+			hint = field ? "" : HINT;
+			query.value = text;
+			show.hits([], false);
+			query.focus();
+			query.select();
+			if(text) { look(); }
+		},
+		hits(found, asked) {
+			hits = found;
+			current = true;
+			list.replaceChildren(...hits.map(({title, wiki, file, before = "", match = "", after = ""}, i) => {
+				const li = document.createElement("li"), text = document.createElement("small");
+				Object.assign(li, {id: "hit-" + i, title: (title ? title + "\n" : "") + wiki + "\n" + file});
+				li.setAttribute("role", "option");
+				text.append(...title ? [before, part("mark", match), after] : ["The wiki itself, " + file]);
+				li.append(part("b", title || wiki), part("i", title ? wiki : ""), text);
+				li.addEventListener("mousemove", () => { if(at !== i) { select(i); } });
+				li.addEventListener("click", () => { at = i; pick(); });
+				return li;
+			}));
+			query.setAttribute("aria-expanded", String(!!hits.length));
+			say.textContent = asked && !hits.length ? "No tiddler in your other wikis has this in it." : hint;
+			select(0);
+			list.scrollTop = 0;
+			fit();
+			if(wanted) { wanted = false; pick(); }
+		},
+		copied() {
+			list.replaceChildren();
+			say.textContent = "The link has been copied.";
+			fit();
 		}
 	};
 	ipcRenderer.on("bar", (event, what, ...args) => show[what](...args));
 	input.addEventListener("input", () => tell("search", input.value));
-	for(const [id, action, value] of [["previous", "next", -1], ["next", "next", 1], ["close", "close"], ["smaller", "zoom", -1], ["larger", "zoom", 1], ["reset", "zoom", 0]]) {
+	query.addEventListener("input", () => { wanted = false; look(); });
+	for(const [id, action, value] of [["previous", "next", -1], ["next", "next", 1], ["close", "close"], ["leave", "close"], ["smaller", "zoom", -1], ["larger", "zoom", 1], ["reset", "zoom", 0]]) {
 		$(id).addEventListener("click", () => { tell(action, value); if(action === "next") { input.focus(); } });
 	}
 	window.addEventListener("keydown", event => {
 		if(event.key === "Escape") { tell("close"); }
 		if(event.key === "Enter" && event.target === input) { event.preventDefault(); if(input.value) { tell("next", event.shiftKey ? -1 : 1); } }
+		// Not the Enter and the arrows that choose among the words of an input method
+		if(event.target !== query || event.isComposing) { return; }
+		if(event.key === "Enter") { event.preventDefault(); if(current) { pick(); } else { wanted = true; } }
+		if(/^Arrow(?:Up|Down)$/.test(event.key) && hits.length) { event.preventDefault(); select((at + (event.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length); }
 	});
 	document.addEventListener("mouseenter", () => tell("hold"));
 	document.addEventListener("mouseleave", () => tell("leave"));

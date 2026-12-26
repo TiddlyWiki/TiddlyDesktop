@@ -243,6 +243,7 @@ object Shell {
             "internal-page" -> tellUser(null, app.getString(R.string.no_page, first))
             // A link to a wiki that is not in the list
             "no-wiki" -> tellUser(app.getString(R.string.no_wiki, args.getJSONObject(1).getString("name")), app.getString(R.string.no_wiki_text))
+            "link-found" -> args.getJSONObject(1).let { looking.remove(it.getInt("n"))?.invoke(it.getJSONArray("hits")) }
             "clone" -> clone(from, first!!, args.getString(2))
             "create" -> create(from, first!!, args.getString(2))
             "settings" -> { Options.remember(args.getJSONObject(1).optJSONObject("quicksilver")); later { quietly { Brain.call("state", mapOf("section" to "settings", "value" to args.getJSONObject(1))) } } }
@@ -353,12 +354,23 @@ object Shell {
     fun copyLink(url: String, title: String) = later {
         quietly {
             val text = Brain.call("answer", mapOf("name" to "link-text", "args" to JSONArray(listOf(url, title)))) as String
-            main {
-                (app.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText(title, text))
-                // Later versions say so themselves
-                if (android.os.Build.VERSION.SDK_INT < 33) Toast.makeText(app, R.string.link_copied, Toast.LENGTH_SHORT).show()
-            }
+            main { copy(title, text) }
         }
+    }
+    fun copy(title: String, link: String) {
+        (app.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText(title, link))
+        // Later versions say so themselves
+        if (android.os.Build.VERSION.SDK_INT < 33) Toast.makeText(app, R.string.link_copied, Toast.LENGTH_SHORT).show()
+    }
+
+    /** Tiddlers in the other wikis, for a link that is being written. The backstage wiki knows which wikis there are, and what they are called. */
+    private val looking = HashMap<Int, (JSONArray) -> Unit>()
+    private var looked = 0
+    fun lookUp(query: String, from: String, writing: JSONObject, then: (JSONArray) -> Unit) {
+        val n = ++looked
+        looking[n] = then
+        startBackstage()
+        tell("link-search", mapOf("n" to n, "query" to query, "from" to from, "writing" to writing))
     }
 
     /** The page of a wiki in the list, opened if need be, once it can be worked with. Not for the main thread. */

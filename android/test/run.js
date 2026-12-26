@@ -55,6 +55,32 @@ async function tw5(name, from) {
 	await gone(file);
 }
 
+// A wiki with many tiddlers and one with a text, and what the groups that make links between them need
+async function twoWikis() {
+	phone.fresh();
+	phone.start();
+	await live();
+	const {read} = require("../../app/src/brain/tiddlers"), tmp = "/tmp/td-writing-" + process.pid, book = HOME + "/Koch buch.html", notes = HOME + "/Zettel.html", many = {"$:/DefaultTiddlers": "Anfang", Anfang: "x", "Pflaumen kuchen": "Mehl und Zucker"};
+	for(let i = 0; i < 300; i++) { many["Rezept " + i] = "Nummer " + i; }
+	const make = (file, tiddlers) => { const w = read(fs.readFileSync(EMPTY, "utf8")), all = new Map(w.tiddlers); for(const [t, x] of Object.entries(tiddlers)) { all.set(t, {title: t, text: x}); } fs.writeFileSync(tmp, w.build(all)); phone.push(tmp, file); fs.unlinkSync(tmp); };
+	make(book, many);
+	make(notes, {Zettel: "Kuchen essen", "$:/DefaultTiddlers": "Zettel"});
+	const [, w, h] = /(\d+)x(\d+)/.exec(phone.sh("wm size").trim().split("\n").pop()), all = () => phone.screen().map(i => i.text).filter(Boolean).join("|"), shot = name => { if(process.env.PICTURES) { phone.picture(process.env.PICTURES + "/writing-" + name + ".png"); } };
+	const pull = () => phone.sh("input swipe " + (w >> 1) + " " + Math.round(h * .35) + " " + (w >> 1) + " " + Math.round(h * .75) + " 500"), typed = text => { phone.sh("input text " + text.replace(/ /g, "%s")); };
+	await back("$tw.wiki.addTiddler({title:'wikifile://'+" + JSON.stringify(book) + ",tags:['wikilist','wikifile'],text:''});1");
+	return {book, notes, all, shot, pull, typed, w};
+}
+// The text of the first tiddler, in TiddlyWiki's own editor
+async function editor(wiki) {
+	const FIELD = "document.querySelector('.tc-tiddler-edit-frame iframe').contentDocument.querySelector('textarea')";
+	await phone.js(wiki, "[...document.querySelectorAll('.tc-tiddler-controls button')].find(b=>/edit/i.test(b.getAttribute('aria-label'))).click();1");
+	await until(() => phone.js(wiki, "!!" + FIELD));
+	await sleep(1500);
+	return {FIELD, text: () => phone.js(wiki, FIELD + ".value"),
+		reset: value => phone.js(wiki, "(t=>{t.value=" + JSON.stringify(value) + ";t.dispatchEvent(new Event('input'));document.querySelector('.tc-tiddler-edit-frame iframe').contentWindow.focus();t.focus();t.setSelectionRange(" + value.length + "," + value.length + ");return 1})(" + FIELD + ")")};
+}
+const LINKED = "|tiddlydesktop:Koch%20buch.html#Pflaumen%20kuchen]]";
+
 // A change, and a save once TiddlyWiki has noticed it
 async function write(wiki, title, text) {
 	await phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:" + JSON.stringify(title) + ",text:" + JSON.stringify(text) + "},$tw.wiki.getModificationFields()));1");
@@ -75,7 +101,8 @@ const groups = {
 		phone.start();
 		ok("a wiki goes on the list", await until(() => page("[...document.querySelectorAll('.td-wiki-url')].some(e=>e.textContent.trim()===" + JSON.stringify("wikifile://" + one) + ")")));
 		ok("with its title", await until(() => page("document.querySelector('.td-wiki-title').textContent.includes('My TiddlyWiki')")));
-		ok("and on the disk, in the original format", await until(() => phone.own("cat files/user-config-tiddlywiki/tiddlers/wikifile*").includes("title: wikifile://" + one)));
+		ok("and on the disk, in the original format", await until(() => phone.own("cat files/user-config-tiddlywiki/tiddlers/wikifile*").includes("title: wikifile://" + one)),
+			JSON.stringify([await back("(s=>({dirty:s.isDirty(),busy:s.numTasksInProgress,now:Date.now(),changed:(s.tiddlerInfo[$tw.wiki.getTiddlersWithTag('wikilist')[0]]||{}).timestampLastSaved,waits:!!s.taskTimerId}))($tw.syncer)").catch(e => e.message), phone.own("ls -la files/user-config-tiddlywiki/tiddlers; date +%s").slice(-160)]));
 		const plugin = await back("JSON.stringify($tw.wiki.getTiddlerData('$:/plugins/tiddlywiki/tiddlydesktop').tiddlers)"), $tw = require("../../app/node_modules/tiddlywiki/boot/boot.js").TiddlyWiki();
 		$tw.boot.argv = [path.join(__dirname, "..", "..", "app", "node_modules", "tiddlywiki", "editions", "empty")];
 		$tw.boot.boot();
@@ -626,6 +653,72 @@ const groups = {
 		await ask("convert", "wikifolder://" + dir, again);
 		other = await opened(again, "tw5");
 		ok("a folder becomes a file, which opens", await phone.js(other, "$tw.wiki.getTiddlerText('Mein Text')+$tw.wiki.getTiddlerText('Im Ordner')") === TEXT + "x");
+	},
+	// Copying a link: from a list that can be searched
+	async pick() {
+		const {book, notes, all, shot, pull, typed} = await twoWikis();
+		await open(book, "tw5");
+		await sleep(2500);
+		pull();
+		await phone.tap(/^Copy link$/);
+		ok("the open tiddlers come first", !!await until(() => phone.see(/^Anfang$/), 5000) && !phone.see(/^Rezept/), all());
+		await phone.tap(/^Search all tiddlers of this wiki$/);
+		typed("rezept 27");
+		ok("all others can be searched", !!await until(() => phone.see(/^Rezept 27$/), 6000) && !phone.see(/^Anfang$/), all());
+		shot("search");
+		typed("999");
+		ok("nothing found is said", !!await until(() => phone.see(/^No title has this in it/), 5000), all());
+		phone.sh("input keyevent 67 67 67 67 67 67 67 67 67 67 67 67");
+		typed("kuchen");
+		await phone.tap(/^Pflaumen kuchen$/);
+		await until(() => !phone.see(/^Copy link$/), 4000);
+		phone.back();
+		await gone(book);
+
+		const wiki = await open(notes, "tw5"), {text, reset} = await editor(wiki);
+		await reset("Hier: ");
+		const field = await until(() => phone.screen().find(i => i.kind === "android.widget.EditText" && i.text.startsWith("Hier:")), 6000);
+		phone.tapAt(field.x, field.y);
+		await sleep(700);
+		await reset("Hier: ");
+		phone.sh("input keyevent 279");
+		ok("the copied link leads to the one that was found", await until(async() => await text() === "Hier: [ext[Pflaumen kuchen" + LINKED, 4000), await text());
+	},
+	// Making a link where somebody is writing
+	async writing() {
+		const {notes, all, shot, pull, typed, w} = await twoWikis(), wiki = await open(notes, "tw5"), {FIELD, text, reset} = await editor(wiki);
+		await reset("Es gab ");
+		await phone.js(wiki, "scrollTo(0,0);1");
+		pull();
+		ok("while somebody writes, the panel offers a link to another wiki", !!await until(() => phone.see(/^Link to other wiki$/), 5000) && !phone.see(/^Copy link$/), all());
+		await phone.tap(/^Link to other wiki$/);
+		await until(() => phone.see(/^Search your other wikis$/), 6000);
+		await sleep(700);
+		typed("pflaumen");
+		ok("tiddlers of other wikis are found", !!await until(() => phone.see(/^Pflaumen kuchen$/), 15000) && !!phone.see(/Mehl und Zucker/), all());
+		shot("link");
+		await phone.tap(/^Pflaumen kuchen$/);
+		ok("and the link is where the cursor was", await until(async() => await text() === "Es gab [ext[Pflaumen kuchen" + LINKED, 5000), await text());
+		ok("TiddlyWiki has noticed", await until(() => phone.js(wiki, "$tw.wiki.getTiddlerText(\"Draft of 'Zettel'\").includes('Pflaumen')"), 4000));
+		await sleep(600);
+		typed("!");
+		ok("and the writing goes on after it", await until(async() => (await text()).endsWith("]]!"), 4000), await text());
+
+		// A long press on a word
+		await reset("Kuchen essen");
+		await sleep(500);
+		const view = await until(() => phone.screen().find(i => i.kind === "android.webkit.WebView"), 6000), [cx, cy] = await phone.js(wiki, "((f,t)=>{const a=f.getBoundingClientRect(),b=t.getBoundingClientRect(),k=visualViewport.scale*" + w + "/innerWidth;return [(a.left+b.left+30)*k,(a.top+b.top+14)*k]})(document.querySelector('.tc-tiddler-edit-frame iframe')," + FIELD + ")");
+		const x = Math.round(view.left + cx), y = Math.round(view.top + cy);
+		phone.sh("input swipe " + [x, y, x, y].join(" ") + " 900");
+		await sleep(900);
+		shot("menu");
+		const there = await phone.tapInMenu(/^Link to other wiki$/);
+		ok("a word that is held down offers it, too", there);
+		if(there) {
+			ok("and is what is looked for", !!await until(() => phone.screen().find(i => i.kind === "android.widget.EditText" && i.text === "Kuchen"), 6000), all());
+			await phone.tap(/^Pflaumen kuchen$/);
+			ok("the word becomes the text of the link", await until(async() => await text() === "[ext[Kuchen" + LINKED + " essen", 5000), await text());
+		}
 	},
 	// Links from one wiki to a tiddler in another
 	async links() {

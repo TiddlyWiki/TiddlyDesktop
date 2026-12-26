@@ -1,12 +1,12 @@
 package com.tiddlywiki.tiddlydesktop
 
 import android.annotation.SuppressLint
-import android.app.AlertDialog
 import android.content.Context
 import android.graphics.Color
 import android.text.Editable
 import android.text.InputType
 import android.text.TextWatcher
+import android.view.ActionMode
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
@@ -20,11 +20,14 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import org.json.JSONArray
+import org.json.JSONObject
 
 /** Notices when a page that is at its top, or almost, is pulled down further. */
 @SuppressLint("ViewConstructor")
 class PageView(context: Context) : WebView(context) {
     var onPulled: () -> Unit = {}
+    /** Somebody wants a link where they are writing. Ends the mode when it knows where that is. */
+    var onLink: ((ActionMode) -> Unit)? = null
     private val dp = resources.displayMetrics.density
     /** Where the finger has to get to, or -1 */
     private var goal = -1f
@@ -35,6 +38,7 @@ class PageView(context: Context) : WebView(context) {
         // The page could not scroll any further, and nothing in it wanted the movement for itself
         if (clampedY && y == 0) over = true
     }
+    override fun startActionMode(callback: ActionMode.Callback, type: Int): ActionMode? = super.startActionMode(onLink?.let { LinkMenu(callback, context, it) } ?: callback, type)
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         when (event.actionMasked) {
@@ -70,7 +74,7 @@ object Sizes {
     }
 }
 
-/** What a pull at the top of a wiki brings: finding text in it, its size, and links to it. */
+/** What a pull at the top of a wiki brings: finding text in it, its size, and links to it, or from it while somebody writes. */
 class Panel(private val screen: WikiActivity, private val page: Page) {
     private val dp = screen.resources.displayMetrics.density
     private val ink = if (screen.night) 0xffe6edf3.toInt() else 0xff1f2328.toInt()
@@ -81,6 +85,8 @@ class Panel(private val screen: WikiActivity, private val page: Page) {
     private val size = label("", ink)
     private val field = EditText(screen)
     private val steps = ArrayList<View>()
+    private val reading = listOf(button(R.string.copy_link) { copyLink() }, button(R.string.links) { links() })
+    private val insert = button(R.string.link_to_wiki) { close(); screen.link() }
     private val view = LinearLayout(screen)
     /** Was somebody writing in the wiki when the panel came? */
     private var writing = false
@@ -138,7 +144,8 @@ class Panel(private val screen: WikiActivity, private val page: Page) {
         size.contentDescription = screen.getString(R.string.size)
         touchable(size, false) { resize(0) }
         view.addView(row(button(R.string.smaller, R.string.smaller_name) { resize(-1) } to -1, size to -1, button(R.string.larger, R.string.larger_name) { resize(1) } to -1, View(screen) to 0,
-            button(R.string.copy_link) { copyLink() } to -1, button(R.string.links) { links() } to -1))
+            reading[0] to -1, reading[1] to -1, insert to -1))
+        insert.visibility = View.GONE
         view.addView(View(screen).also { it.setBackgroundColor(line) }, LinearLayout.LayoutParams(-1, maxOf(1, px(1) / 2)))
         page.view.setFindListener { at, of, done -> if (done) found(at, of) }
     }
@@ -153,6 +160,10 @@ class Panel(private val screen: WikiActivity, private val page: Page) {
             view.translationY = -100 * dp
             view.animate().translationY(0f).setDuration(140).start()
             if (field.text.isNotEmpty()) search()
+            Shell.later {
+                val here = (page.task("writing") as? JSONObject)?.optBoolean("field") == true
+                Shell.main { for (it in reading) it.visibility = if (here) View.GONE else View.VISIBLE; insert.visibility = if (here) View.VISIBLE else View.GONE }
+            }
         }
         if (!write) return
         field.requestFocus()
@@ -180,18 +191,17 @@ class Panel(private val screen: WikiActivity, private val page: Page) {
         size.text = screen.getString(R.string.percent, Sizes.change(page, step))
     }
 
-    /** To one of the tiddlers that are open, or to the wiki itself. */
-    private fun copyLink() = Shell.later {
-        val open = page.task("titles") as? JSONArray ?: JSONArray()
-        val titles = (0 until open.length()).map { open.getString(it) } + ""
-        Shell.main {
-            if (screen.isFinishing) return@main
-            AlertDialog.Builder(screen).setTitle(R.string.copy_link_to).setItems(titles.map { it.ifEmpty { screen.getString(R.string.whole_wiki, page.wiki!!.title) } }.toTypedArray()) { _, i ->
-                Shell.copyLink(page.wiki!!.url, titles[i])
-                close()
-            }.setNegativeButton(R.string.cancel, null).show()
+    /** To one of the tiddlers that are open, to any other that is looked for, or to the wiki itself. */
+    private fun copyLink() = Picker(screen, R.string.copy_link_to, R.string.search_tiddlers, R.string.no_tiddler, { query, then ->
+        Shell.later {
+            val titles = page.task("titles", query) as? JSONArray ?: JSONArray()
+            val whole = Picker.Row(screen.getString(R.string.whole_wiki, page.wiki!!.title), "", "", "")
+            Shell.main { then((0 until titles.length()).map { Picker.Row(titles.getString(it), "", "", titles.getString(it)) } + listOf(whole).filter { it.title.contains(query, true) }) }
         }
-    }
+    }) {
+        Shell.copyLink(page.wiki!!.url, it.value)
+        close()
+    }.open("", false)
     private fun links() {
         close()
         Shell.startBackstage()

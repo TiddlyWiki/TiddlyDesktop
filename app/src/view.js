@@ -1,12 +1,13 @@
 /*
-How a window shows its page: larger or smaller, and the bar that finds text in it. The same for wikis, for what they open in windows
-of their own, and for the windows of TiddlyDesktop itself.
+How a window shows its page: larger or smaller, and the bar that finds text in it, or a tiddler in another wiki to link to. The same for
+wikis, for what they open in windows of their own, and for the windows of TiddlyDesktop itself.
 */
 "use strict";
-const {BrowserWindow, WebContentsView} = require("electron"), path = require("path"), askPage = require("./ask-page");
-const STEPS = [25, 33, 50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300, 400, 500], SPACE = 10, FIND = {width: 380, height: 66}, SIZE = {width: 236, height: 66};
+const {BrowserWindow, WebContentsView, clipboard} = require("electron"), path = require("path"), askPage = require("./ask-page");
+const STEPS = [25, 33, 50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300, 400, 500], SPACE = 10, FIND = {width: 380, height: 66}, SIZE = {width: 236, height: 66}, LINK = {width: 540, height: 66};
 
-module.exports = state => {
+// linking: {writing(contents), search(query, key, writing), type(contents, link, writing)}, see shell.js
+module.exports = (state, linking) => {
 	const pages = new Map(), // webContents -> whose page it is: the address of a wiki, or "backstage"
 		bars = new Map(); // window -> its bar
 	let last = "";
@@ -43,17 +44,18 @@ module.exports = state => {
 		}
 	}
 
-	// ---- The bar in the upper right corner ----
+	// ---- The bar in the upper right corner, or in the middle when it is about a link ----
 
 	function barOf(win) {
 		if(!win || win.isDestroyed()) { return null; }
 		if(bars.has(win)) { return bars.get(win); }
 		const {webContents: page} = win, view = new WebContentsView({webPreferences: {sandbox: true, preload: path.join(__dirname, "shim", "bar-preload.js")}}), inside = view.webContents;
-		let finding = false, timer = null, text = "", ended = false;
+		// What it is there for: "size", "find", "link", or "done" when a link has been chosen
+		let mode = "size", timer = null, text = "", ended = false, height = LINK.height, writing = null, asked = 0;
 		const send = (...args) => { if(!inside.isDestroyed()) { inside.send("bar", ...args); } }, loaded = new Promise(done => inside.once("did-finish-load", done));
 		const place = () => {
-			const {width} = win.getContentBounds(), size = finding ? FIND : SIZE, w = Math.min(size.width, width);
-			view.setBounds({x: width - w - Math.min(SPACE, width - w), y: 0, width: w, height: size.height});
+			const bounds = win.getContentBounds(), {width} = bounds, size = mode === "find" ? FIND : mode === "size" ? SIZE : LINK, w = Math.min(size.width, width);
+			view.setBounds({x: size === LINK ? Math.round((width - w) / 2) : width - w - Math.min(SPACE, width - w), y: 0, width: w, height: size === LINK ? Math.min(height, bounds.height) : size.height});
 		};
 		const found = (event, r) => send("found", r.matches ? r.activeMatchOrdinal : 0, r.matches);
 		const search = (wanted, forward, fresh) => {
@@ -64,26 +66,41 @@ module.exports = state => {
 		const bar = {
 			async find(step) {
 				clearTimeout(timer);
-				if(finding && step) { return search(text || last, step > 0, false); }
-				if(!finding) {
-					finding = true;
+				if(mode === "find" && step) { return search(text || last, step > 0, false); }
+				if(mode !== "find") {
+					mode = "find";
 					place();
 					page.on("found-in-page", found);
 					// What is selected is most likely what is looked for
 					const selected = step ? "" : await askPage(page, "String(window.getSelection())").catch(() => "");
 					await loaded;
-					if(ended) { return; }
+					if(ended || mode !== "find") { return; }
 					if(selected.trim() && !/\n/.test(selected.trim()) && selected.length < 200) { last = selected.trim(); }
 					send("find", last);
 					if(last) { search(last, step !== -1, true); }
 				} else { send("find", text); }
 				inside.focus();
 			},
+			// Look for a tiddler in the other wikis, and write a link to it at the cursor
+			async link() {
+				clearTimeout(timer);
+				if(mode === "find") { page.off("found-in-page", found); page.stopFindInPage("keepSelection"); }
+				if(mode !== "link") {
+					mode = "link";
+					height = LINK.height;
+					place();
+					writing = await linking.writing(page);
+					await loaded;
+					if(ended || mode !== "link") { return; }
+					send("link", writing.selected, writing.field);
+				}
+				inside.focus();
+			},
 			async size(percent) {
 				// While something is being looked for, the page itself shows its size
-				if(finding) { return; }
+				if(mode !== "size") { return; }
 				await loaded;
-				if(ended || finding) { return; }
+				if(ended || mode !== "size") { return; }
 				send("size", percent);
 				bar.leave(1800);
 			},
@@ -97,19 +114,38 @@ module.exports = state => {
 				if(!win.isDestroyed()) { win.contentView.removeChildView(view); }
 				if(!page.isDestroyed()) {
 					page.off("found-in-page", found);
-					if(finding) { page.stopFindInPage("keepSelection"); page.focus(); }
+					if(mode === "find") { page.stopFindInPage("keepSelection"); }
+					// Not when it goes by itself: the user may be in another window by then, and this one would come to the front
+					if(mode === "find" || mode === "link") { page.focus(); }
 				}
 				if(!inside.isDestroyed()) { inside.close(); }
 			},
 			view
 		};
+		async function look(query) {
+			const n = ++asked, hits = query.trim() ? await linking.search(query, pages.get(page), writing) : [];
+			if(!ended && mode === "link" && n === asked) { send("hits", hits, !!query.trim()); }
+		}
+		async function pick(link) {
+			// Only once, also when it was a double click
+			mode = "done";
+			if(writing.field && await linking.type(page, link, writing)) { return bar.close(); }
+			if(ended) { return; }
+			clipboard.writeText(link);
+			send("copied");
+			page.focus();
+			bar.leave(2200);
+		}
 		bars.set(win, bar);
 		inside.ipc.on("bar", (event, action, value) => {
 			if(action === "search") { search(String(value), true, true); }
 			if(action === "next") { search(text, value > 0, false); }
 			if(action === "zoom") { zoom(page, value); }
-			if(action === "hold" && !finding) { clearTimeout(timer); }
-			if(action === "leave" && !finding) { bar.leave(900); }
+			if(action === "look" && mode === "link") { look(String(value)); }
+			if(action === "pick" && mode === "link") { pick(String(value)); }
+			if(action === "height" && value > 0) { height = Math.ceil(value); place(); }
+			if(action === "hold" && mode === "size") { clearTimeout(timer); }
+			if(action === "leave" && mode === "size") { bar.leave(900); }
 			if(action === "close") { bar.close(); }
 		});
 		inside.setWindowOpenHandler(() => ({action: "deny"}));
@@ -126,5 +162,10 @@ module.exports = state => {
 		return bar && bar.find(step);
 	}
 
-	return {attach, zoom, find, factor: key => percent(key) / 100, bars};
+	function link(win) {
+		const bar = barOf(win);
+		return bar && bar.link();
+	}
+
+	return {attach, zoom, find, link, factor: key => percent(key) / 100, bars};
 };

@@ -116,6 +116,13 @@ exports.startup = function() {
 		setTimeout(() => wiki.deleteTiddler(TEMP + "copied"), 1500);
 	});
 
+	// For a link that somebody is writing in a wiki
+	desktop.on("link-search", async({n, query, from, writing}) => {
+		const urls = wiki.getTiddlersWithTag("wikilist"), words = query.toLowerCase().split(/\s+/).filter(Boolean), whole = words.length ? urls.filter(url => words.every(w => (titleOf(url) + " " + url.replace(/^.*[\\/]/, "")).toLowerCase().includes(w))) : [];
+		const hits = await desktop.ask("link-search", query, urls, whole, from, writing).catch(e => { logger.log(e.message); return []; });
+		desktop.send("link-found", {n, hits: hits.map(hit => Object.assign(hit, {wiki: titleOf(hit.url)}))});
+	});
+
 	// ---- Search ----
 
 	let searching = 0, timer = null;
