@@ -1,0 +1,403 @@
+/*
+node test/run.js <device> [group…]   e.g. node test/run.js emulator-5554
+Installs nothing: run `gradlew installDebug` first. Works in a folder of its own on the phone and clears the app's data.
+*/
+"use strict";
+const fs = require("fs"), path = require("path"), {Phone, until, sleep, APP} = require("./phone");
+const [serial, ...only] = process.argv.slice(2), phone = new Phone(serial), HOME = "/storage/emulated/0/Documents/TiddlyDesktop test", FIX = path.join(__dirname, "..", "..", "app", "test", "fixtures"), EMPTY = path.join(__dirname, "..", "..", "app", "resources", "empty.html");
+let failed = 0, passed = 0;
+const ok = (name, good, note) => { console.log("  " + (good ? "PASS " : "FAIL ") + name + (good || note === undefined ? "" : "  [" + String(note).slice(0, 300) + "]")); if(good) { passed++; } else { failed++; } };
+const TEXT = "</script> <b>& ünï 日本 \\u0041 $& ok", LIT = JSON.stringify(TEXT);
+const READY = {tw5: "!!(window.$tw&&$tw.wiki&&$tw.rootWidget&&document.querySelector('.tc-page-container'))", classic: "!!(window.store&&window.story&&document.getElementById('sidebarOptions')&&document.getElementById('sidebarOptions').childNodes.length)"};
+
+const backstage = () => phone.page(/backstage\.tiddlydesktop\.internal\/(?:backstage\.html)?$/), list = () => phone.page(/wiki-list\.html/);
+const back = async code => phone.js(await backstage(), code), page = async code => phone.js(await list(), code);
+const live = () => until(() => page("!document.getElementById('td-ghost')&&!!document.querySelector('.td-toolbar')"), 20000);
+async function open(file, kind) {
+	await back("$tw.desktop.windowList.openByPathname(" + JSON.stringify(file) + ");1");
+	return opened(file, kind);
+}
+async function opened(file, kind) {
+	const seen = p => kind === "folder" ? /^https:\/\/[0-9a-f]{16}\.tiddlydesktop\.internal\/$/.test(p.url) : p.url.startsWith("file:") && [file, file.replace(/%/g, "_")].includes(decodeURIComponent(p.url.slice(7).split("#")[0])),
+		found = await until(async() => (await phone.pages()).find(seen), 12000);
+	if(!found) { throw new Error("no window for " + file + " but " + (await phone.pages()).map(p => p.url)); }
+	if(!await until(() => phone.js(found, READY[kind === "classic" ? "classic" : "tw5"]), 15000)) { throw new Error("did not start: " + file); }
+	return found;
+}
+const gone = file => until(async() => !(await phone.pages()).some(p => decodeURIComponent(p.url).replace(/%/g, "_").includes(path.posix.basename(file).replace(/%/g, "_")) || (/^https:\/\/[0-9a-f]{16}\./.test(p.url) && !/\.html$/.test(file))), 8000);
+
+async function tw5(name, from) {
+	const dir = HOME + "/50% ü", file = dir + "/" + name + " ü#1 & 100%.html";
+	phone.push(from, file);
+	let wiki = await open(file, "tw5");
+	const inode = () => phone.sh("stat -c %i " + Phone.q(file)).trim(), before = inode();
+	await phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'Prüfung 日本',text:" + LIT + "}));1");
+	ok(name + ": notices the change", await until(() => phone.js(wiki, "document.body.classList.contains('tc-dirty')"), 4000));
+	await phone.js(wiki, "$tw.rootWidget.dispatchEvent({type:'tm-save-wiki'});1");
+	ok(name + ": saves", await until(() => phone.read(file).includes("Prüfung 日本")));
+	ok(name + ": knows it is saved", await until(() => phone.js(wiki, "!document.body.classList.contains('tc-dirty')"), 4000));
+	ok(name + ": replaces the file in one step, so it is never half written", inode() !== before && !phone.sh("ls -a " + Phone.q(dir)).includes(".tdsave"), before + " " + inode());
+	ok(name + ": keeps the old one as a backup", phone.sh("ls " + Phone.q(file + "_backup") + " | wc -l").trim() === "1");
+	const saved = phone.read(file), rendered = await phone.js(wiki, "$tw.wiki.renderTiddler('text/plain','$:/core/save/all')");
+	ok(name + ": the file is exactly what TiddlyWiki has made", saved === rendered, saved.length + " " + rendered.length + " " + [...saved].findIndex((c, i) => c !== rendered[i]));
+	phone.back();
+	ok(name + ": closes", await gone(file));
+	wiki = await open(file, "tw5");
+	ok(name + ": everything is there after reopening", await phone.js(wiki, "$tw.wiki.getTiddlerText('Prüfung 日本')") === TEXT);
+	phone.back();
+	await gone(file);
+}
+
+const groups = {
+	async list() {
+		phone.fresh();
+		phone.start();
+		ok("the wiki list goes live", await live());
+		ok("TiddlyWiki runs on Node and in the backstage page", await back("$tw.version+' '+!!$tw.syncadaptor") === "5.4.0 true", await back("$tw.version+' '+!!$tw.syncadaptor"));
+		ok("the title is the original", await until(() => page("document.title==='TiddlyDesktop – Main'")), await page("document.title"));
+		const one = HOME + "/eins ü.html";
+		phone.push(EMPTY, one);
+		await open(one, "tw5");
+		phone.start();
+		ok("a wiki goes on the list", await until(() => page("[...document.querySelectorAll('.td-wiki-url')].some(e=>e.textContent.trim()===" + JSON.stringify("wikifile://" + one) + ")")));
+		ok("with its title", await until(() => page("document.querySelector('.td-wiki-title').textContent.includes('My TiddlyWiki')")));
+		ok("and on the disk, in the original format", await until(() => phone.own("cat files/user-config-tiddlywiki/tiddlers/wikifile*").includes("title: wikifile://" + one)));
+		const plugin = await back("JSON.stringify($tw.wiki.getTiddlerData('$:/plugins/tiddlywiki/tiddlydesktop').tiddlers)"), $tw = require("../../app/node_modules/tiddlywiki/boot/boot.js").TiddlyWiki();
+		$tw.boot.argv = [path.join(__dirname, "..", "..", "app", "node_modules", "tiddlywiki", "editions", "empty")];
+		$tw.boot.boot();
+		const original = JSON.parse($tw.loadPluginFolder(path.join(__dirname, "..", "..", "plugins", "tiddlydesktop")).text).tiddlers, here = JSON.parse(plugin);
+		ok("the plugin is the original", Object.keys(original).every(t => JSON.stringify(original[t]) === JSON.stringify(here[t]) || t === "$:/TiddlyDesktop/version"), Object.keys(original).filter(t => JSON.stringify(original[t]) !== JSON.stringify(here[t])));
+		for(const [button, tiddler, text] of [["Settings", "$:/TiddlyDesktop/Settings", /Backups[^]*Version\s*\d/], ["Help", "$:/TiddlyDesktop/Help", /Introduction/]]) {
+			await page("[...document.querySelectorAll('.td-toolbar button')].find(b=>b.textContent.trim()===" + JSON.stringify(button) + ").click();1");
+			ok(button + " opens", await until(() => phone.sh("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'; true").includes("PartActivity"), 5000));
+			const shown = await back("$tw.desktop.windowList.windows.get(" + JSON.stringify(tiddler) + ").container.innerText");
+			ok(button + " has its content", text.test(shown), shown);
+			const width = await back("$tw.desktop.windowList.windows.get(" + JSON.stringify(tiddler) + ").container.ownerDocument.defaultView.innerWidth");
+			ok(button + " is as wide as the phone", width > 200 && width < 600, width);
+			phone.back();
+			await until(() => phone.sh("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'; true").includes("MainActivity"), 4000);
+		}
+		await page("[...document.querySelectorAll('.td-toolbar button')].find(b=>b.textContent.trim()==='Backstage').click();1");
+		ok("Backstage shows the full TiddlyWiki", await until(() => back("!!document.querySelector('.tc-page-container .tc-sidebar-header')&&document.visibilityState==='visible'"), 6000));
+		phone.back();
+		await sleep(500);
+		// The next start: the picture first, then the same list
+		phone.sh("am force-stop " + APP);
+		phone.start();
+		ok("the next start shows the list as it was", await until(() => page("document.body.innerText.includes(" + JSON.stringify("wikifile://" + one) + ")")));
+		ok("and it goes live again", await live() && await page("document.querySelectorAll('.td-wikilist-item').length") === 1);
+		await page("document.querySelector('.td-wikilist-button-remove').click();1");
+		ok("remove takes it off the list, not off the disk", await until(() => page("!document.querySelector('.td-wikilist-item')")) && phone.exists(one));
+	},
+	async old() { phone.fresh(); phone.start(); await live(); for(const v of ["5.1.0", "5.1.22"]) { await tw5(v, path.join(FIX, "tw5-" + v + ".html")); } },
+	async current() { phone.fresh(); phone.start(); await live(); for(const v of ["5.1.23", "5.3.6"]) { await tw5(v, path.join(FIX, "tw5-" + v + ".html")); } await tw5("current", EMPTY); },
+	async classic() {
+		phone.fresh(); phone.start(); await live();
+		for(const v of ["2.4.1", "2.6.5", "2.10.2"]) {
+			const file = HOME + "/50% ü/classic " + v + " ü#1.html";
+			phone.push(path.join(FIX, "classic-" + v + ".html"), file);
+			let wiki = await open(file, "classic");
+			await phone.js(wiki, "config.options.chkSaveBackups=true;store.saveTiddler('Test','Test'," + LIT + ",'me',new Date(),[],{});store.setDirty(true);saveChanges();1");
+			ok(v + ": saves", await until(() => /title="Test"/.test(phone.read(file))));
+			// Classic takes its old file and replaces only the tiddlers in it, the title and the markup from its MarkupPre… tiddlers
+			const around = text => [text.slice(0, text.search(/<title>|<!--PRE-HEAD-START-->/)), text.slice(text.indexOf("<!--POST-STOREAREA-->"))].join("|").replace(/\n+/g, "\n"), was = fs.readFileSync(path.join(FIX, "classic-" + v + ".html"), "utf8"), now = phone.read(file);
+			ok(v + ": nothing of ours is in the file", !/TDBridge|__td\b/.test(now) && around(now) === around(was), around(now).length + " " + around(was).length);
+			ok(v + ": makes its own backup", phone.sh("ls " + Phone.q(path.posix.dirname(file)) + " | grep -c " + Phone.q("classic " + v + ".*\\.[0-9]*\\.html")).trim() === "1", phone.sh("ls " + Phone.q(path.posix.dirname(file))));
+			phone.back();
+			ok(v + ": closes", await gone(file));
+			wiki = await open(file, "classic");
+			ok(v + ": everything is there after reopening", await phone.js(wiki, "store.getTiddlerText('Test')") === TEXT);
+			phone.back();
+			await gone(file);
+		}
+	},
+	async folder() {
+		phone.fresh(); phone.start(); await live();
+		const dir = HOME + "/Ordner ü";
+		phone.sh("mkdir -p " + Phone.q(dir));
+		fs.writeFileSync("/tmp/td-info-" + process.pid, '{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}');
+		phone.adb("push", "/tmp/td-info-" + process.pid, dir + "/tiddlywiki.info");
+		fs.unlinkSync("/tmp/td-info-" + process.pid);
+		let wiki = await open(dir, "folder");
+		await phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'Prüfung 日本',text:" + LIT + "}));1");
+		const saved = () => phone.sh("cat " + Phone.q(dir) + "/tiddlers/*日本* 2>/dev/null");
+		ok("Node writes the tiddler", await until(() => saved().includes(TEXT)), saved());
+		await phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'Last words',text:'a moment before closing'}));1");
+		phone.back();
+		ok("closing right after an edit saves without asking", await gone(dir) && await until(() => phone.exists(dir + "/tiddlers/Last words.tid")));
+		wiki = await open(dir, "folder");
+		ok("everything is there after reopening", await phone.js(wiki, "$tw.wiki.getTiddlerText('Prüfung 日本')") === TEXT && await phone.js(wiki, "$tw.wiki.getTiddlerText('Last words')") === "a moment before closing");
+		await phone.js(wiki, "$tw.wiki.deleteTiddler('Last words');1");
+		ok("deleting works", await until(() => !phone.exists(dir + "/tiddlers/Last words.tid")));
+		phone.endNode();
+		await phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'After the crash',text:'still here'}));1");
+		ok("it goes on after Android has ended Node", await until(() => phone.exists(dir + "/tiddlers/After the crash.tid"), 25000));
+		phone.back();
+		await gone(dir);
+	},
+	// Through Android's own screens, from an app that may not touch any file yet
+	async choose() {
+		const sdk = phone.fresh(false), name = "Gewählt ü #1.html", file = "/storage/emulated/0/Download/" + name, input = "document.querySelector('.td-toolbar input[type=file]:not([nwdirectory]):not([nwsaveas])')";
+		phone.sh("rm -rf /sdcard/Download/*ewählt* /sdcard/Download/*Neu*");
+		// Android 10 goes on listing files that are gone, which would push this one out of sight
+		phone.sh("content delete --uri content://media/external/file --where \"_data LIKE '%/Download/Export %'\"; true");
+		phone.push(EMPTY, file);
+		phone.start();
+		await live();
+		await page(input + ".click();1");
+		if(sdk >= 30) {
+			ok("the app explains why it needs access", !!await until(() => phone.see(/^Access to your files$/)));
+			await phone.tap(/^Go to settings$/i);
+			await phone.tap(/^Allow access to manage all files$/);
+			await sleep(500);
+			phone.back();
+		} else { await phone.tap(/^Allow$/i); }
+		const pickFile = async label => {
+			if(!await until(() => phone.see(label), 5000)) {
+				await phone.tap(/^Show roots$/);
+				await phone.tap(/^Downloads$/);
+			}
+			await phone.tap(label);
+		};
+		await pickFile(/^Gewählt/);
+		const wiki = await opened(file, "tw5");
+		ok("Add wiki file opens the file itself", !!wiki);
+		ok("which goes on the list with its path", await until(() => back("$tw.wiki.tiddlerExists(" + JSON.stringify("wikifile://" + file) + ")")));
+		await phone.js(wiki, "{const i=document.createElement('input');i.type='file';i.id='pick';i.onchange=()=>window.got=i.files[0].path;document.body.appendChild(i);i.click();1}");
+		await pickFile(/^Gewählt/);
+		ok("File.path inside a wiki", await until(() => phone.js(wiki, "window.got")) === file, await phone.js(wiki, "window.got"));
+		ok("a made-up file has no path", await phone.js(wiki, "new File(['x'],'x.txt').path") === "");
+		phone.back();
+		await gone(file);
+		// Create new wiki, from the wiki in the list
+		phone.start();
+		await until(() => page("!!document.querySelector('.td-wikilist-item')"));
+		await page("[...document.querySelectorAll('.td-toolbar button')].find(b=>b.textContent.trim()==='Create new wiki').click();1");
+		ok("Create new wiki offers a clone", await until(() => page("[...document.querySelectorAll('.td-create-wiki-dropdown .td-file-input-wrapper')].some(e=>e.textContent.includes('Gewählt'))")));
+		await page("[...document.querySelectorAll('.td-create-wiki-dropdown .td-file-input-wrapper')].find(e=>e.textContent.includes('Gewählt')).querySelector('input').click();1");
+		const field = await until(() => phone.screen().find(i => /EditText/.test(i.kind) && /documentsui/.test(i.pkg)));
+		ok("Android asks where to", !!field && field.text === "index.html", field && field.text);
+		await phone.tap(/^Save$/i);
+		const made = await until(async() => (await phone.pages()).find(p => /index(?:%20\(\d+\))?\.html$/.test(p.url)), 12000), where = made && decodeURIComponent(made.url.slice(7));
+		ok("the copy opens", !!made && await until(() => phone.js(made, READY.tw5)), where);
+		ok("and is complete, without a backup of the empty file Android had made", !!where && phone.read(where).length === fs.readFileSync(EMPTY, "utf8").length && !phone.exists(where + "_backup"));
+		if(where) { phone.back(); await gone(where); phone.sh("rm " + Phone.q(where)); }
+		phone.sh("rm " + Phone.q(file));
+	},
+	async attachments() {
+		phone.fresh(); phone.start(); await live();
+		const dir = HOME + "/Bilder", file = dir + "/wiki.html", png = "/tmp/td-pic-" + process.pid + ".png", other = "/storage/emulated/0/Pictures/td test/andere ü.png";
+		fs.writeFileSync(png, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAIAAABLMMCEAAAADklEQVR42mNgGAWDEwAAAZQAAZ4k4esAAAAASUVORK5CYII=", "base64"));
+		phone.push(EMPTY, file);
+		phone.push(png, dir + "/neben ü.png");
+		phone.push(png, other);
+		fs.unlinkSync(png);
+		let wiki = await open(file, "tw5");
+		const load = src => "new Promise(d=>{const i=new Image();i.onload=()=>d(i.width);i.onerror=()=>d(0);i.src=" + JSON.stringify(src) + "})";
+		ok("the wiki runs at its real address", await phone.js(wiki, "location.protocol") === "file:");
+		ok("pictures beside it show", await phone.js(wiki, load("neben ü.png")) === 7);
+		ok("the app's private files are out of reach", await phone.js(wiki, load("file:///data/data/" + APP + "/files/state.json")) === 0 && await phone.js(wiki, "fetch('file:///data/data/" + APP + "/files/state.json').then(r=>r.status,()=>0)") !== 200);
+		phone.js(wiki, "window.shown=null;" + load("file://" + encodeURI(other)) + ".then(w=>window.shown=w);1");
+		ok("for a picture from elsewhere it asks", !!await until(() => phone.see(/^Let “/)));
+		await phone.tap(/^Allow$/i);
+		ok("and shows it after a yes", await until(() => phone.js(wiki, "window.shown===7")));
+		phone.back();
+		await gone(file);
+		wiki = await open(file, "tw5");
+		ok("also the next time, without asking", await phone.js(wiki, load("file://" + encodeURI(other))) === 7);
+		// Leaving with changes that are not saved
+		await phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'unsaved',text:'x'}));1");
+		phone.tapAt(20, 400); // TiddlyWiki puts the cursor into its search box
+		const keyboard = () => /mInputShown=true/.test(phone.sh("dumpsys input_method | grep mInputShown"));
+		if(await until(keyboard, 3000)) {
+			phone.back();
+			ok("back closes the keyboard first", await until(() => !keyboard(), 3000) && await phone.js(wiki, "$tw.wiki.getTiddlerText('unsaved')") === "x");
+		}
+		phone.back();
+		ok("unsaved changes are not lost silently", !!await until(() => phone.see(/has unsaved changes/)));
+		await phone.tap(/^Keep it open$/i);
+		await sleep(600);
+		ok("keep it open keeps it", await phone.js(wiki, "$tw.wiki.getTiddlerText('unsaved')") === "x");
+		phone.back();
+		await phone.tap(/^Close without saving$/i);
+		ok("close without saving closes it", await gone(file) && !phone.read(file).includes('"unsaved"'));
+		phone.sh("rm -r " + Phone.q(path.posix.dirname(other)));
+	},
+	// What other apps and the system have to do with it
+	async system() {
+		phone.fresh();
+		const file = HOME + "/von außen.html", top = () => phone.sh("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'; true"), down = "/storage/emulated/0/Download/";
+		phone.push(EMPTY, file);
+		// Another app hands over a wiki while TiddlyDesktop is not running
+		phone.sh("am start -a android.intent.action.VIEW -t text/html -d " + Phone.q("content://com.android.externalstorage.documents/document/primary%3A" + encodeURIComponent("Documents/TiddlyDesktop test/von außen.html")) + " -n " + APP + "/com.tiddlywiki.tiddlydesktop.OpenActivity");
+		const wiki = await opened(file, "tw5");
+		ok("a wiki opens from another app, before the list has started", !!wiki);
+		// Dialogs of a page
+		await phone.js(wiki, "setTimeout(()=>{window.said=prompt('Dein Name?','vor')},50);1");
+		ok("prompt() asks", !!await until(() => phone.see(/Dein Name\?/)));
+		await phone.tap(/^OK$/i);
+		ok("and answers", await until(() => phone.js(wiki, "window.said")) === "vor");
+		await phone.js(wiki, "setTimeout(()=>{window.sure=confirm('Sicher?')},50);1");
+		await until(() => phone.see(/Sicher\?/));
+		await phone.tap(/^Cancel$/i);
+		ok("confirm() can be declined", await until(async() => await phone.js(wiki, "window.sure") === false));
+		// Exports. The second time the file has been deleted behind Android's back, the third time it is still there.
+		const exports = () => phone.sh("cd " + Phone.q(down) + "; for f in Export*; do [ -e \"$f\" ] && echo \"$f\"; done; true").trim().split("\n").filter(Boolean), clear = () => phone.sh("rm -f " + Phone.q(down) + "Export*"), forget = () => phone.sh("content delete --uri content://media/external/file --where \"_data LIKE '%/Download/Export %'\"; true");
+		clear();
+		for(const [what, before, count] of [["a download arrives in Downloads with its name and content", clear, 1], ["also when the last one has been deleted", clear, 1], ["and never replaces one", () => 0, 2]]) {
+			before();
+			await phone.js(wiki, "{const a=document.createElement('a');a.download='Export ü 1.txt';a.href=URL.createObjectURL(new Blob([" + LIT + "],{type:'text/plain'}));document.body.appendChild(a);a.click();a.remove();1}");
+			ok(what, await until(() => { const files = exports(); return files.length === count && files.every(f => /^Export ü 1(?: \(\d+\))*\.txt$/.test(f) && phone.read(down + f) === TEXT); }), exports().join());
+		}
+		clear();
+		forget();
+		// A window that TiddlyWiki opens and fills
+		await phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'Fenster',text:'Inhalt im eigenen Fenster'}));$tw.rootWidget.dispatchEvent({type:'tm-open-window',param:'Fenster',event:{}});1");
+		ok("a tiddler opens in a window of its own", !!await until(() => /PartActivity/.test(top()) && phone.see(/Inhalt im eigenen Fenster/)), top());
+		phone.back();
+		ok("and back leads to the wiki", await until(() => /WikiActivity/.test(top()), 4000), top());
+		// Links
+		await phone.js(wiki, "{const a=document.createElement('a');a.href='http://127.0.0.1:9/';a.target='_blank';a.rel='noopener noreferrer';a.textContent='x';document.body.appendChild(a);a.click();1}");
+		ok("a link opens in the browser", await until(() => !top().includes(APP), 8000), top());
+		const parts = () => +phone.sh("dumpsys activity activities | grep 'Hist.*PartActivity' | grep -vc ' f}'; true").trim();
+		ok("and leaves no empty window behind", await until(() => parts() === 0, 3000), parts());
+		phone.start();
+		await live();
+		const behind = async() => (await phone.pages()).filter(p => /backstage\.tiddlydesktop\.internal\/(?:backstage\.html)?$/.test(p.url)).length;
+		ok("only one backstage is running", await until(async() => await behind() === 1, 3000), await behind());
+		ok("the wiki is on the list, which has started meanwhile", await until(() => page("[...document.querySelectorAll('.td-wiki-url')].some(e=>e.textContent.trim()===" + JSON.stringify("wikifile://" + file) + ")")));
+		await page("document.querySelector('.td-wikilist-button-reveal').click();1");
+		ok("reveal shows the folder", await until(() => /documentsui|files/i.test(top()), 8000), top());
+	},
+	// Closing a wiki and opening it again at once: the old screen is still on its way out
+	async quick() {
+		phone.fresh(); phone.start(); await live();
+		const file = HOME + "/quick.html", dir = HOME + "/quick folder", info = "/tmp/td-info-" + process.pid;
+		phone.push(EMPTY, file);
+		fs.writeFileSync(info, '{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}');
+		phone.push(info, dir + "/tiddlywiki.info");
+		fs.unlinkSync(info);
+		for(const [target, kind] of [[file, "tw5"], [dir, "folder"]]) {
+			phone.sh("logcat -c -b events");
+			await open(target, kind);
+			let good = 0;
+			const pauses = [0, 100, 250, 400, 900];
+			for(const pause of pauses) {
+				// A page that takes its time to leave, so that the wiki is really asked for in between
+				await phone.js(await opened(target, kind), "addEventListener('beforeunload',()=>{const t=Date.now();while(Date.now()-t<700);});1");
+				if(kind === "folder") { await phone.js(await opened(target, kind), "$tw.wiki.addTiddler(new $tw.Tiddler({title:'Round " + pause + "',text:'x'}));1"); }
+				// In one go on the phone, so that the pause is what it says. `cmd` answers at once, `am` would take its time to start.
+				phone.sh("input keyevent BACK; sleep " + pause / 1000 + "; cmd activity start-activity -a android.intent.action.VIEW -t text/html -d " + Phone.q("content://com.android.externalstorage.documents/document/primary%3A" + encodeURIComponent(target.slice("/storage/emulated/0/".length))) + " -n " + APP + "/com.tiddlywiki.tiddlydesktop.OpenActivity");
+				await sleep(1500);
+				if(await opened(target, kind).then(() => true, () => false)) { good++; }
+			}
+			const between = +phone.sh("logcat -d -b events | grep -E '(am|wm)_new_intent' | grep -c WikiActivity; true").trim();
+			ok(kind + ": was asked for while it was closing", between > 0, between);
+			ok(kind + ": is there again each time", good === pauses.length, good + " of " + pauses.length);
+			if(kind === "folder") { ok("and nothing was lost", await until(() => pauses.every(p => phone.exists(dir + "/tiddlers/Round " + p + ".tid")), 4000)); }
+			phone.back();
+			await gone(target);
+		}
+	},
+	// Android ends or loses parts of the app. None of it may cost the user anything that was saved.
+	async crash() {
+		phone.fresh(); phone.start(); await live();
+		const file = HOME + "/crash.html";
+		phone.push(EMPTY, file);
+		const wiki = await open(file, "tw5"), pid = phone.sh("pidof " + APP).trim();
+		await phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'Saved',text:'x'}));$tw.rootWidget.dispatchEvent({type:'tm-save-wiki'});1");
+		await until(() => phone.read(file).includes('"Saved"'));
+		// With a window of a wiki in front, while the list is out of sight
+		await phone.js(wiki, "$tw.rootWidget.dispatchEvent({type:'tm-open-window',param:'GettingStarted',event:{}});1");
+		const parts = () => +phone.sh("dumpsys activity activities | grep 'Hist.*PartActivity' | grep -vc ' f}'; true").trim();
+		await until(() => parts() === 1);
+		phone.cdp(wiki, "Page.crash").catch(() => 0);
+		await sleep(1500);
+		ok("no empty window stays", await until(() => parts() === 0, 4000), parts());
+		ok("the app survives when the browser engine crashes", phone.sh("pidof " + APP).trim() === pid);
+		phone.start();
+		ok("the list comes back", await until(async() => { const l = (await phone.pages()).find(p => /wiki-list/.test(p.url)); return l && await phone.js(l, "!document.getElementById('td-ghost')&&!!document.querySelector('.td-wikilist-item')"); }, 20000));
+		await sleep(300);
+		const again = await open(file, "tw5");
+		ok("and the wiki opens again with what was saved", await phone.js(again, "$tw.wiki.getTiddlerText('Saved')") === "x");
+		// The whole app, as when memory runs out
+		phone.sh("input keyevent HOME");
+		// It does so only once the app has been out of sight for a few seconds
+		ok("Android can end the app in the background", await until(async() => { phone.sh("am kill " + APP); await sleep(400); return phone.sh("pidof " + APP + "; true").trim() !== pid; }, 12000));
+		phone.start();
+		ok("after Android has ended everything, the list is complete", await live() && await until(() => page("[...document.querySelectorAll('.td-wiki-url')].some(e=>e.textContent.includes('crash.html'))")));
+		ok("no Node process is left behind", +phone.own("pidof libnode.so | wc -w").trim() === 2, phone.own("pidof libnode.so"));
+	},
+	// Folder wikis through Android's own screens
+	async folders() {
+		const sdk = phone.fresh(), dir = "/storage/emulated/0/Documents/Aa ü";
+		phone.sh("rm -rf " + Phone.q(dir));
+		const info = "/tmp/td-info-" + process.pid;
+		fs.writeFileSync(info, '{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}');
+		phone.push(info, dir + "/tiddlywiki.info");
+		fs.unlinkSync(info);
+		phone.start();
+		await live();
+		await page("document.querySelector('.td-toolbar input[nwdirectory]').click();1");
+		await phone.tap(/^Aa ü$/);
+		await phone.tap(/^Use this folder$|^Allow access to/i);
+		if(await until(() => phone.see(/^Allow$/i), 4000)) { await phone.tap(/^Allow$/i); }
+		const wiki = await opened(dir, "folder");
+		ok("Add wiki folder opens it", !!wiki);
+		ok("and lists it with its path", await until(() => back("$tw.wiki.tiddlerExists(" + JSON.stringify("wikifolder://" + dir) + ")")));
+		await phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'Neu',text:'x'}));1");
+		ok("it saves there", await until(() => phone.exists(dir + "/tiddlers/Neu.tid")));
+		phone.back();
+		await gone(dir);
+		phone.sh("rm -rf " + Phone.q(dir));
+	},
+	// Needs the internet. Does YouTube play in each kind of page?
+	async video() {
+		phone.fresh(); phone.start(); await live();
+		const embed = "https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=1&mute=1", html = '<iframe width="360" height="200" src="' + embed + '" allow="autoplay"></iframe>';
+		const plays = async(name, found) => {
+			// A player that lives in another process shows up as a page of its own, otherwise ask what it has reported
+			const state = await until(async() => {
+				const r = await phone.cdpFrames(found, "(()=>{const v=document.querySelector('video');return v?v.currentTime:-1})()");
+				return r > 1 ? r : false;
+			}, 25000);
+			ok(name + ": YouTube plays", !!state);
+			if(!state) { phone.picture("/tmp/td-video-" + serial.replace(/\W/g, "") + ".png"); }
+		};
+		await page("document.body.insertAdjacentHTML('afterbegin'," + JSON.stringify(html) + ");1");
+		await plays("wiki list", await list());
+		await page("document.querySelector('iframe').remove();1");
+		const five = HOME + "/video.html", old = HOME + "/video classic.html";
+		phone.push(EMPTY, five);
+		phone.push(path.join(FIX, "classic-2.6.5.html"), old);
+		let wiki = await open(five, "tw5");
+		await phone.js(wiki, "$tw.wiki.addTiddler({title:'Video',text:" + JSON.stringify(html) + "});$tw.wiki.addTiddler({title:'$:/StoryList',list:'Video'});1");
+		await plays("TiddlyWiki 5", wiki);
+		phone.back();
+		await until(() => phone.see(/^Close without saving$/i), 2500) && await phone.tap(/^Close without saving$/i);
+		await gone(five);
+		wiki = await open(old, "classic");
+		await phone.js(wiki, "document.body.insertAdjacentHTML('afterbegin'," + JSON.stringify(html) + ");1");
+		await plays("Classic", wiki);
+		phone.back();
+		await gone(old);
+		const dir = HOME + "/video folder", info = "/tmp/td-info-" + process.pid;
+		fs.writeFileSync(info, '{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}');
+		phone.push(info, dir + "/tiddlywiki.info");
+		fs.unlinkSync(info);
+		wiki = await open(dir, "folder");
+		await phone.js(wiki, "document.body.insertAdjacentHTML('afterbegin'," + JSON.stringify(html) + ");1");
+		await plays("folder wiki", wiki);
+		phone.back();
+		await gone(dir);
+	}
+};
+(async() => {
+	for(const name of Object.keys(groups).filter(g => !only.length || only.includes(g))) {
+		console.log(name);
+		phone.sh("rm -rf " + Phone.q(HOME));
+		try { await groups[name](); } catch(e) { ok(name, false, e.message); }
+	}
+	console.log(passed + " passed, " + failed + " failed");
+	process.exit(failed ? 1 : 0);
+})();

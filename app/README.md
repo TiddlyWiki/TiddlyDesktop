@@ -22,5 +22,5 @@ Backups go where the setting *Backups* says, by default `<wiki>.html_backup` bes
 | `src/shell.js` | Windows, menus, dialogs, messages |
 | `src/backstage/` | The backstage window, the windows it renders, and the ghost of the wiki list |
 | `../plugins/tiddlydesktop/` | The landing page itself: the original plugin. `scripts/prepare.js` copies it into `resources/` |
-| `src/brain/` | Saving, backups, small app state, folder-wiki servers. Plain Node, to be shared with Android |
+| `src/brain/` | Saving, backups, small app state, folder-wiki servers. Plain Node, shared with [Android](../android/README.md) |
 | `src/shim/` | The save hooks each wiki gets |

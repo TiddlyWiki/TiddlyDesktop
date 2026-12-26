@@ -1,0 +1,370 @@
+package com.tiddlywiki.tiddlydesktop
+
+import android.content.Intent
+import android.content.MutableContextWrapper
+import android.graphics.Bitmap
+import android.net.Uri
+import android.os.Message
+import android.util.Base64
+import android.util.Log
+import android.view.View
+import android.webkit.ConsoleMessage
+import android.webkit.JavascriptInterface
+import android.webkit.JsPromptResult
+import android.webkit.JsResult
+import android.webkit.PermissionRequest
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import org.json.JSONArray
+import org.json.JSONObject
+import org.json.JSONTokener
+import java.io.ByteArrayInputStream
+import java.io.File
+import java.io.IOException
+import java.io.InputStream
+import java.io.SequenceInputStream
+import java.security.SecureRandom
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
+
+/** A wiki that is open. */
+class Wiki(val path: String, val url: String, val kind: String, twice: Boolean) {
+    val id = java.security.MessageDigest.getInstance("SHA-256").digest(path.toByteArray()).joinToString("") { "%02x".format(it) }.take(16)
+    val window = java.util.UUID.randomUUID().toString() // the same wiki opened again is another one
+    var title = File(path).name
+    /*
+     * A single-file wiki lives at its real file:// address, as it always has: Classic only saves there, and TiddlyWiki 5 only
+     * offers external attachments there. TW5 before 5.1.23 trips over a % in its address, so it sees one without.
+     */
+    val seen = if (twice) path.replace("%", "_") else path
+    val address = if (kind == "folder") "https://$id${Page.DOMAIN}/" else Uri.fromFile(File(seen)).toString()
+    @Volatile var socket: String? = null
+    @Volatile var refused = false
+    var remove = false
+    val asking = HashMap<String, java.util.concurrent.CountDownLatch>()
+}
+
+/**
+ * A web page and what it may do. role: "list" shows the wiki list, "backstage" boots the backstage wiki, "wiki" is one of
+ * the user's wikis, "part" a window that one of these has opened and fills by itself.
+ */
+class Page(val role: String, val wiki: Wiki?, val name: String = "") {
+    companion object {
+        const val DOMAIN = ".tiddlydesktop.internal"
+        const val BACKSTAGE = "https://backstage$DOMAIN/"
+        const val IDENTITY = "https://com.tiddlywiki.tiddlydesktop"
+        private val random = SecureRandom()
+        private val script by lazy { Shell.app.assets.open("page.js").use { it.readBytes().toString(Charsets.UTF_8) }.split("__CONFIG__") }
+        private val ELSEWHERE = Regex("^(?:https?|mailto|tel):", RegexOption.IGNORE_CASE)
+        fun elsewhere(url: String) = ELSEWHERE.containsMatchIn(url)
+    }
+
+    val context = MutableContextWrapper(Shell.app)
+    val view = WebView(context)
+    val token = ByteArray(16).also { random.nextBytes(it) }.joinToString("") { "%02x".format(it) }
+    /** The screen this page is in. */
+    val place get() = context.baseContext as? Screen
+    /** The screen that speaks for this page. The backstage is never seen itself, so for it that is the one in front. */
+    val screen get() = if (role == "backstage") Shell.front ?: place else place
+    var opener: Page? = null
+    var leaving = false
+    var onLeft: () -> Unit = {}
+    private val atFile = wiki != null && wiki.kind != "folder"
+    private val bodies = ConcurrentHashMap<String, ByteArray>()
+    private val counter = AtomicInteger()
+    @Volatile private var nextName = ""
+
+    init {
+        view.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            allowFileAccess = atFile
+            allowContentAccess = false
+            mediaPlaybackRequiresUserGesture = false
+            mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+            setSupportMultipleWindows(true)
+            javaScriptCanOpenWindowsAutomatically = true
+            useWideViewPort = role != "part" // windows that TiddlyWiki fills do not say that they fit a phone
+            loadWithOverviewMode = true
+            builtInZoomControls = true
+            displayZoomControls = false
+        }
+        if (role != "part") view.addJavascriptInterface(Bridge(), "TDBridge")
+        view.webViewClient = Client()
+        view.webChromeClient = Chrome()
+        view.setDownloadListener { url, _, disposition, type, _ -> Downloads.start(this, url, disposition, type) }
+        view.setBackgroundColor(0)
+    }
+
+    fun run(code: String, then: (String?) -> Unit = {}) = view.evaluateJavascript(code) { then(it) }
+    /** Hands a message to the page's scripts, the way Electron would. */
+    fun tell(channel: String, vararg args: Any?) = run("window.__td&&__td.receive(" + (listOf(token, channel) + args).joinToString(",") { literal(it) } + ")")
+    private fun literal(value: Any?) = when (value) {
+        null -> "null"
+        is Map<*, *> -> JSONObject(value).toString()
+        is String -> JSONObject.quote(value)
+        else -> value.toString()
+    }.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+    // ---- What the page's scripts can call. These run on a thread of their own, and the page waits for the answer. ----
+
+    inner class Bridge {
+        @JavascriptInterface fun call(token: String, channel: String, args: String): String {
+            if (token != this@Page.token) return "null"
+            return literal(answer(channel, JSONArray(args)))
+        }
+        /** null when the wiki is on the disk, otherwise the reason why it is not. */
+        @JavascriptInterface fun save(token: String, claimed: String?, text: String): String? {
+            if (token != this@Page.token || wiki == null || wiki.kind == "folder") return "This window has no wiki file"
+            return try {
+                Brain.call("save", mapOf("own" to wiki.path, "claimed" to claimed, "kind" to wiki.kind, "url" to wiki.url), text).let { if (it == true) null else it.toString() }
+            } catch (e: Exception) { e.message ?: e.toString() }
+        }
+        @JavascriptInterface fun load(token: String, file: String): String? {
+            if (token != this@Page.token || wiki == null || File(file).path != wiki.path) return null
+            return try { File(wiki.path).readText() } catch (e: IOException) { null }
+        }
+        @JavascriptInterface fun ghost(token: String, name: String): String? {
+            if (token != this@Page.token || role != "list") return null
+            return try {
+                if (name == Shell.ghost.name) Shell.ghost.readText() else Shell.app.assets.open(name).use { it.readBytes().toString(Charsets.UTF_8) }
+            } catch (e: IOException) { null }
+        }
+        @JavascriptInterface fun saveGhost(token: String, text: String) {
+            if (token != this@Page.token || role != "backstage") return
+            val fresh = File(Shell.ghost.path + ".new")
+            try { fresh.writeText(text); fresh.renameTo(Shell.ghost) } catch (e: IOException) { Log.w("TiddlyDesktop", "ghost", e) }
+        }
+        @JavascriptInterface fun stash(token: String, body: String, binary: Boolean): String? {
+            if (token != this@Page.token) return null
+            val id = counter.incrementAndGet().toString()
+            bodies[id] = if (binary) Base64.decode(body, Base64.DEFAULT) else body.toByteArray()
+            return id
+        }
+    }
+
+    private fun answer(channel: String, args: JSONArray): Any? {
+        val own = role == "list" || role == "backstage"
+        fun text(i: Int) = if (args.isNull(i)) null else args.optString(i)
+        when (channel) {
+            "desktop" -> if (own) Shell.main { Shell.action(this, args.getString(0), args) }
+            "desktop-choose" -> if (own) Shell.main {
+                val options = args.getJSONObject(1)
+                Chooser.saveAsOrFolder(this, if (options.isNull("saveAs")) null else options.getString("saveAs"), options.optString("accept") == ".html") {
+                    run("__td.answer(" + literal(token) + "," + args.getInt(0) + "," + literal(it) + ")")
+                }
+            }
+            "synced" -> Shell.main { if (leaving) view.loadUrl("about:blank") }
+            "is-folder" -> return own && File(args.getString(0)).isDirectory
+            "trace" -> Trace.mark(args.getString(0))
+            "window-name" -> nextName = args.getString(0)
+            "path-of" -> return Chooser.pathOf(args.getString(0), args.getLong(1))
+            "colour" -> args.getInt(0).let { Shell.main { if (view.alpha == 1f) screen?.colour(it) } }
+            "wiki-path" -> return wiki?.path
+            "wiki-given" -> if (wiki != null && wiki.kind != "folder") text(0)?.let { file ->
+                // Only what the user has really picked
+                if (Chooser.picked(file)) try { Brain.call("grant", mapOf("wiki" to wiki.path, "target" to file)) } catch (e: Exception) { Log.w("TiddlyDesktop", "grant", e) }
+            }
+            "wiki-icon" -> if (wiki != null) icon(args.getString(0))?.let { Shell.tell("wiki-favicon", mapOf("url" to wiki.url) + it) }
+        }
+        return null
+    }
+
+    /** A data: icon as TiddlyWiki stores pictures: SVG as text, everything else as base64. */
+    private fun icon(url: String): Map<String, String>? {
+        val m = if (url.length < 500000) Regex("^data:(image/[\\w.+-]+)(?:;[^,;]*)*?(;base64)?,(.*)$", RegexOption.DOT_MATCHES_ALL).find(url) else null
+        val (type, base64, body) = m?.destructured ?: return null
+        val bytes = try { if (base64.isEmpty()) Uri.decode(body).toByteArray() else Base64.decode(Uri.decode(body), Base64.DEFAULT) } catch (e: IllegalArgumentException) { return null }
+        return mapOf("type" to type, "text" to if (type == "image/svg+xml") bytes.toString(Charsets.UTF_8) else Base64.encodeToString(bytes, Base64.NO_WRAP))
+    }
+
+    // ---- What the page gets to see ----
+
+    /** Our script becomes the first thing in the page. The file itself never contains it. */
+    private fun withScript(page: InputStream): InputStream {
+        val config = JSONObject(mapOf("token" to token, "role" to role, "kind" to (wiki?.kind ?: ""), "data" to Brain.data.path))
+        val start = ByteArray(65536)
+        var length = 0
+        while (length < start.size) { val n = page.read(start, length, start.size - length); if (n < 0) break; length += n }
+        val text = String(start, 0, length, Charsets.ISO_8859_1)
+        val at = (Regex("<head(?:\\s[^>]*)?>", RegexOption.IGNORE_CASE).find(text) ?: Regex("<html(?:\\s[^>]*)?>", RegexOption.IGNORE_CASE).find(text) ?: Regex("<!doctype[^>]*>", RegexOption.IGNORE_CASE).find(text))?.range?.last?.plus(1) ?: 0
+        val ours = ("<script>" + script[0] + config.toString().replace("<", "\\u003c") + script[1] + "</script>").toByteArray()
+        return SequenceInputStream(java.util.Collections.enumeration(listOf(ByteArrayInputStream(start, 0, at), ByteArrayInputStream(ours), ByteArrayInputStream(start, at, length - at), page)))
+    }
+
+    private fun html(status: Int, reason: String, body: InputStream) = WebResourceResponse("text/html", "utf-8", status, reason, mapOf("Cache-Control" to "no-store"), body)
+    private fun refuse(why: String) = WebResourceResponse("text/plain", "utf-8", 403, "Forbidden", emptyMap(), ByteArrayInputStream(why.toByteArray()))
+
+    private fun answerFor(request: WebResourceRequest): WebResourceResponse? {
+        val url = request.url
+        if (url.scheme == "file") return file(request)
+        val host = url.host ?: return null
+        if (!host.endsWith(DOMAIN)) return if (atFile && !request.isForMainFrame) introduced(request) else null
+        if (role == "list" && url.path == "/wiki-list.html") return html(200, "OK", withScript(Shell.app.assets.open("wiki-list.html")))
+        val socket: () -> String = when {
+            role == "backstage" && url.toString().startsWith(BACKSTAGE) -> Shell::backstageSocket
+            role == "wiki" && wiki?.kind == "folder" && host == wiki.id + DOMAIN -> { { Shell.folderSocket(wiki) } }
+            else -> return refuse("Not yours")
+        }
+        val first = request.isForMainFrame && request.method == "GET" && (url.path == "/" || url.path == "/backstage.html")
+        val path = if (first) "/" else url.encodedPath + (url.encodedQuery?.let { "?$it" } ?: "")
+        val headers = request.requestHeaders.filterKeys { it.lowercase() !in setOf("x-td-body", "host", "origin", "referer", "connection", "content-length", "accept-encoding") }
+        val body = request.requestHeaders.entries.find { it.key.equals("x-td-body", true) }?.let { bodies.remove(it.value) }
+        val reply = try { Http.send(socket(), request.method, path, headers, body) } catch (e: IOException) {
+            // Android may have ended Node while the app was in the background. Then it is started again.
+            if (request.method == "POST") throw e // it may have arrived, and twice may be once too often
+            wiki?.socket = null
+            Http.send(socket(), request.method, path, headers, body)
+        }
+        val type = reply.headers["content-type"] ?: "text/plain"
+        val content = if (first && type.startsWith("text/html")) withScript(reply.body) else reply.body
+        // Android does not let us pass a redirection on, so let the page do it
+        if (reply.status in 300..399) return html(200, "OK", ByteArrayInputStream(("<meta http-equiv=refresh content=\"0;url=" + (reply.headers["location"] ?: "/").replace("\"", "%22") + "\">").toByteArray()))
+        return WebResourceResponse(type.substringBefore(";").trim(), if (type.contains("charset=")) type.substringAfter("charset=").trim() else null, reply.status, reply.reason.ifEmpty { "OK" },
+            reply.headers.filterKeys { it !in setOf("content-type", "connection", "content-length", "transfer-encoding") }, content)
+    }
+
+    /**
+     * YouTube and others play only for a page that says who it is. Pages at a web address of ours do, those at file:// can not.
+     * So for what such a wiki embeds, the app asks for the player's page itself and says that it is TiddlyDesktop, in the form
+     * YouTube wants: https://developers.google.com/youtube/terms/required-minimum-functionality
+     */
+    private fun introduced(request: WebResourceRequest): WebResourceResponse? {
+        fun header(name: String) = request.requestHeaders.entries.find { it.key.equals(name, true) }?.value
+        if (request.method != "GET" || header("Referer") != null || header("Accept")?.startsWith("text/html") != true) return null
+        val connection = java.net.URL(request.url.toString()).openConnection() as java.net.HttpURLConnection
+        connection.connectTimeout = 15000
+        connection.readTimeout = 30000
+        connection.instanceFollowRedirects = false
+        for ((name, value) in request.requestHeaders) if (!name.equals("Accept-Encoding", true)) connection.setRequestProperty(name, value)
+        connection.setRequestProperty("Referer", IDENTITY)
+        val status = try { connection.responseCode } catch (e: IOException) { return null } // the browser says it better
+        if (status in 300..399) return html(200, "OK", ByteArrayInputStream(("<script>location.replace(" + JSONObject.quote(java.net.URL(connection.url, connection.getHeaderField("Location") ?: "/").toString()).replace("<", "\\u003c") + ")</script>").toByteArray()))
+        val type = connection.contentType ?: "text/html"
+        val headers = connection.headerFields.filterKeys { it != null && it.lowercase() !in setOf("content-type", "content-length", "content-encoding", "transfer-encoding", "connection", "set-cookie") }.mapValues { it.value.joinToString(", ") }
+        return WebResourceResponse(type.substringBefore(";").trim(), if (type.contains("charset=")) type.substringAfter("charset=").trim(' ', '"') else null, status, connection.responseMessage?.ifEmpty { null } ?: "OK",
+            headers, connection.errorStream ?: connection.inputStream)
+    }
+
+    /** A wiki may read its own folder, what the user has given it, and pictures and the like from elsewhere once the user has agreed. */
+    private fun file(request: WebResourceRequest): WebResourceResponse? {
+        val wiki = wiki ?: return refuse("Not a wiki")
+        val asked = File(request.url.path ?: return refuse("No path")).canonicalOrSame()
+        val root = File(wiki.path).parentFile!!
+        val seenRoot = File(wiki.seen).parentFile!!
+        val file = if (seenRoot == root || !asked.startsWith(seenRoot)) asked else File(root, asked.relativeTo(seenRoot).path)
+        if (request.isForMainFrame && request.url.path == wiki.seen) return html(200, "OK", withScript(File(wiki.path).inputStream()))
+        if (File(Shell.app.applicationInfo.dataDir).let { file.startsWith(it) || file.startsWith(it.canonicalFile) }) return refuse("Private")
+        if (!file.startsWith(root.canonicalOrSame()) && !file.startsWith(root) && !Shell.mayShow(this, wiki, file)) return refuse("Outside this wiki's folder")
+        if (!file.exists()) return WebResourceResponse("text/plain", "utf-8", 404, "Not found", emptyMap(), ByteArrayInputStream(ByteArray(0)))
+        if (file == asked) return null
+        val type = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(file.extension.lowercase()) ?: "application/octet-stream"
+        return WebResourceResponse(type, null, file.inputStream())
+    }
+    private fun File.canonicalOrSame() = try { canonicalFile } catch (e: IOException) { this }
+
+    private inner class Client : WebViewClient() {
+        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? = try {
+            answerFor(request)
+        } catch (e: Exception) {
+            Log.w("TiddlyDesktop", "${request.method} ${request.url}", e)
+            val text = (e.message ?: e.toString()).replace("&", "&amp;").replace("<", "&lt;")
+            html(500, "Failed", ByteArrayInputStream(("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><title>Could not start</title><style>:root{color-scheme:light dark}body{font:15px sans-serif;margin:2em}pre{white-space:pre-wrap}</style>" +
+                "<h1>This wiki could not start</h1><pre>$text</pre>").toByteArray()))
+        }
+
+        override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+            val url = request.url.toString()
+            if (!request.isForMainFrame) return !(elsewhere(url) || url.startsWith("about:") || url.startsWith("file:"))
+            val own = wiki?.address ?: BACKSTAGE
+            if (url.substringBefore("#") == own.substringBefore("#") || (wiki?.kind == "folder" && url.startsWith(own)) || (role == "part" && !elsewhere(url))) return false
+            Shell.openLink(this@Page, url)
+            Shell.unneeded(this@Page)
+            return true
+        }
+
+        override fun onPageStarted(view: WebView, url: String, icon: Bitmap?) { if (leaving && url == "about:blank") { leaving = false; onLeft() } }
+
+        override fun onPageFinished(view: WebView, url: String) {
+            if (role == "wiki" && url != "about:blank") Trace.mark("wiki loaded")
+        }
+
+        override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+            Shell.main { Shell.pageGone(this@Page) }
+            return true
+        }
+    }
+
+    private inner class Chrome : WebChromeClient() {
+        override fun onReceivedTitle(view: WebView, title: String) {
+            if (wiki == null || role != "wiki" || view.url == "about:blank" || title.isEmpty()) return
+            wiki.title = title
+            Shell.tell("wiki-title", mapOf("url" to wiki.url, "kind" to wiki.kind, "title" to title))
+            (screen as? WikiActivity)?.named(title)
+        }
+
+        override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, message: Message): Boolean {
+            val name = nextName
+            nextName = ""
+            val child = Page(if (role == "list" && name == "backstage") "backstage" else "part", wiki, name)
+            child.opener = this@Page
+            Shell.adopt(this@Page, child)
+            (message.obj as WebView.WebViewTransport).webView = child.view
+            message.sendToTarget()
+            if (child.role == "backstage") Shell.main { child.view.loadUrl(BACKSTAGE + "backstage.html") }
+            return true
+        }
+        override fun onCloseWindow(window: WebView) { (screen as? PartActivity)?.finish() }
+
+        override fun onShowFileChooser(view: WebView, answer: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
+            Chooser.files(this@Page, params) { answer.onReceiveValue(it) }
+            return true
+        }
+
+        private fun title() = wiki?.title ?: "TiddlyDesktop"
+        override fun onJsAlert(view: WebView, url: String, message: String, result: JsResult): Boolean {
+            val screen = screen ?: return false
+            screen.dialog(title(), message, R.string.ok, 0) { result.confirm() }
+            return true
+        }
+        override fun onJsConfirm(view: WebView, url: String, message: String, result: JsResult): Boolean {
+            val screen = screen ?: return false
+            screen.dialog(title(), message, R.string.ok, R.string.cancel) { if (it) result.confirm() else result.cancel() }
+            return true
+        }
+        override fun onJsPrompt(view: WebView, url: String, message: String, value: String?, result: JsPromptResult): Boolean {
+            val screen = screen ?: return false
+            Chooser.askText(screen, title(), message, value ?: "") { if (it == null) result.cancel() else result.confirm(it) }
+            return true
+        }
+        override fun onJsBeforeUnload(view: WebView, url: String, message: String, result: JsResult): Boolean {
+            // A reload of the backstage would orphan the windows it has filled. It has asked for a fresh start instead.
+            if (role == "backstage") { result.cancel(); return true }
+            val screen = screen ?: return false
+            screen.dialog(screen.getString(R.string.unsaved, title()), screen.getString(R.string.unsaved_text), R.string.close_anyway, R.string.keep_open) {
+                if (it) result.confirm() else { leaving = false; wiki?.remove = false; result.cancel() }
+            }
+            return true
+        }
+
+        override fun onPermissionRequest(request: PermissionRequest) = Shell.main { Chooser.permission(this@Page, request) }
+
+        private var full: View? = null
+        override fun onShowCustomView(view: View, callback: CustomViewCallback) { full = view; screen?.root?.addView(view) }
+        override fun onHideCustomView() { full?.let { screen?.root?.removeView(it) }; full = null }
+
+        override fun onConsoleMessage(message: ConsoleMessage): Boolean {
+            if (message.messageLevel() == ConsoleMessage.MessageLevel.ERROR) Log.w("TiddlyDesktop", "$role: ${message.message()} (${message.sourceId().take(80)}:${message.lineNumber()})")
+            return true
+        }
+    }
+}
+
+/** The value of a JavaScript expression as evaluateJavascript reports it. */
+fun decoded(value: String?): Any? = value?.let { JSONTokener(it).nextValue() }.takeIf { it != JSONObject.NULL }

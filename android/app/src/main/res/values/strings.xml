@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">TiddlyDesktop</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="not_now">Not now</string>
+    <string name="open">Open</string>
+    <string name="allow">Allow</string>
+    <string name="deny">Don\'t allow</string>
+    <string name="access_title">Access to your files</string>
+    <string name="access_text">Your wikis are ordinary files on this device, wherever you keep them. To open and save them there, TiddlyDesktop needs access to all files.</string>
+    <string name="access_yes">Go to settings</string>
+    <string name="not_opened">This wiki could not be opened</string>
+    <string name="not_a_wiki">%1$s\n\nChoose a TiddlyWiki .html file, or a folder that contains a tiddlywiki.info file.</string>
+    <string name="missing">%1$s\n\nIt has been moved, renamed or deleted, or its card is not in the device.</string>
+    <string name="no_access">%1$s\n\nTiddlyDesktop has no access to your files.</string>
+    <string name="no_path">This file is not stored on the device itself, so it can not be opened from here. Copy it to the device first.</string>
+    <string name="not_created">The wiki could not be created</string>
+    <string name="folder_name">Name of the new folder</string>
+    <string name="unsaved">“%1$s” has unsaved changes.</string>
+    <string name="unsaved_text">If you close it now, they are lost.</string>
+    <string name="keep_open">Keep it open</string>
+    <string name="close_anyway">Close without saving</string>
+    <string name="not_reachable">“%1$s” is not reachable for other devices</string>
+    <string name="show_from">Let “%1$s” show files from this folder?</string>
+    <string name="open_link">Open this link with another app?</string>
+    <string name="no_app">No app on this device can open this.</string>
+    <string name="no_page">This version has no page for %1$s</string>
+    <string name="saved_to">Saved to Downloads: %1$s</string>
+    <string name="use">Allow “%1$s” to use: %2$s?</string>
+    <string name="not_saved">“%s” could not be saved.</string>
+</resources>

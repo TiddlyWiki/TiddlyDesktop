@@ -1,0 +1,45 @@
+# TiddlyDesktop Quicksilver for Android
+
+The same TiddlyDesktop as in [`../app`](../app/README.md): the original landing page, booted by the backstage
+wiki on Node, with the same code for saving, backups and folder wikis. Why it is built this way:
+[`../DESIGN.md`](../DESIGN.md#android).
+
+```
+(cd ../app && npm install)        # TiddlyWiki, and the parts shared with the desktop version
+./gradlew assembleDebug           # app/build/outputs/apk/debug/app-<abi>-debug.apk
+./gradlew installDebug            # on the connected phone
+node test/run.js <device>         # everything below, on a phone or an emulator
+```
+
+Needs a JDK (17 or newer), Node, and the Android SDK (`ANDROID_HOME`) with platform 36 and build tools 37.0.0.
+The first build fetches Node for Android from the Termux project and checks it against the checksums of their
+package index. Runs on Android 7 and later, on 64-bit ARM and x86 devices.
+
+It installs beside the preview app and beside the old one: its id is `com.tiddlywiki.tiddlydesktop.quicksilver`.
+
+| Path | What |
+|---|---|
+| `app/src/main/java/…/Shell.kt` | Windows, links, dialogs: what `app/src/shell.js` is on the desktop |
+| `…/Page.kt` | A web view, what it may load, and the bridge between its page and the app |
+| `…/Activities.kt`, `Screen.kt` | The wiki list, one screen per wiki, Settings, Help and Backstage |
+| `…/Brain.kt`, `Http.kt` | Starts Node and talks to it over a socket in the app's private folder |
+| `…/Paths.kt`, `Chooser.kt`, `Downloads.kt` | Android's file pickers, real paths for picked files (`File.path`), exports |
+| `node/main.js` | The Node side, around the desktop version's `app/src/brain` |
+| `page/host.js` | Gives the desktop version's page scripts the few parts of Electron they use |
+| `scripts/` | Gradle runs these: fetch Node, pack TiddlyWiki and the plugin |
+| `test/` | Drives the app from outside, through adb and Chrome's debugging protocol |
+
+## Testing
+
+`node test/run.js <device> [group…]` clears the app's data and works in `Documents/TiddlyDesktop test`, which it
+empties. Groups: `list`, `old`, `current`, `classic`, `folder`, `choose`, `attachments`, `system`, `quick`, `crash`, `folders`,
+and `video`, which needs the internet. It expects a debug build and a phone set to English.
+
+The Android 10 emulator image without Google Play carries WebView 74, which can not draw text properly there, not
+even in its own test browser, and sometimes ends the app over it. This helps on such an image:
+
+```
+adb shell "echo '_ --disable-gpu-rasterization --disable-oop-rasterization' > /data/local/tmp/webview-command-line"
+```
+
+`adb logcat -s TDTRACE` shows how long each step of a start takes.

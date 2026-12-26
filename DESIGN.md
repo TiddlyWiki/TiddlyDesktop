@@ -169,24 +169,39 @@ To build and measure:
 
 ## Android
 
-Keep from the preview: Kotlin, WebView, `libnode.so`, direct file access. Change:
+Built in `android/`: Kotlin without further libraries, the system's WebView, and Node as a program of its own. The
+landing page is the original plugin, booted by the backstage wiki, exactly as on the desktop.
 
-- Folder-wiki servers on a Unix socket in the app's private directory, replacing `AuthProxy` and ports.
-- Virtual `https` origins through `shouldInterceptRequest`.
-- The same page shim and the same brain code as on desktop.
-- Cache the rendered landing page and show it at once while Node starts behind it. Only for the landing
-  page, where the app is the only writer.
+- **Node** comes from Termux, as `libnode.so` in the app's library folder, because Android runs programs only from
+  there. The names its libraries know each other by are shortened inside the files, so the phone needs no symlinks and
+  no `LD_LIBRARY_PATH`. All of them meet Google Play's 16 KB page-size rule.
+- **No ports.** A small Node process, the *brain*, uses the desktop version's `src/brain`. The backstage wiki and every
+  folder wiki are further processes. All of them listen on sockets in the app's private folder, which no other app can open.
+- **Addresses.** The wiki list and the backstage are at `https://backstage.tiddlydesktop.internal/`, folder wikis at
+  `https://<id>.tiddlydesktop.internal/`, single files at their real `file://` address. The app answers these itself,
+  through `shouldInterceptRequest`; nothing goes over the network. That function does not see what a page sends, so
+  the page hands it over through the bridge first.
+- **The page scripts of the desktop version run unchanged.** `page/host.js` gives them the few parts of Electron they use.
+  The bridge asks for a key that only the page itself knows, because Android offers it to embedded pages too.
+- **Files.** `File.path` is the real path of a picked file. That needs access to all files, which the app asks for when a
+  wiki is first opened. The Play Store wants a justification for it.
+- **Saving** is the desktop version's: written beside the wiki, flushed, then renamed, so a wiki is never half written.
+- **Every wiki is a card of its own** among the recent apps. Leaving one with unsaved changes asks. A folder wiki finishes
+  saving instead.
+- **Videos** play in every window. Pages at a web address say who they are by themselves. For what a single-file wiki
+  embeds, the app fetches the player's page itself and adds the `Referer` YouTube asks for.
+- **Android ends things.** Node may go, the pages may go, or the whole app. Each comes back by itself. What was not saved
+  is lost, as in a browser: an open idea is to keep drafts of unsaved changes.
+- **Packed plugins.** TiddlyWiki is thousands of small files, slow to unpack on a phone. The build gives every plugin the
+  one-file form that TiddlyWiki's own loader accepts, and loads each both ways to make sure they are the same.
 
-Must be proven first, on a device:
-
-- `shouldInterceptRequest` does not hand over request bodies, so saves need the native bridge.
-- Socket listening under Node's permission model on Android.
-- Google Play's 16 KB page-size rule for the bundled Node libraries.
+On the test emulators the window is there after 0.2 s, the picture of the wiki list after 0.45 to 0.8 s, and TiddlyWiki
+has taken over after 1.7 to 2.4 s. The first start, which unpacks, takes 2 to 3 s. Not measured on a real phone yet.
 
 ## Order of work
 
 1. Desktop skeleton: the original landing page and backstage, the three wiki types, the save engine, golden-wiki tests. **Done, on Linux.**
-2. Android skeleton on the same brain, tested on a device. Early, because it carries the most unknowns.
+2. Android on the same brain. **Done, on emulators with Android 10 and 16.** To do: real phones, 32-bit ARM.
 3. Windows and macOS builds, including the legacy Mac build.
 4. Ghost frame, save guard, time machine.
 5. Search, quick capture, hibernation.
