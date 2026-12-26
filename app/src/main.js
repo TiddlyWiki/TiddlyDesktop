@@ -2,7 +2,7 @@
 Entry point. Does one thing first: put the window on the screen. Everything else is loaded after that.
 */
 "use strict";
-const {app, BrowserWindow, Menu, protocol} = require("electron"), path = require("path"), fs = require("fs"), {State} = require("./brain/state");
+const {app, BrowserWindow, Menu, nativeTheme, protocol} = require("electron"), path = require("path"), fs = require("fs"), {State} = require("./brain/state");
 
 // TD_TRACE=<milliseconds since the epoch at launch> prints a timeline of the start
 const trace = process.env.TD_TRACE ? (name, at) => console.log("TRACE " + name + " " + Math.round((at || Date.now()) - process.env.TD_TRACE)) : () => {};
@@ -34,7 +34,7 @@ let state = null, list = null;
 function createList() {
 	const win = new BrowserWindow(Object.assign({width: 980, height: 700}, state.data.bounds[LIST], {
 		title: "TiddlyDesktop", show: true, autoHideMenuBar: true, minWidth: 420, minHeight: 320,
-		icon: path.join(__dirname, "icon.png"), backgroundColor: state.data.background, webPreferences: OWN()
+		icon: path.join(__dirname, "icon.png"), backgroundColor: state.data.background[nativeTheme.shouldUseDarkColors ? "dark" : "light"], webPreferences: OWN()
 	}));
 	trace("window");
 	win.loadFile(path.join(__dirname, "backstage", "wiki-list.html"));

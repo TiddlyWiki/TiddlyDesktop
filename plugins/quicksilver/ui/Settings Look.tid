@@ -1,0 +1,8 @@
+title: $:/TiddlyDesktop/Settings/Look
+caption: Look
+tags: $:/TiddlyDesktop/Settings
+
+The landing page follows the system between light and dark. If you choose another palette in the backstage wiki, it takes its colours from there.
+
+<$radio tiddler="$:/config/Quicksilver/Look" value="automatic"> The new look</$radio><br>
+<$radio tiddler="$:/config/Quicksilver/Look" value="original"> The look of earlier versions</$radio>

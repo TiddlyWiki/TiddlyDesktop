@@ -282,7 +282,7 @@ function adopt(win, name) {
 	win.on("closed", () => { if(family.has(name) && family.get(name).win === win) { family.delete(name); } });
 	contents.on("will-navigate", event => { if(event.url !== BACKSTAGE_PAGE || contents.getURL() === BACKSTAGE_PAGE) { event.preventDefault(); } });
 	contents.setWindowOpenHandler(({url, frameName}) => {
-		const blank = !url || url === "about:blank", look = {show: false, autoHideMenuBar: true, icon: ICON, backgroundColor: state.data.background, webPreferences: own()};
+		const blank = !url || url === "about:blank", look = {show: false, autoHideMenuBar: true, icon: ICON, backgroundColor: state.data.background[nativeTheme.shouldUseDarkColors ? "dark" : "light"], webPreferences: own()};
 		if(frameName === BACKSTAGE || (frameName.startsWith("backstage://") && blank)) {
 			return {action: "allow", outlivesOpener: true, overrideBrowserWindowOptions: Object.assign({width: 980, height: 700}, state.data.bounds[frameName], look)};
 		}
@@ -378,7 +378,7 @@ const actions = {
 		detail: "Chromium's switches still work: add them to the command line when you start TiddlyDesktop, for example --force-device-scale-factor=1.5"}); },
 	clone,
 	settings: settings => state.set("settings", settings),
-	background: colour => state.set("background", colour)
+	background: (mode, colour) => state.set("background", Object.assign({}, state.data.background, {[mode]: colour}))
 };
 
 // ---- Messages ----

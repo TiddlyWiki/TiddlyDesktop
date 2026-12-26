@@ -186,7 +186,8 @@ object Shell {
             "internal-page" -> tellUser(null, app.getString(R.string.no_page, first))
             "clone" -> clone(from, first!!, args.getString(2))
             "settings" -> later { quietly { Brain.call("state", mapOf("section" to "settings", "value" to args.getJSONObject(1))) } }
-            "background" -> later { quietly { Brain.call("state", mapOf("section" to "background", "value" to first)) } }
+            // The colour behind the desktop version's windows
+            "background" -> {}
         }
     }
     private fun quietly(what: () -> Unit) { try { what() } catch (e: Exception) { android.util.Log.w("TiddlyDesktop", e) } }

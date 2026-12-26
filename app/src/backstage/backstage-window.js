@@ -124,7 +124,7 @@ class BackstageWindow {
 			if(html === this.ghost) { return; }
 			this.ghost = html;
 			fs.writeFile(file + ".new", html, error => { if(!error) { fs.rename(file + ".new", file, () => {}); } });
-			send("background", this.win.getComputedStyle(this.doc.body).backgroundColor);
+			send("background", this.win.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light", this.win.getComputedStyle(this.doc.body).backgroundColor);
 		}, 400);
 	}
 }
