@@ -7,7 +7,7 @@ are three versions to compare. The copy is always what the page has last known, 
 that has not been loaded again still does not have the other side's changes, so its next save is merged again.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), crypto = require("crypto"), {save, backup, resolveTarget, writeWiki} = require("./save"), {merge} = require("./merge"), {isEncrypted} = require("./tiddlers");
+const fs = require("fs"), path = require("path"), crypto = require("crypto"), {save, backup, resolveTarget, writeWiki} = require("./save"), {merge} = require("./merge"), {isEncrypted} = require("./tiddlers"), {tidy} = require("./files");
 const sumOf = data => crypto.createHash("sha1").update(data).digest("hex"), stampOf = file => { const s = fs.statSync(file); return s.mtimeMs + " " + s.size + " " + s.ino; };
 
 class Guard {
@@ -31,7 +31,7 @@ class Guard {
 	}
 	// What the page has last known. Without a copy, on a full disk, a merge is not possible and the user is asked instead.
 	remember(content) {
-		try { fs.writeFileSync(this.copy, content); } catch(e) { fs.rmSync(this.copy, {force: true}); }
+		try { fs.writeFileSync(this.copy, content); } catch(e) { tidy(this.copy); }
 	}
 	// Has somebody else written to the file? A file that was only touched does not count, and neither does one that has gone.
 	changed() {
@@ -101,7 +101,7 @@ class Guard {
 			return target;
 		}
 	}
-	close() { for(const f of [this.copy, this.copy + ".mine"]) { fs.rmSync(f, {force: true}); } }
+	close() { for(const f of [this.copy, this.copy + ".mine"]) { tidy(f); } }
 }
 
 module.exports = {Guard};

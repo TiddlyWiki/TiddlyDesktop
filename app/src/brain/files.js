@@ -70,4 +70,9 @@ way from one to the other. Node encodes other characters than encodeURI does, an
 */
 const fileUrl = file => pathToFileURL(file).href.split("/").map(part => encodeURI(decodeURIComponent(part)).replace(/[#?]/g, encodeURIComponent)).join("/");
 
-module.exports = {inspect, isMedia, contains, inside, serveFile, fileUrl};
+// Takes away what is not needed any more. On Windows that fails while something else, such as a virus scanner, reads it. Then it stays.
+function tidy(file) {
+	try { fs.rmSync(file, {recursive: true, force: true}); } catch(e) { /* until the next time */ }
+}
+
+module.exports = {inspect, isMedia, contains, inside, serveFile, fileUrl, tidy};

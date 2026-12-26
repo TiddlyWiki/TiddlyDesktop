@@ -101,6 +101,18 @@ for(const name of ["RUNNER~1", "a [b] ^c^ {d}", "50% ü & b+c, d;e='f' (g)!", "x
 	assert.equal(require("url").fileURLToPath(url), at);
 	assert.equal(new URL(url).pathname.split("/").slice(-2)[0], encodeURI(name).replace("?", "%3F").replace("#", "%23"), name);
 }
+// Something that can not be deleted right now is no reason to stop
+if(posix && process.getuid() !== 0) {
+	const held = path.join(dir, "held");
+	fs.mkdirSync(held);
+	fs.writeFileSync(path.join(held, "copy"), "x");
+	fs.chmodSync(held, 0o500);
+	assert.throws(() => fs.rmSync(path.join(held, "copy"), {force: true}));
+	files.tidy(path.join(held, "copy"));
+	fs.chmodSync(held, 0o700);
+	files.tidy(held);
+	assert.ok(!fs.existsSync(held));
+}
 // New wikis, which never take the place of something
 const {create} = require("../src/brain/wikis"), blank = path.join(__dirname, "..", "resources", "empty.html"), full = path.join(dir, "full"), bare = path.join(dir, "bare");
 assert.equal(create(path.join(dir, "new"), "file", blank), path.join(dir, "new.html"));

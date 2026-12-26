@@ -4,7 +4,7 @@ still starting, and putting wikis to sleep that nobody has used for a while.
 */
 "use strict";
 const electron = require("electron"), {dialog, nativeImage, ipcMain} = electron, fs = require("fs"), path = require("path"),
-	createKeeper = require("./brain/keeper"), tasks = require("./shim/page-tasks"), finishSyncing = require("./shim/finish-syncing");
+	createKeeper = require("./brain/keeper"), files = require("./brain/files"), tasks = require("./shim/page-tasks"), finishSyncing = require("./shim/finish-syncing");
 // On the Electron for older Macs there is nothing to show a picture with, so there wikis start and stay awake as they always did
 const {ImageView} = electron;
 
@@ -47,7 +47,7 @@ module.exports = ({state, data, tell, byContents}) => {
 			fs.writeFile(file, image.toJPEG(82), () => { /* only a picture */ });
 		} catch(e) { /* the window has been closed meanwhile */ }
 	}
-	const forget = record => fs.rmSync(pictureOf(record), {force: true});
+	const forget = record => files.tidy(pictureOf(record));
 	function showPicture(record) {
 		if(record.encrypted) { return forget(record); }
 		if(!ImageView || option("Pictures", "yes") !== "yes") { return; }
@@ -220,7 +220,7 @@ module.exports = ({state, data, tell, byContents}) => {
 		win.on("closed", () => { if(record.guard) { record.guard.close(); } });
 	}
 	// Copies that were left behind when the program or the computer stopped
-	fs.rmSync(path.join(data, "open"), {recursive: true, force: true});
+	files.tidy(path.join(data, "open"));
 
 	return {attach, save, inPage, live, sleep, wake, decide, goBack, forget};
 };
