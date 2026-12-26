@@ -437,6 +437,7 @@ async function lifecycle() {
 	const r = recordOf(seeded), url = "wikifile://" + seeded;
 	const began = Date.now(), booted = await until(() => shell.ready, 8000);
 	ok("the backstage boots behind it", booted);
+	if(!booted) { await until(() => shell.ready, 20000); } // to learn how long it takes
 	console.log("NOTE backstage ready after " + (Date.now() - began) + " ms");
 	ok("and stays hidden", booted && !win("backstage").isVisible());
 	ok("the wiki goes on the list", await until(() => onDisk("title: " + url), 5000));

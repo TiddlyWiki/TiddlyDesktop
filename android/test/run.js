@@ -6,7 +6,14 @@ Installs nothing: run `gradlew installDebug` first. Works in a folder of its own
 const fs = require("fs"), path = require("path"), {Phone, until, sleep, APP} = require("./phone");
 const [serial, ...only] = process.argv.slice(2), phone = new Phone(serial), HOME = "/storage/emulated/0/Documents/TiddlyDesktop test", FIX = path.join(__dirname, "..", "..", "app", "test", "fixtures"), EMPTY = path.join(__dirname, "..", "..", "app", "resources", "empty.html");
 let failed = 0, passed = 0;
-const ok = (name, good, note) => { console.log("  " + (good ? "PASS " : "FAIL ") + name + (good || note === undefined ? "" : "  [" + String(note).slice(0, 300) + "]")); if(good) { passed++; } else { failed++; } };
+// After a failure: is it our app that has the focus?
+function whatElse() {
+	try {
+		const focus = phone.focus();
+		if(!focus.startsWith(APP + "/")) { console.log("  NOTE the focus is on " + (focus || "nothing")); }
+	} catch(e) { console.log("  NOTE " + e.message.split("\n")[0]); }
+}
+const ok = (name, good, note) => { console.log("  " + (good ? "PASS " : "FAIL ") + name + (good || note === undefined ? "" : "  [" + String(note).slice(0, 300) + "]")); if(good) { passed++; } else { failed++; whatElse(); } };
 const TEXT = "</script> <b>& ünï 日本 \\u0041 $& ok", LIT = JSON.stringify(TEXT);
 const READY = {tw5: "!!(window.$tw&&$tw.wiki&&$tw.rootWidget&&document.querySelector('.tc-page-container'))", classic: "!!(window.store&&window.story&&document.getElementById('sidebarOptions')&&document.getElementById('sidebarOptions').childNodes.length)"};
 
@@ -617,6 +624,10 @@ const groups = {
 		phone.sh("rm -rf " + Phone.q(HOME));
 		try { await groups[name](); } catch(e) { ok(name, false, e.message); }
 	}
+	try {
+		const slow = [...phone.sh("logcat -d -s ActivityManager:E").matchAll(/ANR in (\S+)/g)].map(m => m[1]);
+		for(const app of new Set(slow)) { console.log("  NOTE did not respond for a while: " + app + (app === APP ? ", which is ours" : "")); }
+	} catch(e) { /* only a remark */ }
 	console.log(passed + " passed, " + failed + " failed");
 	process.exit(failed ? 1 : 0);
 })();

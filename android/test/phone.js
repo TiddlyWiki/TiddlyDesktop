@@ -85,8 +85,27 @@ class Phone {
 		});
 	}
 
+	// What gets the taps and keys, such as "Application Not Responding: com.android.launcher3"
+	focus() { return (/mCurrentFocus=Window\{\S+ \S+ (.*)\}/.exec(this.sh("dumpsys window")) || ["", ""])[1]; }
+
+	// On a slow emulator Android says now and then that some other app does not respond. This message lies above our app and
+	// swallows every tap and key. One about our own app stays, as that is a fault.
+	clearWay() {
+		for(let i = 0; i < 3; i++) {
+			const [, app] = /^Application (?:Not Responding|Error): (.*)/.exec(this.focus()) || [];
+			if(!app || app.startsWith(APP)) { return; }
+			console.log("  NOTE Android shows a message about " + app);
+			const button = this.dump().find(item => /:id\/aerr_(wait|close)$/.test(item.id));
+			if(button) { this.sh("input tap " + button.x + " " + button.y + "; sleep 1"); }
+		}
+	}
+
 	// The system's view of the screen: every text with its place
 	screen() {
+		this.clearWay();
+		return this.dump();
+	}
+	dump() {
 		const clean = text => text.replace(/&#(\d+);/g, (x, n) => String.fromCodePoint(n)).replace(/&quot;/g, "\"").replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 		for(let i = 0; i < 4; i++) {
 			try {
@@ -101,14 +120,20 @@ class Phone {
 		return [];
 	}
 	see(match) { const items = this.screen(); return items.find(i => match.test(i.text)) || items.find(i => match.test(i.id)); }
-	tapAt(x, y) { this.sh("input tap " + Math.round(x) + " " + Math.round(y)); }
+	tapAt(x, y) {
+		this.clearWay();
+		this.sh("input tap " + Math.round(x) + " " + Math.round(y));
+	}
 	async tap(match, ms = 9000) {
 		const item = await until(() => this.see(match), ms);
 		if(!item) { throw new Error("Not on the screen: " + match + "\n" + this.screen().map(i => i.text).filter(Boolean).join(" | ").slice(0, 900)); }
 		this.tapAt(item.x, item.y);
 		return item;
 	}
-	back() { this.sh("input keyevent BACK"); }
+	back() {
+		this.clearWay();
+		this.sh("input keyevent BACK");
+	}
 	picture(file) { require("fs").writeFileSync(file, execFileSync(ADB, ["-s", this.serial, "exec-out", "screencap", "-p"], {maxBuffer: 1 << 28})); }
 
 	// A fresh app, with or without access to files
