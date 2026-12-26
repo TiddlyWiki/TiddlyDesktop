@@ -1,0 +1,159 @@
+# TiddlyDesktop "Quicksilver": design
+
+Working title and temporary branch name: `quicksilver`, cut from `master` (e5e3a08).
+Status: proposal. Measurements were taken on 2026-12-26 on one Linux machine.
+
+## Requirements
+
+1. Very fast.
+2. Full TiddlyWiki5 functionality, with the TiddlyWiki core unmodified.
+3. The landing page is a real TiddlyWiki5 running on Node.
+4. Saving works for TW5 single files, TiddlyWiki Classic single files, and folder wikis through the Node server.
+5. Windows, macOS (including older versions) and Linux.
+6. An excellent Android app.
+7. No Tauri.
+
+## Decision: Electron on desktop, Kotlin + WebView + Node on Android
+
+### Measurements
+
+Medians. Virtual X display, software rendering. TiddlyWiki 5.4.0.
+
+Real landing page (`WikiListWindow`, one language), launch to rendered, pristine core, n=4:
+
+| Runtime | Landing page rendered |
+|---|---|
+| Electron 45.8 | 550 ms |
+| NW.js 0.123 (newest) | 698 ms |
+| NW.js 0.114 (used by the preview) | 804 ms (measured with the preview's boot caches) |
+
+Single-file wiki in a bare window, launch to rendered, and memory (PSS), n=7:
+
+| Shell | 2.5 MB wiki | 7.7 MB wiki | Memory, 2.5 MB wiki |
+|---|---|---|---|
+| Electron 45.8 | 551 ms | 1005 ms | 304 MB |
+| NW.js 0.114 | 838 ms | 1553 ms | 506 MB |
+| Native window + WebKitGTK | 864 ms | not finished in this run | 327 MB |
+
+In an earlier, quieter run the 7.7 MB wiki took 716 ms in Electron and 987 ms in WebKitGTK.
+
+Opening the 7.7 MB wiki from an app that is already running takes 500-750 ms in every runtime. That is
+TiddlyWiki booting, not the shell.
+
+Not measured: the preview app itself, Windows, macOS, Android, a real GPU.
+
+### Why not the others
+
+- **NW.js**: works, but starts slower, uses more memory and is larger (491 MB unpacked against 275 MB).
+  Its isolation depends on `nwdisable` + `nwfaketop` + `node-remote`; Electron sandboxes per window.
+- **Our own native shell**: three engines (WebView2, WKWebView, WebKitGTK) to support. WebKitGTK was
+  slower than Chromium here. On macOS the system WebView is as old as the OS, so older Macs would get
+  the oldest engine.
+- **Rust to WebAssembly**: WASM cannot open windows or files, and the time goes into TiddlyWiki's own
+  JavaScript and the DOM. It would add a build chain without removing the cost.
+- **V8 startup snapshots**: Node aborts when a snapshot contains an extra `vm` context, and TiddlyWiki
+  evaluates its modules in one. This would need a patched core.
+
+### Older macOS
+
+| Electron | Chromium | Oldest macOS |
+|---|---|---|
+| 45 (main build) | 156 | 13 |
+| 43 | 150 | 12 |
+| 37 | 138 | 11 |
+| 32 | 128 | 10.15 |
+
+Proposal: a main build, plus one **legacy Mac build on Electron 32** covering 10.15 to 12. Its Chromium
+no longer gets security fixes, so the download page must say so. TW 5.4 on Electron 32 is untested.
+
+## Architecture: one brain, two shells
+
+```
+                 brain (plain Node, no GUI code, shared by desktop and Android)
+                 wiki registry · save engine · backups · folder-wiki servers · search
+                      |                                         |
+      desktop shell: Electron                     Android shell: Kotlin
+      windows, menus, tray, dialogs               activities, share sheet, widget
+      landing page: Node + DOM in one window      landing page: Node serves, WebView renders
+                      |                                         |
+                 page shim (shared): the save hooks injected into each wiki
+```
+
+- **Landing page (desktop)**: a trusted window with Node and the DOM together, so TiddlyWiki boots once.
+- **Wikis**: sandboxed windows with no Node. They reach the brain only through the page shim.
+- **Escape hatch**: a per-wiki "trusted" setting opens a folder wiki in a Node-enabled window like the
+  landing page, for plugins that need Node in the window. Off by default, stored outside the wiki.
+
+## Saving
+
+Proven by a spike: 24 of 24 checks, sandboxed windows, unmodified cores, names and content containing
+`ü`, `#` and Japanese text.
+
+| Wiki | How it loads | How it saves | Tested |
+|---|---|---|---|
+| TW5 file | virtual `https` origin | `$tw.customSaver`, TW5's official host hook | 5.4.0 |
+| Classic file | its real `file://` URL | `window.saveFile` / `loadFile` / `getLocalPath` from the host | 2.4.1, 2.6.5, 2.10.2 |
+| Folder wiki | virtual `https` origin | TiddlyWiki's own `--listen` server and sync adaptor | 5.4.0 |
+
+Rules:
+
+- One save function: temp file, fsync, atomic rename. Keep the preview's symlink and file-mode handling.
+- A window may write only its own file, plus Classic's backups beside it.
+- Failure is always reported to the wiki, so it stays marked as unsaved.
+- Older TW5 without `customSaver` needs a TiddlyFox fallback. Not yet built.
+
+Traps already found:
+
+- TW5's sync adaptor only activates when the protocol starts with `http`, so a `wiki://` scheme would
+  silently break folder wikis.
+- Classic decodes its URL with `unescape()`, which mangles non-ASCII paths. The host supplies the path.
+- Classic up to 2.6 redeclares its save functions, so the shim sets them again at `DOMContentLoaded`.
+
+## Ideas
+
+Proven in the spike:
+
+1. **Portless wikis.** The unmodified TiddlyWiki server listens on a Unix socket (named pipe on Windows,
+   untested) instead of a TCP port. Other machines, browsers and apps have no port to connect to.
+2. **Classic at home.** Classic runs at its true `file://` URL, so its own "am I local?" checks are
+   right. This replaces most of the preview's Classic workarounds.
+3. **Compile cache from outside.** Wrapping Node's `vm` before boot gives about 40 ms with no core patch.
+
+To build and measure:
+
+4. **Ghost frame.** Save a picture of a wiki when it closes and show it the moment it is reopened, while
+   the live wiki boots behind it. Never for encrypted wikis.
+5. **Save guard.** Remember the file's hash when it is opened. If Dropbox or Syncthing changed it
+   meanwhile, offer a tiddler-by-tiddler merge instead of overwriting.
+6. **Time machine.** Deduplicated backups, a timeline, and restoring one tiddler from any version.
+7. **Search everywhere.** One hotkey searches the tiddlers of all known wikis, open or not.
+8. **Quick capture.** A global hotkey on desktop, and the share sheet and widget on Android, feeding the
+   same inbox.
+9. **Hibernation.** Idle, saved wikis release their memory and leave a ghost frame.
+10. **Golden wikis.** The save spike becomes a CI gate: many Classic and TW5 versions are opened, edited,
+    saved, reopened and compared on every platform. No release if one fails.
+
+## Android
+
+Keep from the preview: Kotlin, WebView, `libnode.so`, direct file access. Change:
+
+- Folder-wiki servers on a Unix socket in the app's private directory, replacing `AuthProxy` and ports.
+- Virtual `https` origins through `shouldInterceptRequest`, the same scheme as on desktop.
+- The same page shim and the same brain code as on desktop.
+- Cache the rendered landing page and show it at once while Node starts behind it. Only for the landing
+  page, where the app is the only writer.
+
+Must be proven first, on a device:
+
+- `shouldInterceptRequest` does not hand over request bodies, so saves need the native bridge.
+- Socket listening under Node's permission model on Android.
+- Google Play's 16 KB page-size rule for the bundled Node libraries.
+
+## Order of work
+
+1. Desktop skeleton: landing page, the three wiki types, the save engine, golden-wiki tests.
+2. Android skeleton on the same brain, tested on a device. Early, because it carries the most unknowns.
+3. Windows and macOS builds, including the legacy Mac build.
+4. Ghost frame, save guard, time machine.
+5. Search, quick capture, hibernation.
+6. Port from the preview what is still wanted: translations, plugin chooser, attachments, collaboration.
