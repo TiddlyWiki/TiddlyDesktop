@@ -1,0 +1,5 @@
+node_modules/
+resources/
+dist/
+test/fixtures/
+test/.work/

@@ -1,0 +1,74 @@
+/*
+The page shim: the only thing a wiki can reach. Runs sandboxed, before any of the wiki's own scripts,
+and gives each kind of wiki the save hook it already knows how to use.
+*/
+"use strict";
+const {contextBridge, ipcRenderer, webFrame} = require("electron");
+const kind = (process.argv.find(a => a.startsWith("--td-kind=")) || "").slice(10);
+
+contextBridge.exposeInMainWorld("tiddlydesktop", {
+	version: 1,
+	save: (claimed, text) => ipcRenderer.sendSync("wiki-save", claimed, text),
+	load: file => ipcRenderer.sendSync("wiki-load", file),
+	path: kind === "classic" ? ipcRenderer.sendSync("wiki-path") : null,
+	prompt: (message, value) => ipcRenderer.sendSync("wiki-prompt", String(message === undefined ? "" : message), String(value === undefined || value === null ? "" : value))
+});
+
+/* global window, document, location */
+function inPage(kind) {
+	const host = window.tiddlydesktop;
+	// Electron leaves this one out, and wiki plugins use it
+	window.prompt = (message, value) => host.prompt(message, value);
+
+	if(kind === "tw5") {
+		// TiddlyWiki 5.1.23 and later: the official hook for a host application
+		window.$tw = {customSaver: {
+			save: (text, method, callback) => {
+				if(method !== "save" && method !== "autosave") { return false; }
+				const result = host.save(null, text);
+				callback(result === true ? null : result);
+				return true;
+			}
+		}};
+		// Earlier TiddlyWiki 5: the TiddlyFox protocol. Later versions prefer the hook above.
+		document.addEventListener("DOMContentLoaded", () => {
+			const box = document.createElement("div");
+			box.id = "tiddlyfox-message-box";
+			box.style.display = "none";
+			document.body.appendChild(box);
+			box.addEventListener("tiddlyfox-save-file", event => {
+				const message = event.target, result = host.save(null, message.getAttribute("data-tiddlyfox-content"));
+				message.remove();
+				if(result === true) {
+					message.dispatchEvent(new Event("tiddlyfox-have-saved-file"));
+				} else {
+					window.alert("Your changes have not been saved.\n\n" + result);
+				}
+			});
+		});
+	}
+
+	if(kind === "classic") {
+		/*
+		Classic runs at its real file:// address, so its own "am I a local file?" logic holds.
+		2.9 and later keep a saveFile that already exists. Older versions declare their own over it, so
+		set it again once their scripts have run, which is still before <body onload> starts the wiki.
+		*/
+		const hooks = () => {
+			window.saveFile = (file, text) => {
+				const result = host.save(file, text);
+				if(result !== true) { console.error("TiddlyDesktop: " + result); }
+				return result === true;
+			};
+			window.loadFile = file => host.load(file);
+		};
+		hooks();
+		document.addEventListener("DOMContentLoaded", () => {
+			hooks();
+			// Classic decodes its address with unescape(), which garbles every non-ASCII path
+			const bare = url => String(url).split("#")[0].split("?")[0], original = window.getLocalPath;
+			window.getLocalPath = url => bare(url) === bare(location.href) ? host.path : original(url);
+		});
+	}
+}
+webFrame.executeJavaScript("(" + inPage + ")(" + JSON.stringify(kind) + ")");

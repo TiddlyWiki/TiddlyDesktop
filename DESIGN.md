@@ -1,7 +1,8 @@
 # TiddlyDesktop "Quicksilver": design
 
 Working title and temporary branch name: `quicksilver`, cut from `master` (e5e3a08).
-Status: proposal. Measurements were taken on 2026-12-26 on one Linux machine.
+Status: Electron is decided. The first desktop version is in `app/`. Measurements were taken on 2026-12-26 on one
+Linux machine.
 
 ## Requirements
 
@@ -64,7 +65,8 @@ Not measured: the preview app itself, Windows, macOS, Android, a real GPU.
 | 32 | 128 | 10.15 |
 
 Proposal: a main build, plus one **legacy Mac build on Electron 32** covering 10.15 to 12. Its Chromium
-no longer gets security fixes, so the download page must say so. TW 5.4 on Electron 32 is untested.
+no longer gets security fixes, so the download page must say so. The full test suite passes on Electron 32
+on Linux; no Mac has been tried yet.
 
 ## Architecture: one brain, two shells
 
@@ -80,32 +82,42 @@ no longer gets security fixes, so the download page must say so. TW 5.4 on Elect
 ```
 
 - **Landing page (desktop)**: a trusted window with Node and the DOM together, so TiddlyWiki boots once.
+  It is an ordinary TiddlyWiki layout (`$:/layout`), so the full TiddlyWiki interface is one switch away.
+- **Instant start**: the main process puts the window up before it loads anything else. The window first
+  shows its *ghost*, the landing page as saved last time, whose buttons already work. TiddlyWiki boots
+  behind it and removes it through its own `tc-remove-when-wiki-loaded` class.
 - **Wikis**: sandboxed windows with no Node. They reach the brain only through the page shim.
-- **Escape hatch**: a per-wiki "trusted" setting opens a folder wiki in a Node-enabled window like the
+- **Escape hatch** (not built yet): a per-wiki "trusted" setting opens a folder wiki in a Node-enabled window like the
   landing page, for plugins that need Node in the window. Off by default, stored outside the wiki.
 
 ## Saving
 
-Proven by a spike: 24 of 24 checks, sandboxed windows, unmodified cores, names and content containing
-`ü`, `#` and Japanese text.
+Checked by `npm test` in the real app: open, edit, save, close, reopen, compare. File names contain `ü`, `#`, `&`
+and `%`; content contains Japanese text and `</script>`.
 
 | Wiki | How it loads | How it saves | Tested |
 |---|---|---|---|
-| TW5 file | virtual `https` origin | `$tw.customSaver`, TW5's official host hook | 5.4.0 |
-| Classic file | its real `file://` URL | `window.saveFile` / `loadFile` / `getLocalPath` from the host | 2.4.1, 2.6.5, 2.10.2 |
-| Folder wiki | virtual `https` origin | TiddlyWiki's own `--listen` server and sync adaptor | 5.4.0 |
+| TW5 file, 5.1.23 and later | its own `http-wiki://` origin | `$tw.customSaver`, TW5's official host hook | 5.1.23, 5.2.7, 5.3.6, 5.4.0 |
+| TW5 file, older | its real `file://` address | the TiddlyFox protocol | 5.1.0, 5.1.11, 5.1.17, 5.1.22 |
+| Classic file | its real `file://` address | `window.saveFile` / `loadFile` / `getLocalPath` from the host | 2.4.1, 2.6.5, 2.10.2 |
+| Folder wiki | its own `http-wiki://` origin | TiddlyWiki's own `--listen` server and sync adaptor | 5.4.0 |
 
 Rules:
 
 - One save function: temp file, fsync, atomic rename. Keep the preview's symlink and file-mode handling.
 - A window may write only its own file, plus Classic's backups beside it.
 - Failure is always reported to the wiki, so it stays marked as unsaved.
-- Older TW5 without `customSaver` needs a TiddlyFox fallback. Not yet built.
+- A full disk must never cost the old wiki: writing in place is only tried when the folder refuses a temp file.
+- A folder wiki's server is stopped only after it has written everything. It accepts edits a moment before
+  they reach the disk, so killing it with the window would lose the last one.
 
 Traps already found:
 
 - TW5's sync adaptor only activates when the protocol starts with `http`, so a `wiki://` scheme would
-  silently break folder wikis.
+  silently break folder wikis. Hence `http-wiki://`. An intercepted `https` origin also worked in the spike,
+  but would have sent all of a wiki's web traffic through our code and blocked plain `http` services.
+- TW5 before 5.1.23 decodes its address twice, so a `%` in the path breaks its saver. It is shown an alias.
+- Node 20 (Electron 32) crashes when the permission model is given both `folder` and `folder/*`.
 - Classic decodes its URL with `unescape()`, which mangles non-ASCII paths. The host supplies the path.
 - Classic up to 2.6 redeclares its save functions, so the shim sets them again at `DOMContentLoaded`.
 
@@ -118,11 +130,12 @@ Proven in the spike:
 2. **Classic at home.** Classic runs at its true `file://` URL, so its own "am I local?" checks are
    right. This replaces most of the preview's Classic workarounds.
 3. **Compile cache from outside.** Wrapping Node's `vm` before boot gives about 40 ms with no core patch.
+   For folder-wiki servers only: the landing page compiles through the browser's `Function`. Not built yet.
 
 To build and measure:
 
-4. **Ghost frame.** Save a picture of a wiki when it closes and show it the moment it is reopened, while
-   the live wiki boots behind it. Never for encrypted wikis.
+4. **Ghost frame for wikis.** Built for the landing page. For wikis: save a picture when one closes and show
+   it the moment it is reopened, while the live wiki boots behind it. Never for encrypted wikis.
 5. **Save guard.** Remember the file's hash when it is opened. If Dropbox or Syncthing changed it
    meanwhile, offer a tiddler-by-tiddler merge instead of overwriting.
 6. **Time machine.** Deduplicated backups, a timeline, and restoring one tiddler from any version.
@@ -138,7 +151,7 @@ To build and measure:
 Keep from the preview: Kotlin, WebView, `libnode.so`, direct file access. Change:
 
 - Folder-wiki servers on a Unix socket in the app's private directory, replacing `AuthProxy` and ports.
-- Virtual `https` origins through `shouldInterceptRequest`, the same scheme as on desktop.
+- Virtual `https` origins through `shouldInterceptRequest`.
 - The same page shim and the same brain code as on desktop.
 - Cache the rendered landing page and show it at once while Node starts behind it. Only for the landing
   page, where the app is the only writer.
@@ -151,7 +164,7 @@ Must be proven first, on a device:
 
 ## Order of work
 
-1. Desktop skeleton: landing page, the three wiki types, the save engine, golden-wiki tests.
+1. Desktop skeleton: landing page, the three wiki types, the save engine, golden-wiki tests. **Done, on Linux.**
 2. Android skeleton on the same brain, tested on a device. Early, because it carries the most unknowns.
 3. Windows and macOS builds, including the legacy Mac build.
 4. Ghost frame, save guard, time machine.

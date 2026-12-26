@@ -1,0 +1,89 @@
+/*
+Starts, talks to and stops the server process of a folder wiki.
+*/
+"use strict";
+const fs = require("fs"), os = require("os"), path = require("path"), http = require("http"), crypto = require("crypto"),
+	{spawn} = require("child_process"), {Readable} = require("stream");
+
+const HOP = new Set(["connection", "keep-alive", "transfer-encoding", "host", "origin", "referer", "accept-encoding", "content-length"]);
+const running = new Set();
+
+class FolderServer {
+	constructor(folder, bootPath) {
+		this.folder = folder;
+		this.bootPath = bootPath;
+		this.log = "";
+	}
+
+	// Resolves once the server accepts requests. Safe to call again: restarts a server that has died.
+	start() {
+		if(!this.ready) {
+			this.ready = this.launch();
+			this.ready.catch(() => { this.ready = null; });
+		}
+		return this.ready;
+	}
+
+	launch() {
+		// The directory is private to this user (0700), which is what keeps other accounts out
+		this.dir = fs.mkdtempSync(path.join(os.tmpdir(), "td-"));
+		this.socket = process.platform === "win32" ? "\\\\.\\pipe\\td-" + crypto.randomBytes(16).toString("hex") : path.join(this.dir, "s");
+		// A folder wiki can contain server-side code. It may read, but write only to its own folder.
+		// Older Node versions, as in the build for older Macs, know the switch by its first name.
+		const flags = process.allowedNodeEnvironmentFlags,
+			args = [flags.has("--permission") ? "--permission" : "--experimental-permission", "--allow-fs-read=*"].concat(
+			// Only the "folder/*" form, and no duplicates: Node 20 crashes when one entry contains another
+			[...new Set([this.folder, fs.realpathSync(this.folder), fs.realpathSync(this.dir)])].map(d => "--allow-fs-write=" + path.join(d, "*")),
+			flags.has("--allow-net") ? ["--allow-net"] : [],
+			[path.join(__dirname, "folder-child.js"), this.bootPath, this.folder]);
+		this.log = "";
+		const child = this.child = spawn(process.execPath, args, {
+			env: Object.assign({}, process.env, {ELECTRON_RUN_AS_NODE: "1", TD_SOCKET: this.socket}),
+			stdio: ["ignore", "pipe", "pipe", "ipc"], windowsHide: true
+		});
+		running.add(this);
+		const note = d => { this.log = (this.log + d).slice(-8000); };
+		child.stdout.on("data", note);
+		child.stderr.on("data", note);
+		this.exited = new Promise(resolve => child.once("exit", code => {
+			this.ready = null;
+			running.delete(this);
+			fs.rm(this.dir, {recursive: true, force: true}, () => {});
+			resolve(code);
+		}));
+		return new Promise((resolve, reject) => {
+			child.once("message", () => resolve());
+			child.on("error", reject);
+			this.exited.then(() => reject(new Error(this.log.trim() || "TiddlyWiki stopped while starting")));
+		});
+	}
+
+	// Pass a fetch-style request to TiddlyWiki and stream its answer back
+	async handle(request) {
+		await this.start();
+		const url = new URL(request.url), headers = {host: "localhost"},
+			body = request.body ? Buffer.from(await request.arrayBuffer()) : null;
+		request.headers.forEach((v, k) => { if(!HOP.has(k)) { headers[k] = v; } });
+		if(body) { headers["content-length"] = body.length; }
+		return new Promise((resolve, reject) => {
+			const req = http.request({socketPath: this.socket, path: url.pathname + url.search, method: request.method, headers}, res => {
+				const out = new Headers();
+				for(const [k, v] of Object.entries(res.headers)) { if(!HOP.has(k)) { out.set(k, String(v)); } }
+				const empty = request.method === "HEAD" || [204, 205, 304].includes(res.statusCode);
+				if(empty) { res.resume(); }
+				resolve(new Response(empty ? null : Readable.toWeb(res), {status: res.statusCode, headers: out}));
+			});
+			req.on("error", reject);
+			req.end(body || undefined);
+		});
+	}
+
+	// Resolves when the last write has reached the disk and the process has gone
+	stop() {
+		if(!this.child || this.child.exitCode !== null) { return Promise.resolve(); }
+		if(this.child.connected) { this.child.send("stop", () => { /* it may have died already */ }); }
+		return this.exited;
+	}
+}
+
+module.exports = {FolderServer, running, stopAll: () => Promise.all([...running].map(s => s.stop()))};

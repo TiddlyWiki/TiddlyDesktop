@@ -1,0 +1,40 @@
+{
+  "name": "tiddlydesktop-quicksilver",
+  "productName": "TiddlyDesktop Quicksilver",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A very fast desktop home for TiddlyWiki 5 and TiddlyWiki Classic",
+  "license": "BSD-3-Clause",
+  "main": "src/main.js",
+  "scripts": {
+    "postinstall": "node scripts/prepare.js",
+    "start": "electron .",
+    "test": "node test/run.js",
+    "bench": "node test/bench.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "tiddlywiki": "5.4.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.tiddlywiki.tiddlydesktop.quicksilver",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": [
+      "src/**/*",
+      "resources/**/*",
+      "!node_modules/tiddlywiki/editions/**",
+      "!node_modules/tiddlywiki/playwright.config.js",
+      "!node_modules/tiddlywiki/community/**"
+    ],
+    "electronLanguages": ["en-US"],
+    "fileAssociations": [{ "ext": ["html", "htm"], "name": "TiddlyWiki", "role": "Editor", "rank": "Alternate" }],
+    "linux": { "target": ["AppImage", "tar.gz"], "category": "Office", "icon": "../icons/app-icon512.png" },
+    "mac": { "target": ["dmg", "zip"], "category": "public.app-category.productivity", "icon": "../icons/app-icon1024.png" },
+    "win": { "target": ["nsis", "zip"], "icon": "../icons/app-icon256.png" }
+  }
+}

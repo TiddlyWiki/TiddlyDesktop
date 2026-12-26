@@ -1,0 +1,46 @@
+title: $:/plugins/tiddlydesktop/landing/layout
+tags: $:/tags/Layout
+name: TiddlyDesktop
+description: Your wikis
+code-body: yes
+
+\whitespace trim
+\import [subfilter{$:/core/config/GlobalImportFilter}]
+\procedure act(action,label,class,tip)
+<span data-td-action=<<action>> data-td-id=<<id>>>
+<$button class=<<class>> tooltip=<<tip>>>
+<$action-sendmessage $message="td-action" $param=<<action>> id=<<id>>/>
+<$text text=<<label>>/>
+</$button>
+</span>
+\end
+
+<$navigator story="$:/StoryList" history="$:/HistoryList">
+<div class="td-landing">
+<header class="td-bar">
+<h1>TiddlyDesktop</h1>
+<$keyboard key="enter" actions="""<$list filter="[prefix[$:/temp/td/wiki/]search:caption,path{$:/temp/td/search}!sort[opened]first[]get[wiki-id]]" variable="id"><$action-sendmessage $message="td-action" $param="open" id=<<id>>/></$list>""" tag="span" class="td-find">
+<$edit-text tiddler="$:/temp/td/search" tag="input" type="search" default="" placeholder="Find a wiki" focus="yes"/>
+</$keyboard>
+<$let id="">
+<<act open-file "Open file" "td-button">>
+<<act open-folder "Open folder" "td-button">>
+<<act new-file "New wiki" "td-button td-primary">>
+</$let>
+</header>
+<div class="td-list">
+<$list filter="[prefix[$:/temp/td/wiki/]search:caption,path{$:/temp/td/search}!sort[opened]]" template="$:/plugins/tiddlydesktop/landing/row">
+</$list>
+<$list filter="[prefix[$:/temp/td/wiki/]count[]match[0]]" variable="none">
+<div class="td-empty">
+<p>Open a wiki you already have, or make a new one.</p>
+<p>You can also drop a ~TiddlyWiki file or folder anywhere in this window.</p>
+<$let id=""><<act new-folder "New folder wiki" "td-button">></$let>
+</div>
+</$list>
+<$list filter="[prefix[$:/temp/td/wiki/]count[]!match[0]] :and[prefix[$:/temp/td/wiki/]search:caption,path{$:/temp/td/search}count[]match[0]]" variable="none">
+<div class="td-empty"><p>No wiki matches your search.</p></div>
+</$list>
+</div>
+</div>
+</$navigator>

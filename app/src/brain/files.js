@@ -1,0 +1,65 @@
+/*
+Telling wikis apart, and serving a wiki's own folder to it.
+*/
+"use strict";
+const fs = require("fs"), path = require("path"), {Readable} = require("stream");
+
+const MIME = {html: "text/html", htm: "text/html", js: "text/javascript", mjs: "text/javascript", css: "text/css", json: "application/json",
+	txt: "text/plain", tid: "text/plain", md: "text/markdown", xml: "text/xml", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg",
+	jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", ico: "image/x-icon", pdf: "application/pdf",
+	mp3: "audio/mpeg", m4a: "audio/mp4", ogg: "audio/ogg", oga: "audio/ogg", wav: "audio/wav", flac: "audio/flac", mp4: "video/mp4",
+	webm: "video/webm", ogv: "video/ogg", mov: "video/quicktime", woff: "font/woff", woff2: "font/woff2", ttf: "font/ttf", otf: "font/otf"};
+const TEXT = /^text\/|json|svg/;
+
+/*
+What is this? Returns {kind, atHome}, or null when it is not something we can open. kind is "tw5", "classic" or "folder".
+
+Every Classic from 2.0 to 2.10 has a shadowArea element and TW5 never writes one. The obvious markers
+mislead: TW5 also writes a storeArea and even poses as Classic through window.version.
+
+atHome: this wiki has to run at its real file:// address. True for Classic, and for TW5 before 5.1.23,
+which has no hook for a host application and offers its older one only there. An encrypted wiki or one
+with an external core also lands here because the marker cannot be seen; it works just as well.
+*/
+function inspect(target) {
+	let stat;
+	try { stat = fs.statSync(target); } catch(e) { return null; }
+	if(stat.isDirectory()) { return fs.existsSync(path.join(target, "tiddlywiki.info")) ? {kind: "folder", atHome: false} : null; }
+	if(!/\.(?:html?|hta)$/i.test(target)) { return null; }
+	const text = fs.readFileSync(target, "latin1");
+	return /\bid=["']?shadowArea\b/.test(text) ? {kind: "classic", atHome: true} : {kind: "tw5", atHome: !text.includes("customSaver")};
+}
+
+const contains = (root, file) => file === root || file.startsWith(root.endsWith(path.sep) ? root : root + path.sep);
+
+// The absolute path for a request below `root`, or null if it would leave it
+function inside(root, urlPath) {
+	let rel;
+	try { rel = decodeURIComponent(urlPath); } catch(e) { return null; }
+	if(rel.includes("\0")) { return null; }
+	const full = path.resolve(root, "." + path.sep + rel);
+	return contains(root, full) ? full : null;
+}
+
+// Answer with a file, honouring Range so that audio and video can seek
+async function serveFile(file, request) {
+	let stat;
+	try { stat = await fs.promises.stat(file); } catch(e) { return new Response("Not found", {status: 404}); }
+	if(!stat.isFile()) { return new Response("Not found", {status: 404}); }
+	const type = MIME[path.extname(file).slice(1).toLowerCase()] || "application/octet-stream",
+		headers = {"content-type": type + (TEXT.test(type) ? "; charset=utf-8" : ""), "accept-ranges": "bytes", "cache-control": "no-cache"},
+		range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range") || "");
+	let start = 0, end = stat.size - 1, status = 200;
+	if(range && (range[1] || range[2])) {
+		start = range[1] ? +range[1] : Math.max(0, stat.size - range[2]);
+		end = range[1] && range[2] ? Math.min(+range[2], end) : end;
+		if(start > end) { return new Response("", {status: 416, headers: {"content-range": "bytes */" + stat.size}}); }
+		status = 206;
+		headers["content-range"] = "bytes " + start + "-" + end + "/" + stat.size;
+	}
+	headers["content-length"] = String(end - start + 1);
+	const body = request.method === "HEAD" || !stat.size ? null : Readable.toWeb(fs.createReadStream(file, {start, end}));
+	return new Response(body, {status, headers});
+}
+
+module.exports = {inspect, contains, inside, serveFile};

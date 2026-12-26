@@ -1,0 +1,8 @@
+{
+	"title": "$:/plugins/tiddlydesktop/landing",
+	"name": "TiddlyDesktop landing page",
+	"description": "The wiki list, as a TiddlyWiki layout",
+	"author": "TiddlyDesktop",
+	"core-version": ">=5.4.0",
+	"list": ""
+}
