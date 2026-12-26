@@ -17,13 +17,15 @@ class FolderServer {
 	// Resolves once the server accepts requests. Safe to call again: restarts a server that has died.
 	start() {
 		if(!this.ready) {
-			this.ready = this.launch();
+			// The same wiki may have been closed a moment ago. Its last edits have to be on the disk before we read it.
+			this.ready = Promise.all([...running].filter(s => s !== this && s.folder === this.folder && s.stopping).map(s => s.exited)).then(() => this.launch());
 			this.ready.catch(() => { this.ready = null; });
 		}
 		return this.ready;
 	}
 
 	launch() {
+		this.stopping = false;
 		// The directory is private to this user (0700), which is what keeps other accounts out
 		this.dir = fs.mkdtempSync(path.join(os.tmpdir(), "td-"));
 		this.socket = process.platform === "win32" ? "\\\\.\\pipe\\td-" + crypto.randomBytes(16).toString("hex") : path.join(this.dir, "s");
@@ -45,7 +47,9 @@ class FolderServer {
 		const note = d => { this.log = (this.log + d).slice(-8000); };
 		child.stdout.on("data", note);
 		child.stderr.on("data", note);
-		this.exited = new Promise(resolve => child.once("exit", code => {
+		this.exited = new Promise(resolve => child.once("exit", (code, signal) => {
+			// It is started again when it is needed, so without this nobody would ever learn why
+			if(!this.stopping) { console.error("The server of " + this.folder + " has ended (" + (signal || code) + ") " + this.log.trim()); }
 			this.ready = null;
 			running.delete(this);
 			fs.rm(this.dir, {recursive: true, force: true}, () => {});
@@ -81,6 +85,7 @@ class FolderServer {
 	// Resolves when the last write has reached the disk and the process has gone
 	stop() {
 		if(!this.child || this.child.exitCode !== null) { return Promise.resolve(); }
+		this.stopping = true;
 		if(this.child.connected) { this.child.send("stop", () => { /* it may have died already */ }); }
 		return this.exited;
 	}
