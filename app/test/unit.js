@@ -78,6 +78,72 @@ function versions() {
 	for(const [a, b, old] of [["5.4.1", "5.5.0-prerelease", true], ["5.5.0-prerelease", "5.5.0", true], ["5.5.0", "5.5.0-prerelease", false], ["5.5.0-prerelease", "5.5.0-prerelease", false], ["5.10.0", "5.9.9", false], ["5.1.9", "5.1.10", true]]) { assert.equal(files.older(a, b), old, a + " " + b); }
 }
 
+// The server of a folder wiki dies or hangs. What it has accepted reaches the disk all the same, and nobody waits for ever.
+async function servers() {
+	const {FolderServer} = require("../src/brain/folder-server"), real = require.resolve("tiddlywiki/boot/boot.js"), place = path.join(dir, "servers"), data = path.join(place, "data"), quiet = console.error, patience = +process.env.TD_PATIENCE || 1;
+	const make = (name, bootPath, limits) => {
+		const folder = path.join(place, name);
+		fs.mkdirSync(path.join(folder, "tiddlers"), {recursive: true});
+		fs.writeFileSync(path.join(folder, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: []}));
+		return new FolderServer(folder, {bootPath, data, keep: false, limits});
+	};
+	const ask = (server, method, title, text) => server.handle(new Request("http://wiki/" + (method === "DELETE" ? "bags" : "recipes") + "/default/tiddlers/" + encodeURIComponent(title), {method, headers: {"x-requested-with": "TiddlyWiki", "content-type": "application/json"}, body: text === undefined ? undefined : JSON.stringify({title, text})}));
+	console.error = () => {}; // it says that a server has ended
+	try {
+		const dying = make("dying", real), file = title => path.join(dying.folder, "tiddlers", title + ".tid"), there = async title => { for(let i = 0; i < 200 * patience && !fs.existsSync(file(title)); i++) { await new Promise(done => setTimeout(done, 20)); } return fs.existsSync(file(title)) && fs.readFileSync(file(title), "utf8"); };
+		for(let i = 0; i < 4; i++) {
+			assert.equal((await ask(dying, "PUT", "Twice " + i, "first")).status, 204);
+			assert.equal((await ask(dying, "PUT", "Twice " + i, "second")).status, 204);
+			assert.equal((await ask(dying, "PUT", "Gone " + i, "x")).status, 204);
+			assert.equal((await ask(dying, "DELETE", "Gone " + i)).status, 204);
+			const {exited} = dying;
+			dying.child.kill("SIGKILL");
+			await exited;
+			assert.equal(JSON.parse(await (await ask(dying, "GET", "Twice " + i)).text()).text, "second", "the new server has what the old one had accepted");
+			assert.match(await there("Twice " + i), /second$/);
+			assert.equal((await ask(dying, "GET", "Gone " + i)).status, 404);
+		}
+		await dying.stop();
+		assert.equal(dying.written.size, 0);
+
+		// A TiddlyWiki that hangs, the first time or always
+		const fake = path.join(place, "fake", "boot", "boot.js"), once = "if(!require('fs').existsSync(flag)) { require('fs').writeFileSync(flag, ''); for(;;); }", start = code => {
+			fs.mkdirSync(path.dirname(fake), {recursive: true});
+			fs.writeFileSync(path.join(place, "fake", "package.json"), JSON.stringify({version: "0.0.0"}));
+			fs.writeFileSync(fake, "const flag = process.argv[3] + '/hung'; " + code + " module.exports = require(" + JSON.stringify(real) + ");");
+		};
+		start(once);
+		const hanging = make("hanging", fake, {ready: 3000 * patience});
+		assert.equal((await ask(hanging, "PUT", "After it hung", "x")).status, 204);
+		assert.ok(fs.existsSync(path.join(hanging.folder, "hung")));
+		await hanging.stop();
+		// One that hangs later, and one that is only slow
+		start("const {existsSync, writeFileSync} = require('fs'), end = Date.now(); setInterval(() => { const at = t => process.argv[3] + '/tiddlers/' + t + '.tid'; if(existsSync(at('Hang')) && !existsSync(flag)) { writeFileSync(flag, ''); for(;;); } if(existsSync(at('Slow')) && !existsSync(flag + '2')) { writeFileSync(flag + '2', ''); const t = Date.now(); while(Date.now() - t < " + 700 * patience + ") {} } }, 10);");
+		const later = make("later", fake, {silent: 1500 * patience}), seen = async name => { for(let i = 0; i < 500 * patience && !fs.existsSync(path.join(later.folder, name)); i++) { await new Promise(done => setTimeout(done, 10)); } };
+		await ask(later, "PUT", "Slow", "x");
+		const first = later.child;
+		await seen("hung2");
+		assert.equal((await ask(later, "GET", "Slow")).status, 200, "one that is only slow is left alone");
+		assert.equal(later.child, first);
+		await ask(later, "PUT", "Hang", "x");
+		await seen("hung");
+		await assert.rejects(ask(later, "GET", "Hang"));
+		assert.ok(later.hung);
+		await later.exited;
+		assert.equal((await ask(later, "GET", "Hang")).status, 200);
+		assert.notEqual(later.child, first);
+		await later.stop();
+		start("for(;;);");
+		const stuck = make("stuck", fake, {early: 300});
+		stuck.start().catch(() => {});
+		await new Promise(done => setTimeout(done, 200));
+		await stuck.stop();
+		const never = make("never", fake, {ready: 300});
+		await assert.rejects(never.start(), /It hung before it was ready/);
+		await never.stop();
+	} finally { console.error = quiet; }
+}
+
 // Older wikis get the TiddlyWiki of the app, and a file becomes a folder and a file again. Nothing gets lost on the way.
 async function rebuilding() {
 	const rebuild = require("../src/brain/rebuild"), boot = require.resolve("tiddlywiki/boot/boot.js"), now = require("tiddlywiki/package.json").version, place = path.join(dir, "rebuild"), old = path.join(place, "Old wiki.html");
@@ -310,6 +376,7 @@ try {
 	links();
 	versions();
 	await rebuilding();
+	await servers();
 	console.log("unit tests passed");
 } finally {
 	fs.rmSync(dir, {recursive: true, force: true});

@@ -128,6 +128,10 @@ Rules:
 - A full disk must never cost the old wiki: writing in place is only tried when the folder refuses a temp file.
 - A folder wiki's server is stopped only after it has written everything. It accepts edits a moment before
   they reach the disk, so killing it with the window would lose the last one.
+- If that server dies, the next one first gets every edit the dead one had accepted in its last 10 seconds. The page
+  takes them for saved, and would even delete them once the new server does not list them.
+- A server that hangs is replaced. It has 20 seconds to run its first line, 3 minutes to start TiddlyWiki, and then may
+  owe an answer for a minute without a sign of life. One that is only slow gives that sign and is left alone.
 
 Traps already found:
 

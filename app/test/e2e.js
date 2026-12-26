@@ -163,7 +163,7 @@ async function folder() {
 	again.server.child.kill("SIGKILL");
 	await again.server.exited;
 	await js(again, "$tw.wiki.addTiddler({title: 'After crash', text: 'x'}); 1");
-	ok("recovers when its server dies", await until(() => fs.existsSync(path.join(dir, "tiddlers", "After crash.tid")), 12000));
+	ok("recovers when its server dies", await until(() => fs.existsSync(path.join(dir, "tiddlers", "After crash.tid")), 12000), JSON.stringify({up: again.server.up, hung: again.server.hung, exit: again.server.child.exitCode, log: again.server.log.slice(-400)}));
 	await close(again);
 
 	// Host, port and credentials from the wiki list

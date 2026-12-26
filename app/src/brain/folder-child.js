@@ -5,6 +5,8 @@ for a second server that other computers can reach. TD_SOCKET names the socket, 
 of the wiki, if they are wanted, and TD_CACHE the file with what V8 has compiled before.
 */
 "use strict";
+// From here on it may take as long as the wiki is large, see LIMITS in folder-server.js
+process.send({alive: true});
 require("./compile-cache").install(process.env.TD_CACHE);
 const {History} = require("./history"), {toJson, inOrder} = require("./tiddlers");
 const [boot, folder, ...network] = process.argv.slice(2);
@@ -12,6 +14,7 @@ const $tw = require(boot).TiddlyWiki();
 
 $tw.hooks.addHook("th-server-command-post-start", (server, nodeServer) => {
 	const own = server.get("port") === "TD_SOCKET";
+	if(own) { process.send({started: true}); }
 	nodeServer.on("listening", () => { if(own) { process.send({ready: true}); } });
 	nodeServer.on("error", e => {
 		// A port that is taken is no reason to keep the user out of their wiki
@@ -56,7 +59,7 @@ function stop() {
 		setTimeout(check, 20);
 	})();
 }
-process.on("message", m => { if(m === "stop") { stop(); } });
+process.on("message", m => { if(m === "stop") { stop(); } else if(m === "there?") { process.send({there: true}); } });
 // The app has gone, however it went: finish writing and leave
 process.on("disconnect", stop);
 
