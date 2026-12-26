@@ -12,12 +12,12 @@ class Reply(val status: Int, val reason: String, val headers: Map<String, String
 
 /** Just enough HTTP to talk to our own Node processes over a socket file. */
 object Http {
-    /** A connection that broke before anything had been said on it. */
+    /** A connection that broke before everything had been said on it. */
     private class Unsent(cause: IOException) : IOException(cause)
 
     /**
      * Now and then, seen on Android 10 while much is starting at once, a fresh connection breaks although Node is well.
-     * Nothing has been sent then, so it is safe to try again whatever the request was.
+     * The request has not arrived as a whole then, so nobody has acted on it, and it is safe to try again whatever it was.
      */
     fun send(socketPath: String, method: String, path: String, headers: Map<String, String>, body: ByteArray?): Reply {
         for (pause in longArrayOf(10, 40, 160, 640)) {
@@ -35,10 +35,10 @@ object Http {
             val head = StringBuilder("$method $path HTTP/1.0\r\nHost: localhost\r\n")
             for ((name, value) in headers) head.append(name).append(": ").append(value.replace(Regex("[\r\n]"), " ")).append("\r\n")
             if (body != null) head.append("Content-Length: ").append(body.size).append("\r\n")
-            val out = socket.outputStream
-            try { out.write(head.append("\r\n").toString().toByteArray()) } catch (e: IOException) { throw Unsent(e) }
-            if (body != null) out.write(body)
-            out.flush()
+            // In one piece: Node may answer and close the connection as soon as it has the last byte. Whatever is written after that fails, even
+            // a body of no bytes, and the answer would be lost.
+            val whole = head.append("\r\n").toString().toByteArray() + (body ?: ByteArray(0))
+            try { socket.outputStream.write(whole) } catch (e: IOException) { throw Unsent(e) }
             val input = BufferedInputStream(socket.inputStream, 65536)
             val status = line(input).split(" ", limit = 3)
             val answer = LinkedHashMap<String, String>()

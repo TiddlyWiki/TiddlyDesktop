@@ -14,6 +14,11 @@ const $tw = require(boot).TiddlyWiki();
 
 $tw.hooks.addHook("th-server-command-post-start", (server, nodeServer) => {
 	const own = server.get("port") === "TD_SOCKET";
+	/*
+	TiddlyWiki asks once, when it starts, where to save. If it gets no answer, it saves to a place named "undefined" from then on, is told
+	that there is none, and nothing is saved until the page is loaded again. There is only one place, so take it for that.
+	*/
+	nodeServer.prependListener("request", request => { request.url = request.url.replace(/^([^?]*?\/recipes\/)undefined(?=\/)/, "$1default"); });
 	if(own) { process.send({started: true}); }
 	nodeServer.on("listening", () => { if(own) { process.send({ready: true}); } });
 	nodeServer.on("error", e => {

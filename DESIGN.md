@@ -277,6 +277,10 @@ landing page is the original plugin, booted by the backstage wiki, exactly as on
   `https://<id>.tiddlydesktop.internal/`, single files at their real `file://` address. The app answers these itself,
   through `shouldInterceptRequest`; nothing goes over the network. That function does not see what a page sends, so
   the page hands it over through the bridge first.
+- **A request is written in one piece.** Node answers and closes the connection as soon as it has the last byte. Anything written after
+  that fails, even a body of no bytes, and the answer is lost. That happened to about one request in a thousand. TiddlyWiki asks only
+  once where to save, and without that answer it saves nothing until the page is loaded again. So `folder-child.js` also accepts what
+  such a page sends, on all systems.
 - **The page scripts of the desktop version run unchanged.** `page/host.js` gives them the few parts of Electron they use.
   The bridge asks for a key that only the page itself knows, because Android offers it to embedded pages too.
 - **Files.** `File.path` is the real path of a picked file. That needs access to all files, which the app asks for when a

@@ -118,7 +118,13 @@ async function servers() {
 			assert.match(on("Twice " + i), /second$/);
 			assert.equal((await ask(dying, "GET", "Gone " + i)).status, 404);
 		}
+		// A page that got no answer when it asked where to save
+		const lost = (method, what, text) => dying.handle(new Request("http://wiki/recipes/undefined/tiddlers" + what, {method, headers: {"x-requested-with": "TiddlyWiki", "content-type": "application/json"}, body: text && JSON.stringify({title: "Lost", text}), ...text ? {duplex: "half"} : {}}));
+		assert.equal((await lost("PUT", "/Lost", "found /recipes/undefined/")).status, 204);
+		assert.equal(JSON.parse(await (await ask(dying, "GET", "Lost")).text()).text, "found /recipes/undefined/");
+		assert.ok(JSON.parse(await (await lost("GET", ".json")).text()).some(t => t.title === "Lost"));
 		await dying.stop();
+		assert.match(on("Lost"), /found/);
 		assert.equal(dying.written.size, 0);
 
 		// A TiddlyWiki that hangs, the first time or always

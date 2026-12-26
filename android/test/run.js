@@ -95,6 +95,9 @@ const groups = {
 		ok("the wiki list goes live", await live());
 		ok("TiddlyWiki runs on Node and in the backstage page", await back("$tw.version+' '+!!$tw.syncadaptor") === require("../../app/node_modules/tiddlywiki/package.json").version + " true", await back("$tw.version+' '+!!$tw.syncadaptor"));
 		ok("the title is the original", await until(() => page("document.title==='TiddlyDesktop – Main'")), await page("document.title"));
+		// TiddlyWiki asks its server once where to save. When that answer was lost, nothing was saved until the next start.
+		const lost = await back("new Promise(done=>{let left=1500,going=0,lost=0;(function next(){while(going<4&&left>0){left--;going++;const x=new XMLHttpRequest();x.open('GET','/status');x.onloadend=()=>{if(x.status!==200){lost++}going--;if(!left&&!going){done(lost)}next()};x.send('')}})()})");
+		ok("no answer of its server gets lost", lost === 0, lost + " of 1500");
 		const one = HOME + "/eins ü.html";
 		phone.push(EMPTY, one);
 		await open(one, "tw5");
