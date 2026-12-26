@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Find</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#1f2328;--muted:#656d76;--line:#d0d7de;--hover:#eef1f4;--focus:#0969da;--bad:#c4322b}
+@media(prefers-color-scheme:dark){:root{--paper:#22272e;--ink:#e6edf3;--muted:#9aa4af;--line:#444c56;--hover:#2f3640;--focus:#6cb0ff;--bad:#ff8f86}}
+html,body{margin:0;background:transparent;overflow:hidden}
+body>div{display:none;align-items:center;gap:2px;box-sizing:border-box;height:46px;margin:6px 8px 14px;padding:0 6px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);box-shadow:0 3px 10px #0003;font:14px system-ui,sans-serif}
+.find #find,.size #size{display:flex}
+input{flex:1;min-width:0;height:32px;padding:0 8px;border:0;border-radius:7px;outline:0;background:none;color:inherit;font:inherit}
+#count{padding:0 6px;color:var(--muted);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nothing #count{color:var(--bad)}
+button{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:7px;background:none;color:inherit;font:inherit}
+button:hover{background:var(--hover)}button:disabled{opacity:.35;background:none}button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#percent{flex:1;text-align:center;font-variant-numeric:tabular-nums}#reset{width:auto;padding:0 10px}
+</style></head>
+<body>
+<div id="find" role="search"><input id="text" placeholder="Find in page" aria-label="Find in page" spellcheck="false"><span id="count" role="status"></span>
+<button id="previous" title="Previous (Shift+Enter)" disabled><svg viewBox="0 0 16 16"><path d="M3.5 10 8 5.5l4.500 4.500"/></svg></button><button id="next" title="Next (Enter)" disabled><svg viewBox="0 0 16 16"><path d="M3.500 6 8 10.500 12.500 6"/></svg></button><button id="close" title="Close (Esc)"><svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div>
+<div id="size"><button id="smaller" title="Smaller"><svg viewBox="0 0 16 16"><path d="M3.500 8h9"/></svg></button><span id="percent" role="status"></span><button id="larger" title="Larger"><svg viewBox="0 0 16 16"><path d="M3.500 8h9M8 3.500v9"/></svg></button><button id="reset">Reset</button></div>
+</body></html>

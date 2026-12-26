@@ -108,7 +108,8 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-wikilist .td-wiki-title { grid-column: 2; grid-row: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--title); font-size: calc(var(--size) * 1.067); font-weight: 600; line-height: 1.4; letter-spacing: -.005em; }
 .td-backstage-tiddler-window .td-wikilist .td-wiki-title svg { display: none; }
 .td-backstage-tiddler-window .td-wikilist .td-wiki-title .td-wiki-open-title { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; padding: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-.td-backstage-tiddler-window .td-wikilist .td-wiki-url { grid-column: 2; grid-row: 2; display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--url); font-size: calc(var(--size) * 0.867); line-height: 1.5; user-select: text; }
+.td-backstage-tiddler-window .td-wikilist :is(.td-wiki-where, .td-wiki-url) { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.td-backstage-tiddler-window .td-wikilist .td-wiki-where { grid-column: 2; grid-row: 2; color: var(--url); font-size: calc(var(--size) * 0.867); line-height: 1.5; user-select: text; }
 .td-backstage-tiddler-window .td-wiki-url .td-wiki-scheme { font-size: 0; flex: none; width: 14px; height: 14px; background: currentColor; }
 .td-backstage-tiddler-window .td-wiki-url .td-wiki-scheme { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.300' stroke-linejoin='round'%3E%3Cpath d='M3.500 1.700h5.500l3.500 3.500v9.100h-9zM9 1.700v3.500h3.500'/%3E%3C/svg%3E") center / contain no-repeat; }
 .td-backstage-tiddler-window .td-wiki-url .td-wiki-scheme-folder { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.300' stroke-linejoin='round'%3E%3Cpath d='M1.700 3h4.300l1.500 1.800h6.800v8.200h-12.600z'/%3E%3C/svg%3E"); }
@@ -144,6 +145,16 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag:focus-within .tc-btn-dropdown { display: inline-block; fill: var(--muted); }
 .td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag .tc-add-tag-button button { min-height: 24px; padding: 0 10px; border-radius: 99px; font-size: calc(var(--size) * 0.833); }
 .td-backstage-tiddler-window .tc-block-dropdown { border-radius: 10px; }
+
+/* Which TiddlyWiki a wiki has */
+.td-backstage-tiddler-window .td-wiki-where .td-wiki-version { flex: none; color: var(--muted); }
+.td-backstage-tiddler-window .td-wiki-where .td-wiki-version::before { content: "· "; }
+.td-backstage-tiddler-window button.td-wiki-update { flex: none; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 99px; color: var(--ink); font-size: calc(var(--size) * 0.8); font-weight: 500; line-height: 1.5; }
+.td-backstage-tiddler-window button.td-wiki-update:hover { background: var(--hover); }
+.td-backstage-tiddler-window .td-wikilist .td-wiki-panel { grid-column: 2 / -1; grid-row: 5; margin: 10px 0 4px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground-plain); font-size: calc(var(--size) * 0.933); }
+.td-backstage-tiddler-window .td-wiki-panel p { margin: 0; }
+.td-backstage-tiddler-window .td-wiki-panel .td-row { gap: 8px; margin-top: 10px; }
+.td-backstage-tiddler-window .td-wiki-panel.td-is-failed strong { color: var(--danger); }
 
 /* The panel behind "advanced" */
 .td-backstage-tiddler-window .td-wikilist-info > .tc-reveal { grid-column: 2 / -1; grid-row: 4; }
@@ -204,6 +215,7 @@ body.td-backstage-tiddler-window {
 	.td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-button { margin-left: 0; padding: 0 7px; font-size: calc(var(--size) * 0.867); }
 	.td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-wikilist-button-open { padding: 0 16px; margin-right: 4px; }
 	.td-backstage-tiddler-window .td-wikilist-info > .tc-reveal { grid-column: 1 / -1; grid-row: 4; }
+	.td-backstage-tiddler-window .td-wikilist .td-wiki-panel { grid-column: 1 / -1; }
 	.td-backstage-tiddler-window .tc-tabbed-table-of-contents { display: block; min-height: 0; }
 	/* The topics become a few lines of buttons above the text */
 	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents { position: static; float: none; width: auto; height: auto; padding: 12px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -234,6 +246,14 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-card:empty { display: none; }
 .td-backstage-tiddler-window button.td-found { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 16px; width: 100%; padding: 10px 16px; border-radius: 13px; text-align: left; color: var(--ink); }
 .td-backstage-tiddler-window button.td-found:hover { background: var(--hover); }
+.td-backstage-tiddler-window .td-found-row { display: flex; align-items: center; }
+.td-backstage-tiddler-window .td-found-row > .td-found { flex: 1; min-width: 0; }
+.td-backstage-tiddler-window button.td-copy-link { flex: none; margin: 0 8px; padding: 8px; border-radius: 8px; fill: var(--faint); }
+.td-backstage-tiddler-window button.td-copy-link:hover { background: var(--hover); fill: var(--ink); }
+.td-backstage-tiddler-window button.td-copy-link svg { width: 15px; height: 15px; vertical-align: top; }
+.td-backstage-tiddler-window .td-page > .td-section { margin-inline: 0; margin-bottom: 22px; }
+.td-backstage-tiddler-window .td-links-none { margin: 0; padding: 12px 16px; }
+.td-backstage-tiddler-window .td-found-text:empty { display: none; }
 .td-backstage-tiddler-window .td-found-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(var(--size) * 1); font-weight: 600; }
 .td-backstage-tiddler-window .td-found-wiki { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: calc(var(--size) * 0.867); }
 .td-backstage-tiddler-window .td-found-text { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: calc(var(--size) * 0.9); }

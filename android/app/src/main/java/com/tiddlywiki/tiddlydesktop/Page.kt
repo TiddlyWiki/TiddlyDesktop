@@ -66,10 +66,18 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
         private val script by lazy { Shell.app.assets.open("page.js").use { it.readBytes().toString(Charsets.UTF_8) }.split("__CONFIG__") }
         private val ELSEWHERE = Regex("^(?:https?|mailto|tel):", RegexOption.IGNORE_CASE)
         fun elsewhere(url: String) = ELSEWHERE.containsMatchIn(url)
+        /** Does this look like the address of a wiki? A link in a new window shows any other file there. Quick enough for the main thread. */
+        private fun toWiki(url: String): Boolean {
+            if (url.startsWith("tiddlydesktop:", true)) return true
+            val file = File(if (url.startsWith("file:")) Uri.parse(url).path ?: return false else return false)
+            if (file.isDirectory) return File(file, "tiddlywiki.info").exists()
+            if (!Regex("html?|hta", RegexOption.IGNORE_CASE).matches(file.extension)) return false
+            return try { file.inputStream().use { input -> val bytes = ByteArray(65536); val n = input.read(bytes); n > 0 && String(bytes, 0, n, Charsets.ISO_8859_1).contains("tiddlywiki", true) } } catch (e: java.io.IOException) { false }
+        }
     }
 
     val context = MutableContextWrapper(Shell.app)
-    val view = WebView(context)
+    val view = PageView(context)
     val token = ByteArray(16).also { random.nextBytes(it) }.joinToString("") { "%02x".format(it) }
     /** The screen this page is in. */
     val place get() = context.baseContext as? Screen
@@ -84,7 +92,12 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
     @Volatile var decided = false
     /** The user has already said that what is in this page may go. */
     @Volatile var discard = false
+    /** The user has said that what this page has not saved may be lost. */
+    @Volatile var lost = false
+    /** What an earlier page had not saved is in this one now, but not on the disk yet. */
+    @Volatile var brought = false
     var onLeft: () -> Unit = {}
+    var onSynced: () -> Unit = {}
     private val atFile = wiki != null && wiki.kind != "folder"
     private val bodies = ConcurrentHashMap<String, ByteArray>()
     private val counter = AtomicInteger()
@@ -112,6 +125,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
         view.webChromeClient = Chrome()
         view.setDownloadListener { url, _, disposition, type, _ -> Downloads.start(this, url, disposition, type) }
         view.setBackgroundColor(0)
+        Sizes.apply(this)
     }
 
     fun run(code: String, then: (String?) -> Unit = {}) = view.evaluateJavascript(code) { then(it) }
@@ -149,6 +163,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
                 Pictures.saved(wiki, reply.getBoolean("encrypted"))
                 if (reply.get("saved") != true) return reply.getString("saved").also { if (reply.getBoolean("asking")) asked = it }
                 saves++
+                if (brought) { brought = false; Shell.settled(wiki) }
                 reply.optJSONArray("taken")?.let { if (it.length() > 0) Shell.bringIn(this@Page, it) }
                 null
             } catch (e: Exception) { e.message ?: e.toString() }
@@ -189,7 +204,10 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             }
             "desktop-ask" -> if (own) Shell.ask(this, args.getInt(0), args.getString(1), JSONArray((2 until args.length()).map { args.get(it) }))
             "wiki-live" -> if (role == "wiki" && !leaving) { live = true; Shell.main { (place as? WikiActivity)?.live() } }
-            "synced" -> Shell.main { if (leaving) view.loadUrl("about:blank") }
+            // What is not saved, or nothing. The page does not wait for it to be written.
+            "wiki-draft" -> if (atFile && !lost) { val draft = text(0); Shell.draft(this, draft) }
+            "wiki-watched" -> if (atFile) Shell.offer(this)
+            "synced" -> Shell.main { if (leaving) view.loadUrl("about:blank") else onSynced() }
             "is-folder" -> return own && File(args.getString(0)).isDirectory
             "trace" -> Trace.mark(args.getString(0))
             "window-name" -> nextName = args.getString(0)
@@ -289,7 +307,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
         val seenRoot = File(wiki.seen).parentFile!!
         val file = if (seenRoot == root || !asked.startsWith(seenRoot)) asked else File(root, asked.relativeTo(seenRoot).path)
         if (request.isForMainFrame && request.url.path == wiki.seen) {
-            Shell.loaded(wiki)
+            Shell.loaded(this, wiki)
             return html(200, "OK", withScript(File(wiki.path).inputStream()))
         }
         if (File(Shell.app.applicationInfo.dataDir).let { file.startsWith(it) || file.startsWith(it.canonicalFile) }) return refuse("Private")
@@ -315,7 +333,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             val url = request.url.toString()
             if (!request.isForMainFrame) return !(elsewhere(url) || url.startsWith("about:") || url.startsWith("file:"))
             val own = wiki?.address ?: BACKSTAGE
-            if (url.substringBefore("#") == own.substringBefore("#") || (wiki?.kind == "folder" && url.startsWith(own)) || (role == "part" && !elsewhere(url))) return false
+            if (url.substringBefore("#") == own.substringBefore("#") || (wiki?.kind == "folder" && url.startsWith(own)) || (role == "part" && !elsewhere(url) && !(wiki != null && toWiki(url)))) return false
             Shell.openLink(this@Page, url)
             Shell.unneeded(this@Page)
             return true
@@ -325,6 +343,11 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
 
         override fun onPageFinished(view: WebView, url: String) {
             if (role == "wiki" && url != "about:blank") Trace.mark("wiki loaded")
+        }
+
+        /** Keys that the page has no use for itself. */
+        override fun onUnhandledKeyEvent(view: WebView, event: android.view.KeyEvent) {
+            if (event.action != android.view.KeyEvent.ACTION_DOWN || (screen as? WikiActivity)?.shortcut(event) != true) super.onUnhandledKeyEvent(view, event)
         }
 
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
@@ -380,10 +403,10 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
         override fun onJsBeforeUnload(view: WebView, url: String, message: String, result: JsResult): Boolean {
             // A reload of the backstage would orphan the windows it has filled. It has asked for a fresh start instead.
             if (role == "backstage") { result.cancel(); return true }
-            if (discard) { discard = false; result.confirm(); return true }
+            if (discard) { discard = false; lost = true; result.confirm(); return true }
             val screen = screen ?: return false
             screen.dialog(screen.getString(R.string.unsaved, title()), screen.getString(R.string.unsaved_text), R.string.close_anyway, R.string.keep_open) {
-                if (it) result.confirm() else { leaving = false; wiki?.remove = false; result.cancel() }
+                if (it) { lost = true; result.confirm() } else { leaving = false; wiki?.remove = false; result.cancel() }
             }
             return true
         }

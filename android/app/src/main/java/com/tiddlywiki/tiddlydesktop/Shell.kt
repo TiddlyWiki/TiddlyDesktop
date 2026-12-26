@@ -45,6 +45,9 @@ object Shell {
 
     fun main(what: () -> Unit) { handler.post(what) }
     fun later(what: () -> Unit) { background.execute(what) }
+    /** The same, but one after the other: what is not saved yet must not be overtaken by something older. */
+    private val line = Executors.newSingleThreadExecutor()
+    private fun inLine(what: () -> Unit) { line.execute { quietly(what) } }
 
     fun start(app: Application) {
         this.app = app
@@ -67,9 +70,49 @@ object Shell {
         wiki.socket ?: (Brain.call("folder", mapOf("window" to wiki.window, "path" to wiki.path, "url" to wiki.url, "title" to wiki.title)) as String).also { wiki.socket = it }
     }
     /** The window has gone, and its server may go once it has written everything. */
-    fun stopServer(wiki: Wiki) = later { quietly { Brain.call(if (wiki.kind == "folder") "stop-folder" else "closed", mapOf("window" to wiki.window)) } }
+    fun stopServer(wiki: Wiki, lost: Boolean = false) = if (wiki.kind == "folder") later { quietly { Brain.call("stop-folder", mapOf("window" to wiki.window)) } }
+        else inLine { Brain.call("closed", mapOf("window" to wiki.window, "id" to wiki.id, "lost" to lost)) }
     /** The page of a file wiki is being loaded: from now on, the save guard looks after the file. */
-    fun loaded(wiki: Wiki) = later { quietly { Brain.call("loaded", wiki.names) } }
+    fun loaded(page: Page, wiki: Wiki) {
+        val lost = page.lost || page.discard
+        page.lost = false
+        page.brought = false
+        inLine { Brain.call("loaded", wiki.names + mapOf("lost" to lost)) }
+    }
+    fun pagesOf(wiki: Wiki) = (windows.values + family.values).filter { it.wiki?.url == wiki.url }
+
+    // ---- What is not saved yet ----
+
+    fun draft(page: Page, text: String?) {
+        val wiki = page.wiki!!
+        val whole = text != null && page.brought // it has what was brought back
+        if (whole) page.brought = false
+        inLine {
+            Brain.call("draft", mapOf("id" to wiki.id, "some" to (text != null)), text)
+            if (whole) Brain.call("drafts-decided", mapOf("id" to wiki.id))
+        }
+    }
+    /** What earlier pages have left behind is safe elsewhere, or not wanted. */
+    fun settled(wiki: Wiki) = inLine { Brain.call("drafts-decided", mapOf("id" to wiki.id)) }
+    /** An earlier page of this wiki has not been able to save everything. This one has started, and can say what of that it does not have. */
+    fun offer(page: Page) = inLine {
+        val wiki = page.wiki!!
+        val earlier = Brain.call("drafts", mapOf("id" to wiki.id)) as JSONArray
+        if (earlier.length() == 0) return@inLine
+        val left = page.task("unsaved", "left", earlier) as? JSONObject ?: return@inLine
+        val titles = left.getJSONArray("titles")
+        if (titles.length() == 0 && left.getInt("unreadable") == 0) { Brain.call("drafts-decided", mapOf("id" to wiki.id)); return@inLine }
+        val names = (0 until minOf(8, titles.length())).joinToString("\n") { titles.getString(it) } + if (titles.length() > 8) "\n…" else ""
+        val time = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date(left.getLong("time")))
+        main {
+            val some = titles.length() > 0
+            page.screen?.choice(app.getString(R.string.left_behind), if (some) app.getString(R.string.left_what, wiki.title, time, names) else app.getString(R.string.left_locked, wiki.title),
+                if (some) R.string.bring_back else 0, R.string.not_now, R.string.throw_away) {
+                if (it == R.string.throw_away) settled(wiki)
+                if (it == R.string.bring_back) later { page.task("unsaved", "bring", earlier); page.brought = true }
+            }
+        }
+    }
 
     fun tell(event: String, value: Any?) = main { if (ready) family["backstage"]?.tell("desktop", event, value) else queue.add(event to value) }
 
@@ -113,6 +156,8 @@ object Shell {
     fun unneeded(child: Page) {
         val key = family.entries.find { it.value === child }?.key ?: return
         if (!key.startsWith("part-")) return
+        // Not on the screen yet, see `adopt`. It is still busy with the link, so it goes a moment later.
+        if (child.place == null) { family.remove(key); handler.post { child.view.destroy() }; return }
         child.run("document.body?document.body.childNodes.length:0") { count ->
             if (count == null || count == "null" || count == "0") (child.place as? PartActivity)?.finish() ?: closed(key)
         }
@@ -196,6 +241,8 @@ object Shell {
             "open-item" -> reveal(from, Brain.data)
             "external" -> if (Page.elsewhere(first!!)) external(from, first)
             "internal-page" -> tellUser(null, app.getString(R.string.no_page, first))
+            // A link to a wiki that is not in the list
+            "no-wiki" -> tellUser(app.getString(R.string.no_wiki, args.getJSONObject(1).getString("name")), app.getString(R.string.no_wiki_text))
             "clone" -> clone(from, first!!, args.getString(2))
             "create" -> create(from, first!!, args.getString(2))
             "settings" -> { Options.remember(args.getJSONObject(1).optJSONObject("quicksilver")); later { quietly { Brain.call("state", mapOf("section" to "settings", "value" to args.getJSONObject(1))) } } }
@@ -245,6 +292,9 @@ object Shell {
             "open-at" -> opened(from, args.getString(0)).task("open", args.getString(1))
             "put" -> return opened(from, args.getString(0)).task("put", args.getJSONArray(1), args.optBoolean(2)) ?: throw Brain.Problem(app.getString(R.string.takes_nothing))
             "decide" -> return decide(opened(from, args.getString(0)), args.getJSONObject(1))
+            "update" -> return update(args.getString(0))
+            "convert" -> return convert(from, args.getString(0), args.getString(1))
+            "copy-link" -> copyLink(args.getString(0), args.getString(1))
             "history-back" -> {
                 val page = opened(from, args.getString(0))
                 Brain.call("go-back", mapOf("window" to page.wiki!!.window, "n" to args.getInt(1)))
@@ -262,6 +312,53 @@ object Shell {
             else -> return Brain.call("answer", mapOf("name" to name, "args" to args))
         }
         return null
+    }
+
+    /** What is on the disk has to be what is in the window before something is made from it. Not for the main thread. */
+    private fun saved(page: Page?) {
+        val wiki = page?.wiki ?: return
+        // It is just closing
+        for (i in 1..80) if (page.leaving && windows[wiki.path] === page) Thread.sleep(100)
+        if (windows[wiki.path] !== page) return
+        if (wiki.kind != "folder") { if (page.task("dirty") != false) throw Brain.Problem(app.getString(R.string.save_first, wiki.title)); return }
+        val done = CountDownLatch(1)
+        main { page.onSynced = { done.countDown() }; page.run("window.__td?(__td.leave(\"${page.token}\"),1):0") }
+        done.await(8, java.util.concurrent.TimeUnit.SECONDS)
+    }
+
+    /** Puts the TiddlyWiki that comes with the app into a wiki. */
+    private fun update(url: String): Any? {
+        val path = url.substringAfter("://")
+        saved(windows[path])
+        val page = windows[path]
+        val made = Brain.call("update", (page?.wiki ?: Wiki(path, url, "tw5", false)).names)
+        if (page != null) main { page.reload() }
+        return made
+    }
+
+    /** A file becomes a folder, or the other way round. The wiki stays as it is, this makes another one. */
+    private fun convert(from: Page, url: String, dest: String): String {
+        val path = url.substringAfter("://")
+        saved(windows[path])
+        clear(dest)
+        val made = Brain.call("convert", mapOf("path" to path, "dest" to dest, "folder" to url.startsWith("wikifolder:"))) as JSONObject
+        main {
+            open(from.screen, made.getString("path"))
+            if (made.optString("note").isNotEmpty()) handler.postDelayed({ tellUser(app.getString(R.string.converted), made.getString("note")) }, 1200)
+        }
+        return made.getString("path")
+    }
+
+    /** Any thread. */
+    fun copyLink(url: String, title: String) = later {
+        quietly {
+            val text = Brain.call("answer", mapOf("name" to "link-text", "args" to JSONArray(listOf(url, title)))) as String
+            main {
+                (app.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText(title, text))
+                // Later versions say so themselves
+                if (android.os.Build.VERSION.SDK_INT < 33) Toast.makeText(app, R.string.link_copied, Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     /** The page of a wiki in the list, opened if need be, once it can be worked with. Not for the main thread. */
@@ -381,9 +478,12 @@ object Shell {
     fun openLink(from: Page, url: String) {
         val page = if (from.place == null) from.opener ?: from else from // a window that is not shown can not ask anything
         if (Page.elsewhere(url) && Uri.parse(url).host?.endsWith(Page.DOMAIN) != true) return external(page, url)
+        // To a tiddler in another wiki. The backstage wiki knows which wikis there are, see links.js.
+        fun follow() { startBackstage(); tell("link", mapOf("link" to url, "from" to from.wiki?.url)) }
+        if (from.wiki != null && url.startsWith("tiddlydesktop:", true)) return follow()
         val file = if (url.startsWith("file:")) Uri.parse(url).path?.let { File(it) } else null
         if (file != null && file.exists()) {
-            work(page, 0) { (Brain.call("inspect", mapOf("path" to file.path)) as JSONObject).isNull("found") }.then { other -> if (other) reveal(page, file.parentFile!!) else open(page.screen, file.path) }
+            work(page, 0) { (Brain.call("inspect", mapOf("path" to file.path)) as JSONObject).isNull("found") }.then { other -> if (other) reveal(page, file.parentFile!!) else if (from.wiki != null && url.contains("#")) follow() else open(page.screen, file.path) }
             return
         }
         if (Regex("^(?:javascript|data|file|content|intent|https?):", RegexOption.IGNORE_CASE).containsMatchIn(url)) return

@@ -10,6 +10,9 @@ contextBridge.exposeInMainWorld("tiddlydesktop", {
 	version: 1,
 	save: (claimed, text) => ipcRenderer.sendSync("wiki-save", claimed, text),
 	load: file => ipcRenderer.sendSync("wiki-load", file),
+	// What has been changed and not been saved, or null. And: the page has begun to look after that.
+	draft: text => ipcRenderer.send("wiki-draft", typeof text === "string" ? text : null),
+	watched: () => ipcRenderer.send("wiki-watched"),
 	path: kind === "classic" ? ipcRenderer.sendSync("wiki-path") : null,
 	// Only a file the user has dropped or picked has a path. The main process notes that the wiki may show it.
 	filePath: file => {
@@ -40,7 +43,11 @@ whenLive();
 
 /* global window, document, location */
 function inPage(kind) {
-	const host = window.tiddlydesktop;
+	const host = window.tiddlydesktop, save = (claimed, text) => {
+		const result = host.save(claimed, text);
+		if(result === true) { window.dispatchEvent(new Event("td-saved")); }
+		return result;
+	};
 	// Electron leaves this one out, and wiki plugins use it
 	window.prompt = (message, value) => host.prompt(message, value);
 
@@ -58,7 +65,7 @@ function inPage(kind) {
 		window.$tw = {customSaver: {
 			save: (text, method, callback) => {
 				if(method !== "save" && method !== "autosave") { return false; }
-				const result = host.save(null, text);
+				const result = save(null, text);
 				callback(result === true ? null : result);
 				return true;
 			}
@@ -70,7 +77,7 @@ function inPage(kind) {
 			box.style.display = "none";
 			document.body.appendChild(box);
 			box.addEventListener("tiddlyfox-save-file", event => {
-				const message = event.target, result = host.save(null, message.getAttribute("data-tiddlyfox-content"));
+				const message = event.target, result = save(null, message.getAttribute("data-tiddlyfox-content"));
 				message.remove();
 				if(result === true) {
 					message.dispatchEvent(new Event("tiddlyfox-have-saved-file"));
@@ -89,7 +96,7 @@ function inPage(kind) {
 		*/
 		const hooks = () => {
 			window.saveFile = (file, text) => {
-				const result = host.save(file, text);
+				const result = save(file, text);
 				if(result !== true) { console.error("TiddlyDesktop: " + result); }
 				return result === true;
 			};

@@ -36,7 +36,7 @@ let state = null, list = null;
 function createList() {
 	const win = new BrowserWindow(Object.assign({width: 980, height: 700}, state.data.bounds[LIST], {
 		title: "TiddlyDesktop", show: true, autoHideMenuBar: true, minWidth: 420, minHeight: 320,
-		icon: path.join(__dirname, "icon.png"), backgroundColor: state.data.background, webPreferences: OWN()
+		icon: path.join(__dirname, "icon.png"), backgroundColor: state.data.background, webPreferences: Object.assign({zoomFactor: (state.data.zoom.backstage || 100) / 100}, OWN())
 	}));
 	trace("window");
 	win.loadFile(path.join(__dirname, "backstage", "wiki-list.html"));

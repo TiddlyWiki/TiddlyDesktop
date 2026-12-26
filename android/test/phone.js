@@ -113,13 +113,13 @@ class Phone {
 				return [...xml.matchAll(/<node [^>]*>/g)].map(m => {
 					const get = name => { const found = new RegExp(" " + name + "=(?:\"([^\"]*)\"|'([^']*)')").exec(m[0]) || []; return clean(found[1] || found[2] || ""); },
 						b = get("bounds").match(/\d+/g) || [0, 0, 0, 0];
-					return {text: get("text") || get("content-desc"), id: get("resource-id"), kind: get("class"), pkg: get("package"), x: (+b[0] + +b[2]) >> 1, y: (+b[1] + +b[3]) >> 1};
+					return {text: get("text") || get("content-desc"), name: get("content-desc"), id: get("resource-id"), kind: get("class"), pkg: get("package"), x: (+b[0] + +b[2]) >> 1, y: (+b[1] + +b[3]) >> 1};
 				});
 			} catch(e) { /* the screen was moving */ }
 		}
 		return [];
 	}
-	see(match) { const items = this.screen(); return items.find(i => match.test(i.text)) || items.find(i => match.test(i.id)); }
+	see(match) { const items = this.screen(); return items.find(i => match.test(i.text)) || items.find(i => match.test(i.name)) || items.find(i => match.test(i.id)); }
 	tapAt(x, y) {
 		this.clearWay();
 		this.sh("input tap " + Math.round(x) + " " + Math.round(y));

@@ -29,6 +29,27 @@ function inspect(target) {
 	return /\bid=["']?shadowArea\b/.test(text) ? {kind: "classic", twice: false} : {kind: "tw5", twice: !text.includes("customSaver"), encrypted: isEncrypted(text)};
 }
 
+/*
+Which TiddlyWiki is in a file: {kind: "tw5" | "classic", version}, or null. Both kinds say so near the beginning, so there is no need to
+read many megabytes for it.
+*/
+function versionOf(file) {
+	const bytes = Buffer.alloc(300000);
+	let length;
+	try {
+		const handle = fs.openSync(file, "r");
+		try { length = fs.readSync(handle, bytes, 0, bytes.length, 0); } finally { fs.closeSync(handle); }
+	} catch(e) { return null; }
+	const text = bytes.toString("latin1", 0, length), tw5 = /<meta name="tiddlywiki-version" content="([\w.+-]+)"/.exec(text), classic = /\bversion ?= ?\{ ?title: ?"TiddlyWiki", ?major: ?(\d+), ?minor: ?(\d+), ?revision: ?(\d+)/.exec(text);
+	return tw5 ? {kind: "tw5", version: tw5[1]} : classic ? {kind: "classic", version: classic.slice(1).join(".")} : null;
+}
+
+// Is TiddlyWiki version a older than b? For TiddlyWiki itself, a prerelease and the release after it are the same.
+function older(a, b) {
+	const parts = v => { const m = /^v?(\d+)\.(\d+)\.(\d+)(-[^+]*)?/.exec(v) || []; return [+m[1] || 0, +m[2] || 0, +m[3] || 0, m[4] ? 0 : 1]; }, x = parts(a), y = parts(b), at = x.findIndex((n, i) => n !== y[i]);
+	return at >= 0 && x[at] < y[at];
+}
+
 // Something a wiki would want to show from elsewhere: pictures, sound, video, PDF. Never documents or settings.
 const isMedia = file => /^(?:image|audio|video|font)\/|pdf$/.test(MIME[path.extname(file).slice(1).toLowerCase()] || "");
 
@@ -75,4 +96,4 @@ function tidy(file) {
 	try { fs.rmSync(file, {recursive: true, force: true}); } catch(e) { /* until the next time */ }
 }
 
-module.exports = {inspect, isMedia, contains, inside, serveFile, fileUrl, tidy};
+module.exports = {inspect, versionOf, older, isMedia, contains, inside, serveFile, fileUrl, tidy};

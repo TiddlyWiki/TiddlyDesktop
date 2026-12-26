@@ -67,7 +67,7 @@ const groups = {
 		phone.fresh();
 		phone.start();
 		ok("the wiki list goes live", await live());
-		ok("TiddlyWiki runs on Node and in the backstage page", await back("$tw.version+' '+!!$tw.syncadaptor") === "5.4.0 true", await back("$tw.version+' '+!!$tw.syncadaptor"));
+		ok("TiddlyWiki runs on Node and in the backstage page", await back("$tw.version+' '+!!$tw.syncadaptor") === require("../../app/node_modules/tiddlywiki/package.json").version + " true", await back("$tw.version+' '+!!$tw.syncadaptor"));
 		ok("the title is the original", await until(() => page("document.title==='TiddlyDesktop – Main'")), await page("document.title"));
 		const one = HOME + "/eins ü.html";
 		phone.push(EMPTY, one);
@@ -273,7 +273,7 @@ const groups = {
 		ok("and back leads to the wiki", await until(() => /WikiActivity/.test(top()), 4000), top());
 		// Links
 		await phone.js(wiki, "{const a=document.createElement('a');a.href='http://127.0.0.1:9/';a.target='_blank';a.rel='noopener noreferrer';a.textContent='x';document.body.appendChild(a);a.click();1}");
-		ok("a link opens in the browser", await until(() => !top().includes(APP), 8000), top());
+		ok("a link opens in the browser", await until(() => /\/./.test(top()) && !top().includes(APP), 8000), top());
 		const parts = () => +phone.sh("dumpsys activity activities | grep 'Hist.*PartActivity' | grep -vc ' f}'; true").trim();
 		let none = await until(() => parts() === 0, 3000);
 		// When the browser is faster, Android creates the window only as the user comes back, and then it closes itself at once
@@ -474,6 +474,200 @@ const groups = {
 		ok("and leaves the inbox once that wiki is saved", await until(async() => (await inbox()).length === 1), JSON.stringify(await inbox()));
 	},
 	// The picture that stands in for a wiki while it starts
+	// What was not saved when Android ended a page or the whole app
+	async unsaved() {
+		phone.fresh();
+		phone.start();
+		await live();
+		const one = HOME + "/verloren ü.html", old = HOME + "/verloren classic.html", kept = () => phone.own("cat files/drafts/*.json 2>/dev/null; true"), draft = "Draft of 'Angefangen'";
+		phone.push(EMPTY, one);
+		let wiki = await open(one, "tw5");
+		const here = title => phone.js(wiki, "$tw.wiki.getTiddlerText(" + JSON.stringify(title) + ")||''"),
+			lose = () => phone.js(wiki, "$tw.wiki.addTiddler({title:'Nie gesichert',text:" + LIT + "});$tw.wiki.addTiddler({title:" + JSON.stringify(draft) + ",text:'halber Sa',\"draft.of\":'Angefangen',\"draft.title\":'Angefangen'});1");
+		await sleep(500);
+		await lose();
+		ok("what is not saved is kept outside the page", await until(() => kept().includes("halber Sa")), kept().slice(0, 200));
+		phone.cdp(wiki, "Page.crash").catch(() => 0);
+		ok("after a crash, the wiki says so", !!await until(() => phone.see(/was closed before everything was saved/), 20000), phone.screen().map(i => i.text).filter(Boolean).join("|"));
+		ok("and what it is", !!phone.see(/Nie gesichert[\s\S]*Angefangen \(being edited\)/));
+		if(process.env.PICTURES) { phone.picture(process.env.PICTURES + "/unsaved.png"); }
+		await phone.tap(/^Bring them back$/i);
+		wiki = await opened(one, "tw5");
+		ok("it comes back", await until(async() => await here("Nie gesichert") === TEXT && await here(draft) === "halber Sa"), await here("Nie gesichert"));
+		ok("with the open editor", await until(() => phone.js(wiki, "!!document.querySelector('.tc-tiddler-edit-frame')")));
+		await phone.js(wiki, "$tw.rootWidget.dispatchEvent({type:'tm-save-wiki'});1");
+		ok("and nothing is left once it is saved", await until(() => phone.read(one).includes("Nie gesichert") && !kept()), kept().slice(0, 200));
+		// The whole app, while it is in the background
+		await phone.js(wiki, "$tw.wiki.addTiddler({title:'Unterwegs',text:'noch nicht gesichert'});1");
+		phone.sh("input keyevent HOME");
+		ok("leaving the app keeps it at once", await until(() => kept().includes("Unterwegs"), 3000));
+		const pid = phone.sh("pidof " + APP).trim();
+		await until(async() => { phone.sh("am kill " + APP); await sleep(400); return phone.sh("pidof " + APP + "; true").trim() !== pid; }, 12000);
+		phone.start();
+		await live();
+		wiki = await open(one, "tw5");
+		ok("after Android has ended the app, it is offered", !!await until(() => phone.see(/was closed before everything was saved/), 10000));
+		await phone.tap(/^Throw them away$/i);
+		ok("and thrown away if nobody wants it", await until(() => !kept()) && !await here("Unterwegs"));
+		phone.back();
+		await gone(one);
+
+		wiki = await open(one, "tw5");
+		await until(() => phone.js(wiki, READY.tw5));
+		await phone.js(wiki, "$tw.wiki.addTiddler({title:'Egal',text:'weg damit'});1");
+		await until(() => kept().includes("weg damit"));
+		phone.back();
+		await phone.tap(/^Close without saving$/i);
+		ok("what the user closes without saving is not kept", await gone(one) && await until(() => !kept()), kept().slice(0, 200));
+
+		phone.push(path.join(FIX, "classic-2.10.2.html"), old);
+		wiki = await open(old, "classic");
+		await sleep(500);
+		await phone.js(wiki, "config.options.chkAutoSave=false;store.saveTiddler('Neu','Neu','nie gesichert','ich',new Date(),'a',{});1");
+		await until(() => kept().includes("nie gesichert"));
+		phone.cdp(wiki, "Page.crash").catch(() => 0);
+		await phone.tap(/^Bring them back$/i, 20000);
+		wiki = await opened(old, "classic");
+		ok("the same with Classic", await until(() => phone.js(wiki, "store.getTiddlerText('Neu')==='nie gesichert'")));
+		await phone.js(wiki, "saveChanges();1");
+		ok("which can save it then", await until(() => phone.read(old).includes("nie gesichert") && !kept()));
+		phone.back();
+		await gone(old);
+	},
+	// Larger with two fingers and with the panel, and finding text
+	async view() {
+		phone.fresh();
+		phone.start();
+		await live();
+		const one = HOME + "/groß ü.html", two = HOME + "/fest.html", {read} = require("../../app/src/brain/tiddlers"), tmp = "/tmp/td-view-" + process.pid;
+		const file = read(fs.readFileSync(EMPTY, "utf8")), text = "Nadel eins\n\nNadel zwei\n\n" + "Zeile\n\n".repeat(60) + "nadel drei";
+		fs.writeFileSync(tmp, file.build(new Map(file.tiddlers).set("Text", {title: "Text", text}).set("$:/DefaultTiddlers", {title: "$:/DefaultTiddlers", text: "Text"})));
+		phone.push(tmp, one);
+		// As older templates have it
+		fs.writeFileSync(tmp, fs.readFileSync(EMPTY, "utf8").replace(/(<meta name="viewport" content=")[^"]*/, "$1width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"));
+		phone.push(tmp, two);
+		fs.unlinkSync(tmp);
+		const scale = w => phone.js(w, "visualViewport.scale"), pinch = async w => { await phone.cdp(w, "Input.synthesizePinchGesture", {x: 150, y: 250, scaleFactor: 2, relativeSpeed: 800, gestureSourceType: "touch"}); return until(async() => await scale(w) > 1.5, 4000); };
+		let wiki = await open(two, "tw5");
+		ok("two fingers enlarge a wiki, also one that forbids it", await pinch(wiki), await scale(wiki));
+		phone.back();
+		await gone(two);
+		wiki = await open(one, "tw5");
+		await until(() => phone.js(wiki, "document.body.innerText.includes('nadel drei')"));
+		await sleep(2500);
+		ok("and an ordinary one", await pinch(wiki), await scale(wiki));
+		phone.sh("input keyevent KEYCODE_WAKEUP");
+		await phone.cdp(wiki, "Input.synthesizePinchGesture", {x: 150, y: 250, scaleFactor: 0.3, relativeSpeed: 800, gestureSourceType: "touch"});
+		await until(async() => Math.abs(await scale(wiki) - 1) < 0.02, 4000);
+		const top = () => until(async() => await phone.js(wiki, "scrollTo(0,0);scrollY+visualViewport.offsetTop") === 0, 3000);
+		await top();
+		await sleep(300);
+		await top();
+
+		// From the middle downwards, like a thumb
+		const [, w, h] = /(\d+)x(\d+)/.exec(phone.sh("wm size").trim().split("\n").pop()), pull = () => phone.sh("input swipe " + (w >> 1) + " " + Math.round(h * .35) + " " + (w >> 1) + " " + Math.round(h * .75) + " 500");
+		pull();
+		ok("pulling a wiki down brings the panel", !!await until(() => phone.see(/^Find in this wiki$/), 5000), await phone.js(wiki, "[visualViewport.scale,scrollY,visualViewport.offsetTop].join()"));
+		const body = () => phone.js(wiki, "parseFloat(getComputedStyle(document.querySelector('.tc-tiddler-body')).fontSize)"), before = await body();
+		await phone.tap(/^Larger text$/);
+		await phone.tap(/^Larger text$/);
+		ok("the text can be made larger", await until(async() => await body() / before > 1.2, 4000), await body() + " " + before);
+		ok("the panel says how large", !!await until(() => phone.screen().some(i => /Size of the text|125 %/.test(i.text)), 3000));
+		await phone.tap(/^Find in this wiki$/);
+		phone.sh("input text nadel");
+		ok("finds all places", !!await until(() => phone.screen().some(i => i.text === "1 of 3"), 6000), phone.screen().map(i => i.text).filter(Boolean).join("|"));
+		if(process.env.PICTURES) { phone.picture(process.env.PICTURES + "/panel.png"); }
+		await phone.tap(/^Previous$/);
+		ok("goes to the last, which comes into view", !!await until(async() => phone.screen().some(i => i.text === "3 of 3") && await phone.js(wiki, "scrollY") > 300, 6000), await phone.js(wiki, "scrollY"));
+		phone.back(); // the keyboard, if there is one
+		await sleep(500);
+		if(phone.see(/^Previous$/)) { phone.back(); }
+		ok("back closes the panel, not the wiki", await until(() => !phone.screen().some(i => i.text === "Previous"), 4000) && (await phone.pages()).some(p => decodeURIComponent(p.url).includes("groß")));
+		phone.back();
+		await gone(one);
+		wiki = await open(one, "tw5");
+		ok("the size stays with the wiki", await until(async() => await body() / before > 1.2, 4000), await body());
+		if(+phone.sh("getprop ro.build.version.sdk") >= 31) { phone.sh("input keycombination CTRL_LEFT F"); ok("Ctrl+F on a keyboard opens the panel", !!await until(() => phone.see(/^Previous$/), 5000)); phone.back(); await sleep(500); if(phone.see(/^Previous$/)) { phone.back(); } }
+		phone.back();
+		await gone(one);
+	},
+	// A newer TiddlyWiki for an old wiki, a file as a folder and a folder as a file
+	async renew() {
+		phone.fresh();
+		phone.start();
+		await live();
+		const NOW = await back("$tw.version"), one = HOME + "/alt ü.html", url = "wikifile://" + one, ask = (...args) => back("$tw.desktop.ask(..." + JSON.stringify(args) + ")"), {read} = require("../../app/src/brain/tiddlers"), row = "document.querySelector('.td-wikilist-item')";
+		phone.push(path.join(FIX, "tw5-5.1.22.html"), one);
+		let wiki = await open(one, "tw5");
+		await write(wiki, "Mein Text", TEXT);
+		await until(() => phone.read(one).includes("Mein Text"));
+		phone.back();
+		await gone(one);
+		ok("the list says which TiddlyWiki a wiki has", await until(() => page(row + ".querySelector('.td-wiki-version').textContent.includes('5.1.22')")));
+		await page(row + ".querySelector('.td-wiki-update').click();1");
+		await until(() => page(row + ".querySelector('.td-is-ask .td-primary').click()||1"));
+		ok("updates it", await until(() => page(row + ".querySelector('.td-is-done').textContent.includes(" + JSON.stringify(NOW) + ")"), 60000), await page(row + ".innerText"));
+		const now = read(phone.read(one)).tiddlers;
+		ok("with the tiddlers as they were", now.get("$:/core").version === NOW && now.get("Mein Text").text === TEXT);
+		wiki = await open(one, "tw5");
+		ok("and the wiki starts with it", await phone.js(wiki, "$tw.version") === NOW);
+		const versions = await ask("history-list", url);
+		await ask("history-back", url, versions[versions.length - 2].n);
+		ok("its history leads back to the old one", await until(() => phone.js(wiki, "$tw.version==='5.1.22'"), 15000));
+		await until(() => phone.js(wiki, READY.tw5));
+		await ask("update", url);
+		ok("an open wiki is updated in place", await until(() => phone.js(wiki, "$tw.version===" + JSON.stringify(NOW)), 60000));
+		await until(() => phone.js(wiki, READY.tw5));
+		const dir = HOME + "/als Ordner", again = HOME + "/wieder Datei.html";
+		await ask("convert", url, dir);
+		let other = await opened(dir, "folder");
+		ok("a file becomes a folder, which opens", await phone.js(other, "$tw.wiki.getTiddlerText('Mein Text')") === TEXT && phone.sh("ls " + Phone.q(dir + "/tiddlers")).includes("Mein Text.tid"));
+		await phone.js(other, "$tw.wiki.addTiddler({title:'Im Ordner',text:'x'});1");
+		await ask("convert", "wikifolder://" + dir, again);
+		other = await opened(again, "tw5");
+		ok("a folder becomes a file, which opens", await phone.js(other, "$tw.wiki.getTiddlerText('Mein Text')+$tw.wiki.getTiddlerText('Im Ordner')") === TEXT + "x");
+	},
+	// Links from one wiki to a tiddler in another
+	async links() {
+		phone.fresh();
+		phone.start();
+		await live();
+		const {read} = require("../../app/src/brain/tiddlers"), tmp = "/tmp/td-links-" + process.pid, book = HOME + "/Koch buch.html", notes = HOME + "/Zettel.html", TITLE = "Pfann [kuchen] | süß";
+		const make = (file, tiddlers) => { const w = read(fs.readFileSync(EMPTY, "utf8")), all = new Map(w.tiddlers); for(const [t, x] of Object.entries(tiddlers)) { all.set(t, {title: t, text: x}); } fs.writeFileSync(tmp, w.build(all)); phone.push(tmp, file); fs.unlinkSync(tmp); };
+		make(book, {[TITLE]: "Mehl", "$:/DefaultTiddlers": "[prefix[Pfann]]"});
+		make(notes, {Zettel: "[ext[Kuchen|tiddlydesktop:Koch%20buch.html#Pfann%20%5Bkuchen%5D%20%7C%20süß]] [ext[Nirgends|tiddlydesktop:Nirgends.html#X]]", "$:/DefaultTiddlers": "Zettel"});
+		let wiki = await open(book, "tw5");
+		const [, w, h] = /(\d+)x(\d+)/.exec(phone.sh("wm size").trim().split("\n").pop());
+		await sleep(2500);
+		phone.sh("input swipe " + (w >> 1) + " " + Math.round(h * .35) + " " + (w >> 1) + " " + Math.round(h * .75) + " 500");
+		await phone.tap(/^Copy link$/);
+		ok("the panel offers the open tiddlers", !!await until(() => phone.see(/^Pfann \[kuchen\] \| süß$/), 5000), phone.screen().map(i => i.text).filter(Boolean).join("|"));
+		await phone.tap(/^Pfann /);
+		await sleep(500);
+		phone.back();
+		await gone(book);
+		wiki = await open(notes, "tw5");
+		await until(() => phone.js(wiki, "document.querySelectorAll('.tc-tiddler-body a').length===2"));
+		await phone.js(wiki, "document.querySelectorAll('.tc-tiddler-body a')[0].click();1");
+		const other = await opened(book, "tw5");
+		ok("a link opens the other wiki at the tiddler", await until(() => phone.js(other, "[...document.querySelectorAll('.tc-title')].some(e=>e.textContent.trim()===" + JSON.stringify(TITLE) + ")")));
+		const river = await phone.js(other, "$tw.wiki.getTiddlerList('$:/StoryList').join('~')");
+		ok("and opens nothing else", river === TITLE, river);
+		await sleep(1500);
+		phone.sh("input swipe " + (w >> 1) + " " + Math.round(h * .35) + " " + (w >> 1) + " " + Math.round(h * .75) + " 500");
+		await phone.tap(/^Links$/);
+		ok("the panel shows who links to a wiki", await until(() => back("(w=>!!w&&w.container.innerText.includes('Zettel'))($tw.desktop.windowList.windows.get('$:/Quicksilver/Links'))"), 10000));
+		ok("and how to make a link on a phone", await until(() => back("$tw.desktop.windowList.windows.get('$:/Quicksilver/Links').container.innerText.includes('pull a wiki down')"), 4000));
+		ok("in front of the wiki", !!await until(() => phone.see(/Linked from other wikis/), 6000));
+		if(process.env.PICTURES) { phone.picture(process.env.PICTURES + "/links.png"); }
+		phone.back();
+		await until(() => !phone.see(/Linked from other wikis/), 4000);
+		phone.back();
+		ok("which closes with one step back", await gone(book), phone.screen().map(i => i.text).filter(Boolean).join("|"));
+		await phone.js(wiki, "document.querySelectorAll('.tc-tiddler-body a')[1].click();1");
+		ok("one to a wiki that is not there says so", !!await until(() => phone.see(/“Nirgends\.html” is not in the list/), 8000));
+		await phone.tap(/^OK$/);
+	},
 	async picture() {
 		phone.fresh();
 		const one = HOME + "/bild ü.html", pictures = () => phone.own("ls files/pictures 2>/dev/null | wc -l").trim();

@@ -73,6 +73,7 @@ class WikiActivity : Screen() {
     private var again = false
     private var picture: android.widget.ImageView? = null
     private var touched = false
+    var panel: Panel? = null
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -102,9 +103,12 @@ class WikiActivity : Screen() {
             val fresh = Page("wiki", wiki)
             page = fresh
             Shell.windows[path] = fresh
-            fresh.onLeft = { Shell.stopServer(wiki); finishAndRemoveTask(); if (again) reopen() }
+            // Android may take its time to end this screen. The wiki is closed from here on.
+            fresh.onLeft = { if (Shell.windows[path] === fresh) Shell.windows.remove(path); Shell.stopServer(wiki, fresh.lost); fresh.lost = false; finishAndRemoveTask(); if (again) reopen() }
             fresh.view.loadUrl(wiki.address)
             show(fresh)
+            panel = Panel(this, fresh)
+            fresh.view.onPulled = { panel?.open(false) }
             if (found.optBoolean("encrypted")) { Pictures.forget(wiki); uncover() } else picture?.bringToFront()
             Shell.tell("wiki-opened", mapOf("url" to wiki.url, "kind" to kind))
             // Let the wiki the user is waiting for go first
@@ -125,6 +129,7 @@ class WikiActivity : Screen() {
         Trace.mark("wiki live")
         uncover()
         val page = page ?: return
+        Options.once("pull") { android.widget.Toast.makeText(this, R.string.pull_hint, android.widget.Toast.LENGTH_LONG).show() }
         if (!touched) root.postDelayed({ if (!touched && Shell.front === this && !page.leaving) Pictures.take(this, page) }, 1500)
     }
     override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean { touched = true; return super.dispatchTouchEvent(event) }
@@ -141,8 +146,24 @@ class WikiActivity : Screen() {
         setTaskDescription(ActivityManager.TaskDescription(name))
     }
 
+    /** On a keyboard. A wiki that has a use of its own for these keys comes first. */
+    fun shortcut(event: android.view.KeyEvent): Boolean {
+        val panel = panel ?: return false
+        if (!event.isCtrlPressed || event.isAltPressed) return false
+        when (event.keyCode) {
+            android.view.KeyEvent.KEYCODE_F -> if (event.isShiftPressed) return false else panel.open(true)
+            android.view.KeyEvent.KEYCODE_PLUS, android.view.KeyEvent.KEYCODE_EQUALS, android.view.KeyEvent.KEYCODE_NUMPAD_ADD -> panel.resize(1)
+            android.view.KeyEvent.KEYCODE_MINUS, android.view.KeyEvent.KEYCODE_NUMPAD_SUBTRACT -> panel.resize(-1)
+            android.view.KeyEvent.KEYCODE_0, android.view.KeyEvent.KEYCODE_NUMPAD_0 -> panel.resize(0)
+            else -> return false
+        }
+        return true
+    }
+    override fun onKeyDown(code: Int, event: android.view.KeyEvent) = shortcut(event) || super.onKeyDown(code, event)
+
     override fun back() {
         val page = page ?: return finishAndRemoveTask()
+        if (panel?.shown == true) return panel!!.close()
         if (page.view.canGoBack()) page.view.goBack() else leave()
     }
 
@@ -162,7 +183,7 @@ class WikiActivity : Screen() {
             if (Shell.windows[path] === page) Shell.windows.remove(path)
             page.view.destroy()
             val wiki = page.wiki!!
-            Shell.stopServer(wiki)
+            Shell.stopServer(wiki, page.lost)
             if (wiki.remove) { Pictures.forget(wiki); Shell.tell("wiki-removed", wiki.url) }
         }
         super.onDestroy()

@@ -4,9 +4,9 @@ The desktop shell: wiki windows, the windows of the backstage wiki, menus, dialo
 "use strict";
 const {app, BrowserWindow, Menu, Tray, clipboard, dialog, globalShortcut, ipcMain, nativeImage, nativeTheme, net, session, shell: os} = require("electron"),
 	crypto = require("crypto"), fs = require("fs"), path = require("path"), {pathToFileURL, fileURLToPath} = require("url"),
-	{format} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
+	{format, written} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
 	{FolderServer, stopAll} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"),
-	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers");
+	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {split} = require("./brain/links"), createView = require("./view");
 
 const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"),
 	ICON = path.join(__dirname, "icon.png"), BACKSTAGE_PAGE = pathToFileURL(path.join(__dirname, "backstage", "backstage.html")).href, BACKSTAGE = "backstage", LIST = "backstage://WikiListWindow",
@@ -14,7 +14,7 @@ const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js")
 	// Harmless permissions are granted. Anything that reaches the user's surroundings is asked for.
 	GRANTED = new Set(["fullscreen", "pointerLock", "clipboard-sanitized-write", "clipboard-read", "keyboardLock"]);
 
-let state, trace, createList, own, care, answers;
+let state, trace, createList, own, care, answers, view;
 const windows = new Map(); // path of a wiki -> its record
 const byContents = new Map(); // webContents id -> the same record
 
@@ -44,7 +44,7 @@ function openWiki(target, listed) {
 		record = {path: target, url, kind, id, twice: found.twice, encrypted: found.encrypted, title: path.basename(target), server: null, saves: 0, remove: false, kept() {}, asking: new Map()};
 	const win = record.win = new BrowserWindow(Object.assign({width: 1100, height: 800}, state.data.bounds[url], {
 		title: record.title, show: true, autoHideMenuBar: true, backgroundColor: nativeTheme.shouldUseDarkColors ? "#16181d" : "#ffffff",
-		icon: ICON, webPreferences: Object.assign({session: ses, additionalArguments: ["--td-kind=" + kind]}, SANDBOX)
+		icon: ICON, webPreferences: Object.assign({session: ses, zoomFactor: view.factor(url), additionalArguments: ["--td-kind=" + kind]}, SANDBOX)
 	}));
 	trace("wiki window");
 	const contents = win.webContents, contentsId = contents.id;
@@ -83,6 +83,14 @@ function forget(url) {
 	const wiki = wikiAt(url);
 	if(wiki) { care.forget({id: idOf(wiki.path)}); }
 	tell("wiki-removed", url);
+}
+
+// What is on the disk has to be what is in the window before something is made from it
+async function saved(record) {
+	if(!record || record.asleep) { return; }
+	await care.live(record);
+	if(record.server) { await record.win.webContents.executeJavaScript("(" + finishSyncing + ")()"); }
+	if(record.kind !== "folder" && await care.inPage(record, "dirty")) { throw new Error("“" + record.title + "” has changes that are not saved. Save it first."); }
 }
 
 // The window of a wiki in the list, opened if need be, once the wiki can be worked with
@@ -194,6 +202,7 @@ function guard(contents, record) {
 		openLink(url, record);
 		return {action: "deny"};
 	});
+	view.attach(contents, record.url);
 	contents.on("did-create-window", child => guard(child.webContents, record));
 	contents.on("will-navigate", event => {
 		if(!own(event.url)) { event.preventDefault(); openLink(event.url, record); }
@@ -202,6 +211,7 @@ function guard(contents, record) {
 		// The user has already said that this page may go
 		if(record.discard) {
 			record.discard = false;
+			record.lost = true;
 			return event.preventDefault();
 		}
 		// A folder wiki saves by itself a moment after each change. Let it do so instead of asking about it.
@@ -214,15 +224,23 @@ function guard(contents, record) {
 		record.closing = record.flushed = false;
 		const choice = dialog.showMessageBoxSync(BrowserWindow.fromWebContents(contents), {type: "warning", message: "“" + record.title + "” has unsaved changes.",
 			detail: "If you close it now, they are lost.", buttons: ["Keep it open", "Close without saving"], defaultId: 0, cancelId: 0});
-		if(choice === 1) { return event.preventDefault(); }
+		if(choice === 1) {
+			record.lost = contents === record.win.webContents;
+			return event.preventDefault();
+		}
 		record.remove = false;
 		record.kept();
 	});
-	contents.on("context-menu", (event, p) => contextMenu(contents, p));
+	contents.on("context-menu", (event, p) => contextMenu(contents, p, record));
 }
 
 function openLink(url, record) {
 	if(OPEN_ELSEWHERE.test(url)) { return os.openExternal(url); }
+	// To a tiddler in another wiki. The backstage wiki knows which wikis there are, see links.js.
+	if(/^tiddlydesktop:/i.test(url)) {
+		startBackstage();
+		return tell("link", {link: url, from: record.url});
+	}
 	const root = rootOf(record);
 	let file = null;
 	try {
@@ -230,7 +248,7 @@ function openLink(url, record) {
 		if(url.startsWith("file:")) { file = fileURLToPath(url); }
 	} catch(e) { /* not an address we understand */ }
 	if(file && fs.existsSync(file)) {
-		if(files.inspect(file)) { return openPaths([file]); }
+		if(files.inspect(file)) { return openAt(file, split(url).title); }
 		// Show rather than run: a wiki must not be able to start programs
 		return os.showItemInFolder(file);
 	}
@@ -238,8 +256,25 @@ function openLink(url, record) {
 		.then(r => { if(r.response === 1 && !file && !/^(?:javascript|data|file|http-wiki):/i.test(url)) { os.openExternal(url); } });
 }
 
-function contextMenu(contents, p) {
-	const items = [], add = (label, click) => items.push({label, click});
+// Open a wiki, and a tiddler in it
+async function openAt(file, title) {
+	const record = openWiki(file);
+	if(!record || !title) { return; }
+	try {
+		await care.live(record);
+		await care.inPage(record, "open", title);
+	} catch(e) { /* closed again, or it has not started and says so itself */ }
+}
+
+// Which tiddler is this about: the one the link leads to, or else the one the mouse is on?
+async function pointed(contents, p, record) {
+	const page = p.linkURL && p.linkURL.split("#")[0] === contents.getURL().split("#")[0], factor = contents.getZoomFactor();
+	if(page && p.linkURL.includes("#")) { return split(p.linkURL).title; }
+	return p.linkURL ? null : care.inPage({win: {webContents: contents}}, "pointed", p.x / factor, p.y / factor).catch(() => null);
+}
+
+async function contextMenu(contents, p, record) {
+	const items = [], title = record ? await pointed(contents, p, record) : null, add = (label, click) => items.push({label, click});
 	for(const word of p.dictionarySuggestions) { add(word, () => contents.replaceMisspelling(word)); }
 	if(p.misspelledWord) { add("Add to dictionary", () => contents.session.addWordToSpellCheckerDictionary(p.misspelledWord)); items.push({type: "separator"}); }
 	if(p.linkURL && OPEN_ELSEWHERE.test(p.linkURL)) { add("Open link in browser", () => os.openExternal(p.linkURL)); add("Copy link", () => clipboard.writeText(p.linkURL)); }
@@ -248,6 +283,13 @@ function contextMenu(contents, p) {
 	if(p.isEditable || p.selectionText) { items.push({role: "copy"}); }
 	if(p.isEditable) { items.push({role: "paste"}, {role: "pasteAndMatchStyle"}); }
 	items.push({role: "selectAll"});
+	if(title) {
+		const name = title.length > 40 ? title.slice(0, 40) + "…" : title;
+		items.push({type: "separator"});
+		add("Copy link to “" + name + "”", () => clipboard.writeText(written(record.path, title, record.kind === "classic")));
+		add("Links to it from other wikis", () => { startBackstage(); tell("links", {url: record.url, title}); });
+	}
+	if(contents.isDestroyed()) { return; }
 	Menu.buildFromTemplate(items).popup({window: BrowserWindow.fromWebContents(contents)});
 }
 
@@ -297,6 +339,7 @@ function tell(event, value) {
 
 function adopt(win, name) {
 	const contents = win.webContents;
+	view.attach(contents, BACKSTAGE);
 	family.set(name, {win, shown: win.isVisible()});
 	win.on("close", event => {
 		if(finished) { return; }
@@ -408,6 +451,13 @@ const actions = {
 		state.set("settings", settings);
 		hotkeys();
 	},
+	// A link to a wiki that is not in the list. The user may know where it is.
+	async "no-wiki"({name, title}) {
+		const r = await dialog.showMessageBox({type: "info", message: "“" + name + "” is not in the list of wikis.", detail: "Once it has been opened, links to it work.", buttons: ["Find it…", "Cancel"], defaultId: 0, cancelId: 1});
+		if(r.response !== 0) { return; }
+		const [file] = await choose(/\.(?:html?|hta)$/i.test(name) ? {properties: ["openFile"], filters: HTML} : {properties: ["openDirectory"]});
+		if(file) { openAt(file, title); }
+	},
 	// These two are for the phone
 	"quicksilver-ready"() {}, searching() {},
 	hide: name => { if(family.has(name)) { hide(name); } },
@@ -427,6 +477,25 @@ const windowAnswers = {
 		return titles;
 	},
 	decide: async(url, choices) => care.decide(await opened(url), choices),
+	// Put the TiddlyWiki that comes with the app into a wiki. Returns {from, to, plugins, own}.
+	update: async url => {
+		const wiki = wikiAt(url), open = windows.get(path.resolve(wiki.path)), found = files.inspect(wiki.path);
+		if(!found || found.kind !== "tw5") { throw new Error("Only a file with TiddlyWiki 5 can be updated."); }
+		await saved(open);
+		const made = await care.keeper.update(open || {id: idOf(path.resolve(wiki.path)), path: path.resolve(wiki.path), url, kind: found.kind}, TW_BOOT);
+		if(open && open.asleep) { await care.wake(open); } else if(open) { open.win.webContents.reload(); }
+		return made;
+	},
+	// A file becomes a folder, or the other way round. The wiki stays as it is, this makes another one.
+	convert: async(url, target) => {
+		const wiki = wikiAt(url), open = windows.get(path.resolve(wiki.path)), folder = /^wikifolder:/.test(url);
+		await saved(open);
+		const made = await (folder ? ask("to-file", {folder: wiki.path, dest: target, boot: TW_BOOT}) : ask("to-folder", {file: wiki.path, dest: target, boot: TW_BOOT}));
+		openWiki(made.path);
+		if(made.note) { dialog.showMessageBox({type: "info", message: "The new wiki is ready.", detail: made.note}); }
+		return made.path;
+	},
+	"copy-link": async(url, title) => { clipboard.writeText(answers["link-text"](url, title)); return null; },
 	"history-back": async(url, n) => {
 		const record = await opened(url);
 		await care.goBack(record, n);
@@ -489,6 +558,11 @@ function listen() {
 		const r = mine(event);
 		try { event.returnValue = r && path.resolve(file) === r.path ? fs.readFileSync(r.path, "utf8") : null; } catch(e) { event.returnValue = null; }
 	});
+	ipcMain.on("wiki-draft", (event, text) => {
+		const r = mine(event);
+		if(r && r.kind !== "folder" && (text === null || typeof text === "string")) { care.draft(r, text); }
+	});
+	ipcMain.on("wiki-watched", event => { const r = mine(event); if(r) { care.offer(r).catch(e => console.error("What was not saved could not be looked at: " + e.message)); } });
 	ipcMain.on("wiki-path", event => { const r = byContents.get(event.sender.id); event.returnValue = r ? r.path : null; });
 	// The user has dropped or picked this file in the wiki, so the wiki may show it from now on
 	ipcMain.on("wiki-given", (event, file) => {
@@ -508,10 +582,13 @@ function listen() {
 }
 
 function menu() {
-	const mac = process.platform === "darwin", focused = action => () => {
-		const win = BrowserWindow.getFocusedWindow();
+	const mac = process.platform === "darwin", focused = action => (item, win) => {
+		win = win || BrowserWindow.getFocusedWindow();
 		if(win) { action(win); }
 	};
+	// The same with other keys. A key with a + on it has it in different places, depending on the language of the keyboard.
+	const zoom = (label, step, key, ...others) => [key, ...others].map((accelerator, i) => ({label, accelerator: "CmdOrCtrl+" + accelerator, visible: !i, click: focused(win => view.zoom(win.webContents, step))}));
+	const find = (label, step, accelerator) => ({label, accelerator, click: focused(win => view.find(win, step))});
 	Menu.setApplicationMenu(Menu.buildFromTemplate([
 		...(mac ? [{role: "appMenu"}] : []),
 		{label: "File", submenu: [
@@ -523,10 +600,13 @@ function menu() {
 			{label: "Open Folder…", click: async() => openPaths(await choose({properties: ["openDirectory"]}))},
 			{type: "separator"}, {role: "close"}, ...(mac ? [] : [{role: "quit"}])
 		]},
-		{role: "editMenu"},
+		{label: "Edit", submenu: [
+			{role: "undo"}, {role: "redo"}, {type: "separator"}, {role: "cut"}, {role: "copy"}, {role: "paste"}, {role: "pasteAndMatchStyle"}, {role: "delete"}, {role: "selectAll"}, {type: "separator"},
+			find("Find…", 0, "CmdOrCtrl+F"), find("Find Next", 1, mac ? "Cmd+G" : "F3"), find("Find Previous", -1, mac ? "Shift+Cmd+G" : "Shift+F3")
+		]},
 		{label: "View", submenu: [
 			{label: "Reload", accelerator: "F5", click: focused(win => { if(isOwn(win.webContents)) { restart(); } else { win.webContents.reload(); } })},
-			{type: "separator"}, {role: "resetZoom"}, {role: "zoomIn"}, {role: "zoomOut"},
+			{type: "separator"}, ...zoom("Actual Size", 0, "0", "num0"), ...zoom("Zoom In", 1, "Plus", "=", "numadd"), ...zoom("Zoom Out", -1, "-", "numsub"),
 			{type: "separator"}, {role: "togglefullscreen"}, {role: "toggleDevTools", accelerator: "F12"}
 		]},
 		{role: "windowMenu"}
@@ -587,7 +667,7 @@ async function leave() {
 	for(const [name, r] of family) { if(r.shown) { state.setBounds(name, r.win.getNormalBounds()); r.win.hide(); } }
 	globalShortcut.unregisterAll();
 	await Promise.all([drain(), stopAll()]);
-	await Promise.race([settled(), new Promise(done => setTimeout(done, 5000))]);
+	await Promise.race([Promise.all([settled(), care.keeper.drafts.settled()]), new Promise(done => setTimeout(done, 5000))]);
 	state.flush();
 	finished = true;
 	// Not closed: the backstage answers an attempt to unload it with a restart
@@ -600,6 +680,7 @@ function start(options) {
 	const data = app.getPath("userData");
 	answers = require("./brain/answers")(data);
 	care = require("./care")({state, data, tell, byContents});
+	view = createView(state);
 	listen();
 	menu();
 	introduce(session.defaultSession);
@@ -629,4 +710,4 @@ function start(options) {
 	return {openPaths, showWikiList, everywhere};
 }
 
-module.exports = {start, openPaths, createWiki, clone, actions, everywhere, windows, family, get care() { return care; }, get tray() { return tray; }, get state() { return state; }, get ready() { return ready; }};
+module.exports = {start, openPaths, createWiki, clone, actions, everywhere, windows, family, get care() { return care; }, get view() { return view; }, get tray() { return tray; }, get state() { return state; }, get ready() { return ready; }};

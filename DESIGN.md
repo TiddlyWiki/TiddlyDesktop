@@ -109,10 +109,13 @@ and `%`; content contains Japanese text and `</script>`.
 
 | Wiki | How it loads | How it saves | Tested |
 |---|---|---|---|
-| TW5 file, 5.1.23 and later | its real `file://` address | `$tw.customSaver`, TW5's official host hook | 5.1.23, 5.2.7, 5.3.6, 5.4.0 |
+| TW5 file, 5.1.23 and later | its real `file://` address | `$tw.customSaver`, TW5's official host hook | 5.1.23, 5.2.7, 5.3.6, 5.5.0-prerelease |
 | TW5 file, older | its real `file://` address | the TiddlyFox protocol | 5.1.0, 5.1.11, 5.1.17, 5.1.22 |
 | Classic file | its real `file://` address | `window.saveFile` / `loadFile` / `getLocalPath` from the host | 2.4.1, 2.6.5, 2.10.2 |
-| Folder wiki | its own `http-wiki://` origin | TiddlyWiki's own `--listen` server and sync adaptor | 5.4.0 |
+| Folder wiki | its own `http-wiki://` origin | TiddlyWiki's own `--listen` server and sync adaptor | 5.5.0-prerelease |
+
+The program comes with TiddlyWiki 5.5.0-prerelease, and with 5.5.0 as soon as that is released. The prerelease is not on
+npm, so `app/package.json` names a commit of TiddlyWiki's `master`. New wikis and updated ones get this version too.
 
 Rules:
 
@@ -207,6 +210,43 @@ Traps found on the way:
 - A tiddler of a folder wiki has its fields in another order after the wiki has been opened again. The history puts them
   in order first, otherwise every such tiddler looks changed.
 
+## Later additions
+
+All of these are on the desktop and on Android.
+
+1. **No edit is lost** (`brain/drafts.js`, `unsaved` in `shim/page-tasks.js`). A page tells the program what it has not saved: changed
+   tiddlers, deleted ones, and what is being typed. This is on the disk about a second later, or at once when the wiki is left, outside the wiki. After a
+   crash, a power cut, or when Android has ended the app, the wiki offers what is missing. *Not now* keeps it for the next time.
+   Only what the user has chosen to lose is dropped. The changes of an encrypted wiki are encrypted with its password.
+   A page whose process has died is loaded again by itself. Not for folder wikis, which save every change anyway.
+2. **Find in page.** Ctrl+F, F3, and Shift+F3. On Android the panel described below has it.
+3. **Size.** Ctrl and + − 0, Ctrl and the wheel, and two fingers. The size is kept for each wiki. On Android two fingers also
+   work in wikis whose template forbids it, and the panel changes the size of the text, which then wraps anew.
+4. **Update** (`brain/rebuild.js`). The wiki list says which TiddlyWiki each file has, and brings older ones up to date. Only
+   TiddlyWiki itself and those plugins that come with it are replaced, by TiddlyWiki's own upgraders. The new file is built
+   in the program and never runs the wiki's code. It is compared with the old one, tiddler by tiddler, before it is
+   written, and the old one stays in the history. Tested from 5.1.0 on. Encrypted wikis and Classic are left alone.
+5. **File to folder, folder to file.** Makes a second wiki and leaves the first as it is. It is made under another name, compared
+   with the original, and only then gets its own name.
+6. **Links between wikis** (`brain/links.js`). `tiddlydesktop:<file name>#<tiddler>` opens that tiddler in the wiki of this name: the one
+   beside the wiki with the link, or else one in the list. So links survive a move of the whole folder and mean the
+   same on a phone. *Links* in the list shows which wikis link to one. `file:` links with a tiddler work as well.
+
+**The panel on Android** has no button of its own, because a wiki should have the whole screen. It comes when a wiki is pulled down at
+its top, or with Ctrl+F on a keyboard. A message says so once.
+
+Traps found on the way:
+
+- To TiddlyWiki's own comparison, 5.5.0-prerelease and 5.5.0 are the same version. Ours (`older` in `brain/files.js`) knows better,
+  otherwise nobody with a prerelease would be offered the release.
+- TiddlyWiki forgets an empty `text` field when it saves. A comparison must take an empty and a missing one as the same.
+- A page can be changed before TiddlyWiki has finished starting, so the watching begins with the document, not with the wiki.
+- When the address of an open TiddlyWiki changes, it makes a filter of the titles that are open, and one with a `]` in it breaks
+  that. A tiddler "Filter error" opens instead. So the program puts a tiddler into the story itself.
+- On Android a page that is given the focus lets TiddlyWiki's search field call the keyboard, and the next step back only closes that.
+- Android may take seconds to end a closed screen. A wiki counts as closed when its page has been left, not when the screen is gone.
+- On Android a link that opens a new window is first asked about in that window, not in the wiki with the link.
+
 ## Android
 
 Built in `android/`: Kotlin without further libraries, the system's WebView, and Node as a program of its own. The
@@ -230,8 +270,8 @@ landing page is the original plugin, booted by the backstage wiki, exactly as on
   saving instead.
 - **Videos** play in every window. Pages at a web address say who they are by themselves. For what a single-file wiki
   embeds, the app fetches the player's page itself and adds the `Referer` YouTube asks for.
-- **Android ends things.** Node may go, the pages may go, or the whole app. Each comes back by itself. What was not saved
-  is lost, as in a browser: an open idea is to keep drafts of unsaved changes.
+- **Android ends things.** Node may go, the pages may go, or the whole app. Each comes back by itself, and a wiki offers what
+  it had not saved.
 - **Notes** are written to a file of their own first, because the backstage may not be running, and are deleted once they
   are in the backstage wiki and on the disk.
 - **Packed plugins.** TiddlyWiki is thousands of small files, slow to unpack on a phone. The build gives every plugin the
@@ -245,5 +285,6 @@ has taken over after 1.7 to 2.4 s. The first start, which unpacks, takes 2 to 3 
 1. Desktop skeleton: the original landing page and backstage, the three wiki types, the save engine, golden-wiki tests. **Done, on Linux.**
 2. Android on the same brain. **Done, on emulators with Android 10 and 16.** To do: real phones, 32-bit ARM.
 3. Ghost frame, save guard, time machine, search, quick capture, hibernation. **Done.**
+   Then drafts, find, size, update, file and folder, links between wikis. **Done.**
 4. Windows and macOS builds, including the legacy Mac build.
 5. Port from the preview what is still wanted: translations, plugin chooser, collaboration.

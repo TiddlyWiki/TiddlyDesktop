@@ -10,7 +10,8 @@ const {ImageView} = electron;
 
 module.exports = ({state, data, tell, byContents}) => {
 	const keeper = createKeeper({data, settings: () => state.data.settings, tell}), option = (name, fallback) => state.data.settings.quicksilver[name] || fallback, pictureOf = record => path.join(data, "pictures", record.id + ".jpg");
-	const inPage = (record, name, ...args) => record.win.webContents.executeJavaScript("(" + String(tasks[name]).replace(/^(?=\w+\()/, "function ") + ")(" + args.map(a => JSON.stringify(a)).join(",") + ")");
+	const source = "({" + Object.entries(tasks).map(([name, f]) => (/^\w+\(/.test(f) ? "" : name + ": ") + f).join(",\n") + "})",
+		inPage = (record, name, ...args) => record.win.webContents.executeJavaScript(source + "." + name + "(" + args.map(a => JSON.stringify(a)).join(",") + ")");
 
 	// ---- A picture in front of the page ----
 
@@ -113,6 +114,8 @@ module.exports = ({state, data, tell, byContents}) => {
 	async function live(record) {
 		if(record.asleep) { await wake(record); }
 		if(!record.isLive) { await new Promise((done, reject) => { record.waiting.push(done); setTimeout(() => reject(new Error("“" + record.title + "” did not start.")), 20000); }); }
+		// What is put into it now is to be among what is kept until it is saved
+		for(let i = 0; i < 20 && record.kind !== "folder" && !record.watched && !record.win.isDestroyed(); i++) { await new Promise(done => setTimeout(done, 50)); }
 	}
 
 	ipcMain.on("wiki-live", event => {
@@ -131,6 +134,43 @@ module.exports = ({state, data, tell, byContents}) => {
 		for(const done of record.waiting.splice(0)) { done(); }
 	});
 
+	// ---- What is not saved yet ----
+
+	function draft(record, text) {
+		// The user has said that it may be lost
+		if(record.lost) { return; }
+		keeper.drafts.keep(record.id, text);
+		// It has come from an earlier page and is now with this one
+		if(text && record.brought) {
+			record.brought = false;
+			keeper.drafts.decided(record.id);
+		}
+	}
+	// An earlier page of this wiki has not been able to save everything. The page has started, and can say what of that it does not have.
+	async function offer(record) {
+		record.watched = true;
+		const {drafts} = keeper, earlier = drafts.earlier(record.id);
+		if(!earlier.length || record.asking.has("offer")) { return; }
+		record.asking.set("offer", true);
+		try {
+			const {titles, time, unreadable} = await inPage(record, "unsaved", "left", earlier);
+			if(!titles.length && !unreadable) { return await drafts.decided(record.id); }
+			const buttons = titles.length ? ["Bring them back", "Not now", "Throw them away"] : ["Not now", "Throw them away"];
+			const r = await dialog.showMessageBox(record.win, {type: "question", message: "“" + record.title + "” was closed before everything was saved.", noLink: true, buttons, defaultId: 0, cancelId: buttons.indexOf("Not now"),
+				detail: titles.length ? "These changes" + (time ? " from " + new Date(time).toLocaleString(undefined, {dateStyle: "medium", timeStyle: "short"}) : "") + " have been kept:\n\n" + listed(titles) :
+					"The changes that have been kept are encrypted with another password, so they can not be brought back with this one."});
+			if(record.win.isDestroyed()) { return; }
+			const choice = buttons[r.response];
+			if(choice === "Throw them away") { await drafts.decided(record.id); }
+			if(choice === "Bring them back") {
+				await live(record);
+				await inPage(record, "unsaved", "bring", earlier);
+				// Not before: something reported until then does not have it yet
+				record.brought = true;
+			}
+		} finally { record.asking.delete("offer"); }
+	}
+
 	// ---- The save guard ----
 
 	const listed = titles => titles.slice(0, 8).join("\n") + (titles.length > 8 ? "\n… and " + (titles.length - 8) + " more" : "");
@@ -140,6 +180,10 @@ module.exports = ({state, data, tell, byContents}) => {
 		if(record.guard && record.guard.encrypted) { forget(record); }
 		if(result === true) {
 			record.saves++;
+			if(record.brought) {
+				record.brought = false;
+				keeper.drafts.decided(record.id);
+			}
 			if(record.taken.length) { setImmediate(bringIn, record, record.taken); }
 		}
 		return result;
@@ -197,19 +241,38 @@ module.exports = ({state, data, tell, byContents}) => {
 		record.win.webContents.reload();
 	}
 
+	// The page has crashed, or the system has ended it to get its memory. Start it again, and then `offer` what it had not saved.
+	async function revive(record, reason) {
+		if(record.asleep || reason === "clean-exit" || record.win.isDestroyed()) { return; }
+		const again = Date.now() - record.revived < 30000;
+		record.isLive = false;
+		record.revived = Date.now();
+		// Not for ever, if it is the wiki that makes its page crash
+		if(again) {
+			const r = await dialog.showMessageBox(record.win, {type: "error", message: "“" + record.title + "” has stopped working twice.", detail: "What was not saved has been kept.", buttons: ["Try again", "Close it"], defaultId: 0, cancelId: 0});
+			if(record.win.isDestroyed()) { return; }
+			if(r.response === 1) { return record.win.destroy(); }
+		}
+		record.win.webContents.reload();
+	}
+
 	// ---- Everything a new window needs ----
 
 	function attach(record) {
 		const {win} = record, contents = win.webContents;
-		Object.assign(record, {used: Date.now(), waiting: [], children: 0, isLive: false, touched: false, guard: null});
+		Object.assign(record, {used: Date.now(), waiting: [], children: 0, isLive: false, watched: false, touched: false, guard: null, lost: false, brought: false, revived: 0});
 		showPicture(record);
 		contents.on("did-start-navigation", event => {
 			if(!event.isMainFrame || event.isSameDocument || event.url === "about:blank") { return; }
-			record.isLive = false;
+			record.isLive = record.watched = false;
 			// It was only for the page that is going now. The next one may have changes nobody has agreed to lose.
-			record.discard = false;
+			if(record.discard || record.lost) { keeper.drafts.keep(record.id, null); }
+			record.discard = record.lost = record.brought = false;
 			keeper.loaded(record);
 		});
+		// As early as possible, so that no change comes before it
+		contents.on("dom-ready", () => { if(record.kind !== "folder" && contents.getURL() !== "about:blank") { inPage(record, "unsaved", "watch").catch(() => { /* the page has gone */ }); } });
+		contents.on("render-process-gone", (event, {reason}) => { setImmediate(() => revive(record, reason).catch(() => { /* the window has been closed */ })); });
 		contents.on("input-event", (event, input) => { if(/Down|gesture.*Tap/i.test(input.type) || input.type === "mouseWheel") { record.touched = true; } });
 		contents.on("did-create-window", child => { record.children++; child.once("closed", () => { record.children--; }); });
 		win.on("blur", () => { record.used = Date.now(); });
@@ -217,10 +280,13 @@ module.exports = ({state, data, tell, byContents}) => {
 			record.used = Date.now();
 			if(record.asleep) { wake(record); } else { look(record).catch(() => { /* the window has been closed meanwhile */ }); }
 		});
-		win.on("closed", () => { if(record.guard) { record.guard.close(); } });
+		win.on("closed", () => {
+			if(record.guard) { record.guard.close(); }
+			if(record.lost) { keeper.drafts.keep(record.id, null); }
+		});
 	}
 	// Copies that were left behind when the program or the computer stopped
 	files.tidy(path.join(data, "open"));
 
-	return {attach, save, inPage, live, sleep, wake, decide, goBack, forget};
+	return {attach, save, inPage, live, sleep, wake, decide, goBack, forget, draft, offer, keeper};
 };

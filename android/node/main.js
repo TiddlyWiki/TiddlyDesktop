@@ -8,7 +8,7 @@ is when the app has gone, and only after the last write.
 "use strict";
 const http = require("http"), fs = require("fs"), path = require("path");
 const app = __dirname, boot = path.join(app, "tiddlywiki", "boot", "boot.js"), empty = path.join(app, "resources", "empty.html"), {TD_DATA: data, TD_SOCKET: socket} = process.env;
-const {State} = require("./brain/state"), saving = require("./brain/save"), {settled} = require("./brain/helper"), files = require("./brain/files"), wikis = require("./brain/wikis"), {FolderServer, stopAll} = require("./brain/folder-server");
+const {State} = require("./brain/state"), saving = require("./brain/save"), {settled, ask} = require("./brain/helper"), files = require("./brain/files"), wikis = require("./brain/wikis"), {FolderServer, stopAll} = require("./brain/folder-server");
 
 const state = new State(path.join(data, "state.json")), servers = new Map(); // window, or "backstage" -> FolderServer
 const tell = (event, value) => process.stdout.write("@" + JSON.stringify([event, value]) + "\n");
@@ -31,8 +31,10 @@ fs.rmSync(path.join(data, "open"), {recursive: true, force: true});
 const calls = {
 	inspect: ({path: target}) => ({found: files.inspect(target), exists: fs.existsSync(target), folder: fs.existsSync(target) && fs.statSync(target).isDirectory()}),
 	// The page of a wiki is being loaded
-	loaded({window, id, path: target, url, kind}) {
+	loaded({window, id, path: target, url, kind, lost}) {
 		if(!open.has(window)) { open.set(window, {id, path: target, url, kind}); }
+		// The user has said that what is not saved may be lost
+		if(lost) { keeper.drafts.keep(id, null); }
 		keeper.loaded(open.get(window));
 	},
 	// saved: true, or the reason why not, like on the desktop. taken: titles of what has come from elsewhere.
@@ -52,11 +54,24 @@ const calls = {
 	beside: ({window}) => wikiIn(window).guard.keepBeside(),
 	"go-back": ({window, n}) => keeper.goBack(wikiIn(window), n),
 	version: ({url, n, target}) => answers["history-text"](url, n).then(text => { saving.writeWiki(target, text); }),
-	closed({window}) {
+	closed({window, id, lost}) {
 		const wiki = open.get(window);
 		open.delete(window);
+		if(lost) { keeper.drafts.keep(id, null); }
 		if(wiki && wiki.guard) { wiki.guard.close(); }
 	},
+	// What the page of a wiki has not saved, and what earlier ones have left behind
+	draft: ({id, some}, text) => keeper.drafts.keep(id, some ? text : null),
+	drafts: ({id}) => keeper.drafts.earlier(id),
+	"drafts-decided": ({id}) => keeper.drafts.decided(id),
+	// Put the TiddlyWiki that comes with the app into a wiki
+	update({window, id, path: target, url}) {
+		const found = files.inspect(target);
+		if(!found || found.kind !== "tw5") { throw new Error("Only a file with TiddlyWiki 5 can be updated."); }
+		return keeper.update(open.get(window) || {id, path: target, url, kind: found.kind}, boot);
+	},
+	// A file becomes a folder, or the other way round
+	convert: ({path: target, dest, folder}) => folder ? ask("to-file", {folder: target, dest, boot}) : ask("to-folder", {file: target, dest, boot}),
 	answer({name, args}) {
 		if(!Object.hasOwn(answers, name)) { throw new Error("Nobody knows how to answer " + name); }
 		return answers[name](...args);
@@ -108,6 +123,6 @@ process.stdin.resume();
 process.stdin.on("end", async() => {
 	state.flush();
 	await stopAll();
-	await settled();
+	await Promise.all([settled(), keeper.drafts.settled()]);
 	process.exit(0);
 });

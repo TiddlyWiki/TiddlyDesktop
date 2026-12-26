@@ -121,7 +121,21 @@ if(role === "backstage") {
 	});
 }
 
+/*
+Two fingers make a page larger, but older templates and some themes forbid it. That was meant for the size a page begins with, and
+whoever can not read it has no other way.
+*/
+function allowPinch() {
+	const free = meta => {
+		const parts = meta.content.split(/\s*[,;]\s*/), kept = parts.filter(p => p && !/^(?:user-scalable|(?:maximum|minimum)-scale)\s*=/i.test(p));
+		if(kept.length < parts.length) { meta.content = kept.join(", "); }
+	}, look = () => { for(const meta of document.querySelectorAll("meta[name=viewport i]")) { free(meta); } };
+	new window.MutationObserver(look).observe(document, {childList: true, subtree: true, attributes: true, attributeFilter: ["content"]});
+	look();
+}
+
 if(role === "wiki") {
+	allowPinch();
 	if(config.kind === "folder") { carryBodies(); }
 	load("preload");
 	// Desktop browsers report a page's icon by themselves
@@ -131,6 +145,7 @@ if(role === "wiki") {
 		if(href && href !== icon) { call("wiki-icon", icon = href); }
 	};
 	document.addEventListener("DOMContentLoaded", () => {
+		if(config.kind !== "folder") { load("page-tasks").unsaved("watch"); }
 		report();
 		new window.MutationObserver(report).observe(document.head, {childList: true, subtree: true, attributes: true, attributeFilter: ["href"]});
 	});

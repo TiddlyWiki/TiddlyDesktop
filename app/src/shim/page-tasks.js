@@ -12,10 +12,20 @@ module.exports = {
 		if(window.$tw && window.$tw.rootWidget) { window.$tw.rootWidget.dispatchEvent({type: "tm-save-wiki"}); } else if(window.saveChanges) { window.saveChanges(); }
 	},
 
+	/*
+	For TiddlyWiki 5. Not by the address, which would do the same: TiddlyWiki makes a filter of the titles that are open then, and
+	one with a "]" in it breaks that.
+	*/
+	show(title) {
+		const {wiki, Tiddler} = window.$tw, list = wiki.getTiddlerList("$:/StoryList");
+		if(!list.includes(title)) { wiki.addTiddler(new Tiddler(wiki.getTiddler("$:/StoryList"), {title: "$:/StoryList", text: "", list: [title].concat(list)})); }
+		if(window.$tw.Story) { new window.$tw.Story({wiki}).addToHistory(title); } else { wiki.addToHistory(title); }
+	},
+
 	// Show a tiddler, among those that are open already
 	open(title) {
 		window.dispatchEvent(new window.Event("td-goes-on")); // see `back`
-		if(window.$tw && window.$tw.wiki) { location.hash = "#" + encodeURIComponent(title); } else if(window.story) { window.story.displayTiddler(null, title); }
+		if(window.$tw && window.$tw.wiki) { this.show(title); } else if(window.story) { window.story.displayTiddler(null, title); }
 	},
 
 	/*
@@ -32,7 +42,7 @@ module.exports = {
 			}
 			// TiddlyWiki saves by itself only when it has dealt with all changes
 			setTimeout(() => window.$tw.rootWidget.dispatchEvent({type: "tm-auto-save-wiki"}), 200);
-			location.hash = "#" + encodeURIComponent(titles[0]);
+			this.show(titles[0]);
 		} else if(window.store && window.story) {
 			for(const {title, text, tags, created, creator, modified, modifier, changecount, ...others} of list) {
 				const t = free(title, name => window.store.tiddlerExists(name));
@@ -43,6 +53,173 @@ module.exports = {
 		} else {
 			return null;
 		}
+		return titles;
+	},
+
+	/*
+	What has been changed and is not saved yet.
+	"watch" hands it to the app a moment after each change, until the wiki is saved. It says so once it has begun, which is when the
+	wiki has started and, if there is one, its password has been given.
+	"left" and "bring" are for what earlier pages of this wiki have handed over, the oldest first: which of it is not in the wiki, and
+	putting it back. What has been changed in the wiki since then stays, and the other one comes beside it as "… (recovered)".
+	*/
+	unsaved(what, list) {
+		const host = window.tiddlydesktop, five = () => window.$tw && window.$tw.wiki && window.$tw.rootWidget && window.$tw.saverHandler, {config} = window;
+		const hash = text => { let h = 5381; for(let i = 0; i < text.length; i++) { h = (h * 33 ^ text.charCodeAt(i)) >>> 0; } return text.length + "." + h; };
+		// All that differs between TiddlyWiki 5 and Classic. A tiddler is {title: text, …} here, always the same way for the same tiddler.
+		const wiki5 = () => {
+			const {$tw} = window, {wiki, crypto} = $tw, get = title => wiki.tiddlerExists(title) ? wiki.getTiddler(title) : null;
+			const plain = t => { const o = {}; for(const k of Object.keys(t.fields).sort()) { o[k] = String(t.getFieldString(k)).replace(/\r\n?/g, "\n"); } return o; };
+			return {
+				all: () => { const all = new Map(); wiki.each((t, title) => all.set(title, t)); return all; },
+				get, plain, dirty: () => $tw.saverHandler.isDirty(), open: () => [],
+				// A draft in which nothing has been written. For TiddlyWiki, that of a new tiddler is always one with changes.
+				idle({fields: f}) {
+					const of = f["draft.of"];
+					return !!of && (!wiki.isDraftModified(f.title) || (!wiki.getTiddler(of) && f["draft.title"] === of && Object.keys(f).every(k => !f[k].length || /^(?:title|draft\.of|draft\.title|creat.*|modif.*)$/.test(k))));
+				},
+				listen: changed => wiki.addEventListener("change", changes => {
+					const titles = Object.keys(changes).filter(t => !(changes[t].shadow && !changes[t].normal)), {filterFn} = $tw.saverHandler;
+					changed((filterFn ? filterFn.call(wiki, each => titles.forEach(t => each(wiki.getTiddler(t), t))) : titles).filter(t => !/^\$:\/(?:StoryList|HistoryList|Import$|isEncrypted$|UploadName$|state\/|temp\/|status\/|info\/)/.test(t)));
+				}),
+				locked: () => crypto && crypto.hasPassword(), lock: text => crypto.encrypt(text), unlock: text => { try { return crypto.decrypt(text); } catch(e) { return null; } },
+				put: (title, fields) => wiki.addTiddler(new $tw.Tiddler(fields, {title})), remove: title => wiki.deleteTiddler(title), exists: title => !!wiki.getTiddler(title),
+				show(titles) {
+					const story = wiki.getTiddlerList("$:/StoryList").slice(), field = t => (wiki.getTiddler(t) || {fields: {}}).fields["draft.of"];
+					for(const t of titles.filter(t => !t.startsWith("$:/") || field(t)).slice(0, 12).reverse()) {
+						const at = story.indexOf(field(t));
+						if(story.includes(t)) { continue; }
+						if(at < 0) { story.unshift(t); } else { story[at] = t; }
+					}
+					wiki.addTiddler(new $tw.Tiddler(wiki.getTiddler("$:/StoryList") || {}, {title: "$:/StoryList", list: story}));
+					// TiddlyWiki saves by itself only when it has dealt with all changes
+					setTimeout(() => $tw.rootWidget.dispatchEvent({type: "tm-auto-save-wiki"}), 200);
+				}
+			};
+		};
+		const classic = () => {
+			const {store, story} = window, tags = list => String.encodeTiddlyLinkList(list || []);
+			const plain = t => { const o = {title: t.title, text: t.text, tags: tags(t.tags), modifier: t.modifier || "", modified: String(+t.modified)}; for(const k of Object.keys(t.fields || {}).sort()) { if(typeof t.fields[k] === "string" && k !== "changecount") { o["fields." + k] = t.fields[k]; } } return o; };
+			return {
+				all: () => { const all = new Map(); store.forEachTiddler((title, t) => all.set(title, hash(JSON.stringify(Object.assign(plain(t), {modified: "", modifier: ""}))))); return all; },
+				get: title => store.fetchTiddler(title), plain, dirty: () => store.isDirty(), idle: () => false,
+				// What is written in an editor is not in the wiki before "done"
+				open() {
+					const found = [];
+					story.forEachTiddler((title, element) => {
+						const f = {}, t = store.fetchTiddler(title);
+						story.gatherSaveFields(element, f);
+						if(typeof f.text !== "string") { return; }
+						const name = f.title || title, none = (config.views && config.views.editor.defaultText || "").format([title]);
+						if(t ? f.text === t.text && name === title && (f.tags === undefined || tags(f.tags.readBracketedList()) === tags(t.tags)) : !f.text || f.text === none) { return; }
+						found.push({title: name, base: null, editor: true, fields: {title: name, text: f.text, tags: f.tags || ""}});
+					});
+					return found;
+				},
+				listen(changed) {
+					store.addNotification(null, title => { if(title) { changed([title]); } });
+					document.addEventListener("input", () => changed([]), true);
+				},
+				locked: () => false, lock: text => text, unlock: () => null,
+				put(title, fields) {
+					const others = {};
+					for(const k of Object.keys(fields)) { if(k.startsWith("fields.")) { others[k.slice(7)] = fields[k]; } }
+					store.saveTiddler(title, title, fields.text, fields.modifier || config.options.txtUserName, fields.modified ? new Date(+fields.modified) : new Date(), fields.tags, others);
+				},
+				remove: title => { story.closeTiddler(title); store.removeTiddler(title); }, exists: title => store.tiddlerExists(title) || store.isShadowTiddler(title),
+				show(titles) { for(const t of titles.slice(0, 12).reverse()) { story.displayTiddler(null, t); } window.autoSaveChanges(null, titles); }
+			};
+		};
+		let old = false, wiki = null;
+		const look = () => {
+			old = !five() && !!(window.store && window.story);
+			wiki = five() ? wiki5() : old ? classic() : null;
+			return !!wiki;
+		};
+		// Without what changes by itself, so that a tiddler somebody has saved unchanged is the same
+		const sign = t => t ? (old ? hash(JSON.stringify(Object.assign(wiki.plain(t), {modified: "", modifier: ""}))) : hash(JSON.stringify(wiki.plain(t)))) : null;
+
+		function watch() {
+			if(!look() || (old && document.readyState !== "complete")) { setTimeout(watch, 25); return; }
+			let before = wiki.all(), changed = new Map(), timer = null, sent = null, cost = 0;
+			const saved = () => { before = wiki.all(); changed = new Map(); };
+			const report = () => {
+				const began = Date.now(), items = [];
+				clearTimeout(timer);
+				timer = null;
+				if(!wiki.dirty()) { if(changed.size) { saved(); } } else {
+					for(const [title, base] of changed) {
+						const t = wiki.get(title);
+						if(sign(t) !== base && !(t && wiki.idle(t))) { items.push({title, base, fields: t && wiki.plain(t)}); }
+					}
+				}
+				items.push(...wiki.open());
+				const text = items.length ? JSON.stringify(items) : null;
+				if(text !== sent) {
+					sent = text;
+					host.draft(text && JSON.stringify(wiki.locked() ? {time: began, locked: wiki.lock(text)} : {time: began, items}));
+				}
+				cost = Date.now() - began;
+			};
+			const soon = () => { if(timer === null) { timer = setTimeout(report, Math.max(1000, cost * 20)); } }, now = () => { if(timer !== null) { report(); } };
+			wiki.listen(titles => {
+				for(const title of titles) {
+					const was = before.get(title);
+					if(!changed.has(title)) { changed.set(title, !was ? null : old ? was : sign(was)); }
+				}
+				soon();
+			});
+			window.addEventListener("td-saved", () => { if(old) { setTimeout(() => { if(!wiki.dirty()) { saved(); soon(); } }, 0); } else { saved(); soon(); } });
+			window.addEventListener("blur", now);
+			window.addEventListener("pagehide", now);
+			document.addEventListener("visibilitychange", now);
+			host.watched();
+		}
+		if(what === "watch") { return watch(); }
+
+		const result = {titles: [], time: 0, unreadable: 0};
+		if(!look()) { return result; }
+		const shown = [], name = item => item.fields && item.fields["draft.title"] !== undefined ? item.fields["draft.title"] + " (being edited)" : item.title + (item.fields ? item.editor ? " (being edited)" : "" : " (deleted)");
+		// The latest first: what an earlier page has left of the same tiddler comes beside it
+		for(const text of list.slice().reverse()) {
+			let left = null;
+			try {
+				left = JSON.parse(text);
+				if(left.locked) { left.items = JSON.parse(wiki.unlock(left.locked)); }
+			} catch(e) { /* another password, or damaged */ }
+			if(!left || !Array.isArray(left.items)) { result.unreadable++; continue; }
+			for(const item of left.items) {
+				const t = wiki.get(item.title), now = sign(t), {fields} = item;
+				const same = fields ? !!t && ["title", "text", "tags"].concat(Object.keys(fields)).every(k => /^modif/.test(k) || (wiki.plain(t)[k] || "") === (fields[k] || "")) : !t;
+				// Somebody has changed it since, so it is not for us to delete
+				if(same || (!fields && now !== item.base)) { continue; }
+				result.time = Math.max(result.time, left.time);
+				if(!result.titles.includes(name(item))) { result.titles.push(name(item)); }
+				if(what !== "bring") { continue; }
+				if(!fields) { wiki.remove(item.title); continue; }
+				let title = item.title;
+				if(now !== item.base) { for(let n = 1; wiki.exists(title); n++) { title = item.title + " (recovered" + (n > 1 ? " " + n : "") + ")"; } }
+				wiki.put(title, fields);
+				shown.push(title);
+			}
+		}
+		if(shown.length) { wiki.show(shown); }
+		return result;
+	},
+
+	// The title of the tiddler at this point of the window, given in the measure of the page
+	pointed(x, y) {
+		const {offsetLeft = 0, offsetTop = 0, scale = 1} = window.visualViewport || {}, at = document.elementFromPoint(offsetLeft + x / scale, offsetTop + y / scale), frame = at && at.closest("[data-tiddler-title], .tc-tiddler-frame, .tiddler[tiddler]");
+		if(!frame) { return null; }
+		const title = frame.getAttribute("data-tiddler-title") || frame.getAttribute("tiddler") || (frame.querySelector(".tc-title") || {textContent: ""}).textContent.trim();
+		return title && !/^Draft (?:\d+ )?of '/.test(title) ? title : null;
+	},
+
+	// The tiddlers that are open
+	titles() {
+		const titles = [];
+		if(window.$tw && window.$tw.wiki) { return window.$tw.wiki.getTiddlerList("$:/StoryList").filter(t => !((window.$tw.wiki.getTiddler(t) || {fields: {}}).fields["draft.of"])); }
+		if(window.story && window.story.forEachTiddler) { window.story.forEachTiddler(title => titles.push(title)); }
 		return titles;
 	},
 

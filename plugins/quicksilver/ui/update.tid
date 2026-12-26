@@ -1,0 +1,23 @@
+title: $:/Quicksilver/ui/update
+
+\whitespace trim
+\define dismiss() <$action-deletetiddler $tiddler=<<update>>/>
+<$let update={{{ [all[current]addprefix[$:/temp/Quicksilver/update/]] }}} known={{{ [all[current]addprefix[$:/temp/Quicksilver/version/]] }}} state={{{ [<update>get[text]] }}}>
+<$list filter="[<state>!is[blank]]" variable="ignore">
+<div class={{{ td-wiki-panel [<state>addprefix[td-is-]] +[join[ ]] }}}>
+<$list filter="[<state>match[ask]]" variable="ignore">
+<p><strong><$text text="Update TiddlyWiki from "/><$text text={{{ [<known>get[text]] }}}/><$text text=" to "/><<version>><$text text="?"/></strong><$text text=" "/><span class="tc-muted">The plugins that come with TiddlyWiki are updated as well. The wiki as it is now stays in its history, so you can go back at any time.<$list filter="[<version>search:title[prerelease]]" variable="ignore"><$text text=" "/>A prerelease is a version of TiddlyWiki that is still being worked on.</$list></span></p>
+<div class="td-row"><$button class="td-button td-primary" message="quicksilver-update" param=<<currentTiddler>>>Update</$button><$button class="td-button" actions=<<dismiss>>>Cancel</$button></div>
+</$list>
+<$list filter="[<state>match[working]]" variable="ignore"><p>Updating …</p></$list>
+<$list filter="[<state>match[done]]" variable="ignore">
+<p><strong><$text text="This wiki has TiddlyWiki "/><$text text={{{ [<update>get[to]] }}}/><$text text=" now."/></strong><$text text=" "/><span class="tc-muted"><$list filter="[<update>get[plugins]!is[blank]]" variable="ignore"><$text text="Updated plugins: "/><$text text={{{ [<update>get[plugins]] }}}/><$text text=". "/></$list><$list filter="[<update>get[own]!is[blank]]" variable="ignore"><$text text="It has its own version of some parts of TiddlyWiki, which stay as they are: "/><$text text={{{ [<update>get[own]] }}}/><$text text=". "/></$list>If something does not work as before, choose the version before this one in its history.</span></p>
+<div class="td-row"><$button class="td-button" message="quicksilver-history" param=<<currentTiddler>>>History</$button><$button class="td-button" actions=<<dismiss>>>OK</$button></div>
+</$list>
+<$list filter="[<state>match[failed]]" variable="ignore">
+<p><strong>The wiki has not been updated.</strong><$text text=" "/><span class="tc-muted"><$text text={{{ [<update>get[why]] }}}/></span></p>
+<div class="td-row"><$button class="td-button" actions=<<dismiss>>>OK</$button></div>
+</$list>
+</div>
+</$list>
+</$let>

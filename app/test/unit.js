@@ -9,6 +9,125 @@ const json = texts => { const w = read(EMPTY), all = new Map(w.tiddlers); for(co
 const div = texts => read("<html><div id=\"shadowArea\">\n<div title=\"A\">\n<pre>shadow</pre>\n</div>\n</div>\n<div id=\"storeArea\">\n</div>\n<!--POST-STOREAREA--></html>").build(new Map(Object.entries(texts).map(([title, text]) => [title, {title, text}])));
 const textsOf = file => Object.fromEntries([...read(fs.readFileSync(file, "utf8")).tiddlers].filter(([t]) => !t.startsWith("$:/")).map(([t, f]) => [t, f.text]));
 
+// What is not saved yet outlives the program
+async function drafts() {
+	const folder = path.join(dir, "drafts"), make = () => require("../src/brain/drafts")(folder), first = make();
+	first.keep("w", "one"); first.keep("w", "two"); first.keep("w", "three");
+	await first.settled();
+	assert.deepEqual(fs.readdirSync(folder), ["w.json"]);
+	await first.keep("w", null);
+	assert.deepEqual(fs.readdirSync(folder), []);
+	await first.keep("w", "three");
+	assert.deepEqual(fs.readdirSync(folder), ["w.json"], "again after everything was saved");
+	const second = make();
+	assert.deepEqual(second.earlier("w"), []);
+	second.loaded("w");
+	assert.deepEqual(second.earlier("w"), ["three"], "what the last page has left behind");
+	second.keep("w", "four");
+	await second.settled();
+	const third = make();
+	third.loaded("w");
+	assert.deepEqual(third.earlier("w"), ["three", "four"], "nothing is dropped before the user has decided");
+	third.keep("w", "five");
+	third.keep("w", null);
+	await third.settled();
+	assert.deepEqual(make().earlier("w"), ["three", "four"], "saving does not decide about earlier ones");
+	await third.decided("w");
+	assert.deepEqual(fs.readdirSync(folder), []);
+	fs.writeFileSync(path.join(folder, "x.json"), "{broken");
+	assert.deepEqual(make().earlier("x"), []);
+}
+
+function links() {
+	const {linkTo, written} = require("../src/brain/address"), {find, split, target, inText} = require("../src/brain/links"), {links} = require("../src/brain/search");
+	assert.equal(linkTo("/a/My cook book.html", "Pan [cakes] | 100% (süß)"), "tiddlydesktop:My%20cook%20book.html#Pan%20%5Bcakes%5D%20%7C%20100%25%20%28süß%29");
+	assert.deepEqual(split(linkTo("/a/My cook book.html", "Pan [cakes] | 100% (süß)")), {name: "My cook book.html", title: "Pan [cakes] | 100% (süß)"});
+	assert.equal(split("file:///a/B.html#One%20two:[tag[x]]").title, "One two");
+	assert.equal(split("file:///a/B.html#$:/config/x").title, "$:/config/x");
+	assert.equal(split("tiddlydesktop:B.html#a:b").title, "a:b");
+	assert.equal(written("C:\\x\\Book.html", "A|b", false), "[ext[A b|tiddlydesktop:Book.html#A%7Cb]]");
+	assert.equal(written("/x/Folder/", "", true), "[[Folder|tiddlydesktop:Folder]]");
+	const at = (...p) => path.join(dir, "links", ...p), wikis = [at("far", "Book.html"), at("near", "Book.html"), at("near", "Notes.html"), at("Folder")].map(p => ({path: p, url: "wikifile://" + p}));
+	assert.equal(find("tiddlydesktop:book.HTML#A", at("near", "Notes.html"), wikis).wiki, wikis[1], "the one that is closer");
+	assert.equal(find("tiddlydesktop://Folder", at("near", "Notes.html"), wikis).wiki, wikis[3]);
+	assert.equal(find("../far/Book.html#A%20b", at("near", "Notes.html"), wikis).wiki, wikis[0]);
+	assert.equal(find("https://example.com/Book.html#A", at("near", "Notes.html"), wikis), null);
+	assert.equal(find("tiddlydesktop:Other.html#A", at("near", "Notes.html"), wikis), null);
+	assert.deepEqual(inText("see [ext[A|tiddlydesktop:Book.html#A]] and [[B|../far/Book.html#B%20c]] and <a href=\"tiddlydesktop:Folder\">x</a>, https://tiddlywiki.com/#C"), ["tiddlydesktop:Book.html#A", "../far/Book.html#B%20c", "tiddlydesktop:Folder"]);
+	for(const [w, texts] of [[wikis[0], {}], [wikis[1], {A: "[ext[n|tiddlydesktop:Notes.html#N]]"}], [wikis[2], {N: "[[x|../far/Book.html#A]] and [ext[y|tiddlydesktop:Book.html#A%20b]]"}]]) {
+		fs.mkdirSync(path.dirname(w.path), {recursive: true});
+		fs.writeFileSync(w.path, json(texts));
+	}
+	assert.deepEqual(links(wikis.slice(0, 3).map(w => Object.assign({kind: "tw5"}, w))), [
+		{from: wikis[1].url, tiddler: "A", to: wikis[2].url, title: "N"},
+		{from: wikis[2].url, tiddler: "N", to: wikis[0].url, title: "A"}, {from: wikis[2].url, tiddler: "N", to: wikis[1].url, title: "A b"}
+	]);
+	// A wiki beside this one that is not in the list, and one that does not exist
+	assert.deepEqual(target("tiddlydesktop:Book.html#A", wikis[2].url, [wikis[2].url]), {url: "wikifile://" + at("near", "Book.html"), title: "A"});
+	assert.deepEqual(target(files.fileUrl(at("far", "Book.html")) + "#A%20b", wikis[2].url, []), {url: "wikifile://" + at("far", "Book.html"), title: "A b"});
+	assert.deepEqual(target("tiddlydesktop:Nowhere.html#A", wikis[2].url, wikis.map(w => w.url)), {url: null, name: "Nowhere.html", title: "A"});
+}
+
+function versions() {
+	const fixture = name => files.versionOf(path.join(__dirname, "fixtures", name + ".html"));
+	assert.deepEqual(fixture("tw5-5.1.0"), {kind: "tw5", version: "5.1.0"});
+	assert.deepEqual(fixture("tw5-5.3.6"), {kind: "tw5", version: "5.3.6"});
+	assert.deepEqual(fixture("classic-2.4.1"), {kind: "classic", version: "2.4.1"});
+	assert.deepEqual(fixture("classic-2.10.2"), {kind: "classic", version: "2.10.2"});
+	assert.equal(fixture("missing"), null);
+	for(const [a, b, old] of [["5.4.1", "5.5.0-prerelease", true], ["5.5.0-prerelease", "5.5.0", true], ["5.5.0", "5.5.0-prerelease", false], ["5.5.0-prerelease", "5.5.0-prerelease", false], ["5.10.0", "5.9.9", false], ["5.1.9", "5.1.10", true]]) { assert.equal(files.older(a, b), old, a + " " + b); }
+}
+
+// Older wikis get the TiddlyWiki of the app, and a file becomes a folder and a file again. Nothing gets lost on the way.
+async function rebuilding() {
+	const rebuild = require("../src/brain/rebuild"), boot = require.resolve("tiddlywiki/boot/boot.js"), now = require("tiddlywiki/package.json").version, place = path.join(dir, "rebuild"), old = path.join(place, "Old wiki.html");
+	const plugin = {title: "$:/plugins/me/thing", type: "application/json", "plugin-type": "plugin", version: "0.1.0", name: "Thing", text: JSON.stringify({tiddlers: {"$:/plugins/me/thing/run.js": {title: "$:/plugins/me/thing/run.js", type: "application/javascript", "module-type": "startup", text: "global.pluginOfAWikiHasRun = true;"}, "$:/plugins/me/thing/text": {title: "$:/plugins/me/thing/text", text: "from the plugin"}}})};
+	const mine = {
+		"Größe / 100%: <b>\"x\"</b>": {text: "line\nline </script> <!-- & ü €\n\n", tags: "[[a b]] c", "my-field": " spaces "}, "con": {text: "a name Windows does not like"}, "CON": {text: "and the same in capitals"},
+		"run.js": {text: "global.wikiHasRun = true;", type: "application/javascript", "module-type": "startup"}, "$:/DefaultTiddlers": {text: "[[Mine]]"}, "Draft of 'Mine'": {text: "draft", "draft.of": "Mine", "draft.title": "Mine"},
+		"picture": {text: "", type: "image/png", _canonical_uri: "pictures/p%201.png"}, "shown": {text: "[img width=20 [Title|pictures/p 1.png]] [img[picture]] [img[https://example.com/x.png]]"}, "gone": {text: "", type: "image/png", _canonical_uri: "pictures/nothing.png"},
+		"data": {text: "iVBORw0KGgo=", type: "image/png"}, "$:/state/x": {text: "open"}
+	};
+	fs.mkdirSync(path.join(place, "pictures"), {recursive: true});
+	fs.writeFileSync(path.join(place, "pictures", "p 1.png"), "PNG");
+	const start = read(fs.readFileSync(path.join(__dirname, "fixtures", "tw5-5.1.22.html"), "utf8")), all = new Map(start.tiddlers).set(plugin.title, plugin);
+	for(const [title, fields] of Object.entries(mine)) { all.set(title, Object.assign({title}, fields)); }
+	fs.writeFileSync(old, start.build(all));
+	const before = fs.readFileSync(old), pick = (map, titles) => Object.fromEntries(titles.map(t => { const {title, bag, revision, created, modified, ...rest} = map.get(t) || {title: "missing"}; if(!rest.text) { delete rest.text; } return [t, rest]; }));
+
+	const made = await rebuild.update({file: old, boot}), updated = read(made.text).tiddlers, titles = Object.keys(mine).filter(t => t !== "$:/state/x");
+	assert.deepEqual([made.from, made.to, made.plugins.sort()], ["5.1.22", now, ["snowwhite", "vanilla"]]);
+	assert.deepEqual(pick(updated, titles), pick(all, titles));
+	assert.equal(updated.get("$:/core").version, now);
+	assert.deepEqual(JSON.parse(updated.get(plugin.title).text), JSON.parse(plugin.text));
+	assert.ok(!global.wikiHasRun && !global.pluginOfAWikiHasRun, "nothing in the wiki has run");
+	assert.ok(fs.readFileSync(old).equals(before));
+	fs.writeFileSync(path.join(place, "New.html"), made.text);
+	await assert.rejects(rebuild.update({file: path.join(place, "New.html"), boot}), /already has TiddlyWiki/);
+	assert.deepEqual(files.versionOf(path.join(place, "New.html")), {kind: "tw5", version: now});
+
+	const dest = path.join(place, "Folder"), folder = await rebuild.toFolder({file: old, dest, boot}), info = JSON.parse(fs.readFileSync(path.join(dest, "tiddlywiki.info"), "utf8"));
+	assert.equal(folder.path, dest);
+	assert.match(folder.note, /1 picture or other file is now in the folder/);
+	assert.match(folder.note, /1 tiddler shows a file that could not/);
+	assert.deepEqual([info.plugins, info.themes], [["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], ["tiddlywiki/snowwhite", "tiddlywiki/vanilla"]]);
+	assert.equal(fs.readFileSync(path.join(dest, "files", "pictures", "p 1.png"), "utf8"), "PNG");
+	assert.ok(fs.existsSync(path.join(dest, "plugins", "thing", "plugin.info")));
+	assert.deepEqual(fs.readdirSync(place).sort(), ["Folder", "New.html", "Old wiki.html", "pictures"], "nothing half made is left");
+	await assert.rejects(rebuild.toFolder({file: old, dest, boot}), /already exists/);
+
+	fs.mkdirSync(path.join(place, "back"));
+	const file = await rebuild.toFile({folder: dest, dest: path.join(place, "back", "Again"), boot, write: writeWiki}), again = read(fs.readFileSync(file.path, "utf8")).tiddlers, moved = ["picture", "shown"], same = titles.filter(t => !moved.includes(t));
+	assert.equal(file.path, path.join(place, "back", "Again.html"));
+	assert.deepEqual(pick(again, same), pick(all, same));
+	assert.equal(again.get("picture")._canonical_uri, "files/pictures/p%201.png");
+	assert.equal(again.get("shown").text, "[img width=20 [Title|files/pictures/p%201.png]] [img[picture]] [img[https://example.com/x.png]]");
+	assert.ok(fs.existsSync(path.join(place, "back", "files", "pictures", "p 1.png")));
+	assert.ok(again.has(plugin.title) && !again.has("$:/plugins/tiddlywiki/filesystem") && !again.has("$:/plugins/tiddlywiki/tiddlyweb"));
+	assert.ok(!global.wikiHasRun && !global.pluginOfAWikiHasRun, "nothing in the wiki has run");
+	await assert.rejects(rebuild.toFile({folder: dest, dest: file.path, boot, write: writeWiki}), /already exists/);
+}
+
 function saveGuard() {
 	for(const [kind, make] of [["tw5", json], ["classic", div]]) {
 		const own = path.join(dir, "guard-" + kind + ".html"), copy = path.join(dir, "open", kind), options = {backups: false}, outside = texts => fs.writeFileSync(own, make(texts));
@@ -126,6 +245,7 @@ assert.throws(() => create(path.join(dir, "new.html"), "folder"), /already exist
 assert.equal(create(bare, "folder"), bare);
 assert.equal(files.inspect(bare).kind, "folder");
 const reset = () => fs.writeFileSync(file, "old"), left = () => fs.readdirSync(dir).filter(n => n.endsWith(".tdsave"));
+(async() => {
 try {
 	reset();
 	writeWiki(file, "new 日本");
@@ -184,7 +304,12 @@ try {
 	assert.ok(files.isMedia("/x/a.PNG") && files.isMedia("/x/a.pdf") && !files.isMedia("/etc/passwd") && !files.isMedia("/x/a.html") && !files.isMedia("/x/.env"));
 	saveGuard();
 	timeMachine();
+	await drafts();
+	links();
+	versions();
+	await rebuilding();
 	console.log("unit tests passed");
 } finally {
 	fs.rmSync(dir, {recursive: true, force: true});
 }
+})().catch(e => { console.error(e); process.exit(1); });

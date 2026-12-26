@@ -23,8 +23,11 @@ Untitled
 </$view>
 </$button>
 </div>
+<div class="td-wiki-where">
 <div class="td-wiki-url">
 <span class={{{ td-wiki-scheme [all[current]prefix[wikifolder://]then[td-wiki-scheme-folder]] +[join[ ]] }}}><$text text={{{ [all[current]split[://]first[]addsuffix[://]] }}}/></span><span class="td-wiki-path"><bdi><$text text={{{ [all[current]split[://]butfirst[]join[://]] }}}/></bdi></span>
+</div>
+{{||$:/Quicksilver/ui/version}}
 </div>
 <div class="td-wiki-toolbar">
 <div class="td-wiki-toolbar-item">
@@ -60,6 +63,7 @@ advanced
 </$let>
 </div>
 </div>
+{{||$:/Quicksilver/ui/update}}
 <$reveal type="nomatch" state="""$:/TiddlyDesktop/Config/advanced/$(currentTiddler)$""" text="">
 <div class="td-wiki-advanced tc-popup-handle">
 <$list filter="[all[current]prefix[wikifile://]]">
@@ -72,6 +76,12 @@ reveal backups
 </$button>
 </div>
 </$list>
+<div class="td-wiki-toolbar-item">
+<$button message="quicksilver-links" param=<<currentTiddler>> tooltip="Links between this wiki and others" class="tc-btn-invisible td-button td-wikilist-button-links">
+links
+</$button>
+</div>
+{{||$:/Quicksilver/ui/convert}}
 <$list filter="[all[current]prefix[wikifolder://]]">
 <div class="td-wiki-toolbar-item">
 <div>

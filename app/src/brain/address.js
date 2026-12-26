@@ -23,4 +23,14 @@ function parse(url, isFolder = () => false, windows = process.platform === "win3
 
 const format = (kind, pathname) => (kind === "folder" ? "wikifolder://" : "wikifile://") + pathname;
 
-module.exports = {parse, format};
+/*
+A link to a tiddler in another wiki, see links.js. Encoded is only what would end it in the text of a tiddler, or mean something else in
+an address: it should stay readable.
+*/
+const encode = s => s.replace(/[%\s#?|[\]<>"'`{}\\^()]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0"));
+const nameOf = target => target.replace(/[\\/]+$/, "").split(/[\\/]/).pop();
+const linkTo = (target, title) => "tiddlydesktop:" + encode(nameOf(target)) + (title ? "#" + encode(title) : "");
+// How TiddlyWiki 5 and Classic write it
+const written = (target, title, classic) => (classic ? "[[" : "[ext[") + (title || nameOf(target)).replace(/[|\]]/g, " ") + "|" + linkTo(target, title) + "]]";
+
+module.exports = {parse, format, nameOf, linkTo, written};

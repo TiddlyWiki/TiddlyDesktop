@@ -1,0 +1,17 @@
+title: $:/Quicksilver/ui/convert
+
+\whitespace trim
+<$list filter="[all[current]addprefix[$:/temp/Quicksilver/convert/]is[tiddler]]" variable="ignore" emptyMessage="""
+<div class="td-wiki-toolbar-item td-file-input-wrapper td-convert">
+<$list filter="[all[current]prefix[wikifile://]]" variable="ignore">
+<$button tooltip="Makes a wiki folder from this file, where every tiddler is a file of its own. This wiki stays as it is." class="tc-btn-invisible td-button">make a folder of it…</$button>
+<$browse message="quicksilver-convert" param=<<currentTiddler>> nwsaveas={{{ [all[current]split[/]last[]split[.]butlast[]join[.]] }}}/>
+</$list>
+<$list filter="[all[current]prefix[wikifolder://]]" variable="ignore">
+<$button tooltip="Makes a single file from this folder. This wiki stays as it is." class="tc-btn-invisible td-button">make a single file of it…</$button>
+<$browse message="quicksilver-convert" param=<<currentTiddler>> accept=".html" nwsaveas={{{ [all[current]split[/]last[]] }}}/>
+</$list>
+</div>
+""">
+<div class="td-wiki-toolbar-item tc-muted">Making another wiki of it …</div>
+</$list>

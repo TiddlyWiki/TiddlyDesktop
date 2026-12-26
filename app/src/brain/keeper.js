@@ -1,23 +1,25 @@
 /*
-Saving with everything around it, the same on the desktop and on Android: the save guard, the versions, and what the
-backstage wiki has to know. A wiki here is {id, path, url, kind}, and gets its guard when its page is loaded.
+Saving with everything around it, the same on the desktop and on Android: the save guard, the versions, what is not
+saved yet, and what the backstage wiki has to know. A wiki here is {id, path, url, kind}, and gets its guard when its page is loaded.
 
 settings() returns the settings, tell(event, value) reaches the backstage wiki.
 */
 "use strict";
-const path = require("path"), saving = require("./save"), {Guard} = require("./guard"), {ask, historyOf} = require("./helper");
+const path = require("path"), fs = require("fs"), saving = require("./save"), {Guard} = require("./guard"), {ask, historyOf} = require("./helper");
 
 module.exports = ({data, settings, tell}) => {
+	const drafts = require("./drafts")(path.join(data, "drafts"));
 	const wanted = wiki => !settings().noBackups.includes(wiki.url), folder = wiki => historyOf(data, wiki.path);
 
-	function keep(wiki, file = wiki.path) {
-		if(wiki.kind === "folder" || !wanted(wiki)) { return Promise.resolve(false); }
+	function keep(wiki, file = wiki.path, always = false) {
+		if(wiki.kind === "folder" || !(always || wanted(wiki))) { return Promise.resolve(false); }
 		return ask("keep", {folder: folder(wiki), file}).catch(e => console.error("This version could not be kept: " + e.message));
 	}
 
 	// The page of this wiki is being loaded
 	function loaded(wiki) {
 		if(wiki.kind === "folder") { return; }
+		drafts.loaded(wiki.id);
 		try {
 			if(wiki.guard) { wiki.guard.loaded(); } else {
 				wiki.guard = new Guard(wiki.path, wiki.kind, path.join(data, "open", wiki.id));
@@ -37,6 +39,7 @@ module.exports = ({data, settings, tell}) => {
 				if(guard.kept) { keep(wiki, guard.kept); }
 			}
 			keep(wiki);
+			drafts.keep(wiki.id, null);
 			tell("wiki-saved", wiki.url);
 		} else if(guard && guard.conflict) {
 			// Whatever is chosen, both sides can be found again
@@ -50,12 +53,23 @@ module.exports = ({data, settings, tell}) => {
 	// Make an earlier version the present one. The present one is a version itself, and a backup. The page has to be loaded again.
 	async function goBack(wiki, n) {
 		if(wiki.kind === "folder") { throw new Error("In a folder wiki, tiddlers are restored one at a time."); }
-		const text = await ask("text", {folder: folder(wiki), n});
-		await keep(wiki);
+		await replace(wiki, await ask("text", {folder: folder(wiki), n}));
+	}
+	async function replace(wiki, text) {
+		await keep(wiki, wiki.path, true);
 		saving.backup(wiki.path, settings().backupPath);
 		saving.writeWiki(wiki.path, text);
-		await keep(wiki);
+		await keep(wiki, wiki.path, true);
 	}
 
-	return {keep, loaded, save, goBack};
+	// Put a newer TiddlyWiki into the file. It has to be saved and not be changed meanwhile. Returns {from, to, plugins, own}, see rebuild.js.
+	async function update(wiki, boot) {
+		const stamp = () => { const s = fs.statSync(wiki.path); return s.mtimeMs + " " + s.size; }, before = stamp(), {text, ...made} = await ask("update", {file: wiki.path, boot});
+		if(stamp() !== before) { throw new Error("The wiki was saved at the same moment. Try again."); }
+		await replace(wiki, text);
+		tell("wiki-saved", wiki.url);
+		return made;
+	}
+
+	return {keep, loaded, save, goBack, update, drafts};
 };

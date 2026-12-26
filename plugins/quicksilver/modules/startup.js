@@ -3,7 +3,8 @@ title: $:/plugins/tiddlywiki/quicksilver/startup.js
 type: application/javascript
 module-type: startup
 
-Search in all wikis, their earlier versions, bringing two versions together, and the inbox. The work is done outside
+Search in all wikis, their earlier versions, bringing two versions together, new versions of TiddlyWiki, links between
+wikis, and the inbox. The work is done outside
 the backstage wiki, see $tw.desktop.ask; here it becomes tiddlers that the windows show.
 
 \*/
@@ -47,6 +48,73 @@ exports.startup = function() {
 	});
 	// Once the place for a new wiki has been chosen, the menu has done its work
 	for(const message of ["quicksilver-create", "tiddlydesktop-clone-wiki"]) { $tw.rootWidget.addEventListener(message, () => { $tw.popup.cancel(0); }); }
+
+	// ---- Which TiddlyWiki a wiki has, and giving it the one of the app ----
+
+	const VERSION = TEMP + "version/", UPDATE = TEMP + "update/", isFile = url => url.startsWith("wikifile://");
+	async function readVersions(urls) {
+		const found = await desktop.ask("versions", urls.filter(isFile), $tw.version);
+		urls.filter(isFile).forEach((url, i) => {
+			const was = wiki.getTiddler(VERSION + url), {kind, version, old} = found[i] || {};
+			if(!version) { return wiki.deleteTiddler(VERSION + url); }
+			if(was && was.fields.text === version && was.fields.kind === kind) { return; }
+			put({title: VERSION + url, text: version, kind, old: old ? "yes" : "no"});
+		});
+	}
+	let known = "", reading = null;
+	const versions = () => {
+		clearTimeout(reading);
+		reading = setTimeout(() => {
+			const urls = wiki.getTiddlersWithTag("wikilist"), all = urls.slice().sort().join("\n");
+			if(all === known) { return; }
+			known = all;
+			for(const title of wiki.allTitles().filter(t => t.startsWith(VERSION) && !urls.includes(t.slice(VERSION.length)))) { wiki.deleteTiddler(title); }
+			readVersions(urls).catch(e => logger.log(e.message));
+		}, 300);
+	};
+	wiki.addEventListener("change", versions);
+	versions();
+	on("update", async url => {
+		put({title: UPDATE + url, text: "working"});
+		try {
+			const {from, to, plugins, own} = await desktop.ask("update", url);
+			put({title: UPDATE + url, text: "done", from, to, plugins: plugins.join(", "), own: own.join(", ")});
+			await readVersions([url]);
+		} catch(e) { put({title: UPDATE + url, text: "failed", why: e.message}); }
+	});
+	$tw.rootWidget.addEventListener("quicksilver-convert", ({param, files}) => {
+		if(!files || !files[0]) { return false; }
+		const alerts = e => logger.alert(e.message);
+		put({title: TEMP + "convert/" + param, text: "working"});
+		desktop.ask("convert", param, files[0].path).catch(alerts).then(() => wiki.deleteTiddler(TEMP + "convert/" + param));
+		return false;
+	});
+
+	// ---- Links between wikis ----
+
+	const LINKS = TEMP + "links";
+	desktop.on("link", async({link, from}) => {
+		const {url, title, name} = await desktop.ask("link-target", link, from, wiki.getTiddlersWithTag("wikilist"));
+		if(!url) { return desktop.send("no-wiki", {name, title}); }
+		if(title) { await desktop.ask("open-at", url, title).catch(e => logger.alert(e.message)); } else { desktop.send("open", url.replace(/^wiki(?:file|folder):\/\//, ""), url); }
+	});
+	async function showLinks(url, tiddler) {
+		const all = await desktop.ask("links", wiki.getTiddlersWithTag("wikilist"));
+		clear("links");
+		const row = (side, other, there, note, i) => put({title: LINKS + "/" + side + "/" + String(i).padStart(5, "0"), wiki: other, "wiki-title": titleOf(other), there, name: there || titleOf(other), note});
+		all.filter(l => l.to === url && (!tiddler || l.title === tiddler)).forEach((l, i) => row("in", l.from, l.tiddler, tiddler ? "" : l.title ? "leads to “" + l.title + "”" : "leads to the wiki itself", i));
+		if(!tiddler) { all.filter(l => l.from === url).forEach((l, i) => row("out", l.to, l.title, "from “" + l.tiddler + "”", i)); }
+		put({title: LINKS, wiki: url, "wiki-title": titleOf(url), tiddler: tiddler || ""});
+		desktop.windowList.openTiddler("$:/Quicksilver/Links");
+	}
+	on("links", url => showLinks(url));
+	desktop.on("links", ({url, title}) => showLinks(url, title).catch(e => logger.alert(e.message)));
+	on("open-link", (param, {wiki: url, tiddler}) => tiddler ? desktop.ask("open-at", url, tiddler) : desktop.send("open", url.replace(/^wiki(?:file|folder):\/\//, ""), url));
+	on("copy-link", async(param, {wiki: url, tiddler}) => {
+		await desktop.ask("copy-link", url, tiddler || "");
+		put({title: TEMP + "copied", text: url + "#" + (tiddler || "")});
+		setTimeout(() => wiki.deleteTiddler(TEMP + "copied"), 1500);
+	});
 
 	// ---- Search ----
 
@@ -116,6 +184,7 @@ exports.startup = function() {
 	on("history-forget", async() => { await desktop.ask("history-forget", current().wiki); await showHistory(current().wiki); });
 	desktop.on("wiki-saved", url => {
 		keepNotes(url);
+		if(isFile(url)) { readVersions([url]).catch(() => { /* only a number in the list */ }); }
 		// The version is written a moment after the wiki
 		if(wiki.getTiddler(HISTORY) && current().wiki === url) { setTimeout(() => showHistory(url).catch(() => {}), 500); }
 	});

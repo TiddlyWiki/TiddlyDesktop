@@ -5,7 +5,7 @@ of the settings that matter for saving. The wiki list itself lives in the backst
 "use strict";
 const fs = require("fs"), {writeWiki} = require("./save");
 
-const DEFAULTS = {bounds: {}, granted: {}, background: "#f4f4f4", settings: {backupPath: "", noBackups: [], network: {}, quicksilver: {}}};
+const DEFAULTS = {bounds: {}, zoom: {}, granted: {}, background: "#f4f4f4", settings: {backupPath: "", noBackups: [], network: {}, quicksilver: {}}};
 
 class State {
 	constructor(file) {

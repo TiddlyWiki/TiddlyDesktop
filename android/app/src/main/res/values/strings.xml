@@ -44,4 +44,31 @@
     <string name="note_keep">Keep</string>
     <string name="note_kept">In the inbox of the wiki list</string>
     <string name="note_large">This picture is too large for a note.</string>
+    <string name="find">Find in this wiki</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="close">Close</string>
+    <string name="found">%1$d of %2$d</string>
+    <string name="nothing_found">not found</string>
+    <string name="size">Size of the text. Tap for the original size.</string>
+    <string name="percent">%1$d %%</string>
+    <string name="smaller" translatable="false">A−</string>
+    <string name="smaller_name">Smaller text</string>
+    <string name="larger" translatable="false">A+</string>
+    <string name="larger_name">Larger text</string>
+    <string name="copy_link">Copy link</string>
+    <string name="links">Links</string>
+    <string name="copy_link_to">Copy a link, for another wiki, to</string>
+    <string name="whole_wiki">“%1$s” as a whole</string>
+    <string name="link_copied">Link copied</string>
+    <string name="pull_hint">Pull a wiki down at its top to find text in it, or to change its size</string>
+    <string name="left_behind">Not everything was saved</string>
+    <string name="left_what">“%1$s” was closed before everything was saved. These changes from %2$s have been kept:\n\n%3$s</string>
+    <string name="left_locked">“%1$s” was closed before everything was saved. The changes that have been kept are encrypted with another password, so they can not be brought back with this one.</string>
+    <string name="bring_back">Bring them back</string>
+    <string name="throw_away">Throw them away</string>
+    <string name="save_first">“%1$s” has changes that are not saved. Save it first.</string>
+    <string name="converted">The new wiki is ready</string>
+    <string name="no_wiki">“%1$s” is not in the list of wikis</string>
+    <string name="no_wiki_text">Add it to the list, then links to it work.</string>
 </resources>

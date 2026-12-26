@@ -3,7 +3,7 @@ Finds words in the tiddlers of all wikis, open or not. Reads the files themselve
 for as long as this module's process or thread lives.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {read} = require("./tiddlers");
+const fs = require("fs"), path = require("path"), {read} = require("./tiddlers"), {find, inText} = require("./links");
 const known = new Map(); // file -> {stamp, tiddlers}
 const NO_TEXT = /^(?:image|audio|video|font)\/|^application\/(?:pdf|octet|zip|x-tiddler-dictionary)/;
 
@@ -73,4 +73,23 @@ function search(query, wikis, limit = 40) {
 	return {total: found.length, hits};
 }
 
-module.exports = {search, fromTid};
+/*
+The links between wikis: [{from, tiddler, to, title}], where from and to are addresses of wikis in the list. `title` is what a link leads to,
+nothing if it leads to the wiki as a whole.
+*/
+function links(wikis) {
+	const found = [];
+	for(const wiki of wikis) {
+		let tiddlers = [];
+		try { tiddlers = tiddlersOf(wiki); } catch(e) { continue; }
+		for(const t of tiddlers) {
+			for(const link of t.links || (t.links = inText(t.text))) {
+				const to = find(link, wiki.path, wikis);
+				if(to && to.wiki.url !== wiki.url) { found.push({from: wiki.url, tiddler: t.title, to: to.wiki.url, title: to.title}); }
+			}
+		}
+	}
+	return found;
+}
+
+module.exports = {search, links, fromTid};

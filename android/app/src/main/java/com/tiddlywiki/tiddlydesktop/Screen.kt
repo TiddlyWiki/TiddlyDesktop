@@ -86,6 +86,15 @@ abstract class Screen : Activity() {
         builder.show()
     }
 
+    /** One of several answers, by the string that names it. Leaving it any other way is `otherwise`. */
+    fun choice(title: String, text: String, first: Int, otherwise: Int, last: Int, answer: (Int) -> Unit) {
+        if (isFinishing) return answer(otherwise)
+        var said = otherwise
+        val builder = AlertDialog.Builder(this).setTitle(title).setMessage(text).setNegativeButton(otherwise, null).setNeutralButton(last) { _, _ -> said = last }.setOnDismissListener { answer(said) }
+        if (first != 0) builder.setPositiveButton(first) { _, _ -> said = first }
+        builder.show()
+    }
+
     abstract fun back()
     @Deprecated("Before Android 13") override fun onBackPressed() { back() }
 

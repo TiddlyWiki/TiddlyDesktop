@@ -24,6 +24,12 @@ object Options {
         if (parts.size == 3) file.edit().putInt("ground", android.graphics.Color.rgb(parts[0], parts[1], parts[2])).apply()
     }
     @Suppress("DEPRECATION") val ground get() = file.getInt("ground", Shell.app.resources.getColor(R.color.ground))
+    /** Something that is said only once, ever. */
+    fun once(name: String, what: () -> Unit) {
+        if (file.getBoolean("said-$name", false)) return
+        file.edit().putBoolean("said-$name", true).apply()
+        what()
+    }
     val pictures get() = file.getString("Pictures", "yes") != "no"
 }
 

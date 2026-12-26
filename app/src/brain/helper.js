@@ -43,7 +43,7 @@ if(isMainThread) {
 	const settled = async() => { while(waiting.size) { await new Promise(done => setTimeout(done, 20)); } };
 	module.exports = {ask, settled, historyOf};
 } else {
-	const {History} = require("./history"), {search} = require("./search");
+	const {History} = require("./history"), {search, links} = require("./search"), {versionOf, older} = require("./files"), rebuild = require("./rebuild"), {writeWiki} = require("./save");
 	let open = null; // the history that was used last
 	const history = folder => {
 		// A folder wiki's own process may have added to it
@@ -54,6 +54,12 @@ if(isMainThread) {
 	};
 	const tasks = {
 		search: ({query, wikis, limit}) => search(query, wikis, limit),
+		links: ({wikis}) => links(wikis),
+		versions: ({files, app}) => files.map(versionOf).map(v => v && Object.assign(v, {old: v.kind === "tw5" && older(v.version, app)})),
+		// With the TiddlyWiki that comes with the app, whose boot.js is at `boot`
+		update: options => rebuild.update(options),
+		"to-folder": options => rebuild.toFolder(options),
+		"to-file": options => rebuild.toFile(Object.assign({write: writeWiki}, options)),
 		// Keep the file as it is now
 		keep({folder, file}) {
 			const h = history(folder), added = h.add(fs.readFileSync(file, "utf8"), Math.round(fs.statSync(file).mtimeMs));
@@ -67,7 +73,9 @@ if(isMainThread) {
 		text: ({folder, n}) => history(folder).text(n),
 		forget({folder}) { open = null; fs.rmSync(folder, {recursive: true, force: true}); }
 	};
+	// One after the other, also those that have to wait for something
+	let last = Promise.resolve();
 	parentPort.on("message", ({id, task, options}) => {
-		try { parentPort.postMessage({id, result: tasks[task](options)}); } catch(e) { parentPort.postMessage({id, error: e.message || String(e)}); }
+		last = last.then(async() => { parentPort.postMessage({id, result: await tasks[task](options)}); }).catch(e => { parentPort.postMessage({id, error: e.message || String(e)}); });
 	});
 }
