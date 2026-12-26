@@ -8,7 +8,8 @@ Linux machine.
 
 1. Very fast.
 2. Full TiddlyWiki5 functionality, with the TiddlyWiki core unmodified.
-3. The landing page is a real TiddlyWiki5 running on Node.
+3. The landing page is the original one: the `plugins/tiddlydesktop` plugin, unmodified, in a TiddlyWiki5 that
+   the hidden backstage window boots on Node.
 4. Saving works for TW5 single files, TiddlyWiki Classic single files, and folder wikis through the Node server.
 5. Windows, macOS (including older versions) and Linux.
 6. An excellent Android app.
@@ -72,23 +73,30 @@ on Linux; no Mac has been tried yet.
 
 ```
                  brain (plain Node, no GUI code, shared by desktop and Android)
-                 wiki registry · save engine · backups · folder-wiki servers · search
+                 list addresses · save engine · backups · folder-wiki servers · search
                       |                                         |
       desktop shell: Electron                     Android shell: Kotlin
       windows, menus, tray, dialogs               activities, share sheet, widget
-      landing page: Node + DOM in one window      landing page: Node serves, WebView renders
+      backstage window: Node + DOM, boots TW5     landing page: Node serves, WebView renders
                       |                                         |
                  page shim (shared): the save hooks injected into each wiki
 ```
 
-- **Landing page (desktop)**: a trusted window with Node and the DOM together, so TiddlyWiki boots once.
-  It is an ordinary TiddlyWiki layout (`$:/layout`), so the full TiddlyWiki interface is one switch away.
-- **Instant start**: the main process puts the window up before it loads anything else. The window first
-  shows its *ghost*, the landing page as saved last time, whose buttons already work. TiddlyWiki boots
-  behind it and removes it through its own `tc-remove-when-wiki-loaded` class.
+- **Backstage (desktop)**: as in every TiddlyDesktop, a hidden window boots the wiki `user-config-tiddlywiki`
+  once, with Node and the DOM together, and renders `WikiListWindow`, the settings and the help into windows of
+  their own. The wiki list, titles, icons and settings are tiddlers in that wiki, in the original format, so an
+  existing `user-config-tiddlywiki` folder can be used as it is. The markup of the wiki list is byte for byte
+  what the original produces.
+- **What the plugin needs from its host**, `$tw.desktop`, is rebuilt in `src/backstage/`: `windowList`,
+  `backstageWindow`, `gui`. So are three things of NW.js: `File.path`, and the browse widget's `nwsaveas` and
+  `nwdirectory`. `File.path` also works inside wikis, where TiddlyWiki's external attachments depend on it.
+- **Instant start**: the main process puts the wiki list window up before it loads anything else. The window
+  first shows its *ghost*, the list as last seen (at the very first start, an empty list rendered when the app
+  was built). Opening a wiki works at once; any other click, and anything typed into the search, is passed on
+  to the real page. That window then opens the backstage window, which renders the list before its own page.
 - **Wikis**: sandboxed windows with no Node. They reach the brain only through the page shim.
 - **Escape hatch** (not built yet): a per-wiki "trusted" setting opens a folder wiki in a Node-enabled window like the
-  landing page, for plugins that need Node in the window. Off by default, stored outside the wiki.
+  backstage, for plugins that need Node in the window. Off by default, stored outside the wiki.
 
 ## Saving
 
@@ -97,7 +105,7 @@ and `%`; content contains Japanese text and `</script>`.
 
 | Wiki | How it loads | How it saves | Tested |
 |---|---|---|---|
-| TW5 file, 5.1.23 and later | its own `http-wiki://` origin | `$tw.customSaver`, TW5's official host hook | 5.1.23, 5.2.7, 5.3.6, 5.4.0 |
+| TW5 file, 5.1.23 and later | its real `file://` address | `$tw.customSaver`, TW5's official host hook | 5.1.23, 5.2.7, 5.3.6, 5.4.0 |
 | TW5 file, older | its real `file://` address | the TiddlyFox protocol | 5.1.0, 5.1.11, 5.1.17, 5.1.22 |
 | Classic file | its real `file://` address | `window.saveFile` / `loadFile` / `getLocalPath` from the host | 2.4.1, 2.6.5, 2.10.2 |
 | Folder wiki | its own `http-wiki://` origin | TiddlyWiki's own `--listen` server and sync adaptor | 5.4.0 |
@@ -106,6 +114,9 @@ Rules:
 
 - One save function: temp file, fsync, atomic rename. Keep the preview's symlink and file-mode handling.
 - A window may write only its own file, plus Classic's backups beside it.
+- A wiki may read its own folder, and files the user has dropped or picked in it. For other pictures, sound,
+  video and PDFs elsewhere, the user is asked once per folder. Nothing else is readable.
+- A folder wiki that is closed right after an edit finishes saving instead of asking about unsaved changes.
 - Failure is always reported to the wiki, so it stays marked as unsaved.
 - A full disk must never cost the old wiki: writing in place is only tried when the folder refuses a temp file.
 - A folder wiki's server is stopped only after it has written everything. It accepts edits a moment before
@@ -113,6 +124,12 @@ Rules:
 
 Traps already found:
 
+- TiddlyWiki's external attachments switch themselves on only when the address starts with `file:`. A private
+  origin for single-file wikis, as first built, silently disabled them.
+- Electron 32 stops all asynchronous file access in windows that share a process once the first of them is
+  destroyed. The backstage family is therefore only ever hidden, never closed, until the program ends.
+- A file dropped on a row of the wiki list is swallowed by the droppable widget that reorders the rows, in the
+  original as well. The host passes it on to the droplink widget.
 - TW5's sync adaptor only activates when the protocol starts with `http`, so a `wiki://` scheme would
   silently break folder wikis. Hence `http-wiki://`. An intercepted `https` origin also worked in the spike,
   but would have sent all of a wiki's web traffic through our code and blocked plain `http` services.
@@ -127,14 +144,14 @@ Proven in the spike:
 
 1. **Portless wikis.** The unmodified TiddlyWiki server listens on a Unix socket (named pipe on Windows,
    untested) instead of a TCP port. Other machines, browsers and apps have no port to connect to.
-2. **Classic at home.** Classic runs at its true `file://` URL, so its own "am I local?" checks are
-   right. This replaces most of the preview's Classic workarounds.
+2. **Wikis at home.** Single-file wikis run at their true `file://` URL, so Classic's "am I local?" checks and
+   TW5's external attachments are right. This replaces most of the preview's Classic workarounds.
 3. **Compile cache from outside.** Wrapping Node's `vm` before boot gives about 40 ms with no core patch.
-   For folder-wiki servers only: the landing page compiles through the browser's `Function`. Not built yet.
+   For folder-wiki servers only: the backstage has not been measured with it. Not built yet.
 
 To build and measure:
 
-4. **Ghost frame for wikis.** Built for the landing page. For wikis: save a picture when one closes and show
+4. **Ghost frame for wikis.** Built for the wiki list. For wikis: save a picture when one closes and show
    it the moment it is reopened, while the live wiki boots behind it. Never for encrypted wikis.
 5. **Save guard.** Remember the file's hash when it is opened. If Dropbox or Syncthing changed it
    meanwhile, offer a tiddler-by-tiddler merge instead of overwriting.
@@ -164,9 +181,9 @@ Must be proven first, on a device:
 
 ## Order of work
 
-1. Desktop skeleton: landing page, the three wiki types, the save engine, golden-wiki tests. **Done, on Linux.**
+1. Desktop skeleton: the original landing page and backstage, the three wiki types, the save engine, golden-wiki tests. **Done, on Linux.**
 2. Android skeleton on the same brain, tested on a device. Early, because it carries the most unknowns.
 3. Windows and macOS builds, including the legacy Mac build.
 4. Ghost frame, save guard, time machine.
 5. Search, quick capture, hibernation.
-6. Port from the preview what is still wanted: translations, plugin chooser, attachments, collaboration.
+6. Port from the preview what is still wanted: the tray icon, translations, plugin chooser, collaboration.

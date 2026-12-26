@@ -9,10 +9,9 @@ const HOP = new Set(["connection", "keep-alive", "transfer-encoding", "host", "o
 const running = new Set();
 
 class FolderServer {
-	constructor(folder, bootPath) {
-		this.folder = folder;
-		this.bootPath = bootPath;
-		this.log = "";
+	// network: {host, port, credentials, readers, writers} to serve the wiki to other computers as well
+	constructor(folder, bootPath, network, onNetworkError) {
+		Object.assign(this, {folder, bootPath, network, onNetworkError, log: ""});
 	}
 
 	// Resolves once the server accepts requests. Safe to call again: restarts a server that has died.
@@ -35,7 +34,8 @@ class FolderServer {
 			// Only the "folder/*" form, and no duplicates: Node 20 crashes when one entry contains another
 			[...new Set([this.folder, fs.realpathSync(this.folder), fs.realpathSync(this.dir)])].map(d => "--allow-fs-write=" + path.join(d, "*")),
 			flags.has("--allow-net") ? ["--allow-net"] : [],
-			[path.join(__dirname, "folder-child.js"), this.bootPath, this.folder]);
+			[path.join(__dirname, "folder-child.js"), this.bootPath, this.folder],
+			this.network ? Object.entries(this.network).filter(([, v]) => v).map(([k, v]) => k + "=" + v) : []);
 		this.log = "";
 		const child = this.child = spawn(process.execPath, args, {
 			env: Object.assign({}, process.env, {ELECTRON_RUN_AS_NODE: "1", TD_SOCKET: this.socket}),
@@ -52,7 +52,7 @@ class FolderServer {
 			resolve(code);
 		}));
 		return new Promise((resolve, reject) => {
-			child.once("message", () => resolve());
+			child.on("message", m => { if(m.ready) { resolve(); } else if(m.networkError) { this.onNetworkError(m.networkError); } });
 			child.on("error", reject);
 			this.exited.then(() => reject(new Error(this.log.trim() || "TiddlyWiki stopped while starting")));
 		});

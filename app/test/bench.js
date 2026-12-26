@@ -3,11 +3,17 @@ npm run bench: how long from launch until the window, the ghost and the live Tid
 TD_APP=<packaged program> measures that instead of the source. On Linux it uses a virtual display.
 */
 "use strict";
-const {spawn} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path"), {idOf} = require("../src/brain/registry");
+const {spawn} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
 const RUNS = 7, data = fs.mkdtempSync(path.join(os.tmpdir(), "td-bench-")), empty = path.join(__dirname, "..", "resources", "empty.html");
 const wiki = path.join(data, "wiki.html"), linux = process.platform === "linux", env = Object.assign({}, process.env);
 fs.copyFileSync(empty, wiki);
-fs.writeFileSync(path.join(data, "wikis.json"), JSON.stringify({version: 1, wikis: Array.from({length: 20}, (x, i) => ({id: idOf("w" + i), path: path.join(data, "w" + i + ".html"), title: "Wiki " + i, kind: "tw5", opened: i + 1}))}));
+const tiddlers = path.join(data, "user-config-tiddlywiki", "tiddlers");
+fs.mkdirSync(tiddlers, {recursive: true});
+for(let i = 0; i < 20; i++) {
+	const url = "wikifile://" + path.join(data, "w" + i + ".html");
+	fs.writeFileSync(path.join(tiddlers, i + "a.tid"), "title: " + url + "\ntags: wikilist wikifile\n\n");
+	fs.writeFileSync(path.join(tiddlers, i + "b.tid"), "title: $:/TiddlyDesktop/Config/title/" + url + "\n\nWiki " + i);
+}
 
 function launch(command, last, extra) {
 	return new Promise(resolve => {

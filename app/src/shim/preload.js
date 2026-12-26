@@ -3,7 +3,7 @@ The page shim: the only thing a wiki can reach. Runs sandboxed, before any of th
 and gives each kind of wiki the save hook it already knows how to use.
 */
 "use strict";
-const {contextBridge, ipcRenderer, webFrame} = require("electron");
+const {contextBridge, ipcRenderer, webFrame, webUtils} = require("electron");
 const kind = (process.argv.find(a => a.startsWith("--td-kind=")) || "").slice(10);
 
 contextBridge.exposeInMainWorld("tiddlydesktop", {
@@ -11,6 +11,12 @@ contextBridge.exposeInMainWorld("tiddlydesktop", {
 	save: (claimed, text) => ipcRenderer.sendSync("wiki-save", claimed, text),
 	load: file => ipcRenderer.sendSync("wiki-load", file),
 	path: kind === "classic" ? ipcRenderer.sendSync("wiki-path") : null,
+	// Only a file the user has dropped or picked has a path. The main process notes that the wiki may show it.
+	filePath: file => {
+		const found = webUtils.getPathForFile(file);
+		if(found) { ipcRenderer.sendSync("wiki-given", found); }
+		return found;
+	},
 	prompt: (message, value) => ipcRenderer.sendSync("wiki-prompt", String(message === undefined ? "" : message), String(value === undefined || value === null ? "" : value))
 });
 
@@ -19,6 +25,15 @@ function inPage(kind) {
 	const host = window.tiddlydesktop;
 	// Electron leaves this one out, and wiki plugins use it
 	window.prompt = (message, value) => host.prompt(message, value);
+
+	// NW.js put the path on File objects. TiddlyWiki's external attachments and many plugins depend on it.
+	const addFilePath = win => Object.defineProperty(win.File.prototype, "path", {configurable: true, enumerable: true, get() { return host.filePath(this); }}), open = window.open;
+	addFilePath(window);
+	window.open = function() {
+		const win = open.apply(window, arguments);
+		try { addFilePath(win); } catch(e) { /* another origin, or no window */ }
+		return win;
+	};
 
 	if(kind === "tw5") {
 		// TiddlyWiki 5.1.23 and later: the official hook for a host application

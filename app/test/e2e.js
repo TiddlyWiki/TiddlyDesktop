@@ -10,20 +10,28 @@ const group = process.argv.find(a => a.startsWith("--group=")).slice(8), WORK = 
 const asked = [], opened = [], answers = {close: 0};
 dialog.showErrorBox = (...a) => { asked.push(a); };
 dialog.showMessageBoxSync = (win, o) => { asked.push(["close", o.message]); return answers.close; };
-dialog.showMessageBox = async(...a) => { asked.push(["box", a[a.length - 1].message]); return {response: 0}; };
+dialog.showMessageBox = async(...a) => { asked.push(["box", a[a.length - 1].message]); return {response: answers.box || 0}; };
 electron.shell.openExternal = async url => { opened.push(url); };
 electron.shell.showItemInFolder = file => { opened.push("show:" + file); };
+electron.shell.openPath = async file => { opened.push("open:" + file); };
 
-const seed = (name, value) => { fs.mkdirSync(path.join(WORK, "data"), {recursive: true}); fs.writeFileSync(path.join(WORK, "data", name), value); };
-if(group === "landing") {
-	const {idOf} = require("../src/brain/registry"), wiki = path.join(WORK, "seeded.html");
-	fs.copyFileSync(path.join(__dirname, "..", "resources", "empty.html"), wiki);
-	seed("wikis.json", JSON.stringify({version: 1, wikis: [{id: idOf(wiki), path: wiki, title: "<img src=x onerror=\"window.pwned=1\">", kind: "tw5", opened: 1}]}));
-	seed("ghost.html", "<div class=\"td-landing\"><span data-td-action=\"open\" data-td-id=\"" + idOf(wiki) + "\"><button id=\"ghost-row\">Seeded</button></span></div>");
-	// Click in the ghost the moment it exists, long before TiddlyWiki is there
+const DATA = path.join(WORK, "data"), TIDDLERS = path.join(DATA, "user-config-tiddlywiki", "tiddlers"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"), seeded = path.join(WORK, "seeded.html"),
+	NASTY = "<img src=x onerror=\"window.pwned=1\">";
+if(group === "wikilist") {
+	// A wiki list as written by earlier versions of TiddlyDesktop
+	fs.copyFileSync(EMPTY, seeded);
+	fs.mkdirSync(TIDDLERS, {recursive: true});
+	fs.writeFileSync(path.join(TIDDLERS, "a.tid"), "title: wikifile://" + seeded + "\ntags: wikilist wikifile\n\n");
+	fs.writeFileSync(path.join(TIDDLERS, "b.tid"), "title: $:/TiddlyDesktop/Config/title/wikifile://" + seeded + "\n\n" + NASTY);
+	fs.writeFileSync(path.join(DATA, "wiki-list.ghost.html"), "<div class=\"tc-page-container-wrapper\"><div class=\"td-search\"><input></div><div class=\"td-wikilist-item\"><div class=\"td-wiki-url\"> wikifile://" + seeded + " </div><button id=\"ghost-row\" class=\"td-wikilist-button-open\">open</button></div></div>");
+	// Click and type in the ghost the moment it exists, long before TiddlyWiki is there
 	app.on("web-contents-created", (e, contents) => contents.once("dom-ready", () => {
-		if(contents.getURL().endsWith("landing.html")) { contents.executeJavaScript("window.early = {tw: !!(window.$tw && $tw.wiki), ghost: !!document.getElementById('ghost-row')}; document.getElementById('ghost-row') && document.getElementById('ghost-row').click()"); }
+		if(contents.getURL().endsWith("wiki-list.html")) { contents.executeJavaScript("window.early = {tw: !!window.$tw, ghost: !!document.getElementById('ghost-row')}; document.getElementById('ghost-row').click(); document.querySelector('#td-ghost input').value = 'typed early'; 1"); }
 	}));
+}
+if(group === "lifecycle") {
+	fs.copyFileSync(EMPTY, seeded);
+	process.argv.push(seeded);
 }
 require("../src/main.js");
 const shell = require("../src/shell");
@@ -45,7 +53,7 @@ const READY = {
 };
 async function open(target) {
 	shell.openPaths([target]);
-	const record = [...shell.windows.values()].find(r => r.wiki.path === target);
+	const record = [...shell.windows.values()].find(r => r.path === target);
 	if(!record) { throw new Error("no window for " + target); }
 	record.shown = record.win.isVisible();
 	record.win.webContents.on("console-message", e => { if(e.level === "error") { console.log("NOTE console: " + e.message.slice(0, 300)); } });
@@ -121,7 +129,7 @@ async function folder() {
 	fs.writeFileSync(path.join(dir, "tiddlers", "code.js"), "/*\\\ntitle: code.js\ntype: application/javascript\nmodule-type: startup\n\\*/\nexports.platforms = ['node'];\nexports.synchronous = true;\nexports.startup = function() { const fs = require('fs'); for(const f of " + JSON.stringify([inside, outside]) + ") { try { fs.writeFileSync(f, 'x'); } catch(e) {} } };\n");
 	fs.mkdirSync(path.join(dir, "files"), {recursive: true});
 	fs.writeFileSync(path.join(dir, "files", "a.txt"), "attachment");
-	const r = await open(dir);
+	let r = await open(dir);
 	ok("server code runs", fs.existsSync(inside));
 	ok("server code may not write outside the wiki", !fs.existsSync(outside));
 	ok("syncs through TiddlyWiki's own adaptor", await js(r, "!!$tw.syncadaptor && $tw.syncadaptor.name === 'tiddlyweb'"));
@@ -131,6 +139,11 @@ async function folder() {
 	const file = path.join(dir, "tiddlers", "Notiz 日本.tid");
 	ok("tiddler saved to disk", await until(() => fs.existsSync(file) && fs.readFileSync(file, "utf8").endsWith(TEXT), 8000));
 	ok("knows it is saved", await until(() => js(r, "!$tw.syncer.isDirty()"), 5000));
+	// Close before the edit has even left the page
+	await edit("In a hurry");
+	await close(r);
+	ok("closing right after an edit does not ask, and saves it", !asked.length && fs.existsSync(path.join(dir, "tiddlers", "In a hurry.tid")), JSON.stringify(asked));
+	r = await open(dir);
 	// Close at the very moment the server has accepted the edit
 	await edit("Last words");
 	await sleep(50);
@@ -145,6 +158,30 @@ async function folder() {
 	await js(again, "$tw.wiki.addTiddler({title: 'After crash', text: 'x'}); 1");
 	ok("recovers when its server dies", await until(() => fs.existsSync(path.join(dir, "tiddlers", "After crash.tid")), 12000));
 	await close(again);
+
+	// Host, port and credentials from the wiki list
+	const free = await new Promise(d => { const s = http.createServer().listen(0, "127.0.0.1", () => { const {port} = s.address(); s.close(() => d(port)); }); }), at = "http://127.0.0.1:" + free;
+	await until(() => shell.ready);
+	const set = fields => back(Object.entries(fields).map(([k, v]) => "$tw.wiki.addTiddler({title: " + JSON.stringify("$:/TiddlyDesktop/Config/" + k + "/wikifolder://" + dir) + ", text: " + JSON.stringify(v) + "});").join("") + "1");
+	const put = auth => fetch(at + "/recipes/default/tiddlers/Fern", {method: "PUT", headers: Object.assign({"x-requested-with": "TiddlyWiki"}, auth ? {authorization: "Basic " + Buffer.from("ann:geheim").toString("base64")} : {}), body: JSON.stringify({title: "Fern", text: "x"})}).then(x => x.status);
+	ok("not on the network unless asked", await fetch(at + "/status").then(() => false, () => true));
+	await set({host: "127.0.0.1", port: String(free)});
+	await until(() => Object.keys(shell.state.data.settings.network).length, 2000);
+	let shared = await open(dir);
+	ok("on the network with host and port, readable", await until(() => fetch(at + "/status").then(x => x.status === 200), 4000));
+	ok("but nobody can write without credentials", [401, 403].includes(await put(true)));
+	await close(shared);
+	fs.writeFileSync(path.join(dir, "users.csv"), "username,password\nann,geheim\n");
+	shared = await open(dir);
+	ok("with credentials, those who have them can", await until(async() => await put(false) === 401 && await put(true) === 204, 4000));
+	ok("the window itself needs none", await js(shared, "$tw.wiki.getTiddlerText('$:/status/IsReadOnly') !== 'yes'"));
+	await close(shared);
+	const taken = http.createServer();
+	await new Promise(d => taken.listen(free, "127.0.0.1", d));
+	shared = await open(dir);
+	ok("a port that is taken is reported, and the wiki opens all the same", await until(() => asked.some(a => /not reachable/.test(a[0])), 4000));
+	await close(shared);
+	taken.close();
 }
 
 async function windows() {
@@ -160,7 +197,8 @@ async function windows() {
 	ok("local storage", await js(r, "localStorage.setItem('a', 'b'), localStorage.getItem('a')") === "b");
 	fs.writeFileSync(path.join(WORK, "pic ü.svg"), "<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7'/>");
 	ok("pictures beside the wiki load", await js(r, "new Promise(d => { const i = new Image(); i.onload = () => d(i.width); i.onerror = () => d(0); i.src = 'pic ü.svg'; })") === 7);
-	ok("files elsewhere do not", await js(r, "fetch('/%2e%2e/%2e%2e/etc/hostname').then(x => x.status)") === 404);
+	ok("files elsewhere do not", await js(r, "fetch('file:///etc/hostname').then(x => x.status, () => 403)") === 403);
+	ok("at its real address", await js(r, "location.protocol") === "file:");
 	ok("parts of files, for video", await js(r, "fetch('pic ü.svg', {headers: {range: 'bytes=1-3'}}).then(async x => x.status + await x.text())") === "206svg");
 	const server = http.createServer((q, s) => { s.setHeader("access-control-allow-origin", "*"); s.end("hello"); });
 	await new Promise(d => server.listen(0, "127.0.0.1", d));
@@ -173,7 +211,7 @@ async function windows() {
 	ok("tm-open-window", !!popup && /GettingStarted|TiddlyWiki/.test(await popup.webContents.executeJavaScript("document.body.innerText")));
 	if(popup) { popup.destroy(); }
 	await r.win.webContents.executeJavaScript("window.open('https://example.com/x'); location.href = 'https://example.com/y'; 1", true);
-	ok("links go to the browser", await until(() => opened.includes("https://example.com/x") && opened.includes("https://example.com/y"), 3000) && r.win.webContents.getURL().startsWith("http-wiki:"));
+	ok("links go to the browser", await until(() => opened.includes("https://example.com/x") && opened.includes("https://example.com/y"), 3000) && r.win.webContents.getURL().startsWith("file:"));
 	// prompt()
 	const answer = js(r, "prompt('Name?', 'you')");
 	const box = await until(() => BrowserWindow.getAllWindows().find(w => w.webContents.getURL().includes("prompt.html") && !w.webContents.isLoading()), 4000);
@@ -189,49 +227,231 @@ async function windows() {
 	answers.close = 1;
 	r.win.close();
 	ok("closes when told to", await until(() => r.win.isDestroyed(), 3000));
-	ok("damaged list is kept, not overwritten", (() => {
-		const {Registry} = require("../src/brain/registry"), f = path.join(WORK, "list.json");
-		fs.writeFileSync(f, "{broken");
-		new Registry(f);
-		return fs.readdirSync(WORK).some(x => x.startsWith("list.json.unreadable"));
-	})());
 }
 
-async function landing() {
-	const page = c => shell.landing.webContents.executeJavaScript(c);
-	ok("real TiddlyWiki 5 on Node and the DOM", await until(() => page("!!($tw.node && $tw.browser && $tw.pageContainer && $tw.version)")));
-	ok("the window keeps its name", shell.landing.getTitle() === "TiddlyDesktop", shell.landing.getTitle());
+const LIST = "backstage://WikiListWindow", win = name => shell.family.get(name).win, page = code => win(LIST).webContents.executeJavaScript(code), back = code => win("backstage").webContents.executeJavaScript(code);
+const recordOf = target => [...shell.windows.values()].find(r => r.path === target);
+// What a real user does with a file: pick it in the browser's own dialog, or drop it
+async function pick(contents, selector, files) {
+	const d = contents.debugger;
+	d.attach("1.3");
+	const root = await d.sendCommand("DOM.getDocument"), node = await d.sendCommand("DOM.querySelector", {nodeId: root.root.nodeId, selector});
+	await d.sendCommand("DOM.setFileInputFiles", {nodeId: node.nodeId, files});
+	d.detach();
+}
+async function drop(contents, x, y, files) {
+	const d = contents.debugger, data = {items: [], files, dragOperationsMask: 1};
+	d.attach("1.3");
+	for(const type of ["dragEnter", "dragOver", "drop"]) { await d.sendCommand("Input.dispatchDragEvent", {type, x, y, data}); }
+	d.detach();
+}
+const onDisk = text => fs.existsSync(TIDDLERS) && fs.readdirSync(TIDDLERS).some(f => fs.readFileSync(path.join(TIDDLERS, f), "utf8").includes(text));
+
+async function wikilist() {
+	await until(() => shell.ready);
+	const url = "wikifile://" + seeded, row = u => "[...document.querySelectorAll('.td-wikilist-item')].find(r => r.querySelector('.td-wiki-url').textContent.trim() === " + JSON.stringify(u) + ")",
+		click = (u, button) => page("(" + row(u) + ").querySelector('.td-wikilist-button-" + button + "').click(); 1");
+	ok("the backstage window boots TiddlyWiki, hidden, on Node and the DOM", await back("!!($tw.node && $tw.browser && $tw.version)") && !win("backstage").isVisible());
+	ok("the plugin is the original", await back("$tw.wiki.getTiddlerText('WikiListRow') === null || !!$tw.wiki.getTiddler('$:/plugins/tiddlywiki/tiddlydesktop')") && same(path.join(__dirname, "..", "..", "plugins", "tiddlydesktop"), path.join(__dirname, "..", "resources", "plugins", "tiddlywiki", "tiddlydesktop")));
 	ok("the ghost was up before TiddlyWiki", await page("window.early.ghost && !window.early.tw"));
 	ok("a click in the ghost opens the wiki", await until(() => shell.windows.size === 1, 5000));
-	ok("the ghost is gone", await page("!document.getElementById('td-ghost') && !!document.querySelector('.td-landing')"));
-	ok("wiki titles are only text", await page("!window.pwned && !document.querySelector('.td-title img')"));
-	const id = shell.registry.wikis[0].id, ghost = path.join(WORK, "data", "ghost.html");
-	ok("the ghost follows the list", await until(() => fs.readFileSync(ghost, "utf8").includes("td-is-open"), 4000));
-	ok("the title comes from the wiki", await until(() => page("document.querySelector('.td-title').textContent.includes('My TiddlyWiki')"), 8000), await page("document.querySelector('.td-title').textContent"));
-	await page("document.querySelector('.td-quiet').click(); 1");
-	const item = "[...document.querySelectorAll('.td-item')].find(b => /backups off/.test(b.textContent))";
-	ok("row menu opens", await until(() => page("!!" + item), 2000), await page("document.querySelector('.td-row').outerHTML"));
-	await page("(" + item + " || document.body).click(); 1");
-	ok("menu: turn backups off", await until(() => shell.registry.get(id).backups === false, 2000));
-	await page("$tw.wiki.addTiddler({title: '$:/temp/td/search', text: 'nothing like it'}); 1");
-	ok("search", await until(() => page("!document.querySelector('.td-row') && /No wiki matches/.test(document.body.innerText)"), 2000));
-	await page("$tw.wiki.deleteTiddler('$:/temp/td/search'); $tw.wiki.addTiddler({title: '$:/layout', text: ''}); 1");
-	ok("the full TiddlyWiki interface is one switch away", await until(() => page("!!document.querySelector('.tc-sidebar-header')"), 3000));
-	ok("own changes to the landing page are kept on disk", await until(() => fs.readdirSync(path.join(WORK, "data", "landing", "tiddlers")).some(f => /layout/.test(f)), 5000));
-	ok("the list itself is not", !fs.readdirSync(path.join(WORK, "data", "landing", "tiddlers")).some(f => /temp/.test(f)));
-	await page("$tw.wiki.addTiddler({title: '$:/layout', text: '$:/plugins/tiddlydesktop/landing/layout'}); $tw.rootWidget.dispatchEvent({type: 'td-action', param: 'remove', paramObject: {id: '" + id + "'}}); 1");
-	ok("remove from list", await until(() => page("!document.querySelector('.td-row') && /Open a wiki/.test(document.body.innerText)"), 3000) && fs.existsSync(path.join(WORK, "seeded.html")));
+	ok("what was typed into the ghost is not lost", await until(() => page("!document.getElementById('td-ghost') && document.querySelector('.td-search input').value === 'typed early'"), 3000));
+	await page("{const i = document.querySelector('.td-search input'); i.value = ''; i.dispatchEvent(new Event('input')); 1}");
+	ok("search", await until(() => page("!!" + row(url)), 3000));
+	ok("the window has its original title", await until(() => win(LIST).getTitle() === "TiddlyDesktop – Main", 2000), win(LIST).getTitle());
+	ok("wiki titles are only text", await page("!window.pwned && !document.querySelector('.td-wiki-title img')"));
+	ok("the title comes from the wiki", await until(() => page("(" + row(url) + ").querySelector('.td-wiki-title').textContent.includes('My TiddlyWiki')"), 8000));
+	const first = recordOf(seeded);
+	await until(() => js(first, READY.tw5));
+	await js(first, "{const l = document.getElementById('faviconLink') || document.head.appendChild(Object.assign(document.createElement('link'), {rel: 'icon'})); l.href = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='; 1}");
+	ok("so does the icon", await until(() => page("((" + row(url) + ").querySelector('.td-wikilist-thumbnail img') || {}).src.startsWith('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB')"), 4000));
+	ok("the ghost follows the list", await until(() => /iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB/.test(fs.readFileSync(path.join(DATA, "wiki-list.ghost.html"), "utf8")), 4000));
+
+	// Adding wikis, the way File.path makes possible
+	const one = path.join(WORK, "Eins ü #1.html"), two = path.join(WORK, "zwei 100%.html"), three = path.join(WORK, "drei.html"), folder = path.join(WORK, "Ordner ü");
+	fs.copyFileSync(EMPTY, one);
+	fs.copyFileSync(EMPTY, two);
+	fs.copyFileSync(EMPTY, three);
+	fs.mkdirSync(folder);
+	fs.writeFileSync(path.join(folder, "tiddlywiki.info"), '{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}');
+	await pick(win(LIST).webContents, ".td-toolbar input[type=file]:not([nwdirectory]):not([nwsaveas])", [one]);
+	ok("Add wiki file", await until(() => recordOf(one) && page("!!" + row("wikifile://" + one)), 4000));
+	const middle = selector => page("(b => [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)])(document.querySelector('" + selector + "').getBoundingClientRect())");
+	await drop(win(LIST).webContents, ...await middle(".td-logo"), [two]);
+	ok("dropping a file on the page", await until(() => recordOf(two) && page("!!" + row("wikifile://" + two)), 4000));
+	await page("document.querySelector('.tc-droplink').scrollTop = 0; 1");
+	await drop(win(LIST).webContents, ...await middle(".td-wiki-url"), [three]);
+	ok("dropping a file on a wiki in the list", await until(() => recordOf(three) && page("!!" + row("wikifile://" + three)), 4000));
+	ok("leaves no trace in the list's order", await back("!($tw.wiki.getTiddler('wikilist') && $tw.wiki.getTiddler('wikilist').fields.list || []).some(t => !/^wiki(file|folder):/.test(t))") && await page("!document.querySelector('.tc-dragover')"));
+	dialog.showOpenDialog = async() => ({filePaths: [folder]});
+	await page("document.querySelector('input[nwdirectory]').click(); 1");
+	ok("Add wiki folder", await until(() => recordOf(folder) && page("!!" + row("wikifolder://" + folder)), 4000));
+	ok("the list is on disk as before", await until(() => onDisk("title: wikifile://" + one) && onDisk("title: wikifolder://" + folder), 5000));
+
+	// Creating wikis
+	const server = http.createServer((q, s) => q.url === "/template.html" ? s.end(fs.readFileSync(EMPTY)) : (s.statusCode = 404, s.end("no")));
+	await new Promise(d => server.listen(0, "127.0.0.1", d));
+	const web = "http://127.0.0.1:" + server.address().port;
+	await back("$tw.wiki.addTiddler({title: 'T1', caption: 'Test', source: '" + web + "/template.html', tags: 'template'}); $tw.wiki.addTiddler({title: 'T2', caption: 'Gone', source: '" + web + "/gone.html', tags: 'template'}); 1");
+	const create = async(source, dest) => {
+		dialog.showSaveDialog = async() => ({filePath: dest});
+		await page("document.querySelector('.td-create-wiki-dropdown') || [...document.querySelectorAll('.td-toolbar button')].find(b => /Create new wiki/.test(b.textContent)).click(); 1");
+		const item = "[...document.querySelectorAll('.td-create-wiki-dropdown .td-file-input-wrapper')].find(w => w.textContent.includes(" + JSON.stringify(source) + "))";
+		await until(() => page("!!" + item), 2000);
+		await page("(" + item + ").querySelector('input').click(); 1");
+	};
+	const made = path.join(WORK, "made.html"), copy = path.join(WORK, "copy.html"), copied = path.join(WORK, "Ordner Kopie");
+	await create(web + "/template.html", made);
+	ok("create from a template on the web", await until(() => recordOf(made) && fs.readFileSync(made).equals(fs.readFileSync(EMPTY)), 5000));
+	const errors = asked.length;
+	await create(web + "/gone.html", path.join(WORK, "never.html"));
+	ok("a template that is gone creates nothing", await until(() => asked.length > errors, 5000) && !fs.existsSync(path.join(WORK, "never.html")));
+	fs.writeFileSync(copy, "something precious");
+	await create("(from " + url + ")", copy);
+	ok("clone a wiki file", await until(() => recordOf(copy) && fs.readFileSync(copy).equals(fs.readFileSync(seeded)), 5000));
+	ok("a file it replaces is backed up", fs.existsSync(copy + "_backup") && fs.readdirSync(copy + "_backup").some(f => fs.readFileSync(path.join(copy + "_backup", f), "utf8") === "something precious"));
+	await create("(from wikifolder://" + folder + ")", copied);
+	ok("clone a wiki folder", await until(() => recordOf(copied) && fs.existsSync(path.join(copied, "tiddlywiki.info")), 5000));
+	server.close();
+
+	// The buttons of a row
+	await click(url, "reveal");
+	ok("reveal", await until(() => opened.includes("show:" + seeded), 2000));
+	await click(url, "advanced");
+	await until(() => page("!!(" + row(url) + ").querySelector('.td-wiki-advanced input[type=checkbox]')"), 2000);
+	await click(url, "reveal-backups");
+	ok("reveal backups", await until(() => opened.includes("open:" + seeded + "_backup"), 2000), JSON.stringify(opened));
+	const save = () => js(first, "$tw.wiki.addTiddler({title: 'n" + Math.random() + "', text: 'x'}); $tw.rootWidget.dispatchEvent({type: 'tm-save-wiki'}); 1"), backups = () => fs.readdirSync(seeded + "_backup").length;
+	await save();
+	ok("backups on", await until(() => first.saves === 1, 4000) && backups() === 1);
+	await page("(" + row(url) + ").querySelector('.td-wiki-advanced input[type=checkbox]').click(); 1");
+	await until(() => shell.state.data.settings.noBackups.length === 1, 2000);
+	await save();
+	ok("backups off", await until(() => first.saves === 2, 4000) && backups() === 1);
+	await back("$tw.wiki.addTiddler({title: '$:/TiddlyDesktop/BackupPath', text: './sicher/$filename$'}); $tw.wiki.deleteTiddler('$:/TiddlyDesktop/Config/disable-backups/" + url + "'); 1");
+	await until(() => /sicher/.test(shell.state.data.settings.backupPath), 2000);
+	await save();
+	ok("backups in the folder from the settings", await until(() => first.saves === 3, 4000) && fs.readdirSync(path.join(WORK, "sicher", "seeded.html")).length === 1);
+	await click("wikifile://" + two, "remove");
+	ok("remove closes the wiki and takes it off the list", await until(() => !recordOf(two) && page("!" + row("wikifile://" + two)), 4000) && fs.existsSync(two));
+	recordOf(one).win.close();
+	await until(() => !recordOf(one), 2000);
+	await click("wikifile://" + one, "remove");
+	ok("remove a closed wiki", await until(() => page("!" + row("wikifile://" + one)), 3000));
+	ok("off the disk, too", await until(() => !onDisk("title: wikifile://" + one), 5000));
+
+	// The other windows
+	const press = label => page("[...document.querySelectorAll('.td-toolbar button')].find(b => b.textContent.trim() === '" + label + "').click(); 1");
+	await press("Settings");
+	const SETTINGS = "backstage://$:/TiddlyDesktop/Settings";
+	ok("Settings", await until(() => shell.family.has(SETTINGS) && win(SETTINGS).isVisible() && win(SETTINGS).webContents.executeJavaScript("/Backups/.test(document.body.innerText) && /Templates/.test(document.body.innerText)"), 4000));
+	await press("Help");
+	ok("Help", await until(() => shell.family.has("backstage://$:/TiddlyDesktop/Help") && win("backstage://$:/TiddlyDesktop/Help").webContents.executeJavaScript("/Introduction/.test(document.body.innerText)"), 4000));
+	await press("Backstage");
+	ok("Backstage", await until(() => win("backstage").isVisible() && back("!!document.querySelector('.tc-sidebar-header') && /behind the scenes/.test(document.body.innerText)"), 4000));
+	win("backstage").close();
+	win(SETTINGS).close();
+	ok("closing them only hides them", await until(() => !win("backstage").isVisible() && !win(SETTINGS).isVisible(), 2000));
+
+	// On Electron 32, Node's file access used to die with the first window
+	win(LIST).close();
+	await until(() => !win(LIST).isVisible(), 2000);
+	await back("$tw.wiki.addTiddler({title: 'After the list was closed', text: 'still saved'}); 1");
+	ok("the backstage keeps saving when the wiki list is closed", await until(() => onDisk("still saved"), 5000));
+	app.emit("second-instance", {}, [process.execPath], WORK);
+	ok("starting again brings the wiki list back", await until(() => win(LIST).isVisible() && page("!!" + row(url)), 2000));
 }
 
-const NEW = path.join(__dirname, "..", "resources", "empty.html"), fixture = v => path.join(FIX, "tw5-" + v + ".html");
+// The same files, the same content, apart from the version number the app adds
+function same(from, to) {
+	return fs.readdirSync(from, {recursive: true}).every(f => fs.statSync(path.join(from, f)).isDirectory() || f === "plugin.info" || fs.readFileSync(path.join(from, f)).equals(fs.readFileSync(path.join(to, f))));
+}
+
+async function lifecycle() {
+	ok("a wiki on the command line opens at once, without the wiki list", !!recordOf(seeded) && !shell.family.has(LIST));
+	const r = recordOf(seeded), url = "wikifile://" + seeded;
+	ok("the backstage boots behind it", await until(() => shell.ready, 8000) && !win("backstage").isVisible());
+	ok("the wiki goes on the list", await until(() => onDisk("title: " + url), 5000));
+	app.emit("second-instance", {}, [process.execPath], WORK);
+	ok("the wiki list opens from there", await until(() => shell.family.has(LIST) && win(LIST).isVisible() && page("document.querySelectorAll('.td-wikilist-item').length") === 1 || page("document.querySelectorAll('.td-wikilist-item').length").then(n => n === 1), 4000));
+	const old = win("backstage");
+	await back("$tw.wiki.addTiddler({title: 'Before the reload', text: 'kept'}); $tw.rootWidget.dispatchEvent({type: 'tm-browser-refresh'}); 1").catch(() => {});
+	ok("a reload starts the backstage afresh", await until(() => shell.ready && win("backstage") !== old && old.isDestroyed(), 8000));
+	ok("with the list where it was", await until(() => win(LIST).isVisible() && page("!document.getElementById('td-ghost') && document.querySelectorAll('.td-wikilist-item').length === 1"), 5000));
+	ok("and nothing lost", await back("$tw.wiki.getTiddlerText('Before the reload')") === "kept");
+	const before = win("backstage");
+	process.kill(before.webContents.getOSProcessId(), "SIGKILL");
+	await until(() => shell.family.has("backstage") && win("backstage") !== before && shell.ready, 8000);
+	ok("it recovers from a crash", win("backstage") !== before && await until(() => back("$tw.wiki.getTiddlerText('Before the reload') === 'kept'"), 8000));
+
+	await until(() => js(r, READY.tw5));
+	await js(r, "$tw.wiki.addTiddler({title: 'unsaved', text: 'x'}); 1");
+	r.win.webContents.sendInputEvent({type: "mouseDown", x: 5, y: 5, button: "left", clickCount: 1});
+	r.win.webContents.sendInputEvent({type: "mouseUp", x: 5, y: 5, button: "left", clickCount: 1});
+	await sleep(400);
+	app.quit();
+	ok("unsaved changes can call off quitting", await until(() => asked.some(a => a[0] === "close"), 3000) && !r.win.isDestroyed() && win(LIST).isVisible());
+	answers.close = 1;
+	win(LIST).close();
+	await sleep(200);
+	ok("closing the wiki list leaves an open wiki alone", !r.win.isDestroyed());
+	// The very last change, a moment before the last window closes
+	await back("$tw.wiki.addTiddler({title: 'Last words', text: 'on disk'}); 1");
+	app.once("quit", () => {
+		ok("the program ends with its last window", true);
+		ok("after writing the last change", onDisk("on disk"));
+		console.log("DONE");
+	});
+	r.win.close();
+	await sleep(9000);
+	ok("the program ends with its last window", false);
+}
+
+async function attachments() {
+	const dir = path.join(WORK, "50% ü"), file = path.join(dir, "Wiki #1.html"), png = n => electron.nativeImage.createFromBitmap(Buffer.alloc(n * 4 * 7, 200), {width: n, height: 7}).toPNG(), tw = path.dirname(require.resolve("tiddlywiki/package.json"));
+	const inside = path.join(dir, "Bilder", "innen 1.png"), outside = path.join(WORK, "anderswo", "aussen ü.png"), other = path.join(WORK, "privat", "nie gegeben.png");
+	for(const [f, n] of [[inside, 11], [outside, 12], [other, 13]]) { fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, png(n)); }
+	require("child_process").execFileSync(process.execPath, [path.join(tw, "tiddlywiki.js"), "+plugins/tiddlywiki/external-attachments", path.join(tw, "editions", "empty"), "--output", dir, "--render", "$:/core/save/all", "[[" + path.basename(file) + "]]", "text/plain"], {env: Object.assign({}, process.env, {ELECTRON_RUN_AS_NODE: "1"}), stdio: "ignore"});
+	let r = await open(file);
+	const width = src => js(r, "new Promise(d => { const i = new Image(); i.onload = () => d(i.width); i.onerror = () => d(0); i.src = " + JSON.stringify(src) + "; })"),
+		uris = () => js(r, "Object.values(JSON.parse($tw.wiki.getTiddlerText('$:/Import', '{\"tiddlers\":{}}')).tiddlers).map(t => t._canonical_uri)");
+	ok("TiddlyWiki switches external attachments on", await js(r, "$tw.wiki.getTiddlerText('$:/config/ExternalAttachments/Enable') !== undefined && $tw.hooks.names['th-importing-file'].length") > 0);
+	await js(r, "$tw.wiki.addTiddler({title: '$:/config/ExternalAttachments/Enable', text: 'yes'}); 1");
+	const spot = await js(r, "(b => [Math.round(b.x + b.width / 2), Math.round(b.y + 20)])(document.querySelector('.tc-tiddler-frame').getBoundingClientRect())");
+	await drop(r.win.webContents, ...spot, [inside, outside]);
+	ok("dropped files become attachments, not copies", await until(async() => (await uris()).filter(Boolean).length === 2, 4000), JSON.stringify(await uris()));
+	const [a, b] = (await uris()).sort((x, y) => x.length - y.length), given = [a, b].find(u => /aussen/.test(u)), near = [a, b].find(u => /innen/.test(u));
+	ok("addressed relative to the wiki", near === "Bilder/innen%201.png", near);
+	ok("one inside the wiki's folder shows", await width(near) === 11);
+	ok("one from elsewhere shows, because it was given", await width(given) === 12, given);
+	const before = asked.length;
+	ok("a file from elsewhere is asked about, and stays hidden", await width("file://" + encodeURI(other)) === 0 && asked.length === before + 1, JSON.stringify(asked));
+	ok("no means no", await width("file://" + encodeURI(other) + "?2") === 0 && asked.length === before + 1);
+	ok("documents elsewhere are not even asked about", await js(r, "fetch('file:///etc/hostname').then(x => x.status, () => 403)") === 403 && asked.length === before + 1);
+	ok("a made-up file has no path", await js(r, "new File(['x'], 'x.txt').path") === "");
+	await js(r, "{const i = document.createElement('input'); i.type = 'file'; i.id = 'pick'; document.body.appendChild(i); 1}");
+	await pick(r.win.webContents, "#pick", [inside]);
+	ok("File.path of a picked file", await js(r, "document.getElementById('pick').files[0].path") === inside);
+	await js(r, "$tw.rootWidget.dispatchEvent({type: 'tm-open-window', param: 'GettingStarted'}); 1");
+	const popup = await until(() => BrowserWindow.getAllWindows().find(w => w.getTitle() === "GettingStarted"), 4000);
+	ok("File.path in windows TiddlyWiki opens", !!popup && await popup.webContents.executeJavaScript("new File([], 'x').path") === "");
+	answers.close = answers.box = 1;
+	await close(r);
+	r = await open(file);
+	ok("after reopening, the given file still shows", await width(given) === 12);
+	ok("yes opens that folder", await width("file://" + encodeURI(other)) === 13);
+	await close(r);
+}
+
+const fixture = v => path.join(FIX, "tw5-" + v + ".html");
 const GROUPS = {
-	landing, folder, windows,
+	wikilist, lifecycle, attachments, folder, windows,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
-	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", NEW); },
+	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }
 };
 app.whenReady().then(async() => {
-	await until(() => shell.registry && shell.landing);
+	await until(() => shell.state && (shell.family.size || shell.windows.size));
 	try { await GROUPS[group](); } catch(e) { ok(group, false, e.stack); }
 	console.log("DONE");
 	app.exit(0);

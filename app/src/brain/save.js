@@ -69,13 +69,14 @@ function resolveTarget(own, claimed, kind) {
 	return (beside || namedAfter) && /\.(?:html?|xml)$/i.test(name) ? claimed : null;
 }
 
-// Same place and naming as earlier TiddlyDesktop versions, so old and new backups sit together
-const backupFolder = file => path.join(path.dirname(file), path.basename(file) + "_backup");
+// Same place, naming and setting ($:/TiddlyDesktop/BackupPath) as ever, so old and new backups sit together
+const backupFolder = (file, pattern) => path.resolve(path.dirname(file),
+	(pattern || "./$filename$_backup/").replace(/\$filename\$/gi, () => path.basename(file)).replace(/\$filepath\$/gi, () => file));
 
-function backup(file) {
+function backup(file, pattern) {
 	let stat;
 	try { stat = fs.statSync(file); } catch(e) { return null; }
-	const folder = backupFolder(file), ext = path.extname(file), base = path.basename(file, ext),
+	const folder = backupFolder(file, pattern), ext = path.extname(file), base = path.basename(file, ext),
 		stamp = stat.mtime.toISOString().replace(/\D/g, "");
 	fs.mkdirSync(folder, {recursive: true});
 	for(let n = 0; ; n++) {
@@ -91,12 +92,12 @@ function backup(file) {
 }
 
 // Returns true, or a message saying why the wiki was not saved
-function save({own, claimed, text, kind, backups}) {
+function save({own, claimed, text, kind, backups, backupPath}) {
 	try {
 		const target = resolveTarget(own, claimed, kind);
 		if(!target) { return "This wiki may not write to " + claimed; }
 		// Classic makes its own backups
-		if(backups && kind !== "classic") { backup(target); }
+		if(backups && kind !== "classic") { backup(target, backupPath); }
 		writeWiki(target, text);
 		return true;
 	} catch(e) {

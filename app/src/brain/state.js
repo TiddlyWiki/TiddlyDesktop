@@ -1,0 +1,35 @@
+/*
+What the main process has to know before the backstage wiki has booted: where windows were, and a copy
+of the settings that matter for saving. The wiki list itself lives in the backstage wiki.
+*/
+"use strict";
+const fs = require("fs"), {writeWiki} = require("./save");
+
+const DEFAULTS = {bounds: {}, granted: {}, background: "#f4f4f4", settings: {backupPath: "", noBackups: [], network: {}}};
+
+class State {
+	constructor(file) {
+		this.file = file;
+		this.timer = null;
+		let saved = {};
+		try { saved = JSON.parse(fs.readFileSync(file, "utf8")) || {}; } catch(e) { /* first start, or damaged: the defaults are safe */ }
+		this.data = Object.assign({}, structuredClone(DEFAULTS), saved);
+	}
+	set(section, value) {
+		if(JSON.stringify(this.data[section]) === JSON.stringify(value)) { return; }
+		this.data[section] = value;
+		clearTimeout(this.timer);
+		this.timer = setTimeout(() => this.flush(), 300);
+	}
+	setBounds(name, bounds) { this.set("bounds", Object.assign({}, this.data.bounds, {[name]: bounds})); }
+	// Files outside its folder that this wiki may show
+	grant(wiki, target) { this.set("granted", Object.assign({}, this.data.granted, {[wiki]: [...new Set((this.data.granted[wiki] || []).concat(target))]})); }
+	flush() {
+		if(!this.timer) { return; }
+		clearTimeout(this.timer);
+		this.timer = null;
+		writeWiki(this.file, JSON.stringify(this.data, null, "\t"));
+	}
+}
+
+module.exports = {State};

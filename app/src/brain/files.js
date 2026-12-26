@@ -12,23 +12,25 @@ const MIME = {html: "text/html", htm: "text/html", js: "text/javascript", mjs: "
 const TEXT = /^text\/|json|svg/;
 
 /*
-What is this? Returns {kind, atHome}, or null when it is not something we can open. kind is "tw5", "classic" or "folder".
+What is this? Returns {kind, twice}, or null when it is not something we can open. kind is "tw5", "classic" or "folder".
 
 Every Classic from 2.0 to 2.10 has a shadowArea element and TW5 never writes one. The obvious markers
 mislead: TW5 also writes a storeArea and even poses as Classic through window.version.
 
-atHome: this wiki has to run at its real file:// address. True for Classic, and for TW5 before 5.1.23,
-which has no hook for a host application and offers its older one only there. An encrypted wiki or one
-with an external core also lands here because the marker cannot be seen; it works just as well.
+twice: TW5 before 5.1.23, whose saver decodes its own address twice and trips over a % in it. An encrypted
+wiki, or one with an external core, also counts as such because the marker cannot be seen; that does no harm.
 */
 function inspect(target) {
 	let stat;
 	try { stat = fs.statSync(target); } catch(e) { return null; }
-	if(stat.isDirectory()) { return fs.existsSync(path.join(target, "tiddlywiki.info")) ? {kind: "folder", atHome: false} : null; }
+	if(stat.isDirectory()) { return fs.existsSync(path.join(target, "tiddlywiki.info")) ? {kind: "folder", twice: false} : null; }
 	if(!/\.(?:html?|hta)$/i.test(target)) { return null; }
 	const text = fs.readFileSync(target, "latin1");
-	return /\bid=["']?shadowArea\b/.test(text) ? {kind: "classic", atHome: true} : {kind: "tw5", atHome: !text.includes("customSaver")};
+	return /\bid=["']?shadowArea\b/.test(text) ? {kind: "classic", twice: false} : {kind: "tw5", twice: !text.includes("customSaver")};
 }
+
+// Something a wiki would want to show from elsewhere: pictures, sound, video, PDF. Never documents or settings.
+const isMedia = file => /^(?:image|audio|video|font)\/|pdf$/.test(MIME[path.extname(file).slice(1).toLowerCase()] || "");
 
 const contains = (root, file) => file === root || file.startsWith(root.endsWith(path.sep) ? root : root + path.sep);
 
@@ -62,4 +64,4 @@ async function serveFile(file, request) {
 	return new Response(body, {status, headers});
 }
 
-module.exports = {inspect, contains, inside, serveFile};
+module.exports = {inspect, isMedia, contains, inside, serveFile};

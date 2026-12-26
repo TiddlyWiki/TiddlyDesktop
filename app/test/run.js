@@ -4,7 +4,7 @@ real app. TD_ELECTRON=<path> tests against another Electron, such as the one for
 */
 "use strict";
 const {spawn, execFileSync} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
-const ALL = ["landing", "tw5-old", "tw5-new", "classic", "folder", "windows"], only = process.argv.slice(2);
+const ALL = ["wikilist", "lifecycle", "attachments", "tw5-old", "tw5-new", "classic", "folder", "windows"], only = process.argv.slice(2);
 
 async function group(name, electron, fixtures, index) {
 	const work = fs.mkdtempSync(path.join(os.tmpdir(), "td-test-")), linux = process.platform === "linux", env = Object.assign({}, process.env, {TD_WORK: work, TD_FIXTURES: fixtures});

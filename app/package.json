@@ -8,10 +8,15 @@
   "main": "src/main.js",
   "scripts": {
     "postinstall": "node scripts/prepare.js",
+    "prestart": "node scripts/prepare.js",
     "start": "electron .",
+    "pretest": "node scripts/prepare.js",
     "test": "node test/run.js",
+    "prebench": "node scripts/prepare.js",
     "bench": "node test/bench.js",
+    "prepack": "node scripts/prepare.js",
     "pack": "electron-builder --dir",
+    "predist": "node scripts/prepare.js",
     "dist": "electron-builder"
   },
   "dependencies": {

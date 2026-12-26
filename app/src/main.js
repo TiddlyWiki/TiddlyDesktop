@@ -2,7 +2,7 @@
 Entry point. Does one thing first: put the window on the screen. Everything else is loaded after that.
 */
 "use strict";
-const {app, BrowserWindow, Menu, nativeTheme, protocol} = require("electron"), path = require("path"), fs = require("fs");
+const {app, BrowserWindow, Menu, protocol} = require("electron"), path = require("path"), fs = require("fs"), {State} = require("./brain/state");
 
 // TD_TRACE=<milliseconds since the epoch at launch> prints a timeline of the start
 const trace = process.env.TD_TRACE ? (name, at) => console.log("TRACE " + name + " " + Math.round((at || Date.now()) - process.env.TD_TRACE)) : () => {};
@@ -15,8 +15,8 @@ if(!app.commandLine.hasSwitch("user-data-dir")) {
 }
 
 /*
-Wikis get an origin of their own on a private scheme. The name has to start with "http": TiddlyWiki's
-sync adaptor only switches itself on when the page's protocol does.
+Folder wikis get an origin of their own on a private scheme. The name has to start with "http":
+TiddlyWiki's sync adaptor only switches itself on when the page's protocol does.
 */
 protocol.registerSchemesAsPrivileged([{scheme: "http-wiki", privileges: {standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true}}]);
 
@@ -26,34 +26,19 @@ const open = targets => shell ? shell.openPaths(targets) : early.push(...targets
 // Everything on the command line that is an existing file or folder, apart from the app itself
 const targetsIn = (argv, cwd) => argv.slice(1).filter(a => !a.startsWith("-")).slice(app.isPackaged ? 0 : 1).map(a => path.resolve(cwd, a)).filter(a => fs.existsSync(a));
 
-let landing = null;
-function showLanding() {
-	if(landing) {
-		if(landing.isMinimized()) { landing.restore(); }
-		landing.focus();
-		return landing;
-	}
-	const data = app.getPath("userData");
-	let bounds = {width: 860, height: 680};
-	try { bounds = JSON.parse(fs.readFileSync(path.join(data, "landing-window.json"), "utf8")); } catch(e) { /* first start */ }
-	landing = new BrowserWindow(Object.assign({}, bounds, {
+// Our own pages, and the only ones with Node. The wiki list window and the backstage window share a process,
+// so that TiddlyWiki in the backstage window can render into the other.
+const data = () => app.getPath("userData"), LIST = "backstage://WikiListWindow";
+const OWN = () => ({nodeIntegration: true, contextIsolation: false, sandbox: false, backgroundThrottling: false, additionalArguments: ["--td-data=" + data()]});
+let state = null, list = null;
+function createList() {
+	const win = new BrowserWindow(Object.assign({width: 980, height: 700}, state.data.bounds[LIST], {
 		title: "TiddlyDesktop", show: true, autoHideMenuBar: true, minWidth: 420, minHeight: 320,
-		icon: path.join(__dirname, "landing", "icon.png"),
-		backgroundColor: nativeTheme.shouldUseDarkColors ? "#16181d" : "#f5f6f8",
-		// Our own page, and the only window with Node: TiddlyWiki boots here once, on Node and the DOM together
-		webPreferences: {nodeIntegration: true, contextIsolation: false, sandbox: false, backgroundThrottling: false,
-			additionalArguments: ["--td-data=" + data]}
+		icon: path.join(__dirname, "icon.png"), backgroundColor: state.data.background, webPreferences: OWN()
 	}));
 	trace("window");
-	landing.on("close", () => {
-		try { fs.writeFileSync(path.join(data, "landing-window.json"), JSON.stringify(landing.getNormalBounds())); } catch(e) { /* cosmetic */ }
-	});
-	landing.on("closed", () => { landing = null; });
-	// Keep our name: TiddlyWiki would put its default site title here
-	landing.on("page-title-updated", event => event.preventDefault());
-	landing.loadFile(path.join(__dirname, "landing", "landing.html"));
-	if(shell) { shell.adoptLanding(landing); }
-	return landing;
+	win.loadFile(path.join(__dirname, "backstage", "wiki-list.html"));
+	return win;
 }
 
 if(!app.requestSingleInstanceLock()) {
@@ -63,16 +48,15 @@ if(!app.requestSingleInstanceLock()) {
 	app.on("open-file", (event, file) => { event.preventDefault(); open([file]); });
 	app.on("second-instance", (event, argv, cwd) => {
 		const targets = targetsIn(argv, cwd);
-		if(targets.length) { open(targets); } else { showLanding(); }
+		if(targets.length) { open(targets); } else if(shell) { shell.showWikiList(); }
 	});
 	app.whenReady().then(() => {
 		trace("ready");
 		early.push(...targetsIn(process.argv, process.cwd()));
-		if(!early.length) { showLanding(); }
+		state = new State(path.join(data(), "state.json"));
+		if(!early.length) { list = createList(); }
 		setImmediate(() => {
-			shell = require("./shell").start({showLanding, trace});
-			if(landing) { shell.adoptLanding(landing); }
-			shell.openPaths(early.splice(0));
+			shell = require("./shell").start({state, trace, createList, list, own: OWN, targets: early.splice(0)});
 			trace("shell");
 		});
 	});

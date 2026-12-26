@@ -1,6 +1,6 @@
 // The save engine on its own
 "use strict";
-const assert = require("assert"), fs = require("fs"), os = require("os"), path = require("path"), {save, writeWiki, resolveTarget} = require("../src/brain/save"), files = require("../src/brain/files");
+const assert = require("assert"), fs = require("fs"), os = require("os"), path = require("path"), {save, writeWiki, resolveTarget} = require("../src/brain/save"), files = require("../src/brain/files"), {parse} = require("../src/brain/address"), {State} = require("../src/brain/state");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "td-unit-")), file = path.join(dir, "wiki ü.html"), posix = process.platform !== "win32";
 const reset = () => fs.writeFileSync(file, "old"), left = () => fs.readdirSync(dir).filter(n => n.endsWith(".tdsave"));
 try {
@@ -42,6 +42,23 @@ try {
 	assert.equal(files.inside(dir, "/../../etc/passwd"), null);
 	assert.equal(files.inside(dir, "/%2e%2e/%2e%2e/etc/passwd"), null);
 	assert.equal(files.inside(dir, "/a%20b.png"), at("a b.png"));
+	// Backups where $:/TiddlyDesktop/BackupPath says
+	reset();
+	assert.equal(save({own: file, claimed: null, text: "two", kind: "tw5", backups: true, backupPath: "./b/$filename$/$&"}), true);
+	assert.equal(fs.readdirSync(path.join(dir, "b", path.basename(file), "$&")).length, 1);
+	// Addresses of the wiki list, on every system
+	const folder = () => true, no = () => false;
+	assert.deepEqual(parse("wikifile:///a/b c%#.html"), {type: "file", pathname: "/a/b c%#.html"});
+	assert.deepEqual(parse("wikifile://C:\\a\\b.html", no, true), {type: "file", pathname: "C:\\a\\b.html"});
+	assert.deepEqual(parse("file:///C:/a", folder, true), {type: "folder", pathname: "C:/a"});
+	assert.deepEqual(parse("file://C:\\a", no, true), {type: "file", pathname: "C:\\a"});
+	assert.deepEqual(parse("file:///a", no, false), {type: "file", pathname: "/a"});
+	assert.deepEqual(parse("backstage://$:/TiddlyDesktop/Help"), {type: "backstage", tiddler: "$:/TiddlyDesktop/Help"});
+	assert.equal(parse("javascript:alert(1)"), null);
+	// Damaged state must not stop the program, and backups stay on
+	fs.writeFileSync(path.join(dir, "state.json"), "{broken");
+	assert.deepEqual(new State(path.join(dir, "state.json")).data.settings.noBackups, []);
+	assert.ok(files.isMedia("/x/a.PNG") && files.isMedia("/x/a.pdf") && !files.isMedia("/etc/passwd") && !files.isMedia("/x/a.html") && !files.isMedia("/x/.env"));
 	console.log("unit tests passed");
 } finally {
 	fs.rmSync(dir, {recursive: true, force: true});
