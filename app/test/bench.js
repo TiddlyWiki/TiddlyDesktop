@@ -1,10 +1,11 @@
 /*
 npm run bench: how long from launch until the window, the ghost and the live TiddlyWiki? Medians of 7, and the first start.
-TD_APP=<packaged program> measures that instead of the source, TD_SWITCHES=<switches> starts it with these. On Linux it uses a virtual display.
+TD_APP=<packaged program> measures that instead of the source, TD_SWITCHES=<switches> starts it with these, and
+TD_LOAD=3 keeps three processors busy meanwhile, with fewer starts. On Linux it uses a virtual display.
 */
 "use strict";
 const {spawn} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
-const RUNS = 7, data = fs.mkdtempSync(path.join(os.tmpdir(), "td-bench-")), empty = path.join(__dirname, "..", "resources", "empty.html");
+const LOAD = +process.env.TD_LOAD || 0, RUNS = LOAD ? 3 : 7, data = fs.mkdtempSync(path.join(os.tmpdir(), "td-bench-")), empty = path.join(__dirname, "..", "resources", "empty.html");
 const wiki = path.join(data, "wiki.html"), linux = process.platform === "linux", env = Object.assign({}, process.env);
 fs.copyFileSync(empty, wiki);
 const tiddlers = path.join(data, "user-config-tiddlywiki", "tiddlers");
@@ -15,7 +16,7 @@ for(let i = 0; i < 20; i++) {
 	fs.writeFileSync(path.join(tiddlers, i + "b.tid"), "title: $:/TiddlyDesktop/Config/title/" + url + "\n\nWiki " + i);
 }
 
-function launch(command, last, extra, limit = 6000) {
+function launch(command, last, extra, limit = LOAD ? 40000 : 6000) {
 	return new Promise(resolve => {
 		const marks = {}, child = spawn(command[0], command.slice(1).concat(extra), {env: Object.assign(env, {TD_TRACE: String(Date.now())})});
 		const done = () => { clearTimeout(timer); child.once("close", () => resolve(marks)); setTimeout(() => child.kill(), 700); setTimeout(() => child.kill("SIGKILL"), 6000).unref(); }, timer = setTimeout(done, limit);
@@ -26,6 +27,9 @@ const median = list => { const known = list.filter(n => n !== undefined).sort((a
 
 (async() => {
 	let display = null;
+	// They end by themselves if nobody is there to end them
+	const busy = Array.from({length: LOAD}, () => spawn(process.execPath, ["-e", "for(const end = Date.now() + 300000; Date.now() < end;);"], {stdio: "ignore"}));
+	if(LOAD) { console.log("With " + LOAD + " processors busy"); }
 	const command = (process.env.TD_APP ? [process.env.TD_APP] : [process.env.TD_ELECTRON || require("electron"), path.join(__dirname, "..")]).concat("--user-data-dir=" + data, (process.env.TD_SWITCHES || "").split(" ").filter(Boolean));
 	if(linux) {
 		const number = ":" + (5000 + process.pid % 1000);
@@ -42,6 +46,7 @@ const median = list => { const known = list.filter(n => n !== undefined).sort((a
 		console.log(title);
 		for(const name of Object.keys(runs[0])) { console.log("  " + name.padEnd(18) + String(median(runs.map(r => r[name]))).padStart(5) + " ms   first start " + String(first[name] === undefined ? "-" : first[name]).padStart(6)); }
 	}
+	for(const b of busy) { b.kill(); }
 	if(display) { display.kill(); }
 	try { fs.rmSync(data, {recursive: true, force: true, maxRetries: 10, retryDelay: 200}); } catch(e) { /* only a temporary folder */ }
 })();

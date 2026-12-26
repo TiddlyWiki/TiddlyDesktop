@@ -220,7 +220,8 @@ All of these are on the desktop and on Android.
    Only what the user has chosen to lose is dropped. The changes of an encrypted wiki are encrypted with its password.
    A page whose process has died is loaded again by itself. Not for folder wikis, which save every change anyway.
 2. **Find in page.** Ctrl+F, F3, and Shift+F3. On Android the panel described below has it.
-3. **Size.** Ctrl and + − 0, Ctrl and the wheel, and two fingers. The size is kept for each wiki. On Android two fingers also
+3. **Size.** Ctrl and + − 0, Ctrl and the wheel, and two fingers. On a Mac Cmd and + − 0, and two fingers: Chromium does not
+   offer the wheel there. The size is kept for each wiki. On Android two fingers also
    work in wikis whose template forbids it, and the panel changes the size of the text, which then wraps anew.
 4. **Update** (`brain/rebuild.js`). The wiki list says which TiddlyWiki each file has, and brings older ones up to date. Only
    TiddlyWiki itself and those plugins that come with it are replaced, by TiddlyWiki's own upgraders. The new file is built

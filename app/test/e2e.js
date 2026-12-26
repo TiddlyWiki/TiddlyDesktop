@@ -952,8 +952,11 @@ async function view() {
 	press("Zoom Out", r.win);
 	ok("smaller", near(factor(r), 1.1));
 	r.win.moveTop();
-	r.win.webContents.sendInputEvent({type: "mouseWheel", x: 200, y: 200, deltaY: 120, wheelTicksY: 1, modifiers: ["control"], canScroll: true});
-	ok("with the wheel and Ctrl", await until(() => factor(r) > 1.2, 4000), factor(r));
+	// Not on a Mac: Chromium leaves this to two fingers there, because a scroll that is running out would become a zoom when Ctrl is pressed
+	if(process.platform !== "darwin") {
+		r.win.webContents.sendInputEvent({type: "mouseWheel", x: 200, y: 200, deltaY: 120, wheelTicksY: 1, modifiers: ["control"], canScroll: true});
+		ok("with the wheel and Ctrl", await until(() => factor(r) > 1.2, 4000), factor(r));
+	}
 	const scale = () => js(r, "visualViewport.scale"), contents = r.win.webContents;
 	contents.debugger.attach();
 	await contents.debugger.sendCommand("Input.synthesizePinchGesture", {x: 100, y: 100, scaleFactor: 2, relativeSpeed: 2000, gestureSourceType: "mouse"});
