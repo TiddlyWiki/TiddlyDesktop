@@ -14,6 +14,7 @@ module.exports = {
 
 	// Show a tiddler, among those that are open already
 	open(title) {
+		window.dispatchEvent(new window.Event("td-goes-on")); // see `back`
 		if(window.$tw && window.$tw.wiki) { location.hash = "#" + encodeURIComponent(title); } else if(window.story) { window.story.displayTiddler(null, title); }
 	},
 
@@ -22,6 +23,7 @@ module.exports = {
 	`fields` are strings. Returns the titles they have got: a note never replaces a tiddler that is there already.
 	*/
 	put(list, replace) {
+		window.dispatchEvent(new window.Event("td-goes-on"));
 		const titles = [], free = (title, taken) => { let t = title; for(let n = 2; !replace && taken(t); n++) { t = title + " " + n; } titles.push(t); return t; };
 		if(window.$tw && window.$tw.wiki) {
 			const {wiki, Tiddler} = window.$tw;
@@ -57,17 +59,23 @@ module.exports = {
 			window.story.closeAllTiddlers();
 			for(const t of titles) { window.story.displayTiddler("bottom", t, null, false); }
 		}
-		// TiddlyWiki glides to the first tiddler when it starts. Stay where we are until that is over, or the reader does something.
-		const end = Date.now() + 1000, stop = () => { moved = true; };
-		let moved = false;
-		for(const type of ["wheel", "pointerdown", "keydown"]) { window.addEventListener(type, stop, {once: true, capture: true}); }
+		// TiddlyWiki glides to the first tiddler when it starts. Stay where we are until that is over, or the reader or the app
+		// goes somewhere else. A slow computer may stand still for a second, so time alone does not tell: count what was painted.
+		const end = Date.now() + 1000, stop = () => { moved = true; }, scroller = () => (window.$tw && window.$tw.pageScroller) || {};
+		let moved = false, calm = 0;
+		for(const type of ["wheel", "pointerdown", "keydown", "td-goes-on"]) { window.addEventListener(type, stop, {once: true, capture: true}); }
 		return new Promise(done => {
 			setTimeout(done, 1000);
 			(function hold() {
-				if(moved || Date.now() > end) { return done(); }
+				if(moved) { return done(); }
+				calm++;
+				if(scroller().idRequestFrame && scroller().cancelScroll) {
+					scroller().cancelScroll(window);
+					calm = 0;
+				}
 				window.scrollTo(0, y);
 				if(Math.abs(window.scrollY - y) < 2) { done(); }
-				window.requestAnimationFrame(hold);
+				if(Date.now() < end || calm < 20) { window.requestAnimationFrame(hold); }
 			})();
 		});
 	}

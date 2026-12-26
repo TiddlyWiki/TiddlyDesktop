@@ -784,6 +784,29 @@ async function rest() {
 	await add(r, "After", "sleep");
 	await saveNow(r);
 	ok("it still saves", await until(() => texts(file).After === "sleep", 4000));
+	// A computer that stands still for a moment, and TiddlyWiki glides to the first tiddler only after that
+	await js(r, "window.scrollTo(0, 0); 1");
+	const held = care.inPage(r, "back", {story: "", y: 900});
+	await js(r, "for(const t = Date.now() + 1200; Date.now() < t;); $tw.pageScroller.scrollIntoView(document.querySelector('.tc-tiddler-frame')); 1");
+	await held;
+	await sleep(1500);
+	ok("a slow computer finds the place, too", await until(async() => { r.win.moveTop(); return Math.abs(await js(r, "window.scrollY") - 900) < 5; }, 1000), await js(r, "window.scrollY"));
+	await until(() => care.sleep(r), 5000);
+	await back("$tw.desktop.ask('open-at', " + JSON.stringify(r.url) + ", 'Note 9').then(() => 1)");
+	const off = () => js(r, "Math.round([...document.querySelectorAll('.tc-tiddler-frame')].find(f => f.dataset.tiddlerTitle === 'Note 9').getBoundingClientRect().top)");
+	// Nothing moves in a window that another one covers, as those of other tests do on Windows
+	const seen = async() => { r.win.moveTop(); return Math.abs(await off()) < 60; };
+	ok("a search result in a sleeping wiki comes into view", await until(seen, 4000) && (await sleep(1200), await until(seen, 1000)), await off());
+	await js(r, "window.scrollTo(0, 900); 1");
+	await until(() => care.sleep(r), 5000);
+	const woken = care.wake(r);
+	await until(() => r.isLive, 10000);
+	r.win.hide();
+	await sleep(1500);
+	r.win.show();
+	await woken;
+	await sleep(1200);
+	ok("one that is covered while it wakes finds its place later", await until(async() => { r.win.moveTop(); return Math.abs(await js(r, "window.scrollY") - 900) < 5; }, 2000), await js(r, "window.scrollY"));
 	await until(() => care.sleep(r), 5000);
 	await close(r);
 	ok("a sleeping wiki can be closed", !recordOf(file));
