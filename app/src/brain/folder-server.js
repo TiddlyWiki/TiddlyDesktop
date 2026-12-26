@@ -3,15 +3,35 @@ Starts, talks to and stops the server process of a folder wiki.
 */
 "use strict";
 const fs = require("fs"), os = require("os"), path = require("path"), http = require("http"), crypto = require("crypto"),
-	{spawn} = require("child_process"), {Readable} = require("stream");
+	{spawn} = require("child_process"), {Readable} = require("stream"), {ask, historyOf} = require("./helper");
 
 const HOP = new Set(["connection", "keep-alive", "transfer-encoding", "host", "origin", "referer", "accept-encoding", "content-length"]);
 const running = new Set();
+const flags = process.allowedNodeEnvironmentFlags, asNode = env => Object.assign({}, process.env, {ELECTRON_RUN_AS_NODE: "1"}, env);
+
+// What V8 has compiled for one version of TiddlyWiki and of Node, see compile-cache.js. Made once, when nobody is waiting.
+let making = false;
+const cacheFile = (data, bootPath) => path.join(data, "cache", "server-" + require(path.join(path.dirname(bootPath), "..", "package.json")).version + "-" + process.versions.v8 + "-" + process.arch);
+function makeCache(data, bootPath) {
+	const file = cacheFile(data, bootPath), folder = path.join(data, "cache", "empty");
+	if(making || fs.existsSync(file)) { return; }
+	making = true;
+	fs.rmSync(path.dirname(file), {recursive: true, force: true});
+	fs.mkdirSync(folder, {recursive: true});
+	fs.writeFileSync(path.join(folder, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
+	const child = spawn(process.execPath, [path.join(__dirname, "compile-cache-maker.js"), bootPath, folder, file], {env: asNode({}), stdio: "ignore", windowsHide: true});
+	child.on("error", () => { /* it works without */ });
+	child.unref();
+}
 
 class FolderServer {
-	// network: {host, port, credentials, readers, writers} to serve the wiki to other computers as well
-	constructor(folder, bootPath, network, onNetworkError) {
-		Object.assign(this, {folder, bootPath, network, onNetworkError, log: ""});
+	/*
+	data: the folder with the user's data, for the versions of the wiki and the compile cache
+	network: {host, port, credentials, readers, writers} to serve the wiki to other computers as well
+	keep: whether to keep versions
+	*/
+	constructor(folder, {bootPath, data, network = null, onNetworkError = () => {}, keep = true}) {
+		Object.assign(this, {folder, bootPath, data, network, onNetworkError, history: keep ? historyOf(data, folder) : null, log: ""});
 	}
 
 	// Resolves once the server accepts requests. Safe to call again: restarts a server that has died.
@@ -31,16 +51,16 @@ class FolderServer {
 		this.socket = process.platform === "win32" ? "\\\\.\\pipe\\td-" + crypto.randomBytes(16).toString("hex") : path.join(this.dir, "s");
 		// A folder wiki can contain server-side code. It may read, but write only to its own folder.
 		// Older Node versions, as in the build for older Macs, know the switch by its first name.
-		const flags = process.allowedNodeEnvironmentFlags,
-			args = [flags.has("--permission") ? "--permission" : "--experimental-permission", "--allow-fs-read=*"].concat(
+		if(this.history) { fs.mkdirSync(this.history, {recursive: true}); }
+		const args = [flags.has("--permission") ? "--permission" : "--experimental-permission", "--allow-fs-read=*"].concat(
 			// Only the "folder/*" form, and no duplicates: Node 20 crashes when one entry contains another
-			[...new Set([this.folder, fs.realpathSync(this.folder), fs.realpathSync(this.dir)])].map(d => "--allow-fs-write=" + path.join(d, "*")),
+			[...new Set([this.folder, fs.realpathSync(this.folder), fs.realpathSync(this.dir)].concat(this.history || []))].map(d => "--allow-fs-write=" + path.join(d, "*")),
 			flags.has("--allow-net") ? ["--allow-net"] : [],
 			[path.join(__dirname, "folder-child.js"), this.bootPath, this.folder],
 			this.network ? Object.entries(this.network).filter(([, v]) => v).map(([k, v]) => k + "=" + v) : []);
 		this.log = "";
 		const child = this.child = spawn(process.execPath, args, {
-			env: Object.assign({}, process.env, {ELECTRON_RUN_AS_NODE: "1", TD_SOCKET: this.socket}),
+			env: asNode({TD_SOCKET: this.socket, TD_HISTORY: this.history || "", TD_CACHE: cacheFile(this.data, this.bootPath)}),
 			stdio: ["ignore", "pipe", "pipe", "ipc"], windowsHide: true
 		});
 		running.add(this);
@@ -53,10 +73,11 @@ class FolderServer {
 			this.ready = null;
 			running.delete(this);
 			fs.rm(this.dir, {recursive: true, force: true}, () => {});
-			resolve(code);
+			// Whoever starts this wiki again waits for this, so nobody else is at its versions
+			(this.history ? ask("thin", {folder: this.history}) : Promise.resolve()).catch(() => {}).then(() => resolve(code));
 		}));
 		return new Promise((resolve, reject) => {
-			child.on("message", m => { if(m.ready) { resolve(); } else if(m.networkError) { this.onNetworkError(m.networkError); } });
+			child.on("message", m => { if(m.ready) { resolve(); setTimeout(() => makeCache(this.data, this.bootPath), 5000).unref(); } else if(m.networkError) { this.onNetworkError(m.networkError); } });
 			child.on("error", reject);
 			this.exited.then(() => reject(new Error(this.log.trim() || "TiddlyWiki stopped while starting")));
 		});

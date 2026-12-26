@@ -1,9 +1,12 @@
 /*
 Runs one folder wiki's own TiddlyWiki server, in its own Node process, on a socket instead of a port.
 TiddlyWiki itself is unmodified. Arguments: path of boot.js, wiki folder, then optionally the settings
-for a second server that other computers can reach. TD_SOCKET names the socket.
+for a second server that other computers can reach. TD_SOCKET names the socket, TD_HISTORY the folder for the versions
+of the wiki, if they are wanted, and TD_CACHE the file with what V8 has compiled before.
 */
 "use strict";
+require("./compile-cache").install(process.env.TD_CACHE);
+const {History} = require("./history"), {toJson} = require("./tiddlers");
 const [boot, folder, ...network] = process.argv.slice(2);
 const $tw = require(boot).TiddlyWiki();
 
@@ -19,6 +22,24 @@ $tw.hooks.addHook("th-server-command-post-start", (server, nodeServer) => {
 });
 
 /*
+The time machine for a folder wiki. A single file is a version each time it is saved. Here every tiddler is saved for
+itself, so a version is the whole wiki as it was when it was opened, now and then while it is being changed, and at the end.
+*/
+const history = process.env.TD_HISTORY ? new History(process.env.TD_HISTORY) : null;
+let timer = null;
+const PASSING = /^\$:\/(?:StoryList|HistoryList|Import$|state\/|temp\/)/;
+function keepVersion() {
+	clearTimeout(timer);
+	timer = null;
+	if(!history || !$tw.wiki) { return; }
+	const all = [];
+	$tw.wiki.each((tiddler, title) => { if(!PASSING.test(title)) { all.push(tiddler.getFieldStrings()); } });
+	try {
+		history.add("<script class=\"tiddlywiki-tiddler-store\" type=\"application/json\">" + toJson(all.sort((a, b) => a.title < b.title ? -1 : 1)) + "</script>");
+	} catch(e) { console.error("This version could not be kept: " + e.message); }
+}
+
+/*
 Leave only once everything is on disk. TiddlyWiki writes tiddler files a moment after it has accepted
 them, so killing the server as its window closes would lose the last edit.
 */
@@ -28,7 +49,10 @@ function stop() {
 	stopping = true;
 	const started = Date.now(), busy = () => $tw.syncer && ($tw.syncer.numTasksInProgress > 0 || $tw.syncer.isDirty());
 	(function check() {
-		if(!busy() || Date.now() - started > 15000) { process.exit(busy() ? 2 : 0); }
+		if(!busy() || Date.now() - started > 15000) {
+			keepVersion();
+			process.exit(busy() ? 2 : 0);
+		}
 		setTimeout(check, 20);
 	})();
 }
@@ -37,4 +61,7 @@ process.on("message", m => { if(m === "stop") { stop(); } });
 process.on("disconnect", stop);
 
 $tw.boot.argv = [folder, "--listen", "port=TD_SOCKET", "host="].concat(network.length ? ["--listen", ...network] : []);
-$tw.boot.boot();
+$tw.boot.boot(() => setTimeout(() => {
+	keepVersion();
+	$tw.wiki.addEventListener("change", () => { if(!timer) { timer = setTimeout(keepVersion, +process.env.TD_HISTORY_PAUSE || 60000); } });
+}, 1500));

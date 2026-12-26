@@ -2,6 +2,96 @@
 "use strict";
 const assert = require("assert"), fs = require("fs"), os = require("os"), path = require("path"), {save, writeWiki, resolveTarget} = require("../src/brain/save"), files = require("../src/brain/files"), {parse} = require("../src/brain/address"), {State} = require("../src/brain/state");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "td-unit-")), file = path.join(dir, "wiki ü.html"), posix = process.platform !== "win32";
+const {Guard} = require("../src/brain/guard"), {History, keep} = require("../src/brain/history"), {read} = require("../src/brain/tiddlers"), {merge} = require("../src/brain/merge");
+const EMPTY = fs.readFileSync(path.join(__dirname, "..", "resources", "empty.html"), "utf8");
+// The same wiki with these texts, in the format of TiddlyWiki 5 or of Classic
+const json = texts => { const w = read(EMPTY), all = new Map(w.tiddlers); for(const [title, text] of Object.entries(texts)) { all.set(title, {title, text}); } return w.build(all); };
+const div = texts => read("<html><div id=\"shadowArea\">\n<div title=\"A\">\n<pre>shadow</pre>\n</div>\n</div>\n<div id=\"storeArea\">\n</div>\n<!--POST-STOREAREA--></html>").build(new Map(Object.entries(texts).map(([title, text]) => [title, {title, text}])));
+const textsOf = file => Object.fromEntries([...read(fs.readFileSync(file, "utf8")).tiddlers].filter(([t]) => !t.startsWith("$:/")).map(([t, f]) => [t, f.text]));
+
+function saveGuard() {
+	for(const [kind, make] of [["tw5", json], ["classic", div]]) {
+		const own = path.join(dir, "guard-" + kind + ".html"), copy = path.join(dir, "open", kind), options = {backups: false}, outside = texts => fs.writeFileSync(own, make(texts));
+		outside({A: "a", B: "b", C: "c </div> & \"x\" \\n"});
+		const g = new Guard(own, kind, copy);
+		assert.equal(g.save(own, make({A: "a1", B: "b", C: "c"}), options), true);
+		assert.ok(!g.stale && !g.taken.length && !fs.existsSync(own + "_backup"), "an ordinary save is an ordinary save");
+		fs.utimesSync(own, new Date(), new Date(Date.now() - 5000));
+		assert.equal(g.changed(), false, "only touched");
+		// Both sides have changed different tiddlers
+		outside({A: "a1", B: "b2 <there> & \"q\"", D: "new there"});
+		assert.equal(g.changed(), true);
+		assert.equal(g.save(own, make({A: "a3", B: "b", C: "c", E: "new here"}), options), true);
+		assert.deepEqual(textsOf(own), {A: "a3", B: "b2 <there> & \"q\"", D: "new there", E: "new here"});
+		assert.deepEqual(g.taken.sort(), ["B", "C", "D"]);
+		assert.equal(fs.readdirSync(own + "_backup").length, 1, "their version is kept");
+		// The page still does not know any of that, and saves again
+		assert.equal(g.save(own, make({A: "a4", B: "b", C: "c", E: "new here"}), options), true);
+		assert.deepEqual(textsOf(own), {A: "a4", B: "b2 <there> & \"q\"", D: "new there", E: "new here"});
+		// The same tiddler on both sides
+		outside({A: "a there", B: "b there", E: "new here"});
+		const before = fs.readFileSync(own);
+		assert.match(g.save(own, make({A: "a here", B: "b here", C: "c", E: "new here"}), options), /2 tiddlers have/);
+		assert.deepEqual(g.conflict.rows.map(r => [r.title, r.mine.text, r.theirs.text]).sort(), [["A", "a here", "a there"], ["B", "b here", "b there"]]);
+		assert.ok(fs.readFileSync(own).equals(before), "nothing is written before the user has decided");
+		g.decide({A: "mine", B: "theirs"});
+		assert.equal(g.save(own, make({A: "a here!", B: "b here", C: "c", E: "new here"}), options), true);
+		assert.deepEqual(textsOf(own), {A: "a here!", B: "b there", E: "new here"});
+		g.loaded();
+		assert.ok(!g.stale);
+		// Something whose tiddlers can not be seen
+		fs.writeFileSync(own, "<pre id=\"encryptedStoreArea\" type=\"text/plain\" style=\"display:none;\">{secret}</pre>");
+		assert.match(g.save(own, make({A: "mine"}), options), /which version to keep/);
+		assert.ok(g.conflict.whole);
+		const beside = g.keepBeside();
+		assert.deepEqual([path.basename(beside), textsOf(beside)], ["guard-" + kind + " 2.html", {A: "mine"}]);
+		g.decide({whole: "mine"});
+		assert.equal(g.save(own, make({A: "mine"}), options), true);
+		assert.deepEqual(textsOf(own), {A: "mine"});
+		g.close();
+		assert.deepEqual(fs.readdirSync(path.join(dir, "open")), []);
+	}
+	// An upgrade by the other side survives a save by this one, and where the reader was is not a conflict
+	const b = json({A: "a", "$:/StoryList": "1"}), t = json({A: "a", "$:/StoryList": "2"}).replace("<body", "<!-- upgraded --><body"), m = json({A: "b", "$:/StoryList": "3"}), both = merge(b, t, m);
+	assert.ok(both.text.includes("<!-- upgraded -->") && read(both.text).tiddlers.get("A").text === "b" && read(both.text).tiddlers.get("$:/StoryList").text === "3");
+}
+
+function timeMachine() {
+	for(const [name, make] of [["json", json], ["div", div]]) {
+		const folder = path.join(dir, "history", name), many = Object.fromEntries(Array.from({length: 300}, (_, i) => ["T" + i, "text " + i + " <b> \"&\\ " + "x".repeat(500)])), texts = [];
+		let h = new History(folder);
+		texts.push(make(many), make(Object.assign({}, many, {T7: "changed", New: "new"})), make(Object.assign({}, many, {T7: "changed again", T8: undefined})));
+		texts.forEach((t, i) => assert.equal(h.add(t, 1000 + i), true));
+		assert.equal(h.add(texts[2]), false, "the same again is not a version");
+		h = new History(folder);
+		texts.forEach((t, i) => assert.equal(h.text(i), t));
+		assert.ok(fs.statSync(path.join(folder, "pieces")).size < texts[0].length, "three versions take less than one");
+		assert.deepEqual(h.list().slice(1).map(v => [v.changed, v.added, v.deleted]), [[["T7"], ["New"], []], [["T7", "T8"], [], ["New"]]]);
+		assert.deepEqual([h.tiddler(0, "T7").text, h.tiddler(1, "T7").text, h.tiddler(2, "New")], [many.T7, "changed", null]);
+		assert.deepEqual(h.of("New").map(v => v.fields && v.fields.text), ["new", null]);
+		// The power goes while a version is being written
+		fs.appendFileSync(path.join(folder, "pieces"), "half a block");
+		fs.appendFileSync(path.join(folder, "index"), "{\"time\":5,\"si");
+		h = new History(folder);
+		assert.equal(h.add(make({A: "after"}), 9), true);
+		h = new History(folder);
+		assert.deepEqual([h.versions.length, h.text(3), h.text(0)], [4, make({A: "after"}), texts[0]]);
+		if(name === "div") {
+			assert.equal(h.add(div({A: "mine"}), 10), true);
+			assert.equal(h.tiddler(4, "A").text, "mine", "not the shadow of the same name");
+		}
+	}
+	// Thinning
+	const HOUR = 3600000, now = 1000 * 24 * HOUR, times = [];
+	for(let t = now - 60 * 24 * HOUR; t <= now; t += HOUR / 4) { times.push(t); }
+	const left = keep(times, now).map(i => times[i]);
+	assert.ok(left.filter(t => now - t < 48 * HOUR).length === 192 && left.length < 1000 && left.includes(times[times.length - 1]));
+	const h = new History(path.join(dir, "history", "thin"));
+	for(let i = 0; i < 30; i++) { h.add(json({A: "v" + i}), now - (60 * 24 - i) * HOUR / 6 * 6 + i); }
+	const thin = h.thin(now, 20);
+	assert.ok(thin.versions.length < 5 && thin.tiddler(thin.versions.length - 1, "A").text === "v29");
+	assert.deepEqual(fs.readdirSync(path.join(dir, "history")).sort(), ["div", "json", "thin"]);
+}
 const reset = () => fs.writeFileSync(file, "old"), left = () => fs.readdirSync(dir).filter(n => n.endsWith(".tdsave"));
 try {
 	reset();
@@ -59,6 +149,8 @@ try {
 	fs.writeFileSync(path.join(dir, "state.json"), "{broken");
 	assert.deepEqual(new State(path.join(dir, "state.json")).data.settings.noBackups, []);
 	assert.ok(files.isMedia("/x/a.PNG") && files.isMedia("/x/a.pdf") && !files.isMedia("/etc/passwd") && !files.isMedia("/x/a.html") && !files.isMedia("/x/.env"));
+	saveGuard();
+	timeMachine();
 	console.log("unit tests passed");
 } finally {
 	fs.rmSync(dir, {recursive: true, force: true});

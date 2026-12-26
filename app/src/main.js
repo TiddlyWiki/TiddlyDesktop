@@ -20,6 +20,8 @@ TiddlyWiki's sync adaptor only switches itself on when the page's protocol does.
 */
 protocol.registerSchemesAsPrivileged([{scheme: "http-wiki", privileges: {standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true}}]);
 
+// --search and --note do the same as the keys. For desktops that give no program a key of its own, such as Hyprland or Sway.
+const switches = argv => ["search", "note"].filter(name => argv.includes("--" + name));
 const early = [];
 let shell = null;
 const open = targets => shell ? shell.openPaths(targets) : early.push(...targets);
@@ -48,7 +50,8 @@ if(!app.requestSingleInstanceLock()) {
 	app.on("open-file", (event, file) => { event.preventDefault(); open([file]); });
 	app.on("second-instance", (event, argv, cwd) => {
 		const targets = targetsIn(argv, cwd);
-		if(targets.length) { open(targets); } else if(shell) { shell.showWikiList(); }
+		const wanted = switches(argv);
+		if(targets.length) { open(targets); } else if(shell && wanted.length) { shell.everywhere[wanted[0]](); } else if(shell) { shell.showWikiList(); }
 	});
 	app.whenReady().then(() => {
 		trace("ready");
@@ -58,6 +61,7 @@ if(!app.requestSingleInstanceLock()) {
 		setImmediate(() => {
 			shell = require("./shell").start({state, trace, createList, list, own: OWN, targets: early.splice(0)});
 			trace("shell");
+			for(const name of switches(process.argv)) { shell.everywhere[name](); }
 		});
 	});
 }

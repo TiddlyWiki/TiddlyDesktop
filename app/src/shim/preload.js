@@ -20,6 +20,24 @@ contextBridge.exposeInMainWorld("tiddlydesktop", {
 	prompt: (message, value) => ipcRenderer.sendSync("wiki-prompt", String(message === undefined ? "" : message), String(value === undefined || value === null ? "" : value))
 });
 
+/*
+Tell the app when there is something to see, so that it can take away the picture that stood in for the wiki.
+Asking now and then costs less than watching every change while TiddlyWiki starts.
+*/
+function whenLive() {
+	const started = Date.now(), timer = setInterval(() => {
+		const there = document.querySelector(".tc-page-container, .tc-password-wrapper") || (kind === "classic" && document.readyState === "complete");
+		if(!there && Date.now() - started < 10000) { return; }
+		clearInterval(timer);
+		// A window that is covered paints nothing, so do not wait for that for ever
+		let told = false;
+		const tell = () => { if(!told) { told = true; ipcRenderer.send("wiki-live"); } };
+		window.requestAnimationFrame(() => window.requestAnimationFrame(tell));
+		setTimeout(tell, 300);
+	}, 25);
+}
+whenLive();
+
 /* global window, document, location */
 function inPage(kind) {
 	const host = window.tiddlydesktop;

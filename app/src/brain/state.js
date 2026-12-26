@@ -5,7 +5,7 @@ of the settings that matter for saving. The wiki list itself lives in the backst
 "use strict";
 const fs = require("fs"), {writeWiki} = require("./save");
 
-const DEFAULTS = {bounds: {}, granted: {}, background: {light: "#f6f6f7", dark: "#151619"}, settings: {backupPath: "", noBackups: [], network: {}}};
+const DEFAULTS = {bounds: {}, granted: {}, background: {light: "#f6f6f7", dark: "#151619"}, settings: {backupPath: "", noBackups: [], network: {}, quicksilver: {}}};
 
 class State {
 	constructor(file) {
@@ -14,6 +14,7 @@ class State {
 		let saved = {};
 		try { saved = JSON.parse(fs.readFileSync(file, "utf8")) || {}; } catch(e) { /* first start, or damaged: the defaults are safe */ }
 		this.data = Object.assign({}, structuredClone(DEFAULTS), saved);
+		this.data.settings = Object.assign(structuredClone(DEFAULTS.settings), this.data.settings);
 		if(typeof this.data.background === "string") { this.data.background = structuredClone(DEFAULTS.background); }
 	}
 	set(section, value) {

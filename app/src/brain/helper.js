@@ -1,0 +1,73 @@
+/*
+Work that takes a moment runs in a thread of its own, so that no window has to wait for it: keeping versions, reading
+them, and searching. The thread goes when nobody has asked for anything in a while, and its memory with it.
+*/
+"use strict";
+const {Worker, isMainThread, parentPort} = require("worker_threads"), fs = require("fs"), path = require("path"), crypto = require("crypto");
+const IDLE = 60000;
+
+// Where the versions of a wiki are kept, below the folder with the user's data
+const historyOf = (data, target) => path.join(data, "history", crypto.createHash("sha256").update(target).digest("hex").slice(0, 16));
+
+if(isMainThread) {
+	let worker = null, counter = 0, timer = null;
+	const waiting = new Map();
+	const finish = (id, error, result) => {
+		const w = waiting.get(id);
+		waiting.delete(id);
+		if(w) { if(error) { w.reject(new Error(error)); } else { w.resolve(result); } }
+		clearTimeout(timer);
+		if(!waiting.size) {
+			// Only pending work keeps the program from ending
+			if(worker) { worker.unref(); }
+			timer = setTimeout(() => { if(worker) { worker.terminate(); worker = null; } }, IDLE);
+			timer.unref();
+		}
+	};
+	const ask = (task, options) => new Promise((resolve, reject) => {
+		if(!worker) {
+			const w = worker = new Worker(__filename), gone = e => {
+				if(worker !== w) { return; }
+				worker = null;
+				for(const id of [...waiting.keys()]) { finish(id, "The helper has stopped: " + (e.message || e)); }
+			};
+			w.on("message", ({id, error, result}) => finish(id, error, result));
+			w.on("error", gone);
+			w.on("exit", gone);
+		}
+		worker.ref();
+		waiting.set(++counter, {resolve, reject});
+		worker.postMessage({id: counter, task, options});
+	});
+	// Resolves when nothing is being worked on any more
+	const settled = async() => { while(waiting.size) { await new Promise(done => setTimeout(done, 20)); } };
+	module.exports = {ask, settled, historyOf};
+} else {
+	const {History} = require("./history"), {search} = require("./search");
+	let open = null; // the history that was used last
+	const history = folder => {
+		// A folder wiki's own process may have added to it
+		let stamp = "";
+		try { stamp = String(fs.statSync(path.join(folder, "index")).size); } catch(e) { /* nothing yet */ }
+		if(!open || open.folder !== folder || open.stamp !== stamp) { open = Object.assign(new History(folder), {stamp}); }
+		return open;
+	};
+	const tasks = {
+		search: ({query, wikis, limit}) => search(query, wikis, limit),
+		// Keep the file as it is now
+		keep({folder, file}) {
+			const h = history(folder), added = h.add(fs.readFileSync(file, "utf8"), Math.round(fs.statSync(file).mtimeMs));
+			if(added) { open = null; h.thin(); }
+			return added;
+		},
+		thin({folder}) { history(folder).thin(); open = null; },
+		list: ({folder}) => history(folder).list(),
+		tiddler: ({folder, n, title}) => history(folder).tiddler(n, title),
+		of: ({folder, title}) => history(folder).of(title),
+		text: ({folder, n}) => history(folder).text(n),
+		forget({folder}) { open = null; fs.rmSync(folder, {recursive: true, force: true}); }
+	};
+	parentPort.on("message", ({id, task, options}) => {
+		try { parentPort.postMessage({id, result: tasks[task](options)}); } catch(e) { parentPort.postMessage({id, error: e.message || String(e)}); }
+	});
+}

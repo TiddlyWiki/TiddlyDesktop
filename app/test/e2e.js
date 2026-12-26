@@ -373,7 +373,7 @@ async function lifecycle() {
 	ok("the backstage boots behind it", await until(() => shell.ready, 8000) && !win("backstage").isVisible());
 	ok("the wiki goes on the list", await until(() => onDisk("title: " + url), 5000));
 	const item = label => shell.tray.menu.items.find(i => i.label === label), HELP = "backstage://$:/TiddlyDesktop/Help", SETTINGS = "backstage://$:/TiddlyDesktop/Settings", up = name => until(() => shell.family.has(name) && win(name).isVisible(), 5000);
-	ok("the tray has its original menu", await until(() => shell.tray, 3000) && shell.tray.menu.items.map(i => i.type === "separator" ? "-" : i.label).join("|") === "TiddlyDesktop v" + app.getVersion() + "|Wiki List|Settings|-|Help|-|Quit");
+	ok("the tray has its menu", await until(() => shell.tray, 3000) && shell.tray.menu.items.map(i => i.type === "separator" ? "-" : i.label).join("|") === "TiddlyDesktop v" + app.getVersion() + "|Wiki List|Search|New Note|Settings|-|Help|-|Quit");
 	item("Settings").click();
 	item("Help").click();
 	ok("Settings and Help open from the tray", await up(SETTINGS) && await up(HELP));
@@ -480,9 +480,256 @@ async function embeds() {
 	server.close();
 }
 
+// What a sync service does: another version of the file, put in place of the one a window has open
+const {read} = require("../src/brain/tiddlers");
+function elsewhere(file, change) {
+	const wiki = read(fs.readFileSync(file, "utf8"));
+	change(wiki.tiddlers);
+	fs.writeFileSync(file + ".sync", wiki.build(wiki.tiddlers));
+	fs.renameSync(file + ".sync", file);
+}
+const set = (tiddlers, title, text) => tiddlers.set(title, Object.assign({}, tiddlers.get(title), {text}));
+const texts = file => Object.fromEntries([...read(fs.readFileSync(file, "utf8")).tiddlers].map(([t, f]) => [t, f.text]));
+const add = (r, title, text) => js(r, r.kind === "classic" ? "store.saveTiddler('" + title + "', '" + title + "', '" + text + "', 'me', new Date(), [], {}); store.setDirty(true); 1" : "$tw.wiki.addTiddler(new $tw.Tiddler({title: '" + title + "', text: '" + text + "', modified: new Date()})); 1");
+const saveNow = r => js(r, r.kind === "classic" ? "config.options.chkSaveBackups = false; window.alert = m => { window.said = (window.said || '') + m; }; saveChanges(); 1" : "$tw.rootWidget.dispatchEvent({type: 'tm-save-wiki'}); 1");
+const textIn = (r, title) => js(r, r.kind === "classic" ? "(store.fetchTiddler('" + title + "') || {}).text" : "$tw.wiki.getTiddlerText('" + title + "')");
+const sees = (name, code, ms = 5000) => until(() => win("backstage://" + name).webContents.executeJavaScript(code), ms);
+
+async function guard() {
+	await until(() => shell.ready);
+	for(const [name, from] of [["TiddlyWiki 5", EMPTY], ["TiddlyWiki 5.1.17", fixture("5.1.17")], ["Classic", path.join(FIX, "classic-2.10.2.html")]]) {
+		const file = path.join(WORK, name + ".html");
+		fs.copyFileSync(from, file);
+		const r = await open(file);
+		await add(r, "A", "a");
+		await add(r, "B", "b");
+		await saveNow(r);
+		ok(name + ": saved", await until(() => texts(file).B === "b", 4000));
+		// Different tiddlers
+		elsewhere(file, t => { set(t, "B", "b there"); t.set("C", {title: "C", text: "c there"}); });
+		await add(r, "A", "a here");
+		answers.box = 1; // later
+		const said = asked.length;
+		await saveNow(r);
+		ok(name + ": changes from both sides are in the file", await until(() => { const t = texts(file); return t.A === "a here" && t.B === "b there" && t.C === "c there"; }, 5000), JSON.stringify(texts(file)).slice(-300));
+		ok(name + ": and the user learns about it", await until(() => asked.length > said, 3000) && /outside this window/.test(asked[asked.length - 1][1]), JSON.stringify(asked.slice(said)));
+		// The page does not know that yet, and saves again
+		await add(r, "D", "d here");
+		answers.box = 0; // load it again
+		await sleep(100);
+		await saveNow(r);
+		ok(name + ": a page that has not been loaded again does no harm", await until(() => { const t = texts(file); return t.D === "d here" && t.B === "b there" && t.C === "c there"; }, 5000));
+		ok(name + ": loaded again, it shows both", await until(async() => await textIn(r, "C") === "c there" && await textIn(r, "D") === "d here", 8000));
+		await until(() => r.isLive);
+		// The same tiddler
+		elsewhere(file, t => { set(t, "A", "a changed there"); set(t, "D", "d changed there"); });
+		const there = fs.readFileSync(file, "utf8");
+		await add(r, "A", "a changed here");
+		await add(r, "D", "d changed here");
+		await saveNow(r);
+		const MERGE = "$:/Quicksilver/Merge";
+		ok(name + ": the user is asked", await until(() => win("backstage://" + MERGE).isVisible(), 5000) && await sees(MERGE, "document.querySelectorAll('.td-conflict').length === 2"));
+		ok(name + ": and nothing is written before", fs.readFileSync(file, "utf8") === there);
+		await sees(MERGE, "{const c = [...document.querySelectorAll('.td-conflict')], pick = (t, side) => c.find(x => x.querySelector('h2').textContent === t).querySelectorAll('input')[side].click(); pick('A', 0); setTimeout(() => pick('D', 1), 100); 1}");
+		await sees(MERGE, "document.querySelectorAll('.td-side.td-selected').length === 2 && [...document.querySelectorAll('.td-conflict')].every(c => c.querySelector('.td-selected') === c.querySelectorAll('.td-side')[c.querySelector('h2').textContent === 'A' ? 0 : 1])");
+		await sees(MERGE, "document.querySelector('.td-primary').click() || 1");
+		ok(name + ": the choice is what is saved", await until(() => { const t = texts(file); return t.A === "a changed here" && t.D === "d changed there" && t.B === "b there"; }, 6000), JSON.stringify(texts(file)).slice(0, 300));
+		ok(name + ": and what the page shows", await until(async() => await textIn(r, "D") === "d changed there", 8000));
+		await until(() => r.isLive);
+		// Coming back to a window whose file has changed
+		elsewhere(file, t => { set(t, "B", "b once more"); });
+		r.win.emit("focus");
+		ok(name + ": a look at the file when the window is used again", await until(async() => await textIn(r, "B") === "b once more", 8000));
+		win("backstage://" + MERGE).close();
+		await close(r);
+	}
+}
+
+async function history() {
+	await until(() => shell.ready);
+	const file = path.join(WORK, "Diary ü.html"), url = "wikifile://" + file, HISTORY = "$:/Quicksilver/History", dir = path.join(WORK, "Folder"), ask = (...args) => back("$tw.desktop.ask(" + args.map(a => JSON.stringify(a)).join(",") + ")");
+	fs.copyFileSync(EMPTY, file);
+	let r = await open(file);
+	for(const text of ["one", "two", "three"]) {
+		await add(r, "Day", text);
+		await saveNow(r);
+		await until(() => texts(file).Day === text);
+		await until(async() => (await ask("history-list", url)).length === ["", "one", "two", "three"].indexOf(text) + 1);
+	}
+	const list = await ask("history-list", url);
+	ok("every save is a version, and so is the wiki as it was opened", list.length === 4 && list[1].added.includes("Day") && list[3].changed.includes("Day"), JSON.stringify(list));
+	await page("[...document.querySelectorAll('.td-wikilist-item')].find(r => r.textContent.includes('Diary')).querySelector('.td-wikilist-button-history').click(); 1");
+	ok("the history window", await until(() => win("backstage://" + HISTORY).isVisible(), 4000) && await sees(HISTORY, "document.querySelectorAll('.td-version').length === 4"));
+	await sees(HISTORY, "document.querySelectorAll('.td-version')[1].click() || 1");
+	await sees(HISTORY, "document.querySelector('.td-history-titles .td-menu-item').click() || 1");
+	ok("shows what a tiddler was before, against now", await sees(HISTORY, "!!document.querySelector('.td-history-tiddler .tc-diff-delete') && !!document.querySelector('.td-history-tiddler .tc-diff-insert') && document.querySelectorAll('.td-state').length === 3"));
+	await sees(HISTORY, "document.querySelector('.td-history-tiddler .td-primary').click() || 1");
+	ok("restores one tiddler into the open wiki", await until(async() => await textIn(r, "Day") === "one", 5000));
+	ok("which saves it", await until(() => texts(file).Day === "one", 5000));
+	await until(async() => (await ask("history-list", url)).length === 5);
+	await ask("history-back", url, 2);
+	ok("goes back to a version as a whole", await until(async() => await textIn(r, "Day") === "two", 8000) && texts(file).Day === "two");
+	ok("without losing the one before", (await ask("history-of", url, "Day")).map(s => s.fields.text).join() === "one,two,three,one,two", JSON.stringify((await ask("history-of", url, "Day")).map(s => s.fields.text)));
+	const copy = path.join(WORK, "earlier.html");
+	dialog.showSaveDialog = async() => ({filePath: copy});
+	await ask("history-save", url, 3, "x.html");
+	ok("saves a version as a file", texts(copy).Day === "three");
+	await close(r);
+	// A folder wiki, which has no file to keep
+	fs.mkdirSync(dir);
+	fs.writeFileSync(path.join(dir, "tiddlywiki.info"), '{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}');
+	const folderUrl = "wikifolder://" + dir;
+	r = await open(dir);
+	await add(r, "Leaf", "green");
+	await sleep(300);
+	await close(r);
+	r = await open(dir);
+	await add(r, "Leaf", "brown");
+	await sleep(300);
+	await close(r);
+	const states = await ask("history-of", folderUrl, "Leaf");
+	ok("folder wikis have versions, too", states.map(s => s.fields.text).join() === "green,brown", JSON.stringify(states));
+	await ask("put", folderUrl, [states[0].fields], true);
+	ok("and get a tiddler back", await until(() => fs.readdirSync(path.join(dir, "tiddlers")).some(f => /green/.test(fs.readFileSync(path.join(dir, "tiddlers", f), "utf8"))), 6000));
+	await close(recordOf(dir));
+	ok("the compiled code is kept for the next start", await until(() => fs.readdirSync(path.join(DATA, "cache")).some(f => /^server-[^.]*\.\d+\.\d+.*\d$/.test(f) || /^server-/.test(f)), 9000));
+}
+
+async function find() {
+	await until(() => shell.ready);
+	const one = path.join(WORK, "Garden.html"), old = path.join(WORK, "Classic.html"), dir = path.join(WORK, "Folder");
+	fs.copyFileSync(EMPTY, one);
+	elsewhere(one, t => { t.set("Tomatoes ü", {title: "Tomatoes ü", text: "Sown in <b>February</b>, with a zebra on the label"}); t.set("$:/hidden", {title: "$:/hidden", text: "zebra"}); });
+	fs.copyFileSync(path.join(FIX, "classic-2.6.5.html"), old);
+	elsewhere(old, t => { t.set("Stripes", {title: "Stripes", text: "A zebra & its stripes"}); });
+	fs.mkdirSync(path.join(dir, "tiddlers"), {recursive: true});
+	fs.writeFileSync(path.join(dir, "tiddlywiki.info"), '{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}');
+	fs.writeFileSync(path.join(dir, "tiddlers", "zoo.tid"), "title: Zoo\ntags: animals\n\nOpen on Sundays: zebra, lion.");
+	for(const [kind, p] of [["wikifile", one], ["wikifile", old], ["wikifolder", dir]]) { await back("$tw.wiki.addTiddler({title: " + JSON.stringify(kind + "://" + p) + ", tags: ['wikilist', '" + kind + "'], text: ''}); 1"); }
+	const type = text => page("{const i = document.querySelector('.td-search input'); i.value = " + JSON.stringify(text) + "; i.dispatchEvent(new Event('input')); 1}"), hits = () => page("[...document.querySelectorAll('.td-found-title')].map(e => e.textContent).sort().join()");
+	await type("zebra");
+	ok("finds tiddlers in files, Classic and folders", await until(async() => await hits() === "Stripes,Tomatoes ü,Zoo", 6000), await hits());
+	ok("shows them as text", await page("[...document.querySelectorAll('.td-found-text')].some(e => e.textContent.includes('<b>February</b>')) && !document.querySelector('.td-found-text b')"));
+	await type("zebra lion");
+	ok("every word counts", await until(async() => await hits() === "Zoo", 3000), await hits());
+	await type("zebra");
+	await until(async() => (await hits()).includes("Tomatoes"));
+	await page("[...document.querySelectorAll('.td-found')].find(b => b.textContent.includes('Tomatoes')).click(); 1");
+	const r = await until(() => recordOf(one), 5000);
+	ok("a click opens the wiki at the tiddler", !!r && await until(() => js(r, "$tw.wiki.getTiddlerList('$:/StoryList').includes('Tomatoes ü')"), 8000));
+	await page("[...document.querySelectorAll('.td-found')].find(b => b.textContent.includes('Stripes')).click(); 1");
+	const c = await until(() => recordOf(old), 5000);
+	ok("in Classic as well", !!c && await until(() => js(c, "!!document.getElementById('tiddlerStripes')"), 8000));
+	await type("[tag[x]]");
+	ok("a filter is for the list alone", await until(async() => await page("!document.querySelector('.td-found') && !document.body.textContent.includes('In your wikis')"), 3000));
+	await type("");
+
+	// Notes
+	const keys = electron.globalShortcut;
+	ok("the keys are registered", await until(() => keys.isRegistered("CommandOrControl+Shift+Space") && keys.isRegistered("CommandOrControl+Alt+Space"), 4000));
+	const NOTE = "$:/Quicksilver/Note";
+	app.emit("second-instance", {}, [process.execPath, "--note"], WORK);
+	ok("--note opens an empty note", await until(() => shell.family.has("backstage://" + NOTE) && win("backstage://" + NOTE).isVisible(), 4000));
+	await sees(NOTE, "{const t = document.querySelector('textarea'); t.value = 'Remember\\nthe <i>milk</i>'; t.dispatchEvent(new Event('input')); 1}");
+	await sees(NOTE, "document.querySelector('.td-primary').click() || 1");
+	ok("keeping it closes the window", await until(() => !win("backstage://" + NOTE).isVisible(), 3000));
+	ok("it is in the inbox, and on the disk", await until(() => page("(e => !!e && e.textContent.includes('the <i>milk</i>'))(document.querySelector('.td-note-text'))"), 3000) && await until(() => onDisk("the <i>milk</i>"), 5000));
+	await page("document.querySelector('.td-note-tools .td-button').click(); 1");
+	ok("it can go into any wiki", await until(() => page("document.querySelectorAll('.td-note .td-menu-item').length === 3"), 3000));
+	await page("[...document.querySelectorAll('.td-note .td-menu-item')].find(b => /Classic/.test(b.textContent) || /Classic.html/.test(b.textContent)) ? 1 : 0");
+	await js(r, "$tw.wiki.addTiddler({title: '$:/config/AutoSave', text: 'no'}); 1");
+	await back("$tw.rootWidget.dispatchEvent({type: 'quicksilver-note-put', param: $tw.wiki.getTiddlersWithTag('$:/Quicksilver/Inbox')[0], paramObject: {wiki: " + JSON.stringify("wikifile://" + one) + "}}); 1");
+	ok("where it is a tiddler", await until(async() => await textIn(r, "Remember") === "Remember\nthe <i>milk</i>", 4000));
+	ok("it stays until that wiki is saved", await until(() => page("(e => !!e && e.textContent.includes('is saved'))(document.querySelector('.td-note-tools'))"), 3000));
+	await saveNow(r);
+	ok("and goes then", await until(() => page("!document.querySelector('.td-note')"), 5000) && texts(one).Remember.includes("milk"));
+	app.emit("second-instance", {}, [process.execPath, "--search"], WORK);
+	ok("--search goes to the search field", await until(() => page("document.activeElement === document.querySelector('.td-search input')"), 3000));
+}
+
+async function rest() {
+	await until(() => shell.ready);
+	const file = path.join(WORK, "Big.html"), secret = path.join(WORK, "Secret.html"), dir = path.join(WORK, "Folder"), picture = r => path.join(DATA, "pictures", r.id + ".jpg"), {care} = shell, HAS = !!electron.ImageView;
+	fs.copyFileSync(EMPTY, file);
+	elsewhere(file, t => {
+		for(let i = 0; i < 400; i++) { t.set("Note " + i, {title: "Note " + i, text: "word ".repeat(2000)}); }
+		t.set("$:/DefaultTiddlers", {title: "$:/DefaultTiddlers", text: "[[Note 1]] [[Note 2]]"});
+	});
+	if(!HAS) { return ok("this Electron has no pictures, so wikis stay awake", !await care.sleep(await open(file))); }
+	let r = await open(file);
+	ok("a picture is taken once the wiki has started", await until(() => fs.existsSync(picture(r)), 6000));
+	await close(r);
+	shell.openPaths([file]);
+	r = recordOf(file);
+	ok("the next start shows it at once", !!r.cover && r.win.isVisible() && !r.isLive);
+	ok("and takes it away when the wiki is there", await until(() => r.isLive && !r.cover, 10000));
+	// Sleep
+	await js(r, "$tw.wiki.addTiddler({title: '$:/StoryList', list: ['Note 5', 'Note 7', 'Note 9']}); 1");
+	await until(() => js(r, "document.querySelectorAll('.tc-tiddler-frame').length === 3"));
+	await js(r, "window.scrollTo(0, 900); 1");
+	await sleep(500);
+	const y = await js(r, "window.scrollY"), pid = r.win.webContents.getOSProcessId(), memory = () => app.getAppMetrics().filter(m => m.pid === pid).reduce((s, m) => s + m.memory.workingSetSize, 0) / 1024;
+	const before = memory();
+	await add(r, "unsaved", "x");
+	ok("a wiki with unsaved changes stays awake", !await care.sleep(r) && r.isLive);
+	await saveNow(r);
+	await until(() => r.saves > 0);
+	await js(r, "$tw.wiki.addTiddler({title: \"Draft of 'Note 5'\", 'draft.of': 'Note 5', 'draft.title': 'Note 5', text: 'x'}); $tw.wiki.addTiddler({title: '$:/StoryList', list: [\"Draft of 'Note 5'\", 'Note 7', 'Note 9']}); 1");
+	await saveNow(r);
+	await until(() => js(r, "!document.body.classList.contains('tc-dirty') && !!document.querySelector('.tc-tiddler-edit-frame')"));
+	ok("so does one with an open editor", !await care.sleep(r) && r.isLive);
+	await js(r, "$tw.wiki.deleteTiddler(\"Draft of 'Note 5'\"); $tw.wiki.addTiddler({title: '$:/StoryList', list: ['Note 5', 'Note 7', 'Note 9']}); window.scrollTo(0, 900); 1");
+	await saveNow(r);
+	await until(() => js(r, "!document.body.classList.contains('tc-dirty') && document.querySelectorAll('.tc-tiddler-frame').length === 3 && !document.querySelector('.tc-tiddler-edit-frame')"));
+	await sleep(400);
+	await js(r, "window.scrollTo(0, 900); 1");
+	const title = r.win.getTitle();
+	ok("an unused wiki goes to sleep", await care.sleep(r) && !!r.cover);
+	ok("and gives its memory back", await until(() => memory() === 0, 4000), before + " MB, then " + memory());
+	console.log("NOTE " + Math.round(before) + " MB freed");
+	ok("its window looks the same", r.win.getTitle() === title && !r.win.isDestroyed());
+	const slept = Date.now();
+	r.win.emit("focus");
+	ok("it wakes when it is used", await until(() => !r.asleep && r.isLive && !r.cover, 10000));
+	console.log("NOTE awake after " + (Date.now() - slept) + " ms");
+	ok("with the same tiddlers at the same place", await until(async() => await js(r, "$tw.wiki.getTiddlerList('$:/StoryList').join()") === "Note 5,Note 7,Note 9" && Math.abs(await js(r, "window.scrollY") - y) < 5, 3000) && (await sleep(1500), Math.abs(await js(r, "window.scrollY") - y) < 5), await js(r, "$tw.wiki.getTiddlerList('$:/StoryList').join() + ' ' + window.scrollY") + " was " + y);
+	ok("and nothing to save", !await js(r, "document.body.classList.contains('tc-dirty')"));
+	await add(r, "After", "sleep");
+	await saveNow(r);
+	ok("it still saves", await until(() => texts(file).After === "sleep", 4000));
+	await care.sleep(r);
+	await close(r);
+	ok("a sleeping wiki can be closed", !recordOf(file));
+	// A folder wiki lets go of its server, too
+	fs.mkdirSync(dir);
+	fs.writeFileSync(path.join(dir, "tiddlywiki.info"), '{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}');
+	r = await open(dir);
+	await add(r, "Leaf", "green");
+	ok("a folder wiki sleeps", await until(() => care.sleep(r), 5000) && r.server.child.exitCode === 0);
+	await care.live(r);
+	ok("and wakes", await textIn(r, "Leaf") === "green");
+	await close(r);
+	// What a password protects must not be seen in a picture
+	fs.copyFileSync(EMPTY, secret);
+	r = await open(secret);
+	await until(() => fs.existsSync(picture(r)), 6000);
+	await js(r, "$tw.crypto.setPassword('x'); $tw.wiki.addTiddler({title: 'Hidden', text: 'x'}); 1");
+	await saveNow(r);
+	await until(() => /encryptedStoreArea/.test(fs.readFileSync(secret, "utf8")) && r.saves > 0);
+	ok("an encrypted wiki does not sleep", !await care.sleep(r));
+	await close(r);
+	shell.openPaths([secret]);
+	r = recordOf(secret);
+	ok("and its picture has gone", !r.cover && !fs.existsSync(picture(r)));
+	await until(() => js(r, "!!document.querySelector('.tc-password-wrapper')"), 6000);
+	await sleep(2000);
+	ok("for good", !fs.existsSync(picture(r)));
+	r.win.destroy();
+}
+
 const fixture = v => path.join(FIX, "tw5-" + v + ".html");
 const GROUPS = {
-	wikilist, lifecycle, attachments, folder, windows, embeds,
+	wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

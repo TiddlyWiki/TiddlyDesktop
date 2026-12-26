@@ -2,7 +2,7 @@
 Telling wikis apart, and serving a wiki's own folder to it.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {Readable} = require("stream");
+const fs = require("fs"), path = require("path"), {Readable} = require("stream"), {isEncrypted} = require("./tiddlers");
 
 const MIME = {html: "text/html", htm: "text/html", js: "text/javascript", mjs: "text/javascript", css: "text/css", json: "application/json",
 	txt: "text/plain", tid: "text/plain", md: "text/markdown", xml: "text/xml", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg",
@@ -12,7 +12,7 @@ const MIME = {html: "text/html", htm: "text/html", js: "text/javascript", mjs: "
 const TEXT = /^text\/|json|svg/;
 
 /*
-What is this? Returns {kind, twice}, or null when it is not something we can open. kind is "tw5", "classic" or "folder".
+What is this? Returns {kind, twice, encrypted}, or null when it is not something we can open. kind is "tw5", "classic" or "folder".
 
 Every Classic from 2.0 to 2.10 has a shadowArea element and TW5 never writes one. The obvious markers
 mislead: TW5 also writes a storeArea and even poses as Classic through window.version.
@@ -26,7 +26,7 @@ function inspect(target) {
 	if(stat.isDirectory()) { return fs.existsSync(path.join(target, "tiddlywiki.info")) ? {kind: "folder", twice: false} : null; }
 	if(!/\.(?:html?|hta)$/i.test(target)) { return null; }
 	const text = fs.readFileSync(target, "latin1");
-	return /\bid=["']?shadowArea\b/.test(text) ? {kind: "classic", twice: false} : {kind: "tw5", twice: !text.includes("customSaver")};
+	return /\bid=["']?shadowArea\b/.test(text) ? {kind: "classic", twice: false} : {kind: "tw5", twice: !text.includes("customSaver"), encrypted: isEncrypted(text)};
 }
 
 // Something a wiki would want to show from elsewhere: pictures, sound, video, PDF. Never documents or settings.

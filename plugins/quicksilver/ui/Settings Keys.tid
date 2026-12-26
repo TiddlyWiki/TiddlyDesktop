@@ -1,0 +1,18 @@
+title: $:/TiddlyDesktop/Settings/Keys
+caption: Search and notes
+tags: $:/TiddlyDesktop/Settings
+
+\define key(name,label)
+<div class="td-setting">
+<label><span>$label$</span> <$edit-text tiddler="$:/config/Quicksilver/$name$" tag="input" default=""/></label>
+<span class="tc-muted"><$list filter="[{$:/temp/Quicksilver/hotkey/$name$}match[taken]]" variable="ignore">Another program has this key already, or this desktop does not give keys to programs.</$list><$list filter="[{$:/temp/Quicksilver/hotkey/$name$}match[unknown]]" variable="ignore">This is not a key.</$list></span>
+</div>
+\end
+These keys work in every program while ~TiddlyDesktop runs. Search looks through the tiddlers of all wikis in the list, open or not. A new note goes to the inbox of the wiki list.
+
+<<key SearchKey "Search">>
+<<key NoteKey "New note">>
+
+<$checkbox tiddler="$:/config/Quicksilver/Background" field="text" checked="yes" unchecked="no" default="no"> Keep ~TiddlyDesktop running in the tray when its last window is closed</$checkbox>
+
+Some Linux desktops, such as Hyprland and Sway, leave all keys to their own settings. There, bind them to `tiddlydesktop --search` and `tiddlydesktop --note`.

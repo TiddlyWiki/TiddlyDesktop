@@ -1,0 +1,18 @@
+title: $:/Quicksilver/ui/found
+
+\whitespace trim
+<$list filter="[[$:/temp/Quicksilver/found]is[tiddler]]" variable="ignore">
+<div class="td-section">
+<h2 class="td-section-title">In your wikis <span class="tc-muted"><$text text={{$:/temp/Quicksilver/found}}/></span></h2>
+<div class="td-card">
+<$list filter="[prefix[$:/temp/Quicksilver/found/]sort[title]]">
+<$button class="tc-btn-invisible td-found">
+<$action-sendmessage $message="quicksilver-open-found" wiki={{!!wiki}} tiddler={{!!tiddler}}/>
+<span class="td-found-title"><$text text={{!!tiddler}}/></span>
+<span class="td-found-wiki"><$text text={{!!wiki-title}}/></span>
+<span class="td-found-text"><$text text={{!!before}}/><mark><$text text={{!!match}}/></mark><$text text={{!!after}}/></span>
+</$button>
+</$list>
+</div>
+</div>
+</$list>

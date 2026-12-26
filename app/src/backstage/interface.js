@@ -10,6 +10,12 @@ const CONFIG = "$:/TiddlyDesktop/Config/";
 // Call this between loading TiddlyWiki and booting it. data: the folder with the user's data.
 module.exports = function({$tw, data, isFolder}) {
 	const send = (action, ...args) => ipcRenderer.send("desktop", action, ...args);
+	// The same, with an answer. A problem comes back as an error with a message for the user.
+	const ask = async(name, ...args) => {
+		const answer = await ipcRenderer.invoke("desktop-ask", name, ...args);
+		if(answer.error) { throw new Error(answer.error); }
+		return answer.result;
+	};
 	setup({$tw, data, send});
 
 	// ---- The interface the TiddlyDesktop plugin talks to ----
@@ -38,7 +44,9 @@ module.exports = function({$tw, data, isFolder}) {
 		cloneToPath(source, dest) { send("clone", source, dest); }
 	};
 	$tw.desktop = {
-		windowList,
+		windowList, send, ask,
+		// What the main process tells the plugins: $tw.desktop.on(name, function)
+		on(name, listener) { events[name] = listener; },
 		backstageWindow: {show: () => send("show", "backstage")},
 		gui: {
 			App: {dataPath: data},
@@ -77,12 +85,13 @@ module.exports = function({$tw, data, isFolder}) {
 			})();
 		}
 	};
-	ipcRenderer.on("desktop", (event, name, value) => events[name](value));
+	ipcRenderer.on("desktop", (event, name, value) => { if(events[name]) { events[name](value); } });
 
 	// The main process saves wikis and starts folder servers, so it keeps a copy of the settings for that
-	const SETTING = /^\$:\/TiddlyDesktop\/(?:BackupPath$|Config\/(?:disable-backups|host|port|credentials|readers|writers)\/)/;
+	const SETTING = /^\$:\/(?:TiddlyDesktop\/(?:BackupPath$|Config\/(?:disable-backups|host|port|credentials|readers|writers)\/)|config\/Quicksilver\/)/;
 	function sendSettings() {
-		const settings = {backupPath: $tw.wiki.getTiddlerText("$:/TiddlyDesktop/BackupPath", ""), noBackups: [], network: {}};
+		const settings = {backupPath: $tw.wiki.getTiddlerText("$:/TiddlyDesktop/BackupPath", ""), noBackups: [], network: {}, quicksilver: {}};
+		for(const name of ["Pictures", "Sleep", "Background", "SearchKey", "NoteKey"]) { settings.quicksilver[name] = $tw.wiki.getTiddlerText("$:/config/Quicksilver/" + name, ""); }
 		$tw.wiki.each((tiddler, title) => {
 			if(title.startsWith(CONFIG + "disable-backups/") && tiddler.fields.text === "yes") { settings.noBackups.push(title.slice(CONFIG.length + 16)); }
 			if(title.startsWith(CONFIG + "host/")) {

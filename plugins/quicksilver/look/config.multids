@@ -1,3 +1,8 @@
 title: $:/config/Quicksilver/
 
 Look: automatic
+Pictures: yes
+Sleep: 30
+Background: no
+SearchKey: CommandOrControl+Shift+Space
+NoteKey: CommandOrControl+Alt+Space
