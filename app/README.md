@@ -16,7 +16,7 @@ Inside it, `user-config-tiddlywiki` is the backstage wiki with the wiki list and
 ever. To take over the list of an installed TiddlyDesktop, copy its folder of that name there while the app is closed.
 Backups go where the setting *Backups* says, by default `<wiki>.html_backup` beside the wiki.
 
-`tiddlydesktop --search` and `tiddlydesktop --note` bring up the search and an empty note of the running program, for
+`tiddlydesktop-quicksilver --search` and `tiddlydesktop-quicksilver --note` bring up the search and an empty note of the running program, for
 desktops where programs can not have keys of their own (Hyprland, Sway).
 
 `npm test <group>…` runs only some of the tests, and `TD_ELECTRON=<path>` runs them with another Electron, such as the

@@ -17,7 +17,7 @@ These keys work in every program while ~TiddlyDesktop runs. Search looks through
 
 <$checkbox tiddler="$:/config/Quicksilver/Background" field="text" checked="yes" unchecked="no" default="no"> Keep ~TiddlyDesktop running in the tray when its last window is closed</$checkbox>
 
-Some Linux desktops, such as Hyprland and Sway, leave all keys to their own settings. There, bind them to `tiddlydesktop --search` and `tiddlydesktop --note`.
+Some Linux desktops, such as Hyprland and Sway, leave all keys to their own settings. There, bind them to `tiddlydesktop-quicksilver --search` and `tiddlydesktop-quicksilver --note`.
 
 """>
 
