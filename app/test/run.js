@@ -25,7 +25,8 @@ async function group(name, electron, fixtures, index) {
 		const timer = setTimeout(() => { text += "\nFAIL " + name + " timed out"; try { process.kill(linux ? -child.pid : child.pid); } catch(e) { /* gone */ } }, 55000 * (+process.env.TD_PATIENCE || 1));
 		child.on("close", () => { clearTimeout(timer); resolve(text); });
 	});
-	fs.rmSync(work, {recursive: true, force: true});
+	// Chromium's other processes may still be writing. What they leave behind is no reason to lose the results.
+	try { fs.rmSync(work, {recursive: true, force: true, maxRetries: 10, retryDelay: 200}); } catch(e) { console.error("Left behind: " + work + " (" + e.code + ")"); }
 	const lines = out.split("\n").filter(l => /^(PASS|FAIL|NOTE)/.test(l)), done = /^DONE/m.test(out);
 	if(!done) { lines.push("FAIL " + name + " did not finish", ...out.split("\n").filter(l => !/dbus|gpu|vaapi|^PASS/i.test(l)).slice(-12)); }
 	return lines;

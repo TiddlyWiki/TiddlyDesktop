@@ -65,10 +65,13 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
+        env: {TD_PATIENCE: 3}
         with:
           api-level: 35
           arch: x86_64
           target: google_apis
+          cores: 4
+          ram-size: 4096M
           script: |
             adb install -g android/app/build/outputs/apk/debug/app-x86_64-debug.apk
             node android/test/run.js emulator-5554 list old current classic folder attachments look guard history find picture

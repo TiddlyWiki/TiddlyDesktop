@@ -6,8 +6,9 @@ Chrome's debugging protocol for what is inside the pages (debug builds only).
 const {execFileSync, execFile} = require("child_process"), path = require("path"), os = require("os");
 const APP = "com.tiddlywiki.tiddlydesktop.quicksilver", ADB = path.join(process.env.ANDROID_HOME || path.join(os.homedir(), "Android", "Sdk"), "platform-tools", "adb"), sleep = ms => new Promise(r => setTimeout(r, ms));
 
+// TD_PATIENCE=<number> waits so many times longer, for slow machines
 async function until(test, ms = 8000) {
-	const end = Date.now() + ms;
+	const end = Date.now() + ms * (+process.env.TD_PATIENCE || 1);
 	for(;;) {
 		let r = false;
 		try { r = await test(); } catch(e) { /* not there yet */ }
@@ -18,10 +19,21 @@ async function until(test, ms = 8000) {
 
 class Phone {
 	constructor(serial) { this.serial = serial; this.port = null; }
-	adb(...args) { return execFileSync(ADB, ["-s", this.serial, ...args], {encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "pipe"]}); }
+	// An emulator under load loses its connection now and then. What did not reach it is sent again once it is back.
+	run(args, options) {
+		for(let i = 0; ; i++) {
+			try { return execFileSync(ADB, ["-s", this.serial, ...args], Object.assign({maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "pipe"]}, options)); } catch(e) {
+				if(i === 3 || !/device offline|device '[^']*' not found/.test(e.stderr)) { throw e; }
+				console.log("  NOTE " + String(e.stderr).trim());
+				this.pid = null; // the way to its pages has to be opened anew
+				execFileSync(ADB, ["-s", this.serial, "wait-for-device"], {timeout: 90000});
+			}
+		}
+	}
+	adb(...args) { return this.run(args, {encoding: "utf8"}); }
 	sh(command) { return this.adb("shell", command).replace(/\r/g, ""); }
 	static q(text) { return "'" + text.replace(/'/g, "'\\''") + "'"; }
-	read(file) { return execFileSync(ADB, ["-s", this.serial, "exec-out", "cat " + Phone.q(file)], {maxBuffer: 1 << 28}).toString("utf8"); }
+	read(file) { return this.run(["exec-out", "cat " + Phone.q(file)]).toString("utf8"); }
 	exists(file) { return this.sh("[ -e " + Phone.q(file) + " ] && echo yes || echo no").trim() === "yes"; }
 	push(from, to) { this.sh("mkdir -p " + Phone.q(path.posix.dirname(to))); this.adb("push", from, to); }
 	// Private files of the app, as a debug build allows
