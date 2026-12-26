@@ -378,6 +378,7 @@ function drain() {
 const actions = {
 	ready() {
 		ready = true;
+		trace("backstage");
 		for(const [event, value] of queue.splice(0)) { tell(event, value); }
 	},
 	drained: () => drained(),

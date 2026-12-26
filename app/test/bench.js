@@ -1,6 +1,6 @@
 /*
 npm run bench: how long from launch until the window, the ghost and the live TiddlyWiki? Medians of 7, and the first start.
-TD_APP=<packaged program> measures that instead of the source. On Linux it uses a virtual display.
+TD_APP=<packaged program> measures that instead of the source, TD_SWITCHES=<switches> starts it with these. On Linux it uses a virtual display.
 */
 "use strict";
 const {spawn} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
@@ -26,7 +26,7 @@ const median = list => { const known = list.filter(n => n !== undefined).sort((a
 
 (async() => {
 	let display = null;
-	const command = (process.env.TD_APP ? [process.env.TD_APP] : [process.env.TD_ELECTRON || require("electron"), path.join(__dirname, "..")]).concat("--user-data-dir=" + data);
+	const command = (process.env.TD_APP ? [process.env.TD_APP] : [process.env.TD_ELECTRON || require("electron"), path.join(__dirname, "..")]).concat("--user-data-dir=" + data, (process.env.TD_SWITCHES || "").split(" ").filter(Boolean));
 	if(linux) {
 		const number = ":" + (5000 + process.pid % 1000);
 		display = spawn("Xvfb", [number, "-screen", "0", "1280x900x24"], {stdio: "ignore"});
@@ -35,7 +35,7 @@ const median = list => { const known = list.filter(n => n !== undefined).sort((a
 		command.push("--ozone-platform=x11");
 		await new Promise(r => setTimeout(r, 500));
 	}
-	for(const [title, last, extra] of [["Start with the wiki list", "TiddlyWiki live", []], ["Start with a wiki", "wiki window", [wiki]]]) {
+	for(const [title, last, extra] of [["Start with the wiki list", "TiddlyWiki live", []], ["Start with a wiki", "backstage", [wiki]]]) {
 		const first = await launch(command, last, extra, 60000); // has no ghost and cold caches
 		const runs = [];
 		for(let i = 0; i < RUNS; i++) { runs.push(await launch(command, last, extra)); }
