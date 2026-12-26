@@ -453,9 +453,36 @@ async function attachments() {
 	await close(r);
 }
 
+// Video sites play only for a page that says who it is. Pages at file:// and on our own scheme can not, so the app does.
+async function embeds() {
+	const seen = [], server = http.createServer((request, response) => {
+		seen.push([request.url, request.headers.referer || ""]);
+		response.setHeader("content-type", "text/html");
+		response.end(request.url.startsWith("/moved") ? "" : "<title>player</title><img src='/inner" + request.url.slice(1) + "'>");
+	});
+	await new Promise(r => server.listen(0, "127.0.0.1", r));
+	const base = "http://127.0.0.1:" + server.address().port + "/", referer = async name => (await until(() => seen.find(s => s[0] === "/" + name), 5000) || [])[1];
+	const five = path.join(WORK, "five.html"), old = path.join(WORK, "classic.html"), dir = path.join(WORK, "folder");
+	fs.copyFileSync(EMPTY, five);
+	fs.copyFileSync(path.join(FIX, "classic-2.6.5.html"), old);
+	fs.mkdirSync(dir);
+	fs.writeFileSync(path.join(dir, "tiddlywiki.info"), '{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}');
+	await until(() => shell.ready);
+	const wiki = await open(five), pages = {list: win(LIST).webContents, backstage: win("backstage").webContents, five: wiki.win.webContents, classic: (await open(old)).win.webContents, folder: (await open(dir)).win.webContents};
+	await js(wiki, "$tw.rootWidget.dispatchEvent({type: 'tm-open-window', param: 'GettingStarted'}); 1");
+	pages.popup = (await until(() => BrowserWindow.getAllWindows().find(w => w.getTitle() === "GettingStarted"), 4000)).webContents;
+	for(const [name, contents] of Object.entries(pages)) {
+		await contents.executeJavaScript("for(const [tag, name] of [['iframe', '" + name + "'], ['img', 'pic-" + name + "']]) { document.body.appendChild(Object.assign(document.createElement(tag), {src: '" + base + "' + name})); } 1");
+		ok(name + ": an embedded player learns that this is TiddlyDesktop", await referer(name) === "https://com.tiddlywiki.tiddlydesktop", await referer(name));
+		ok(name + ": and what it loads itself is left alone", (await referer("inner" + name)).startsWith(base), await referer("inner" + name));
+	}
+	ok("a picture on the web is not told anything", await referer("pic-five") === "" && await referer("pic-folder") === "");
+	server.close();
+}
+
 const fixture = v => path.join(FIX, "tw5-" + v + ".html");
 const GROUPS = {
-	wikilist, lifecycle, attachments, folder, windows,
+	wikilist, lifecycle, attachments, folder, windows, embeds,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

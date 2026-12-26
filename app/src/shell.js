@@ -4,8 +4,8 @@ The desktop shell: wiki windows, the windows of the backstage wiki, menus, dialo
 "use strict";
 const {app, BrowserWindow, Menu, Tray, clipboard, dialog, ipcMain, nativeImage, nativeTheme, net, session, shell: os} = require("electron"),
 	crypto = require("crypto"), fs = require("fs"), path = require("path"), {pathToFileURL, fileURLToPath} = require("url"),
-	{format, parse} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"),
-	{FolderServer, stopAll} = require("./brain/folder-server");
+	{format} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
+	{FolderServer, stopAll} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing");
 
 const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"),
 	ICON = path.join(__dirname, "icon.png"), BACKSTAGE_PAGE = pathToFileURL(path.join(__dirname, "backstage", "backstage.html")).href, BACKSTAGE = "backstage", LIST = "backstage://WikiListWindow",
@@ -84,9 +84,24 @@ function iconFields(icon) {
 
 const SANDBOX = {sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: true, plugins: true, preload: path.join(__dirname, "shim", "preload.js")};
 
+/*
+Video sites want to know who embeds them, and YouTube plays nothing for a page that does not say (its error 153).
+A page at file:// or on our own scheme says nothing, so name the app, in the form YouTube asks of apps:
+https://developers.google.com/youtube/terms/required-minimum-functionality
+Only for what a page embeds, and never with anything about the wiki.
+*/
+const IDENTITY = "https://com.tiddlywiki.tiddlydesktop";
+function introduce(ses) {
+	ses.webRequest.onBeforeSendHeaders({urls: ["http://*/*", "https://*/*"], types: ["subFrame"]}, ({requestHeaders, resourceType}, answer) => {
+		if(resourceType === "subFrame" && !requestHeaders.Referer) { requestHeaders.Referer = IDENTITY; }
+		answer({requestHeaders});
+	});
+}
+
 // Give a wiki its address, and answer for it
 function serve(ses, record) {
 	const {kind} = record, root = rootOf(record);
+	introduce(ses);
 	for(const scheme of [SCHEME, "file"]) { if(ses.protocol.isProtocolHandled(scheme)) { ses.protocol.unhandle(scheme); } }
 	ses.setPermissionRequestHandler((contents, permission, answer) => {
 		if(GRANTED.has(permission)) { return answer(true); }
@@ -124,30 +139,19 @@ function serve(ses, record) {
 	});
 }
 
-// Host, port and the rest from the wiki list's "advanced" panel
 function networkOf(record) {
-	const network = Object.assign({}, state.data.settings.network[record.url]);
-	if(!network.port) { return null; }
-	if(!fs.existsSync(path.resolve(record.path, network.credentials))) {
-		// The list suggests users.csv whether or not there is one. Without it nobody can log in, which is safe.
-		if(network.credentials !== "users.csv") {
-			dialog.showErrorBox("“" + record.title + "” is not reachable for other computers", "The file with the credentials does not exist: " + path.resolve(record.path, network.credentials));
-			return null;
-		}
-		network.credentials = "";
+	try {
+		return wikis.networkOf(record.path, state.data.settings.network[record.url]);
+	} catch(e) {
+		dialog.showErrorBox("“" + record.title + "” is not reachable for other computers", e.message);
+		return null;
 	}
-	return network;
 }
 
-/*
-May a wiki show a file from outside its folder? Yes for a file the user has given it by dropping or
-picking it. For other pictures, sound, video and PDFs the user is asked once per folder. Otherwise no.
-*/
+// For pictures and the like from elsewhere, the user is asked once per folder
 async function mayShow(record, file) {
-	const granted = () => (state.data.granted[record.path] || []).some(g => g === file || g === path.dirname(file) + path.sep), folder = path.dirname(file) + path.sep;
-	if(granted()) { return true; }
-	// Even looking at a network path would introduce this computer to whoever is there
-	if(record.refused || !files.isMedia(file) || file.startsWith("\\\\") || !fs.existsSync(file)) { return false; }
+	const answer = wikis.mayShow(state, record.path, file), folder = path.dirname(file) + path.sep;
+	if(answer !== "ask" || record.refused) { return answer === "yes"; }
 	if(!record.asking.has(folder)) {
 		record.asking.set(folder, dialog.showMessageBox(record.win, {type: "question", message: "Let “" + record.title + "” show files from this folder?", detail: folder,
 			buttons: ["Don't allow", "Allow"], defaultId: 0, cancelId: 0}).then(r => {
@@ -155,7 +159,7 @@ async function mayShow(record, file) {
 		}));
 	}
 	await record.asking.get(folder);
-	return granted();
+	return wikis.mayShow(state, record.path, file) === "yes";
 }
 
 // Links, pop-up windows, closing, and the context menu
@@ -192,21 +196,6 @@ function guard(contents, record) {
 	contents.on("context-menu", (event, p) => contextMenu(contents, p));
 }
 
-// Runs in the wiki's page
-/* global window */
-function finishSyncing() {
-	return new Promise(done => {
-		const syncer = window.$tw && window.$tw.syncer, end = Date.now() + 4000;
-		if(!syncer) { return done(); }
-		syncer.throttleInterval = 0;
-		syncer.processTaskQueue();
-		(function check() {
-			if(!syncer.isDirty() || Date.now() > end) { return done(); }
-			setTimeout(check, 20);
-		})();
-	});
-}
-
 function openLink(url, record) {
 	if(OPEN_ELSEWHERE.test(url)) { return os.openExternal(url); }
 	const root = rootOf(record);
@@ -241,61 +230,20 @@ function contextMenu(contents, p) {
 
 const openPaths = targets => targets.forEach(target => openWiki(target));
 
-// Never writes over something that is already there, even if the system's dialog offered to
 function createWiki(target, kind) {
-	try {
-		if(kind === "folder") {
-			fs.mkdirSync(target);
-			fs.writeFileSync(path.join(target, "tiddlywiki.info"), JSON.stringify({description: path.basename(target),
-				plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}, null, "\t"));
-		} else {
-			fs.copyFileSync(EMPTY, target, fs.constants.COPYFILE_EXCL);
-		}
-	} catch(e) {
-		return dialog.showErrorBox("The wiki could not be created", e.code === "EEXIST" ? target + " already exists. Choose another name, or open it instead." : e.message);
-	}
+	try { wikis.create(target, kind, EMPTY); } catch(e) { return dialog.showErrorBox("The wiki could not be created", e.message); }
 	openWiki(target);
 }
 
-// "Create new wiki" in the wiki list: from a template, usually on the web, or from a wiki in the list
 async function clone(source, dest) {
-	const from = parse(source, p => fs.statSync(p).isDirectory());
 	try {
-		if(!from || from.type === "backstage") { throw new Error("Nothing to copy at " + source); }
-		if(windows.has(dest)) { throw new Error(dest + " is open. Close it first, or choose another name."); }
-		if(from.type === "folder") {
-			if(fs.existsSync(dest)) { throw new Error(dest + " already exists. Choose another name."); }
-			await fs.promises.cp(from.pathname, dest, {recursive: true, errorOnExist: true, force: false});
-		} else {
-			let text, note = null;
-			if(from.type === "file") {
-				text = await fs.promises.readFile(from.pathname, "utf8");
-			} else {
-				try {
-					const answer = await net.fetch(source);
-					if(!answer.ok) { throw new Error(source + " answered " + answer.status); }
-					text = await answer.text();
-				} catch(e) {
-					// The standard template also comes with the app
-					if(source !== "https://tiddlywiki.com/empty.html") { throw e; }
-					text = fs.readFileSync(EMPTY, "utf8");
-					note = "tiddlywiki.com could not be reached, so the new wiki uses the TiddlyWiki that comes with TiddlyDesktop, version " + require("tiddlywiki/package.json").version + ".";
-				}
-			}
-			if(!/tiddlywiki/i.test(text)) { throw new Error("There is no TiddlyWiki at " + source); }
-			// The user has agreed to replace an existing file, but gets to keep it
-			if(!/\.(?:html?|hta)$/i.test(dest)) {
-				dest += ".html";
-				if(fs.existsSync(dest)) { throw new Error(dest + " already exists. Choose another name."); }
-			}
-			saving.backup(dest, state.data.settings.backupPath);
-			saving.writeWiki(dest, text);
-			if(note) { dialog.showMessageBox({type: "info", message: note}); }
-		}
+		const made = await wikis.copy(source, dest, {empty: EMPTY, version: require("tiddlywiki/package.json").version, backupPath: state.data.settings.backupPath,
+			isOpen: p => windows.has(p), fetch: url => net.fetch(url)});
+		if(made.note) { dialog.showMessageBox({type: "info", message: made.note}); }
+		openWiki(made.path);
 	} catch(e) {
-		return dialog.showErrorBox("The wiki could not be created", e.message);
+		dialog.showErrorBox("The wiki could not be created", e.message);
 	}
-	openWiki(dest);
 }
 
 async function choose(options, saveAs) {
@@ -561,6 +509,7 @@ function start(options) {
 	({state, trace, createList, own} = options);
 	listen();
 	menu();
+	introduce(session.defaultSession);
 	app.on("browser-window-created", (event, win) => win.on("closed", () => setImmediate(maybeQuit)));
 	app.on("window-all-closed", () => { if(finished) { app.quit(); } });
 	app.on("activate", () => { if(!windows.size) { showWikiList(); } });

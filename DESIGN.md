@@ -96,6 +96,9 @@ on Linux; no Mac has been tried yet.
   was built). Opening a wiki works at once; any other click, and anything typed into the search, is passed on
   to the real page. That window then opens the backstage window, which renders the list before its own page.
 - **Wikis**: sandboxed windows with no Node. They reach the brain only through the page shim.
+- **Embedded videos**: YouTube plays only for a page that says who it is, and pages at `file://` or on our own
+  scheme say nothing. For everything a page embeds, the app sends `Referer: https://com.tiddlywiki.tiddlydesktop`,
+  the form YouTube prescribes for apps. In every window: wiki list, backstage, both kinds of wiki, pop-ups.
 - **Escape hatch** (not built yet): a per-wiki "trusted" setting opens a folder wiki in a Node-enabled window like the
   backstage, for plugins that need Node in the window. Off by default, stored outside the wiki.
 
