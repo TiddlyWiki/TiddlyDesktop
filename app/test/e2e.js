@@ -531,7 +531,8 @@ function same(from, to) {
 
 // Everything in the language of the backstage wiki, from the first moment on. This group starts on a computer that is set to German.
 async function languages() {
-	const tray = () => shell.tray ? shell.tray.menu.items.map(i => i.label).join() : "", menu = () => Menu.getApplicationMenu().items.map(i => i.label).join();
+	// On a Mac, the program's own menu comes before the others
+	const tray = () => shell.tray ? shell.tray.menu.items.map(i => i.label).join() : "", menu = () => Menu.getApplicationMenu().items.slice(process.platform === "darwin" ? 1 : 0).map(i => i.label).join();
 	ok("the first menu speaks it", await until(() => Menu.getApplicationMenu(), 5000) && menu().startsWith("Datei,Bearbeiten,Ansicht"), menu());
 	await until(() => shell.ready && win(LIST));
 	ok("the first picture as well, before TiddlyWiki is there", first && !first.tw && first.lang === "de-DE" && /Neues Wiki erstellen/.test(first.text), JSON.stringify(first));
