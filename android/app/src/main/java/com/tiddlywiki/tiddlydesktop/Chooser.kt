@@ -1,5 +1,6 @@
 package com.tiddlywiki.tiddlydesktop
 
+import com.tiddlywiki.tiddlydesktop.Speech.say
 import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
@@ -44,10 +45,10 @@ object Chooser {
                     val chosen = Paths.chosen(result, data)
                     val paths = chosen.map { Paths.of(screen, it) }
                     paths.filterNotNull().forEach { remember(it) }
-                    if (own && null in paths) Shell.tellUser(null, screen.getString(R.string.no_path))
+                    if (own && null in paths) Shell.tellUser(null, say("Phone/NoPath"))
                     answer(chosen.filterIndexed { i, _ -> !own || paths[i] != null }.toTypedArray().takeIf { it.isNotEmpty() })
                 }
-            } catch (e: Exception) { answer(null); Shell.tellUser(null, screen.getString(R.string.no_app)) }
+            } catch (e: Exception) { answer(null); Shell.tellUser(null, say("Phone/NoApp")) }
         }
         // To import a picture into a wiki, that picture is enough. To open a wiki, we need the file itself.
         if (own) Paths.whenAllowed(screen, denied = { answer(null) }, then = pick) else pick()
@@ -62,10 +63,10 @@ object Chooser {
             screen.ask(intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, start)) { result, data ->
                 val uri = Paths.chosen(result, data).firstOrNull() ?: return@ask answer(null)
                 val path = Paths.of(screen, uri)
-                if (path == null) { Shell.tellUser(null, screen.getString(R.string.no_path)); return@ask answer(null) }
+                if (path == null) { Shell.tellUser(null, say("Phone/NoPath")); return@ask answer(null) }
                 if (saveAs == null || html) return@ask answer(path)
                 // A new folder: Android can only choose the one around it
-                askText(screen, null, screen.getString(R.string.folder_name), "My Wiki") { name -> answer(name?.trim()?.takeIf { it.isNotEmpty() && !it.contains("/") && it != ".." }?.let { File(path, it).path }) }
+                askText(screen, null, say("Phone/FolderName"), say("Choose/MyWiki")) { name -> answer(name?.trim()?.takeIf { it.isNotEmpty() && !it.contains("/") && it != ".." }?.let { File(path, it).path }) }
             }
         }
     }
@@ -76,7 +77,7 @@ object Chooser {
         val space = (20 * screen.resources.displayMetrics.density).toInt()
         var said: String? = null
         AlertDialog.Builder(screen).setTitle(title).setMessage(message).setView(FrameLayout(screen).apply { setPadding(space, 0, space, 0); addView(field) })
-            .setPositiveButton(R.string.ok) { _, _ -> said = field.text.toString() }.setNegativeButton(R.string.cancel, null).setOnDismissListener { answer(said) }.show()
+            .setPositiveButton(say("OK")) { _, _ -> said = field.text.toString() }.setNegativeButton(say("Cancel"), null).setOnDismissListener { answer(said) }.show().directed()
     }
 
     /** A page wants the camera or the microphone. */
@@ -86,7 +87,7 @@ object Chooser {
         val screen = page.screen
         if (screen == null || page.wiki == null || wanted.isEmpty()) return request.deny()
         val what = wanted.joinToString { it.substringAfterLast(".").lowercase().replace("_capture", "") }
-        screen.dialog(screen.getString(R.string.use, page.wiki.title, what), null, R.string.allow, R.string.deny) { yes ->
+        screen.dialog(say("Wiki/Permission", page.wiki.title, what), null, "Allow", "DontAllow") { yes ->
             if (!yes) return@dialog request.deny()
             fun next(i: Int) {
                 if (i == wanted.size) return if (wanted.all { screen.checkSelfPermission(names[it]!!) == 0 }) request.grant(wanted.toTypedArray()) else request.deny()

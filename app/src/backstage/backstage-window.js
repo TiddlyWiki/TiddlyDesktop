@@ -6,7 +6,7 @@ The widgets run in the backstage window; only their DOM lives over there.
 "use strict";
 const {ipcRenderer, webUtils} = require("electron"), fs = require("fs"), path = require("path");
 const LIST = "WikiListWindow";
-let $tw, data, send, sheet = null;
+let $tw, data, send, language, sheet = null, asked = null;
 
 // NW.js put the path of a picked or dropped file on the File object, and plugins rely on it. Electron only has a function.
 function addFilePath(win) {
@@ -24,6 +24,9 @@ async function onFileInput(event) {
 	if(saveAs === null && !input.hasAttribute("nwdirectory")) {
 		// Without this, picking the same file a second time would do nothing
 		input.value = "";
+		// The click has also closed the menu the field was in. Unless somebody holds on to the field, the browser may clear it away
+		// while the user is still looking for the file, and the answer gets lost.
+		asked = input;
 		return;
 	}
 	event.preventDefault();
@@ -87,6 +90,7 @@ class BackstageWindow {
 		Object.assign(this, {tiddler, win, doc});
 		win.$tw = $tw;
 		dress(win);
+		this.speak();
 		doc.addEventListener("click", event => $tw.popup.handleEvent(event));
 		// The title
 		this.titleNode = $tw.wiki.makeTranscludeWidget(tiddler, {field: "page-title", document: $tw.fakeDocument, parseAsInline: true, variables: {}});
@@ -107,6 +111,11 @@ class BackstageWindow {
 		$tw.wiki.addEventListener("change", changes => this.refresh(changes));
 		if(tiddler === LIST) { this.saveGhost(); }
 	}
+	// Tells the browser which language this is, for hyphens, quotes and the voice that reads it, and from which side it is written
+	speak() {
+		const {tag, direction} = language();
+		Object.assign(this.doc.documentElement, {lang: tag, dir: direction});
+	}
 	refresh(changes) {
 		if(this.titleNode.refresh(changes, this.titleContainer, null)) { this.doc.title = this.titleContainer.textContent; }
 		this.widgetNode.refresh(changes, this.container, null);
@@ -119,7 +128,7 @@ class BackstageWindow {
 			const search = this.container.querySelector(".td-search input"), alerts = this.container.querySelector(".tc-alerts");
 			const open = [...this.container.querySelectorAll(".tc-drop-down, .tc-block-dropdown")].some(e => e.getClientRects().length);
 			if((search && search.value) || (alerts && alerts.children.length) || open) { return; }
-			const html = "<style>" + sheet.text.replace(/<\/style/gi, "<\\/style") + "</style><div class=\"tc-page-container-wrapper\">" + this.container.innerHTML + "</div>",
+			const {tag, direction} = language(), html = "<style>" + sheet.text.replace(/<\/style/gi, "<\\/style") + "</style><div class=\"tc-page-container-wrapper\" lang=\"" + tag + "\" dir=\"" + direction + "\">" + this.container.innerHTML + "</div>",
 				file = path.join(data, "wiki-list.ghost.html");
 			if(html === this.ghost) { return; }
 			this.ghost = html;
@@ -131,4 +140,4 @@ class BackstageWindow {
 	}
 }
 
-module.exports = {BackstageWindow, dress, LIST, setup: options => { ({$tw, data, send} = options); }};
+module.exports = {BackstageWindow, dress, LIST, setup: options => { ({$tw, data, send, language} = options); }};

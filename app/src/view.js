@@ -3,8 +3,9 @@ How a window shows its page: larger or smaller, and the bar that finds text in i
 wikis, for what they open in windows of their own, and for the windows of TiddlyDesktop itself.
 */
 "use strict";
-const {BrowserWindow, WebContentsView, clipboard} = require("electron"), path = require("path"), askPage = require("./ask-page");
-const STEPS = [25, 33, 50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300, 400, 500], SPACE = 10, FIND = {width: 380, height: 66}, SIZE = {width: 236, height: 66}, LINK = {width: 540, height: 66};
+const {BrowserWindow, WebContentsView, clipboard} = require("electron"), path = require("path"), askPage = require("./ask-page"), texts = require("./brain/texts");
+const STEPS = [25, 33, 50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300, 400, 500], SPACE = 10, FIND = {width: 380, height: 66}, SIZE = {width: 236, height: 66}, LINK = {width: 540, height: 66},
+	WORDS = ["Find", "Previous", "Next", "Close", "Count", "NotFound", "Smaller", "Larger", "Reset", "Link", "Tiddlers", "WikiItself", "NoTiddler", "NoCursor", "Copied"];
 
 // linking: {writing(contents), search(query, key, writing), type(contents, link, writing)}, see shell.js
 module.exports = (state, linking) => {
@@ -52,7 +53,7 @@ module.exports = (state, linking) => {
 		const {webContents: page} = win, view = new WebContentsView({webPreferences: {sandbox: true, preload: path.join(__dirname, "shim", "bar-preload.js")}}), inside = view.webContents;
 		// What it is there for: "size", "find", "link", or "done" when a link has been chosen
 		let mode = "size", timer = null, text = "", ended = false, height = LINK.height, writing = null, asked = 0;
-		const send = (...args) => { if(!inside.isDestroyed()) { inside.send("bar", ...args); } }, loaded = new Promise(done => inside.once("did-finish-load", done));
+		const send = (...args) => { if(!inside.isDestroyed()) { inside.send("bar", ...args); } }, loaded = new Promise(done => inside.once("did-finish-load", done)).then(() => send("speak", texts.now.tag, texts.now.direction, Object.fromEntries(WORDS.map(word => [word, texts.say("Bar/" + word)]))));
 		const place = () => {
 			const bounds = win.getContentBounds(), {width} = bounds, size = mode === "find" ? FIND : mode === "size" ? SIZE : LINK, w = Math.min(size.width, width);
 			view.setBounds({x: size === LINK ? Math.round((width - w) / 2) : width - w - Math.min(SPACE, width - w), y: 0, width: w, height: size === LINK ? Math.min(height, bounds.height) : size.height});

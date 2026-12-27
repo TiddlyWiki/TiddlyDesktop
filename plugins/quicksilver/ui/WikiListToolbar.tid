@@ -1,7 +1,7 @@
 title: WikiListToolbar
 
 <div class="td-toolbar">
-<$list filter="[all[tiddlers+shadows]tag[toolbar]]" variable="toolbar">
+<$list filter="[all[tiddlers+shadows]tag[toolbar]] -WikiListToolbar/AddWikiFile -WikiListToolbar/AddWikiFolder" variable="toolbar">
 <div class={{{ td-toolbar-item [<toolbar>match[WikiListToolbar/Settings]then[td-aside]] +[join[ ]] }}}>
 <$transclude tiddler=<<toolbar>>/>
 </div>

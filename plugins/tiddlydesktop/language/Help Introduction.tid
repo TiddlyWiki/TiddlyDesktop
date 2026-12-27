@@ -1,0 +1,9 @@
+title: $:/language/TiddlyDesktop/Help/Introduction/Text
+
+!! Welcome to ~TiddlyDesktop
+
+~TiddlyDesktop supports both the classic version 2.x.x from https://classic.tiddlywiki.com, and the current version 5 from https://tiddlywiki.com.
+
+It enables you to work offline with ~TiddlyWiki wikis that are either in the traditional single HTML file format, or (for the current version) in the "wiki folder" format where each tiddler is stored as a separate file.
+
+Here is a brief video introduction to using ~TiddlyDesktop. It shows an earlier version:

@@ -2,29 +2,33 @@
 The brain of the Android app: a small Node process with the same code for saving, copying and serving wikis
 as on the desktop. The Kotlin side asks it over a socket in the app's private folder; no port is opened.
 
-Environment: TD_DATA the user's data, TD_SOCKET where to listen. Leaves when its standard input closes, which
+Environment: TD_DATA the user's data, TD_SOCKET where to listen, TD_LANGUAGES what the user prefers, such as "de-AT,en". Leaves when its standard input closes, which
 is when the app has gone, and only after the last write.
 */
 "use strict";
 const http = require("http"), fs = require("fs"), path = require("path");
-const app = __dirname, boot = path.join(app, "tiddlywiki", "boot", "boot.js"), empty = path.join(app, "resources", "empty.html"), {TD_DATA: data, TD_SOCKET: socket} = process.env;
-const {State} = require("./brain/state"), saving = require("./brain/save"), {settled, ask} = require("./brain/helper"), files = require("./brain/files"), wikis = require("./brain/wikis"), {FolderServer, stopAll} = require("./brain/folder-server");
+const app = __dirname, boot = path.join(app, "tiddlywiki", "boot", "boot.js"), empty = path.join(app, "resources", "empty.html"), {TD_DATA: data, TD_SOCKET: socket, TD_LANGUAGES: wished = "en"} = process.env;
+const {State} = require("./brain/state"), saving = require("./brain/save"), {settled, ask} = require("./brain/helper"), files = require("./brain/files"), wikis = require("./brain/wikis"), {FolderServer, stopAll} = require("./brain/folder-server"),
+	languages = require("./brain/languages"), texts = require("./brain/texts"), {say} = texts;
 
 const state = new State(path.join(data, "state.json")), servers = new Map(); // window, or "backstage" -> FolderServer
+// What the messages from here are in: the language of the last time, or at the very first start what the user prefers
+texts.use(state.data.language || languages.speech(languages.pick(wished.split(","))));
+const load = languages.loader(boot);
 const tell = (event, value) => process.stdout.write("@" + JSON.stringify([event, value]) + "\n");
 // The TiddlyDesktop plugin comes with the app, found the way TiddlyWiki finds any extra plugin library
 process.env.TIDDLYWIKI_PLUGIN_PATH = path.join(app, "resources", "plugins");
 
 async function serve(window, folder, network, onProblem) {
 	let server = servers.get(window);
-	if(!server) { servers.set(window, server = new FolderServer(folder, {bootPath: boot, data, network, onNetworkError: onProblem, keep: window !== "backstage"})); }
+	if(!server) { servers.set(window, server = new FolderServer(folder, {bootPath: boot, data, network, onNetworkError: onProblem, keep: window !== "backstage", languages: window === "backstage" ? wished : ""})); }
 	await server.start();
 	return server.socket;
 }
 
 // Wikis that are open, by their window: {id, path, url, kind, guard}
 const open = new Map(), answers = require("./brain/answers")(data), keeper = require("./brain/keeper")({data, settings: () => state.data.settings, tell});
-const wikiIn = window => { if(!open.has(window)) { throw new Error("This wiki is not open any more."); } return open.get(window); };
+const wikiIn = window => { if(!open.has(window)) { throw new Error(say("Phone/Closed")); } return open.get(window); };
 // Copies that were left behind when Android ended the app
 fs.rmSync(path.join(data, "open"), {recursive: true, force: true});
 
@@ -67,7 +71,7 @@ const calls = {
 	// Put the TiddlyWiki that comes with the app into a wiki
 	update({window, id, path: target, url}) {
 		const found = files.inspect(target);
-		if(!found || found.kind !== "tw5") { throw new Error("Only a file with TiddlyWiki 5 can be updated."); }
+		if(!found || found.kind !== "tw5") { throw new Error(say("Make/OnlyTiddlyWiki5")); }
 		return keeper.update(open.get(window) || {id, path: target, url, kind: found.kind}, boot);
 	},
 	// A file becomes a folder, or the other way round
@@ -79,7 +83,7 @@ const calls = {
 	create: ({path: target, kind}) => wikis.create(target, kind, empty),
 	// `text` is what the app has found at a web address, nothing if it could not be reached
 	copy: ({source, dest, open}, text) => wikis.copy(source, dest, {empty, version: require("./tiddlywiki/package.json").version, backupPath: state.data.settings.backupPath,
-		isOpen: p => open.includes(p), fetch: async() => { if(!text) { throw new Error(source + " could not be reached."); } return {ok: true, text: async() => text}; }}),
+		isOpen: p => open.includes(p), fetch: async() => { if(!text) { throw new Error(say("Copy/NotReached", source)); } return {ok: true, text: async() => text}; }}),
 	backstage: () => serve("backstage", wikis.backstageFolder(data, ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"]), null, () => {}),
 	folder({window, path: folder, url, title}) {
 		let network = null;
@@ -98,6 +102,13 @@ const calls = {
 		const folder = saving.backupFolder(file, state.data.settings.backupPath);
 		fs.mkdirSync(folder, {recursive: true});
 		return folder;
+	},
+	// The page of the backstage wiki needs another language, see speak.js
+	"a-language": ({name, whole}) => load(name, whole),
+	// It speaks another one now, or has just started
+	language(none, text) {
+		const {tag, direction, texts: own} = texts.use(JSON.parse(text));
+		state.set("language", {tag, direction, texts: own});
 	},
 	state: ({section, value}) => { state.set(section, value); },
 	flush: () => { state.flush(); }

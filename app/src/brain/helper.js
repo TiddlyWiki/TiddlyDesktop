@@ -3,7 +3,7 @@ Work that takes a moment runs in a thread of its own, so that no window has to w
 them, and searching. The thread goes when nobody has asked for anything in a while, and its memory with it.
 */
 "use strict";
-const {Worker, isMainThread, parentPort} = require("worker_threads"), fs = require("fs"), path = require("path"), crypto = require("crypto");
+const {Worker, isMainThread, parentPort} = require("worker_threads"), fs = require("fs"), path = require("path"), crypto = require("crypto"), texts = require("./texts");
 const IDLE = 60000;
 
 // Where the versions of a wiki are kept, below the folder with the user's data
@@ -37,7 +37,7 @@ if(isMainThread) {
 		}
 		worker.ref();
 		waiting.set(++counter, {resolve, reject});
-		worker.postMessage({id: counter, task, options});
+		worker.postMessage({id: counter, task, options, speech: texts.now});
 	});
 	// Resolves when nothing is being worked on any more
 	const settled = async() => { while(waiting.size) { await new Promise(done => setTimeout(done, 20)); } };
@@ -75,7 +75,7 @@ if(isMainThread) {
 	};
 	// One after the other, also those that have to wait for something
 	let last = Promise.resolve();
-	parentPort.on("message", ({id, task, options}) => {
-		last = last.then(async() => { parentPort.postMessage({id, result: await tasks[task](options)}); }).catch(e => { parentPort.postMessage({id, error: e.message || String(e)}); });
+	parentPort.on("message", ({id, task, options, speech}) => {
+		last = last.then(async() => { texts.use(speech); parentPort.postMessage({id, result: await tasks[task](options)}); }).catch(e => { parentPort.postMessage({id, error: e.message || String(e)}); });
 	});
 }

@@ -1,13 +1,5 @@
 title: $:/TiddlyDesktop/Help/Development
-caption: Development
+caption: {{$:/language/TiddlyDesktop/Help/Development}}
 tags: $:/TiddlyDesktop/Help
 
-! ~GitHub
-
-Development of ~TiddlyDesktop is on ~GitHub:
-
-https://github.com/TiddlyWiki/TiddlyDesktop
-
-! Using Chromium ~DevTools
-
-The F12 key invokes Chromium's ~DevTools on any ~TiddlyDesktop window
+{{$:/language/TiddlyDesktop/Help/Development/Text}}

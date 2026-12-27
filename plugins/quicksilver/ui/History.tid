@@ -1,10 +1,10 @@
 title: $:/Quicksilver/History
-page-title: History of <$text text={{$:/temp/Quicksilver/history!!wiki-title}}/>
+page-title: <$text text={{{ [{$:/language/TiddlyDesktop/History/Window}split[$1]join{$:/temp/Quicksilver/history!!wiki-title}] }}}/>
 
 \whitespace trim
-\define titles(field,label)
+\define titles(field,text)
 <$list filter="[<version>get[$field$]enlist-input[]limit[1]]" variable="ignore">
-<h3>$label$</h3>
+<h3><$text text={{$:/language/TiddlyDesktop/History/$text$}}/></h3>
 <$list filter="[list<version-$field$>]" variable="tiddler">
 <$button class={{{ tc-btn-invisible td-menu-item [{$:/temp/Quicksilver/history-tiddler!!tiddler}match<tiddler>then[td-selected]] +[join[ ]] }}}>
 <$action-sendmessage $message="quicksilver-history-tiddler" n={{{ [<version>get[n]] }}} tiddler=<<tiddler>>/>
@@ -17,34 +17,34 @@ page-title: History of <$text text={{$:/temp/Quicksilver/history!!wiki-title}}/>
 <div class="td-history">
 <div class="td-history-versions">
 <h1><$text text={{$:/temp/Quicksilver/history!!wiki-title}}/></h1>
-<$edit-text tiddler="$:/temp/Quicksilver/history" field="looking" tag="input" type="search" placeholder="Find a tiddler" default=""/>
+<$edit-text tiddler="$:/temp/Quicksilver/history" field="looking" tag="input" type="search" placeholder={{$:/language/TiddlyDesktop/History/Find}} default=""/>
 <p class="tc-muted"><$text text={{$:/temp/Quicksilver/history}}/></p>
 <$list filter="[prefix[$:/temp/Quicksilver/history/]sort[title]] :filter[get[search]else[]search:text:literal<looking>] :else[[]]" variable="version" emptyMessage="">
 <$button class={{{ tc-btn-invisible td-version [<version>match<selected>then[td-selected]] +[join[ ]] }}}>
 <$action-setfield $tiddler="$:/temp/Quicksilver/history" selected=<<version>>/>
 <$action-deletetiddler $tiddler="$:/temp/Quicksilver/history-tiddler" $filter="[prefix[$:/temp/Quicksilver/history-state/]]"/>
-<span class="td-version-time"><$text text={{{ [<version>get[time]] }}}/><$list filter="[<version>get[current]match[yes]]" variable="ignore"><span class="td-badge">now</span></$list></span>
+<span class="td-version-time"><$text text={{{ [<version>get[time]] }}}/><$list filter="[<version>get[current]match[yes]]" variable="ignore"><span class="td-badge"><$text text={{$:/language/TiddlyDesktop/History/Now}}/></span></$list></span>
 <span class="td-version-what"><$text text={{{ [<version>get[caption]] }}}/></span>
 </$button>
 </$list>
 </div>
 <div class="td-history-version">
-<$list filter="[<selected>is[tiddler]]" variable="version" emptyMessage="""<p class="tc-muted td-history-hint">Choose a version to see what was changed in it.</p>""">
+<$list filter="[<selected>is[tiddler]]" variable="version" emptyMessage="""<p class="tc-muted td-history-hint"><$text text={{$:/language/TiddlyDesktop/History/Choose}}/></p>""">
 <$let version-changed={{{ [<version>addsuffix[!!changed]] }}} version-added={{{ [<version>addsuffix[!!added]] }}} version-deleted={{{ [<version>addsuffix[!!deleted]] }}} version-system={{{ [<version>addsuffix[!!system]] }}}>
 <div class="td-history-tools">
 <h2><$text text={{{ [<version>get[time]] }}}/></h2>
 <$list filter="[<version>get[current]match[no]]" variable="ignore">
 <$list filter="[{$:/temp/Quicksilver/history!!folder}match[no]]" variable="ignore">
-<$button message="quicksilver-history-back" param={{{ [<version>get[n]] }}} tooltip="The wiki as it is now stays as a version of its own">Go back to this version</$button>
+<$button message="quicksilver-history-back" param={{{ [<version>get[n]] }}} tooltip={{$:/language/TiddlyDesktop/History/BackHint}}><$text text={{$:/language/TiddlyDesktop/History/Back}}/></$button>
 </$list>
 </$list>
-<$button><$action-sendmessage $message="quicksilver-history-save" $param={{{ [<version>get[n]] }}} time={{{ [<version>get[stamp]] }}}/>Save as a file…</$button>
+<$button><$action-sendmessage $message="quicksilver-history-save" $param={{{ [<version>get[n]] }}} time={{{ [<version>get[stamp]] }}}/><$text text={{$:/language/TiddlyDesktop/History/Save}}/></$button>
 </div>
 <div class="td-history-titles">
-<<titles changed "Changed">>
-<<titles added "New">>
-<<titles deleted "Deleted">>
-<<titles system "Settings and system tiddlers">>
+<<titles changed Changed>>
+<<titles added New>>
+<<titles deleted Deleted>>
+<<titles system System>>
 </div>
 <$list filter="[[$:/temp/Quicksilver/history-tiddler]is[tiddler]]">
 <$let state={{{ [prefix[$:/temp/Quicksilver/history-state/]] :filter[get[n]match{$:/temp/Quicksilver/history-tiddler!!at}] }}} then={{{ [<state>get[content]] }}}>
@@ -52,7 +52,7 @@ page-title: History of <$text text={{$:/temp/Quicksilver/history!!wiki-title}}/>
 <div class="td-history-tools">
 <h2><$text text={{!!tiddler}}/></h2>
 <$list filter="[<state>get[what]!is[blank]] :else[[old]] +[match[old]]" variable="ignore">
-<$button class="td-button td-primary"><$action-sendmessage $message="quicksilver-history-restore" n={{!!at}} tiddler={{!!tiddler}}/>Restore this</$button>
+<$button class="td-button td-primary"><$action-sendmessage $message="quicksilver-history-restore" n={{!!at}} tiddler={{!!tiddler}}/><$text text={{$:/language/TiddlyDesktop/History/Restore}}/></$button>
 </$list>
 </div>
 <div class="td-states">

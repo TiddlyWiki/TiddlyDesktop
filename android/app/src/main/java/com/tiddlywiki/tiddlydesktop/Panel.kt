@@ -1,5 +1,6 @@
 package com.tiddlywiki.tiddlydesktop
 
+import com.tiddlywiki.tiddlydesktop.Speech.say
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
@@ -85,12 +86,14 @@ class Panel(private val screen: WikiActivity, private val page: Page) {
     private val size = label("", ink)
     private val field = EditText(screen)
     private val steps = ArrayList<View>()
-    private val reading = listOf(button(R.string.copy_link) { copyLink() }, button(R.string.links) { links() })
-    private val insert = button(R.string.link_to_wiki) { close(); screen.link() }
+    private val reading = listOf(button(say("Page/CopyLink")) { copyLink() }, button(say("Phone/Links")) { links() })
+    private val insert = button(say("Phone/LinkToWiki")) { close(); screen.link() }
     private val view = LinearLayout(screen)
     /** Was somebody writing in the wiki when the panel came? */
     private var writing = false
     val shown get() = view.parent != null
+    private val locale = Speech.locale
+    val outdated get() = !shown && locale != Speech.locale
 
     private fun px(n: Int) = (n * dp).toInt()
     private fun label(text: String, colour: Int) = TextView(screen).also { it.text = text; it.setTextColor(colour); it.textSize = 14f; it.gravity = Gravity.CENTER; it.setPadding(px(8), 0, px(8), 0) }
@@ -100,14 +103,14 @@ class Panel(private val screen: WikiActivity, private val page: Page) {
         view.setBackgroundResource(out.resourceId)
         view.setOnClickListener { what() }
     }
-    private fun icon(drawable: Int, name: Int, what: () -> Unit) = ImageButton(screen).also {
+    private fun icon(drawable: Int, name: String, what: () -> Unit) = ImageButton(screen).also {
         it.setImageResource(drawable)
         it.setColorFilter(ink)
-        it.contentDescription = screen.getString(name)
+        it.contentDescription = name
         touchable(it, true, what)
     }
-    private fun button(text: Int, name: Int = text, what: () -> Unit) = label(screen.getString(text), ink).also {
-        it.contentDescription = screen.getString(name)
+    private fun button(text: String, name: String = text, what: () -> Unit) = label(text, ink).also {
+        it.contentDescription = name
         it.minimumWidth = px(48)
         touchable(it, false, what)
     }
@@ -119,7 +122,7 @@ class Panel(private val screen: WikiActivity, private val page: Page) {
     }
 
     init {
-        field.hint = screen.getString(R.string.find)
+        field.hint = say("Phone/Find")
         field.setTextColor(ink)
         field.setHintTextColor(muted)
         field.textSize = 16f
@@ -137,13 +140,13 @@ class Panel(private val screen: WikiActivity, private val page: Page) {
         view.setBackgroundColor(paper)
         view.elevation = 6 * dp
         view.isClickable = true // what is under it gets none of its taps
-        steps += icon(R.drawable.up, R.string.previous) { next(false) }
-        steps += icon(R.drawable.down, R.string.next) { next(true) }
-        view.addView(row(field to 0, count to -1, steps[0] to 44, steps[1] to 44, icon(R.drawable.close, R.string.close) { close() } to 44))
+        steps += icon(R.drawable.up, say("Phone/Previous")) { next(false) }
+        steps += icon(R.drawable.down, say("Phone/Next")) { next(true) }
+        view.addView(row(field to 0, count to -1, steps[0] to 44, steps[1] to 44, icon(R.drawable.close, say("Phone/Close")) { close() } to 44))
         view.addView(View(screen).also { it.setBackgroundColor(line) }, LinearLayout.LayoutParams(-1, maxOf(1, px(1) / 2)))
-        size.contentDescription = screen.getString(R.string.size)
+        size.contentDescription = say("Phone/Size")
         touchable(size, false) { resize(0) }
-        view.addView(row(button(R.string.smaller, R.string.smaller_name) { resize(-1) } to -1, size to -1, button(R.string.larger, R.string.larger_name) { resize(1) } to -1, View(screen) to 0,
+        view.addView(row(button("A−", say("Phone/Smaller")) { resize(-1) } to -1, size to -1, button("A+", say("Phone/Larger")) { resize(1) } to -1, View(screen) to 0,
             reading[0] to -1, reading[1] to -1, insert to -1))
         insert.visibility = View.GONE
         view.addView(View(screen).also { it.setBackgroundColor(line) }, LinearLayout.LayoutParams(-1, maxOf(1, px(1) / 2)))
@@ -153,7 +156,7 @@ class Panel(private val screen: WikiActivity, private val page: Page) {
     /** write: with the cursor in the field, and the keyboard */
     fun open(write: Boolean) {
         if (!shown) {
-            size.text = screen.getString(R.string.percent, Sizes.of(page.wiki!!))
+            size.text = "${Sizes.of(page.wiki!!)} %"
             found(0, 0)
             writing = page.view.hasFocus()
             screen.root.addView(view, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
@@ -183,19 +186,19 @@ class Panel(private val screen: WikiActivity, private val page: Page) {
     private fun search() { if (field.text.isEmpty()) { page.view.clearMatches(); found(0, 0) } else page.view.findAllAsync(field.text.toString()) }
     private fun next(forward: Boolean) { if (field.text.isNotEmpty()) page.view.findNext(forward) }
     private fun found(at: Int, of: Int) {
-        count.text = if (field.text.isEmpty()) "" else if (of == 0) screen.getString(R.string.nothing_found) else screen.getString(R.string.found, at + 1, of)
+        count.text = if (field.text.isEmpty()) "" else if (of == 0) say("Bar/NotFound") else say("Bar/Count", at + 1, of)
         for (step in steps) { step.isEnabled = of > 0; step.alpha = if (of > 0) 1f else .35f }
     }
 
     fun resize(step: Int) {
-        size.text = screen.getString(R.string.percent, Sizes.change(page, step))
+        size.text = "${Sizes.change(page, step)} %"
     }
 
     /** To one of the tiddlers that are open, to any other that is looked for, or to the wiki itself. */
-    private fun copyLink() = Picker(screen, R.string.copy_link_to, R.string.search_tiddlers, R.string.no_tiddler, { query, then ->
+    private fun copyLink() = Picker(screen, "Phone/CopyLinkTo", "Phone/SearchTiddlers", "Phone/NoTiddler", { query, then ->
         Shell.later {
             val titles = page.task("titles", query) as? JSONArray ?: JSONArray()
-            val whole = Picker.Row(screen.getString(R.string.whole_wiki, page.wiki!!.title), "", "", "")
+            val whole = Picker.Row(say("Phone/WholeWiki", page.wiki!!.title), "", "", "")
             Shell.main { then((0 until titles.length()).map { Picker.Row(titles.getString(it), "", "", titles.getString(it)) } + listOf(whole).filter { it.title.contains(query, true) }) }
         }
     }) {

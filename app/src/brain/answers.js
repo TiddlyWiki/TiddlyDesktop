@@ -3,12 +3,12 @@ What the backstage wiki can ask that has nothing to do with windows. The same on
 Wikis are named by their address in the wiki list.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {parse} = require("./address"), {ask, historyOf} = require("./helper"), {target, addressOf} = require("./links"), {versionOf} = require("./files"), {written, compose, nameOf} = require("./address");
+const fs = require("fs"), path = require("path"), {parse} = require("./address"), {ask, historyOf} = require("./helper"), {target, addressOf} = require("./links"), {versionOf} = require("./files"), {written, compose, nameOf} = require("./address"), {say} = require("./texts");
 const isFolder = p => { try { return fs.statSync(p).isDirectory(); } catch(e) { return false; } };
 const wikiAt = url => { const a = parse(url, isFolder); return a && a.pathname ? {path: path.resolve(a.pathname), kind: a.type, url} : null; };
 
 module.exports = data => {
-	const folder = url => { const w = wikiAt(url); if(!w) { throw new Error("There is no wiki at " + url); } return historyOf(data, w.path); };
+	const folder = url => { const w = wikiAt(url); if(!w) { throw new Error(say("Copy/NoWikiAt", url)); } return historyOf(data, w.path); };
 	return {
 		search: (query, urls) => ask("search", {query, wikis: urls.map(wikiAt).filter(Boolean)}),
 		// Which TiddlyWiki is in each of these: [{kind, version, old} | null], where old means before that of the app

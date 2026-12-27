@@ -6,7 +6,7 @@ title: WikiList/ui/Buttons/DeleteUnusedTags
 \end
 
 <$list filter="[prefix[$:/TiddlyDesktop/Config/wiki-tags/]removeprefix[$:/TiddlyDesktop/Config/wiki-tags/]!is[tiddler]limit[1]]">
-<$button actions=<<delete-unused-tags>> tooltip="delete unused tags" class="tc-btn-invisible">
+<$button actions=<<delete-unused-tags>> tooltip={{$:/language/TiddlyDesktop/List/DeleteUnusedTags}} class="tc-btn-invisible">
 {{$:/core/images/refresh-button}}
 </$button>
 </$list>

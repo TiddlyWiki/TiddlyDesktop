@@ -1,0 +1,423 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: OK
+Common/Cancel: Abbrechen
+
+Toolbar/AddWiki: Wiki hinzufügen
+Toolbar/AddWikiFile: Wiki-Datei hinzufügen
+Toolbar/AddWikiFileHint: Eine HTML-Datei, die ein TiddlyWiki ist
+Toolbar/AddWikiFolder: Wiki-Ordner hinzufügen
+Toolbar/AddWikiFolderHint: Ein Ordner, der eine Datei tiddlywiki.info enthält
+Toolbar/CreateWiki: Neues Wiki erstellen
+Toolbar/CreateWikiFile: Neue Wiki-Datei erstellen
+Toolbar/CreateWikiFileHint: Eine HTML-Datei mit TiddlyWiki $1
+Toolbar/CreateWikiFolder: Neuen Wiki-Ordner erstellen
+Toolbar/CreateWikiFolderHint: Ein Ordner, in dem jeder Tiddler eine eigene Datei ist
+Toolbar/MyWiki: Mein Wiki
+Toolbar/CreateFromTemplate: Aus einer Vorlage erstellen
+Toolbar/NoTemplates: Keine Vorlagen vorhanden – siehe Einstellungen
+Toolbar/Source: (aus $1)
+Toolbar/CloneExisting: Bestehendes Wiki kopieren
+Toolbar/NoWikisToClone: Keine Wikis zum Kopieren vorhanden
+Toolbar/Settings: Einstellungen
+Toolbar/Help: Hilfe
+Toolbar/Backstage: Backstage
+
+List/SearchPlaceholder: suchen
+List/ClearSearch: Suche löschen
+List/DeleteUnusedTags: unbenutzte Tags löschen
+List/Empty: Füge eine TiddlyWiki-Datei oder einen TiddlyWiki-Ordner hinzu. Klicke dazu oben auf einen der Knöpfe, oder ziehe die Datei oder den Ordner aus deiner Dateiverwaltung hierher.
+List/NoneFound: Kein Wiki hat das in seinem Titel.
+List/Drop: Lass deine TiddlyWiki-Dateien hier los, um sie hinzuzufügen
+
+Row/Untitled: Ohne Titel
+Row/Open: öffnen
+Row/Reveal: anzeigen
+Row/History: Verlauf
+Row/HistoryHint: Frühere Versionen dieses Wikis
+Row/Remove: entfernen
+Row/Advanced: erweitert
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: aktualisieren
+Row/UpdateHint: Dieses Wiki auf das TiddlyWiki von TiddlyDesktop bringen
+
+Advanced/EnableBackups: Sicherungen anlegen
+Advanced/RevealBackups: Sicherungen anzeigen
+Advanced/Links: Links
+Advanced/LinksHint: Links zwischen diesem Wiki und anderen
+Advanced/ToFolder: einen Ordner daraus machen…
+Advanced/ToFolderHint: Macht aus dieser Datei einen Wiki-Ordner, in dem jeder Tiddler eine eigene Datei ist. Dieses Wiki bleibt, wie es ist.
+Advanced/ToFile: eine einzelne Datei daraus machen…
+Advanced/ToFileHint: Macht aus diesem Ordner eine einzelne Datei. Dieses Wiki bleibt, wie es ist.
+Advanced/Converting: Ein weiteres Wiki entsteht daraus …
+Advanced/Title: Titel:
+Advanced/Host: Host:
+Advanced/Port: Port:
+Advanced/Credentials: Zugangsdaten:
+Advanced/Readers: Lesen dürfen:
+Advanced/Writers: Schreiben dürfen:
+
+Update/Question: TiddlyWiki von $1 auf $2 aktualisieren?
+Update/Hint: Die Plugins, die mit TiddlyWiki kommen, werden ebenfalls aktualisiert. Das Wiki, wie es jetzt ist, bleibt in seinem Verlauf, du kannst also jederzeit zurück.
+Update/Prerelease: Eine Vorabversion ist eine Version von TiddlyWiki, an der noch gearbeitet wird.
+Update/Yes: Aktualisieren
+Update/Working: Wird aktualisiert …
+Update/Done: Dieses Wiki hat jetzt TiddlyWiki $1.
+Update/Plugins: Aktualisierte Plugins: $1.
+Update/Own: Einige Teile von TiddlyWiki sind in diesem Wiki angepasst und bleiben, wie sie sind: $1.
+Update/Advice: Falls etwas nicht mehr geht wie vorher, wähle im Verlauf die Version vor dieser.
+Update/History: Verlauf
+Update/Failed: Das Wiki wurde nicht aktualisiert.
+
+Found/Title: In deinen Wikis
+Found/None: Kein Tiddler enthält das.
+Found/Count/one: $1 Tiddler
+Found/Count/other: $1 Tiddler
+Found/Best/other: $1 Tiddler, die besten $2
+
+Inbox/Title: Eingang
+Inbox/Put: Ablegen in…
+Inbox/Waiting: Verschwindet, sobald $1 gespeichert ist
+Inbox/Delete: Diese Notiz löschen
+Inbox/NoWiki: Füge zuerst ein Wiki hinzu.
+Inbox/Unnamed: Notiz $1
+
+Note/Window: Neue Notiz
+Note/Title: Titel, falls sie einen braucht
+Note/Text: Schreib etwas auf
+Note/Hint: Sie wartet im Eingang der Wiki-Liste, bis du sie irgendwo ablegst.
+Note/Keep: Behalten
+
+History/Window: Verlauf von $1
+History/Find: Einen Tiddler finden
+History/None: Es gibt noch keine früheren Versionen. Ab jetzt wird bei jedem Speichern eine aufgehoben.
+History/Today: Heute $1
+History/Yesterday: Gestern $1
+History/Time: 0hh:0mm
+History/Date: DD. MMM 0hh:0mm
+History/DateAndYear: DD. MMM YYYY 0hh:0mm
+History/Now: jetzt
+History/First: Die erste Version
+History/OnlySettings: Nur Einstellungen
+History/WithDeleted: $1 (gelöscht)
+History/More/other: und $1 weitere
+History/Choose: Wähle eine Version, um zu sehen, was darin geändert wurde.
+History/Back: Zu dieser Version zurückkehren
+History/BackHint: Das Wiki, wie es jetzt ist, bleibt als eigene Version erhalten
+History/Save: Als Datei speichern…
+History/Changed: Geändert
+History/New: Neu
+History/Deleted: Gelöscht
+History/System: Einstellungen und System-Tiddler
+History/Restore: Das wiederherstellen
+History/StateNow: jetzt
+History/StateDeleted: gelöscht
+
+Links/Window: Links von $1
+Links/In: Links aus anderen Wikis hierher
+Links/NoneToTiddler: Kein anderes Wiki in der Liste hat einen Link zu diesem Tiddler.
+Links/NoneToWiki: Kein anderes Wiki in der Liste hat einen Link zu diesem.
+Links/Out: Links in andere Wikis
+Links/NoneOut: Dieses Wiki hat keine Links zu anderen in der Liste.
+Links/LeadsTo: führt zu „$1“
+Links/LeadsToWiki: führt zum Wiki selbst
+Links/From: aus „$1“
+Links/HintComputer: So machst du einen Link: Klicke mit der rechten Maustaste in den Text, den du gerade schreibst, und wähle „Link zu einem Tiddler in einem anderen Wiki“. Oder klicke mit der rechten Maustaste auf einen Tiddler, wähle „Link kopieren“ und füge ihn in einen Tiddler eines anderen Wikis ein. Ein Link richtet sich nach dem Namen des Wikis. Er funktioniert also auch dann noch, wenn beide verschoben wurden oder auf einem anderen Computer oder Handy sind.
+Links/HintPhone: So machst du einen Link: Halte den Finger auf den Text, den du gerade schreibst, und tippe auf „Link zu anderem Wiki“. Oder ziehe ein Wiki ganz oben nach unten, tippe auf „Link kopieren“ und füge ihn in einen Tiddler eines anderen Wikis ein. Ein Link richtet sich nach dem Namen des Wikis. Er funktioniert also auch dann noch, wenn beide verschoben wurden oder auf einem anderen Computer oder Handy sind.
+Links/Copy: Link kopieren
+Links/CopyHint: Einen Link zu diesem Tiddler kopieren, für ein anderes Wiki
+
+Merge/Window: Zwei Versionen von $1
+Merge/Whole: Etwas anderes hat die Datei dieses Wikis geändert, seit du es geöffnet hast. Die beiden lassen sich nicht vergleichen, weil die Tiddler verschlüsselt sind oder die Datei eine andere Form hat.
+Merge/KeepBoth: Beide behalten
+Merge/KeepMine: Nur meine behalten
+Merge/WholeHint: „Beide behalten“ legt deine Version in eine neue Datei neben dem Wiki, und das Fenster zeigt die andere. „Nur meine behalten“ überschreibt die andere, die in den Sicherungen bleibt.
+Merge/Tiddlers: Etwas anderes hat die Datei dieses Wikis geändert, seit du es geöffnet hast. Das meiste ist schon zusammengeführt, aber diese Tiddler wurden auf beiden Seiten geändert. Welche Version möchtest du behalten?
+Merge/Mine: Deine, aus dem offenen Fenster
+Merge/Theirs: Die andere, aus der Datei
+Merge/Deleted: Gelöscht
+Merge/Save: Wiki speichern
+Merge/Kept: Beide Versionen bleiben im Verlauf des Wikis.
+Merge/Beside: Deine Version ist jetzt in einer eigenen Datei: $1
+Merge/Saved: Gespeichert.
+
+Settings/Window: TiddlyDesktop-Einstellungen
+Settings/Version: Version $1
+Settings/Missing: Dieser Tiddler fehlt.
+Settings/ResetToDefault: Auf Standard zurücksetzen
+
+Settings/Backups: Sicherungen
+Settings/Backups/Classic: (Die Sicherungen von ~TiddlyWiki-Classic-Wikis werden im Wiki selbst eingestellt, siehe "txtBackupFolder" in ~AdvancedOptions.)
+
+Settings/Flags: Chromium-Schalter
+Settings/Flags/Text: Mit diesen Schaltern lässt sich Chromium steuern, der Browser in ~TiddlyDesktop.
+Settings/Flags/Reference: Liste der Chromium-Schalter
+Settings/Flags/Open: Chromium-Schalter öffnen
+
+Settings/Keys: Suche und Notizen
+Settings/Keys/Text: Diese Tasten gelten in jedem Programm, solange ~TiddlyDesktop läuft. Die Suche durchsucht die Tiddler aller Wikis in der Liste, ob sie offen sind oder nicht. Eine neue Notiz kommt in den Eingang der Wiki-Liste.
+Settings/Keys/Search: Suchen
+Settings/Keys/Note: Neue Notiz
+Settings/Keys/Taken: Ein anderes Programm hat diese Taste schon, oder dieser Desktop gibt Programmen keine Tasten.
+Settings/Keys/Unknown: Das ist keine Taste.
+Settings/Keys/Background: TiddlyDesktop im Infobereich der Taskleiste weiterlaufen lassen, wenn sein letztes Fenster geschlossen wird
+Settings/Keys/Linux: Manche Linux-Desktops wie Hyprland und Sway verwalten alle Tasten in ihren eigenen Einstellungen. Lege sie dort auf `tiddlydesktop-quicksilver --search` und `tiddlydesktop-quicksilver --note`.
+Settings/Keys/PhoneSearch: Das Suchfeld der Wiki-Liste durchsucht die Tiddler aller Wikis in der Liste, ob sie offen sind oder nicht.
+Settings/Keys/PhoneNote: Neue Notizen kommen in den Eingang der Wiki-Liste. Teile Text oder ein Bild aus einer beliebigen App mit ~TiddlyDesktop, lege das Widget „Neue Notiz“ auf deinen Startbildschirm, oder halte das Symbol von ~TiddlyDesktop einen Moment gedrückt.
+
+Settings/Look: Aussehen
+Settings/Look/OldBrowser: Der Browser dieses Geräts ist zu alt für das neue Aussehen, deshalb siehst du das der früheren Versionen. Eine Aktualisierung von „Android System WebView“ oder Chrome im Play Store ändert das.
+Settings/Look/Text: Die Startseite hat die Sprache, die Palette und das Theme des Backstage-Wikis. Du kannst sie auch hier wählen.
+Settings/Look/Language: Sprache
+Settings/Look/Palette: Palette
+Settings/Look/Theme: Theme
+Settings/Look/More: Weitere Themes gibt es in der Plugin-Bibliothek des Backstage-Wikis.
+Settings/Look/New: Das neue Aussehen
+Settings/Look/Original: Das Aussehen früherer Versionen
+
+Settings/Memory: Tempo und Speicher
+Settings/Memory/Pictures: Ein Bild des Wikis zeigen, während es startet
+Settings/Memory/PicturesHint: Das Bild entsteht, wenn das Wiki gestartet ist, und bleibt auf diesem Gerät. Von einem verschlüsselten Wiki gibt es nie eines.
+Settings/Memory/Sleep: Wikis schlafen legen, die <<minutes>> Minuten lang nicht benutzt wurden
+Settings/Memory/SleepHint: Ein schlafendes Wiki gibt seinen Speicher frei und zeigt ein Bild von sich. Es wacht auf, wenn du es anklickst, mit denselben offenen Tiddlern. Ein Wiki mit ungespeicherten Änderungen oder einem offenen Editor bleibt wach. Mit 0 bleiben alle wach.
+
+Settings/Templates: Vorlagen
+Settings/Templates/Empty: Leere TiddlyWiki-Datei
+Settings/Templates/EmptyPrerelease: Leere TiddlyWiki-Datei (Vorabversion)
+Settings/Templates/Delete: Löschen
+Settings/Templates/DeleteHint: Diese Vorlage löschen
+Settings/Templates/BuiltIn: (eingebaut)
+Settings/Templates/New: Neue Vorlage hinzufügen
+Settings/Templates/Caption: Name:
+Settings/Templates/Source: Quelle:
+Settings/Templates/Invalid: Ungültige Quelle
+Settings/Templates/Add: Vorlage hinzufügen
+Settings/Templates/Patterns: Die Quelle muss eine dieser Formen haben:
+Settings/Templates/Examples: Beispiele:
+
+Settings/UserConfig: Konfigurationsordner
+Settings/UserConfig/Text: In diesem Ordner speichert ~TiddlyDesktop seine Konfiguration. Der Unterordner `user-config-tiddlywiki` enthält das Backstage-Wiki. Wenn du Probleme mit ~TiddlyDesktop hast, kannst du den ganzen Konfigurationsordner löschen. Dann fängt ~TiddlyDesktop mit den Standardeinstellungen neu an.
+Settings/UserConfig/Open: Konfigurationsordner öffnen
+
+Settings/WikiListTitle: Titel des Fensters mit der Wiki-Liste
+
+Help/Window: TiddlyDesktop-Hilfe
+Help/Select: Wähle ein Thema im Inhaltsverzeichnis. Ein Klick auf den Pfeil klappt ein Thema auf.
+Help/Introduction: Einführung
+Help/Introduction/Version: Das ist TiddlyDesktop, Version $1
+Help/Usage: Benutzung
+Help/Backups: Sicherungen
+Help/Internals: Interna
+Help/Development: Entwicklung
+
+Backstage/Title: ~TiddlyDesktop Backstage
+Backstage/Subtitle: hinter den Kulissen von ~TiddlyDesktop
+Backstage/ThisFolder: diesen Ordner
+
+App/OK: OK
+App/Cancel: Abbrechen
+App/Allow: Erlauben
+App/DontAllow: Nicht erlauben
+App/Open: Öffnen
+App/Later: Später
+
+App/Menu/File: Datei
+App/Menu/WikiList: Wiki-Liste
+App/Menu/NewWiki: Neues Wiki…
+App/Menu/NewFolderWiki: Neuer Wiki-Ordner…
+App/Menu/OpenFile: Datei öffnen…
+App/Menu/OpenFolder: Ordner öffnen…
+App/Menu/CloseWindow: Fenster schließen
+App/Menu/Quit: Beenden
+App/Menu/Edit: Bearbeiten
+App/Menu/Undo: Rückgängig
+App/Menu/Redo: Wiederholen
+App/Menu/Cut: Ausschneiden
+App/Menu/Copy: Kopieren
+App/Menu/Paste: Einfügen
+App/Menu/PasteAndMatchStyle: Einfügen und Stil anpassen
+App/Menu/Delete: Löschen
+App/Menu/SelectAll: Alles auswählen
+App/Menu/Link: Link zu einem Tiddler in einem anderen Wiki…
+App/Menu/Find: Suchen…
+App/Menu/FindNext: Weitersuchen
+App/Menu/FindPrevious: Rückwärts suchen
+App/Menu/View: Ansicht
+App/Menu/Reload: Neu laden
+App/Menu/ActualSize: Originalgröße
+App/Menu/ZoomIn: Vergrößern
+App/Menu/ZoomOut: Verkleinern
+App/Menu/FullScreen: Vollbild ein/aus
+App/Menu/DevTools: Entwicklerwerkzeuge ein/aus
+App/Menu/Window: Fenster
+App/Menu/Minimize: Minimieren
+App/Menu/Zoom: Zoomen
+App/Menu/Front: Alle nach vorne bringen
+App/Menu/About: Über $1
+App/Menu/Services: Dienste
+App/Menu/Hide: $1 ausblenden
+App/Menu/HideOthers: Andere ausblenden
+App/Menu/ShowAll: Alle einblenden
+App/Menu/QuitApp: $1 beenden
+
+App/Tray/Search: Suchen
+App/Tray/NewNote: Neue Notiz
+App/Tray/Settings: Einstellungen
+App/Tray/Help: Hilfe
+
+App/Page/AddWord: Zum Wörterbuch hinzufügen
+App/Page/OpenLink: Link im Browser öffnen
+App/Page/CopyLink: Link kopieren
+App/Page/CopyImage: Bild kopieren
+App/Page/SaveImage: Bild speichern unter…
+App/Page/Link: Link zu einem Tiddler in einem anderen Wiki…
+App/Page/CopyLinkTo: Link zu „$1“ kopieren
+App/Page/Links: Links hierher aus anderen Wikis
+
+App/Bar/Find: Auf der Seite suchen
+App/Bar/Previous: Zurück (Umschalt+Eingabe)
+App/Bar/Next: Weiter (Eingabe)
+App/Bar/Close: Schließen (Esc)
+App/Bar/Count: $1 von $2
+App/Bar/NotFound: nicht gefunden
+App/Bar/Smaller: Kleiner
+App/Bar/Larger: Größer
+App/Bar/Reset: Zurücksetzen
+App/Bar/Link: Link zu einem Tiddler in einem anderen Wiki
+App/Bar/Tiddlers: Tiddler
+App/Bar/WikiItself: Das Wiki selbst, $1
+App/Bar/NoTiddler: Kein Tiddler in deinen anderen Wikis enthält das.
+App/Bar/NoCursor: Der Cursor steht in keinem Text, deshalb wird der Link kopiert. Füge ihn ein, wo du ihn haben willst.
+App/Bar/Copied: Der Link wurde kopiert.
+
+App/Choose/NewWiki: Neues Wiki
+App/Choose/NewFolderWiki: Neuer Wiki-Ordner
+App/Choose/CreateFolder: Ordner erstellen
+App/Choose/MyWiki: Mein Wiki
+
+App/Wiki/NotOpened: Dieses Wiki konnte nicht geöffnet werden
+App/Wiki/NotAWiki: Wähle eine .html-Datei von TiddlyWiki oder einen Ordner, der eine Datei namens tiddlywiki.info enthält.
+App/Wiki/Missing: Es wurde verschoben, umbenannt oder gelöscht, oder sein Laufwerk ist nicht angeschlossen.
+App/Wiki/OpenFailed: Das Wiki konnte nicht geöffnet werden.
+App/Wiki/NotCreated: Das Wiki konnte nicht erstellt werden
+App/Wiki/SaveFirst: „$1“ hat Änderungen, die nicht gespeichert sind. Speichere es zuerst.
+App/Wiki/DidNotStart: „$1“ ist nicht gestartet.
+App/Wiki/NoTiddlers: Das ist kein TiddlyWiki, das Tiddler aufnehmen kann.
+App/Wiki/IsOpen: Dieses Wiki ist offen. Wähle einen anderen Namen.
+App/Wiki/NewReady: Das neue Wiki ist fertig.
+App/Wiki/NotInList: „$1“ ist nicht in der Liste der Wikis.
+App/Wiki/NotInListHint: Sobald es einmal geöffnet wurde, funktionieren Links dorthin.
+App/Wiki/FindIt: Suchen…
+App/Wiki/Permission: Darf „$1“ das benutzen: $2?
+App/Wiki/ShowFiles: Darf „$1“ Dateien aus diesem Ordner zeigen?
+App/Wiki/OpenLink: Diesen Link mit einem anderen Programm öffnen?
+App/Wiki/NotReachable: „$1“ ist für andere Computer nicht erreichbar
+App/Wiki/NoFile: Dieses Fenster hat keine Wiki-Datei
+App/Wiki/NotSaved: Deine Änderungen wurden nicht gespeichert.
+App/Wiki/StillNotSaved: Das Wiki wurde nicht gespeichert.
+
+App/NoPage: Diese Version hat keine Seite für $1
+App/NoPageHint: Die Schalter von Chromium funktionieren trotzdem: Gib sie auf der Befehlszeile an, wenn du TiddlyDesktop startest, zum Beispiel --force-device-scale-factor=1.5
+
+App/Changed/Outside: „$1“ wurde außerhalb dieses Fensters geändert.
+App/Changed/OutsideHint: Lade es neu, um die Änderungen zu sehen. Wenn du ohne sie weitermachst, werden sie beim Speichern mit deinen zusammengeführt.
+App/Changed/Also: „$1“ wurde auch außerhalb dieses Fensters geändert.
+App/Changed/BroughtIn: Deine Änderungen sind gespeichert, und diese Tiddler von der anderen Seite sind ebenfalls in der Datei:
+App/Changed/WhenLoaded: Du siehst sie, wenn das Wiki neu geladen wird.
+App/Changed/LoadAgain: Neu laden
+App/Changed/GoOn: Weitermachen
+App/Changed/More/other: … und $1 weitere
+
+App/Unsaved/Closed: „$1“ wurde geschlossen, bevor alles gespeichert war.
+App/Unsaved/Kept: Diese Änderungen wurden aufgehoben:
+App/Unsaved/KeptFrom: Diese Änderungen vom $1 wurden aufgehoben:
+App/Unsaved/Locked: Die aufgehobenen Änderungen sind mit einem anderen Passwort verschlüsselt. Mit diesem lassen sie sich nicht zurückholen.
+App/Unsaved/Bring: Zurückholen
+App/Unsaved/NotNow: Jetzt nicht
+App/Unsaved/Throw: Verwerfen
+
+App/Crashed/Twice: „$1“ ist zweimal abgestürzt.
+App/Crashed/Hint: Was nicht gespeichert war, wurde aufgehoben.
+App/Crashed/Again: Noch einmal versuchen
+App/Crashed/Close: Schließen
+
+App/Copy/Exists: $1 gibt es schon. Wähle einen anderen Namen.
+App/Copy/ExistsOrOpen: $1 gibt es schon. Wähle einen anderen Namen, oder öffne es stattdessen.
+App/Copy/Open: $1 ist offen. Schließe es zuerst, oder wähle einen anderen Namen.
+App/Copy/Nothing: Unter $1 gibt es nichts zu kopieren
+App/Copy/NoWiki: Unter $1 ist kein TiddlyWiki
+App/Copy/Answered: $1 hat mit $2 geantwortet
+App/Copy/NotReached: $1 war nicht erreichbar.
+App/Copy/Offline: tiddlywiki.com war nicht erreichbar. Deshalb hat das neue Wiki das TiddlyWiki, das mit TiddlyDesktop kommt, Version $1.
+App/Copy/NoWikiAt: Unter $1 ist kein Wiki
+App/Copy/NoCredentials: Die Datei mit den Zugangsdaten gibt es nicht: $1
+
+App/Save/Empty: Ein leeres Wiki wird nicht gespeichert
+App/Save/NotThere: Dieses Wiki darf nicht nach $1 schreiben
+App/Save/OneAtATime: In einem Wiki-Ordner werden Tiddler einzeln wiederhergestellt.
+App/Save/SameMoment: Das Wiki wurde im selben Moment gespeichert. Versuche es noch einmal.
+App/Save/Unreadable: Diese Version lässt sich nicht mehr lesen.
+
+App/Make/OnlyTiddlyWiki5: Nur eine Datei mit TiddlyWiki 5 kann aktualisiert werden.
+App/Make/Encrypted: Dieses Wiki ist verschlüsselt, nur es selbst kann es lesen.
+App/Make/NoTiddlers: In $1 wurden keine Tiddler gefunden
+App/Make/OtherFile: Dieses Wiki hat sein TiddlyWiki in einer eigenen Datei daneben. Es kann nur zusammen mit dieser Datei aktualisiert werden.
+App/Make/Lost: Es wurde nichts geändert, weil dabei etwas verloren gegangen wäre: $1
+App/Make/Already: Dieses Wiki hat schon TiddlyWiki $1.
+App/Make/Pictures/one: $1 Bild oder andere Datei liegt jetzt im Ordner „files“ des neuen Wikis.
+App/Make/Pictures/other: $1 Bilder und andere Dateien liegen jetzt im Ordner „files“ des neuen Wikis.
+App/Make/NoPictures/one: $1 Tiddler zeigt eine Datei, die nicht mitgenommen werden konnte.
+App/Make/NoPictures/other: $1 Tiddler zeigen Dateien, die nicht mitgenommen werden konnten.
+App/Make/Files/one: Der Ordner „files“ mit $1 Datei liegt jetzt neben dem neuen Wiki, das seine Bilder von dort zeigt.
+App/Make/Files/other: Der Ordner „files“ mit $1 Dateien liegt jetzt neben dem neuen Wiki, das seine Bilder von dort zeigt.
+App/Make/NoFiles/one: $1 Datei wurde nicht kopiert, weil es in $2 schon eine andere mit demselben Namen gibt.
+App/Make/NoFiles/other: $1 Dateien wurden nicht kopiert, weil es in $2 schon andere mit denselben Namen gibt.
+App/Make/NoFolder: In $1 ist kein Wiki
+App/Make/Stopped: TiddlyWiki wurde beim Starten beendet
+
+# Only on the phone
+App/Phone/AccessTitle: Zugriff auf deine Dateien
+App/Phone/AccessText: Deine Wikis sind gewöhnliche Dateien auf diesem Gerät, wo immer du sie aufbewahrst. Um sie dort zu öffnen und zu speichern, braucht TiddlyDesktop Zugriff auf alle Dateien.
+App/Phone/AccessYes: Zu den Einstellungen
+App/Phone/NoAccess: TiddlyDesktop hat keinen Zugriff auf deine Dateien.
+App/Phone/NoPath: Diese Datei liegt nicht auf dem Gerät selbst und kann deshalb von hier nicht geöffnet werden. Kopiere sie zuerst auf das Gerät.
+App/Phone/Missing: Die Datei wurde verschoben, umbenannt oder gelöscht, oder ihre Speicherkarte ist nicht im Gerät.
+App/Phone/Closed: Dieses Wiki ist nicht mehr offen.
+App/Phone/FolderName: Name des neuen Ordners
+App/Phone/Unsaved: „$1“ hat ungespeicherte Änderungen.
+App/Phone/UnsavedHint: Wenn du es jetzt schließt, gehen sie verloren.
+App/Phone/KeepOpen: Offen lassen
+App/Phone/CloseAnyway: Ohne Speichern schließen
+App/Phone/NotReachable: „$1“ ist für andere Geräte nicht erreichbar
+App/Phone/OpenLink: Diesen Link mit einer anderen App öffnen?
+App/Phone/NoApp: Keine App auf diesem Gerät kann das öffnen.
+App/Phone/SavedTo: In Downloads gespeichert: $1
+App/Phone/NotSaved: „$1“ konnte nicht gespeichert werden.
+App/Phone/NotInListHint: Füge es zur Liste hinzu, dann funktionieren Links dorthin.
+App/Phone/LeftBehind: Nicht alles wurde gespeichert
+App/Phone/Search: Suchen
+App/Phone/NewNote: Neue Notiz
+App/Phone/NoteTitle: Titel, wenn sie einen braucht
+App/Phone/NoteText: Etwas aufschreiben
+App/Phone/NoteKeep: Behalten
+App/Phone/NoteKept: Im Eingang der Wiki-Liste
+App/Phone/NoteLarge: Dieses Bild ist zu groß für eine Notiz.
+App/Phone/NoteFailed: Die Notiz konnte nicht geschrieben werden.
+App/Phone/Find: In diesem Wiki suchen
+App/Phone/Previous: Vorheriges
+App/Phone/Next: Nächstes
+App/Phone/Close: Schließen
+App/Phone/Size: Textgröße. Antippen für die ursprüngliche Größe.
+App/Phone/Smaller: Kleinerer Text
+App/Phone/Larger: Größerer Text
+App/Phone/Links: Links
+App/Phone/CopyLinkTo: Link für ein anderes Wiki kopieren zu
+App/Phone/WholeWiki: „$1“ als Ganzes
+App/Phone/SearchTiddlers: Alle Tiddler dieses Wikis durchsuchen
+App/Phone/NoTiddler: Kein Titel enthält das.
+App/Phone/LinkToWiki: Link zu anderem Wiki
+App/Phone/SearchWikis: Deine anderen Wikis durchsuchen
+App/Phone/LinkCopied: Link kopiert
+App/Phone/PullHint: Ziehe ein Wiki oben nach unten, um darin zu suchen oder seine Größe zu ändern
+App/Phone/NoHelper: Der Hilfsprozess von TiddlyDesktop startet auf diesem Gerät nicht.

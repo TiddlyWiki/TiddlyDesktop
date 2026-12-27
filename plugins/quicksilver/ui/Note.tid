@@ -1,12 +1,12 @@
 title: $:/Quicksilver/Note
-page-title: New note
+page-title: <$text text={{$:/language/TiddlyDesktop/Note/Window}}/>
 
 \whitespace trim
 <$keyboard key="ctrl-enter meta-enter" message="quicksilver-note-keep" class="td-note-window">
-<$edit-text tiddler="$:/temp/Quicksilver/note" field="caption" tag="input" placeholder="Title, if it needs one" class="td-note-caption"/>
-<$edit-text tiddler="$:/temp/Quicksilver/note" field="text" tag="textarea" autoHeight="no" placeholder="Write something down" focus="yes" class="td-note-input"/>
+<$edit-text tiddler="$:/temp/Quicksilver/note" field="caption" tag="input" placeholder={{$:/language/TiddlyDesktop/Note/Title}} class="td-note-caption"/>
+<$edit-text tiddler="$:/temp/Quicksilver/note" field="text" tag="textarea" autoHeight="no" placeholder={{$:/language/TiddlyDesktop/Note/Text}} focus="yes" class="td-note-input"/>
 <div class="td-note-foot">
-<span class="tc-muted">It waits in the inbox of the wiki list until you give it a place.</span>
-<$button message="quicksilver-note-keep" class="td-button td-primary">Keep</$button>
+<span class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Note/Hint}}/></span>
+<$button message="quicksilver-note-keep" class="td-button td-primary"><$text text={{$:/language/TiddlyDesktop/Note/Keep}}/></$button>
 </div>
 </$keyboard>

@@ -1,12 +1,12 @@
 title: $:/Quicksilver/Links
-page-title: Links of <$text text={{$:/temp/Quicksilver/links!!wiki-title}}/>
+page-title: <$text text={{{ [{$:/language/TiddlyDesktop/Links/Window}split[$1]join{$:/temp/Quicksilver/links!!wiki-title}] }}}/>
 
 \whitespace trim
 \define links(side,heading,empty)
 <div class="td-section">
-<h2 class="td-section-title">$heading$</h2>
+<h2 class="td-section-title"><$text text={{$:/language/TiddlyDesktop/Links/$heading$}}/></h2>
 <div class="td-card">
-<$list filter="[prefix[$:/temp/Quicksilver/links/$side$/]sort[title]]" emptyMessage="""<p class="tc-muted td-links-none">$empty$</p>""">
+<$list filter="[prefix[$:/temp/Quicksilver/links/$side$/]sort[title]]" emptyMessage="""<p class="tc-muted td-links-none"><$text text={{$:/language/TiddlyDesktop/Links/$empty$}}/></p>""">
 <$button class="tc-btn-invisible td-found">
 <$action-sendmessage $message="quicksilver-open-link" wiki={{!!wiki}} tiddler={{!!there}}/>
 <span class="td-found-title"><$text text={{!!name}}/></span>
@@ -20,10 +20,10 @@ page-title: Links of <$text text={{$:/temp/Quicksilver/links!!wiki-title}}/>
 <$let tiddler={{$:/temp/Quicksilver/links!!tiddler}}>
 <div class="td-page">
 <h1><$text text={{{ [<tiddler>!is[blank]] :else[{$:/temp/Quicksilver/links!!wiki-title}] }}}/></h1>
-<$list filter="[<tiddler>is[blank]]" variable="ignore" emptyMessage="""<<links in "Linked from other wikis" "No other wiki in the list has a link to this tiddler.">>""">
-<<links in "Linked from other wikis" "No other wiki in the list has a link to this one.">>
-<<links out "Links to other wikis" "This wiki has no links to others in the list.">>
+<$list filter="[<tiddler>is[blank]]" variable="ignore" emptyMessage="""<<links in In NoneToTiddler>>""">
+<<links in In NoneToWiki>>
+<<links out Out NoneOut>>
 </$list>
-<p class="tc-muted">To make a link,<$text text=" "/><$list filter="[{$:/temp/Quicksilver/platform}match[phone]]" variable="ignore" emptyMessage="right-click the text you are writing and choose “Link to a tiddler in another wiki”. Or right-click a tiddler, choose “Copy link”,">hold your finger on the text you are writing and tap “Link to other wiki”. Or pull a wiki down at its top, tap “Copy link”,</$list><$text text=" "/>and paste it into a tiddler of another wiki. A link goes by the name of the wiki, so it still works when both have been moved, or are on another computer or a phone.</p>
+<p class="tc-muted"><$text text={{{ [{$:/temp/Quicksilver/platform}match[phone]then{$:/language/TiddlyDesktop/Links/HintPhone}] :else[{$:/language/TiddlyDesktop/Links/HintComputer}] }}}/></p>
 </div>
 </$let>

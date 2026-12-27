@@ -20,6 +20,7 @@ contextBridge.exposeInMainWorld("tiddlydesktop", {
 		if(found) { ipcRenderer.sendSync("wiki-given", found); }
 		return found;
 	},
+	notSaved: () => ipcRenderer.sendSync("wiki-not-saved"),
 	prompt: (message, value) => ipcRenderer.sendSync("wiki-prompt", String(message === undefined ? "" : message), String(value === undefined || value === null ? "" : value))
 });
 
@@ -94,7 +95,7 @@ function inPage(kind) {
 				if(result === true) {
 					message.dispatchEvent(new Event("tiddlyfox-have-saved-file"));
 				} else {
-					window.alert("Your changes have not been saved.\n\n" + result);
+					window.alert(host.notSaved() + "\n\n" + result);
 				}
 			});
 		});

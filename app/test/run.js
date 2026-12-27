@@ -5,12 +5,12 @@ older Macs. TD_PATIENCE=<number> waits so many times longer before something cou
 */
 "use strict";
 const {spawn, execFileSync} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
-const ALL = ["look", "wikilist", "lifecycle", "attachments", "tw5-old", "tw5-new", "classic", "folder", "windows", "embeds", "guard", "history", "find", "rest", "unsaved", "view", "renew", "links", "writing"], only = process.argv.slice(2);
+const ALL = ["look", "wikilist", "lifecycle", "attachments", "tw5-old", "tw5-new", "classic", "folder", "windows", "embeds", "guard", "history", "find", "rest", "unsaved", "view", "renew", "links", "writing", "languages"], only = process.argv.slice(2);
 
 async function group(name, electron, fixtures, index) {
 	const work = fs.mkdtempSync(path.join(os.tmpdir(), "td-test-")), linux = process.platform === "linux", env = Object.assign({}, process.env, {TD_WORK: work, TD_FIXTURES: fixtures});
 	// Windows and macOS have one screen for all groups. A window that those of another group cover would get no input and paint nothing.
-	let args = [path.join(__dirname, "e2e.js"), "--group=" + name, "--user-data-dir=" + path.join(work, "data"), "--disable-backgrounding-occluded-windows"], command = electron;
+	let args = [path.join(__dirname, "e2e.js"), "--group=" + name, "--user-data-dir=" + path.join(work, "data"), "--lang=" + (name === "languages" ? "de" : "en-GB"), "--disable-backgrounding-occluded-windows"], command = electron;
 	if(linux) {
 		delete env.WAYLAND_DISPLAY;
 		env.XDG_SESSION_TYPE = "x11";

@@ -18,7 +18,7 @@ tags: $:/tags/Stylesheet
 
 .td-toolbar-item {
     display: inline-block;
-    margin-right: 1em;
+    margin-inline-end: 1em;
 }
 
 .td-logo {

@@ -1,15 +1,16 @@
 title: $:/TiddlyDesktop/Settings/Memory
-caption: Speed and memory
+caption: {{$:/language/TiddlyDesktop/Settings/Memory}}
 tags: $:/TiddlyDesktop/Settings
 
-<$checkbox tiddler="$:/config/Quicksilver/Pictures" field="text" checked="yes" unchecked="no" default="yes"> Show a picture of a wiki while it starts</$checkbox>
+\define minutes() <$edit-text tiddler="$:/config/Quicksilver/Sleep" tag="input" size="4" default="30"/>
+<$checkbox tiddler="$:/config/Quicksilver/Pictures" field="text" checked="yes" unchecked="no" default="yes"> <$text text={{$:/language/TiddlyDesktop/Settings/Memory/Pictures}}/></$checkbox>
 
-The picture is taken when the wiki has started and stays on this device. There is never one of an encrypted wiki.
+{{$:/language/TiddlyDesktop/Settings/Memory/PicturesHint}}
 
 <$list filter="[{$:/temp/Quicksilver/platform}match[computer]]" variable="ignore">
 
-<label>Put wikis to sleep that have not been used for <$edit-text tiddler="$:/config/Quicksilver/Sleep" tag="input" size="4" default="30"/> minutes</label>
+<label>{{$:/language/TiddlyDesktop/Settings/Memory/Sleep}}</label>
 
-A sleeping wiki gives its memory back and shows a picture of itself. It wakes when you click it, with the same tiddlers open. A wiki with unsaved changes or an open editor stays awake. 0 keeps all of them awake.
+{{$:/language/TiddlyDesktop/Settings/Memory/SleepHint}}
 
 </$list>

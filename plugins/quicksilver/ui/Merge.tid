@@ -1,17 +1,17 @@
 title: $:/Quicksilver/Merge
-page-title: Two versions of <$text text={{$:/temp/Quicksilver/merge!!wiki-title}}/>
+page-title: <$text text={{{ [{$:/language/TiddlyDesktop/Merge/Window}split[$1]join{$:/temp/Quicksilver/merge!!wiki-title}] }}}/>
 
 \whitespace trim
 <div class="td-page">
 <h1><$text text={{$:/temp/Quicksilver/merge!!wiki-title}}/></h1>
 <$list filter="[{$:/temp/Quicksilver/merge}!is[blank]]" variable="message" emptyMessage="""
 <$list filter="[{$:/temp/Quicksilver/merge!!whole}match[yes]]" variable="ignore" emptyMessage="{{||$:/Quicksilver/ui/merge-tiddlers}}">
-<p>Something else has changed this wiki's file since you opened it. The two can not be compared, because the tiddlers are encrypted or the file has another form.</p>
+<p><$text text={{$:/language/TiddlyDesktop/Merge/Whole}}/></p>
 <div class="td-row">
-<$button message="quicksilver-merge" param="both" class="td-button td-primary">Keep both</$button>
-<$button message="quicksilver-merge" param="mine">Keep only mine</$button>
+<$button message="quicksilver-merge" param="both" class="td-button td-primary"><$text text={{$:/language/TiddlyDesktop/Merge/KeepBoth}}/></$button>
+<$button message="quicksilver-merge" param="mine"><$text text={{$:/language/TiddlyDesktop/Merge/KeepMine}}/></$button>
 </div>
-<p class="tc-muted">“Keep both” puts your version into a new file beside the wiki, and the window shows the other one. “Keep only mine” saves over the other one, which stays in the backups.</p>
+<p class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Merge/WholeHint}}/></p>
 </$list>
 """>
 <p><$text text=<<message>>/></p>

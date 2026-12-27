@@ -1,4 +1,4 @@
 title: $:/TiddlyDesktop/Templates/EmptyPrerelease
-caption: Empty Tiddlywiki file (Prerelease)
+caption: {{$:/language/TiddlyDesktop/Settings/Templates/EmptyPrerelease}}
 source: https://tiddlywiki.com/prerelease/empty.html
 tags: template

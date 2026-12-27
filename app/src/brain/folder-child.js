@@ -2,7 +2,8 @@
 Runs one folder wiki's own TiddlyWiki server, in its own Node process, on a socket instead of a port.
 TiddlyWiki itself is unmodified. Arguments: path of boot.js, wiki folder, then optionally the settings
 for a second server that other computers can reach. TD_SOCKET names the socket, TD_HISTORY the folder for the versions
-of the wiki, if they are wanted, and TD_CACHE the file with what V8 has compiled before.
+of the wiki, if they are wanted, and TD_CACHE the file with what V8 has compiled before. TD_SPEAK is there only for the backstage
+wiki of a phone, which comes in all languages, and says which ones the user prefers.
 */
 "use strict";
 // From here on it may take as long as the wiki is large, see LIMITS in folder-server.js
@@ -68,6 +69,10 @@ process.on("message", m => { if(m === "stop") { stop(); } else if(m === "there?"
 // The app has gone, however it went: finish writing and leave
 process.on("disconnect", stop);
 
+if(process.env.TD_SPEAK) {
+	const languages = require("./languages");
+	require("./speak").install($tw, {list: languages.list(), load: languages.loader(boot, $tw), first: languages.pick(process.env.TD_SPEAK.split(","))});
+}
 $tw.boot.argv = [folder, "--listen", "port=TD_SOCKET", "host="].concat(network.length ? ["--listen", ...network] : []);
 $tw.boot.boot(() => setTimeout(() => {
 	keepVersion();

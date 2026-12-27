@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+Wenn du mit ~TiddlyWiki-Dateien arbeitest, wird jedes Mal eine Sicherung angelegt, wenn beim Speichern eine Datei überschrieben wird. Der vorherige Inhalt der Datei wird in eine Sicherungsdatei kopiert, zum Beispiel `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Der Name der Sicherungsdatei besteht aus dem Namen der ~TiddlyWiki-Datei und einem Datum:
+
+```
+index.20150109082810000.html
+```
+
+Den Pfad für die Sicherungen kannst du in den <<settings>> ändern.
+
+Du kannst Sicherungen in einem Unterordner neben jeder Datei aufbewahren:
+
+```
+./$filename$_backup/
+```
+
+Oder alle Sicherungen an einem gemeinsamen Ort:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Mit `$filepath$` im Pfad entstehen von selbst Unterordner für den Ordner jeder gesicherten Datei. Die Pfade sehen dann so aus: `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+Von Dateien mit TiddlyWiki 5 wird jedes Mal eine Sicherung angelegt, wenn beim Speichern eine Datei überschrieben wird. Der vorherige Inhalt der Datei wird in eine Sicherungsdatei kopiert, zum Beispiel `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Der Pfad der Sicherungsdatei kann ein vollständiger Pfad sein oder ein relativer, der von dem Ordner ausgeht, in dem die ~TiddlyWiki-Datei liegt. Er kann diese Platzhalter enthalten:
+
+* `$filename$` steht für den Dateinamen der ~TiddlyWiki-Datei
+* `$filepath$` steht für den ganzen Pfad der ~TiddlyWiki-Datei

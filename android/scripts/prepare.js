@@ -4,7 +4,9 @@ Gradle runs this before every build. Puts together what the app carries besides 
   jniLibs/<abi>/   Node, see node-runtime.js
   assets/node.zip  TiddlyWiki, the TiddlyDesktop plugin, the brain shared with the desktop version, node/main.js
   assets/page.js   what runs first in every page: page/host.js around the desktop version's own page scripts
-  assets/*.html    the page of the wiki list, and its picture for the very first start
+  assets/*.html    the page of the wiki list, and its pictures for the very first start
+  assets/texts/    what the app itself says, in each language
+  res/values-…     the few things that Android has to know beforehand, such as the name of a button on the home screen
 
 usage: node prepare.js <output folder> <cache folder>
 */
@@ -46,11 +48,12 @@ for(const name of ["plugins", "themes", "languages"]) { packAll(path.join(tw, na
 fs.cpSync(path.join(tw, "boot"), path.join(home, "boot"), {recursive: true});
 for(const name of ["package.json", "tiddlywiki.js", "license"]) { if(fs.existsSync(path.join(tw, name))) { fs.copyFileSync(path.join(tw, name), path.join(home, name)); } }
 packAll(path.join(resources, "plugins"), path.join(tree, "resources", "plugins"));
+fs.cpSync(path.join(resources, "languages"), path.join(tree, "resources", "languages"), {recursive: true});
 fs.copyFileSync(path.join(resources, "empty.html"), path.join(tree, "resources", "empty.html"));
 fs.cpSync(path.join(desktop, "src", "brain"), path.join(tree, "brain"), {recursive: true});
 fs.copyFileSync(path.join(here, "node", "main.js"), path.join(tree, "main.js"));
 
-const src = path.join(desktop, "src"), scripts = {address: "brain/address.js", "backstage-window": "backstage/backstage-window.js", interface: "backstage/interface.js", "wiki-list": "backstage/wiki-list.js",
+const src = path.join(desktop, "src"), scripts = {address: "brain/address.js", speak: "brain/speak.js", "backstage-window": "backstage/backstage-window.js", interface: "backstage/interface.js", "wiki-list": "backstage/wiki-list.js",
 	"page-tasks": "shim/page-tasks.js", preload: "shim/preload.js", "finish-syncing": "shim/finish-syncing.js"};
 const modules = Object.entries(scripts).map(([name, file]) => JSON.stringify(name) + ": function(require, module, exports, process, __dirname) {\n" + read(src, file) + "\n}").join(",\n");
 const page = "(function(config, modules) {\n" + read(here, "page", "host.js") + "\n})(__CONFIG__, {\n" + modules + "\n});";
@@ -61,7 +64,28 @@ fs.writeFileSync(path.join(assets, "page.js"), page.replace(/<\/script/gi, "<\\/
 const list = read(src, "backstage", "wiki-list.html"), WIDTH = "<meta charset=\"utf-8\">";
 assert(list.includes(WIDTH) && list.includes("<script src=\"wiki-list.js\"></script>"));
 fs.writeFileSync(path.join(assets, "wiki-list.html"), list.replace("<script src=\"wiki-list.js\"></script>\n", "").replace(WIDTH, WIDTH + "\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"));
-fs.copyFileSync(path.join(resources, "first-start.html"), path.join(assets, "first-start.html"));
+for(const name of fs.readdirSync(resources).filter(f => f.startsWith("first-start"))) { fs.copyFileSync(path.join(resources, name), path.join(assets, name)); }
+
+/*
+The app speaks before Node has started, so it has its texts at hand. The language is that of the backstage wiki, but at the very first
+start it is Android that knows what the user prefers, and it chooses among folders with names like values-b+de+DE. "language" says there
+which one it has taken. Android's own names for some languages are older than ours.
+*/
+const {list: languages, speech, pick} = require(path.join(desktop, "src", "brain", "languages")), res = path.join(out, "res"), OLD = {he: "iw", id: "in", yi: "ji"}, escaped = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/(["'\\@?])/g, "\\$1");
+const english = speech("en-GB"), told = {new_note: "App/Phone/NewNote", search: "App/Phone/Search", note_text: "App/Phone/NoteText"};
+fs.rmSync(res, {recursive: true, force: true});
+fs.mkdirSync(path.join(assets, "texts"));
+for(const name of ["en-GB", ...languages().map(fields => fields.name)]) {
+	const {tag, direction, texts} = speech(name), [language, ...rest] = name.split("-"), folders = ["b+" + [OLD[language] || language, ...rest].join("+")];
+	// What speakers from all other countries get
+	if(pick([language]) === name) { folders.push(OLD[language] || language); }
+	fs.writeFileSync(path.join(assets, "texts", name + ".json"), JSON.stringify({tag, direction, texts: Object.fromEntries(Object.entries(texts).filter(([key]) => key.startsWith("App/")))}));
+	for(const folder of folders) {
+		fs.mkdirSync(path.join(res, "values-" + folder), {recursive: true});
+		fs.writeFileSync(path.join(res, "values-" + folder, "strings.xml"), "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n    <string name=\"language\" translatable=\"false\">" + name + "</string>\n" +
+			Object.entries(told).map(([id, key]) => "    <string name=\"" + id + "\">" + escaped(texts[key] || english.texts[key]) + "</string>\n").join("") + "</resources>\n");
+	}
+}
 
 runtime(path.join(out, "jniLibs"), path.join(cache, "termux")).then(() => {
 	execFileSync("python3", ["-I", "-c", "import sys,os,zipfile\nout,root=sys.argv[1:]\nz=zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=9)\nfor d,_,fs in sorted(os.walk(root)):\n for f in sorted(fs):\n  p=os.path.join(d,f); i=zipfile.ZipInfo(os.path.relpath(p,root)); i.compress_type=zipfile.ZIP_DEFLATED; z.writestr(i,open(p,'rb').read())\nz.close()", path.join(assets, "node.zip"), tree]);

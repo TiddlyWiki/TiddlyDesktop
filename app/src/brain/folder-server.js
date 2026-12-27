@@ -3,7 +3,7 @@ Starts, talks to and stops the server process of a folder wiki.
 */
 "use strict";
 const fs = require("fs"), os = require("os"), path = require("path"), http = require("http"), crypto = require("crypto"),
-	{spawn} = require("child_process"), {Readable} = require("stream"), {ask, historyOf} = require("./helper");
+	{spawn} = require("child_process"), {Readable} = require("stream"), {ask, historyOf} = require("./helper"), {say} = require("./texts");
 
 const HOP = new Set(["connection", "keep-alive", "transfer-encoding", "host", "origin", "referer", "accept-encoding", "content-length"]);
 const running = new Set();
@@ -47,10 +47,11 @@ class FolderServer {
 	data: the folder with the user's data, for the versions of the wiki and the compile cache
 	network: {host, port, credentials, readers, writers} to serve the wiki to other computers as well
 	keep: whether to keep versions
+	languages: for the backstage wiki on a phone, what the user prefers, such as "de-AT,en". See speak.js.
 	limits: others than LIMITS, for the tests
 	*/
-	constructor(folder, {bootPath, data, network = null, onNetworkError = () => {}, keep = true, limits = {}}) {
-		Object.assign(this, {folder, bootPath, data, network, onNetworkError, history: keep ? historyOf(data, folder) : null, log: "", up: false, heard: 0, limits: Object.assign({}, LIMITS, limits), written: new Map()});
+	constructor(folder, {bootPath, data, network = null, onNetworkError = () => {}, keep = true, languages = "", limits = {}}) {
+		Object.assign(this, {folder, bootPath, data, network, onNetworkError, languages, history: keep ? historyOf(data, folder) : null, log: "", up: false, heard: 0, limits: Object.assign({}, LIMITS, limits), written: new Map()});
 	}
 
 	// Resolves once the server accepts requests. Safe to call again: restarts a server that has died.
@@ -81,7 +82,7 @@ class FolderServer {
 			this.network ? Object.entries(this.network).filter(([, v]) => v).map(([k, v]) => k + "=" + v) : []);
 		this.log = "";
 		const child = this.child = spawn(process.execPath, args, {
-			env: asNode({TD_SOCKET: this.socket, TD_HISTORY: this.history || "", TD_CACHE: cacheFile(this.data, this.bootPath)}),
+			env: asNode({TD_SOCKET: this.socket, TD_HISTORY: this.history || "", TD_SPEAK: this.languages, TD_CACHE: cacheFile(this.data, this.bootPath)}),
 			stdio: ["ignore", "pipe", "pipe", "ipc"], windowsHide: true
 		});
 		running.add(this);
@@ -117,7 +118,7 @@ class FolderServer {
 				if(m.networkError) { this.onNetworkError(m.networkError); }
 			});
 			child.on("error", reject);
-			this.exited.then(() => reject(new Error(this.log.trim() || "TiddlyWiki stopped while starting")));
+			this.exited.then(() => reject(new Error(this.log.trim() || say("Make/Stopped"))));
 		});
 	}
 

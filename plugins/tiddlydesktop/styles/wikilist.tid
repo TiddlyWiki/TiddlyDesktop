@@ -12,14 +12,14 @@ tags: $:/tags/Stylesheet
 
 .td-wikilist .td-wikilist-item {
 	border: none;
-	border-left: 5px solid transparent;
+	border-inline-start: 5px solid transparent;
 	margin: 0 0 1em 0;
     box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
     background: <<colour wikilist-item>>;
 }
 
 .td-wikilist .td-wikilist-item:hover {
-	border-left: 5px solid <<colour wikilist-item-border-hover>>;
+	border-inline-start: 5px solid <<colour wikilist-item-border-hover>>;
     box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.3);
 }
 
@@ -76,7 +76,7 @@ tags: $:/tags/Stylesheet
 
 .td-wikilist .td-wiki-toolbar-item {
 	display: inline-block;
-	margin-right: 1em;
+	margin-inline-end: 1em;
 }
 
 .td-wikilist .td-wikilist-button-open {

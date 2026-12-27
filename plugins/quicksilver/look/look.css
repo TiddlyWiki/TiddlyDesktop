@@ -44,7 +44,7 @@ body.td-backstage-tiddler-window {
 	padding: 12px max(24px, calc(50% - 470px)); font-size: calc(var(--size) * 0.933); color: var(--bar-ink); fill: var(--bar-ink); box-shadow: none; background: transparent;
 }
 .td-backstage-tiddler-window .td-toolbar-item { display: block; margin: 0; position: relative; }
-.td-backstage-tiddler-window .td-toolbar-item:first-child { margin-right: 10px; }
+.td-backstage-tiddler-window .td-toolbar-item:first-child { margin-inline-end: 10px; }
 .td-backstage-tiddler-window .td-logo { display: block; width: 36px; height: 36px; }
 .td-backstage-tiddler-window .td-file-input-wrapper { display: block; }
 .td-backstage-tiddler-window .td-toolbar .td-file-input-wrapper:hover button.td-button { background: color-mix(in srgb, var(--ink) 8%, var(--button)); }
@@ -54,13 +54,13 @@ body.td-backstage-tiddler-window {
 	background: linear-gradient(var(--bar), var(--bar)), color-mix(in srgb, var(--ground-plain) 80%, transparent);
 }
 /* The last three lead elsewhere, so they step back */
-.td-backstage-tiddler-window .td-toolbar-item.td-aside { margin-left: auto; }
+.td-backstage-tiddler-window .td-toolbar-item.td-aside { margin-inline-start: auto; }
 .td-backstage-tiddler-window .td-toolbar-item.td-aside ~ .td-toolbar-item, .td-backstage-tiddler-window .td-toolbar-item.td-aside { flex: none; }
 .td-backstage-tiddler-window :is(.td-toolbar-item.td-aside, .td-toolbar-item.td-aside ~ .td-toolbar-item) > button.td-button { border-color: transparent; background: transparent; color: var(--bar-ink); fill: var(--bar-ink); padding: 0 10px; }
 .td-backstage-tiddler-window :is(.td-toolbar-item.td-aside, .td-toolbar-item.td-aside ~ .td-toolbar-item) > button.td-button:hover { background: var(--hover); color: var(--ink); fill: var(--ink); }
 
 .td-backstage-tiddler-window .td-create-wiki-dropdown h2 { margin: 0; padding: 10px 10px 4px; font-size: calc(var(--size) * 0.867); font-weight: 600; color: var(--muted); letter-spacing: 0; }
-.td-backstage-tiddler-window .td-create-wiki-dropdown .td-file-input-wrapper button { display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; text-align: left; color: var(--ink); font-size: calc(var(--size) * 0.933); line-height: 1.4; }
+.td-backstage-tiddler-window .td-create-wiki-dropdown .td-file-input-wrapper button { display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; text-align: start; color: var(--ink); font-size: calc(var(--size) * 0.933); line-height: 1.4; }
 .td-backstage-tiddler-window .td-create-wiki-dropdown .td-file-input-wrapper button .tc-muted { overflow: hidden; text-overflow: ellipsis; font-size: calc(var(--size) * 0.833); }
 .td-backstage-tiddler-window .td-create-wiki-dropdown .td-file-input-wrapper:hover button { background: var(--hover); color: var(--ink); }
 .td-backstage-tiddler-window .td-create-wiki-dropdown .td-create-new button { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 10px; align-items: start; font-weight: 500; }
@@ -75,10 +75,10 @@ body.td-backstage-tiddler-window {
 	display: block; width: 100%; height: 46px; padding: 0 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); font-size: calc(var(--size) * 1.067); box-shadow: var(--shadow);
 }
 .td-backstage-tiddler-window .td-search::before {
-	content: ""; position: absolute; left: 16px; top: 15px; width: 16px; height: 16px; background: var(--faint); pointer-events: none;
+	content: ""; position: absolute; inset-inline-start: 16px; top: 15px; width: 16px; height: 16px; background: var(--faint); pointer-events: none;
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.7 1a5.7 5.7 0 0 1 4.5 9.2l3.5 3.5-1.2 1.2-3.5-3.5A5.7 5.7 0 1 1 6.700 1zm0 1.700a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.td-backstage-tiddler-window .td-search > button { position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; padding: 0; border-radius: 8px; fill: var(--muted); }
+.td-backstage-tiddler-window .td-search > button { position: absolute; inset-inline-end: 8px; top: 8px; width: 30px; height: 30px; padding: 0; border-radius: 8px; fill: var(--muted); }
 .td-backstage-tiddler-window .td-search > button:hover { background: var(--hover); }
 .td-backstage-tiddler-window .td-search > button svg { width: 12px; height: 12px; vertical-align: middle; }
 .td-backstage-tiddler-window .td-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; margin-bottom: 0; padding: 0; min-height: 0; }
@@ -115,14 +115,15 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-wiki-url .td-wiki-scheme-folder { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.300' stroke-linejoin='round'%3E%3Cpath d='M1.700 3h4.300l1.500 1.800h6.800v8.200h-12.600z'/%3E%3C/svg%3E"); }
 /* The end of a path says more than its beginning */
 .td-backstage-tiddler-window .td-wiki-url .td-wiki-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
+[dir=rtl] .td-backstage-tiddler-window .td-wiki-url .td-wiki-path { text-align: right; }
 
 .td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar-item { margin: 0; font-size: calc(var(--size) * 0.933); grid-row: 1 / 3; }
 .td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-button {
-	min-height: 32px; margin-left: -10px; padding: 0 10px; border: 1px solid transparent; background: transparent; color: var(--faint); fill: var(--faint); font-size: calc(var(--size) * 0.9); font-weight: 500;
+	min-height: 32px; margin-inline-start: -10px; padding: 0 10px; border: 1px solid transparent; background: transparent; color: var(--faint); fill: var(--faint); font-size: calc(var(--size) * 0.9); font-weight: 500;
 }
 .td-backstage-tiddler-window .td-wikilist .td-wikilist-item:is(:hover, :focus-within) .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-button { color: var(--muted); fill: var(--muted); }
 .td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-button:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); fill: var(--ink); }
-.td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-wikilist-button-open { margin-left: 0; padding: 0 14px; border-color: var(--line-strong); color: var(--ink); }
+.td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-wikilist-button-open { margin-inline-start: 0; padding: 0 14px; border-color: var(--line-strong); color: var(--ink); }
 .td-backstage-tiddler-window .td-wikilist .td-wikilist-item:is(:hover, :focus-within) .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-wikilist-button-open,
 .td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-wikilist-button-open:hover { background: var(--open); border-color: var(--open); color: var(--open-ink); }
 .td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-wikilist-button-remove:hover { background: var(--danger-ground); color: var(--danger); }
@@ -133,16 +134,24 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-wikilist .tc-edit-tags .tc-tag-list-item { display: inline-flex; margin: 0; }
 .td-backstage-tiddler-window .td-wikilist .tc-edit-tags .tc-tag-label { padding: 1px 9px; font-size: calc(var(--size) * 0.833); }
 .td-backstage-tiddler-window .td-wikilist .tc-edit-tags .tc-tag-label .tc-remove-tag-button { width: 0; margin: 0; padding: 0; overflow: hidden; opacity: 0; color: inherit; fill: inherit; font-size: inherit; transition: width .12s, opacity .12s; }
-.td-backstage-tiddler-window .td-wikilist .tc-edit-tags .tc-tag-label:is(:hover, :focus-within) .tc-remove-tag-button { width: 14px; opacity: 1; }
+.td-backstage-tiddler-window .td-wikilist .tc-edit-tags .tc-tag-label:is(:hover, :focus-within) .tc-remove-tag-button { box-sizing: border-box; width: 18px; padding-inline-start: 5px; opacity: 1; }
 .td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag { display: block; position: relative; }
-.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag > div:first-child { display: inline-flex; align-items: center; }
-.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag .tc-add-tag-name { margin: 0; }
+.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag > div:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag :is(.tc-add-tag-name, .tc-add-tag-button, .tc-btn-dropdown) { margin: 0; }
 .td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag .tc-add-tag-name input { width: 88px; padding: 1px 9px; border: 1px dashed transparent; border-radius: 99px; background: transparent; font-size: calc(var(--size) * 0.833); line-height: 1.45; transition: width .15s; }
 .td-backstage-tiddler-window .td-wikilist .td-wikilist-item:hover .tc-edit-add-tag .tc-add-tag-name input { border-color: var(--line-strong); }
-.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag .tc-add-tag-name input:focus { width: 150px; border-style: solid; background: var(--field); }
-.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag :is(.tc-add-tag-button, .tc-btn-dropdown) { display: none; }
-.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag:focus-within .tc-add-tag-button { display: inline; }
-.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag:focus-within .tc-btn-dropdown { display: inline-block; fill: var(--muted); }
+/* What is there depends on what has been typed. Whatever depends on the cursor alone would go away or move when one of the buttons is pressed. */
+.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag:has(input:is(:focus, :not(:placeholder-shown))) .tc-add-tag-name input { width: 150px; border-style: solid; border-color: var(--line-strong); background: var(--field); }
+.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag .tc-add-tag-name input:focus { border-color: var(--focus); }
+.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag .tc-add-tag-button { display: none; }
+.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag:has(input:not(:placeholder-shown)) .tc-add-tag-button { display: inline; }
+.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag .tc-btn-dropdown { display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border-radius: 99px; fill: var(--faint); }
+.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag .tc-btn-dropdown:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); fill: var(--ink); }
+.td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag .tc-btn-dropdown svg { width: 11px; height: 11px; margin: 0; }
+/* The arrow opens the list of tags. While somebody types, the list has opened by itself. Without any tags, there is no list. */
+.td-backstage-tiddler-window .td-wikilist :is(.td-no-tags, .tc-edit-add-tag:has(input:is(:focus, :not(:placeholder-shown))):has(.tc-block-dropdown)) .tc-btn-dropdown:not(.tc-small-gap) { display: none; }
+.td-backstage-tiddler-window .td-wikilist .tc-block-tags-dropdown:not(:has(.tc-tag-label)) { display: none; }
+.td-backstage-tiddler-window .td-wikilist .tc-block-tags-dropdown:not(:has(hr ~ * .tc-tag-label)) :is(hr, hr ~ *) { display: none; }
 .td-backstage-tiddler-window .td-wikilist .tc-edit-add-tag .tc-add-tag-button button { min-height: 24px; padding: 0 10px; border-radius: 99px; font-size: calc(var(--size) * 0.833); }
 .td-backstage-tiddler-window .tc-block-dropdown { border-radius: 10px; }
 
@@ -168,16 +177,18 @@ body.td-backstage-tiddler-window {
 /* Files held over the window */
 .td-backstage-tiddler-window .tc-droplink.tc-dragover::before {
 	inset: 14px; width: auto; height: auto; border: 2px dashed var(--focus); border-radius: 18px; background: color-mix(in srgb, var(--ground-plain) 86%, transparent); backdrop-filter: blur(3px);
-	color: var(--ink); font-size: calc(var(--size) * 1.333); font-weight: 600; line-height: calc(100vh - 32px); content: "Drop your TiddlyWiki files here to add them";
+	color: var(--ink); font-size: calc(var(--size) * 1.333); font-weight: 600; line-height: calc(100vh - 32px); content: var(--drop);
 }
 
 /* ---- Settings and Help: topics on the left, one of them on the right ---- */
 
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents, .td-backstage-tiddler-window .tc-table-of-contents + * { font-size: calc(var(--size) * 1); }
+/* The paragraph around it would make the page taller than the window */
+.td-backstage-tiddler-window p:has(> .tc-tabbed-table-of-contents, > .td-history) { margin: 0; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents { display: grid; grid-template-columns: 220px minmax(0, 1fr); width: 100%; min-height: 100vh; }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents { position: sticky; top: 0; align-self: start; justify-self: stretch; box-sizing: border-box; width: auto; min-width: 0; max-width: none; height: 100vh; overflow: auto; margin: 0; padding: 22px 12px; border: 0; border-right: 1px solid var(--line); background: var(--surface); z-index: 1; }
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents { position: sticky; top: 0; align-self: start; justify-self: stretch; box-sizing: border-box; width: auto; min-width: 0; max-width: none; height: 100vh; overflow: auto; margin: 0; padding: 22px 12px; border: 0; border-inline-end: 1px solid var(--line); background: var(--surface); z-index: 1; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents ol ol { padding-left: 20px; }
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents ol ol { padding-inline-start: 20px; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents li { position: relative; margin: 0; font-weight: 450; }
 /* An entry is one row: the arrow of a topic with others below it, or an empty place, and the name. All of the row leads there and lights up. */
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .tc-toc-item-row, .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents :is(.toc-item, .toc-item-selected) > .tc-toc-item-row:hover { position: relative; display: flex; align-items: stretch; margin: 0; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); }
@@ -185,8 +196,9 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .tc-toc-item-row > .tc-toc-link { flex: 1; padding: 6px 12px 6px 14px; border-radius: 8px; color: inherit; font-weight: inherit; text-decoration: none; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .toc-item-selected > .tc-toc-item-row > .tc-toc-link { font-weight: 600; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .tc-toc-item-row > .tc-toc-link svg, .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .tc-toc-chevron-blank { display: none; }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents button.tc-toc-chevron { position: absolute; left: 4px; top: 0; bottom: 0; width: 18px; padding: 0; fill: var(--faint); }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents button.tc-toc-chevron ~ .tc-toc-link { padding-left: 24px; }
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents button.tc-toc-chevron { position: absolute; inset-inline-start: 4px; top: 0; bottom: 0; width: 18px; padding: 0; fill: var(--faint); }
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents button.tc-toc-chevron ~ .tc-toc-link { padding-inline-start: 24px; }
+[dir=rtl] .td-backstage-tiddler-window .tc-table-of-contents button.tc-toc-chevron svg { transform: scaleX(-1); }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents button.tc-toc-chevron svg { width: 9px; height: 9px; vertical-align: middle; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content { box-sizing: border-box; width: auto; max-width: 760px; margin: 0; padding: 26px 34px 60px; border: 0; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content > :first-child { margin-top: 0; }
@@ -206,26 +218,26 @@ body.td-backstage-tiddler-window {
 }
 @media (max-width: 680px) {
 	.td-backstage-tiddler-window .td-toolbar { flex-wrap: wrap; row-gap: 10px; }
-	.td-backstage-tiddler-window .td-toolbar-item:first-child { order: -4; margin-right: auto; }
-	.td-backstage-tiddler-window .td-toolbar-item.td-aside, .td-backstage-tiddler-window .td-toolbar-item.td-aside ~ .td-toolbar-item { order: -3; margin-left: 0; }
+	.td-backstage-tiddler-window .td-toolbar-item:first-child { order: -4; margin-inline-end: auto; }
+	.td-backstage-tiddler-window .td-toolbar-item.td-aside, .td-backstage-tiddler-window .td-toolbar-item.td-aside ~ .td-toolbar-item { order: -3; margin-inline-start: 0; }
 	.td-backstage-tiddler-window .td-toolbar::before { content: ""; order: -2; flex-basis: 100%; height: 0; margin-top: -10px; }
 	.td-backstage-tiddler-window .td-toolbar-item > .td-file-input-wrapper button.td-button, .td-backstage-tiddler-window .td-toolbar-item > button.td-button { padding-inline: 11px; }
 	.td-backstage-tiddler-window .td-wikilist .td-wikilist-item, .td-backstage-tiddler-window .td-wikilist .td-wikilist-item:hover { grid-template-columns: 44px minmax(0, 1fr); padding: 14px; }
 	.td-backstage-tiddler-window .td-wikilist .td-wikilist-item .td-wiki-toolbar { grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; }
 	.td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item { margin-top: 10px; }
 	.td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item:has(.tc-edit-tags) { order: -1; flex-basis: 100%; margin: 0 0 0 58px; }
-	.td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-button { margin-left: 0; padding: 0 7px; font-size: calc(var(--size) * 0.867); }
-	.td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-wikilist-button-open { padding: 0 16px; margin-right: 4px; }
+	.td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-button { margin-inline-start: 0; padding: 0 7px; font-size: calc(var(--size) * 0.867); }
+	.td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-wikilist-button-open { padding: 0 16px; margin-inline-end: 4px; }
 	.td-backstage-tiddler-window .td-wikilist-info > .tc-reveal { grid-column: 1 / -1; grid-row: 4; }
 	.td-backstage-tiddler-window .td-wikilist .td-wiki-panel { grid-column: 1 / -1; }
 	.td-backstage-tiddler-window .tc-tabbed-table-of-contents { display: block; min-height: 0; }
 	/* The topics become a few lines of buttons above the text */
-	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents { display: block; position: static; float: none; width: auto; height: auto; padding: 12px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents { display: block; position: static; float: none; width: auto; height: auto; padding: 12px 14px; border-inline-end: 0; border-bottom: 1px solid var(--line); }
 	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents > ol, .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents > div > ol { display: flex; flex-wrap: wrap; gap: 6px; }
 	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents :is(.toc-item, .toc-item-selected) > .tc-toc-item-row, .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents :is(.toc-item, .toc-item-selected) > .tc-toc-item-row:hover { border: 1px solid var(--line); }
 	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents ol ol { margin-top: 6px; }
 	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .tc-toc-item-row > .tc-toc-link { padding: 7px 12px; }
-	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents button.tc-toc-chevron ~ .tc-toc-link { padding-left: 24px; }
+	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents button.tc-toc-chevron ~ .tc-toc-link { padding-inline-start: 24px; }
 	.td-backstage-tiddler-window .tc-tabbed-table-of-contents-content { float: none; width: auto; padding: 20px 18px 48px; }
 }
 /* Fingers need larger targets, and can not point at a row to see what it offers */
@@ -233,7 +245,7 @@ body.td-backstage-tiddler-window {
 	.td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-button { min-height: 40px; color: var(--muted); fill: var(--muted); }
 	.td-backstage-tiddler-window .td-wikilist .td-wiki-toolbar > .td-wiki-toolbar-item > button.td-wikilist-button-open { color: var(--ink); }
 	.td-backstage-tiddler-window .td-toolbar button.td-button { min-height: 40px; }
-	.td-backstage-tiddler-window .td-wikilist .tc-edit-tags .tc-tag-label .tc-remove-tag-button { width: 14px; opacity: 1; }
+	.td-backstage-tiddler-window .td-wikilist .tc-edit-tags .tc-tag-label .tc-remove-tag-button { box-sizing: border-box; width: 18px; padding-inline-start: 5px; opacity: 1; }
 	.td-backstage-tiddler-window .td-wikilist .td-wikilist-item:hover { background: none; }
 }
 @media (prefers-reduced-motion: reduce) { .td-backstage-tiddler-window * { transition: none !important; } }
@@ -246,7 +258,7 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-section-title .tc-muted { font-size: calc(var(--size) * 0.867); font-weight: 400; }
 .td-backstage-tiddler-window .td-card { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
 .td-backstage-tiddler-window .td-card:empty { display: none; }
-.td-backstage-tiddler-window button.td-found { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 16px; width: 100%; padding: 10px 16px; border-radius: 13px; text-align: left; color: var(--ink); }
+.td-backstage-tiddler-window button.td-found { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 16px; width: 100%; padding: 10px 16px; border-radius: 13px; text-align: start; color: var(--ink); }
 .td-backstage-tiddler-window button.td-found:hover { background: var(--hover); }
 .td-backstage-tiddler-window .td-found-row { display: flex; align-items: center; }
 .td-backstage-tiddler-window .td-found-row > .td-found { flex: 1; min-width: 0; }
@@ -269,7 +281,7 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-note-delete { padding: 8px; border-radius: 8px; fill: var(--faint); }
 .td-backstage-tiddler-window .td-note-delete:hover { background: var(--danger-ground); fill: var(--danger); }
 .td-backstage-tiddler-window .td-note-delete svg { width: 15px; height: 15px; vertical-align: top; }
-.td-backstage-tiddler-window button.td-menu-item { display: block; width: 100%; box-sizing: border-box; padding: 7px 10px; border-radius: 8px; text-align: left; color: var(--ink); font-size: calc(var(--size) * 0.933); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; }
+.td-backstage-tiddler-window button.td-menu-item { display: block; width: 100%; box-sizing: border-box; padding: 7px 10px; border-radius: 8px; text-align: start; color: var(--ink); font-size: calc(var(--size) * 0.933); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; }
 .td-backstage-tiddler-window button.td-menu-item:hover { background: var(--hover); }
 .td-backstage-tiddler-window button.td-selected, .td-backstage-tiddler-window button.td-selected:hover { background: color-mix(in srgb, var(--accent) 30%, transparent); }
 
@@ -282,12 +294,12 @@ body.td-backstage-tiddler-window {
 /* ---- Earlier versions, and two versions of one wiki ---- */
 
 .td-backstage-tiddler-window .td-history { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
-.td-backstage-tiddler-window .td-history-versions { position: sticky; top: 0; box-sizing: border-box; height: 100vh; overflow: auto; padding: 20px 12px; border-right: 1px solid var(--line); background: var(--surface); }
+.td-backstage-tiddler-window .td-history-versions { position: sticky; top: 0; box-sizing: border-box; height: 100vh; overflow: auto; padding: 20px 12px; border-inline-end: 1px solid var(--line); background: var(--surface); }
 .td-backstage-tiddler-window .td-history-versions h1 { margin: 0 10px 12px; font-size: calc(var(--size) * 1.133); }
 .td-backstage-tiddler-window .td-history-versions input { width: calc(100% - 16px); margin: 0 8px 10px; }
 .td-backstage-tiddler-window .td-history-versions p { margin: 0 10px; font-size: calc(var(--size) * 0.9); }
 .td-backstage-tiddler-window .td-history-versions p:empty { display: none; }
-.td-backstage-tiddler-window button.td-version { display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 9px; text-align: left; color: var(--ink); }
+.td-backstage-tiddler-window button.td-version { display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 9px; text-align: start; color: var(--ink); }
 .td-backstage-tiddler-window button.td-version:hover { background: var(--hover); }
 .td-backstage-tiddler-window .td-version-time { display: flex; align-items: center; gap: 8px; font-size: calc(var(--size) * 0.933); font-weight: 600; font-variant-numeric: tabular-nums; }
 .td-backstage-tiddler-window .td-version-what { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: calc(var(--size) * 0.867); }
@@ -316,10 +328,12 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-side-head { display: block; font-size: calc(var(--size) * 0.9); font-weight: 600; }
 .td-backstage-tiddler-window .td-side pre { max-height: 260px; overflow: auto; margin: 8px 0 0; padding: 0; border: 0; background: none; font-size: calc(var(--size) * 0.867); white-space: pre-wrap; overflow-wrap: anywhere; }
 .td-backstage-tiddler-window .td-setting { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 10px 0; }
-.td-backstage-tiddler-window .td-setting label > span { display: inline-block; width: 90px; }
+.td-backstage-tiddler-window .td-setting label { max-width: 100%; }
+.td-backstage-tiddler-window .td-setting label > span { display: inline-block; min-width: 90px; }
+.td-backstage-tiddler-window .td-setting input { width: 270px; max-width: 100%; box-sizing: border-box; }
 @media (max-width: 680px) {
 	.td-backstage-tiddler-window .td-history { display: block; }
-	.td-backstage-tiddler-window .td-history-versions { position: static; height: auto; max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); }
+	.td-backstage-tiddler-window .td-history-versions { position: static; height: auto; max-height: 45vh; border-inline-end: 0; border-bottom: 1px solid var(--line); }
 	.td-backstage-tiddler-window .td-history-hint { margin-top: 40px; }
 	.td-backstage-tiddler-window .td-history-version, .td-backstage-tiddler-window .td-page { padding: 18px 16px 40px; }
 	.td-backstage-tiddler-window .td-sides { grid-template-columns: 1fr; }

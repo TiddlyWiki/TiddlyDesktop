@@ -3,7 +3,7 @@ The save engine. Every byte that reaches a single-file wiki goes through writeWi
 Plain Node with no GUI code, so Android can share it.
 */
 "use strict";
-const fs = require("fs"), path = require("path");
+const fs = require("fs"), path = require("path"), {say} = require("./texts");
 
 const pause = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
@@ -17,7 +17,7 @@ Write via a temp file and an atomic rename, so the file is only ever the old wik
 The real path is resolved first: renaming over a symlink would replace the link, not the wiki.
 */
 function writeWiki(file, text) {
-	if(typeof text !== "string" || !text) { throw new Error("Refusing to save an empty wiki"); }
+	if(typeof text !== "string" || !text) { throw new Error(say("Save/Empty")); }
 	let target = file, mode = null;
 	try { target = fs.realpathSync(file); } catch(e) { /* a new file has no real path yet */ }
 	fs.mkdirSync(path.dirname(target), {recursive: true});
@@ -95,7 +95,7 @@ function backup(file, pattern) {
 function save({own, claimed, text, kind, backups, backupPath}) {
 	try {
 		const target = resolveTarget(own, claimed, kind);
-		if(!target) { return "This wiki may not write to " + claimed; }
+		if(!target) { return say("Save/NotThere", claimed); }
 		// Classic makes its own backups
 		if(backups && kind !== "classic") { backup(target, backupPath); }
 		writeWiki(target, text);

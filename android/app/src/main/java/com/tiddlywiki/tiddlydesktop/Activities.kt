@@ -1,5 +1,6 @@
 package com.tiddlywiki.tiddlydesktop
 
+import com.tiddlywiki.tiddlydesktop.Speech.say
 import android.app.Activity
 import android.app.ActivityManager
 import android.content.Intent
@@ -73,7 +74,9 @@ class WikiActivity : Screen() {
     private var again = false
     private var picture: android.widget.ImageView? = null
     private var touched = false
+    /** Made anew once the app speaks another language */
     var panel: Panel? = null
+        get() { if (field?.outdated == true) field = Panel(this, page!!); return field }
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -90,13 +93,13 @@ class WikiActivity : Screen() {
         }
         colour(if (night) Color.BLACK else Color.WHITE)
         named(File(path).name)
-        Paths.whenAllowed(this, denied = { refuse(getString(R.string.no_access, path)) }) { start() }
+        Paths.whenAllowed(this, denied = { refuse(path + "\n\n" + say("Phone/NoAccess")) }) { start() }
     }
 
     private fun start() = Shell.later {
         val answer = try { Brain.call("inspect", mapOf("path" to path)) as JSONObject } catch (e: Exception) { return@later Shell.main { refuse(e.message ?: e.toString()) } }
         Shell.main {
-            val found = answer.optJSONObject("found") ?: return@main refuse(getString(if (answer.getBoolean("exists")) R.string.not_a_wiki else R.string.missing, path))
+            val found = answer.optJSONObject("found") ?: return@main refuse(path + "\n\n" + say(if (answer.getBoolean("exists")) "Wiki/NotAWiki" else "Phone/Missing"))
             if (isFinishing) return@main
             val kind = found.getString("kind")
             val wiki = Wiki(path, intent.getStringExtra("listed") ?: ((if (kind == "folder") "wikifolder://" else "wikifile://") + path), kind, found.getBoolean("twice"))
@@ -130,7 +133,7 @@ class WikiActivity : Screen() {
         Trace.mark("wiki live")
         uncover()
         val page = page ?: return
-        Options.once("pull") { android.widget.Toast.makeText(this, R.string.pull_hint, android.widget.Toast.LENGTH_LONG).show() }
+        Options.once("pull") { android.widget.Toast.makeText(this, say("Phone/PullHint"), android.widget.Toast.LENGTH_LONG).show() }
         if (!touched) root.postDelayed({ if (!touched && Shell.front === this && !page.leaving) Pictures.take(this, page) }, 1500)
     }
     override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean { touched = true; return super.dispatchTouchEvent(event) }
@@ -139,7 +142,7 @@ class WikiActivity : Screen() {
         page?.let { Shell.look(it) }
     }
 
-    private fun refuse(why: String) = dialog(R.string.not_opened, why, R.string.ok, 0) { finishAndRemoveTask() }
+    private fun refuse(why: String) = dialog(say("Wiki/NotOpened"), why, "OK", null) { finishAndRemoveTask() }
 
     @Suppress("DEPRECATION")
     fun named(name: String) {
@@ -155,11 +158,11 @@ class WikiActivity : Screen() {
             Shell.main {
                 ready()
                 if (writing == null || isFinishing) return@main
-                Picker(this, R.string.link_to_tiddler, R.string.search_wikis, R.string.no_tiddler_there, { query, then ->
+                Picker(this, "Bar/Link", "Phone/SearchWikis", "Bar/NoTiddler", { query, then ->
                     if (query.isEmpty()) then(emptyList()) else Shell.lookUp(query, page.wiki!!.url, writing) { hits ->
                         then((0 until hits.length()).map { hits.getJSONObject(it) }.map {
                             val title = it.getString("title")
-                            if (title.isEmpty()) Picker.Row(it.getString("wiki"), "", getString(R.string.wiki_itself, it.getString("file")), it.getString("link"))
+                            if (title.isEmpty()) Picker.Row(it.getString("wiki"), "", say("Bar/WikiItself", it.getString("file")), it.getString("link"))
                             else Picker.Row(title, it.getString("wiki"), (it.getString("before") + it.getString("match") + it.getString("after")).trim(), it.getString("link"))
                         })
                     }
@@ -229,7 +232,7 @@ class OpenActivity : Activity() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         val path = intent.data?.let { Paths.of(this, it) }
-        if (path != null) Shell.open(null, path) else android.widget.Toast.makeText(this, R.string.no_path, android.widget.Toast.LENGTH_LONG).show()
+        if (path != null) Shell.open(null, path) else android.widget.Toast.makeText(this, say("Phone/NoPath"), android.widget.Toast.LENGTH_LONG).show()
         finish()
     }
 }

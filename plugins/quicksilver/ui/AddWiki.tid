@@ -1,0 +1,30 @@
+title: WikiListToolbar/AddWiki
+tags: toolbar
+
+\whitespace trim
+\define add(icon,caption,attributes)
+<div class="td-file-input-wrapper td-create-new">
+	<$button class="tc-btn-invisible">
+		<$action-popup $state="$:/state/popup/add-wiki-dropdown"/>
+		<$transclude tiddler=<<__icon__>>/>
+		<span class="td-create-new-text">
+			<$text text={{{ [<__caption__>addprefix[$:/language/TiddlyDesktop/Toolbar/]get[text]] }}}/>
+			<div class="tc-muted">
+				<$text text={{{ [<__caption__>addprefix[$:/language/TiddlyDesktop/Toolbar/]addsuffix[Hint]get[text]] }}}/>
+			</div>
+		</span>
+	</$button>
+	<$browse message="tiddlydesktop-add-wiki-path" $attributes$/>
+</div>
+\end
+
+<$button popup="$:/state/popup/add-wiki-dropdown" class="td-button">
+	{{$:/core/images/file}}
+	<$text text={{$:/language/TiddlyDesktop/Toolbar/AddWiki}}/>
+</$button>
+<$reveal tag="div" state="$:/state/popup/add-wiki-dropdown" type="popup">
+	<div class="tc-drop-down td-create-wiki-dropdown td-add-wiki-dropdown">
+		<<add "$:/core/images/file" AddWikiFile>>
+		<<add "$:/core/images/folder" AddWikiFolder nwdirectory>>
+	</div>
+</$reveal>

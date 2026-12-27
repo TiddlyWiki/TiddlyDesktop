@@ -9,6 +9,95 @@ const json = texts => { const w = read(EMPTY), all = new Map(w.tiddlers); for(co
 const div = texts => read("<html><div id=\"shadowArea\">\n<div title=\"A\">\n<pre>shadow</pre>\n</div>\n</div>\n<div id=\"storeArea\">\n</div>\n<!--POST-STOREAREA--></html>").build(new Map(Object.entries(texts).map(([title, text]) => [title, {title, text}])));
 const textsOf = file => Object.fromEntries([...read(fs.readFileSync(file, "utf8")).tiddlers].filter(([t]) => !t.startsWith("$:/")).map(([t, f]) => [t, f.text]));
 
+// The texts of TiddlyDesktop: every one that is asked for is there, and every translation has the same things in it as the English one
+function translations() {
+	const {pick, own, list} = require("../src/brain/languages"), {speaker, OURS} = require("../src/brain/speak"), root = path.join(__dirname, "..", ".."), english = own("en-GB"), keys = Object.keys(english);
+	for(const [wished, name] of [["de-AT,en", "de-AT"], ["de", "de-DE"], ["de-CH", "de-CH"], ["de-LI", "de-DE"], ["en-US", "en-US"], ["en-AU", "en-GB"], ["en", "en-GB"], ["pt-BR", "pt-BR"], ["pt", "pt-PT"], ["zh-TW", "zh-TW"], ["zh-MO", "zh-Hant"], ["zh-Hant-HK", "zh-HK"], ["zh-CN", "zh-CN"], ["zh-SG", "zh-Hans"], ["zh", "zh-Hans"], ["fr-CA", "fr-FR"],
+		["ar", "ar-PS"], ["xx,ja", "ja-JP"], ["he_IL.UTF-8".split(".")[0], "he-IL"], ["tlh", "en-GB"], ["", "en-GB"]]) {
+		const names = ["en-GB"].concat(list().map(f => f.name)), found = pick(wished.split(","));
+		assert(names.includes(found), found);
+		if(names.includes(name)) { assert.equal(found, name, wished); }
+	}
+	const say = (tag, texts) => speaker(key => texts[key], () => tag);
+	assert.equal(say("de", {"n/one": "$1 Tag", "n/other": "$1 Tage"})("n", 1), "1 Tag");
+	assert.equal(say("de", {"n/one": "$1 Tag", "n/other": "$1 Tage"})("n", 0), "0 Tage");
+	const polish = say("pl", {"n/one": "$1 dzień", "n/few": "$1 dni", "n/many": "$1 dni!", "n/other": "$1 dnia"});
+	assert.deepEqual([1, 3, 5, 22].map(n => polish("n", n)), ["1 dzień", "3 dni", "5 dni!", "22 dni"]);
+	assert.equal(say("en", {a: "$1 of $2, $3 $&"})("a", "$2", "x"), "$2 of x, $3 $&", "what is put in is not looked at again");
+	assert.equal(say("en", {})("nothing", 1), "nothing");
+
+	// Everything the pages and the program say
+	const folders = ["plugins/tiddlydesktop", "plugins/quicksilver", "app/src"], asked = new Map(), read = [];
+	for(const folder of folders) { for(const f of fs.readdirSync(path.join(root, folder), {recursive: true})) { if(/\.(?:tid|js|html|css)$/.test(f)) { read.push([path.join(folder, f), fs.readFileSync(path.join(root, folder, f), "utf8")]); } } }
+	for(const [file, text] of read) {
+		for(const m of text.matchAll(/\$:\/language\/TiddlyDesktop\/([\w/]+)(?=[\]}"'!|\s])/g)) { if(!m[1].endsWith("/")) { asked.set(m[1], file); } }
+		for(const m of text.matchAll(/\bsay\("([A-Z][\w/]*)"/g)) { if(!m[1].endsWith("/")) { asked.set((file.includes("bar-preload") ? "App/Bar/" : file.startsWith(path.join("app", "src")) && !file.includes("backstage") ? "App/" : "") + m[1], file); } }
+	}
+	// The Android app hands some keys on before it looks for their text
+	const kotlin = path.join(root, "android", "app", "src", "main", "java", "com", "tiddlywiki", "tiddlydesktop"), phone = fs.readdirSync(kotlin).map(f => path.join(kotlin, f)).concat(["node/main.js", "scripts/prepare.js"].map(f => path.join(root, "android", f))).map(f => fs.readFileSync(f, "utf8")).join("\n");
+	for(const m of phone.matchAll(/\bsay\("([A-Z][\w/]*)"|"(?:App\/)?((?:Phone|Wiki|Changed|Unsaved|Bar|Page|Choose)\/\w+)"/g)) { asked.set("App/" + (m[1] || m[2]), "the Android app"); }
+	assert.equal(keys.filter(key => key.startsWith("App/Phone/") && !asked.has(key)).join("\n"), "", "texts for Android that it does not use");
+	assert(asked.size > 200, "found only " + asked.size + " texts in the code");
+	const known = key => key in english || key + "/other" in english, missing = [...asked].filter(([key]) => !known(key) && !(key.startsWith("App/") && known(key.slice(4))));
+	assert.equal(missing.map(m => m.join(" in ")).join("\n"), "", "texts that nobody has written");
+
+	const marks = text => (text.match(/\$\d|<<[\w-]+>>|`[^`]*`|\{\{[^}]*\}\}|^!+|^\*+|```/gm) || []).sort().join(" ");
+	for(const name of fs.readdirSync(path.join(root, "translations")).filter(f => fs.statSync(path.join(root, "translations", f)).isDirectory())) {
+		const texts = own(name), base = key => english[key] === undefined ? english[key.replace(/[^/]*$/, "other")] : english[key];
+		assert.equal(keys.filter(key => !(key in texts) && !/\/(?:one|other)$/.test(key)).join("\n"), "", name + " lacks these");
+		for(const key of Object.keys(texts)) {
+			assert(typeof base(key) === "string", name + " has a text that English has not: " + key);
+			assert.equal(marks(texts[key]).replace(/\$1 ?/g, key.endsWith("/one") ? "" : "$&"), marks(base(key)).replace(/\$1 ?/g, key.endsWith("/one") ? "" : "$&"), name + ": " + key);
+		}
+	}
+	assert(OURS.startsWith("$:/language/"));
+	return everyLanguage();
+}
+
+// Choose each of them once in a wiki, wait until it is quiet again, and see that only the chosen ones are filled in
+async function everyLanguage() {
+	const {install} = require("../src/brain/speak"), {list, loader} = require("../src/brain/languages"), boot = require.resolve("tiddlywiki/boot/boot.js"), $tw = require(boot).TiddlyWiki(), resources = path.join(__dirname, "..", "resources", "plugins", "tiddlywiki");
+	let told = 0, rounds = 0;
+	$tw.boot.argv = ["++" + path.join(resources, "tiddlydesktop"), "++" + path.join(resources, "quicksilver"), path.join(path.dirname(boot), "..", "editions", "empty")];
+	const {say, current} = install($tw, {list: list(), load: loader(boot, $tw), first: "de-DE", changed: () => { told++; }});
+	await new Promise(done => $tw.boot.boot(done));
+	assert.equal(say("Toolbar/Settings"), "Einstellungen");
+	$tw.wiki.addEventListener("change", () => { rounds++; });
+	const quiet = async() => { for(let before = -1; before !== rounds;) { before = rounds; assert(rounds < 1000, "never quiet after " + current().tag); for(let i = 0; i < 5; i++) { await new Promise(done => setImmediate(done)); } } };
+	await quiet();
+	for(const {title, name, dependents} of list()) {
+		const before = [told, rounds];
+		$tw.wiki.addTiddler({title: "$:/language", text: title});
+		await quiet();
+		assert(told - before[0] === 1 && rounds - before[1] < 6, name + " told " + (told - before[0]) + " times in " + (rounds - before[1]) + " rounds");
+		assert.equal(current().tag, name);
+		if(name.startsWith("de")) { assert.equal(say("Toolbar/Settings"), "Einstellungen", name); }
+		for(const needed of [title].concat($tw.utils.parseStringArray(dependents || ""))) { assert(!$tw.wiki.getTiddlerText(needed).endsWith("{} }"), needed + " is empty for " + name); }
+	}
+	// A newer version of the user's own in front of ours, and away again
+	$tw.wiki.addTiddler({title: "$:/languages/zh-TW", name: "zh-TW", "plugin-type": "language", type: "application/json", text: "{\"tiddlers\":{}}"});
+	await quiet();
+	assert.equal($tw.wiki.getTiddler("$:/languages/zh-TW").fields.bundled, undefined);
+	$tw.wiki.deleteTiddler("$:/languages/zh-TW");
+	await quiet();
+	assert.equal($tw.wiki.getTiddler("$:/languages/zh-TW").fields.bundled, "yes", "ours is back");
+	// The same while TiddlyWiki is still writing it to the disk. If ours were back before the file is gone, the file would stay.
+	const there = () => $tw.wiki.tiddlerExists("$:/languages/ko-KR"), wait = () => new Promise(done => setTimeout(done, 250));
+	$tw.wiki.addTiddler({title: "$:/languages/ko-KR", name: "ko-KR", "plugin-type": "language", type: "application/json", text: "{\"tiddlers\":{}}"});
+	await quiet();
+	const syncer = $tw.syncer = {tiddlerInfo: {}, numTasksInProgress: 1};
+	$tw.wiki.deleteTiddler("$:/languages/ko-KR");
+	await wait();
+	assert(!there(), "it is still being saved");
+	Object.assign(syncer, {tiddlerInfo: {"$:/languages/ko-KR": {}}, numTasksInProgress: 0});
+	await wait();
+	assert(!there(), "it is saved and not yet deleted");
+	syncer.tiddlerInfo = {};
+	await wait();
+	assert.equal($tw.wiki.getTiddler("$:/languages/ko-KR").fields.bundled, "yes", "the file is gone, ours is back");
+	delete $tw.syncer;
+}
+
 // What is not saved yet outlives the program
 async function drafts() {
 	const folder = path.join(dir, "drafts"), make = () => require("../src/brain/drafts")(folder), first = make();
@@ -391,6 +480,7 @@ try {
 	fs.writeFileSync(path.join(dir, "state.json"), "{broken");
 	assert.deepEqual(new State(path.join(dir, "state.json")).data.settings.noBackups, []);
 	assert.ok(files.isMedia("/x/a.PNG") && files.isMedia("/x/a.pdf") && !files.isMedia("/etc/passwd") && !files.isMedia("/x/a.html") && !files.isMedia("/x/.env"));
+	await translations();
 	saveGuard();
 	timeMachine();
 	await drafts();

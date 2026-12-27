@@ -39,7 +39,7 @@ object Brain {
         val socket = File(context.cacheDir, "brain-" + java.lang.Long.toHexString(System.nanoTime()))
         context.cacheDir.listFiles { f -> f.name.startsWith("brain-") }?.forEach { it.delete() }
         val builder = ProcessBuilder(File(info.nativeLibraryDir, "libnode.so").path, File(app, "main.js").path).directory(app).redirectErrorStream(true)
-        builder.environment().putAll(mapOf("TD_DATA" to data.path, "TD_SOCKET" to socket.path, "HOME" to data.path, "TMPDIR" to context.cacheDir.path, "OPENSSL_CONF" to "/dev/null"))
+        builder.environment().putAll(mapOf("TD_DATA" to data.path, "TD_SOCKET" to socket.path, "HOME" to data.path, "TMPDIR" to context.cacheDir.path, "OPENSSL_CONF" to "/dev/null", "TD_LANGUAGES" to Speech.wished))
         val started = Run(builder.start(), socket.path)
         Thread({
             try {
@@ -99,6 +99,6 @@ object Brain {
             if (answer.has("error")) throw Problem(answer.getString("error"))
             return answer.get("result").takeIf { it != JSONObject.NULL }
         }
-        throw Problem("TiddlyDesktop's helper process does not start on this device.")
+        throw Problem(Speech.say("Phone/NoHelper"))
     }
 }

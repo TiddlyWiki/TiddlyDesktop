@@ -1,5 +1,6 @@
 package com.tiddlywiki.tiddlydesktop
 
+import com.tiddlywiki.tiddlydesktop.Speech.say
 import android.app.Activity
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -36,7 +37,7 @@ object Notes {
         folder.mkdirs()
         val fresh = File(folder, "$id.new")
         fresh.writeText(JSONObject(fields + mapOf("id" to id, "created" to id)).toString())
-        if (!fresh.renameTo(File(folder, "$id.json"))) throw java.io.IOException("The note could not be written.")
+        if (!fresh.renameTo(File(folder, "$id.json"))) throw java.io.IOException(say("Phone/NoteFailed"))
         deliver()
     }
     fun deliver() = Shell.later {
@@ -59,8 +60,13 @@ class NoteActivity : Activity() {
         super.onCreate(state)
         setContentView(R.layout.note)
         window.setLayout(-1, -2)
+        window.directed()
+        title = say("Phone/NewNote")
         caption = findViewById(R.id.caption)
         text = findViewById(R.id.text)
+        caption.hint = say("Phone/NoteTitle")
+        text.hint = say("Phone/NoteText")
+        findViewById<android.widget.Button>(R.id.keep).text = say("Phone/NoteKeep")
         shared = intent.action == Intent.ACTION_SEND
         if (state == null) {
             caption.setText(if (shared) intent.getStringExtra(Intent.EXTRA_SUBJECT) else drafts.getString("caption", ""))
@@ -75,7 +81,7 @@ class NoteActivity : Activity() {
     private fun load() {
         @Suppress("DEPRECATION") val uri = intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM) ?: return
         val bytes = try { contentResolver.openInputStream(uri)?.use { it.readBytes() } } catch (e: Exception) { null } ?: return
-        if (bytes.size > 8_000_000) { Toast.makeText(this, R.string.note_large, Toast.LENGTH_LONG).show(); return finish() }
+        if (bytes.size > 8_000_000) { Toast.makeText(this, say("Phone/NoteLarge"), Toast.LENGTH_LONG).show(); return finish() }
         picture = (contentResolver.getType(uri) ?: intent.type!!) to bytes
         findViewById<ImageView>(R.id.picture).apply { setImageURI(uri); visibility = View.VISIBLE }
         text.visibility = View.GONE
@@ -89,7 +95,7 @@ class NoteActivity : Activity() {
             mapOf("type" to image.first, "text" to if (image.first == "image/svg+xml") image.second.toString(Charsets.UTF_8) else Base64.encodeToString(image.second, Base64.NO_WRAP))
         try { Notes.keep(body + mapOf("caption" to title)) } catch (e: Exception) { Toast.makeText(this, e.message, Toast.LENGTH_LONG).show(); return }
         done = true
-        Toast.makeText(this, R.string.note_kept, Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, say("Phone/NoteKept"), Toast.LENGTH_SHORT).show()
         finish()
     }
 
@@ -102,10 +108,19 @@ class NoteActivity : Activity() {
 
 /** A button on the home screen that opens an empty note. */
 class NoteWidget : AppWidgetProvider() {
+    companion object {
+        /** Its text is in another language now. */
+        fun refresh(context: Context) {
+            val manager = AppWidgetManager.getInstance(context) ?: return
+            val ids = manager.getAppWidgetIds(android.content.ComponentName(context, NoteWidget::class.java))
+            if (ids.isNotEmpty()) NoteWidget().onUpdate(context, manager, ids)
+        }
+    }
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val open = PendingIntent.getActivity(context, 0, Intent(context, NoteActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)
         val views = RemoteViews(context.packageName, R.layout.note_widget)
         views.setOnClickPendingIntent(R.id.widget, open)
+        views.setTextViewText(R.id.widget_text, say("Phone/NoteText"))
         for (id in ids) manager.updateAppWidget(id, views)
     }
 }

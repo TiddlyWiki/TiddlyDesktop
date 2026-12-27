@@ -1,12 +1,12 @@
 title: $:/TiddlyDesktop/Settings/Flags
-caption: Chromium Flags
+caption: {{$:/language/TiddlyDesktop/Settings/Flags}}
 tags: $:/TiddlyDesktop/Settings
 
-These flags are used to control Chromium, the browser component within ~TiddlyDesktop.
+{{$:/language/TiddlyDesktop/Settings/Flags/Text}}
 
-[[Chromium flags reference|https://peter.sh/experiments/chromium-command-line-switches/]]
+<a href="https://peter.sh/experiments/chromium-command-line-switches/" class="tc-tiddlylink-external" rel="noopener noreferrer" target="_blank"><$text text={{$:/language/TiddlyDesktop/Settings/Flags/Reference}}/></a>
 
 <$button>
 <$action-sendmessage $message="tiddlydesktop-flags"/>
-Open Chromium flags
+<$text text={{$:/language/TiddlyDesktop/Settings/Flags/Open}}/>
 </$button>

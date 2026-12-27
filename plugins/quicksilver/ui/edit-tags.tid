@@ -1,0 +1,16 @@
+title: WikiList/edit-tags-template
+
+<!-- TiddlyWiki's own field for tags, offering those that other wikis in the list have -->
+\import [[$:/core/ui/EditTemplate/tags]]
+\whitespace trim
+\function td.other-tags() [all[tiddlers]tag[wikilist]addprefix[$:/TiddlyDesktop/Config/wiki-tags/]tags[]sort[]] -[<saveTiddler>tags[]]
+<$let saveTiddler=<<currentTiddler>> tabIndex={{$:/config/EditTabIndex}} palette={{$:/palette}}>
+<div class={{{ tc-edit-tags [<td.other-tags>is[blank]then[td-no-tags]] +[join[ ]] }}}>
+<$list filter="[<currentTiddler>tags[]sort[title]]" storyview="pop">
+<$macrocall $name="tag-body" palette=<<palette>> tagField="tags"
+	colour={{{ [<currentTiddler>] :cascade[all[shadows+tiddlers]tag[$:/tags/TiddlerColourFilter]!is[draft]get[text]] }}}
+	icon={{{ [<currentTiddler>] :cascade[all[shadows+tiddlers]tag[$:/tags/TiddlerIconFilter]!is[draft]get[text]] }}}/>
+</$list>
+<$macrocall $name="tag-picker" tagListFilter="[function[td.other-tags]]"/>
+</div>
+</$let>

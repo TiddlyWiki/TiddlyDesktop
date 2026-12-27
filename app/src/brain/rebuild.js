@@ -6,7 +6,7 @@ TiddlyWiki itself does the work, with its own rules for what an update replaces.
 plugins do not: a file from anywhere must not get to run in here.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {read, isEncrypted} = require("./tiddlers"), {isMedia, contains, older} = require("./files"), {fileURLToPath} = require("url");
+const fs = require("fs"), path = require("path"), {read, isEncrypted} = require("./tiddlers"), {isMedia, contains, older} = require("./files"), {fileURLToPath} = require("url"), {say} = require("./texts");
 
 // What belongs to TiddlyWiki and comes from the app
 const CORE = new Set(["$:/core", "$:/core-server", "$:/boot/boot.css", "$:/boot/boot.js", "$:/boot/bootprefix.js", "$:/library/sjcl.js", "$:/temp/info-plugin", "$:/isEncrypted", "$:/status/RequireReloadDueToPluginChange"]),
@@ -25,9 +25,9 @@ async function fresh(boot) {
 
 function readFile(file) {
 	const text = fs.readFileSync(file, "utf8"), wiki = read(text);
-	if(isEncrypted(text)) { throw new Error("This wiki is encrypted, so nothing but the wiki itself can read it."); }
-	if(!wiki || !wiki.tiddlers.size) { throw new Error("No tiddlers were found in " + file); }
-	if(!wiki.tiddlers.has("$:/core")) { throw new Error("This wiki has TiddlyWiki in a file of its own, beside it. It can only be updated together with that file."); }
+	if(isEncrypted(text)) { throw new Error(say("Make/Encrypted")); }
+	if(!wiki || !wiki.tiddlers.size) { throw new Error(say("Make/NoTiddlers", file)); }
+	if(!wiki.tiddlers.has("$:/core")) { throw new Error(say("Make/OtherFile")); }
 	return wiki.tiddlers;
 }
 
@@ -81,13 +81,13 @@ function compare($tw, wanted, found) {
 	const plain = fields => { const f = new $tw.Tiddler(fields).getFieldStrings(); return JSON.stringify(Object.keys(f).filter(k => k !== "text" || f.text).sort().map(k => [k, f[k].replace(/\r\n?/g, "\n")])); };
 	const lost = Object.keys(wanted).filter(title => !PASSING.test(title) && !wanted[title]["plugin-type"] && !(found.has(title) && plain(found.get(title)) === plain(wanted[title])))
 		.concat(Object.keys(wanted).filter(title => wanted[title]["plugin-type"] && !found.has(title)));
-	if(lost.length) { throw new Error("Nothing has been changed, because this would have lost something: " + lost.slice(0, 5).join(", ") + (lost.length > 5 ? " and " + (lost.length - 5) + " more" : "")); }
+	if(lost.length) { throw new Error(say("Make/Lost", lost.slice(0, 5).join(", ") + (lost.length > 5 ? " " + say("Changed/More", lost.length - 5) : ""))); }
 }
 
 // Returns {text, from, to, plugins, own}: the file with the newer TiddlyWiki in it
 async function update({file, boot}) {
 	const old = readFile(file), $tw = await fresh(boot), from = old.get("$:/core").version, to = $tw.packageInfo.version;
-	if(!older(from, to)) { throw new Error("This wiki already has TiddlyWiki " + from + "."); }
+	if(!older(from, to)) { throw new Error(say("Make/Already", from)); }
 	const {tiddlers, plugins, own} = renew($tw, boot, old);
 	fill($tw, tiddlers);
 	const text = toHtml($tw), made = read(text);
@@ -136,19 +136,17 @@ function bringFiles(tiddlers, root, dest) {
 	return {copied: taken.size, missing};
 }
 
-const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
-
 // A single file becomes a folder with a file for each tiddler. Returns {path, note}.
 async function toFolder({file, dest, boot}) {
-	if(fs.existsSync(dest) && !(fs.statSync(dest).isDirectory() && !fs.readdirSync(dest).length)) { throw new Error(dest + " already exists. Choose another name."); }
+	if(fs.existsSync(dest) && !(fs.statSync(dest).isDirectory() && !fs.readdirSync(dest).length)) { throw new Error(say("Copy/Exists", dest)); }
 	const old = readFile(file), $tw = await fresh(boot), {tiddlers} = renew($tw, boot, old), notes = [], making = dest + ".making";
 	for(const title of Object.keys(tiddlers)) { if(PASSING.test(title)) { delete tiddlers[title]; } }
 	fs.rmSync(making, {recursive: true, force: true});
 	try {
 		fs.mkdirSync(making, {recursive: true});
 		const {copied, missing} = bringFiles(tiddlers, path.dirname(file), making);
-		if(copied) { notes.push(plural(copied, "picture or other file is", "pictures and other files are") + " now in the folder “files” of the new wiki."); }
-		if(missing) { notes.push(plural(missing, "tiddler shows a file", "tiddlers show files") + " that could not be brought along."); }
+		if(copied) { notes.push(say("Make/Pictures", copied)); }
+		if(missing) { notes.push(say("Make/NoPictures", missing)); }
 		// TiddlyWiki's own command for this wants an empty folder
 		const wiki = path.join(making, "wiki"), {Command} = $tw.modules.execute("$:/core/modules/commands/savewikifolder.js");
 		fill($tw, tiddlers);
@@ -172,14 +170,14 @@ async function toFolder({file, dest, boot}) {
 function load($tw, folder) {
 	for(const title of $tw.wiki.allTitles().filter(t => !CORE.has(t))) { $tw.wiki.deleteTiddler(title); }
 	const info = $tw.loadWikiTiddlers(folder, {readOnly: true});
-	if(!info) { throw new Error("There is no wiki in " + folder); }
+	if(!info) { throw new Error(say("Make/NoFolder", folder)); }
 	return info;
 }
 
 // A folder becomes a single file. Returns {path, note}.
 async function toFile({folder, dest, boot, write}) {
 	if(!/\.(?:html?|hta)$/i.test(dest)) { dest += ".html"; }
-	if(fs.existsSync(dest) && fs.statSync(dest).size) { throw new Error(dest + " already exists. Choose another name."); }
+	if(fs.existsSync(dest) && fs.statSync(dest).size) { throw new Error(say("Copy/Exists", dest)); }
 	const $tw = await fresh(boot), notes = [];
 	load($tw, folder);
 	const tiddlers = Object.create(null);
@@ -203,8 +201,8 @@ async function toFile({folder, dest, boot, write}) {
 				copied++;
 			}
 		})("");
-		if(copied) { notes.push("The folder “files” with " + plural(copied, "file", "files") + " is now beside the new wiki, which shows its pictures from there."); }
-		if(taken) { notes.push(plural(taken, "file was", "files were") + " not copied, because there is already another with the same name in " + to + "."); }
+		if(copied) { notes.push(say("Make/Files", copied)); }
+		if(taken) { notes.push(say("Make/NoFiles", taken, to)); }
 	}
 	write(dest, text);
 	return {path: dest, note: notes.join("\n")};

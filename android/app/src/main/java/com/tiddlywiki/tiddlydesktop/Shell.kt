@@ -1,5 +1,6 @@
 package com.tiddlywiki.tiddlydesktop
 
+import com.tiddlywiki.tiddlydesktop.Speech.say
 import android.annotation.SuppressLint
 import android.app.Application
 import android.content.Intent
@@ -53,9 +54,10 @@ object Shell {
         this.app = app
         ghost = File(app.filesDir, "wiki-list.ghost.html")
         if (app.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) WebView.setWebContentsDebuggingEnabled(true)
+        Speech.prepare(app)
         Brain.prepare(app)
         Brain.onEvent = { event, value ->
-            if (event == "network-problem") main { (value as JSONObject).let { tellUser(app.getString(R.string.not_reachable, it.getString("title")), it.getString("message")) } }
+            if (event == "network-problem") main { (value as JSONObject).let { tellUser(say("Phone/NotReachable", it.getString("title")), it.getString("message")) } }
             else tell(event, value)
         }
         // The wiki list needs both sooner or later, so start with it before anybody asks
@@ -103,13 +105,13 @@ object Shell {
         val titles = left.getJSONArray("titles")
         if (titles.length() == 0 && left.getInt("unreadable") == 0) { Brain.call("drafts-decided", mapOf("id" to wiki.id)); return@inLine }
         val names = (0 until minOf(8, titles.length())).joinToString("\n") { titles.getString(it) } + if (titles.length() > 8) "\n…" else ""
-        val time = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date(left.getLong("time")))
+        val time = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT, Speech.locale).format(java.util.Date(left.getLong("time")))
         main {
             val some = titles.length() > 0
-            page.screen?.choice(app.getString(R.string.left_behind), if (some) app.getString(R.string.left_what, wiki.title, time, names) else app.getString(R.string.left_locked, wiki.title),
-                if (some) R.string.bring_back else 0, R.string.not_now, R.string.throw_away) {
-                if (it == R.string.throw_away) settled(wiki)
-                if (it == R.string.bring_back) later { page.task("unsaved", "bring", earlier); page.brought = true }
+            page.screen?.choice(say("Phone/LeftBehind"), say("Unsaved/Closed", wiki.title) + " " + if (some) say("Unsaved/KeptFrom", time) + "\n\n" + names else say("Unsaved/Locked"),
+                if (some) "Unsaved/Bring" else null, "Unsaved/NotNow", "Unsaved/Throw") {
+                if (it == "Unsaved/Throw") settled(wiki)
+                if (it == "Unsaved/Bring") later { page.task("unsaved", "bring", earlier); page.brought = true }
             }
         }
     }
@@ -237,16 +239,18 @@ object Shell {
                 if (page == null) { Pictures.forget(first!!.substringAfter("://")); tell("wiki-removed", first) } else { page.wiki!!.remove = true; (page.screen as? WikiActivity)?.leave() }
             }
             "reveal" -> reveal(from, File(first!!).let { if (it.isDirectory) it else it.parentFile!! })
-            "backups" -> work(from, 0) { Brain.call("backups", mapOf("path" to first)) as String }.then { reveal(from, File(it)) }
+            "backups" -> work(from, null) { Brain.call("backups", mapOf("path" to first)) as String }.then { reveal(from, File(it)) }
             "open-item" -> reveal(from, Brain.data)
             "external" -> if (Page.elsewhere(first!!)) external(from, first)
-            "internal-page" -> tellUser(null, app.getString(R.string.no_page, first))
+            "internal-page" -> tellUser(null, say("NoPage", first ?: ""))
             // A link to a wiki that is not in the list
-            "no-wiki" -> tellUser(app.getString(R.string.no_wiki, args.getJSONObject(1).getString("name")), app.getString(R.string.no_wiki_text))
+            "no-wiki" -> tellUser(say("Wiki/NotInList", args.getJSONObject(1).getString("name")), say("Phone/NotInListHint"))
             "link-found" -> args.getJSONObject(1).let { looking.remove(it.getInt("n"))?.invoke(it.getJSONArray("hits")) }
             "clone" -> clone(from, first!!, args.getString(2))
             "create" -> create(from, first!!, args.getString(2))
             "settings" -> { Options.remember(args.getJSONObject(1).optJSONObject("quicksilver")); later { quietly { Brain.call("state", mapOf("section" to "settings", "value" to args.getJSONObject(1))) } } }
+            // The backstage wiki has started, or speaks another language now
+            "language" -> args.getJSONObject(1).let { speech -> later { Speech.use(speech); NoteWidget.refresh(app); quietly { Brain.call("language", text = speech.toString()) } } }
             // The colour of our pages, for the space around them and before they are there
             "background" -> { Options.ground(first!!); screens.filterIsInstance<PartActivity>().forEach { it.ground() } }
         }
@@ -255,15 +259,15 @@ object Shell {
 
     private class Work<T>(val run: ((T) -> Unit) -> Unit) { fun then(next: (T) -> Unit) = run(next) }
     /** Something that takes a moment. Goes on afterwards on the main thread, or tells the user why not. */
-    private fun <T> work(page: Page, title: Int, what: () -> T) = Work<T> { next ->
+    private fun <T> work(page: Page, title: String?, what: () -> T) = Work<T> { next ->
         later {
-            try { val result = what(); main { next(result) } } catch (e: Exception) { main { tellUser(if (title == 0) null else app.getString(title), e.message ?: e.toString()) } }
+            try { val result = what(); main { next(result) } } catch (e: Exception) { main { tellUser(title?.let { say(it) }, e.message ?: e.toString()) } }
         }
     }
 
     fun tellUser(title: String?, text: String) {
         val screen = front ?: screens.lastOrNull()
-        if (screen == null) Toast.makeText(app, listOfNotNull(title, text).joinToString("\n"), Toast.LENGTH_LONG).show() else screen.dialog(title, text, R.string.ok, 0) {}
+        if (screen == null) Toast.makeText(app, listOfNotNull(title, text).joinToString("\n"), Toast.LENGTH_LONG).show() else screen.dialog(title, text, "OK", null) {}
     }
 
     private fun show(name: String) {
@@ -291,7 +295,7 @@ object Shell {
     private fun answerTo(from: Page, name: String, args: JSONArray): Any? {
         when (name) {
             "open-at" -> opened(from, args.getString(0)).task("open", args.getString(1))
-            "put" -> return opened(from, args.getString(0)).task("put", args.getJSONArray(1), args.optBoolean(2)) ?: throw Brain.Problem(app.getString(R.string.takes_nothing))
+            "put" -> return opened(from, args.getString(0)).task("put", args.getJSONArray(1), args.optBoolean(2)) ?: throw Brain.Problem(say("Wiki/NoTiddlers"))
             "decide" -> return decide(opened(from, args.getString(0)), args.getJSONObject(1))
             "update" -> return update(args.getString(0))
             "convert" -> return convert(from, args.getString(0), args.getString(1))
@@ -321,7 +325,7 @@ object Shell {
         // It is just closing
         for (i in 1..80) if (page.leaving && windows[wiki.path] === page) Thread.sleep(100)
         if (windows[wiki.path] !== page) return
-        if (wiki.kind != "folder") { if (page.task("dirty") != false) throw Brain.Problem(app.getString(R.string.save_first, wiki.title)); return }
+        if (wiki.kind != "folder") { if (page.task("dirty") != false) throw Brain.Problem(say("Wiki/SaveFirst", wiki.title)); return }
         val done = CountDownLatch(1)
         main { page.onSynced = { done.countDown() }; page.run("window.__td?(__td.leave(\"${page.token}\"),1):0") }
         done.await(8, java.util.concurrent.TimeUnit.SECONDS)
@@ -345,7 +349,7 @@ object Shell {
         val made = Brain.call("convert", mapOf("path" to path, "dest" to dest, "folder" to url.startsWith("wikifolder:"))) as JSONObject
         main {
             open(from.screen, made.getString("path"))
-            if (made.optString("note").isNotEmpty()) handler.postDelayed({ tellUser(app.getString(R.string.converted), made.getString("note")) }, 1200)
+            if (made.optString("note").isNotEmpty()) handler.postDelayed({ tellUser(say("Wiki/NewReady"), made.getString("note")) }, 1200)
         }
         return made.getString("path")
     }
@@ -360,7 +364,7 @@ object Shell {
     fun copy(title: String, link: String) {
         (app.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText(title, link))
         // Later versions say so themselves
-        if (android.os.Build.VERSION.SDK_INT < 33) Toast.makeText(app, R.string.link_copied, Toast.LENGTH_SHORT).show()
+        if (android.os.Build.VERSION.SDK_INT < 33) Toast.makeText(app, say("Phone/LinkCopied"), Toast.LENGTH_SHORT).show()
     }
 
     /** Tiddlers in the other wikis, for a link that is being written. The backstage wiki knows which wikis there are, and what they are called. */
@@ -381,7 +385,7 @@ object Shell {
             windows[path]?.let { if (it.live) return it }
             Thread.sleep(50)
         }
-        throw Brain.Problem(app.getString(R.string.not_opened))
+        throw Brain.Problem(say("Wiki/NotOpened"))
     }
 
     /** Loads a wiki again whose file is the one that counts. */
@@ -395,7 +399,7 @@ object Shell {
         page.decided = true
         page.task("save")
         for (i in 0 until 100) if (page.saves == saves) Thread.sleep(50)
-        if (page.saves == saves) { page.decided = false; throw Brain.Problem(app.getString(R.string.still_not_saved)) }
+        if (page.saves == saves) { page.decided = false; throw Brain.Problem(say("Wiki/StillNotSaved")) }
         // Nothing has come from the other side, so there is nothing to load
         main { handler.postDelayed({ page.decided = false }, 1000) }
         return null
@@ -405,7 +409,7 @@ object Shell {
     fun bringIn(page: Page, titles: JSONArray) = main {
         if (page.decided) { page.decided = false; again(page); return@main }
         val names = (0 until minOf(8, titles.length())).joinToString("\n") { titles.getString(it) } + if (titles.length() > 8) "\n…" else ""
-        page.screen?.dialog(app.getString(R.string.changed_elsewhere, page.wiki!!.title), app.getString(R.string.brought_in, names), R.string.load_again, R.string.later) { if (it) page.reload() }
+        page.screen?.dialog(say("Changed/Outside", page.wiki!!.title), say("Changed/BroughtIn") + "\n\n" + names + "\n\n" + say("Changed/WhenLoaded"), "Changed/LoadAgain", "Later") { if (it) page.reload() }
     }
 
     /** The user comes back to a wiki: has something else changed its file meanwhile? */
@@ -417,7 +421,7 @@ object Shell {
                 // With unsaved changes, both sides are brought together when the wiki is saved. Ask for these first: a save
                 // between the two questions would look like a change from outside.
                 if (page.task("dirty") != false || Brain.call("changed", mapOf("window" to wiki.window)) != true) return@quietly
-                main { page.screen?.dialog(app.getString(R.string.changed_elsewhere, wiki.title), app.getString(R.string.changed_text), R.string.load_again, R.string.go_on) { if (it) page.reload() } }
+                main { page.screen?.dialog(say("Changed/Outside", wiki.title), say("Changed/OutsideHint"), "Changed/LoadAgain", "Changed/GoOn") { if (it) page.reload() } }
             }
         }
     }
@@ -435,14 +439,14 @@ object Shell {
     private fun clear(dest: String) { File(dest).let { if (it.isFile && it.length() == 0L) it.delete() } }
 
     /** kind: "file" or "folder" */
-    private fun create(from: Page, kind: String, dest: String) = work(from, R.string.not_created) {
+    private fun create(from: Page, kind: String, dest: String) = work(from, "Wiki/NotCreated") {
         clear(dest)
         Brain.call("create", mapOf("path" to dest, "kind" to kind)) as String
     }.then { open(from.screen, it) }
 
     private fun clone(from: Page, source: String, dest: String) {
         val open = windows.keys.toList()
-        work(from, R.string.not_created) {
+        work(from, "Wiki/NotCreated") {
             clear(dest)
             Brain.call("copy", mapOf("source" to source, "dest" to dest, "open" to JSONArray(open)), if (Page.elsewhere(source)) download(source) else null) as JSONObject
         }.then { made ->
@@ -472,7 +476,7 @@ object Shell {
         if (first) main {
             val screen = page.screen
             if (screen == null) { wait.countDown(); return@main }
-            screen.dialog(app.getString(R.string.show_from, wiki.title), folder, R.string.allow, R.string.deny) { yes ->
+            screen.dialog(say("Wiki/ShowFiles", wiki.title), folder, "Allow", "DontAllow") { yes ->
                 later {
                     if (yes) quietly { Brain.call("grant", mapOf("wiki" to wiki.path, "target" to folder)) } else wiki.refused = true
                     wait.countDown()
@@ -484,7 +488,7 @@ object Shell {
     }
 
     fun external(page: Page, url: String) {
-        try { (page.screen ?: app).startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { tellUser(null, app.getString(R.string.no_app)) }
+        try { (page.screen ?: app).startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { tellUser(null, say("Phone/NoApp")) }
     }
 
     fun openLink(from: Page, url: String) {
@@ -495,10 +499,10 @@ object Shell {
         if (from.wiki != null && url.startsWith("tiddlydesktop:", true)) return follow()
         val file = if (url.startsWith("file:")) Uri.parse(url).path?.let { File(it) } else null
         if (file != null && file.exists()) {
-            work(page, 0) { (Brain.call("inspect", mapOf("path" to file.path)) as JSONObject).isNull("found") }.then { other -> if (other) reveal(page, file.parentFile!!) else if (from.wiki != null && url.contains("#")) follow() else open(page.screen, file.path) }
+            work(page, null) { (Brain.call("inspect", mapOf("path" to file.path)) as JSONObject).isNull("found") }.then { other -> if (other) reveal(page, file.parentFile!!) else if (from.wiki != null && url.contains("#")) follow() else open(page.screen, file.path) }
             return
         }
         if (Regex("^(?:javascript|data|file|content|intent|https?):", RegexOption.IGNORE_CASE).containsMatchIn(url)) return
-        page.screen?.dialog(R.string.open_link, url.take(500), R.string.open, R.string.cancel) { if (it) external(page, url) }
+        page.screen?.dialog(say("Phone/OpenLink"), url.take(500), "Open", "Cancel") { if (it) external(page, url) }
     }
 }

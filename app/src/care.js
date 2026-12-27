@@ -4,7 +4,7 @@ still starting, and putting wikis to sleep that nobody has used for a while.
 */
 "use strict";
 const electron = require("electron"), {dialog, nativeImage, ipcMain} = electron, fs = require("fs"), path = require("path"),
-	createKeeper = require("./brain/keeper"), files = require("./brain/files"), tasks = require("./shim/page-tasks"), askPage = require("./ask-page"), finishSyncing = require("./shim/finish-syncing");
+	createKeeper = require("./brain/keeper"), files = require("./brain/files"), tasks = require("./shim/page-tasks"), askPage = require("./ask-page"), finishSyncing = require("./shim/finish-syncing"), texts = require("./brain/texts"), {say} = texts;
 // On the Electron for older Macs there is nothing to show a picture with, so there wikis start and stay awake as they always did
 const {ImageView} = electron;
 
@@ -114,7 +114,7 @@ module.exports = ({state, data, tell, byContents}) => {
 	// Resolves when the wiki can be worked with
 	async function live(record) {
 		if(record.asleep) { await wake(record); }
-		if(!record.isLive) { await new Promise((done, reject) => { record.waiting.push(done); setTimeout(() => reject(new Error("“" + record.title + "” did not start.")), 20000); }); }
+		if(!record.isLive) { await new Promise((done, reject) => { record.waiting.push(done); setTimeout(() => reject(new Error(say("Wiki/DidNotStart", record.title))), 20000); }); }
 		// What is put into it now is to be among what is kept until it is saved
 		for(let i = 0; i < 20 && record.kind !== "folder" && !record.watched && !record.win.isDestroyed(); i++) { await new Promise(done => setTimeout(done, 50)); }
 	}
@@ -156,14 +156,14 @@ module.exports = ({state, data, tell, byContents}) => {
 		try {
 			const {titles, time, unreadable} = await inPage(record, "unsaved", "left", earlier);
 			if(!titles.length && !unreadable) { return await drafts.decided(record.id); }
-			const buttons = titles.length ? ["Bring them back", "Not now", "Throw them away"] : ["Not now", "Throw them away"];
-			const r = await dialog.showMessageBox(record.win, {type: "question", message: "“" + record.title + "” was closed before everything was saved.", noLink: true, buttons, defaultId: 0, cancelId: buttons.indexOf("Not now"),
-				detail: titles.length ? "These changes" + (time ? " from " + new Date(time).toLocaleString(undefined, {dateStyle: "medium", timeStyle: "short"}) : "") + " have been kept:\n\n" + listed(titles) :
-					"The changes that have been kept are encrypted with another password, so they can not be brought back with this one."});
+			const buttons = (titles.length ? ["Bring"] : []).concat("NotNow", "Throw");
+			const r = await dialog.showMessageBox(record.win, {type: "question", message: say("Unsaved/Closed", record.title), noLink: true, buttons: buttons.map(b => say("Unsaved/" + b)), defaultId: 0, cancelId: buttons.indexOf("NotNow"),
+				detail: titles.length ? (time ? say("Unsaved/KeptFrom", new Date(time).toLocaleString(texts.now.tag, {dateStyle: "medium", timeStyle: "short"})) : say("Unsaved/Kept")) + "\n\n" + listed(titles) :
+					say("Unsaved/Locked")});
 			if(record.win.isDestroyed()) { return; }
 			const choice = buttons[r.response];
-			if(choice === "Throw them away") { await drafts.decided(record.id); }
-			if(choice === "Bring them back") {
+			if(choice === "Throw") { await drafts.decided(record.id); }
+			if(choice === "Bring") {
 				await live(record);
 				await inPage(record, "unsaved", "bring", earlier);
 				// Not before: something reported until then does not have it yet
@@ -174,7 +174,7 @@ module.exports = ({state, data, tell, byContents}) => {
 
 	// ---- The save guard ----
 
-	const listed = titles => titles.slice(0, 8).join("\n") + (titles.length > 8 ? "\n… and " + (titles.length - 8) + " more" : "");
+	const listed = titles => titles.slice(0, 8).join("\n") + (titles.length > 8 ? "\n" + say("Changed/More", titles.length - 8) : "");
 
 	function save(record, claimed, text) {
 		const result = keeper.save(record, claimed, text);
@@ -197,8 +197,8 @@ module.exports = ({state, data, tell, byContents}) => {
 		}
 		if(record.asking.has("bring in")) { return; }
 		record.asking.set("bring in", true);
-		const r = await dialog.showMessageBox(record.win, {type: "info", message: "“" + record.title + "” has also been changed outside this window.",
-			detail: "Your changes are saved, and these tiddlers from the other side are in the file as well:\n\n" + listed(titles) + "\n\nYou see them when the wiki is loaded again.", buttons: ["Load it again", "Later"], defaultId: 0, cancelId: 1});
+		const r = await dialog.showMessageBox(record.win, {type: "info", message: say("Changed/Also", record.title),
+			detail: say("Changed/BroughtIn") + "\n\n" + listed(titles) + "\n\n" + say("Changed/WhenLoaded"), buttons: [say("Changed/LoadAgain"), say("Later")], defaultId: 0, cancelId: 1});
 		record.asking.delete("bring in");
 		if(r.response === 0 && !record.win.isDestroyed()) { record.win.webContents.reload(); }
 	}
@@ -212,8 +212,8 @@ module.exports = ({state, data, tell, byContents}) => {
 		if(record.guard !== guard || record.asking.has("look") || !guard.changed() || guard.seen === fs.statSync(guard.file).mtimeMs) { return; }
 		guard.seen = fs.statSync(guard.file).mtimeMs;
 		record.asking.set("look", true);
-		const r = await dialog.showMessageBox(record.win, {type: "info", message: "“" + record.title + "” has been changed outside this window.",
-			detail: "Load it again to see the changes. If you go on without, they are brought together with yours when you save.", buttons: ["Load it again", "Go on"], defaultId: 0, cancelId: 1});
+		const r = await dialog.showMessageBox(record.win, {type: "info", message: say("Changed/Outside", record.title),
+			detail: say("Changed/OutsideHint"), buttons: [say("Changed/LoadAgain"), say("Changed/GoOn")], defaultId: 0, cancelId: 1});
 		record.asking.delete("look");
 		if(r.response === 0 && !record.win.isDestroyed()) { record.win.webContents.reload(); }
 	}
@@ -232,7 +232,7 @@ module.exports = ({state, data, tell, byContents}) => {
 		await inPage(record, "save");
 		for(let i = 0; i < 100 && record.saves === saves; i++) { await new Promise(done => setTimeout(done, 50)); }
 		record.decided = false;
-		if(record.saves === saves) { throw new Error("The wiki has not been saved."); }
+		if(record.saves === saves) { throw new Error(say("Wiki/StillNotSaved")); }
 		return null;
 	}
 
@@ -250,7 +250,7 @@ module.exports = ({state, data, tell, byContents}) => {
 		record.revived = Date.now();
 		// Not for ever, if it is the wiki that makes its page crash
 		if(again) {
-			const r = await dialog.showMessageBox(record.win, {type: "error", message: "“" + record.title + "” has stopped working twice.", detail: "What was not saved has been kept.", buttons: ["Try again", "Close it"], defaultId: 0, cancelId: 0});
+			const r = await dialog.showMessageBox(record.win, {type: "error", message: say("Crashed/Twice", record.title), detail: say("Crashed/Hint"), buttons: [say("Crashed/Again"), say("Crashed/Close")], defaultId: 0, cancelId: 0});
 			if(record.win.isDestroyed()) { return; }
 			if(r.response === 1) { return record.win.destroy(); }
 		}

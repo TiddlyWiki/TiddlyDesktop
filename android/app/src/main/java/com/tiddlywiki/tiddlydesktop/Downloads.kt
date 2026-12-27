@@ -1,5 +1,6 @@
 package com.tiddlywiki.tiddlydesktop
 
+import com.tiddlywiki.tiddlydesktop.Speech.say
 import android.content.ContentValues
 import android.os.Build
 import android.os.Environment
@@ -28,7 +29,7 @@ object Downloads {
             val mime = file.getString("t").substringBefore(";").ifEmpty { type ?: "application/octet-stream" }
             val name = file.getString("n").ifEmpty { URLUtil.guessFileName("", disposition, mime) }.replace(Regex("[/\\\\:*?\"<>|\u0000-\u001f]"), "_")
             Shell.later {
-                val text = try { Shell.app.getString(R.string.saved_to, save(name, mime, Base64.decode(file.getString("d"), Base64.DEFAULT))) } catch (e: Exception) { e.message ?: e.toString() }
+                val text = try { say("Phone/SavedTo", save(name, mime, Base64.decode(file.getString("d"), Base64.DEFAULT))) } catch (e: Exception) { e.message ?: e.toString() }
                 Shell.main { Toast.makeText(Shell.app, text, Toast.LENGTH_LONG).show() }
             }
         }
@@ -45,12 +46,12 @@ object Downloads {
             val uri = names.firstNotNullOfOrNull { free ->
                 val values = ContentValues().apply { put(MediaStore.MediaColumns.DISPLAY_NAME, free); put(MediaStore.MediaColumns.MIME_TYPE, known ?: if (name.contains(".")) "application/octet-stream" else mime) }
                 try { resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) } catch (e: IllegalStateException) { null } catch (e: android.database.SQLException) { null }
-            } ?: throw java.io.IOException(Shell.app.getString(R.string.not_saved, name))
+            } ?: throw java.io.IOException(say("Phone/NotSaved", name))
             try { resolver.openOutputStream(uri)!!.use { it.write(bytes) } } catch (e: Exception) { resolver.delete(uri, null, null); throw e }
             return resolver.query(uri, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null } ?: name
         }
         val folder = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-        val file = names.map { File(folder, it) }.firstOrNull { !it.exists() } ?: throw java.io.IOException(Shell.app.getString(R.string.not_saved, name))
+        val file = names.map { File(folder, it) }.firstOrNull { !it.exists() } ?: throw java.io.IOException(say("Phone/NotSaved", name))
         folder.mkdirs()
         file.writeBytes(bytes)
         return file.name

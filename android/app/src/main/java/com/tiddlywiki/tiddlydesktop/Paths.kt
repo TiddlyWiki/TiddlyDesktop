@@ -1,5 +1,6 @@
 package com.tiddlywiki.tiddlydesktop
 
+import com.tiddlywiki.tiddlydesktop.Speech.say
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -61,7 +62,7 @@ object Paths {
         if (allowed(screen)) return then()
         val again = { if (allowed(screen)) then() else denied() }
         if (Build.VERSION.SDK_INT < 30) return screen.askPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) { again() }
-        screen.dialog(R.string.access_title, screen.getString(R.string.access_text), R.string.access_yes, R.string.not_now) { yes ->
+        screen.dialog(say("Phone/AccessTitle"), say("Phone/AccessText"), "Phone/AccessYes", "Unsaved/NotNow") { yes ->
             if (!yes) return@dialog denied()
             val app = Uri.parse("package:" + screen.packageName)
             try {

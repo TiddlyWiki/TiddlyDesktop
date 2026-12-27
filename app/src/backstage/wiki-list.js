@@ -6,12 +6,19 @@ backstage window, which boots TiddlyWiki and renders the real list in here.
 "use strict";
 (function() {
 const {ipcRenderer, webUtils} = require("electron"), fs = require("fs"), path = require("path"), {parse} = require("../brain/address");
-const data = process.argv.find(a => a.startsWith("--td-data=")).slice(10), ghost = document.getElementById("td-ghost");
+const given = name => (process.argv.find(a => a.startsWith("--td-" + name + "=")) || "").slice(name.length + 6), data = given("data"), ghost = document.getElementById("td-ghost");
 const send = (action, ...args) => ipcRenderer.send("desktop", action, ...args);
 
-for(const file of [path.join(data, "wiki-list.ghost.html"), path.join(__dirname, "..", "..", "resources", "first-start.html")]) {
-	try { ghost.innerHTML = fs.readFileSync(file, "utf8"); break; } catch(e) { /* the first start has no picture of its own */ }
+// The first start has no picture of its own, but there is one in each language
+const resources = path.join(__dirname, "..", "..", "resources"), read = (...names) => names.map(name => fs.readFileSync(name, "utf8")), prepared = name => {
+	const [css, page] = read(path.join(resources, "first-start.css"), path.join(resources, "first-start." + name + ".html"));
+	return "<style>" + css + "</style>" + page;
+};
+for(const picture of [() => read(path.join(data, "wiki-list.ghost.html"))[0], () => prepared(given("first")), () => prepared("en-GB")]) {
+	try { ghost.innerHTML = picture(); break; } catch(e) { /* the next one */ }
 }
+const shown = ghost.querySelector(".tc-page-container-wrapper[dir]");
+if(shown) { Object.assign(document.documentElement, {lang: shown.lang, dir: shown.dir}); }
 
 // Opening a wiki does not need TiddlyWiki. Any other click waits for the real button to arrive.
 const page = root => root.querySelector(".tc-page-container-wrapper") || root,

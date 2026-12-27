@@ -6,8 +6,8 @@ Shown, it is that wiki's full TiddlyWiki interface.
 /* global window */
 "use strict";
 (function() {
-const fs = require("fs"), path = require("path"), {backstageFolder} = require("../brain/wikis");
-const data = process.argv.find(a => a.startsWith("--td-data=")).slice(10), $tw = {};
+const fs = require("fs"), path = require("path"), {backstageFolder} = require("../brain/wikis"), languages = require("../brain/languages");
+const given = name => (process.argv.find(a => a.startsWith("--td-" + name + "=")) || "").slice(name.length + 6), data = given("data"), $tw = {};
 window.$tw = global.$tw = $tw;
 
 const bootFile = require.resolve("tiddlywiki/boot/boot.js"), sjcl = require(path.join(path.dirname(bootFile), "sjcl.js"));
@@ -19,6 +19,7 @@ $tw.boot.argv = [backstageFolder(data)];
 $tw.boot.suppressBoot = true;
 require(bootFile).TiddlyWiki($tw);
 
-require("./interface")({$tw, data, isFolder: p => { try { return fs.statSync(p).isDirectory(); } catch(e) { return false; } }});
+require("./interface")({$tw, data, isFolder: p => { try { return fs.statSync(p).isDirectory(); } catch(e) { return false; } },
+	languages: {list: languages.list(), load: languages.loader(bootFile, $tw), first: languages.pick(given("languages").split(","))}});
 $tw.boot.boot();
 })();

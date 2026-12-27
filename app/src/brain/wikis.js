@@ -3,7 +3,7 @@ What can be done with a wiki apart from saving it: create, copy, share on the ne
 Plain Node, shared by the desktop and Android. Problems are thrown as messages for the user.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {parse} = require("./address"), files = require("./files"), {backup, writeWiki} = require("./save");
+const fs = require("fs"), path = require("path"), {parse} = require("./address"), files = require("./files"), {backup, writeWiki} = require("./save"), {say} = require("./texts");
 
 const FOLDER_WIKI = {plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]};
 
@@ -20,7 +20,7 @@ function create(target, kind, empty) {
 		}
 		return target;
 	} catch(e) {
-		throw e.code === "EEXIST" ? new Error(target + " already exists. Choose another name, or open it instead.") : e;
+		throw e.code === "EEXIST" ? new Error(say("Copy/ExistsOrOpen", target)) : e;
 	}
 }
 
@@ -31,10 +31,10 @@ options: {empty, version, backupPath, isOpen, fetch}. Returns {path, note}: wher
 async function copy(source, dest, options) {
 	const from = parse(source, p => fs.statSync(p).isDirectory());
 	let note = null;
-	if(!from || from.type === "backstage") { throw new Error("Nothing to copy at " + source); }
-	if(options.isOpen(dest)) { throw new Error(dest + " is open. Close it first, or choose another name."); }
+	if(!from || from.type === "backstage") { throw new Error(say("Copy/Nothing", source)); }
+	if(options.isOpen(dest)) { throw new Error(say("Copy/Open", dest)); }
 	if(from.type === "folder") {
-		if(fs.existsSync(dest)) { throw new Error(dest + " already exists. Choose another name."); }
+		if(fs.existsSync(dest)) { throw new Error(say("Copy/Exists", dest)); }
 		await fs.promises.cp(from.pathname, dest, {recursive: true, errorOnExist: true, force: false});
 		return {path: dest, note};
 	}
@@ -44,19 +44,19 @@ async function copy(source, dest, options) {
 	} else {
 		try {
 			const answer = await options.fetch(source);
-			if(!answer.ok) { throw new Error(source + " answered " + answer.status); }
+			if(!answer.ok) { throw new Error(say("Copy/Answered", source, String(answer.status))); }
 			text = await answer.text();
 		} catch(e) {
 			// The standard template also comes with the app
 			if(source !== "https://tiddlywiki.com/empty.html") { throw e; }
 			text = fs.readFileSync(options.empty, "utf8");
-			note = "tiddlywiki.com could not be reached, so the new wiki uses the TiddlyWiki that comes with TiddlyDesktop, version " + options.version + ".";
+			note = say("Copy/Offline", options.version);
 		}
 	}
-	if(!/tiddlywiki/i.test(text)) { throw new Error("There is no TiddlyWiki at " + source); }
+	if(!/tiddlywiki/i.test(text)) { throw new Error(say("Copy/NoWiki", source)); }
 	if(!/\.(?:html?|hta)$/i.test(dest)) {
 		dest += ".html";
-		if(fs.existsSync(dest)) { throw new Error(dest + " already exists. Choose another name."); }
+		if(fs.existsSync(dest)) { throw new Error(say("Copy/Exists", dest)); }
 	}
 	// The user has agreed to replace an existing file, but gets to keep it
 	backup(dest, options.backupPath);
@@ -71,7 +71,7 @@ function networkOf(folder, settings) {
 	const users = path.resolve(folder, network.credentials);
 	if(!fs.existsSync(users)) {
 		// The list suggests users.csv whether or not there is one. Without it nobody can log in, which is safe.
-		if(network.credentials !== "users.csv") { throw new Error("The file with the credentials does not exist: " + users); }
+		if(network.credentials !== "users.csv") { throw new Error(say("Copy/NoCredentials", users)); }
 		network.credentials = "";
 	}
 	return network;

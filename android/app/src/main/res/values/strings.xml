@@ -1,81 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Only what Android has to know by itself. Everything else that the app says is in plugins/tiddlydesktop/language and translations, see Speech.kt. -->
 <resources>
     <string name="app_name" translatable="false">TiddlyDesktop</string>
-    <string name="ok">OK</string>
-    <string name="cancel">Cancel</string>
-    <string name="not_now">Not now</string>
-    <string name="open">Open</string>
-    <string name="allow">Allow</string>
-    <string name="deny">Don\'t allow</string>
-    <string name="access_title">Access to your files</string>
-    <string name="access_text">Your wikis are ordinary files on this device, wherever you keep them. To open and save them there, TiddlyDesktop needs access to all files.</string>
-    <string name="access_yes">Go to settings</string>
-    <string name="not_opened">This wiki could not be opened</string>
-    <string name="not_a_wiki">%1$s\n\nChoose a TiddlyWiki .html file, or a folder that contains a tiddlywiki.info file.</string>
-    <string name="missing">%1$s\n\nIt has been moved, renamed or deleted, or its card is not in the device.</string>
-    <string name="no_access">%1$s\n\nTiddlyDesktop has no access to your files.</string>
-    <string name="no_path">This file is not stored on the device itself, so it can not be opened from here. Copy it to the device first.</string>
-    <string name="not_created">The wiki could not be created</string>
-    <string name="folder_name">Name of the new folder</string>
-    <string name="unsaved">“%1$s” has unsaved changes.</string>
-    <string name="unsaved_text">If you close it now, they are lost.</string>
-    <string name="keep_open">Keep it open</string>
-    <string name="close_anyway">Close without saving</string>
-    <string name="not_reachable">“%1$s” is not reachable for other devices</string>
-    <string name="show_from">Let “%1$s” show files from this folder?</string>
-    <string name="open_link">Open this link with another app?</string>
-    <string name="no_app">No app on this device can open this.</string>
-    <string name="no_page">This version has no page for %1$s</string>
-    <string name="saved_to">Saved to Downloads: %1$s</string>
-    <string name="use">Allow “%1$s” to use: %2$s?</string>
-    <string name="not_saved">“%s” could not be saved.</string>
-    <string name="takes_nothing">This is not a TiddlyWiki that can take tiddlers.</string>
-    <string name="still_not_saved">The wiki has not been saved.</string>
-    <string name="changed_elsewhere">“%1$s” has been changed outside this window</string>
-    <string name="brought_in">Your changes are saved, and these tiddlers from the other side are in the file as well:\n\n%1$s\n\nYou see them when the wiki is loaded again.</string>
-    <string name="changed_text">Load it again to see the changes. If you go on without, they are brought together with yours when you save.</string>
-    <string name="load_again">Load it again</string>
-    <string name="later">Later</string>
-    <string name="go_on">Go on</string>
+    <!-- The others are in the folder that scripts/prepare.js makes, with the same strings in each language -->
+    <string name="language" translatable="false">en-GB</string>
     <string name="new_note">New note</string>
     <string name="search">Search</string>
-    <string name="note_title">Title, if it needs one</string>
     <string name="note_text">Write something down</string>
-    <string name="note_keep">Keep</string>
-    <string name="note_kept">In the inbox of the wiki list</string>
-    <string name="note_large">This picture is too large for a note.</string>
-    <string name="find">Find in this wiki</string>
-    <string name="previous">Previous</string>
-    <string name="next">Next</string>
-    <string name="close">Close</string>
-    <string name="found">%1$d of %2$d</string>
-    <string name="nothing_found">not found</string>
-    <string name="size">Size of the text. Tap for the original size.</string>
-    <string name="percent">%1$d %%</string>
-    <string name="smaller" translatable="false">A−</string>
-    <string name="smaller_name">Smaller text</string>
-    <string name="larger" translatable="false">A+</string>
-    <string name="larger_name">Larger text</string>
-    <string name="copy_link">Copy link</string>
-    <string name="links">Links</string>
-    <string name="copy_link_to">Copy a link, for another wiki, to</string>
-    <string name="whole_wiki">“%1$s” as a whole</string>
-    <string name="search_tiddlers">Search all tiddlers of this wiki</string>
-    <string name="no_tiddler">No title has this in it.</string>
-    <string name="link_to_wiki">Link to other wiki</string>
-    <string name="link_to_tiddler">Link to a tiddler in another wiki</string>
-    <string name="search_wikis">Search your other wikis</string>
-    <string name="no_tiddler_there">No tiddler in your other wikis has this in it.</string>
-    <string name="wiki_itself">The wiki itself, %1$s</string>
-    <string name="link_copied">Link copied</string>
-    <string name="pull_hint">Pull a wiki down at its top to find text in it, or to change its size</string>
-    <string name="left_behind">Not everything was saved</string>
-    <string name="left_what">“%1$s” was closed before everything was saved. These changes from %2$s have been kept:\n\n%3$s</string>
-    <string name="left_locked">“%1$s” was closed before everything was saved. The changes that have been kept are encrypted with another password, so they can not be brought back with this one.</string>
-    <string name="bring_back">Bring them back</string>
-    <string name="throw_away">Throw them away</string>
-    <string name="save_first">“%1$s” has changes that are not saved. Save it first.</string>
-    <string name="converted">The new wiki is ready</string>
-    <string name="no_wiki">“%1$s” is not in the list of wikis</string>
-    <string name="no_wiki_text">Add it to the list, then links to it work.</string>
 </resources>

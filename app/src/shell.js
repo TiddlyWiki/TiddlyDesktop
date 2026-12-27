@@ -6,7 +6,7 @@ const {app, BrowserWindow, Menu, Tray, clipboard, dialog, globalShortcut, ipcMai
 	crypto = require("crypto"), fs = require("fs"), path = require("path"), {pathToFileURL, fileURLToPath} = require("url"),
 	{format, written} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
 	{FolderServer, stopAll} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"), askPage = require("./ask-page"),
-	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {split} = require("./brain/links"), createView = require("./view");
+	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {split} = require("./brain/links"), createView = require("./view"), texts = require("./brain/texts"), {say} = texts;
 
 const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"),
 	ICON = path.join(__dirname, "icon.png"), BACKSTAGE_PAGE = pathToFileURL(path.join(__dirname, "backstage", "backstage.html")).href, BACKSTAGE = "backstage", LIST = "backstage://WikiListWindow",
@@ -36,8 +36,7 @@ function openWiki(target, listed) {
 	}
 	const found = files.inspect(target);
 	if(!found) {
-		dialog.showErrorBox("This wiki could not be opened", target + "\n\n" + (fs.existsSync(target) ? "Choose a TiddlyWiki .html file, or a folder that contains a tiddlywiki.info file." :
-			"It has been moved, renamed or deleted, or its drive is not connected."));
+		dialog.showErrorBox(say("Wiki/NotOpened"), target + "\n\n" + say(fs.existsSync(target) ? "Wiki/NotAWiki" : "Wiki/Missing"));
 		return null;
 	}
 	const {kind} = found, id = idOf(target), url = listed || format(kind, target), ses = session.fromPartition("persist:wiki-" + id),
@@ -90,13 +89,13 @@ async function saved(record) {
 	if(!record || record.asleep) { return; }
 	await care.live(record);
 	if(record.server) { await askPage(record.win.webContents, "(" + finishSyncing + ")()"); }
-	if(record.kind !== "folder" && await care.inPage(record, "dirty")) { throw new Error("“" + record.title + "” has changes that are not saved. Save it first."); }
+	if(record.kind !== "folder" && await care.inPage(record, "dirty")) { throw new Error(say("Wiki/SaveFirst", record.title)); }
 }
 
 // The window of a wiki in the list, opened if need be, once the wiki can be worked with
 async function opened(url) {
 	const wiki = wikiAt(url), record = wiki && openWiki(wiki.path, url);
-	if(!record) { throw new Error("The wiki could not be opened."); }
+	if(!record) { throw new Error(say("Wiki/OpenFailed")); }
 	await care.live(record);
 	return record;
 }
@@ -132,7 +131,7 @@ function serve(ses, record) {
 	for(const scheme of [SCHEME, "file"]) { if(ses.protocol.isProtocolHandled(scheme)) { ses.protocol.unhandle(scheme); } }
 	ses.setPermissionRequestHandler((contents, permission, answer) => {
 		if(GRANTED.has(permission)) { return answer(true); }
-		dialog.showMessageBox({type: "question", message: "Allow “" + record.title + "” to use: " + permission + "?", buttons: ["Don't allow", "Allow"], defaultId: 0, cancelId: 0})
+		dialog.showMessageBox({type: "question", message: say("Wiki/Permission", record.title, permission), buttons: [say("DontAllow"), say("Allow")], defaultId: 0, cancelId: 0})
 			.then(r => answer(r.response === 1));
 	});
 	/*
@@ -155,7 +154,7 @@ function serve(ses, record) {
 	}
 	record.address = SCHEME + "://" + record.id + "/";
 	record.server = new FolderServer(record.path, {bootPath: TW_BOOT, data: app.getPath("userData"), network: networkOf(record),
-		onNetworkError: message => dialog.showErrorBox("“" + record.title + "” is not reachable for other computers", message)});
+		onNetworkError: message => dialog.showErrorBox(say("Wiki/NotReachable", record.title), message)});
 	record.server.start().catch(() => { /* reported by the page request below */ });
 	ses.protocol.handle(SCHEME, async request => {
 		try {
@@ -171,7 +170,7 @@ function networkOf(record) {
 	try {
 		return wikis.networkOf(record.path, state.data.settings.network[record.url]);
 	} catch(e) {
-		dialog.showErrorBox("“" + record.title + "” is not reachable for other computers", e.message);
+		dialog.showErrorBox(say("Wiki/NotReachable", record.title), e.message);
 		return null;
 	}
 }
@@ -181,8 +180,8 @@ async function mayShow(record, file) {
 	const answer = wikis.mayShow(state, record.path, file), folder = path.dirname(file) + path.sep;
 	if(answer !== "ask" || record.refused) { return answer === "yes"; }
 	if(!record.asking.has(folder)) {
-		record.asking.set(folder, dialog.showMessageBox(record.win, {type: "question", message: "Let “" + record.title + "” show files from this folder?", detail: folder,
-			buttons: ["Don't allow", "Allow"], defaultId: 0, cancelId: 0}).then(r => {
+		record.asking.set(folder, dialog.showMessageBox(record.win, {type: "question", message: say("Wiki/ShowFiles", record.title), detail: folder,
+			buttons: [say("DontAllow"), say("Allow")], defaultId: 0, cancelId: 0}).then(r => {
 			if(r.response === 1) { state.grant(record.path, folder); } else { record.refused = true; }
 		}));
 	}
@@ -252,7 +251,7 @@ function openLink(url, record) {
 		// Show rather than run: a wiki must not be able to start programs
 		return os.showItemInFolder(file);
 	}
-	dialog.showMessageBox({type: "question", message: "Open this link with another program?", detail: url.slice(0, 500), buttons: ["Cancel", "Open"], defaultId: 0, cancelId: 0})
+	dialog.showMessageBox({type: "question", message: say("Wiki/OpenLink"), detail: url.slice(0, 500), buttons: [say("Cancel"), say("Open")], defaultId: 0, cancelId: 0})
 		.then(r => { if(r.response === 1 && !file && !/^(?:javascript|data|file|http-wiki):/i.test(url)) { os.openExternal(url); } });
 }
 
@@ -297,22 +296,27 @@ async function pointed(contents, p, record) {
 	return p.linkURL ? null : care.inPage({win: {webContents: contents}}, "pointed", p.x / factor, p.y / factor).catch(() => null);
 }
 
+// What the system can do by itself, with its name in our language
+const ROLES = {undo: "Undo", redo: "Redo", cut: "Cut", copy: "Copy", paste: "Paste", pasteAndMatchStyle: "PasteAndMatchStyle", delete: "Delete", selectAll: "SelectAll", close: "CloseWindow", quit: "Quit", togglefullscreen: "FullScreen", toggleDevTools: "DevTools",
+	minimize: "Minimize", zoom: "Zoom", front: "Front", about: "About", services: "Services", hide: "Hide", hideOthers: "HideOthers", unhide: "ShowAll"};
+const role = (name, more) => Object.assign({role: name, label: say("Menu/" + ROLES[name], app.name)}, more);
+
 async function contextMenu(contents, p, record) {
 	const items = [], title = record ? await pointed(contents, p, record) : null, add = (label, click) => items.push({label, click});
 	for(const word of p.dictionarySuggestions) { add(word, () => contents.replaceMisspelling(word)); }
-	if(p.misspelledWord) { add("Add to dictionary", () => contents.session.addWordToSpellCheckerDictionary(p.misspelledWord)); items.push({type: "separator"}); }
-	if(p.linkURL && OPEN_ELSEWHERE.test(p.linkURL)) { add("Open link in browser", () => os.openExternal(p.linkURL)); add("Copy link", () => clipboard.writeText(p.linkURL)); }
-	if(p.mediaType === "image") { add("Copy image", () => contents.copyImageAt(p.x, p.y)); add("Save image as…", () => contents.downloadURL(p.srcURL)); }
-	if(p.isEditable) { items.push({role: "undo"}, {role: "redo"}, {type: "separator"}, {role: "cut"}); }
-	if(p.isEditable || p.selectionText) { items.push({role: "copy"}); }
-	if(p.isEditable) { items.push({role: "paste"}, {role: "pasteAndMatchStyle"}); }
-	items.push({role: "selectAll"});
-	if(p.isEditable) { items.push({type: "separator"}); add("Link to a tiddler in another wiki…", () => view.link(BrowserWindow.fromWebContents(contents))); }
+	if(p.misspelledWord) { add(say("Page/AddWord"), () => contents.session.addWordToSpellCheckerDictionary(p.misspelledWord)); items.push({type: "separator"}); }
+	if(p.linkURL && OPEN_ELSEWHERE.test(p.linkURL)) { add(say("Page/OpenLink"), () => os.openExternal(p.linkURL)); add(say("Page/CopyLink"), () => clipboard.writeText(p.linkURL)); }
+	if(p.mediaType === "image") { add(say("Page/CopyImage"), () => contents.copyImageAt(p.x, p.y)); add(say("Page/SaveImage"), () => contents.downloadURL(p.srcURL)); }
+	if(p.isEditable) { items.push(role("undo"), role("redo"), {type: "separator"}, role("cut")); }
+	if(p.isEditable || p.selectionText) { items.push(role("copy")); }
+	if(p.isEditable) { items.push(role("paste"), role("pasteAndMatchStyle")); }
+	items.push(role("selectAll"));
+	if(p.isEditable) { items.push({type: "separator"}); add(say("Page/Link"), () => view.link(BrowserWindow.fromWebContents(contents))); }
 	if(title) {
 		const name = title.length > 40 ? title.slice(0, 40) + "…" : title;
 		items.push({type: "separator"});
-		add("Copy link to “" + name + "”", () => clipboard.writeText(written(record.path, title, record.kind === "classic")));
-		add("Links to it from other wikis", () => { startBackstage(); tell("links", {url: record.url, title}); });
+		add(say("Page/CopyLinkTo", name), () => clipboard.writeText(written(record.path, title, record.kind === "classic")));
+		add(say("Page/Links"), () => { startBackstage(); tell("links", {url: record.url, title}); });
 	}
 	if(contents.isDestroyed()) { return; }
 	Menu.buildFromTemplate(items).popup({window: BrowserWindow.fromWebContents(contents)});
@@ -323,7 +327,7 @@ async function contextMenu(contents, p, record) {
 const openPaths = targets => targets.forEach(target => openWiki(target));
 
 function createWiki(target, kind) {
-	try { target = wikis.create(target, kind, EMPTY); } catch(e) { return dialog.showErrorBox("The wiki could not be created", e.message); }
+	try { target = wikis.create(target, kind, EMPTY); } catch(e) { return dialog.showErrorBox(say("Wiki/NotCreated"), e.message); }
 	openWiki(target);
 }
 
@@ -334,7 +338,7 @@ async function clone(source, dest) {
 		if(made.note) { dialog.showMessageBox({type: "info", message: made.note}); }
 		openWiki(made.path);
 	} catch(e) {
-		dialog.showErrorBox("The wiki could not be created", e.message);
+		dialog.showErrorBox(say("Wiki/NotCreated"), e.message);
 	}
 }
 
@@ -468,17 +472,25 @@ const actions = {
 	},
 	"open-item": item => { os.openPath(item); },
 	external: url => { if(OPEN_ELSEWHERE.test(url)) { os.openExternal(url); } },
-	"internal-page": url => { dialog.showMessageBox({type: "info", message: "This version has no page for " + url,
-		detail: "Chromium's switches still work: add them to the command line when you start TiddlyDesktop, for example --force-device-scale-factor=1.5"}); },
+	"internal-page": url => { dialog.showMessageBox({type: "info", message: say("NoPage", url),
+		detail: say("NoPageHint")}); },
 	clone,
 	create: (kind, target) => createWiki(target, kind),
 	settings(settings) {
 		state.set("settings", settings);
 		hotkeys();
 	},
+	// The backstage wiki has started, or speaks another language now
+	language(speech) {
+		const before = texts.now, {tag, direction, texts: own} = texts.use(speech);
+		state.set("language", {tag, direction, texts: own});
+		if(JSON.stringify(before) === JSON.stringify(texts.now)) { return; }
+		menu();
+		if(tray) { tray.menu = trayMenu(); tray.icon.setContextMenu(tray.menu); }
+	},
 	// A link to a wiki that is not in the list. The user may know where it is.
 	async "no-wiki"({name, title}) {
-		const r = await dialog.showMessageBox({type: "info", message: "“" + name + "” is not in the list of wikis.", detail: "Once it has been opened, links to it work.", buttons: ["Find it…", "Cancel"], defaultId: 0, cancelId: 1});
+		const r = await dialog.showMessageBox({type: "info", message: say("Wiki/NotInList", name), detail: say("Wiki/NotInListHint"), buttons: [say("Wiki/FindIt"), say("Cancel")], defaultId: 0, cancelId: 1});
 		if(r.response !== 0) { return; }
 		const [file] = await choose(/\.(?:html?|hta)$/i.test(name) ? {properties: ["openFile"], filters: HTML} : {properties: ["openDirectory"]});
 		if(file) { openAt(file, title); }
@@ -503,14 +515,14 @@ const windowAnswers = {
 	// Put notes or restored tiddlers into a wiki. Returns the titles they have there.
 	put: async(url, tiddlers, replace) => {
 		const titles = await care.inPage(await opened(url), "put", tiddlers, !!replace);
-		if(!titles) { throw new Error("This is not a TiddlyWiki that can take tiddlers."); }
+		if(!titles) { throw new Error(say("Wiki/NoTiddlers")); }
 		return titles;
 	},
 	decide: async(url, choices) => care.decide(await opened(url), choices),
 	// Put the TiddlyWiki that comes with the app into a wiki. Returns {from, to, plugins, own}.
 	update: async url => {
 		const wiki = wikiAt(url), open = windows.get(path.resolve(wiki.path)), found = files.inspect(wiki.path);
-		if(!found || found.kind !== "tw5") { throw new Error("Only a file with TiddlyWiki 5 can be updated."); }
+		if(!found || found.kind !== "tw5") { throw new Error(say("Make/OnlyTiddlyWiki5")); }
 		await saved(open);
 		const made = await care.keeper.update(open || {id: idOf(path.resolve(wiki.path)), path: path.resolve(wiki.path), url, kind: found.kind}, TW_BOOT);
 		if(open && open.asleep) { await care.wake(open); } else if(open) { open.win.webContents.reload(); }
@@ -522,7 +534,7 @@ const windowAnswers = {
 		await saved(open);
 		const made = await (folder ? ask("to-file", {folder: wiki.path, dest: target, boot: TW_BOOT}) : ask("to-folder", {file: wiki.path, dest: target, boot: TW_BOOT}));
 		openWiki(made.path);
-		if(made.note) { dialog.showMessageBox({type: "info", message: "The new wiki is ready.", detail: made.note}); }
+		if(made.note) { dialog.showMessageBox({type: "info", message: say("Wiki/NewReady"), detail: made.note}); }
 		return made.path;
 	},
 	"copy-link": async(url, title) => { clipboard.writeText(answers["link-text"](url, title)); return null; },
@@ -535,7 +547,7 @@ const windowAnswers = {
 		const wiki = wikiAt(url), text = await ask("text", {folder: historyOf(app.getPath("userData"), wiki.path), n}),
 			[target] = await choose({defaultPath: path.join(path.dirname(wiki.path), name), filters: HTML, properties: ["showOverwriteConfirmation", "createDirectory"]}, true);
 		if(!target) { return null; }
-		if(windows.has(path.resolve(target))) { throw new Error("This wiki is open. Choose another name."); }
+		if(windows.has(path.resolve(target))) { throw new Error(say("Wiki/IsOpen")); }
 		saving.writeWiki(target, text);
 		return target;
 	}
@@ -575,14 +587,14 @@ function listen() {
 		if(!isOwn(event.sender)) { return null; }
 		const html = accept === ".html";
 		return (await (saveAs === null ? choose({properties: ["openDirectory", "createDirectory"]}) :
-			choose({defaultPath: documents(saveAs + (html ? ".html" : "")), filters: html ? HTML : [], buttonLabel: html ? undefined : "Create folder", properties: ["showOverwriteConfirmation", "createDirectory"]}, true)))[0];
+			choose({defaultPath: documents(saveAs + (html ? ".html" : "")), filters: html ? HTML : [], buttonLabel: html ? undefined : say("Choose/CreateFolder"), properties: ["showOverwriteConfirmation", "createDirectory"]}, true)))[0];
 	});
 
 	// Synchronous on purpose: when TiddlyWiki is told "saved", the bytes are on the disk
 	const mine = event => event.senderFrame === event.sender.mainFrame ? byContents.get(event.sender.id) : null;
 	ipcMain.on("wiki-save", (event, claimed, text) => {
 		const r = mine(event);
-		event.returnValue = r && r.kind !== "folder" ? care.save(r, claimed, text) : "This window has no wiki file";
+		event.returnValue = r && r.kind !== "folder" ? care.save(r, claimed, text) : say("Wiki/NoFile");
 	});
 	ipcMain.on("wiki-load", (event, file) => {
 		const r = mine(event);
@@ -600,6 +612,7 @@ function listen() {
 		if(r && r.kind !== "folder" && !files.contains(rootOf(r), file)) { state.grant(r.path, file); }
 		event.returnValue = true;
 	});
+	ipcMain.on("wiki-not-saved", event => { event.returnValue = say("Wiki/NotSaved"); });
 	ipcMain.on("wiki-prompt", (event, message, value) => {
 		const box = new BrowserWindow({parent: BrowserWindow.fromWebContents(event.sender), modal: true, width: 420, height: 170, useContentSize: true, resizable: false, minimizable: false, title: "",
 			webPreferences: {sandbox: true, preload: path.join(__dirname, "shim", "prompt-preload.js")}});
@@ -607,7 +620,7 @@ function listen() {
 		box.setMenu(null);
 		box.webContents.ipc.once("prompt-answer", (e, v) => { answer = v; box.close(); });
 		box.once("closed", () => { event.returnValue = answer; });
-		box.loadFile(path.join(__dirname, "shim", "prompt.html"), {hash: encodeURIComponent(JSON.stringify([message, value]))});
+		box.loadFile(path.join(__dirname, "shim", "prompt.html"), {hash: encodeURIComponent(JSON.stringify([message, value, say("OK"), say("Cancel"), texts.now.direction]))});
 	});
 }
 
@@ -620,47 +633,49 @@ function menu() {
 	const zoom = (label, step, key, ...others) => [key, ...others].map((accelerator, i) => ({label, accelerator: "CmdOrCtrl+" + accelerator, visible: !i, click: focused(win => view.zoom(win.webContents, step))}));
 	const find = (label, step, accelerator) => ({label, accelerator, click: focused(win => view.find(win, step))});
 	Menu.setApplicationMenu(Menu.buildFromTemplate([
-		...(mac ? [{role: "appMenu"}] : []),
-		{label: "File", submenu: [
-			{label: "Wiki List", click: showWikiList},
+		...(mac ? [{label: app.name, submenu: [role("about"), {type: "separator"}, role("services"), {type: "separator"}, role("hide"), role("hideOthers"), role("unhide"), {type: "separator"}, role("quit", {label: say("Menu/QuitApp", app.name)})]}] : []),
+		{label: say("Menu/File"), submenu: [
+			{label: say("Menu/WikiList"), click: showWikiList},
 			{type: "separator"},
-			{label: "New Wiki…", click: async() => { for(const f of await choose({title: "New wiki", defaultPath: documents("My Wiki.html"), filters: HTML}, true)) { createWiki(f, "file"); } }},
-			{label: "New Folder Wiki…", click: async() => { for(const f of await choose({title: "New folder wiki", defaultPath: documents("My Wiki"), buttonLabel: "Create folder"}, true)) { createWiki(f, "folder"); } }},
-			{label: "Open File…", accelerator: "CmdOrCtrl+O", click: async() => openPaths(await choose({properties: ["openFile", "multiSelections"], filters: HTML}))},
-			{label: "Open Folder…", click: async() => openPaths(await choose({properties: ["openDirectory"]}))},
-			{type: "separator"}, {role: "close"}, ...(mac ? [] : [{role: "quit"}])
+			{label: say("Menu/NewWiki"), click: async() => { for(const f of await choose({title: say("Choose/NewWiki"), defaultPath: documents(say("Choose/MyWiki") + ".html"), filters: HTML}, true)) { createWiki(f, "file"); } }},
+			{label: say("Menu/NewFolderWiki"), click: async() => { for(const f of await choose({title: say("Choose/NewFolderWiki"), defaultPath: documents(say("Choose/MyWiki")), buttonLabel: say("Choose/CreateFolder")}, true)) { createWiki(f, "folder"); } }},
+			{label: say("Menu/OpenFile"), accelerator: "CmdOrCtrl+O", click: async() => openPaths(await choose({properties: ["openFile", "multiSelections"], filters: HTML}))},
+			{label: say("Menu/OpenFolder"), click: async() => openPaths(await choose({properties: ["openDirectory"]}))},
+			{type: "separator"}, role("close"), ...(mac ? [] : [role("quit")])
 		]},
-		{label: "Edit", submenu: [
-			{role: "undo"}, {role: "redo"}, {type: "separator"}, {role: "cut"}, {role: "copy"}, {role: "paste"}, {role: "pasteAndMatchStyle"}, {role: "delete"}, {role: "selectAll"}, {type: "separator"},
-			{label: "Link to a Tiddler in Another Wiki…", accelerator: "CmdOrCtrl+K", click: focused(win => view.link(win))}, {type: "separator"},
-			find("Find…", 0, "CmdOrCtrl+F"), find("Find Next", 1, mac ? "Cmd+G" : "F3"), find("Find Previous", -1, mac ? "Shift+Cmd+G" : "Shift+F3")
+		{label: say("Menu/Edit"), submenu: [
+			role("undo"), role("redo"), {type: "separator"}, role("cut"), role("copy"), role("paste"), role("pasteAndMatchStyle"), role("delete"), role("selectAll"), {type: "separator"},
+			{label: say("Menu/Link"), accelerator: "CmdOrCtrl+K", click: focused(win => view.link(win))}, {type: "separator"},
+			find(say("Menu/Find"), 0, "CmdOrCtrl+F"), find(say("Menu/FindNext"), 1, mac ? "Cmd+G" : "F3"), find(say("Menu/FindPrevious"), -1, mac ? "Shift+Cmd+G" : "Shift+F3")
 		]},
-		{label: "View", submenu: [
-			{label: "Reload", accelerator: "F5", click: focused(win => { if(isOwn(win.webContents)) { restart(); } else { win.webContents.reload(); } })},
-			{type: "separator"}, ...zoom("Actual Size", 0, "0", "num0"), ...zoom("Zoom In", 1, "Plus", "=", "numadd"), ...zoom("Zoom Out", -1, "-", "numsub"),
-			{type: "separator"}, {role: "togglefullscreen"}, {role: "toggleDevTools", accelerator: "F12"}
+		{label: say("Menu/View"), submenu: [
+			{label: say("Menu/Reload"), accelerator: "F5", click: focused(win => { if(isOwn(win.webContents)) { restart(); } else { win.webContents.reload(); } })},
+			{type: "separator"}, ...zoom(say("Menu/ActualSize"), 0, "0", "num0"), ...zoom(say("Menu/ZoomIn"), 1, "Plus", "=", "numadd"), ...zoom(say("Menu/ZoomOut"), -1, "-", "numsub"),
+			{type: "separator"}, role("togglefullscreen"), role("toggleDevTools", {accelerator: "F12"})
 		]},
-		{role: "windowMenu"}
+		{role: "window", label: say("Menu/Window"), submenu: [role("minimize"), role("zoom"), ...(mac ? [{type: "separator"}, role("front")] : [role("close")])]}
 	]));
 }
 
 // The icon in the system tray, with the pictures and the menu it has always had
 let tray = null;
-function createTray() {
-	const mac = process.platform === "darwin", image = nativeImage.createFromPath(path.join(__dirname, "tray", mac ? "tray_icon_mono.png" : "tray_icon_color.png")),
-		open = url => () => { startBackstage(); tell("open", url); };
-	image.setTemplateImage(mac);
-	const menu = Menu.buildFromTemplate([
+function trayMenu() {
+	const open = url => () => { startBackstage(); tell("open", url); };
+	return Menu.buildFromTemplate([
 		{label: "TiddlyDesktop v" + app.getVersion(), enabled: false},
-		{label: "Wiki List", click: showWikiList},
-		{label: "Search", click: everywhere.search},
-		{label: "New Note", click: everywhere.note},
-		{label: "Settings", click: open("backstage://$:/TiddlyDesktop/Settings")},
+		{label: say("Menu/WikiList"), click: showWikiList},
+		{label: say("Tray/Search"), click: everywhere.search},
+		{label: say("Tray/NewNote"), click: everywhere.note},
+		{label: say("Tray/Settings"), click: open("backstage://$:/TiddlyDesktop/Settings")},
 		{type: "separator"},
-		{label: "Help", click: open("backstage://$:/TiddlyDesktop/Help")},
+		{label: say("Tray/Help"), click: open("backstage://$:/TiddlyDesktop/Help")},
 		{type: "separator"},
-		{label: "Quit", click: () => app.quit()}
+		{label: say("Menu/Quit"), click: () => app.quit()}
 	]);
+}
+function createTray() {
+	const mac = process.platform === "darwin", image = nativeImage.createFromPath(path.join(__dirname, "tray", mac ? "tray_icon_mono.png" : "tray_icon_color.png")), menu = trayMenu();
+	image.setTemplateImage(mac);
 	// Without a tray to go to, as on some Linux desktops, there is simply no icon
 	try {
 		tray = {icon: new Tray(image), menu};
@@ -710,6 +725,8 @@ function start(options) {
 	({state, trace, createList, own} = options);
 	const data = app.getPath("userData");
 	answers = require("./brain/answers")(data);
+	// Before anything is said: the language of the last time, or of the system at the very first start
+	texts.use(state.data.language || require("./brain/languages").speech(options.first));
 	care = require("./care")({state, data, tell, byContents});
 	view = createView(state, linking);
 	listen();

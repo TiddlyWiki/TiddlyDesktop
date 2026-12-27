@@ -5,7 +5,7 @@ saved yet, and what the backstage wiki has to know. A wiki here is {id, path, ur
 settings() returns the settings, tell(event, value) reaches the backstage wiki.
 */
 "use strict";
-const path = require("path"), fs = require("fs"), saving = require("./save"), {Guard} = require("./guard"), {ask, historyOf} = require("./helper");
+const path = require("path"), fs = require("fs"), saving = require("./save"), {Guard} = require("./guard"), {ask, historyOf} = require("./helper"), {say} = require("./texts");
 
 module.exports = ({data, settings, tell}) => {
 	const drafts = require("./drafts")(path.join(data, "drafts"));
@@ -52,7 +52,7 @@ module.exports = ({data, settings, tell}) => {
 
 	// Make an earlier version the present one. The present one is a version itself, and a backup. The page has to be loaded again.
 	async function goBack(wiki, n) {
-		if(wiki.kind === "folder") { throw new Error("In a folder wiki, tiddlers are restored one at a time."); }
+		if(wiki.kind === "folder") { throw new Error(say("Save/OneAtATime")); }
 		await replace(wiki, await ask("text", {folder: folder(wiki), n}));
 	}
 	async function replace(wiki, text) {
@@ -65,7 +65,7 @@ module.exports = ({data, settings, tell}) => {
 	// Put a newer TiddlyWiki into the file. It has to be saved and not be changed meanwhile. Returns {from, to, plugins, own}, see rebuild.js.
 	async function update(wiki, boot) {
 		const stamp = () => { const s = fs.statSync(wiki.path); return s.mtimeMs + " " + s.size; }, before = stamp(), {text, ...made} = await ask("update", {file: wiki.path, boot});
-		if(stamp() !== before) { throw new Error("The wiki was saved at the same moment. Try again."); }
+		if(stamp() !== before) { throw new Error(say("Save/SameMoment")); }
 		await replace(wiki, text);
 		tell("wiki-saved", wiki.url);
 		return made;

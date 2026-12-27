@@ -19,6 +19,12 @@ const READY = {tw5: "!!(window.$tw&&$tw.wiki&&$tw.rootWidget&&document.querySele
 
 const backstage = () => phone.page(/backstage\.tiddlydesktop\.internal\/(?:backstage\.html)?$/), list = () => phone.page(/wiki-list\.html/);
 const back = async code => phone.js(await backstage(), code), page = async code => phone.js(await list(), code);
+// The menu of "Add wiki" has a field for a file and one for a folder
+const adding = async selector => {
+	await page("document.querySelector('.td-add-wiki-dropdown')||[...document.querySelectorAll('.td-toolbar button')].find(b=>b.textContent.trim()==='Add wiki').click();1");
+	await until(() => page("!!document.querySelector('.td-add-wiki-dropdown " + selector + "')"), 4000);
+	await page("document.querySelector('.td-add-wiki-dropdown " + selector + "').click();1");
+};
 const live = () => until(() => page("!document.getElementById('td-ghost')&&!!document.querySelector('.td-toolbar')"), 20000);
 async function open(file, kind) {
 	await back("$tw.desktop.windowList.openByPathname(" + JSON.stringify(file) + ");1");
@@ -181,14 +187,14 @@ const groups = {
 	},
 	// Through Android's own screens, from an app that may not touch any file yet
 	async choose() {
-		const sdk = phone.fresh(false), name = "Gewählt ü #1.html", file = "/storage/emulated/0/Download/" + name, input = "document.querySelector('.td-toolbar input[type=file]:not([nwdirectory]):not([nwsaveas])')";
+		const sdk = phone.fresh(false), name = "Gewählt ü #1.html", file = "/storage/emulated/0/Download/" + name;
 		phone.sh("rm -rf /sdcard/Download/*ewählt* /sdcard/Download/*Neu*");
 		// Android 10 goes on listing files that are gone, which would push this one out of sight
 		phone.sh("content delete --uri content://media/external/file --where \"_data LIKE '%/Download/Export %'\"; true");
 		phone.push(EMPTY, file);
 		phone.start();
 		await live();
-		await page(input + ".click();1");
+		await adding("input:not([nwdirectory])");
 		if(sdk >= 30) {
 			ok("the app explains why it needs access", !!await until(() => phone.see(/^Access to your files$/)));
 			await phone.tap(/^Go to settings$/i);
@@ -815,6 +821,78 @@ const groups = {
 		ok("after Android has ended everything, the list is complete", await live() && await until(() => page("[...document.querySelectorAll('.td-wiki-url')].some(e=>e.textContent.includes('crash.html'))")));
 		ok("no Node process is left behind", +phone.own("pidof libnode.so | wc -w").trim() === 2, phone.own("pidof libnode.so"));
 	},
+	// Everything in the language of the backstage wiki, also what the app says itself, and before that wiki has started
+	async languages() {
+		const sdk = phone.fresh(false), file = HOME + "/sprache.html", bar = () => page("document.querySelector('.td-toolbar').textContent.replace(/\\s+/g,' ').trim()"), html = () => page("document.documentElement.lang+' '+document.documentElement.dir"),
+			choose = name => back("$tw.wiki.addTiddler({title:'$:/language',text:'$:/languages/" + name + "'});1"), GERMAN = /^Wiki hinzufügen ?Neues Wiki erstellen/, ENGLISH = /^Add wiki ?Create new wiki/;
+		// From Android 13 on, an app can have a language of its own. Before, only the whole phone has one.
+		const own = sdk >= 33, access = on => phone.sh(sdk >= 30 ? "appops set --uid " + APP + " MANAGE_EXTERNAL_STORAGE " + (on ? "allow" : "default") : "pm " + (on ? "grant " : "revoke ") + APP + " android.permission.WRITE_EXTERNAL_STORAGE; true");
+		phone.push(EMPTY, file);
+		if(own) { phone.sh("cmd locale set-app-locales " + APP + " --locales de-AT"); }
+		try {
+			phone.start();
+			await live();
+			if(own) {
+				ok("the first start is in the language of the phone", await until(async() => GERMAN.test(await bar())), await bar());
+				ok("which the backstage wiki has chosen", await back("$tw.wiki.getTiddlerText('$:/language')") === "$:/languages/de-AT");
+			} else {
+				ok("the first start is in English on a phone that is", await until(async() => ENGLISH.test(await bar())), await bar());
+				await choose("de-AT");
+				ok("another language can be chosen", await until(async() => GERMAN.test(await bar())), await bar());
+			}
+			ok("a screen reader knows which", await html() === "de-AT ltr", await html());
+			ok("only what is needed is filled in", await back("$tw.wiki.filterTiddlers('[plugin-type[language]]').length") > 30 && await back("$tw.wiki.filterTiddlers('[plugin-type[language]]').filter(t=>$tw.wiki.getTiddlerText(t).length>100).sort().join()") === "$:/languages/de-AT,$:/languages/de-DE" + (own ? "" : ",$:/languages/en-US"), await back("$tw.wiki.filterTiddlers('[plugin-type[language]]').filter(t=>$tw.wiki.getTiddlerText(t).length>100).sort().join()"));
+			if(sdk >= 30) {
+				await back("$tw.desktop.windowList.openByPathname(" + JSON.stringify(file) + ");1");
+				ok("the app asks for access in German", !!await until(() => phone.see(/^Zugriff auf deine Dateien$/)) && !!phone.see(/^Zu den Einstellungen$/i));
+				await phone.tap(/^Jetzt nicht$/i);
+				ok("and says why a wiki can not be opened", !!await until(() => phone.see(/keinen Zugriff auf deine Dateien/)));
+				await phone.tap(/^OK$/i);
+			}
+			access(true);
+			phone.start();
+			await until(() => phone.own("cat files/speech.json").includes("de-AT"));
+			const wiki = await open(file, "tw5");
+			await phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'offen',text:'x'}));1");
+			phone.back();
+			ok("so is the question about unsaved changes", !!await until(() => phone.see(/hat ungespeicherte Änderungen/)));
+			await phone.tap(/^Ohne Speichern schlie(?:ß|ss)en$/i);
+			await gone(file);
+			phone.start();
+			await back("$tw.desktop.windowList.openByPathname(" + JSON.stringify(HOME + "/gibt es nicht.html") + ");1");
+			ok("and what Node says", !!await until(() => phone.see(/verschoben, umbenannt oder gelöscht/)));
+			await phone.tap(/^OK$/i);
+			phone.start();
+			await choose("en-GB");
+			ok("English can be chosen", await until(async() => ENGLISH.test(await bar()) && await html() === "en-GB ltr"), await bar());
+			ok("the app hears of it", await until(() => phone.own("cat files/speech.json").includes("en-GB")));
+			await choose("fa-IR");
+			ok("Persian goes from right to left", await until(async() => await html() === "fa-IR rtl" && await page("document.querySelector('.td-logo').getBoundingClientRect().left>innerWidth/2")), await html());
+			const still = await open(file, "tw5"); // and stays open while the language changes
+			await choose("de-DE");
+			ok("the app hears of the next one, too", await until(() => phone.own("cat files/speech.json").includes("de-DE")));
+			await phone.js(still, "document.activeElement.blur();scrollTo(0,0);1");
+			await sleep(300);
+			const [, w, h] = /(\d+)x(\d+)/.exec(phone.sh("wm size").trim().split("\n").pop());
+			phone.sh("input swipe " + (w >> 1) + " " + Math.round(h * .35) + " " + (w >> 1) + " " + Math.round(h * .75) + " 500");
+			ok("the panel of an open wiki is in the new language", !!await until(() => phone.see(/^In diesem Wiki suchen$/), 5000), phone.screen().map(i => i.text).filter(Boolean).join("|"));
+			phone.back();
+			await until(() => !phone.see(/^In diesem Wiki suchen$/), 4000);
+			phone.back();
+			await gone(file);
+			phone.start();
+			await until(async() => GERMAN.test(await bar()));
+			ok("the choice is on the disk", await until(() => /\$:\/languages\/de-DE/.test(phone.own("cat files/user-config-tiddlywiki/tiddlers/*language*"))));
+			await sleep(1500);
+			const names = phone.own("ls files/user-config-tiddlywiki/tiddlers").trim().split("\n");
+			ok("and nothing else of it", !names.some(n => /languages_|texts|language_TiddlyDesktop/.test(n)), names.join());
+			// The app speaks before the backstage wiki is there, also when only a wiki is opened
+			phone.sh("am force-stop " + APP);
+			phone.start();
+			ok("the next start begins with it", await until(() => page("/Neues Wiki erstellen/.test(document.body.textContent)")) && await live() && GERMAN.test(await bar()), await bar());
+			ok("in the server as well", (await back("fetch('/recipes/default/tiddlers/%24%3A%2Flanguage',{headers:{'x-requested-with':'TiddlyWiki'}}).then(r=>r.text())")).includes("de-DE"));
+		} finally { if(own) { phone.sh("cmd locale set-app-locales " + APP + " --locales ''; true"); } }
+	},
 	// Folder wikis through Android's own screens
 	async folders() {
 		const sdk = phone.fresh(), dir = "/storage/emulated/0/Documents/Aa ü";
@@ -825,7 +903,7 @@ const groups = {
 		fs.unlinkSync(info);
 		phone.start();
 		await live();
-		await page("document.querySelector('.td-toolbar input[nwdirectory]').click();1");
+		await adding("input[nwdirectory]");
 		await phone.tap(/^Aa ü$/);
 		await phone.tap(/^Use this folder$|^Allow access to/i);
 		if(await until(() => phone.see(/^Allow$/i), 4000)) { await phone.tap(/^Allow$/i); }

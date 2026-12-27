@@ -1,5 +1,6 @@
 package com.tiddlywiki.tiddlydesktop
 
+import com.tiddlywiki.tiddlydesktop.Speech.say
 import android.app.AlertDialog
 import android.content.Context
 import android.graphics.Rect
@@ -23,12 +24,12 @@ import android.widget.ListView
 import android.widget.TextView
 
 /** One of many: a field to search in, and what has been found. `find` gets what is in the field, and answers on the main thread. */
-class Picker(private val screen: Screen, title: Int, hint: Int, private val nothing: Int, private val find: (String, (List<Row>) -> Unit) -> Unit, private val chosen: (Row) -> Unit) {
+class Picker(private val screen: Screen, title: String, hint: String, private val nothing: String, private val find: (String, (List<Row>) -> Unit) -> Unit, private val chosen: (Row) -> Unit) {
     /** beside: in small letters at its right, text: in small letters under it */
     class Row(val title: String, val beside: String, val text: String, val value: String)
 
     private val dp = screen.resources.displayMetrics.density
-    private val builder = AlertDialog.Builder(screen).setTitle(title).setNegativeButton(R.string.cancel, null)
+    private val builder = AlertDialog.Builder(screen).setTitle(say(title)).setNegativeButton(say("Cancel"), null)
     private val context: Context = builder.context
     private val field = EditText(context)
     private val list = ListView(context)
@@ -89,7 +90,7 @@ class Picker(private val screen: Screen, title: Int, hint: Int, private val noth
     }
 
     init {
-        field.setHint(hint)
+        field.hint = say(hint)
         field.textSize = 16f
         field.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
         field.imeOptions = EditorInfo.IME_ACTION_GO or EditorInfo.IME_FLAG_NO_EXTRACT_UI
@@ -133,7 +134,7 @@ class Picker(private val screen: Screen, title: Int, hint: Int, private val noth
             current = !field.text.toString().trim().let { it != text }
             adapter.notifyDataSetChanged()
             list.setSelection(0)
-            empty.text = if (rows.isEmpty() && text.isNotEmpty()) screen.getString(nothing) else ""
+            empty.text = if (rows.isEmpty() && text.isNotEmpty()) say(nothing) else ""
             empty.visibility = if (empty.text.isEmpty()) View.GONE else View.VISIBLE
             if (wanted && current) { wanted = false; rows.firstOrNull()?.let { choose(it) } }
         }
@@ -150,6 +151,7 @@ class Picker(private val screen: Screen, title: Int, hint: Int, private val noth
         dialog = builder.create().also {
             it.window?.setSoftInputMode(room or if (write) WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE else WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN)
             it.show()
+            it.directed()
         }
         if (write) field.requestFocus() else { list.requestFocus() }
         look()
@@ -161,7 +163,7 @@ class LinkMenu(private val inner: ActionMode.Callback, private val context: Cont
     private val changes = listOf(android.R.string.cut, android.R.string.paste).map { context.getString(it) }
     private fun add(menu: Menu) {
         if (menu.findItem(R.id.link_to_wiki) != null || (0 until menu.size()).none { menu.getItem(it).title?.toString() in changes }) return
-        menu.add(Menu.NONE, R.id.link_to_wiki, 90, R.string.link_to_wiki).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
+        menu.add(Menu.NONE, R.id.link_to_wiki, 90, say("Phone/LinkToWiki")).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
     }
     override fun onCreateActionMode(mode: ActionMode, menu: Menu) = inner.onCreateActionMode(mode, menu).also { add(menu) }
     override fun onPrepareActionMode(mode: ActionMode, menu: Menu) = inner.onPrepareActionMode(mode, menu).also { add(menu) }

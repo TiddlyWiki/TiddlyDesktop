@@ -21,17 +21,17 @@ const TEMP = "$:/temp/Quicksilver/", SEARCH = "$:/temp/WikiList/search", CONFIG 
 exports.startup = function() {
 	const {wiki} = $tw, desktop = $tw.desktop;
 	if(!desktop || !desktop.ask) { return; }
+	const {say} = desktop;
 	const put = fields => wiki.addTiddler(new $tw.Tiddler(fields)), titleOf = url => wiki.getTiddlerText(CONFIG + "title/" + url) || url.replace(/^.*[\\/]/, "");
 	const clear = prefix => { for(const title of wiki.allTitles().filter(t => t.startsWith(TEMP + prefix))) { wiki.deleteTiddler(title); } };
-	const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
 	const logger = new $tw.utils.Logger("TiddlyDesktop");
 	const on = (message, action) => $tw.rootWidget.addEventListener("quicksilver-" + message, event => {
 		Promise.resolve(action(event.param, event.paramObject || {})).catch(e => logger.alert(e.message));
 		return false;
 	});
 	const when = time => {
-		const date = new Date(time), day = d => new Date(d).setHours(0, 0, 0, 0), days = Math.round((day(Date.now()) - day(time)) / 86400000), clock = $tw.utils.formatDateString(date, "0hh:0mm");
-		return (days === 0 ? "Today " : days === 1 ? "Yesterday " : $tw.utils.formatDateString(date, days < 300 ? "DD MMM " : "DD MMM YYYY ")) + clock;
+		const date = new Date(time), day = d => new Date(d).setHours(0, 0, 0, 0), days = Math.round((day(Date.now()) - day(time)) / 86400000), format = key => $tw.utils.formatDateString(date, say("History/" + key));
+		return days === 0 || days === 1 ? say(days ? "History/Yesterday" : "History/Today", format("Time")) : format(days < 300 ? "Date" : "DateAndYear");
 	};
 
 	// Some settings make no sense on a phone
@@ -102,8 +102,8 @@ exports.startup = function() {
 		const all = await desktop.ask("links", wiki.getTiddlersWithTag("wikilist"));
 		clear("links");
 		const row = (side, other, there, note, i) => put({title: LINKS + "/" + side + "/" + String(i).padStart(5, "0"), wiki: other, "wiki-title": titleOf(other), there, name: there || titleOf(other), note});
-		all.filter(l => l.to === url && (!tiddler || l.title === tiddler)).forEach((l, i) => row("in", l.from, l.tiddler, tiddler ? "" : l.title ? "leads to “" + l.title + "”" : "leads to the wiki itself", i));
-		if(!tiddler) { all.filter(l => l.from === url).forEach((l, i) => row("out", l.to, l.title, "from “" + l.tiddler + "”", i)); }
+		all.filter(l => l.to === url && (!tiddler || l.title === tiddler)).forEach((l, i) => row("in", l.from, l.tiddler, tiddler ? "" : l.title ? say("Links/LeadsTo", l.title) : say("Links/LeadsToWiki"), i));
+		if(!tiddler) { all.filter(l => l.from === url).forEach((l, i) => row("out", l.to, l.title, say("Links/From", l.tiddler), i)); }
 		put({title: LINKS, wiki: url, "wiki-title": titleOf(url), tiddler: tiddler || ""});
 		desktop.windowList.openTiddler("$:/Quicksilver/Links");
 	}
@@ -134,10 +134,12 @@ exports.startup = function() {
 		if(id !== searching) { return; }
 		clear("found/");
 		hits.forEach((hit, i) => put({title: TEMP + "found/" + String(i).padStart(3, "0"), wiki: hit.url, "wiki-title": titleOf(hit.url), tiddler: hit.title, before: hit.before, match: hit.match, after: hit.after}));
-		put({title: TEMP + "found", text: total ? plural(total, "tiddler", "tiddlers") + (total > hits.length ? ", the best " + hits.length : "") : "No tiddler has this in it."});
+		put({title: TEMP + "found", text: total ? say(total > hits.length ? "Found/Best" : "Found/Count", total, hits.length) : say("Found/None")});
 	}
 	wiki.addEventListener("change", changes => {
-		const title = Object.keys(changes).find(t => t.startsWith(SEARCH));
+		// What has been found is said in the language of that moment
+		const spoken = "$:/language/TiddlyDesktop/Found/None" in changes, title = Object.keys(changes).find(t => t.startsWith(SEARCH)) || (spoken && wiki.allTitles().find(t => t.startsWith(SEARCH)));
+		if(spoken && wiki.getTiddler(HISTORY)) { showHistory(current().wiki).catch(e => logger.log(e.message)); }
 		if(!title) { return; }
 		clearTimeout(timer);
 		timer = setTimeout(() => search(wiki.getTiddlerText(title, "")).catch(e => logger.log(e.message)), 150);
@@ -157,11 +159,11 @@ exports.startup = function() {
 		const old = wiki.getTiddler(HISTORY), selected = old && old.fields.wiki === url ? old.fields.selected : undefined;
 		clear("history/");
 		if(!selected) { clear("history-"); }
-		put({title: HISTORY, wiki: url, selected, "wiki-title": titleOf(url), folder: folder ? "yes" : "no", text: versions.length ? "" : "There are no earlier versions yet. From now on, one is kept each time the wiki is saved."});
+		put({title: HISTORY, wiki: url, selected, "wiki-title": titleOf(url), folder: folder ? "yes" : "no", text: versions.length ? "" : say("History/None")});
 		versions.forEach(({n, time, changed, added, deleted}, i) => {
-			const own = named([...added, ...changed]), gone = named(deleted), some = own.concat(gone.map(t => t + " (deleted)"));
+			const own = named([...added, ...changed]), gone = named(deleted), some = own.concat(gone.map(t => say("History/WithDeleted", t)));
 			put({title: HISTORY + "/" + String(99999 - n), n: String(n), time: when(time), stamp: $tw.utils.stringifyDate(new Date(time)), current: i === versions.length - 1 ? "yes" : "no",
-				caption: i === 0 ? "The first version" : some.slice(0, 3).join(", ") + (some.length > 3 ? " and " + (some.length - 3) + " more" : "") || "Only settings",
+				caption: i === 0 ? say("History/First") : some.slice(0, 3).join(", ") + (some.length > 3 ? " " + say("History/More", some.length - 3) : "") || say("History/OnlySettings"),
 				changed: i ? named(changed) : [], added: i ? named(added) : [], deleted: gone, system: i ? [...changed, ...added, ...deleted].filter(system) : [], search: some.join(" ").toLowerCase()});
 		});
 	}
@@ -179,7 +181,7 @@ exports.startup = function() {
 		const states = await desktop.ask("history-of", current().wiki, tiddler), before = states.filter(s => s.fields && s.n < +n).pop(), now = states[states.length - 1];
 		if(!now) { return; }
 		clear("history-state/");
-		states.forEach((s, i) => put({title: HISTORY + "-state/" + String(99999 - i), n: String(s.n), time: when(s.time), what: s.fields ? (s === now ? "now" : "") : "deleted", content: describe(s.fields)}));
+		states.forEach((s, i) => put({title: HISTORY + "-state/" + String(99999 - i), n: String(s.n), time: when(s.time), what: s.fields ? (s === now ? say("History/StateNow") : "") : say("History/StateDeleted"), content: describe(s.fields)}));
 		put({title: HISTORY + "-tiddler", tiddler, at: String((before || now).n), now: describe(now.fields), is: now.fields ? "yes" : "no", wiki: current().wiki});
 	});
 	on("history-restore", async(param, {n, tiddler}) => {
@@ -210,7 +212,7 @@ exports.startup = function() {
 		const {wiki: url} = wiki.getTiddler(MERGE).fields, choices = {};
 		if(whole) { choices.whole = whole; } else { wiki.each(({fields}, title) => { if(title.startsWith(MERGE + "/")) { choices[fields.tiddler] = fields.choice; } }); }
 		const beside = await desktop.ask("decide", url, choices);
-		put({title: MERGE, text: beside ? "Your version is now in a file of its own: " + beside : "Saved."});
+		put({title: MERGE, text: beside ? say("Merge/Beside", beside) : say("Merge/Saved")});
 		clear("merge/");
 		if(!beside) { desktop.send("hide", "backstage://$:/Quicksilver/Merge"); }
 	});
@@ -242,7 +244,7 @@ exports.startup = function() {
 		await desktop.ask("notes-taken", notes.map(n => n.id));
 	});
 	on("note-put", async(title, {wiki: url}) => {
-		const {fields} = wiki.getTiddler(title), text = fields.text || "", name = fields.caption || text.trim().split("\n")[0].slice(0, 60).trim() || "Note " + $tw.utils.formatDateString(fields.created, "YYYY-0MM-0DD 0hh:0mm");
+		const {fields} = wiki.getTiddler(title), text = fields.text || "", name = fields.caption || text.trim().split("\n")[0].slice(0, 60).trim() || say("Inbox/Unnamed", $tw.utils.formatDateString(fields.created, "YYYY-0MM-0DD 0hh:0mm"));
 		const tiddler = {title: name, text};
 		if(fields.type) { tiddler.type = fields.type; }
 		await desktop.ask("put", url, [tiddler]);

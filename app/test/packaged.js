@@ -14,7 +14,7 @@ const said = () => fs.readFileSync(log, "utf8"), tiddlers = dir => { try { retur
 let bad = 0;
 async function run(title, args, checks) {
 	// A file, because a program with windows does not always write to a pipe on Windows
-	const out = fs.openSync(log, "w"), child = spawn(program[0], program.slice(1).concat("--user-data-dir=" + data, args), {env: Object.assign({}, env, {TD_TRACE: String(Date.now())}), stdio: ["ignore", out, out]});
+	const out = fs.openSync(log, "w"), child = spawn(program[0], program.slice(1).concat("--user-data-dir=" + data, "--lang=en-GB", args), {env: Object.assign({}, env, {TD_TRACE: String(Date.now())}), stdio: ["ignore", out, out]});
 	let ended = null;
 	child.on("error", e => { ended = e.message; });
 	const gone = new Promise(done => child.on("exit", (code, signal) => { ended = ended || "ended with " + (signal || code); done(); }));

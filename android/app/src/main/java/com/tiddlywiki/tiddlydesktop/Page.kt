@@ -1,5 +1,6 @@
 package com.tiddlywiki.tiddlydesktop
 
+import com.tiddlywiki.tiddlydesktop.Speech.say
 import android.content.Intent
 import android.content.MutableContextWrapper
 import android.graphics.Bitmap
@@ -157,7 +158,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
         }
         /** null when the wiki is on the disk, otherwise the reason why it is not. */
         @JavascriptInterface fun save(token: String, claimed: String?, text: String): String? {
-            if (token != this@Page.token || wiki == null || wiki.kind == "folder") return "This window has no wiki file"
+            if (token != this@Page.token || wiki == null || wiki.kind == "folder") return say("Wiki/NoFile")
             return try {
                 val reply = Brain.call("save", wiki.names + mapOf("claimed" to claimed), text) as JSONObject
                 Pictures.saved(wiki, reply.getBoolean("encrypted"))
@@ -208,6 +209,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             "wiki-draft" -> if (atFile && !lost) { val draft = text(0); Shell.draft(this, draft) }
             "wiki-watched" -> if (atFile) Shell.offer(this)
             "synced" -> Shell.main { if (leaving) view.loadUrl("about:blank") else onSynced() }
+            "a-language" -> return if (own) Brain.call("a-language", mapOf("name" to text(0), "whole" to args.optBoolean(1))) else null
+            "wiki-not-saved" -> return say("Wiki/NotSaved")
             "is-folder" -> return own && File(args.getString(0)).isDirectory
             "trace" -> Trace.mark(args.getString(0))
             "window-name" -> nextName = args.getString(0)
@@ -235,7 +238,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
 
     /** Our script becomes the first thing in the page. The file itself never contains it. */
     private fun withScript(page: InputStream): InputStream {
-        val config = JSONObject(mapOf("token" to token, "role" to role, "kind" to (wiki?.kind ?: ""), "data" to Brain.data.path))
+        val config = JSONObject(mapOf("token" to token, "role" to role, "kind" to (wiki?.kind ?: ""), "data" to Brain.data.path, "first" to if (role == "list") Speech.first else ""))
         val start = ByteArray(65536)
         var length = 0
         while (length < start.size) { val n = page.read(start, length, start.size - length); if (n < 0) break; length += n }
@@ -387,12 +390,12 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             // While a wiki shows a message, all pages stand still, and with them the one that asks
             if (asked?.let { message.contains(it) } == true) { asked = null; result.confirm(); return true }
             val screen = screen ?: return false
-            screen.dialog(title(), message, R.string.ok, 0) { result.confirm() }
+            screen.dialog(title(), message, "OK", null) { result.confirm() }
             return true
         }
         override fun onJsConfirm(view: WebView, url: String, message: String, result: JsResult): Boolean {
             val screen = screen ?: return false
-            screen.dialog(title(), message, R.string.ok, R.string.cancel) { if (it) result.confirm() else result.cancel() }
+            screen.dialog(title(), message, "OK", "Cancel") { if (it) result.confirm() else result.cancel() }
             return true
         }
         override fun onJsPrompt(view: WebView, url: String, message: String, value: String?, result: JsPromptResult): Boolean {
@@ -405,7 +408,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             if (role == "backstage") { result.cancel(); return true }
             if (discard) { discard = false; lost = true; result.confirm(); return true }
             val screen = screen ?: return false
-            screen.dialog(screen.getString(R.string.unsaved, title()), screen.getString(R.string.unsaved_text), R.string.close_anyway, R.string.keep_open) {
+            screen.dialog(say("Phone/Unsaved", title()), say("Phone/UnsavedHint"), "Phone/CloseAnyway", "Phone/KeepOpen") {
                 if (it) { lost = true; result.confirm() } else { leaving = false; wiki?.remove = false; result.cancel() }
             }
             return true

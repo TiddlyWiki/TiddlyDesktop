@@ -1,5 +1,6 @@
 package com.tiddlywiki.tiddlydesktop
 
+import com.tiddlywiki.tiddlydesktop.Speech.say
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
@@ -76,23 +77,22 @@ abstract class Screen : Activity() {
         then(result, data)
     }
 
-    /** Yes or no. Leaving it any other way is a no. */
-    fun dialog(title: Int, text: String?, yes: Int, no: Int, answer: (Boolean) -> Unit) = dialog(getString(title), text, yes, no, answer)
-    fun dialog(title: String?, text: String?, yes: Int, no: Int, answer: (Boolean) -> Unit) {
+    /** Yes or no, by the keys of their texts, see Speech. Leaving it any other way is a no. */
+    fun dialog(title: String?, text: String?, yes: String, no: String?, answer: (Boolean) -> Unit) {
         if (isFinishing) return answer(false)
         var said = false
-        val builder = AlertDialog.Builder(this).setTitle(title).setMessage(text).setPositiveButton(yes) { _, _ -> said = true }.setOnDismissListener { answer(said) }
-        if (no != 0) builder.setNegativeButton(no, null)
-        builder.show()
+        val builder = AlertDialog.Builder(this).setTitle(title).setMessage(text).setPositiveButton(say(yes)) { _, _ -> said = true }.setOnDismissListener { answer(said) }
+        if (no != null) builder.setNegativeButton(say(no), null)
+        builder.show().directed()
     }
 
-    /** One of several answers, by the string that names it. Leaving it any other way is `otherwise`. */
-    fun choice(title: String, text: String, first: Int, otherwise: Int, last: Int, answer: (Int) -> Unit) {
+    /** One of several answers, by the key of its text. Leaving it any other way is `otherwise`. */
+    fun choice(title: String, text: String, first: String?, otherwise: String, last: String, answer: (String) -> Unit) {
         if (isFinishing) return answer(otherwise)
         var said = otherwise
-        val builder = AlertDialog.Builder(this).setTitle(title).setMessage(text).setNegativeButton(otherwise, null).setNeutralButton(last) { _, _ -> said = last }.setOnDismissListener { answer(said) }
-        if (first != 0) builder.setPositiveButton(first) { _, _ -> said = first }
-        builder.show()
+        val builder = AlertDialog.Builder(this).setTitle(title).setMessage(text).setNegativeButton(say(otherwise), null).setNeutralButton(say(last)) { _, _ -> said = last }.setOnDismissListener { answer(said) }
+        if (first != null) builder.setPositiveButton(say(first)) { _, _ -> said = first }
+        builder.show().directed()
     }
 
     abstract fun back()
@@ -100,6 +100,7 @@ abstract class Screen : Activity() {
 
     override fun onStart() {
         super.onStart()
+        window.directed()
         Shell.started(this)
     }
     override fun onResume() {

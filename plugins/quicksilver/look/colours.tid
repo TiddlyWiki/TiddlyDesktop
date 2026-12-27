@@ -1,6 +1,6 @@
 title: $:/Quicksilver/look/colours
 
-\rules only filteredtranscludeinline transcludeinline macrodef macrocallinline
+\rules only filteredtranscludeinline transcludeinline macrodef macrocallinline html
 
 \define pick(name,instead)
 <$list filter="[{$:/palette}getindex[$name$]!is[blank]]" variable="ignore" emptyMessage='<$text text="var(--$instead$)"/>'><<colour $name$>></$list>
@@ -32,5 +32,6 @@ Some palettes have colours made for the wiki list. They are used, except for tho
 	--open: <<own wikilist-button-open "#4fb82b" "accent">>; --danger: <<colour wikilist-button-remove>>; --danger-ground: color-mix(in srgb, var(--danger) 16%, var(--surface));
 	--shadow: 0 1px 2px rgba(0, 0, 0, .05); --shadow-raised: 0 12px 32px rgba(0, 0, 0, .2), 0 2px 6px rgba(0, 0, 0, .1);
 	--size: {{$:/themes/tiddlywiki/vanilla/metrics/bodyfontsize}}; --code: {{$:/themes/tiddlywiki/vanilla/settings/codefontfamily}};
+	--drop: <$text text={{{ [{$:/language/TiddlyDesktop/List/Drop}jsonstringify[]addprefix["]addsuffix["]] }}}/>;
 }
 .td-backstage-tiddler-window .tc-droplink { background: <<own wikilist-background "#e5e5e5" "clear">>; }

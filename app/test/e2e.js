@@ -36,6 +36,13 @@ if(group === "lifecycle") {
 	fs.copyFileSync(EMPTY, seeded);
 	process.argv.push(seeded);
 }
+// What is on the screen first
+let first = null;
+if(group === "languages") {
+	app.on("web-contents-created", (e, contents) => contents.once("dom-ready", () => {
+		if(contents.getURL().endsWith("wiki-list.html")) { contents.executeJavaScript("({tw: !!window.$tw, lang: document.documentElement.lang, text: document.getElementById('td-ghost').innerText})").then(r => { first = r; }, () => {}); }
+	}));
+}
 // On Windows only one program at a time can have a key, and the other groups run at the same time
 if(process.platform === "win32" && group !== "find") { electron.globalShortcut.register = () => true; }
 require("../src/main.js");
@@ -263,6 +270,23 @@ async function pick(contents, selector, files) {
 	await d.sendCommand("DOM.setFileInputFiles", {nodeId: node.nodeId, files});
 	d.detach();
 }
+// The same with a click on the field and time to think, in which the menu around the field closes and the browser clears up
+async function pickSlowly(contents, selector, files, meanwhile) {
+	const d = contents.debugger;
+	d.attach("1.3");
+	await d.sendCommand("Page.enable");
+	await d.sendCommand("Page.setInterceptFileChooserDialog", {enabled: true});
+	const asked = new Promise(done => d.on("message", (e, method, params) => { if(method === "Page.fileChooserOpened") { done(params.backendNodeId); } }));
+	await d.sendCommand("Runtime.evaluate", {expression: "document.querySelector(" + JSON.stringify(selector) + ").click()", userGesture: true});
+	const field = await Promise.race([asked, sleep(3000)]);
+	await meanwhile();
+	for(let i = 0; i < 3; i++) { await d.sendCommand("HeapProfiler.collectGarbage"); await sleep(50); }
+	const error = field ? await d.sendCommand("DOM.setFileInputFiles", {backendNodeId: field, files}).then(() => "", e => e.message) : "no file was asked for";
+	await d.sendCommand("Page.setInterceptFileChooserDialog", {enabled: false});
+	d.removeAllListeners("message");
+	d.detach();
+	return error;
+}
 async function drop(contents, x, y, files) {
 	const d = contents.debugger, data = {items: [], files, dragOperationsMask: 1};
 	d.attach("1.3");
@@ -309,7 +333,7 @@ async function look() {
 	// TiddlyWiki has changed how it builds these entries before, and then two areas lit up inside each other
 	const inset = "[...document.querySelectorAll('.tc-table-of-contents li')].map(li => { const a = li.querySelector('a').getBoundingClientRect(), w = li.getBoundingClientRect(); return Math.round(Math.max(w.width - a.width, w.height - a.height)); })";
 	ok("every entry of the settings is one area, up to its frame", await sees(settings, inset + ".every(n => n <= 2) && " + inset + ".length > 4"), await win("backstage://" + settings).webContents.executeJavaScript(inset + ".join()"));
-	await sees(settings, "{ const s = document.querySelector('.td-setting select'); s.value = '$:/palettes/Vanilla'; s.dispatchEvent(new Event('change', {bubbles: true})); 1 }");
+	await sees(settings, "{ const s = [...document.querySelectorAll('.td-setting select')].find(e => e.value.startsWith('$:/palettes/')); s.value = '$:/palettes/Vanilla'; s.dispatchEvent(new Event('change', {bubbles: true})); 1 }");
 	ok("the palette can be chosen in the settings", await until(async() => (await seen())[0] === "rgb(244, 244, 244)"), (await seen())[0]);
 	win("backstage://" + settings).close();
 }
@@ -335,14 +359,21 @@ async function wikilist() {
 	ok("the ghost follows the list", await until(() => /iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB/.test(fs.readFileSync(path.join(DATA, "wiki-list.ghost.html"), "utf8")), 4000));
 
 	// Adding wikis, the way File.path makes possible
-	const one = path.join(WORK, "Eins ü #1.html"), two = path.join(WORK, "zwei 100%.html"), three = path.join(WORK, "drei.html"), folder = path.join(WORK, "Ordner ü");
+	const one = path.join(WORK, "Eins ü #1.html"), slow = path.join(WORK, "langsam.html"), two = path.join(WORK, "zwei 100%.html"), three = path.join(WORK, "drei.html"), folder = path.join(WORK, "Ordner ü");
 	fs.copyFileSync(EMPTY, one);
+	fs.copyFileSync(EMPTY, slow);
 	fs.copyFileSync(EMPTY, two);
 	fs.copyFileSync(EMPTY, three);
 	fs.mkdirSync(folder);
 	fs.writeFileSync(path.join(folder, "tiddlywiki.info"), '{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}');
-	await pick(win(LIST).webContents, ".td-toolbar input[type=file]:not([nwdirectory]):not([nwsaveas])", [one]);
+	const add = () => page("document.querySelector('.td-add-wiki-dropdown') || [...document.querySelectorAll('.td-toolbar button')].find(b => b.textContent.trim() === 'Add wiki').click(); 1").then(() => until(() => page("document.querySelectorAll('.td-add-wiki-dropdown input[type=file]').length === 2"), 2000)),
+		addClosed = () => until(async() => !await page("!!document.querySelector('.td-add-wiki-dropdown')"), 2000);
+	ok("one button adds a file or a folder", await add() && await page("[...document.querySelectorAll('.td-toolbar-item > button, .td-toolbar-item > .td-file-input-wrapper > button')].map(b => b.textContent.trim()).join()") === "Add wiki,Create new wiki,Settings,Help,Backstage");
+	await pick(win(LIST).webContents, ".td-add-wiki-dropdown input[type=file]:not([nwdirectory])", [one]);
 	ok("Add wiki file", await until(() => recordOf(one) && page("!!" + row("wikifile://" + one)), 4000));
+	await add();
+	const lost = await pickSlowly(win(LIST).webContents, ".td-add-wiki-dropdown input[type=file]:not([nwdirectory])", [slow], addClosed);
+	ok("also when choosing it takes a while", !lost && await until(() => recordOf(slow) && page("!!" + row("wikifile://" + slow)), 4000), lost);
 	const middle = selector => page("(b => [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)])(document.querySelector('" + selector + "').getBoundingClientRect())");
 	await drop(win(LIST).webContents, ...await middle(".td-logo"), [two]);
 	ok("dropping a file on the page", await until(() => recordOf(two) && page("!!" + row("wikifile://" + two)), 4000));
@@ -351,8 +382,10 @@ async function wikilist() {
 	ok("dropping a file on a wiki in the list", await until(() => recordOf(three) && page("!!" + row("wikifile://" + three)), 4000));
 	ok("leaves no trace in the list's order", await back("!($tw.wiki.getTiddler('wikilist') && $tw.wiki.getTiddler('wikilist').fields.list || []).some(t => !/^wiki(file|folder):/.test(t))") && await page("!document.querySelector('.tc-dragover')"));
 	dialog.showOpenDialog = async() => ({filePaths: [folder]});
+	await add();
 	await page("document.querySelector('input[nwdirectory]').click(); 1");
 	ok("Add wiki folder", await until(() => recordOf(folder) && page("!!" + row("wikifolder://" + folder)), 4000));
+	ok("and its menu closes", await addClosed());
 	ok("the list is on disk as before", await until(() => onDisk("title: wikifile://" + one) && onDisk("title: wikifolder://" + folder), 5000));
 
 	// Creating wikis
@@ -396,6 +429,50 @@ async function wikilist() {
 	const same2 = JSON.stringify(fs.readdirSync(folder));
 	await create("Create new wiki folder", folder);
 	ok("never in a folder that has something in it", await until(() => asked.length > errorsBefore && /already exists/.test(asked[asked.length - 1][1]), 4000) && JSON.stringify(fs.readdirSync(folder)) === same2);
+
+	// The tags of a wiki, with the pointer and the keyboard. The buttons beside the field must not move or go away when one of them is pressed.
+	{
+		const c = win(LIST).webContents, tagsOf = u => back("($tw.wiki.getTiddler('$:/TiddlyDesktop/Config/wiki-tags/' + " + JSON.stringify(u) + ") || {fields: {}}).fields.tags || []"), field = "(" + row(url) + ").querySelector('.tc-edit-add-tag')",
+			at = what => page("(b => [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)])((" + what + ").getBoundingClientRect())"),
+			press = async what => {
+				await until(() => page("!document.getAnimations().length"), 1500);
+				let [x, y] = await at(what);
+				c.sendInputEvent({type: "mouseMove", x, y});
+				await sleep(60);
+				c.sendInputEvent({type: "mouseDown", x, y, button: "left", clickCount: 1});
+				await sleep(120);
+				c.sendInputEvent({type: "mouseUp", x, y, button: "left", clickCount: 1});
+				await sleep(60);
+			},
+			type = async text => { for(const keyCode of text) { c.sendInputEvent({type: "char", keyCode}); } return until(() => page(field + ".querySelector('input').value === " + JSON.stringify(text)), 2000); },
+			arrow = field + ".querySelector('.tc-btn-dropdown:not(.tc-small-gap)')", seesArrow = () => page("getComputedStyle(" + arrow + ").display !== 'none'"), offers = () => page("[...(" + field + ").querySelectorAll('.tc-block-dropdown .tc-tag-label')].map(e => e.textContent.trim()).join()");
+		// Another window may be in front, and then no field has the cursor
+		c.debugger.attach("1.3");
+		await c.debugger.sendCommand("Emulation.setFocusEmulationEnabled", {enabled: true});
+		await page("(" + row(url) + ").scrollIntoView({block: 'center'}); 1");
+		ok("without tags in the list there is no arrow to choose one", !await seesArrow());
+		await back("$tw.wiki.addTiddler({title: '$:/TiddlyDesktop/Config/wiki-tags/wikifile://" + JSON.stringify(three).slice(1, -1) + "', tags: ['Garten', 'Arbeit']}); 1");
+		ok("the arrow is there before anybody types", await until(seesArrow, 2000));
+		const gap = await page("(" + arrow + ").getBoundingClientRect().left - (" + field + ").querySelector('input').getBoundingClientRect().right");
+		ok("with a space before it", gap >= 4 && gap <= 12, gap);
+		await press(arrow);
+		ok("it offers the tags of the other wikis, and none of ours", await until(async() => await offers() === "Arbeit,Garten", 2000), await offers());
+		await press(field + ".querySelector('.tc-block-dropdown .tc-tag-label')");
+		ok("one of them is chosen", await until(async() => (await tagsOf(url)).join() === "Arbeit", 2000), await tagsOf(url));
+		await press(field + ".querySelector('input')");
+		ok("while the list is open because somebody types, the arrow is gone", await until(async() => await offers() === "Garten" && !await seesArrow(), 2000), await offers());
+		await type("Neu ü");
+		await press(field + ".querySelector('.tc-add-tag-button button')");
+		ok("a new one, with the button", await until(async() => (await tagsOf(url)).join() === "Arbeit,Neu ü", 2000), await tagsOf(url));
+		await press(field + ".querySelector('input')");
+		await type("Nicht");
+		await press(field + ".querySelector('.tc-small-gap.tc-btn-dropdown')");
+		ok("what was typed can be cleared", await until(() => page("(" + field + ").querySelector('input').value === ''"), 2000) && (await tagsOf(url)).length === 2);
+		await press("document.querySelector('.td-logo')");
+		await press("(" + row(url) + ").querySelector('.tc-edit-tags .tc-remove-tag-button')");
+		ok("and a tag removed", await until(async() => (await tagsOf(url)).join() === "Neu ü", 2000), await tagsOf(url));
+		c.debugger.detach();
+	}
 
 	// The buttons of a row
 	await click(url, "reveal");
@@ -448,6 +525,61 @@ async function wikilist() {
 // The same files, the same content, apart from the version number the app adds
 function same(from, to) {
 	return fs.readdirSync(from, {recursive: true}).every(f => fs.statSync(path.join(from, f)).isDirectory() || f === "plugin.info" || fs.readFileSync(path.join(from, f)).equals(fs.readFileSync(path.join(to, f))));
+}
+
+// Everything in the language of the backstage wiki, from the first moment on. This group starts on a computer that is set to German.
+async function languages() {
+	const tray = () => shell.tray ? shell.tray.menu.items.map(i => i.label).join() : "", menu = () => Menu.getApplicationMenu().items.map(i => i.label).join();
+	ok("the first menu speaks it", await until(() => Menu.getApplicationMenu(), 5000) && menu().startsWith("Datei,Bearbeiten,Ansicht"), menu());
+	await until(() => shell.ready && win(LIST));
+	ok("the first picture as well, before TiddlyWiki is there", first && !first.tw && first.lang === "de-DE" && /Neues Wiki erstellen/.test(first.text), JSON.stringify(first));
+	const bar = () => page("document.querySelector('.td-toolbar').innerText.replace(/\\s+/g, ' ').trim()"), html = () => page("document.documentElement.lang + ' ' + document.documentElement.dir");
+	const choose = name => back("$tw.wiki.addTiddler({title: '$:/language', text: '$:/languages/" + name + "'}); 1"), GERMAN = "Wiki hinzufügen Neues Wiki erstellen Einstellungen Hilfe Backstage", BRITISH = "Add wiki Create new wiki Settings Help Backstage";
+	ok("the wiki list", await until(async() => await bar() === GERMAN), await bar());
+	ok("a screen reader knows which", await html() === "de-DE ltr", await html());
+	ok("the choice is made in the backstage wiki", await back("$tw.wiki.getTiddlerText('$:/language')") === "$:/languages/de-DE");
+	ok("which is in it itself", await back("$tw.wiki.getTiddlerText('$:/language/ControlPanel/Palette/Editor/Clone/Caption')") === "Palette klonen");
+	ok("TiddlyWiki's languages are there to choose, and only one of them is filled in", await back("$tw.wiki.filterTiddlers('[plugin-type[language]]').length") > 30 && await back("$tw.wiki.filterTiddlers('[plugin-type[language]]').filter(t => $tw.wiki.getTiddlerText(t).length > 100).join()") === "$:/languages/de-DE");
+	ok("the choice is on the disk", await until(() => onDisk("$:/languages/de-DE"), 5000));
+	const S = "$:/TiddlyDesktop/Settings";
+	await page("[...document.querySelectorAll('.td-toolbar button')].find(b => b.textContent.trim() === 'Einstellungen').click(); 1");
+	ok("the settings", await sees(S, "/Sicherungen/.test(document.body.innerText) && document.documentElement.lang === 'de-DE'"));
+	ok("and their title", await until(() => win("backstage://" + S).getTitle() === "TiddlyDesktop-Einstellungen", 2000), win("backstage://" + S).getTitle());
+	ok("the menu of the tray icon", await until(() => /Einstellungen/.test(tray()), 3000), tray());
+	await sees(S, "[...document.querySelectorAll('.tc-table-of-contents a')].find(a => a.textContent.trim() === 'Aussehen').click() || 1");
+	await sees(S, "{ const s = [...document.querySelectorAll('.td-setting select')].find(e => e.value.startsWith('$:/languages/')); s.value = '$:/languages/en-GB'; s.dispatchEvent(new Event('change', {bubbles: true})); 1 }");
+	ok("another one can be chosen there, and everything follows", await until(async() => await bar() === BRITISH && await html() === "en-GB ltr"), await bar());
+	ok("the menus, too", await until(() => menu().startsWith("File,Edit,View") && /Settings/.test(tray()), 2000), menu() + " " + tray());
+	ok("and the open settings", await sees(S, "/Backups/.test(document.body.innerText) && !/Sicherungen/.test(document.body.innerText)"));
+	await choose("he-IL");
+	ok("Hebrew goes from right to left", await until(async() => await html() === "he-IL rtl"), await html());
+	ok("where the logo is at the right", await until(() => page("document.querySelector('.td-logo').getBoundingClientRect().left > innerWidth / 2"), 2000));
+	ok("English fills in where there is no translation yet", await until(async() => { const now = await bar(); return now.length > 10 && !/TiddlyDesktop\/|undefined/.test(now); }), await bar());
+	// Languages that say only what is different from another one
+	await choose("de-AT");
+	ok("Austria has the German texts", await until(async() => await bar() === GERMAN), await bar());
+	await back("$tw.wiki.addTiddler({title: '$:/language/TiddlyDesktop/Toolbar/Help', text: 'Zu Hilfe'}); 1");
+	ok("a text can be corrected", await until(async() => /Zu Hilfe/.test(await bar()), 3000), await bar());
+	await back("$tw.wiki.deleteTiddler('$:/language/TiddlyDesktop/Toolbar/Help'); 1");
+	ok("and taken back", await until(async() => await bar() === GERMAN, 3000), await bar());
+	// A language somebody has made, like one that is dropped into the backstage window
+	await back("$tw.wiki.addTiddler({title: '$:/languages/tlh', name: 'tlh', type: 'application/json', 'plugin-type': 'language', description: 'Klingon', text: JSON.stringify({tiddlers: {'$:/language/TiddlyDesktop/Toolbar/Help': {title: '$:/language/TiddlyDesktop/Toolbar/Help', text: 'QaH'}, '$:/language/TiddlyDesktop/App/Menu/File': {title: '$:/language/TiddlyDesktop/App/Menu/File', text: 'teywI'}}})}); 1");
+	await choose("tlh");
+	ok("a language that is added works like ours", await until(async() => await bar() === BRITISH.replace("Help", "QaH")), await bar());
+	ok("in the menus as well", await until(() => menu().startsWith("teywI,Edit"), 2000), menu());
+	await until(() => onDisk("title: $:/languages/tlh"), 5000);
+	// A newer German from the plugin library, and back to ours
+	await back("$tw.wiki.addTiddler({title: '$:/languages/de-DE', name: 'de-DE', type: 'application/json', 'plugin-type': 'language', description: 'Neuer', version: '99.0.0', text: JSON.stringify({tiddlers: {'$:/language/Search/Search': {title: '$:/language/Search/Search', text: 'suche!'}}})}); 1");
+	await choose("de-DE");
+	ok("a newer version of a language keeps our texts", await until(async() => await bar() === GERMAN && await back("$tw.wiki.getTiddlerText('$:/language/Search/Search')") === "suche!"), await bar());
+	await back("$tw.wiki.deleteTiddler('$:/languages/de-DE'); 1");
+	ok("without it, ours is back", await until(() => back("$tw.wiki.getTiddler('$:/languages/de-DE').fields.description !== 'Neuer' && $tw.wiki.getTiddlerText('$:/languages/de-DE').length > 1000"), 3000) && await until(async() => await bar() === GERMAN, 3000), await bar());
+	ok("the program remembers it for its next start", await until(() => shell.state.data.language && shell.state.data.language.tag === "de-DE" && Object.keys(shell.state.data.language.texts).length > 50, 3000));
+	ok("so does the picture of the list", await until(() => { const ghost = fs.readFileSync(path.join(DATA, "wiki-list.ghost.html"), "utf8"); return ghost.includes("lang=\"de-DE\"") && ghost.includes("Neues Wiki erstellen"); }, 6000));
+	await sleep(1500);
+	const saved = fs.readdirSync(TIDDLERS).map(f => /^title: (.*)$/m.exec(fs.readFileSync(path.join(TIDDLERS, f), "utf8"))).filter(Boolean).map(m => m[1]), size = fs.readdirSync(TIDDLERS).reduce((n, f) => n + fs.statSync(path.join(TIDDLERS, f)).size, 0);
+	ok("nothing but the choice and what the user has added is in the user's folder", !saved.some(t => /texts$|^\$:\/languages\/(?!tlh)|language\/TiddlyDesktop/.test(t)) && size < 20000, saved.join() + " " + size);
+	ok("no question and no error came up", asked.length === 0, JSON.stringify(asked));
 }
 
 async function lifecycle() {
@@ -1305,7 +1437,7 @@ async function writing() {
 }
 
 const GROUPS = {
-	look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, links, writing,
+	look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

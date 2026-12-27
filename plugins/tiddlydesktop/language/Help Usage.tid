@@ -1,0 +1,76 @@
+title: $:/language/TiddlyDesktop/Help/Usage/Text
+
+! Getting Started
+
+~TiddlyDesktop is a custom web browser that enables you to work directly with ~TiddlyWiki files and folders stored on your local file system.
+
+Wikis can be opened in a ~TiddlyDesktop window that has all the capabilities of a modern browser, plus the special ability to directly save changes to the file system.
+
+! Wiki List Window
+
+~TiddlyDesktop displays the wiki list window on startup. It shows a listing of the wikis that are registered with ~TiddlyDesktop so that they can be opened with a single click.
+
+Initially, the wiki list will be empty. You can add wikis by:
+
+* Dragging and dropping files or folders from your operating system file explorer
+* Clicking ''Add wiki'', then ''Add wiki file'' or ''Add wiki folder'', and selecting the file or folder from the file system
+* Clicking ''Create new wiki''
+
+Each wiki offers the following toolbar buttons:
+
+* ''open'' to open the wiki in a new window
+* ''reveal'' to reveal the wiki file or folder in your operating system file explorer
+* ''history'' to look at earlier versions of the wiki, and to bring back what was changed or deleted
+* ''remove'' to remove the wiki file or folder from the list. The wiki itself stays where it is
+* ''advanced'' to show further options for files and folders
+
+The search field above the list looks for the titles of your wikis, and for tiddlers in all of them.
+
+!! Advanced Options
+
+* ''enable backups'' and ''reveal backups'' for the backups that are made of a file each time it is saved
+* ''links'' to see which wikis have links to this one, and the other way round
+* ''make a folder of it'' and ''make a single file of it'' to make another wiki of the other kind
+
+Wiki folders can also be accessed over HTTP from any browser, as long as the wiki is open in ~TiddlyDesktop:
+
+* ''Host'': the IP address on which the server should listen. Choose `127.0.0.1` to restrict access to the wiki to browsers on the same machine, or `0.0.0.0` to allow access on all network adaptors
+* ''Port'': the port on which the server should listen. `8080` is a traditional choice for an initial port. A different port must be chosen for each open wiki
+* ''Credentials'': a file with the names and passwords of the users, `users.csv` in the folder of the wiki
+* ''Readers'' and ''Writers'': who may read the wiki, and who may change it. `(anon)` is everybody, `(authenticated)` is everybody with a password
+
+The `tiddlywiki.info` file for the wiki folder must include both the ''tiddlyweb'' and ''filesystem'' plugins. For example:
+
+```
+{
+    "description": "Basic client-server edition",
+    "plugins": [
+        "tiddlywiki/tiddlyweb",
+        "tiddlywiki/filesystem",
+        "tiddlywiki/highlight"
+    ],
+    "themes": [
+        "tiddlywiki/vanilla",
+        "tiddlywiki/snowwhite"
+    ]
+}
+```
+
+To open the wiki, navigate to the following URL in a browser:
+
+```
+http://<host>:<port>/
+```
+
+For example:
+
+```
+http://127.0.0.1:8080/
+```
+
+! Command Line Options
+
+When ~TiddlyDesktop is started from a terminal window or by a shortcut, it takes the wikis that it should open, and these options:
+
+* `--search` to search in all wikis
+* `--note` to write a new note

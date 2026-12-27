@@ -1,5 +1,5 @@
 /*
-What the main process has to know before the backstage wiki has booted: where windows were, and a copy
+What the main process has to know before the backstage wiki has booted: where windows were, its language, and a copy
 of the settings that matter for saving. The wiki list itself lives in the backstage wiki.
 */
 "use strict";

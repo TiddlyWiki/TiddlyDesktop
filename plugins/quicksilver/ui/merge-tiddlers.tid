@@ -1,23 +1,23 @@
 title: $:/Quicksilver/ui/merge-tiddlers
 
 \whitespace trim
-\define side(name,label)
+\define side(name,text)
 <label class={{{ td-side [{!!choice}match[$name$]then[td-selected]] +[join[ ]] }}}>
-<span class="td-side-head"><$radio field="choice" value="$name$"> $label$</$radio></span>
-<$list filter="[{!!$name$-there}match[yes]]" variable="ignore" emptyMessage="<em class='tc-muted'>Deleted</em>"><pre><$text text={{!!$name$}}/></pre></$list>
+<span class="td-side-head"><$radio field="choice" value="$name$"> <$text text={{$:/language/TiddlyDesktop/Merge/$text$}}/></$radio></span>
+<$list filter="[{!!$name$-there}match[yes]]" variable="ignore" emptyMessage="<em class='tc-muted'><$text text={{$:/language/TiddlyDesktop/Merge/Deleted}}/></em>"><pre><$text text={{!!$name$}}/></pre></$list>
 </label>
 \end
-<p>Something else has changed this wiki's file since you opened it. Most of it has been brought together already, but these tiddlers were changed on both sides. Which version do you want to keep?</p>
+<p><$text text={{$:/language/TiddlyDesktop/Merge/Tiddlers}}/></p>
 <$list filter="[prefix[$:/temp/Quicksilver/merge/]sort[title]]">
 <div class="td-conflict">
 <h2><$text text={{!!tiddler}}/></h2>
 <div class="td-sides">
-<<side mine "Yours, from the open window">>
-<<side theirs "The other, from the file">>
+<<side mine Mine>>
+<<side theirs Theirs>>
 </div>
 </div>
 </$list>
 <div class="td-row">
-<$button message="quicksilver-merge" class="td-button td-primary">Save the wiki</$button>
-<$list filter="[{$:/temp/Quicksilver/merge!!kept}match[yes]]" variable="ignore"><span class="tc-muted">Both versions stay in the history of the wiki.</span></$list>
+<$button message="quicksilver-merge" class="td-button td-primary"><$text text={{$:/language/TiddlyDesktop/Merge/Save}}/></$button>
+<$list filter="[{$:/temp/Quicksilver/merge!!kept}match[yes]]" variable="ignore"><span class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Merge/Kept}}/></span></$list>
 </div>

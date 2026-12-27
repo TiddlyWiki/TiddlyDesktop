@@ -4,11 +4,11 @@ every TiddlyDesktop, the messages from outside, and the windows. Shared by the d
 */
 /* global window */
 "use strict";
-const {ipcRenderer} = require("electron"), {parse} = require("../brain/address"), {BackstageWindow, dress, LIST, setup} = require("./backstage-window");
+const {ipcRenderer} = require("electron"), {parse} = require("../brain/address"), {BackstageWindow, dress, LIST, setup} = require("./backstage-window"), {install, OURS} = require("../brain/speak");
 const CONFIG = "$:/TiddlyDesktop/Config/";
 
-// Call this between loading TiddlyWiki and booting it. data: the folder with the user's data.
-module.exports = function({$tw, data, isFolder}) {
+// Call this between loading TiddlyWiki and booting it. data: the folder with the user's data. languages: see speak.js.
+module.exports = function({$tw, data, isFolder, languages}) {
 	const send = (action, ...args) => ipcRenderer.send("desktop", action, ...args);
 	// The same, with an answer. A problem comes back as an error with a message for the user.
 	const ask = async(name, ...args) => {
@@ -16,7 +16,8 @@ module.exports = function({$tw, data, isFolder}) {
 		if(answer.error) { throw new Error(answer.error); }
 		return answer.result;
 	};
-	setup({$tw, data, send});
+	const speech = install($tw, Object.assign({}, languages, {changed: () => { for(const shown of windowList.windows.values()) { shown.speak(); } }}));
+	setup({$tw, data, send, language: speech.current});
 
 	// ---- The interface the TiddlyDesktop plugin talks to ----
 
@@ -47,6 +48,8 @@ module.exports = function({$tw, data, isFolder}) {
 	};
 	$tw.desktop = {
 		windowList, send, ask, platform: process.platform,
+		// say("Row/Open"): a text of TiddlyDesktop in the language of this wiki, see speak.js
+		say: speech.say,
 		// What the main process tells the plugins: $tw.desktop.on(name, function)
 		on(name, listener) { events[name] = listener; },
 		backstageWindow: {show: () => send("show", "backstage")},
@@ -105,6 +108,13 @@ module.exports = function({$tw, data, isFolder}) {
 		send("settings", settings);
 	}
 
+	// It has menus and messages of its own, in the language of this wiki
+	function sendTexts() {
+		const texts = {};
+		$tw.wiki.eachTiddlerPlusShadows((tiddler, title) => { if(title.startsWith(OURS + "App/")) { texts[title.slice(OURS.length)] = tiddler.fields.text; } });
+		send("language", Object.assign({texts}, speech.current()));
+	}
+
 	// ---- Windows ----
 
 	/*
@@ -117,7 +127,12 @@ module.exports = function({$tw, data, isFolder}) {
 			const list = window.opener;
 			dress(window);
 			sendSettings();
-			$tw.wiki.addEventListener("change", changes => { if(Object.keys(changes).some(title => SETTING.test(title))) { sendSettings(); } });
+			sendTexts();
+			$tw.wiki.addEventListener("change", changes => {
+				const titles = Object.keys(changes);
+				if(titles.some(title => SETTING.test(title))) { sendSettings(); }
+				if(titles.some(title => title.startsWith(OURS + "App/"))) { sendTexts(); }
+			});
 			if(list && list.tdHandOver) {
 				const shown = new BackstageWindow(LIST, list);
 				windowList.windows.set(LIST, shown);

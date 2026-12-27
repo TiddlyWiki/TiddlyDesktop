@@ -8,7 +8,7 @@ Linux machine.
 
 1. Very fast.
 2. Full TiddlyWiki5 functionality, with the TiddlyWiki core unmodified.
-3. The landing page is the original one: the `plugins/tiddlydesktop` plugin, unmodified, in a TiddlyWiki5 that
+3. The landing page is the original one: the `plugins/tiddlydesktop` plugin, changed only so that it can be translated, in a TiddlyWiki5 that
    the hidden backstage window boots on Node. The palette and theme chosen there style it.
 4. Saving works for TW5 single files, TiddlyWiki Classic single files, and folder wikis through the Node server.
 5. Windows, macOS (including older versions) and Linux.
@@ -153,8 +153,8 @@ Traps already found:
 
 ## The look
 
-The landing page keeps its original structure. A second plugin, `plugins/quicksilver`, is loaded beside the original one,
-which stays unmodified. It gives the page its look and adds what is new.
+The landing page keeps its original structure. A second plugin, `plugins/quicksilver`, is loaded beside the original one.
+It gives the page its look and adds what is new.
 
 - **The palette and the theme of the backstage wiki decide.** All colours come from the palette, also those that some
   palettes have for the wiki list. Fonts, sizes and a page picture come from the theme. The look itself is only shape
@@ -243,6 +243,14 @@ All of these are on the desktop and on Android.
    name, it gets the whole address. On Android the menu for a text that is held down has it, and the panel while somebody writes.
    **Copying one:** a right click on a tiddler. On Android from the panel, which can search all tiddlers of the wiki.
 
+7. **Languages** (`brain/languages.js`, `brain/speak.js`, `translations/`). The language of the backstage wiki is the language of everything:
+   the wiki list, settings, help, menus, messages, and what the Android app says itself. All languages of TiddlyWiki are there by name,
+   but only the chosen one is filled in, because all of them together would make every start slower. The first start takes the language of the computer or phone.
+   Each text is a shadow tiddler `$:/language/TiddlyDesktop/…`, English where a translation has none. The translated ones are in a small
+   plugin made while running, so nothing but the choice itself gets into the user's folder. The texts of the program are kept for the
+   next start, which speaks before TiddlyWiki runs. The first picture of the wiki list is made for each language when the program is built.
+   Arabic, Persian and Hebrew go from right to left. How to translate: `translations/README.md`.
+
 **The panel on Android** has no button of its own, because a wiki should have the whole screen. It comes when a wiki is pulled down at
 its top, or with Ctrl+F on a keyboard. A message says so once.
 
@@ -262,6 +270,9 @@ Traps found on the way:
   about changes that are not saved. So such links get the target that TiddlyWiki gives its own.
 - On Android the menu for a selected text ends the selection when it closes. Where it was is kept, and checked before it is replaced.
 - On Android a link that opens a new window is first asked about in that window, not in the wiki with the link.
+- A language that is filled in can still be an empty plugin. If that looks like one that is not filled in, it is filled in forever.
+- Language plugins bring a title and subtitle for the wiki, "My TiddlyWiki" in their language. The backstage wiki needs its own.
+- A header of a request to Node may have 16 KB. The texts of a language are longer and go in the body.
 
 ## Android
 
@@ -307,4 +318,5 @@ has taken over after 1.7 to 2.4 s. The first start, which unpacks, takes 2 to 3 
 3. Ghost frame, save guard, time machine, search, quick capture, hibernation. **Done.**
    Then drafts, find, size, update, file and folder, links between wikis. **Done.**
 4. Windows and macOS builds, including the legacy Mac build.
-5. Port from the preview what is still wanted: translations, plugin chooser, collaboration.
+5. Languages. **Done: switching, English and German.** To do: the others.
+6. Port from the preview what is still wanted: plugin chooser, collaboration.

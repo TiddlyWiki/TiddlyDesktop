@@ -2,7 +2,8 @@
 Runs first in every page. The page scripts of the desktop version run here as they are, so this gives them the
 few parts of Electron and Node they use, on top of the bridge to the Kotlin side.
 
-`config` is filled in for each page: {token, role: "wiki" | "list" | "backstage", kind, data}. The token stays in this
+`config` is filled in for each page: {token, role: "wiki" | "list" | "backstage", kind, data, first}, where first is the language for the
+very first start. The token stays in this
 closure. Android offers the bridge to every frame, also to foreign ones inside a wiki, and only the token opens it.
 */
 /* global window, document, location, config, modules */
@@ -39,7 +40,7 @@ const synchronous = {
 };
 const provided = {
 	path,
-	// The only file these scripts touch is the picture of the wiki list
+	// The only files these scripts touch are the pictures of the wiki list
 	fs: {
 		readFileSync: file => { const text = some(bridge.ghost(token, path.basename(file))); if(text === null) { throw new Error("ENOENT " + file); } return text; },
 		writeFile: (file, text, done) => { bridge.saveGhost(token, text); done(null); },
@@ -57,7 +58,7 @@ const provided = {
 		}
 	}
 };
-const process = {platform: "android", argv: ["--td-data=" + config.data, "--td-kind=" + config.kind]}, loaded = {};
+const process = {platform: "android", argv: ["--td-data=" + config.data, "--td-kind=" + config.kind, "--td-first=" + config.first]}, loaded = {};
 function load(name) {
 	const base = name.split("/").pop();
 	if(provided[base]) { return provided[base]; }
@@ -116,7 +117,9 @@ if(role === "backstage") {
 	document.addEventListener("DOMContentLoaded", () => {
 		// The plugin's handlers ask for these two when they start, but use nothing in them
 		for(const name of ["fs", "path"]) { $tw.modules.define(name, "library", {}); }
-		load("interface")({$tw, data: config.data, isFolder: p => call("is-folder", p)});
+		load("interface")({$tw, data: config.data, isFolder: p => call("is-folder", p),
+			// The server has put all languages into the wiki, and the one that is chosen is filled in
+			languages: {load: (name, whole) => call("a-language", name, whole)}});
 		$tw.boot.boot();
 	});
 }

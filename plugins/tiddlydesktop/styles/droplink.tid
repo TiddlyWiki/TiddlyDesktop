@@ -1,7 +1,7 @@
 title: $:/TiddlyDesktop/styles/droplink
 tags: $:/tags/Stylesheet
 
-\rules only filteredtranscludeinline transcludeinline macrodef macrocallinline
+\rules only filteredtranscludeinline transcludeinline macrodef macrocallinline html
 
 .tc-droplink {
 	position: fixed;
@@ -25,7 +25,7 @@ tags: $:/tags/Stylesheet
 	background: <<colour wikilist-droplink-dragover>>;
 	background-image: radial-gradient(circle closest-side at 50% 50% , #fff 0%, rgba(0,0,0, 0) 100%);
 	text-align: center;
-	content: "Drop here to add TiddlyWiki HTML file";
+	content: <$text text={{{ [{$:/language/TiddlyDesktop/List/Drop}jsonstringify[]addprefix["]addsuffix["]] }}}/>;
 	font-size: 2em;
 	font-weight: 400;
 	vertical-align: bottom;

@@ -92,7 +92,7 @@ class History {
 	// The whole file as it was
 	text(n) {
 		const v = this.versions[n], text = Buffer.concat(this.numbersOf(v).map(p => this.piece(p))).toString("utf8");
-		if(hash(text) !== v.sum) { throw new Error("This version can not be read any more."); }
+		if(hash(text) !== v.sum) { throw new Error(require("./texts").say("Save/Unreadable")); }
 		return text;
 	}
 	// The last tiddler in a file has no comma after it. Another one behind it does not change it.

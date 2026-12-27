@@ -28,11 +28,13 @@ const open = targets => shell ? shell.openPaths(targets) : early.push(...targets
 // Everything on the command line that is an existing file or folder, apart from the app itself
 const targetsIn = (argv, cwd) => argv.slice(1).filter(a => !a.startsWith("-")).slice(app.isPackaged ? 0 : 1).map(a => path.resolve(cwd, a)).filter(a => fs.existsSync(a));
 
+// What the user speaks, for the first start. Later on, the backstage wiki knows. --lang is Chromium's own switch.
+const languages = () => (app.commandLine.getSwitchValue("lang") || app.getPreferredSystemLanguages().join(",")).replace(/[^\w,-]/g, "");
 // Our own pages, and the only ones with Node. The wiki list window and the backstage window share a process,
 // so that TiddlyWiki in the backstage window can render into the other.
 const data = () => app.getPath("userData"), LIST = "backstage://WikiListWindow";
-const OWN = () => ({nodeIntegration: true, contextIsolation: false, sandbox: false, backgroundThrottling: false, additionalArguments: ["--td-data=" + data()]});
-let state = null, list = null;
+const OWN = () => ({nodeIntegration: true, contextIsolation: false, sandbox: false, backgroundThrottling: false, additionalArguments: ["--td-data=" + data(), "--td-languages=" + languages()].concat(first ? ["--td-first=" + first] : [])});
+let state = null, list = null, first = "";
 function createList() {
 	const win = new BrowserWindow(Object.assign({width: 980, height: 700}, state.data.bounds[LIST], {
 		title: "TiddlyDesktop", show: true, autoHideMenuBar: true, minWidth: 420, minHeight: 320,
@@ -57,9 +59,11 @@ if(!app.requestSingleInstanceLock()) {
 		trace("ready");
 		early.push(...targetsIn(process.argv, process.cwd()));
 		state = new State(path.join(data(), "state.json"));
+		// Nothing has been remembered yet, so this is the first start
+		if(!state.data.language) { first = require("./brain/languages").pick(languages().split(",")); }
 		if(!early.length) { list = createList(); }
 		setImmediate(() => {
-			shell = require("./shell").start({state, trace, createList, list, own: OWN, targets: early.splice(0)});
+			shell = require("./shell").start({state, trace, createList, list, own: OWN, targets: early.splice(0), first});
 			trace("shell");
 			for(const name of switches(process.argv)) { shell.everywhere[name](); }
 		});

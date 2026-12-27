@@ -1,0 +1,76 @@
+title: $:/language/TiddlyDesktop/Help/Usage/Text
+
+! Erste Schritte
+
+~TiddlyDesktop ist ein eigener Browser, mit dem du direkt mit ~TiddlyWiki-Dateien und ‑Ordnern auf deinem Computer arbeiten kannst.
+
+Wikis öffnen sich in einem Fenster von ~TiddlyDesktop. Es kann alles, was ein moderner Browser kann, und außerdem Änderungen direkt in die Datei speichern.
+
+! Das Fenster mit der Wiki-Liste
+
+Beim Start zeigt ~TiddlyDesktop die Wiki-Liste. Sie enthält alle Wikis, die ~TiddlyDesktop kennt, damit du sie mit einem Klick öffnen kannst.
+
+Am Anfang ist die Liste leer. So fügst du Wikis hinzu:
+
+* Ziehe Dateien oder Ordner aus deiner Dateiverwaltung in das Fenster
+* Klicke auf ''Wiki hinzufügen'', dann auf ''Wiki-Datei hinzufügen'' oder ''Wiki-Ordner hinzufügen'', und wähle die Datei oder den Ordner aus
+* Klicke auf ''Neues Wiki erstellen''
+
+Jedes Wiki hat diese Knöpfe:
+
+* ''öffnen'' öffnet das Wiki in einem neuen Fenster
+* ''anzeigen'' zeigt die Datei oder den Ordner in deiner Dateiverwaltung
+* ''Verlauf'' zeigt frühere Versionen des Wikis und bringt zurück, was geändert oder gelöscht wurde
+* ''entfernen'' nimmt die Datei oder den Ordner aus der Liste. Das Wiki selbst bleibt, wo es ist
+* ''erweitert'' zeigt weitere Möglichkeiten für Dateien und Ordner
+
+Das Suchfeld über der Liste sucht nach den Titeln deiner Wikis und nach Tiddlern in allen von ihnen.
+
+!! Erweiterte Möglichkeiten
+
+* ''Sicherungen anlegen'' und ''Sicherungen anzeigen'' für die Sicherungen, die bei jedem Speichern von einer Datei angelegt werden
+* ''Links'' zeigt, welche Wikis Links zu diesem haben, und umgekehrt
+* ''einen Ordner daraus machen'' und ''eine einzelne Datei daraus machen'' machen ein weiteres Wiki der anderen Art
+
+Auf Wiki-Ordner kannst du auch mit jedem anderen Browser über HTTP zugreifen, solange das Wiki in ~TiddlyDesktop offen ist:
+
+* ''Host'': die IP-Adresse, unter der das Wiki erreichbar sein soll. Mit `127.0.0.1` ist es nur für Browser auf demselben Computer erreichbar, mit `0.0.0.0` in allen Netzwerken
+* ''Port'': der Port, unter dem das Wiki erreichbar sein soll. Üblich ist `8080` für das erste. Jedes offene Wiki braucht einen anderen Port
+* ''Zugangsdaten'': eine Datei mit den Namen und Passwörtern der Benutzer, `users.csv` im Ordner des Wikis
+* ''Lesen dürfen'' und ''Schreiben dürfen'': wer das Wiki lesen und wer es ändern darf. `(anon)` sind alle, `(authenticated)` sind alle mit einem Passwort
+
+Die Datei `tiddlywiki.info` im Wiki-Ordner muss die beiden Plugins ''tiddlyweb'' und ''filesystem'' enthalten. Zum Beispiel:
+
+```
+{
+    "description": "Basic client-server edition",
+    "plugins": [
+        "tiddlywiki/tiddlyweb",
+        "tiddlywiki/filesystem",
+        "tiddlywiki/highlight"
+    ],
+    "themes": [
+        "tiddlywiki/vanilla",
+        "tiddlywiki/snowwhite"
+    ]
+}
+```
+
+Um das Wiki zu öffnen, gib in einem Browser diese Adresse ein:
+
+```
+http://<host>:<port>/
+```
+
+Zum Beispiel:
+
+```
+http://127.0.0.1:8080/
+```
+
+! Optionen für die Befehlszeile
+
+Wenn du ~TiddlyDesktop in einem Terminal oder mit einer Verknüpfung startest, kannst du die Wikis angeben, die es öffnen soll, und diese Optionen:
+
+* `--search`, um in allen Wikis zu suchen
+* `--note`, um eine neue Notiz zu schreiben
