@@ -226,6 +226,11 @@ Settings/UserConfig/Open: Abrir a pasta de configuração
 
 Settings/WikiListTitle: Título da janela com a lista de wikis
 
+Settings/Writing: Escrita
+Settings/Writing/Spelling: Verificar a ortografia
+Settings/Writing/SpellingHint: As palavras que podem estar mal escritas são sublinhadas, em todas as wikis. Clique com o botão direito do rato numa delas para ver sugestões.
+Settings/Writing/Phone: Num telemóvel, é o Android que verifica a ortografia. Pode desativar isso nas definições do Android.
+
 Help/Window: Ajuda do TiddlyDesktop
 Help/Select: Escolha um tópico no índice. Clique na seta para o expandir.
 Help/Introduction: Introdução

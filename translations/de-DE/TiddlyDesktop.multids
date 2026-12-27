@@ -227,6 +227,11 @@ Settings/UserConfig/Open: Konfigurationsordner öffnen
 
 Settings/WikiListTitle: Titel des Fensters mit der Wiki-Liste
 
+Settings/Writing: Schreiben
+Settings/Writing/Spelling: Rechtschreibung prüfen
+Settings/Writing/SpellingHint: Wörter, die falsch geschrieben sein könnten, werden unterstrichen, und zwar in allen Wikis. Ein Klick mit der rechten Maustaste auf so ein Wort zeigt Vorschläge.
+Settings/Writing/Phone: Auf dem Handy prüft Android die Rechtschreibung. Du kannst das in den Einstellungen von Android abschalten.
+
 Help/Window: TiddlyDesktop-Hilfe
 Help/Select: Wähle ein Thema im Inhaltsverzeichnis. Ein Klick auf den Pfeil klappt ein Thema auf.
 Help/Introduction: Einführung

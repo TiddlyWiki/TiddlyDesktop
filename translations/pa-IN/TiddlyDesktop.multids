@@ -226,6 +226,11 @@ Settings/UserConfig/Open: ਵਰਤੋਂਕਾਰ ਸੰਰੂਪਣ ਫੋਲ�
 
 Settings/WikiListTitle: ਵਿਕੀ ਸੂਚੀ ਦੀ ਵਿੰਡੋ ਦਾ ਸਿਰਲੇਖ
 
+Settings/Writing: ਲਿਖਣਾ
+Settings/Writing/Spelling: ਸ਼ਬਦ-ਜੋੜ ਜਾਂਚੋ
+Settings/Writing/SpellingHint: ਸਾਰੀਆਂ ਵਿਕੀਆਂ ਵਿੱਚ ਉਹਨਾਂ ਸ਼ਬਦਾਂ ਹੇਠਾਂ ਲਕੀਰ ਦਿਸਦੀ ਹੈ ਜਿਨ੍ਹਾਂ ਦੇ ਸ਼ਬਦ-ਜੋੜ ਗਲਤ ਹੋ ਸਕਦੇ ਹਨ। ਸੁਝਾਅ ਦੇਖਣ ਲਈ ਅਜਿਹੇ ਸ਼ਬਦ ’ਤੇ ਸੱਜਾ-ਕਲਿੱਕ ਕਰੋ।
+Settings/Writing/Phone: ਫ਼ੋਨ ’ਤੇ ਸ਼ਬਦ-ਜੋੜਾਂ ਦੀ ਜਾਂਚ Android ਕਰਦਾ ਹੈ। ਤੁਸੀਂ ਇਸਨੂੰ Android ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।
+
 Help/Window: TiddlyDesktop ਦੀ ਮਦਦ
 Help/Select: ਵਿਸ਼ਾ-ਸੂਚੀ ਵਿੱਚੋਂ ਕੋਈ ਵਿਸ਼ਾ ਚੁਣੋ। ਕਿਸੇ ਵਿਸ਼ੇ ਨੂੰ ਖੋਲ੍ਹਣ ਲਈ ਤੀਰ ’ਤੇ ਕਲਿੱਕ ਕਰੋ।
 Help/Introduction: ਜਾਣ-ਪਛਾਣ

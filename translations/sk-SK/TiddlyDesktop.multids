@@ -230,6 +230,11 @@ Settings/UserConfig/Open: Otvoriť priečinok s konfiguráciou
 
 Settings/WikiListTitle: Názov okna so zoznamom wiki
 
+Settings/Writing: Písanie
+Settings/Writing/Spelling: Kontrolovať pravopis
+Settings/Writing/SpellingHint: Slová, ktoré môžu byť napísané chybne, sa podčiarkujú, a to vo všetkých wiki. Kliknutím pravým tlačidlom myši na slovo zobrazíte návrhy.
+Settings/Writing/Phone: V telefóne kontroluje pravopis Android. Vypnúť to môžete v jeho nastaveniach.
+
 Help/Window: Pomocník pre TiddlyDesktop
 Help/Select: Vyberte tému v obsahu. Kliknutím na šípku tému rozbalíte.
 Help/Introduction: Úvod

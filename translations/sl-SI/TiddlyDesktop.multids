@@ -234,6 +234,11 @@ Settings/UserConfig/Open: Odpri konfiguracijsko mapo
 
 Settings/WikiListTitle: Naslov okna s seznamom wikijev
 
+Settings/Writing: Pisanje
+Settings/Writing/Spelling: Preverjaj črkovanje
+Settings/Writing/SpellingHint: Besede, ki so morda napačno zapisane, so podčrtane, in sicer v vseh wikijih. Z desnim gumbom miške kliknite tako besedo, da vidite predloge.
+Settings/Writing/Phone: V telefonu črkovanje preverja Android. To lahko izklopite v njegovih nastavitvah.
+
 Help/Window: Pomoč za TiddlyDesktop
 Help/Select: Izberite poglavje v kazalu. Poglavje razširite s klikom puščice.
 Help/Introduction: Uvod

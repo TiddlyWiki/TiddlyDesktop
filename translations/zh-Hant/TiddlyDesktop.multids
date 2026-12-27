@@ -225,6 +225,11 @@ Settings/UserConfig/Open: 開啟使用者設定資料夾
 
 Settings/WikiListTitle: 維基列表視窗的標題
 
+Settings/Writing: 書寫
+Settings/Writing/Spelling: 檢查拼字
+Settings/Writing/SpellingHint: 在所有維基中，可能拼錯的字詞會加上底線。在這樣的字詞上按滑鼠右鍵，即可檢視建議。
+Settings/Writing/Phone: 在手機上，拼字由 Android 檢查。您可以在 Android 的設定中將其關閉。
+
 Help/Window: TiddlyDesktop 說明
 Help/Select: 請從目錄中選擇主題。點擊箭頭可展開主題。
 Help/Introduction: 簡介

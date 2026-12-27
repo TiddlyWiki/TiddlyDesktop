@@ -226,6 +226,11 @@ Settings/UserConfig/Open: Obre la carpeta de configuració
 
 Settings/WikiListTitle: Títol de la finestra de la llista de wikis
 
+Settings/Writing: Escriptura
+Settings/Writing/Spelling: Comprova l’ortografia
+Settings/Writing/SpellingHint: Les paraules que poden estar mal escrites se subratllen, en tots els wikis. Feu clic amb el botó dret en una per veure’n els suggeriments.
+Settings/Writing/Phone: En un telèfon, és l’Android qui comprova l’ortografia. Ho podeu desactivar a la seva configuració.
+
 Help/Window: Ajuda de TiddlyDesktop
 Help/Select: Trieu un tema a l’índex. Feu clic a la fletxa per desplegar un tema.
 Help/Introduction: Introducció

@@ -226,6 +226,11 @@ Settings/UserConfig/Open: Configuratiemap openen
 
 Settings/WikiListTitle: Titel van het venster met de wikilijst
 
+Settings/Writing: Schrijven
+Settings/Writing/Spelling: Spelling controleren
+Settings/Writing/SpellingHint: Woorden die misschien verkeerd gespeld zijn, worden onderstreept, in alle wiki's. Klik met de rechtermuisknop op zo'n woord om suggesties te zien.
+Settings/Writing/Phone: Op een telefoon controleert Android de spelling. Je kunt dat uitzetten in de instellingen van Android.
+
 Help/Window: Help voor TiddlyDesktop
 Help/Select: Kies een onderwerp in de inhoudsopgave. Klik op het pijltje om een onderwerp uit te klappen.
 Help/Introduction: Inleiding

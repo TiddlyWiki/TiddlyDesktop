@@ -231,6 +231,11 @@ Settings/UserConfig/Open: פתיחת תיקיית התצורה
 
 Settings/WikiListTitle: כותרת החלון של רשימת הוויקים
 
+Settings/Writing: כתיבה
+Settings/Writing/Spelling: בדיקת איות
+Settings/Writing/SpellingHint: מילים שאולי כתובות בשגיאה מסומנות בקו מתחתיהן, בכל הוויקים. לחיצה ימנית על מילה כזאת מציגה הצעות.
+Settings/Writing/Phone: בטלפון, Android בודק את האיות. אפשר לכבות את זה בהגדרות של Android.
+
 Help/Window: העזרה של TiddlyDesktop
 Help/Select: יש לבחור נושא מתוכן העניינים. לחיצה על החץ פותחת את תת־הנושאים.
 Help/Introduction: מבוא

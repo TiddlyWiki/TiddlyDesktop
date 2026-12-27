@@ -225,6 +225,11 @@ Settings/UserConfig/Open: ユーザー設定フォルダーを開く
 
 Settings/WikiListTitle: Wiki 一覧ウィンドウのタイトル
 
+Settings/Writing: 入力
+Settings/Writing/Spelling: スペルをチェックする
+Settings/Writing/SpellingHint: つづりが間違っている可能性のある単語に、すべての Wiki で下線を付けます。その単語を右クリックすると候補が表示されます。
+Settings/Writing/Phone: スマートフォンでは Android がスペルをチェックします。Android の設定でオフにできます。
+
 Help/Window: TiddlyDesktop ヘルプ
 Help/Select: 目次からトピックを選んでください。矢印をクリックするとトピックが展開されます。
 Help/Introduction: はじめに

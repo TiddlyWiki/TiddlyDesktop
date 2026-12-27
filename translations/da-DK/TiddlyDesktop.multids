@@ -226,6 +226,11 @@ Settings/UserConfig/Open: Åbn konfigurationsmappen
 
 Settings/WikiListTitle: Titel på vinduet med wikilisten
 
+Settings/Writing: Skrivning
+Settings/Writing/Spelling: Kontrollér stavning
+Settings/Writing/SpellingHint: Ord, der kan være stavet forkert, bliver understreget i alle wikier. Højreklik på et af dem for at se forslag.
+Settings/Writing/Phone: På en telefon er det Android, der kontrollerer stavningen. Du kan slå det fra i Androids indstillinger.
+
 Help/Window: Hjælp til TiddlyDesktop
 Help/Select: Vælg et emne i indholdsfortegnelsen. Klik på pilen for at folde et emne ud.
 Help/Introduction: Introduktion

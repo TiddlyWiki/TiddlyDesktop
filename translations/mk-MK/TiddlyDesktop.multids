@@ -228,6 +228,11 @@ Settings/UserConfig/Open: Отвори ја папката со конфигур
 
 Settings/WikiListTitle: Наслов на прозорецот со листата со викија
 
+Settings/Writing: Пишување
+Settings/Writing/Spelling: Проверувај правопис
+Settings/Writing/SpellingHint: Зборовите што можеби се погрешно напишани се подвлекуваат, во сите викија. Кликнете со десното копче на некој од нив за да видите предлози.
+Settings/Writing/Phone: На телефон, правописот го проверува Android. Тоа можете да го исклучите во неговите поставки.
+
 Help/Window: Помош за TiddlyDesktop
 Help/Select: Изберете поглавје од содржината. Кликнете на стрелката за да го отворите поглавјето.
 Help/Introduction: Вовед

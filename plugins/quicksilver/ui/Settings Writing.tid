@@ -1,0 +1,16 @@
+title: $:/TiddlyDesktop/Settings/Writing
+caption: {{$:/language/TiddlyDesktop/Settings/Writing}}
+tags: $:/TiddlyDesktop/Settings
+
+<$list filter="[{$:/temp/Quicksilver/platform}match[computer]]" variable="ignore">
+
+<$checkbox tiddler="$:/config/Quicksilver/Spelling" field="text" checked="yes" unchecked="no" default="yes"> <$text text={{$:/language/TiddlyDesktop/Settings/Writing/Spelling}}/></$checkbox>
+
+{{$:/language/TiddlyDesktop/Settings/Writing/SpellingHint}}
+
+</$list>
+<$list filter="[{$:/temp/Quicksilver/platform}match[phone]]" variable="ignore">
+
+{{$:/language/TiddlyDesktop/Settings/Writing/Phone}}
+
+</$list>

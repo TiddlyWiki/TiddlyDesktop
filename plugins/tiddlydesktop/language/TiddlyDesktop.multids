@@ -232,6 +232,11 @@ Settings/UserConfig/Open: Open user config folder
 
 Settings/WikiListTitle: Wiki List Window Title
 
+Settings/Writing: Writing
+Settings/Writing/Spelling: Check spelling
+Settings/Writing/SpellingHint: Words that may be misspelled are underlined, in all wikis. Right-click one to see suggestions.
+Settings/Writing/Phone: On a phone, Android checks the spelling. You can turn this off in its settings.
+
 Help/Window: TiddlyDesktop Help
 Help/Select: Select a topic in the table of contents. Click the arrow to expand a topic.
 Help/Introduction: Introduction

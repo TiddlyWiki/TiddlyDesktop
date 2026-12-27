@@ -233,6 +233,11 @@ Settings/UserConfig/Open: Otwórz folder konfiguracji
 
 Settings/WikiListTitle: Tytuł okna z listą wiki
 
+Settings/Writing: Pisanie
+Settings/Writing/Spelling: Sprawdzaj pisownię
+Settings/Writing/SpellingHint: Słowa, które mogą być napisane błędnie, są podkreślane we wszystkich wiki. Kliknij takie słowo prawym przyciskiem myszy, aby zobaczyć sugestie.
+Settings/Writing/Phone: Na telefonie pisownię sprawdza Android. Możesz to wyłączyć w jego ustawieniach.
+
 Help/Window: Pomoc TiddlyDesktop
 Help/Select: Wybierz temat w spisie treści. Kliknij strzałkę, aby rozwinąć temat.
 Help/Introduction: Wprowadzenie

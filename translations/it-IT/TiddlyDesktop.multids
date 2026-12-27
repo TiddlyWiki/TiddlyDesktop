@@ -227,6 +227,11 @@ Settings/UserConfig/Open: Apri la cartella di configurazione
 
 Settings/WikiListTitle: Titolo della finestra con l’elenco dei wiki
 
+Settings/Writing: Scrittura
+Settings/Writing/Spelling: Controlla l’ortografia
+Settings/Writing/SpellingHint: Le parole che potrebbero essere scritte male vengono sottolineate, in tutti i wiki. Fai clic con il tasto destro su una di esse per vedere i suggerimenti.
+Settings/Writing/Phone: Su un telefono è Android a controllare l’ortografia. Puoi disattivare il controllo nelle sue impostazioni.
+
 Help/Window: Aiuto di TiddlyDesktop
 Help/Select: Scegli un argomento nel sommario. Fai clic sulla freccia per espandere un argomento.
 Help/Introduction: Introduzione

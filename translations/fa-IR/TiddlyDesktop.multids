@@ -226,6 +226,11 @@ Settings/UserConfig/Open: باز کردن پوشه‌ی پیکربندی کار�
 
 Settings/WikiListTitle: عنوان پنجره‌ی فهرست ویکی‌ها
 
+Settings/Writing: نوشتن
+Settings/Writing/Spelling: بررسی املا
+Settings/Writing/SpellingHint: زیر واژه‌هایی که شاید اشتباه نوشته شده باشند خط کشیده می‌شود، در همه‌ی ویکی‌ها. برای دیدن پیشنهادها روی واژه راست‌کلیک کنید.
+Settings/Writing/Phone: در گوشی، Android املا را بررسی می‌کند. می‌توانید آن را در تنظیمات Android خاموش کنید.
+
 Help/Window: راهنمای TiddlyDesktop
 Help/Select: موضوعی را از فهرست مطالب انتخاب کنید. برای باز شدن یک موضوع، روی پیکان کلیک کنید.
 Help/Introduction: معرفی

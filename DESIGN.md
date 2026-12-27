@@ -261,6 +261,9 @@ All of these are on the desktop and on Android.
    A plugin that a folder wiki has as a tiddler is renewed there, and one that is written in its folder `plugins` is not touched.
    What belongs to TiddlyWiki is made for the version of the program. In a wiki with an older TiddlyWiki it is brought up to date together with that.
 
+9. **Spelling.** The settings have a switch for it, which works at once in all windows. On Android it is Android that checks, and has the switch. Chromium
+   fetches the dictionary for the system's language from Google when the first window opens, so even who turns it off has got one by then.
+
 **The panel on Android** has no button of its own, because a wiki should have the whole screen. It comes when a wiki is pulled down at
 its top, or with Ctrl+F on a keyboard. A message says so once.
 

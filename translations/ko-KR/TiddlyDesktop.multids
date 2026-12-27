@@ -225,6 +225,11 @@ Settings/UserConfig/Open: 사용자 설정 폴더 열기
 
 Settings/WikiListTitle: 위키 목록 창의 제목
 
+Settings/Writing: 글쓰기
+Settings/Writing/Spelling: 맞춤법 검사
+Settings/Writing/SpellingHint: 모든 위키에서 맞춤법이 틀렸을 수 있는 단어에 밑줄을 표시합니다. 그런 단어를 마우스 오른쪽 버튼으로 클릭하면 추천 단어가 나옵니다.
+Settings/Writing/Phone: 휴대전화에서는 Android가 맞춤법을 검사합니다. Android 설정에서 끌 수 있습니다.
+
 Help/Window: TiddlyDesktop 도움말
 Help/Select: 목차에서 주제를 선택하세요. 화살표를 클릭하면 주제가 펼쳐집니다.
 Help/Introduction: 소개

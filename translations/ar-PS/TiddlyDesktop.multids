@@ -240,6 +240,11 @@ Settings/UserConfig/Open: فتح مجلد إعدادات المستخدم
 
 Settings/WikiListTitle: عنوان نافذة قائمة الويكيات
 
+Settings/Writing: الكتابة
+Settings/Writing/Spelling: التدقيق الإملائي
+Settings/Writing/SpellingHint: يوضع خط تحت الكلمات التي قد تكون مكتوبة خطأً، في كل الويكيات. انقر بزر الفأرة الأيمن على إحداها لرؤية الاقتراحات.
+Settings/Writing/Phone: على الهاتف، يتولى Android التدقيق الإملائي، ويمكنك إيقافه من إعداداته.
+
 Help/Window: مساعدة TiddlyDesktop
 Help/Select: اختر موضوعًا من جدول المحتويات. انقر على السهم لتوسيع الموضوع.
 Help/Introduction: مقدمة

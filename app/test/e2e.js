@@ -520,6 +520,18 @@ async function wikilist() {
 	await press("Settings");
 	const SETTINGS = "backstage://$:/TiddlyDesktop/Settings";
 	ok("Settings", await until(() => shell.family.has(SETTINGS) && win(SETTINGS).isVisible() && win(SETTINGS).webContents.executeJavaScript("/Backups/.test(document.body.innerText) && /Templates/.test(document.body.innerText)"), 4000));
+	const settings = code => win(SETTINGS).webContents.executeJavaScript(code), checked = () => [electron.session.defaultSession, recordOf(first.path).win.webContents.session].map(ses => ses.isSpellCheckerEnabled()).join();
+	ok("spelling is checked", checked() === "true,true", checked());
+	await settings("[...document.querySelectorAll('a')].find(a => a.textContent.trim() === 'Writing').click(); 1");
+	const spelling = "[...document.querySelectorAll('label')].find(l => l.textContent.trim() === 'Check spelling')";
+	await until(() => settings("!!" + spelling));
+	await settings(spelling + ".querySelector('input').click(); 1");
+	ok("until somebody does not want it, in open wikis as well", await until(() => checked() === "false,false", 3000), checked());
+	ok("and in those that are opened later", !(await open(one)).win.webContents.session.isSpellCheckerEnabled());
+	recordOf(one).win.close();
+	await until(() => !recordOf(one), 2000);
+	await settings(spelling + ".querySelector('input').click(); 1");
+	ok("it can come back", await until(() => checked() === "true,true", 3000), checked());
 	await press("Help");
 	ok("Help", await until(() => shell.family.has("backstage://$:/TiddlyDesktop/Help") && win("backstage://$:/TiddlyDesktop/Help").webContents.executeJavaScript("/Introduction/.test(document.body.innerText)"), 4000));
 	await press("Backstage");

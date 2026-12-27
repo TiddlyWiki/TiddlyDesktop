@@ -234,6 +234,11 @@ Settings/UserConfig/Open: Открыть папку конфигурации
 
 Settings/WikiListTitle: Заголовок окна со списком вики
 
+Settings/Writing: Набор текста
+Settings/Writing/Spelling: Проверять орфографию
+Settings/Writing/SpellingHint: Слова, в которых могут быть ошибки, подчёркиваются во всех вики. Щёлкните такое слово правой кнопкой мыши, чтобы увидеть варианты.
+Settings/Writing/Phone: На телефоне орфографию проверяет Android. Отключить это можно в его настройках.
+
 Help/Window: Справка TiddlyDesktop
 Help/Select: Выберите раздел в оглавлении. Нажмите на стрелку, чтобы раскрыть раздел.
 Help/Introduction: Введение

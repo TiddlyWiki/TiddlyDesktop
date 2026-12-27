@@ -226,6 +226,11 @@ Settings/UserConfig/Open: Άνοιγμα φακέλου ρυθμίσεων χρ�
 
 Settings/WikiListTitle: Τίτλος του παραθύρου με τη λίστα των wiki
 
+Settings/Writing: Γράψιμο
+Settings/Writing/Spelling: Έλεγχος ορθογραφίας
+Settings/Writing/SpellingHint: Οι λέξεις που μπορεί να είναι γραμμένες λάθος υπογραμμίζονται, σε όλα τα wiki. Κάνε δεξί κλικ σε μία για να δεις προτάσεις.
+Settings/Writing/Phone: Στο κινητό, την ορθογραφία την ελέγχει το Android. Μπορείς να το απενεργοποιήσεις στις ρυθμίσεις του.
+
 Help/Window: Βοήθεια του TiddlyDesktop
 Help/Select: Επίλεξε ένα θέμα στον πίνακα περιεχομένων. Κάνε κλικ στο βέλος για να το αναπτύξεις.
 Help/Introduction: Εισαγωγή

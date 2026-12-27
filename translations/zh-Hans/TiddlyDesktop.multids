@@ -225,6 +225,11 @@ Settings/UserConfig/Open: 打开用户配置文件夹
 
 Settings/WikiListTitle: 维基列表窗口的标题
 
+Settings/Writing: 书写
+Settings/Writing/Spelling: 检查拼写
+Settings/Writing/SpellingHint: 在所有维基中，可能拼写错误的单词会带有下划线。右键点击这样的单词即可查看建议。
+Settings/Writing/Phone: 在手机上，拼写由 Android 检查。您可以在 Android 的设置中将其关闭。
+
 Help/Window: TiddlyDesktop 帮助
 Help/Select: 请在目录中选择一个主题。点击箭头可展开主题。
 Help/Introduction: 简介

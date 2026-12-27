@@ -41,6 +41,7 @@ function openWiki(target, listed) {
 	}
 	const {kind} = found, id = idOf(target), url = listed || format(kind, target), ses = session.fromPartition("persist:wiki-" + id),
 		record = {path: target, url, kind, id, twice: found.twice, encrypted: found.encrypted, title: path.basename(target), server: null, saves: 0, remove: false, kept() {}, asking: new Map()};
+	spelling(ses);
 	const win = record.win = new BrowserWindow(Object.assign({width: 1100, height: 800}, state.data.bounds[url], {
 		title: record.title, show: true, autoHideMenuBar: true, backgroundColor: nativeTheme.shouldUseDarkColors ? "#16181d" : "#ffffff",
 		icon: ICON, webPreferences: Object.assign({session: ses, zoomFactor: view.factor(url), additionalArguments: ["--td-kind=" + kind]}, SANDBOX)
@@ -123,6 +124,9 @@ function introduce(ses) {
 		answer({requestHeaders});
 	});
 }
+
+// Whether words that may be wrong are underlined. Chromium fetches its dictionary with the first window all the same.
+const spelling = ses => ses.setSpellCheckerEnabled(state.data.settings.quicksilver.Spelling !== "no");
 
 // Give a wiki its address, and answer for it
 function serve(ses, record) {
@@ -479,6 +483,7 @@ const actions = {
 	settings(settings) {
 		state.set("settings", settings);
 		if(library.use({picked: settings.library})) { tell("library"); }
+		[session.defaultSession, ...[...windows.values()].map(r => r.win.webContents.session)].forEach(spelling);
 		hotkeys();
 	},
 	// The backstage wiki has started, or speaks another language now
@@ -755,6 +760,7 @@ function start(options) {
 	listen();
 	menu();
 	introduce(session.defaultSession);
+	spelling(session.defaultSession);
 	app.on("browser-window-created", (event, win) => win.on("closed", () => setImmediate(maybeQuit)));
 	app.on("window-all-closed", () => { if(finished) { app.quit(); } });
 	app.on("activate", () => { if(!windows.size) { showWikiList(); } });

@@ -840,6 +840,8 @@ const groups = {
 			ok("a folder with " + what + " can be chosen in the settings", await until(() => set("[...document.querySelectorAll('.td-folder')].filter(e=>e.innerText.includes(" + JSON.stringify(SHELF) + ")&&e.innerText.includes(" + JSON.stringify(found) + ")).length===" + (n ? 2 : 1)), 15000) || await set("[...document.querySelectorAll('.td-folder')].map(e=>e.innerText).join('|')").then(t => t.includes(found)), await set("[...document.querySelectorAll('.td-folder')].map(e=>e.innerText).join('|')"));
 		}
 		shot("settings");
+		await set("[...document.querySelectorAll('.tc-table-of-contents a')].find(a=>a.textContent.trim()==='Writing').click()||1");
+		ok("the settings say who checks the spelling here", await until(() => set("/Android checks the spelling/.test(document.body.innerText)&&!/Check spelling/.test(document.body.innerText)"), 4000));
 		phone.back();
 		await until(async() => !(await phone.pages()).some(p => /Settings/.test(p.title)), 5000);
 		await advanced(url);

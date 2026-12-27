@@ -226,6 +226,11 @@ Settings/UserConfig/Open: उपयोगकर्ता कॉन्फ़ि�
 
 Settings/WikiListTitle: विकि सूची की विंडो का शीर्षक
 
+Settings/Writing: लिखना
+Settings/Writing/Spelling: वर्तनी जाँचें
+Settings/Writing/SpellingHint: सभी विकियों में उन शब्दों के नीचे रेखा दिखती है जिनकी वर्तनी ग़लत हो सकती है। सुझाव देखने के लिए ऐसे शब्द पर राइट क्लिक करें।
+Settings/Writing/Phone: फ़ोन पर वर्तनी की जाँच Android करता है। आप इसे Android की सेटिंग में बंद कर सकते हैं।
+
 Help/Window: TiddlyDesktop की सहायता
 Help/Select: विषय-सूची में से कोई विषय चुनें। किसी विषय को खोलने के लिए तीर पर क्लिक करें।
 Help/Introduction: परिचय

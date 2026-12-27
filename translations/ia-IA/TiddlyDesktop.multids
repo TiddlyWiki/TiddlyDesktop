@@ -226,6 +226,11 @@ Settings/UserConfig/Open: Aperi le dossier de configuration del usator
 
 Settings/WikiListTitle: Titulo del fenestra con le lista de wikis
 
+Settings/Writing: Scriber
+Settings/Writing/Spelling: Verificar le orthographia
+Settings/Writing/SpellingHint: Le parolas que pote esser mal scribite es sublineate, in omne wikis. Clicca a dextere sur un de illos pro vider suggestiones.
+Settings/Writing/Phone: In un telephono, Android verifica le orthographia. Tu pote disactivar isto in su configuration.
+
 Help/Window: Adjuta de TiddlyDesktop
 Help/Select: Selige un topico in le tabula de contento. Clicca sur le flecha pro displicar un topico.
 Help/Introduction: Introduction
