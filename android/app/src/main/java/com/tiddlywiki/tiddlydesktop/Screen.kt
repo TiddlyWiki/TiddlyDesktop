@@ -12,6 +12,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
 import android.view.WindowInsetsController
+import android.view.WindowManager.LayoutParams
 import android.widget.FrameLayout
 
 /** What all our screens share: a page that fills them, the space around it, and asking other apps for something. */
@@ -23,16 +24,28 @@ abstract class Screen : Activity() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         root = FrameLayout(this)
-        root.setOnApplyWindowInsetsListener { view, insets ->
-            if (Build.VERSION.SDK_INT >= 30) {
-                val i = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
-                view.setPadding(i.left, i.top, i.right, i.bottom)
-                WindowInsets.CONSUMED
-            } else insets
-        }
+        root.setOnApplyWindowInsetsListener { view, insets -> space(view, insets) }
         setContentView(root)
         if (Build.VERSION.SDK_INT >= 33) onBackInvokedDispatcher.registerOnBackInvokedCallback(0) { goBack() }
     }
+
+    /**
+     * The space around the page. When it has the whole screen, it goes up to the edge, beside the camera, where the clock was. Not in
+     * landscape: there the camera would cover the beginning of some lines, and no scrolling would bring them out.
+     */
+    @Suppress("DEPRECATION")
+    private fun space(view: View, insets: WindowInsets): WindowInsets {
+        if (Build.VERSION.SDK_INT >= 30) {
+            val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.ime())
+            val camera = insets.getInsets(WindowInsets.Type.displayCutout())
+            view.setPadding(maxOf(bars.left, camera.left), if (hidden) bars.top else maxOf(bars.top, camera.top), maxOf(bars.right, camera.right), if (hidden) bars.bottom else maxOf(bars.bottom, camera.bottom))
+            return WindowInsets.CONSUMED
+        }
+        // Before Android 11, the system leaves the space for the bars itself, and with it that for the camera and the keyboard
+        if (Build.VERSION.SDK_INT >= 28 && hidden) view.setPadding(insets.displayCutout?.safeInsetLeft ?: 0, 0, insets.displayCutout?.safeInsetRight ?: 0, insets.systemWindowInsetBottom) else view.setPadding(0, 0, 0, 0)
+        return insets
+    }
+    private val hidden get() = wide || alone != null
 
     /** The whole screen for the page, without the clock and the navigation bar. These come back for a moment when somebody swipes in from the edge. */
     var wide = false
@@ -57,18 +70,35 @@ abstract class Screen : Activity() {
         bars()
     }
 
+    /** Before Android 15, the system draws a colour behind the bars. When they are away, it would still cover the page beside the camera. */
+    @Suppress("DEPRECATION")
+    private fun behind() {
+        if (Build.VERSION.SDK_INT >= 35) return
+        window.statusBarColor = if (hidden) Color.TRANSPARENT else if (light(ground) && Build.VERSION.SDK_INT < 26) Color.DKGRAY else ground
+        if (Build.VERSION.SDK_INT >= 26) window.navigationBarColor = if (hidden) Color.TRANSPARENT else ground
+    }
+
     @Suppress("DEPRECATION")
     private fun bars() {
-        val hidden = wide || alone != null
+        behind()
+        if (Build.VERSION.SDK_INT >= 28) {
+            // Without this, Android leaves a strip beside the camera empty
+            val mode = if (!hidden) LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT else if (Build.VERSION.SDK_INT >= 30) LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS else LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            if (window.attributes.layoutInDisplayCutoutMode != mode) {
+                window.attributes = window.attributes.also { it.layoutInDisplayCutoutMode = mode }
+                if (Build.VERSION.SDK_INT in 30..34) window.setDecorFitsSystemWindows(!hidden)
+                root.requestApplyInsets()
+            }
+        }
         if (Build.VERSION.SDK_INT >= 30) window.insetsController?.let {
             it.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             if (hidden) it.hide(WindowInsets.Type.systemBars()) else it.show(WindowInsets.Type.systemBars())
-        } else window.decorView.systemUiVisibility = look or if (hidden) View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY else 0
+        } else window.decorView.systemUiVisibility = look or if (hidden) View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or (if (Build.VERSION.SDK_INT >= 28) View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN else 0) else 0
     }
     // A keyboard or a dialog may have brought the bars back
     override fun onWindowFocusChanged(has: Boolean) {
         super.onWindowFocusChanged(has)
-        if (has && (wide || alone != null)) bars()
+        if (has && hidden) bars()
     }
 
     val night get() = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
@@ -79,8 +109,7 @@ abstract class Screen : Activity() {
         ground = colour
         if (alone == null) root.setBackgroundColor(colour)
         val light = light(colour)
-        @Suppress("DEPRECATION")
-        if (Build.VERSION.SDK_INT < 35) { window.statusBarColor = if (light && Build.VERSION.SDK_INT < 26) Color.DKGRAY else colour; if (Build.VERSION.SDK_INT >= 26) window.navigationBarColor = colour }
+        behind()
         if (Build.VERSION.SDK_INT >= 30) {
             val both = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
             window.insetsController?.setSystemBarsAppearance(if (light) both else 0, both)

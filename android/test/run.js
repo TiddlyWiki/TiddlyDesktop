@@ -138,8 +138,9 @@ async function writes(whole) {
 	}
 	if(whole) {
 		ok("all this on the whole screen", await still());
-		const keys = await phone.js(wiki, "innerHeight*visualViewport.scale*" + w + "/innerWidth");
-		ok("where the keyboard covers nothing", keys < h - 200, keys + " of " + h);
+		// The keyboard comes back a moment after the search
+		const keys = () => phone.js(wiki, "innerHeight*visualViewport.scale*" + w + "/innerWidth");
+		ok("where the keyboard covers nothing", await until(async() => await keys() < h - 200, 4000), await keys() + " of " + h);
 	}
 }
 
@@ -150,6 +151,7 @@ async function write(wiki, title, text) {
 	await phone.js(wiki, "$tw.rootWidget.dispatchEvent({type:'tm-save-wiki'});1");
 }
 
+const afterwards = []; // what a group has changed on the phone, to be undone also when it fails
 const groups = {
 	async list() {
 		phone.fresh();
@@ -834,6 +836,13 @@ const groups = {
 	async writing() { await writes(false); },
 	// TiddlyWiki's button for the whole screen. Everything has to work there as it does with the bars.
 	async whole() {
+		// With a camera in the screen, as most phones have it, and Android can pretend to
+		const camera = phone.sh("cmd overlay list | grep -o 'com.android.internal.display.cutout.emulation.tall'").trim();
+		if(camera) {
+			phone.sh("cmd overlay enable --user 0 " + camera);
+			afterwards.push(() => phone.sh("cmd overlay disable --user 0 " + camera));
+			await sleep(2500);
+		} else { console.log("  NOTE this phone can not pretend to have a camera in its screen"); }
 		const {notes, all, pull, w, h} = await twoWikis(), wiki = await open(notes, "tw5"), size = () => phone.js(wiki, "Math.round(innerHeight*visualViewport.scale*" + w + "/innerWidth)");
 		// Within a few pixels: the page counts in larger ones
 		const usual = await size(), near = async what => Math.abs(await size() - what) < 5, is = yes => until(() => phone.js(wiki, "!!document.fullscreenElement===" + yes + "&&!!document.webkitFullscreenElement===" + yes), 4000), filled = () => until(() => near(h), 5000), normal = () => until(() => near(usual), 5000);
@@ -854,6 +863,10 @@ const groups = {
 		ok("Back closes the panel first", !phone.see(/^Copy link$/) && await is(true), all());
 		await write(wiki, "Neu", "im Vollbild");
 		ok("saving works, and changes nothing about it", await until(() => phone.read(notes).includes("im Vollbild")) && await until(() => phone.js(wiki, "!document.body.classList.contains('tc-dirty')"), 4000) && !!await filled(), await size());
+		// Beside the camera as well, if the phone has one in its screen. The page may think it is there while something covers it.
+		await phone.js(wiki, "document.body.insertAdjacentHTML('beforeend','<div id=rand style=\"position:fixed;z-index:9999;top:0;left:0;right:0;height:12px;background:#ff0000\"></div>');scrollTo(0,0);1");
+		ok("nothing covers the page at its upper edge", await until(() => phone.pixel(Math.round(w / 4), 4) === "ff0000", 4000), phone.pixel(Math.round(w / 4), 4));
+		await phone.js(wiki, "document.getElementById('rand').remove();1");
 		// A single element, such as a video, gets the screen for itself, and then the wiki has it again
 		await phone.js(wiki, "document.body.insertAdjacentHTML('beforeend','<div id=allein style=\"background:#080\">Allein</div>');document.getElementById('allein').requestFullscreen().then(()=>1)");
 		ok("a single element can have it as well", await until(() => phone.js(wiki, "document.fullscreenElement&&document.fullscreenElement.id==='allein'&&innerHeight*visualViewport.scale*" + w + "/innerWidth>" + (h - 4)), 5000), await phone.js(wiki, "document.fullscreenElement&&document.fullscreenElement.outerHTML.slice(0,80)"));
@@ -1200,6 +1213,7 @@ const groups = {
 		console.log(name);
 		phone.sh("rm -rf " + Phone.q(HOME));
 		try { await groups[name](); } catch(e) { ok(name, false, e.message); }
+		for(const undo of afterwards.splice(0)) { undo(); }
 	}
 	try {
 		const slow = [...phone.sh("logcat -d -s ActivityManager:E").matchAll(/ANR in (\S+)/g)].map(m => m[1]);

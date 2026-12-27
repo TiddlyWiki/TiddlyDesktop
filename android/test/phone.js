@@ -151,6 +151,11 @@ class Phone {
 		this.sh("input keyevent BACK");
 	}
 	picture(file) { require("fs").writeFileSync(file, execFileSync(ADB, ["-s", this.serial, "exec-out", "screencap", "-p"], {maxBuffer: 1 << 28})); }
+	// The colour of one point of the screen, such as "ff0000"
+	pixel(x, y) {
+		const raw = execFileSync(ADB, ["-s", this.serial, "exec-out", "screencap"], {maxBuffer: 1 << 28}), w = raw.readUInt32LE(0), h = raw.readUInt32LE(4), head = raw.length - w * h * 4;
+		return raw.toString("hex", head + (y * w + x) * 4, head + (y * w + x) * 4 + 3);
+	}
 
 	// A fresh app, with or without access to files
 	fresh(access = true) {

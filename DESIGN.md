@@ -303,7 +303,7 @@ landing page is the original plugin, booted by the backstage wiki, exactly as on
   picture is a file already.
 - **Fullscreen.** Android would draw the page in a second view, where a pull does not bring the panel, the menu for a selected text has no
   link to another wiki, and a link finds no place to go. So for the whole page the app hides the clock and the navigation bar
-  itself, and tells the page what a browser would. Only the CSS selector `:fullscreen` does not match then. Single elements, such as
+  itself, and tells the page what a browser would. The page goes up to the edge, beside the camera. In landscape it leaves the camera's side free. Only the CSS selector `:fullscreen` does not match then. Single elements, such as
   a video, get Android's own. Back ends both.
 - **Printing.** `print()` does nothing in a WebView, so the app opens Android's screen for it, which makes PDF files as well. This works for
   the windows of a wiki, too, even for one that is closed right after `print()`. The margin is
