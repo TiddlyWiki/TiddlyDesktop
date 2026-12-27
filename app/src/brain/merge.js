@@ -40,4 +40,4 @@ function merge(base, theirs, mine, decided = {}) {
 	return {conflicts, taken, text: taken.length || frame === t ? frame.build(result) : mine};
 }
 
-module.exports = {merge};
+module.exports = {merge, PASSING};

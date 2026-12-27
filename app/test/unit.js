@@ -603,6 +603,7 @@ try {
 	versions();
 	await rebuilding();
 	await plugins();
+	await require("./sync")();
 	await servers();
 	console.log("unit tests passed");
 } finally {
