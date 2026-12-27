@@ -547,6 +547,7 @@ App/Sync/TooMany: That is too much for one day. The other device may add $1.
 App/Sync/NoLink: This wiki is not synced any more.
 App/Sync/OtherVersion: The two devices have different versions of TiddlyDesktop that do not understand each other. Bring both up to date.
 App/Sync/Away: “$1” cannot be reached at the moment.
+App/Sync/WrongThere: Something went wrong on “$1”. Try it again.
 App/Sync/Missing: The file of this wiki is not there.
 App/Sync/NotReached: The computer cannot be reached. Both devices have to be in the same network, and a firewall may be in the way.
 App/Sync/IsDevice: This device syncs with “$1” already. Add other devices there.

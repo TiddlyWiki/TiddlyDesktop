@@ -12,7 +12,7 @@ Nobody trusts the other side more than it has to, as one of the devices may be s
 user first: until then the link is `asked` here and `waits` there, and nothing goes over it. A new wiki comes without a question, but only into a folder of its own.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), crypto = require("crypto"), wire = require("./wire"), {meet, agreed, sumOf} = require("./sync"), {format} = require("./address"), {writeWiki} = require("./save"), {stampOf, tidy, isWiki, kindIn} = require("./files"), {say} = require("./texts");
+const fs = require("fs"), path = require("path"), crypto = require("crypto"), wire = require("./wire"), {meet, agreed, survey, sumOf} = require("./sync"), {format} = require("./address"), {writeWiki} = require("./save"), {stampOf, tidy, isWiki, kindIn} = require("./files"), {say} = require("./texts");
 const {Line, LIMITS, plain: line} = wire, PROTOCOL = 1, NOWHERE = {role: "", port: 0, counter: 0, devices: [], hub: null, links: []};
 // How often in a day: new wikis from one device, its wishes for one that is there already, and its questions for those of the same name
 const MOST = {make: 300, join: 100, offer: 500};
@@ -201,7 +201,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 			// It has the file of this link now
 			ready(n) { const l = linkOf(n); l.ready = true; delete l.same; delete l.why; save(); changed(); wish(l); return null; },
 			// Or it could not make it
-			failed(n, why) { linkOf(n).why = line(why, 300) || "failed"; save(); changed(); return null; },
+			failed(n, why) { const said = line(why, 300); linkOf(n).why = !said || said === "failed" ? say("Sync/WrongThere", device.name) : said; save(); changed(); return null; },
 			saved(n) { wish(linkOf(n)); return null; },
 			// It wants to have one of its wikis here as well. First, is there one that may be the same? Then it goes to that one, or a new one is made.
 			// How often it may ask is limited, as it learns something about the names here.
@@ -210,12 +210,12 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 			join(ref) { const wiki = free().find(w => refOf(w.url) === ref); if(!wiki) { throw told(say("Sync/NoLink")); } count(device, "join"); return link({url: wiki.url, path: pathOf(wiki.url)}, {ready: false, asked: true}); },
 			async give(wiki, content) {
 				count(device, "make");
-				const made = make(line(wiki.name, 200), content, line(wiki.title, 200)), found = await keeper.copyOf(made).list();
+				const made = make(line(wiki.name, 200), content, line(wiki.title, 200)), found = await keeper.copyOf(made).list().catch(() => null);
 				// It may have been removed meanwhile. The wiki stays, but nothing is synced.
 				known();
 				const n = link(made, {ready: true});
 				// From now on it is known what both have had, even if somebody writes something before they meet for the first time
-				if(found.sum === sumOf(content)) { write(memoryOf(n), agreed(found)); }
+				write(memoryOf(n), agreed(found && found.sum === sumOf(content) ? found : survey(content)));
 				return n;
 			},
 			// For the file it is going to make
@@ -247,6 +247,8 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 	const lines = new Map(), wished = new Set(), working = new Set(), stamps = new Map();
 	// How the file is right before it is read. Whatever something else writes from then on is noticed the next time that somebody looks.
 	const mark = link => { try { stamps.set(link.n, stampOf(link.path)); } catch(e) { /* it is missing, and whoever reads it says so */ } };
+	// from: the name of the other side
+	const wordsFor = (e, from) => e.changed ? say("Save/SameMoment") : e.gone ? say("Sync/Away", from) : e.code === "ENOENT" ? say("Sync/Missing") : e.there && e.message === "failed" ? say("Sync/WrongThere", from) : e.message;
 	function inTurn(target, action) {
 		const next = (lines.get(target) || Promise.resolve()).then(action);
 		const quiet = next.catch(() => {}).then(() => { if(lines.get(target) === quiet) { lines.delete(target); } });
@@ -291,7 +293,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		} catch(e) {
 			known.delete(link.n);
 			if(e.gone || !has(link) || ended) { return null; }
-			link.why = e.changed ? say("Save/SameMoment") : e.code === "ENOENT" ? say("Sync/Missing") : e.message;
+			link.why = wordsFor(e, guest.device.name);
 			if(e.changed) { setTimeout(() => { if(has(link)) { wish(link); } }, 2000).unref(); }
 			if(decided) { throw told(link.why); }
 		} finally {
@@ -319,7 +321,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		let beside = null;
 		for(const {title, choice} of fit) {
 			if(choice === "both" && title === "") {
-				const {name: stem} = path.parse(link.path), content = await guest.line.ask("whole", link.n, "");
+				const {name: stem} = path.parse(link.path), content = await guest.line.ask("whole", link.n, "").catch(e => { throw told(wordsFor(e, guest.device.name)); });
 				if(!has(link)) { throw told(say("Sync/NoLink")); }
 				beside = make(stem + " (" + guest.device.name + ")", content, "").path;
 			}
@@ -635,6 +637,16 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		async "sync-rows"(n) { const link = linkOf(n), rows = isMiddle() ? rowsOf(link) : await online().ask("rows", link.n); return {url: link.url, name: isMiddle() ? (deviceOf(link) || {}).name : store.hub.name, rows}; },
 		"sync-decide": (n, choices) => { const link = linkOf(n); return isMiddle() ? decideHere(link, choices) : online().ask("decide", link.n, choices); }
 	};
+
+	// What went wrong is for the user, also if it went wrong on the other side or in between
+	for(const [what, f] of Object.entries(answers)) {
+		answers[what] = (...args) => {
+			const to = store.hub && store.hub.name, clear = e => { throw to ? Object.assign(new Error(wordsFor(e, to)), {told: e.told}) : e; };
+			let result;
+			try { result = f(...args); } catch(e) { clear(e); }
+			return result && typeof result.then === "function" ? result.catch(clear) : result;
+		};
+	}
 
 	// Something has been saved on this side
 	function trigger(link) {

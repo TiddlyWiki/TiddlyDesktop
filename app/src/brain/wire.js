@@ -185,8 +185,9 @@ function listen({port, keyOf, onGuest, host, limits = LIMITS}) {
 		if(!isNear(socket.remoteAddress)) { return socket.destroy(); }
 		// Whoever has the key shows it at once. Somebody who only holds the line must not keep others out, so the oldest of these goes.
 		strangers.set(own, socket);
-		const same = [...strangers.values()].filter(s => s.remoteAddress === socket.remoteAddress), [oldest] = same.length > limits.each ? same : strangers.size > limits.raw ? [...strangers.values()] : [];
-		if(oldest) { oldest.destroy(); }
+		const all = [...strangers], same = all.filter(([, s]) => s.remoteAddress === socket.remoteAddress), [oldest] = same.length > limits.each ? same : all.length > limits.raw ? all : [];
+		// Off the list at once: several may come before this one has closed, and each has to push out another
+		if(oldest) { strangers.delete(oldest[0]); oldest[1].destroy(); }
 	});
 	server.on("tlsClientError", (e, socket) => socket.destroy());
 	server.on("secureConnection", socket => { strangers.delete(nameOf(socket)); socket.on("error", () => {}); const name = names.get(socket); if(name) { onGuest(socket, name); } else { socket.destroy(); } });

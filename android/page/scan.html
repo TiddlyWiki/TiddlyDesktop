@@ -26,7 +26,7 @@ differently: [part of the picture, turned by, size].
 "use strict";
 const VIEWS = [[1, 0, 640], [1, 5, 560], [.7, -4, 600], [1, -7, 720], [.5, 3, 480], [.85, 9, 500], [1, 2, 420], [.7, -10, 520]];
 const {qrcode: reader} = new Html5Qrcode("view", {formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE], verbose: false}), video = document.querySelector("video"), sheet = document.createElement("canvas"), pen = sheet.getContext("2d", {willReadFrequently: true});
-let round = 0;
+let round = 0, looking = false;
 
 async function look() {
 	const [part, turn, size] = VIEWS[round++ % VIEWS.length], {videoWidth: w, videoHeight: h} = video, side = Math.min(w, h) * part;
@@ -38,15 +38,22 @@ async function look() {
 	pen.drawImage(video, (w - side) / 2, (h - side) / 2, side, side, -size / 2, -size / 2, size, size);
 	try { Found.code((await reader.decodeAsync(sheet)).text); } catch(e) { /* nothing to be read in this one */ }
 }
+// What it is doing can be seen from outside, for the tests
+const state = now => { document.documentElement.dataset.state = now; };
 async function begin() {
+	state("asking");
 	try {
 		video.srcObject = await navigator.mediaDevices.getUserMedia({audio: false, video: {facingMode: "environment", width: {ideal: 1280}, height: {ideal: 720}}});
 		await video.play();
 		video.style.visibility = "visible";
 	} catch(e) {
 		console.error(String(e));
+		state("failed");
 		return Found.failed();
 	}
+	state("looking");
+	if(looking) { return; }
+	looking = true;
 	for(;;) { await look(); await new Promise(done => setTimeout(done, 60)); }
 }
 begin();

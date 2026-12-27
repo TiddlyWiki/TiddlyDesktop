@@ -1326,11 +1326,11 @@ const groups = {
 			await press("$:/TiddlyDesktop/Settings", button("Connect to a computer…"));
 			const scan = await until(async() => (await phone.pages()).find(p => p.url.includes("scan.tiddlydesktop.internal")), 10000);
 			ok("which turns the camera on", !!scan);
-			await until(() => phone.js(scan, "typeof reader==='object'"), 8000);
-			// Not every emulator has a camera
+			// Not every emulator has a camera, and one that has shows a room. When the page knows, it gets a picture of the code instead.
+			const seen = await until(() => phone.js(scan, "(s=>/failed|looking/.test(s)&&s)(document.documentElement.dataset.state)"), 25000);
 			await phone.js(scan, "(async()=>{const i=new Image(),c=document.createElement('canvas');i.src='data:image/svg+xml,'+encodeURIComponent(" + JSON.stringify(picture) + ");await i.decode();c.width=720;c.height=1280;const x=c.getContext('2d'),draw=()=>{x.fillStyle='#ccc';x.fillRect(0,0,720,1280);x.drawImage(i,130,410,460,460);};draw();setInterval(draw,100);" +
 				"const stream=c.captureStream(15);navigator.mediaDevices.getUserMedia=async()=>stream;begin();})()");
-			ok("it reads the code", await until(() => desk.devices.now().pairing && desk.devices.now().pairing.step === "digits", 15000), JSON.stringify(desk.devices.now().pairing) + await field("sync-pairing", "why"));
+			ok("it reads the code", await until(() => desk.devices.now().pairing && desk.devices.now().pairing.step === "digits", 15000), "camera: " + seen + ", " + desk.devices.now().pairing.step + ", " + JSON.stringify(await phone.js(scan, "[document.documentElement.dataset.state,video.videoWidth,video.videoHeight,video.paused,round]").catch(e => e.message)) + await field("sync-pairing", "why"));
 			ok("both show the same digits", await shows("$:/TiddlyDesktop/Settings", (desk.devices.now().pairing || {digits: "none"}).digits) && desk.devices.now().pairing.name === "Pocket");
 			const allowed = desk.ask("allow", true);
 			await sleep(400);

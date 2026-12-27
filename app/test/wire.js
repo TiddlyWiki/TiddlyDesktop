@@ -63,14 +63,20 @@ module.exports = async() => {
 		await assert.rejects(connect({host, port, name: "stranger", key}), e => e.refused);
 		// Somebody who only knocks, and somebody who talks nonsense
 		const raw = text => new Promise(done => { const s = net.connect(port, host, () => { if(text) { s.write(text); } }), at = Date.now(); let got = 0; s.on("data", d => { got += d.length; }); s.on("error", () => {}); s.on("close", () => done([Date.now() - at, got])); });
-		// Many who only hold the line do not keep out the one with the key
-		const silents = Array.from({length: 12}, () => net.connect(port, host)), gone = new Set();
-		for(const s of silents) { s.on("error", () => {}); s.on("close", () => gone.add(s)); }
-		await until(() => silents.every(s => gone.has(s) || !s.connecting));
-		const [late] = await guest();
-		assert.deepEqual(await late.ask("echo", 1), [1]);
-		assert(await until(() => gone.size >= 8, 300), "the oldest of them go at once: " + gone.size);
-		assert(await until(() => gone.size === 12, 3000), "and the others soon");
+		// Many who only hold the line do not keep out the one with the key. The oldest of them go at once, not only when their time is over.
+		{
+			const patient = await listen({port: 0, host, limits: Object.assign({}, LIMITS, {shake: 60000}), keyOf: name => name === "phone" ? key : null, onGuest: socket => guests.push(new Line(socket, {answers}))}), gone = new Set();
+			try {
+				const silents = Array.from({length: 12}, () => net.connect(patient.port, host));
+				for(const s of silents) { s.on("error", () => {}); s.on("close", () => gone.add(s)); }
+				assert(await until(() => gone.size === 8, 20000), "four may stay, and " + gone.size + " have gone");
+				const late = new Line(await connect({host, port: patient.port, name: "phone", key}));
+				guests.push(late);
+				assert.deepEqual(await late.ask("echo", 1), [1]);
+				await sleep(100);
+				assert(gone.size <= 9);
+			} finally { await patient.close(); }
+		}
 		const [[silent], [nonsense, said]] = await Promise.all([raw(""), raw("GET / HTTP/1.1\r\n\r\n")]);
 		assert(silent < 3000 && nonsense < 3000 && said < 20, "closed after " + silent + " and " + nonsense + " ms, " + said + " bytes");
 		const nonsenses = [frame(Buffer.alloc(0), {kind: 1}), frame(json({}), {packed: 9}), frame(json({}), {kind: 3}), Buffer.alloc(HEAD, 0xff), frame(Buffer.from("{{{")), frame(Buffer.from("abc"), {packed: 1}), frame(json({id: 1, answer: 1}), {id: 2}), frame(json({id: 1, ask: "echo", args: []}))];

@@ -219,6 +219,26 @@ module.exports = async() => {
 		await same([recipes, recipesThere], {Soup: "water"});
 		pc.save(recipesThere, {Soup: "water and salt"});
 		await same([recipes, recipesThere], {Soup: "water and salt"});
+		// Somebody writes to it in the moment in which it arrives. It is synced nevertheless.
+		{
+			const {copyOf} = pc.keeper, quick = phone.add("Quick.html", [{title: "Q", text: "1"}]);
+			pc.keeper.copyOf = (...args) => Object.assign(copyOf(...args), {list: async() => { pc.keeper.copyOf = copyOf; throw Object.assign(new Error("changed"), {changed: true}); }});
+			await phone.ask("link", "wikifile://" + quick, "hub");
+			await same([quick, arrivesAt(pc, "Quick")], {Q: "1"});
+			pc.save(arrivesAt(pc, "Quick"), {Q: "2"});
+			await same([quick, arrivesAt(pc, "Quick")], {Q: "2"});
+			await phone.ask("stop", phone.links().find(l => l.url.endsWith("Quick.html")).n);
+			await until(() => pc.links().length === 3, "stopped");
+			// What went wrong there is told in words
+			const {answers} = [...pc.devices.guests.values()].find(g => g.device.id === phoneId).line, was = answers.offer;
+			for(const [error, words] of [[{changed: true}, /saved at the same moment/], [{}, /went wrong on “pc”/], [{told: "in these words"}, /^Error: in these words$/]]) {
+				answers.offer = () => { throw Object.assign(new Error("secret"), error); };
+				await assert.rejects(phone.ask("link", "wikifile://" + quick, "hub"), words);
+			}
+			answers.offer = was;
+			phone.list.delete("wikifile://" + quick);
+			phone.report();
+		}
 		// The same one on another computer: it is offered, and nothing happens before somebody has chosen
 		const mine = tablet.add("Recipes.html", [{title: "Cake", text: "flour"}]), [offer] = await tablet.ask("link", "wikifile://" + mine, "hub");
 		assert.equal(offer.name, "Recipes.html");
@@ -385,7 +405,7 @@ module.exports = async() => {
 			const during = (d, what, action) => { const {copyOf} = d.keeper; let once = true; d.keeper.copyOf = (...args) => { const c = copyOf(...args), f = c[what]; return Object.assign(c, {[what]: async(...a) => { const r = await f(...a); if(once) { once = false; await action(); } return r; }}); }; return () => { d.keeper.copyOf = copyOf; }; };
 			const one = phone.add("One.html", [{title: "One", text: "1"}]), other = phone.add("Other.html", [{title: "Other", text: "1"}]);
 			let back = during(pc, "list", () => pc.ask("forget", id));
-			await assert.rejects(phone.ask("link", "wikifile://" + one, "hub"), e => e.gone || /not synced/.test(e.message));
+			await assert.rejects(phone.ask("link", "wikifile://" + one, "hub"), /cannot be reached|not synced/);
 			back();
 			await until(() => !phone.devices.now().role && !pc.devices.now().role, "both are on their own");
 			assert.deepEqual([saved(pc).links, saved(phone).links, pc.links(), phone.links()], [[], [], [], []]);
