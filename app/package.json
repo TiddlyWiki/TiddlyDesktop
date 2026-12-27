@@ -8,7 +8,7 @@
   "main": "src/main.js",
   "scripts": {
     "postinstall": "node scripts/prepare.js",
-    "prestart": "node scripts/prepare.js",
+    "prestart": "node scripts/prepare.js start",
     "start": "electron .",
     "pretest": "node scripts/prepare.js",
     "test": "node test/run.js",

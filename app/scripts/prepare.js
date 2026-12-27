@@ -6,6 +6,8 @@ Runs after npm install, and again before start, test and packaging when somethin
    The Quicksilver plugin goes beside it: the look of the landing page, and the parts that are new.
 3. Collect the languages: which ones TiddlyWiki has, and the texts of TiddlyDesktop in them, from ../translations.
 4. Render the empty single-file wiki for new wikis, and the wiki list for the very first start, in each language. All are generated from the bundled TiddlyWiki, so they always match it.
+
+node prepare.js start: npm start does not need the wiki list in every language, only the one of this computer. All of them take seconds.
 */
 "use strict";
 const fs = require("fs"), path = require("path"), {execFileSync} = require("child_process");
@@ -18,7 +20,8 @@ const tw = path.dirname(require.resolve("tiddlywiki/package.json")), out = path.
 	{version} = require("../package.json"), stamp = path.join(out, "stamp.json");
 const inputs = [path.join(plugins, "tiddlydesktop"), path.join(plugins, "quicksilver"), translations].flatMap(folder => fs.readdirSync(folder, {recursive: true}).map(f => path.join(folder, f))).concat(__filename, path.join(__dirname, "..", "src", "brain", "speak.js"), path.join(__dirname, "..", "src", "brain", "languages.js"), path.join(tw, "package.json"), path.join(__dirname, "..", "package.json"));
 const now = JSON.stringify(inputs.map(f => { const s = fs.statSync(f); return [f, s.size, s.mtimeMs]; }));
-if(fs.existsSync(stamp) && fs.readFileSync(stamp, "utf8") === now) { process.exit(0); }
+const before = fs.existsSync(stamp) ? fs.readFileSync(stamp, "utf8") : "", START = "start " + now, onlyStart = process.argv[2] === "start";
+if(before === now || onlyStart && before === START) { process.exit(0); }
 
 fs.rmSync(out, {recursive: true, force: true});
 const library = path.join(out, "plugins", "tiddlywiki"), plugin = path.join(library, "tiddlydesktop"), info = path.join(plugin, "plugin.info");
@@ -61,8 +64,8 @@ function render(list) {
 	$tw.boot.argv = ["++" + plugin, "++" + path.join(library, "quicksilver"), empty];
 	const {speak, current} = install($tw, {list, load: (name, whole) => ({plugin: whole ? pluginOf(name) : null, own: texts[name] || {}})});
 	$tw.boot.boot(() => {
-		const {speech} = require("../src/brain/languages");
-		for(const name of [ENGLISH].concat(list.map(fields => fields.name))) {
+		const {speech, pick} = require("../src/brain/languages");
+		for(const name of onlyStart ? new Set([ENGLISH, pick([Intl.DateTimeFormat().resolvedOptions().locale])]) : [ENGLISH].concat(list.map(fields => fields.name))) {
 			$tw.wiki.addTiddler({title: "$:/language", text: "$:/languages/" + name});
 			speak();
 			const css = $tw.wiki.renderTiddler("text/plain", "$:/core/ui/PageStylesheet"), page = $tw.wiki.renderTiddler("text/html", "WikiListWindow"), {tag, direction} = current();
@@ -73,6 +76,6 @@ function render(list) {
 		}
 		execFileSync(process.execPath, [path.join(tw, "tiddlywiki.js"), empty, "--output", out, "--render", "$:/core/save/all", "empty.html", "text/plain"], {stdio: "ignore"});
 		if(fs.statSync(path.join(out, "empty.html")).size < 1e6) { throw new Error("empty.html looks wrong"); }
-		fs.writeFileSync(stamp, now);
+		fs.writeFileSync(stamp, onlyStart ? START : now);
 	});
 }
