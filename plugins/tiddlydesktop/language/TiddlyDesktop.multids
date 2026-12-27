@@ -162,6 +162,39 @@ Merge/Kept: Both versions stay in the history of the wiki.
 Merge/Beside: Your version is now in a file of its own: $1
 Merge/Saved: Saved.
 
+# “Here” is the device that shows the text, $1 the other one
+Sync/Button: sync
+Sync/ButtonHint: Keep this wiki the same on several devices
+Sync/Title: Keep this wiki the same on:
+Sync/NoDevice: No other device is known yet. You can add one in the settings, under “Devices”.
+Sync/OpenSettings: Open the settings
+Sync/IsItTheSame: “$1” has a wiki with this name already. Is it the same wiki?
+Sync/ItIs: Yes, it is $1
+Sync/MakeNew: No, make a new one there
+Sync/Stop: Both keep their files if you stop it.
+Sync/Synced: synced with $1
+Sync/Working: syncing with $1 …
+Sync/Waiting: goes to $1 as soon as it can be reached
+Sync/NotYet: not synced with $1 yet
+Sync/Failed: not synced with $1
+Sync/Away: not connected
+Sync/Decide/one: $1 tiddler to decide
+Sync/Decide/other: $1 tiddlers to decide
+Sync/DecideWhole: choose a version
+Sync/Rows: These tiddlers were changed here and on “$1” before the two could meet. Everything else is synced already. Which version should both have?
+Sync/Whole: This wiki was changed here and on “$1” before the two could meet. It is encrypted, so the two versions cannot be brought together. Which one should both have?
+Sync/Here: On this device
+Sync/There: On $1
+Sync/Use: Use what I have chosen
+Sync/UseHere: The one from this device
+Sync/UseThere: The one from $1
+Sync/UseBoth: Keep both
+Sync/UseBothHint: With “Keep both”, the version of the computer is used, and the other one gets a file of its own on the computer.
+Sync/Kept: The other version stays in the history of the wiki.
+Sync/Changed: Something has been changed meanwhile. Look at these again:
+Sync/Done: Decided. Both have the same now.
+Sync/Beside: Both have the same now. The other version is on the computer, in a file of its own: $1
+
 Settings/Window: TiddlyDesktop Settings
 Settings/Version: Version $1
 Settings/Missing: Missing tiddler.
@@ -169,6 +202,42 @@ Settings/ResetToDefault: Reset to default
 
 Settings/Backups: Backups
 Settings/Backups/Classic: (Note that backups for ~TiddlyWiki Classic wikis are managed within the TWC wiki - see "txtBackupFolder" in ~AdvancedOptions).
+
+Settings/Devices: Devices
+Settings/Devices/Text: Keep your wikis the same on several devices: what you write on one is on the others a few seconds after it has been saved. It goes from device to device in your own network, encrypted, and through no server.
+Settings/Devices/Add: Add a device…
+Settings/Devices/AddHint: This computer is in the middle, and all others sync with it. Best is the one that runs most often.
+Settings/Devices/Join: Connect to a computer…
+Settings/Devices/JoinHint: Another computer is in the middle. Choose “Add a device” there first.
+Settings/Devices/Scan: Scan the code with TiddlyDesktop on your phone: “Settings”, “Devices”, “Connect to a computer”. For another computer, copy the code and paste it there.
+Settings/Devices/OneTime: The code is good for one device and five minutes.
+Settings/Devices/CopyCode: Copy the code
+Settings/Devices/Copied: Copied
+Settings/Devices/Paste: Paste the code here
+Settings/Devices/Connect: Connect
+Settings/Devices/Connecting: Connecting …
+Settings/Devices/Compare: “$1” wants to sync with this computer. Does it show this number, too?
+Settings/Devices/Yes: Yes, allow it
+Settings/Devices/No: No
+Settings/Devices/Own: Only allow devices of your own. A wiki can contain programs, so whoever can write into your wiki can do everything a wiki can do.
+Settings/Devices/AllowThere: Does the computer show this number, too? Then allow it there.
+Settings/Devices/Connected: connected
+Settings/Devices/LastSeen: last connected: $1
+Settings/Devices/Count/one: $1 wiki
+Settings/Devices/Count/other: $1 wikis
+Settings/Devices/Hub: This device syncs with “$1”.
+Settings/Devices/HubAway: “$1” cannot be reached at the moment. TiddlyDesktop has to be running there, and both have to be in the same network.
+Settings/Devices/HubRefused: “$1” does not know this device any more. Disconnect, and connect again with a new code.
+Settings/Devices/How: To sync a wiki, open ''advanced'' in the wiki list and choose ''sync''.
+Settings/Devices/Now: Sync now
+Settings/Devices/Leave: Disconnect
+Settings/Devices/Address: Address of the computer
+Settings/Devices/AddressHint: Only needed if it is not found by itself, for example in a VPN.
+Settings/Devices/Name: Name of this device
+Settings/Devices/Folder: Folder for wikis from other devices
+Settings/Devices/Choose: Choose another folder…
+Settings/Devices/Port: The others reach this computer at port $1 (TCP, and UDP to find it). If a firewall asks, allow it for private networks.
+Settings/Devices/Phone: On a phone, wikis are synced while TiddlyDesktop is open.
 
 Settings/Flags: Chromium Flags
 Settings/Flags/Text: These flags are used to control Chromium, the browser component within ~TiddlyDesktop.

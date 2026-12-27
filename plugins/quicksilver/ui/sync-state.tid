@@ -1,0 +1,8 @@
+title: $:/Quicksilver/ui/sync-state
+
+\whitespace trim
+<$list filter="[prefix[$:/temp/Quicksilver/sync-link/]field:wiki<currentTiddler>sort[name]]" variable="link">
+<$list filter="[<link>get[waiting]match[0]]" variable="ignore" emptyMessage="""<$button message="quicksilver-sync-decide" param={{{ [<link>get[n]] }}} class="tc-btn-invisible td-wiki-update td-sync-decide"><$text text={{{ [<link>get[decide]] }}}/></$button>""">
+<span class={{{ td-sync-state [<link>get[state]addprefix[td-sync-]] +[join[ ]] }}} title={{{ [<link>get[why]] :else[<link>get[text]] }}}><$text text={{{ [<link>get[short]] }}}/></span>
+</$list>
+</$list>

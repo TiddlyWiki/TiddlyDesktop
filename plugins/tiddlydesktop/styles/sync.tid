@@ -1,0 +1,64 @@
+title: $:/TiddlyDesktop/styles/sync
+tags: $:/tags/Stylesheet
+
+\rules only filteredtranscludeinline transcludeinline macrodef macrocallinline
+
+/* Sync with other devices: what every look needs. The new look adds to it, see look.css. */
+
+.td-wiki-where .td-sync-state {
+	margin-inline-start: 0.5em;
+}
+
+.td-sync-failed {
+	color: <<colour alert-highlight>>;
+}
+
+.tc-drop-down.td-sync button.td-button {
+	display: inline-block;
+	width: auto;
+	margin: 0 6px 6px 0;
+	padding: 2px 8px;
+}
+
+.td-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.td-sync-choice {
+	margin: 0 0 10px;
+}
+
+.td-sync-choice > button {
+	margin-inline-end: 10px;
+}
+
+.td-sync-code {
+	width: 250px;
+	max-width: 100%;
+	margin: 0 0 14px;
+	background: #fff;
+}
+
+.td-sync-code img {
+	display: block;
+	width: 100%;
+}
+
+.td-sync-digits {
+	margin: 4px 0 16px;
+	font-size: 2.8em;
+	font-weight: bold;
+	line-height: 1.2;
+	letter-spacing: 0.16em;
+}
+
+.td-sync-field input {
+	margin: 0 0.5em;
+}
+
+.td-sync-field .tc-muted {
+	display: block;
+}

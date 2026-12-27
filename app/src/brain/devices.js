@@ -64,7 +64,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		role: store.role, id: store.id, name: name(), port: server ? server.port : 0, hosts: isMiddle() || pairing ? hosts() : [], problem, folder: folder(),
 		pairing: pairing && {step: pairing.step, code: pairing.code || "", picture: pairing.picture || "", until: pairing.until || 0, name: pairing.name || "", digits: pairing.digits || "", why: pairing.why || ""},
 		devices: store.devices.map(d => ({id: d.id, name: d.name, platform: d.platform, time: d.time || 0, here: guests.has(d.id)})),
-		hub: store.hub && {name: store.hub.name, time: store.hub.time || 0, here: !!hub, typed: store.hub.typed || "", refused: refused},
+		hub: store.hub && {name: store.hub.name, time: store.hub.time || 0, here: !!hub, typed: store.hub.typed || "", refused},
 		links: store.links.map(l => ({n: l.n, url: l.url, device: l.device || "", name: isMiddle() ? (deviceOf(l) || {}).name : store.hub.name, here: isMiddle() ? guests.has(l.device) : !!hub, ready: !!(l.ready || !isMiddle()), time: l.time || 0, waiting: l.waiting || 0,
 			whole: !!l.whole, why: l.why || "", working: working.has(l.n)}))
 	});
@@ -463,7 +463,8 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 			return;
 		}
 		if(pairing !== mine) { return socket.destroy(); }
-		const far = mine.line = new Line(socket, {limits: L, onClose: () => { if(pairing === mine) { endPairing(say("Sync/Broken")); } }, answers: Object.assign(wire.compareAsGuest(() => far, digits => { Object.assign(mine, {step: "compare", digits}); changed(); }), {
+		// The computer hangs up as soon as everything has been said
+		const far = mine.line = new Line(socket, {limits: L, onClose: () => { if(pairing === mine) { endPairing(mine.step === "finishing" ? "" : say("Sync/Broken")); } }, answers: Object.assign(wire.compareAsGuest(() => far, digits => { Object.assign(mine, {step: "compare", digits}); changed(); }), {
 			who: () => ({id: store.id, name: name(), platform}),
 			no() { setImmediate(() => { if(pairing === mine) { endPairing(say("Sync/Refused")); } }); return null; },
 			welcome({id, key, port, hosts: others, name: called}) {
@@ -472,7 +473,8 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 				store.role = "device";
 				save();
 				tries = 0;
-				setTimeout(() => { if(pairing === mine) { pairing = null; far.close(); changed(); } connect(); }, 100);
+				mine.step = "finishing";
+				setTimeout(() => { if(pairing === mine) { endPairing(); } connect(); }, 100);
 				return null;
 			}
 		})});

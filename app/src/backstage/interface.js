@@ -98,7 +98,7 @@ module.exports = function({$tw, data, isFolder, languages}) {
 		const settings = {backupPath: $tw.wiki.getTiddlerText("$:/TiddlyDesktop/BackupPath", ""), noBackups: [], network: {}, quicksilver: {}, library: {}};
 		// Folders with more plugins and the like, one in each line
 		for(const kind of ["plugins", "themes", "languages", "editions"]) { settings.library[kind] = $tw.wiki.getTiddlerText("$:/config/Quicksilver/Folders/" + kind, "").split("\n").filter(Boolean); }
-		for(const name of ["Pictures", "Sleep", "Background", "Spelling", "SearchKey", "NoteKey"]) { settings.quicksilver[name] = $tw.wiki.getTiddlerText("$:/config/Quicksilver/" + name, ""); }
+		for(const name of ["Pictures", "Sleep", "Background", "Spelling", "SearchKey", "NoteKey", "DeviceName", "SyncFolder"]) { settings.quicksilver[name] = $tw.wiki.getTiddlerText("$:/config/Quicksilver/" + name, ""); }
 		$tw.wiki.each((tiddler, title) => {
 			if(title.startsWith(CONFIG + "disable-backups/") && tiddler.fields.text === "yes") { settings.noBackups.push(title.slice(CONFIG.length + 16)); }
 			if(title.startsWith(CONFIG + "host/")) {

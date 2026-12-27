@@ -1,11 +1,11 @@
 /*
-npm test [group…]: unit tests, then the end-to-end groups, each in its own copy of the real app and as many at
+npm test [group…]: unit tests, and beside them the end-to-end groups, each in its own copy of the real app and as many at
 the same time as there are processors. TD_ELECTRON=<path> tests against another Electron, such as the one for
 older Macs. TD_PATIENCE=<number> waits so many times longer before something counts as failed, for slow machines.
 */
 "use strict";
-const {spawn, execFileSync} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
-const ALL = ["look", "wikilist", "lifecycle", "attachments", "tw5-old", "tw5-new", "classic", "folder", "windows", "embeds", "guard", "history", "find", "rest", "unsaved", "view", "renew", "plugins", "links", "writing", "languages"], only = process.argv.slice(2);
+const {spawn, execFile} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
+const ALL = ["sync", "look", "wikilist", "lifecycle", "attachments", "tw5-old", "tw5-new", "classic", "folder", "windows", "embeds", "guard", "history", "find", "rest", "unsaved", "view", "renew", "plugins", "links", "writing", "languages"], only = process.argv.slice(2);
 
 async function group(name, electron, fixtures, index) {
 	const work = fs.mkdtempSync(path.join(os.tmpdir(), "td-test-")), linux = process.platform === "linux", env = Object.assign({}, process.env, {TD_WORK: work, TD_FIXTURES: fixtures});
@@ -15,7 +15,7 @@ async function group(name, electron, fixtures, index) {
 		delete env.WAYLAND_DISPLAY;
 		env.XDG_SESSION_TYPE = "x11";
 		// Not only -a: xvfb-run's own search for a free display is a race when several start together
-		args = ["-a", "-n", String(200 + process.pid % 400 * 20 + index), "-s", "-screen 0 1280x900x24", electron, "--ozone-platform=x11"].concat(args);
+		args = ["-a", "-n", String(200 + process.pid % 250 * 40 + index), "-s", "-screen 0 1280x900x24", electron, "--ozone-platform=x11"].concat(args);
 		command = "xvfb-run";
 	}
 	const out = await new Promise(resolve => {
@@ -34,13 +34,17 @@ async function group(name, electron, fixtures, index) {
 }
 
 (async() => {
-	execFileSync(process.execPath, [path.join(__dirname, "unit.js")], {stdio: "inherit"});
+	// Beside the others, as it needs only one processor
+	const unit = new Promise(done => execFile(process.execPath, [path.join(__dirname, "unit.js")], (e, out, err) => done({failed: !!e, text: out + err})));
 	const electron = process.env.TD_ELECTRON || require("electron"), fixtures = await require("./fixtures")();
 	const wanted = ALL.filter(g => !only.length || only.includes(g)), results = wanted.map(g => [g, null]);
 	let next = 0;
 	const work = async() => { while(next < wanted.length) { const i = next++; results[i][1] = await group(wanted[i], electron, fixtures, i); } };
 	await Promise.all(Array.from({length: Math.max(2, os.availableParallelism())}, work));
 	let pass = 0, fail = 0;
+	const first = await unit;
+	console.log(first.text.trim());
+	if(first.failed) { fail++; console.log("FAIL unit tests"); }
 	for(const [name, lines] of results) {
 		console.log("\n" + name);
 		for(const l of lines) { console.log("  " + l); if(l.startsWith("PASS")) { pass++; } if(l.startsWith("FAIL")) { fail++; } }

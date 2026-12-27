@@ -8,8 +8,8 @@ const electron = require("electron"), {dialog, nativeImage, ipcMain} = electron,
 // On the Electron for older Macs there is nothing to show a picture with, so there wikis start and stay awake as they always did
 const {ImageView} = electron;
 
-module.exports = ({state, data, tell, byContents}) => {
-	const keeper = createKeeper({data, settings: () => state.data.settings, tell}), option = (name, fallback) => state.data.settings.quicksilver[name] || fallback, pictureOf = record => path.join(data, "pictures", record.id + ".jpg");
+module.exports = ({state, data, tell, byContents, saved}) => {
+	const keeper = createKeeper({data, settings: () => state.data.settings, tell, saved, arrived: file => { for(const record of byContents.values()) { if(record.path === file) { arrived(record); } } }}), option = (name, fallback) => state.data.settings.quicksilver[name] || fallback, pictureOf = record => path.join(data, "pictures", record.id + ".jpg");
 	const source = "({" + Object.entries(tasks).map(([name, f]) => (/^\w+\(/.test(f) ? "" : name + ": ") + f).join(",\n") + "})",
 		inPage = (record, name, ...args) => askPage(record.win.webContents, source + "." + name + "(" + args.map(a => JSON.stringify(a)).join(",") + ")");
 
@@ -111,6 +111,42 @@ module.exports = ({state, data, tell, byContents}) => {
 		}
 	}, 60000).unref();
 
+	// ---- What a sync has brought ----
+
+	/*
+	A sync has written to the file of an open wiki. The wiki is loaded again at the same place, as after its sleep, as soon as nobody is in
+	the middle of something. If it has unsaved changes, both are brought together when it is saved, and it is loaded after that.
+	*/
+	const behind = new Set();
+	const BUSY = "(a => !!document.querySelector('.tc-tiddler-edit-frame, .editor') || !!document.fullscreenElement || (!!a && (/^(?:INPUT|TEXTAREA|SELECT|IFRAME)$/.test(a.tagName) || a.isContentEditable) && (document.hasFocus() || !!a.value)))(document.activeElement)";
+	function arrived(record) {
+		behind.add(record);
+		refresh(record).catch(() => { /* the window has been closed meanwhile */ });
+	}
+	async function refresh(record) {
+		const {win} = record;
+		if(win.isDestroyed() || record.asleep) { return behind.delete(record); }
+		const contents = win.webContents, calm = () => record.isLive && !record.children && !contents.isCurrentlyAudible() && !contents.isDevToolsOpened() && !(win.isFocused() && Date.now() - record.input < 2500);
+		if(record.refreshing || !calm()) { return; }
+		record.refreshing = true;
+		try {
+			if(await inPage(record, "dirty") || await askPage(contents, BUSY)) { return; }
+			// It would ask for its password again, so it is for the user to say when. See `look`.
+			if(await secret(record)) { return behind.delete(record); }
+			const place = await inPage(record, "place"), image = ImageView && win.isVisible() && !win.isMinimized() ? await contents.capturePage().catch(() => null) : null;
+			if(await inPage(record, "dirty") || win.isDestroyed() || record.asleep || !calm()) { return; }
+			record.asleep = {place};
+			record.isLive = false;
+			record.waking = true;
+			record.awake = new Promise(done => { record.woken = done; });
+			if(image && !image.isEmpty()) { cover(record, image); }
+			// With only another part after the # the page would not be loaded again
+			await askPage(contents, "try { history.replaceState(null, '', " + JSON.stringify(place.story === undefined ? "#" : "#:" + encodeURIComponent(place.story)) + "); } catch(e) {}").catch(() => {});
+			contents.reload();
+		} finally { record.refreshing = false; }
+	}
+	setInterval(() => { for(const record of [...behind]) { refresh(record).catch(() => {}); } }, 2000).unref();
+
 	// Resolves when the wiki can be worked with
 	async function live(record) {
 		if(record.asleep) { await wake(record); }
@@ -185,7 +221,7 @@ module.exports = ({state, data, tell, byContents}) => {
 				record.brought = false;
 				keeper.drafts.decided(record.id);
 			}
-			if(record.taken.length) { setImmediate(bringIn, record, record.taken); }
+			if(record.taken.length) { setImmediate(behind.has(record) && !record.decided ? arrived : bringIn, record, record.taken); }
 		}
 		return result;
 	}
@@ -205,7 +241,7 @@ module.exports = ({state, data, tell, byContents}) => {
 	// The user comes back to a window: has its file been changed meanwhile?
 	async function look(record) {
 		const {guard} = record;
-		if(!guard || !record.isLive || record.asking.has("look")) { return; }
+		if(!guard || !record.isLive || record.asking.has("look") || behind.has(record)) { return; }
 		// With unsaved changes, both sides are brought together when the wiki is saved. Ask for these first: a save
 		// between the two questions would look like a change from outside.
 		if(await inPage(record, "dirty")) { return; }
@@ -261,11 +297,13 @@ module.exports = ({state, data, tell, byContents}) => {
 
 	function attach(record) {
 		const {win} = record, contents = win.webContents;
-		Object.assign(record, {used: Date.now(), waiting: [], children: 0, isLive: false, watched: false, touched: false, guard: null, lost: false, brought: false, revived: 0});
+		Object.assign(record, {used: Date.now(), input: 0, waiting: [], children: 0, isLive: false, watched: false, touched: false, guard: null, lost: false, brought: false, revived: 0});
 		showPicture(record);
 		contents.on("did-start-navigation", event => {
 			if(!event.isMainFrame || event.isSameDocument || event.url === "about:blank") { return; }
 			record.isLive = record.watched = false;
+			// Whatever a sync has brought, this page will have it
+			behind.delete(record);
 			// It was only for the page that is going now. The next one may have changes nobody has agreed to lose.
 			if(record.discard || record.lost) { keeper.drafts.keep(record.id, null); }
 			record.discard = record.lost = record.brought = false;
@@ -274,7 +312,7 @@ module.exports = ({state, data, tell, byContents}) => {
 		// As early as possible, so that no change comes before it
 		contents.on("dom-ready", () => { if(record.kind !== "folder" && contents.getURL() !== "about:blank") { inPage(record, "unsaved", "watch").catch(() => { /* the page has gone */ }); } });
 		contents.on("render-process-gone", (event, {reason}) => { setImmediate(() => revive(record, reason).catch(() => { /* the window has been closed */ })); });
-		contents.on("input-event", (event, input) => { if(/Down|gesture.*Tap/i.test(input.type) || input.type === "mouseWheel") { record.touched = true; } });
+		contents.on("input-event", (event, input) => { if(input.type !== "mouseMove") { record.input = Date.now(); } if(/Down|gesture.*Tap/i.test(input.type) || input.type === "mouseWheel") { record.touched = true; } });
 		contents.on("did-create-window", child => { record.children++; child.once("closed", () => { record.children--; }); });
 		win.on("blur", () => { record.used = Date.now(); });
 		win.on("focus", () => {
@@ -282,6 +320,7 @@ module.exports = ({state, data, tell, byContents}) => {
 			if(record.asleep) { wake(record); } else { look(record).catch(() => { /* the window has been closed meanwhile */ }); }
 		});
 		win.on("closed", () => {
+			behind.delete(record);
 			if(record.guard) { record.guard.close(); }
 			if(record.lost) { keeper.drafts.keep(record.id, null); }
 		});

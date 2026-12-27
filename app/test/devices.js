@@ -53,6 +53,7 @@ async function pair(middle, other) {
 	await joining;
 	await middle.ask("allow", true);
 	await until(() => other.devices.now().hub && other.devices.now().hub.here && !middle.devices.now().pairing, "the first connection");
+	await until(() => !other.devices.now().pairing, "it is over on both sides");
 	return middle.devices.now().devices.find(d => d.name === other.name).id;
 }
 
@@ -266,4 +267,5 @@ module.exports.storm = async(ms, seed = 1) => {
 		fs.rmSync(root, {recursive: true, force: true, maxRetries: 5});
 	}
 };
+Object.assign(module.exports, {program, textsIn, wikiWith});
 if(require.main === module && process.argv[2] === "storm") { module.exports.storm(+process.argv[3], +process.argv[4]).then(c => { console.log(JSON.stringify(c)); process.exit(0); }, e => { console.error(e); process.exit(1); }); } else if(require.main === module) { module.exports().then(() => { console.log("devices passed"); process.exit(0); }, e => { console.error(e); process.exit(1); }); }

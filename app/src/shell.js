@@ -3,7 +3,7 @@ The desktop shell: wiki windows, the windows of the backstage wiki, menus, dialo
 */
 "use strict";
 const {app, BrowserWindow, Menu, Tray, clipboard, dialog, globalShortcut, ipcMain, nativeImage, nativeTheme, net, session, shell: os} = require("electron"),
-	crypto = require("crypto"), fs = require("fs"), path = require("path"), {pathToFileURL, fileURLToPath} = require("url"),
+	crypto = require("crypto"), fs = require("fs"), path = require("path"), {hostname} = require("os"), {pathToFileURL, fileURLToPath} = require("url"),
 	{format, written} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
 	{FolderServer, stopAll} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"), askPage = require("./ask-page"),
 	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {split} = require("./brain/links"), library = require("./brain/library"), createView = require("./view"), texts = require("./brain/texts"), {say} = texts;
@@ -506,6 +506,12 @@ const actions = {
 		looking.delete(n);
 		if(done) { done(hits); }
 	},
+	// The wikis in the list, each time it has changed
+	wikis(list) {
+		const first = !devices;
+		syncing().wikis(list);
+		if(first) { devices.start(); }
+	},
 	// These two are for the phone
 	"quicksilver-ready"() {}, searching() {},
 	hide: name => { if(family.has(name)) { hide(name); } },
@@ -564,6 +570,7 @@ const windowAnswers = {
 		if(made.note) { dialog.showMessageBox({type: "info", message: say("Wiki/NewReady"), detail: made.note}); }
 		return made.path;
 	},
+	"copy-text": text => { clipboard.writeText(String(text)); return null; },
 	"copy-link": async(url, title) => { clipboard.writeText(answers["link-text"](url, title)); return null; },
 	"history-back": async(url, n) => {
 		const record = await opened(url);
@@ -579,6 +586,19 @@ const windowAnswers = {
 		return target;
 	}
 };
+
+// ---- Sync with other devices ----
+
+// Loaded once the backstage wiki has said which wikis there are. Nobody waits for it, and most people do not use it.
+let devices = null;
+function syncing() {
+	if(!devices) {
+		const options = () => state.data.settings.quicksilver;
+		devices = require("./brain/devices")({data: app.getPath("userData"), keeper: care.keeper, tell, platform: process.platform,
+			name: () => options().DeviceName || hostname().replace(/\.(?:local|lan|home|fritz\.box)$/i, ""), folder: () => options().SyncFolder || documents("TiddlyDesktop")});
+	}
+	return devices;
+}
 
 // ---- Search and notes from anywhere ----
 
@@ -605,7 +625,7 @@ function hotkeys() {
 function listen() {
 	ipcMain.on("desktop", (event, action, ...args) => { if(isOwn(event.sender) && Object.hasOwn(actions, action)) { actions[action](...args); } });
 	ipcMain.handle("desktop-ask", async(event, name, ...args) => {
-		const known = isOwn(event.sender) && (Object.hasOwn(windowAnswers, name) ? windowAnswers[name] : Object.hasOwn(answers, name) && answers[name]);
+		const known = isOwn(event.sender) && (Object.hasOwn(windowAnswers, name) ? windowAnswers[name] : Object.hasOwn(answers, name) ? answers[name] : devices && Object.hasOwn(devices.answers, name) && devices.answers[name]);
 		if(!known) { return {error: "Nobody knows how to answer " + name}; }
 		try { return {result: await known(...args)}; } catch(e) { return {error: e.message || String(e)}; }
 	});
@@ -739,7 +759,7 @@ async function leave() {
 	}
 	for(const [name, r] of family) { if(r.shown) { state.setBounds(name, r.win.getNormalBounds()); r.win.hide(); } }
 	globalShortcut.unregisterAll();
-	await Promise.all([drain(), stopAll()]);
+	await Promise.all([drain(), stopAll(), devices && Promise.race([devices.close(), new Promise(done => setTimeout(done, 3000))])]);
 	await Promise.race([Promise.all([settled(), care.keeper.drafts.settled()]), new Promise(done => setTimeout(done, 5000))]);
 	state.flush();
 	finished = true;
@@ -755,7 +775,7 @@ function start(options) {
 	answers = require("./brain/answers")(data, TW_BOOT);
 	// Before anything is said: the language of the last time, or of the system at the very first start
 	texts.use(state.data.language || require("./brain/languages").speech(options.first));
-	care = require("./care")({state, data, tell, byContents});
+	care = require("./care")({state, data, tell, byContents, saved: file => { if(devices) { devices.saved(file); } }});
 	view = createView(state, linking);
 	listen();
 	menu();
@@ -787,4 +807,4 @@ function start(options) {
 	return {openPaths, showWikiList, everywhere};
 }
 
-module.exports = {start, openPaths, createWiki, clone, actions, everywhere, windows, family, get care() { return care; }, get view() { return view; }, get tray() { return tray; }, get state() { return state; }, get ready() { return ready; }};
+module.exports = {start, openPaths, createWiki, clone, actions, everywhere, windows, family, get care() { return care; }, get view() { return view; }, get tray() { return tray; }, get state() { return state; }, get devices() { return devices; }, get ready() { return ready; }};

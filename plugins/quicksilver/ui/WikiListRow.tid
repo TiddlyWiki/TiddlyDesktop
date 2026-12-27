@@ -30,6 +30,7 @@ title: WikiListRow
 <span class={{{ td-wiki-scheme [all[current]prefix[wikifolder://]then[td-wiki-scheme-folder]] +[join[ ]] }}}><$text text={{{ [all[current]split[://]first[]addsuffix[://]] }}}/></span><span class="td-wiki-path"><bdi><$text text={{{ [all[current]split[://]butfirst[]join[://]] }}}/></bdi></span>
 </div>
 {{||$:/Quicksilver/ui/version}}
+{{||$:/Quicksilver/ui/sync-state}}
 </div>
 <div class="td-wiki-toolbar">
 <div class="td-wiki-toolbar-item">
@@ -84,6 +85,7 @@ title: WikiListRow
 </$button>
 </div>
 {{||$:/Quicksilver/ui/plugins}}
+{{||$:/Quicksilver/ui/sync}}
 {{||$:/Quicksilver/ui/convert}}
 <$list filter="[all[current]prefix[wikifolder://]]">
 <div class="td-wiki-toolbar-item">

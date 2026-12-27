@@ -3,7 +3,7 @@ title: $:/plugins/tiddlywiki/quicksilver/startup.js
 type: application/javascript
 module-type: startup
 
-Search in all wikis, their earlier versions, bringing two versions together, new versions of TiddlyWiki, plugins, links between
+Search in all wikis, their earlier versions, bringing two versions together, sync with other devices, new versions of TiddlyWiki, plugins, links between
 wikis, and the inbox. The work is done outside
 the backstage wiki, see $tw.desktop.ask; here it becomes tiddlers that the windows show.
 
@@ -321,6 +321,115 @@ exports.startup = function() {
 		put({title: MERGE, text: beside ? say("Merge/Beside", beside) : say("Merge/Saved")});
 		clear("merge/");
 		if(!beside) { desktop.send("hide", "backstage://$:/Quicksilver/Merge"); }
+	});
+
+	// ---- Sync with other devices, see brain/devices.js ----
+
+	const SYNC = TEMP + "sync", DECIDE = TEMP + "decide", CODE = TEMP + "sync-code", yes = value => value ? "yes" : "no", fill = (key, text) => say("Sync/" + key, text);
+	let shared = null, copied = null;
+	// Leaves alone what has not changed, so that nothing is drawn anew without a reason
+	function keepSame(prefix, list) {
+		const titles = new Set(list.map(f => f.title));
+		for(const title of wiki.allTitles().filter(t => t.startsWith(prefix) && !titles.has(t))) { wiki.deleteTiddler(title); }
+		for(const fields of list) {
+			const {title, ...others} = fields, old = fieldsOf(title);
+			if(!wiki.getTiddler(title) || Object.entries(others).some(([k, v]) => old[k] !== v)) { put(fields); }
+		}
+	}
+	function showSync(state) {
+		shared = state;
+		const {role, hub, pairing} = state, away = time => time ? say("Settings/Devices/LastSeen", when(time)) : say("Sync/Away"), here = (is, time) => is ? say("Settings/Devices/Connected") : away(time);
+		const text = (l, time) => l.working ? fill("Working", l.name) : l.why ? fill("Failed", l.name) : !l.ready ? fill("Waiting", l.name) : l.time ? fill("Synced", l.name) + (time ? " · " + when(l.time) : "") : fill("NotYet", l.name);
+		keepSame(SYNC, [
+			{title: SYNC, role, name: state.name, port: String(state.port), problem: state.problem, folder: state.folder, hub: hub ? hub.name : "", "hub-state": !hub || hub.here ? "" : hub.refused ? "refused" : "away", "hub-text": hub ? here(hub.here, hub.time) : ""},
+			...(pairing ? [{title: SYNC + "-pairing", step: pairing.step, digits: pairing.digits, name: pairing.name, why: pairing.why}] : []),
+			...(pairing && pairing.picture ? [{title: SYNC + "-picture", type: "image/svg+xml", text: pairing.picture}] : []),
+			...state.devices.map(d => { const count = state.links.filter(l => l.device === d.id).length; return {title: SYNC + "-device/" + d.id, id: d.id, name: d.name, state: d.here ? "" : say("Sync/Away"), text: here(d.here, d.time) + " · " + say("Settings/Devices/Count", count)}; }),
+			// For the list of wikis, the computer in the middle is a device like any other
+			...(hub ? [{title: SYNC + "-device/hub", id: "hub", name: hub.name, state: hub.here ? "" : say("Sync/Away"), text: here(hub.here, hub.time)}] : []),
+			...state.links.map(l => ({title: SYNC + "-link/" + l.n, n: String(l.n), wiki: l.url, device: l.device || "hub", name: l.name || "", text: text(l, true), short: text(l), why: l.why, waiting: String(l.waiting), state: l.why ? "failed" : l.working ? "working" : l.here ? "here" : "away",
+				decide: l.waiting ? l.whole ? say("Sync/DecideWhole") : say("Sync/Decide", l.waiting) : ""})),
+			// These are written by the windows
+			...["-same", "-address", "-code", "-joining", "-copied"].flatMap(name => wiki.allTitles().filter(t => t === SYNC + name || t.startsWith(SYNC + name + "/")).map(fieldsOf))
+		]);
+		// The other side may have changed something while somebody is still thinking about it
+		const open = wiki.getTiddler(DECIDE) && fieldsOf(DECIDE), link = open && !open.text && state.links.find(l => String(l.n) === open.n);
+		if(link && !link.working && !deciding && link.time !== +open.time) { showDecision(open.n, true).catch(e => logger.log(e.message)); }
+	}
+	desktop.on("sync", showSync);
+	// The times are said in the language of that moment, and "today" is not for ever
+	setInterval(() => { if(shared && shared.role) { showSync(shared); } }, 60000);
+	let told = "";
+	const tellWikis = () => {
+		const list = wiki.getTiddlersWithTag("wikilist").map(url => ({url, title: wiki.getTiddlerText(CONFIG + "title/" + url, "")})), text = JSON.stringify(list);
+		if(text !== told) { told = text; desktop.send("wikis", list); }
+	};
+	wiki.addEventListener("change", changes => {
+		if(Object.keys(changes).some(t => t.startsWith("wikifile://") || t.startsWith("wikifolder://") || t.startsWith(CONFIG + "title/"))) { tellWikis(); }
+		if(shared && "$:/language/TiddlyDesktop/Sync/Synced" in changes) { showSync(shared); }
+		if("$:/config/Quicksilver/SyncAddress" in changes) { clearTimeout(copied); copied = setTimeout(() => desktop.ask("sync-address", wiki.getTiddlerText("$:/config/Quicksilver/SyncAddress", "").trim()).catch(e => logger.log(e.message)), 1500); }
+	});
+	setTimeout(tellWikis, 1000);
+
+	on("sync-invite", () => desktop.ask("sync-invite"));
+	on("sync-cancel", () => desktop.ask("sync-cancel"));
+	on("sync-allow", answer => desktop.ask("sync-allow", answer));
+	on("sync-now", () => desktop.ask("sync-now"));
+	on("sync-leave", () => desktop.ask("sync-leave"));
+	on("sync-forget", id => desktop.ask("sync-forget", id));
+	on("sync-settings", () => { put({title: "$:/temp/setings/toc/selectedTiddler", text: "$:/TiddlyDesktop/Settings/Devices"}); $tw.popup.cancel(0); desktop.windowList.openTiddler("$:/TiddlyDesktop/Settings"); });
+	on("sync-copy", async() => {
+		await desktop.ask("copy-text", shared.pairing.code);
+		put({title: SYNC + "-copied", text: "yes"});
+		setTimeout(() => wiki.deleteTiddler(SYNC + "-copied"), 1500);
+	});
+	on("sync-join", async(param, {address}) => {
+		const code = wiki.getTiddlerText(CODE, "");
+		if(!code.trim()) { return; }
+		await desktop.ask("sync-join", code, (address || "").trim());
+		if(address) { put({title: "$:/config/Quicksilver/SyncAddress", text: address.trim()}); }
+		for(const name of ["-code", "-joining", "-address"]) { wiki.deleteTiddler(SYNC + name); }
+	});
+	$tw.rootWidget.addEventListener("quicksilver-sync-folder", ({files}) => {
+		if(files && files[0]) { put({title: "$:/config/Quicksilver/SyncFolder", text: files[0].path}); setTimeout(() => desktop.ask("sync-now").then(showSync, e => logger.log(e.message)), 300); }
+		return false;
+	});
+	on("sync-link", async(url, {device, ref}) => {
+		clear("sync-same");
+		const found = await desktop.ask("sync-link", url, device, ref || "");
+		if(!found.length) { return; }
+		put({title: SYNC + "-same", wiki: url, device, name: fieldsOf(SYNC + "-device/" + device).name});
+		found.forEach((w, i) => put({title: SYNC + "-same/" + String(i).padStart(3, "0"), device, ref: w.ref, text: w.title && w.title !== w.name ? w.title + " (" + w.name + ")" : w.name}));
+	});
+	on("sync-link-cancel", () => clear("sync-same"));
+	on("sync-stop", n => desktop.ask("sync-stop", n));
+
+	// Tiddlers that were changed on both sides, and wikis that nobody can look into
+	let deciding = false;
+	async function showDecision(n, again = false) {
+		const {url, name, rows} = await desktop.ask("sync-rows", n), chosen = new Map(wiki.allTitles().filter(t => t.startsWith(DECIDE + "/")).map(fieldsOf).map(f => [f.version, f.choice])), link = shared.links.find(l => String(l.n) === String(n)) || {};
+		const whole = rows.some(r => r.whole), list = whole ? [] : rows, versionOf = r => r.title + " " + r.id;
+		keepSame(DECIDE, [
+			{title: DECIDE, n: String(n), wiki: url, "wiki-title": titleOf(url), name, whole: yes(whole), id: whole ? rows[0].id : "", time: String(link.time || 0), again: yes(again && list.some(r => !chosen.has(versionOf(r)))), text: rows.length ? "" : say("Sync/Done")},
+			...list.map((r, i) => ({title: DECIDE + "/" + String(i).padStart(4, "0"), tiddler: r.title, version: versionOf(r), id: r.id, mine: textOf(r.mine), theirs: textOf(r.theirs), "mine-there": yes(r.mine), "theirs-there": yes(r.theirs),
+				choice: chosen.get(versionOf(r)) || (!r.theirs || (r.mine && (r.mine.modified || "") >= (r.theirs.modified || "")) ? "mine" : "theirs")}))
+		]);
+		return rows.length;
+	}
+	on("sync-decide", async n => {
+		clear("decide");
+		await showDecision(n);
+		desktop.windowList.openTiddler("$:/Quicksilver/Decide");
+	});
+	on("sync-decided", async whole => {
+		const {n, id} = fieldsOf(DECIDE), choices = whole ? [{title: "", id, choice: whole}] : wiki.allTitles().filter(t => t.startsWith(DECIDE + "/")).map(fieldsOf).map(f => ({title: f.tiddler, id: f.id, choice: f.choice}));
+		deciding = true;
+		try {
+			const beside = await desktop.ask("sync-decide", n, choices);
+			if(await showDecision(n, true)) { return; }
+			if(beside) { return put(Object.assign({}, fieldsOf(DECIDE), {text: say("Sync/Beside", beside)})); }
+			desktop.send("hide", "backstage://$:/Quicksilver/Decide");
+		} finally { deciding = false; }
 	});
 
 	// ---- The inbox: notes that have no place yet ----

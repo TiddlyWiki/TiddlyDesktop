@@ -1,11 +1,20 @@
-# Sync between computer and phone: a design
+# Sync between computer and phone
 
-A proposal. Nothing of it is built yet, and the questions at the end are open.
+The design, and how far it has been built. Between computers it works, for wikis in one file. The phone, wiki folders and attachments are
+still missing, see "Order of work".
+
+| | |
+|---|---|
+| `app/src/brain/sync.js` | the engine: compares, merges, remembers. Knows nothing of networks |
+| `app/src/brain/wire.js` | the encrypted connection, the code, the four digits, finding a computer again |
+| `app/src/brain/devices.js` | who syncs what with whom, and when |
+| `app/src/care.js` | an open wiki shows what a sync has brought |
+| `plugins/quicksilver` | *Devices* in the settings, *sync* in the wiki list, the window to decide in |
 
 ## What it is like
 
 1. On the computer: *Settings*, *Devices*, *Add a device*. A QR code appears.
-2. On the phone: *Settings*, *Devices*, *Scan the code*. The computer shows the name of the phone and a number of four digits, the phone
+2. On the phone: *Settings*, *Devices*, *Connect to a computer*. The computer shows the name of the phone and a number of four digits, the phone
    shows the same number. *Allow* on the computer, and the two know each other for good.
 3. In the wiki list of the computer, under *advanced*: *sync*, and a tick for the phone. The wiki appears in the list of the phone.
 4. From then on nobody has to do anything. Whenever both programs run in the same network, what was written on one is on the other
@@ -14,7 +23,7 @@ A proposal. Nothing of it is built yet, and the questions at the end are open.
 No account, no cloud, no server on the internet. Two computers do it the same way, with a code to copy instead of one to scan.
 
 If the same tiddler was changed on both sides, everything else is synced and that tiddler waits. The entry says "1 tiddler to decide", and the
-window that the save guard has already shows both versions side by side. It can be decided on either device, whenever there is time.
+window like that of the save guard shows both versions side by side. It can be decided on either device, whenever there is time.
 
 ## The rules
 
@@ -23,6 +32,7 @@ merges, and it alone remembers what both sides last had in common. A phone only 
 
 - With one in the middle, there is always one clear answer to "who has changed this?". Between devices that all sync with all others, a tiddler
   that was changed on one after the other could still end up as a question.
+- A program is in the middle or it is one of the others, never both. So there is no circle.
 - The merging is what the save guard does already (`brain/merge.js`): base, theirs, mine, tiddler by tiddler.
 
 **For each tiddler**, with what both last had in common as the *base*:
@@ -34,32 +44,32 @@ merges, and it alone remembers what both sides last had in common. A phone only 
 | changed | changed the same way | nothing |
 | changed | changed another way | both keep their own, and somebody is asked |
 
-Deleting is a change like any other. What a wiki remembers about its window (open tiddlers, `$:/state/`, `$:/temp/`) is not synced, as in the
-save guard. If only one side has a newer TiddlyWiki in the file, the other gets it.
+Two versions that only differ in when they were saved, and by whom, are the same: the newer one is taken. Deleting is a change like any other. What a wiki remembers about its window (open tiddlers, `$:/state/`, `$:/temp/`) is not synced, as in the
+save guard, and neither is a draft that somebody has open. If only one side has another TiddlyWiki in the file, the other gets it. If both have, the newer
+one is taken without a question.
 
-**The base goes forward tiddler by tiddler**, as soon as both sides are known to have the same version. The computer numbers what it
+**The base is no second copy of the wiki**, only a short sum of each tiddler, for each device. It goes forward tiddler by tiddler, as soon as both sides are known to have the same version. The computer numbers what it
 sends, and the phone says at the next meeting which number it has carried out last. So a connection that breaks at the worst moment costs
 nothing, not even a question.
 
 **Nothing is written over what is new.** Both sides write only if their file is still what they have compared, otherwise they begin again. Both keep
 the version from before in the history, so every sync can be undone. Unsaved changes in an open window are not touched.
 
-**The first time** a wiki is on both sides already, there is no base. Tiddlers that are the same are fine. For those that differ the program asks, with one button
-for "the newer one for all".
+**The first time** a wiki is on both sides already, there is no base. Tiddlers that are the same are fine. For those that differ the program asks, and the
+newer one is chosen already. Whether a wiki of the same name is the same wiki, only the user knows, so that is a question of its own.
 
 ## What is sent
 
-The wiki is cut into pieces, one for each tiddler, as the history does it. The phone sends the list of its pieces, 16 bytes each, and
-then only those that the computer does not know. Measured with a wiki of 11 MB and 4,000 tiddlers, 10 changed on each side and one deleted:
+The phone sends the list of its tiddlers, the title and a sum of 16 bytes for each, and then only those that the computer asks for. Measured with a wiki of 11 MB and 4,000 tiddlers, 10 changed on each side and one deleted:
 
 | | |
 |---|---|
-| The list and the new pieces | about 75 KB |
+| The list and the new tiddlers | about 75 KB |
 | The whole file, compressed, for comparison | 3.2 MB |
-| Cutting it up | 0.07 s |
+| Making the list | 0.07 s |
 | Merging | 0.1 s |
 
-(On a fast computer. A phone only cuts, and will take longer.)
+(On a fast computer. A phone only makes its list, and will take longer.)
 
 ## Safety
 
@@ -90,8 +100,8 @@ A sync opens a port, which TiddlyDesktop has avoided so far. So:
 **Pictures and other attachments** beside the wiki, those that a tiddler names in `_canonical_uri`, go along when the other side does not have them. None is
 ever deleted on the other side. Those outside the wiki's folder, such as photos in the camera's folder, stay where they are, and the program says so.
 
-**A wiki that is open** shows what has come as soon as nothing is unsaved and no editor is open: it is loaded again at the same place, as after
-its sleep. Otherwise it offers it, as it does today when something else has changed the file.
+**A wiki that is open** shows what has come as soon as nothing is unsaved, no editor is open and nobody is typing: it is loaded again at the same place, as after
+its sleep, and without a question. If it has unsaved changes, both are brought together when it is saved. A wiki with a password asks first, as it would need the password again.
 
 ## When
 
@@ -114,7 +124,10 @@ can also be typed, for example that of a VPN: that is how it works from elsewher
 
 ## What has been tried for this design
 
-- **The rules, as a model:** one computer, three devices, random edits, deletions and decisions, 90,000 runs with 3.4 million meetings, of which 1.8 million broke off at some
+- **The engine:** one computer, three devices, random edits, deletions and decisions, 18,000 runs with 520,000 meetings, of which 130,000 broke off at some point.
+  No edit was lost, and nobody was asked without a reason. Six faults put into it on purpose were all noticed.
+- **Three programs with real connections** that wrote for 25 seconds, six times at once: 5,000 saves, 1,900 broken connections, 500 new starts. Nothing was lost, and nobody was asked.
+- **The rules, as a model** before that: one computer, three devices, random edits, deletions and decisions, 90,000 runs with 3.4 million meetings, of which 1.8 million broke off at some
   point. No edit was lost, nobody was asked without a reason, and all were the same at the end. Without the number of the last answer, there were
   118,000 needless questions in 30,000 runs. When the model was made to break a rule on purpose, it noticed.
 - **The connection:** between Electron 45 and 32 (older Macs) in both directions, and from the app's own Node on Android 16 and Android 10 to the computer.
@@ -126,16 +139,18 @@ Not tried: a real network with a real phone, and what the firewalls of Windows a
 
 ## Order of work
 
-1. The engine without a network: merging in parts, the base, the numbers. The model above becomes a test with the real code.
-2. The connection: pairing, the list of requests, limits, and tests with somebody who does not keep to the rules.
-3. Computer to computer, with *Devices* in the settings and *sync* in the wiki list.
+1. *Done:* the engine without a network: merging in parts, the base, the numbers. The model above has become a test with the real code.
+2. *Done:* the connection: pairing, the list of requests, limits, and tests with somebody who does not keep to the rules.
+3. *Done:* computer to computer, with *Devices* in the settings and *sync* in the wiki list.
 4. The phone.
 5. Wiki folders and attachments.
 6. All languages, and a review of the security by itself, before it goes into a test build.
 
 After step 3 and step 4 there is something to try.
 
-## Questions
+## Questions, and the answers
+
+All four have been answered with yes, on 27 December 2026.
 
 1. **One computer in the middle?** Two phones, or a phone and a tablet, would need a computer to sync. I recommend it, for the reasons above.
 2. **On the phone only while the app is open?** I recommend it for the first version. A sync now and then in the background can follow.

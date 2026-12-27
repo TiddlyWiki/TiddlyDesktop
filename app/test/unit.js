@@ -68,6 +68,7 @@ function translations() {
 		for(const key of plurals) {
 			for(const form of Object.keys(numbers)) {
 				const text = texts[key + "/" + form];
+				if(LATER.test(key) && lacks.includes(key + "/other")) { continue; }
 				// Where the English text is the same for one and for several, the form for one may be missing
 				assert(text || numbers[form].every(n => n < 2) && !(key + "/one" in english) || form === "other", name + " lacks " + key + "/" + form + ", for " + numbers[form].slice(0, 5));
 				assert(!text || text.includes("$1") || numbers[form].length === 1, name + ": " + key + "/" + form + " needs $1, it is for " + numbers[form].slice(0, 5));

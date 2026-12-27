@@ -208,6 +208,42 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-folder .tc-muted { grid-row: 2; font-size: calc(var(--size) * 0.867); }
 .td-backstage-tiddler-window .td-folder button { grid-column: 2; grid-row: 1 / 3; }
 
+/* Sync */
+.td-backstage-tiddler-window .td-wiki-where .td-sync-state { flex: none; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.td-backstage-tiddler-window .td-wiki-where .td-sync-state::before { content: "· "; }
+.td-backstage-tiddler-window .td-wiki-where .td-sync-failed, .td-backstage-tiddler-window p.td-sync-failed { color: var(--danger); }
+.td-backstage-tiddler-window .td-wiki-where button.td-sync-decide { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.td-backstage-tiddler-window .tc-drop-down.td-sync p { margin: 0 0 8px; padding: 0 8px; }
+.td-backstage-tiddler-window .tc-drop-down.td-sync .td-plugins-note p { padding: 0; }
+.td-backstage-tiddler-window .tc-drop-down.td-sync button.td-button { display: inline-flex; width: auto; min-height: 32px; margin: 0; margin-inline-end: 8px; padding: 0 12px; border: 1px solid var(--button-line); border-radius: 8px; background: var(--raised); font-size: calc(var(--size) * 0.9); }
+.td-backstage-tiddler-window .tc-drop-down.td-sync button.td-button:hover { background: var(--hover); }
+.td-backstage-tiddler-window .tc-drop-down.td-sync .td-plugins-note { margin: 8px 0 0; }
+.td-backstage-tiddler-window .tc-drop-down.td-sync .td-plugins-note button.td-button { margin-top: 6px; }
+.td-backstage-tiddler-window .td-sync-choices { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; align-items: center; max-width: 620px; margin: 0 0 18px; }
+.td-backstage-tiddler-window .td-sync-choice { display: contents; }
+.td-backstage-tiddler-window .td-sync-choice button { justify-content: center; }
+.td-backstage-tiddler-window :is(.td-sync-join, .td-sync-pairing) { max-width: 620px; box-sizing: border-box; margin: 0 0 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.td-backstage-tiddler-window .td-sync-join { display: flex; flex-wrap: wrap; gap: 10px; }
+.td-backstage-tiddler-window .td-sync-join > :is(input, div) { flex: 1 1 260px; }
+.td-backstage-tiddler-window .td-sync-join input { width: 100%; }
+.td-backstage-tiddler-window .td-sync-join .td-sync-field { flex: 1 1 100%; margin: 0; }
+.td-backstage-tiddler-window .td-sync-pairing p:first-child { margin-top: 0; }
+.td-backstage-tiddler-window .td-sync-pairing p:last-child { margin-bottom: 0; }
+.td-backstage-tiddler-window .td-sync-code { width: 250px; max-width: 100%; margin: 0 0 14px; padding: 6px; border-radius: 10px; background: #fff; }
+.td-backstage-tiddler-window .td-sync-code img { display: block; width: 100%; }
+.td-backstage-tiddler-window .td-sync-digits { margin: 4px 0 16px; font-size: calc(var(--size) * 2.8); font-weight: 600; line-height: 1.2; letter-spacing: .16em; font-variant-numeric: tabular-nums; }
+.td-backstage-tiddler-window .td-sync-field { max-width: 620px; }
+.td-backstage-tiddler-window .td-sync-field label { display: block; }
+.td-backstage-tiddler-window .td-sync-field input { display: block; width: 100%; max-width: 360px; box-sizing: border-box; margin: 4px 0; }
+@media (max-width: 600px) {
+	.td-backstage-tiddler-window .td-sync-choices { grid-template-columns: 1fr; gap: 6px; }
+	.td-backstage-tiddler-window .td-sync-choice > span { margin-bottom: 10px; }
+	/* In the list, on a line of its own */
+	.td-backstage-tiddler-window .td-wikilist .td-wiki-where:has(.td-sync-state, .td-sync-decide) { display: grid; grid-template-columns: fit-content(100%) auto auto minmax(0, 1fr); gap: 3px 6px; }
+	.td-backstage-tiddler-window .td-wiki-where :is(.td-sync-state, button.td-sync-decide) { grid-column: 1 / -1; justify-self: start; max-width: 100%; }
+	.td-backstage-tiddler-window .td-wiki-where .td-sync-state::before { content: none; }
+}
+
 /* No wikis yet */
 .td-backstage-tiddler-window .td-wikilist:not(:has(.td-wikilist-item)) { padding: 52px max(24px, 14%); text-align: center; text-wrap: balance; color: var(--muted); }
 .td-backstage-tiddler-window .td-wikilist.td-searching:not(:has(.td-wikilist-item)) { padding: 18px 24px; font-size: calc(var(--size) * 0.933); }
