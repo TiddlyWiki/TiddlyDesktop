@@ -21,6 +21,10 @@ App/Wiki/ShowFiles: Darf «$1» Dateien aus diesem Ordner zeigen?
 App/Wiki/NotReachable: «$1» ist für andere Computer nicht erreichbar
 App/Changed/Outside: «$1» wurde ausserhalb dieses Fensters geändert.
 App/Changed/Also: «$1» wurde auch ausserhalb dieses Fensters geändert.
+App/Close/Question: «$1» hat ungespeicherte Änderungen.
+App/Close/Hint: Wenn du es jetzt schliesst, gehen sie verloren.
+App/Close/Anyway: Ohne Speichern schliessen
+
 App/Unsaved/Closed: «$1» wurde geschlossen, bevor alles gespeichert war.
 App/Crashed/Twice: «$1» ist zweimal abgestürzt.
 App/Crashed/Close: Schliessen
@@ -29,9 +33,6 @@ App/Make/Pictures/one: $1 Bild oder andere Datei liegt jetzt im Ordner «files»
 App/Make/Pictures/other: $1 Bilder und andere Dateien liegen jetzt im Ordner «files» des neuen Wikis.
 App/Make/Files/one: Der Ordner «files» mit $1 Datei liegt jetzt neben dem neuen Wiki, das seine Bilder von dort zeigt.
 App/Make/Files/other: Der Ordner «files» mit $1 Dateien liegt jetzt neben dem neuen Wiki, das seine Bilder von dort zeigt.
-App/Phone/Unsaved: «$1» hat ungespeicherte Änderungen.
-App/Phone/UnsavedHint: Wenn du es jetzt schliesst, gehen sie verloren.
-App/Phone/CloseAnyway: Ohne Speichern schliessen
 App/Phone/NotReachable: «$1» ist für andere Geräte nicht erreichbar
 App/Phone/NotSaved: «$1» konnte nicht gespeichert werden.
 App/Phone/NoteLarge: Dieses Bild ist zu gross für eine Notiz.

@@ -331,6 +331,11 @@ App/Changed/GoOn: Continuer
 App/Changed/More/one: … et $1 autre
 App/Changed/More/other: … et $1 autres
 
+App/Close/Question: « $1 » a des modifications non enregistrées.
+App/Close/Hint: Si vous le fermez maintenant, elles seront perdues.
+App/Close/Keep: Laisser ouvert
+App/Close/Anyway: Fermer sans enregistrer
+
 App/Unsaved/Closed: « $1 » a été fermé avant que tout soit enregistré.
 App/Unsaved/Kept: Ces modifications ont été conservées :
 App/Unsaved/KeptFrom: Ces modifications du $1 ont été conservées :
@@ -386,10 +391,6 @@ App/Phone/NoPath: Ce fichier n’est pas stocké sur l’appareil lui-même et n
 App/Phone/Missing: Il a été déplacé, renommé ou supprimé, ou sa carte mémoire n’est pas dans l’appareil.
 App/Phone/Closed: Ce wiki n’est plus ouvert.
 App/Phone/FolderName: Nom du nouveau dossier
-App/Phone/Unsaved: « $1 » a des modifications non enregistrées.
-App/Phone/UnsavedHint: Si vous le fermez maintenant, elles seront perdues.
-App/Phone/KeepOpen: Laisser ouvert
-App/Phone/CloseAnyway: Fermer sans enregistrer
 App/Phone/NotReachable: « $1 » n’est pas accessible depuis d’autres appareils
 App/Phone/OpenLink: Ouvrir ce lien avec une autre application ?
 App/Phone/NoApp: Aucune application de cet appareil ne peut ouvrir cela.

@@ -36,7 +36,7 @@ function translations() {
 	}
 	// The Android app hands some keys on before it looks for their text
 	const kotlin = path.join(root, "android", "app", "src", "main", "java", "com", "tiddlywiki", "tiddlydesktop"), phone = fs.readdirSync(kotlin).map(f => path.join(kotlin, f)).concat(["node/main.js", "scripts/prepare.js"].map(f => path.join(root, "android", f))).map(f => fs.readFileSync(f, "utf8")).join("\n");
-	for(const m of phone.matchAll(/\bsay\("([A-Z][\w/]*)"|"(?:App\/)?((?:Phone|Wiki|Changed|Unsaved|Bar|Page|Choose)\/\w+)"/g)) { asked.set("App/" + (m[1] || m[2]), "the Android app"); }
+	for(const m of phone.matchAll(/\bsay\("([A-Z][\w/]*)"|"(?:App\/)?((?:Phone|Wiki|Changed|Unsaved|Close|Bar|Page|Choose)\/\w+)"/g)) { asked.set("App/" + (m[1] || m[2]), "the Android app"); }
 	assert.equal(keys.filter(key => key.startsWith("App/Phone/") && !asked.has(key)).join("\n"), "", "texts for Android that it does not use");
 	assert(asked.size > 200, "found only " + asked.size + " texts in the code");
 	const known = key => key in english || key + "/other" in english, missing = [...asked].filter(([key]) => !known(key) && !(key.startsWith("App/") && known(key.slice(4))));

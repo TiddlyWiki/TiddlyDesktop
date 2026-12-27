@@ -329,6 +329,11 @@ App/Changed/LoadAgain: Genindlæs
 App/Changed/GoOn: Fortsæt
 App/Changed/More/other: … og $1 til
 
+App/Close/Question: »$1« har ændringer, der ikke er gemt.
+App/Close/Hint: Hvis du lukker den nu, går de tabt.
+App/Close/Keep: Hold den åben
+App/Close/Anyway: Luk uden at gemme
+
 App/Unsaved/Closed: »$1« blev lukket, før alt var gemt.
 App/Unsaved/Kept: Disse ændringer er bevaret:
 App/Unsaved/KeptFrom: Disse ændringer fra $1 er bevaret:
@@ -384,10 +389,6 @@ App/Phone/NoPath: Denne fil ligger ikke på selve enheden, så den kan ikke åbn
 App/Phone/Missing: Den er blevet flyttet, omdøbt eller slettet, eller også sidder dens hukommelseskort ikke i enheden.
 App/Phone/Closed: Denne wiki er ikke længere åben.
 App/Phone/FolderName: Navn på den nye mappe
-App/Phone/Unsaved: »$1« har ændringer, der ikke er gemt.
-App/Phone/UnsavedHint: Hvis du lukker den nu, går de tabt.
-App/Phone/KeepOpen: Hold den åben
-App/Phone/CloseAnyway: Luk uden at gemme
 App/Phone/NotReachable: »$1« kan ikke nås fra andre enheder
 App/Phone/OpenLink: Skal dette link åbnes med en anden app?
 App/Phone/NoApp: Ingen app på denne enhed kan åbne dette.

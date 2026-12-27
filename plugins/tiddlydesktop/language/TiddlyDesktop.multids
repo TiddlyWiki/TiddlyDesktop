@@ -337,6 +337,11 @@ App/Changed/LoadAgain: Load it again
 App/Changed/GoOn: Go on
 App/Changed/More/other: … and $1 more
 
+App/Close/Question: “$1” has unsaved changes.
+App/Close/Hint: If you close it now, they are lost.
+App/Close/Keep: Keep it open
+App/Close/Anyway: Close without saving
+
 App/Unsaved/Closed: “$1” was closed before everything was saved.
 App/Unsaved/Kept: These changes have been kept:
 App/Unsaved/KeptFrom: These changes from $1 have been kept:
@@ -393,10 +398,6 @@ App/Phone/NoPath: This file is not stored on the device itself, so it cannot be 
 App/Phone/Missing: It has been moved, renamed or deleted, or its card is not in the device.
 App/Phone/Closed: This wiki is not open any more.
 App/Phone/FolderName: Name of the new folder
-App/Phone/Unsaved: “$1” has unsaved changes.
-App/Phone/UnsavedHint: If you close it now, they are lost.
-App/Phone/KeepOpen: Keep it open
-App/Phone/CloseAnyway: Close without saving
 App/Phone/NotReachable: “$1” is not reachable for other devices
 App/Phone/OpenLink: Open this link with another app?
 App/Phone/NoApp: No app on this device can open this.

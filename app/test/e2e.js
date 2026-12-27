@@ -603,6 +603,17 @@ async function languages() {
 	const saved = fs.readdirSync(TIDDLERS).map(f => /^title: (.*)$/m.exec(fs.readFileSync(path.join(TIDDLERS, f), "utf8"))).filter(Boolean).map(m => m[1]), size = fs.readdirSync(TIDDLERS).reduce((n, f) => n + fs.statSync(path.join(TIDDLERS, f)).size, 0);
 	ok("nothing but the choice and what the user has added is in the user's folder", !saved.some(t => /texts$|^\$:\/languages\/(?!tlh)|language\/TiddlyDesktop/.test(t)) && size < 20000, saved.join() + " " + size);
 	ok("no question and no error came up", asked.length === 0, JSON.stringify(asked));
+	// The one question that the system itself shows
+	const file = path.join(WORK, "Frage.html");
+	fs.copyFileSync(EMPTY, file);
+	const r = await open(file), closing = [];
+	await add(r, "Neu", "x");
+	await until(() => js(r, "$tw.saverHandler.isDirty()"));
+	dialog.showMessageBoxSync = (w, o) => { closing.push([o.message, o.detail, ...o.buttons].join("|")); return closing.length - 1; };
+	r.win.close();
+	const question = "|Wenn du es jetzt schließt, gehen sie verloren.|Offen lassen|Ohne Speichern schließen";
+	ok("the question about unsaved changes speaks German, too", await until(() => closing.length === 1, 5000) && /^„.+“ hat ungespeicherte Änderungen\.\|/.test(closing[0]) && closing[0].endsWith(question) && !r.win.isDestroyed(), closing[0]);
+	await close(r);
 }
 
 async function lifecycle() {

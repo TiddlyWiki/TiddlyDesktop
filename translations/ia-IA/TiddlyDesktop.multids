@@ -329,6 +329,11 @@ App/Changed/LoadAgain: Recarga lo
 App/Changed/GoOn: Continua
 App/Changed/More/other: … e $1 plus
 
+App/Close/Question: “$1” ha cambios non salvate.
+App/Close/Hint: Si tu lo claude ora, illos essera perdite.
+App/Close/Keep: Lassa lo aperte
+App/Close/Anyway: Claude sin salvar
+
 App/Unsaved/Closed: “$1” esseva claudite ante que toto esseva salvate.
 App/Unsaved/Kept: Iste cambios ha essite conservate:
 App/Unsaved/KeptFrom: Iste cambios del $1 ha essite conservate:
@@ -384,10 +389,6 @@ App/Phone/NoPath: Iste file non es conservate in le apparato mesme, dunque illo 
 App/Phone/Missing: Illo ha essite displaciate, renominate o delite, o su carta non es in le apparato.
 App/Phone/Closed: Iste wiki non es plus aperte.
 App/Phone/FolderName: Nomine del nove dossier
-App/Phone/Unsaved: “$1” ha cambios non salvate.
-App/Phone/UnsavedHint: Si tu lo claude ora, illos essera perdite.
-App/Phone/KeepOpen: Lassa lo aperte
-App/Phone/CloseAnyway: Claude sin salvar
 App/Phone/NotReachable: “$1” non es accessibile pro altere apparatos
 App/Phone/OpenLink: Aperir iste ligamine con un altere application?
 App/Phone/NoApp: Nulle application in iste apparato pote aperir isto.

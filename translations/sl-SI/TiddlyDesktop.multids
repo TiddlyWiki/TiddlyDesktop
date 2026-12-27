@@ -340,6 +340,11 @@ App/Changed/More/two: … in še $1
 App/Changed/More/few: … in še $1
 App/Changed/More/other: … in še $1
 
+App/Close/Question: Wiki »$1« ima neshranjene spremembe.
+App/Close/Hint: Če ga zaprete zdaj, bodo izgubljene.
+App/Close/Keep: Pusti odprt
+App/Close/Anyway: Zapri brez shranjevanja
+
 App/Unsaved/Closed: Wiki »$1« se je zaprl, preden je bilo vse shranjeno.
 App/Unsaved/Kept: Te spremembe so se ohranile:
 App/Unsaved/KeptFrom: Te spremembe z dne $1 so se ohranile:
@@ -403,10 +408,6 @@ App/Phone/NoPath: Ta datoteka ni shranjena v sami napravi, zato je od tu ni mogo
 App/Phone/Missing: Datoteka je bila premaknjena, preimenovana ali izbrisana ali pa njene pomnilniške kartice ni v napravi.
 App/Phone/Closed: Ta wiki ni več odprt.
 App/Phone/FolderName: Ime nove mape
-App/Phone/Unsaved: Wiki »$1« ima neshranjene spremembe.
-App/Phone/UnsavedHint: Če ga zaprete zdaj, bodo izgubljene.
-App/Phone/KeepOpen: Pusti odprt
-App/Phone/CloseAnyway: Zapri brez shranjevanja
 App/Phone/NotReachable: Wiki »$1« ni dosegljiv za druge naprave
 App/Phone/OpenLink: Želite to povezavo odpreti z drugo aplikacijo?
 App/Phone/NoApp: Tega ne more odpreti nobena aplikacija v tej napravi.

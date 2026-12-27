@@ -328,6 +328,11 @@ App/Changed/LoadAgain: 다시 불러오기
 App/Changed/GoOn: 계속
 App/Changed/More/other: … 외 $1개
 
+App/Close/Question: “$1” 위키에 저장하지 않은 변경 사항이 있습니다.
+App/Close/Hint: 지금 닫으면 변경 사항이 사라집니다.
+App/Close/Keep: 열어 두기
+App/Close/Anyway: 저장하지 않고 닫기
+
 App/Unsaved/Closed: 모두 저장되기 전에 “$1” 위키가 닫혔습니다.
 App/Unsaved/Kept: 다음 변경 사항을 보관해 두었습니다:
 App/Unsaved/KeptFrom: $1의 다음 변경 사항을 보관해 두었습니다:
@@ -379,10 +384,6 @@ App/Phone/NoPath: 이 파일은 기기 자체에 저장되어 있지 않아 여�
 App/Phone/Missing: 이동했거나 이름이 바뀌었거나 삭제되었습니다. 또는 카드가 기기에 없습니다.
 App/Phone/Closed: 이 위키는 더 이상 열려 있지 않습니다.
 App/Phone/FolderName: 새 폴더 이름
-App/Phone/Unsaved: “$1” 위키에 저장하지 않은 변경 사항이 있습니다.
-App/Phone/UnsavedHint: 지금 닫으면 변경 사항이 사라집니다.
-App/Phone/KeepOpen: 열어 두기
-App/Phone/CloseAnyway: 저장하지 않고 닫기
 App/Phone/NotReachable: 다른 기기에서 “$1” 위키에 연결할 수 없습니다
 App/Phone/OpenLink: 이 링크를 다른 앱으로 열까요?
 App/Phone/NoApp: 이 기기에는 이 항목을 열 수 있는 앱이 없습니다.

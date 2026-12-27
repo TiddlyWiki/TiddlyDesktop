@@ -426,7 +426,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             if (role == "backstage") { result.cancel(); return true }
             if (discard) { discard = false; lost = true; result.confirm(); return true }
             val screen = screen ?: return false
-            screen.dialog(say("Phone/Unsaved", title()), say("Phone/UnsavedHint"), "Phone/CloseAnyway", "Phone/KeepOpen") {
+            screen.dialog(say("Close/Question", title()), say("Close/Hint"), "Close/Anyway", "Close/Keep") {
                 if (it) { lost = true; result.confirm() } else { leaving = false; wiki?.remove = false; result.cancel() }
             }
             return true

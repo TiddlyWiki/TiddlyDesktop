@@ -329,6 +329,11 @@ App/Changed/LoadAgain: Επαναφόρτωση
 App/Changed/GoOn: Συνέχεια
 App/Changed/More/other: … και $1 ακόμη
 
+App/Close/Question: Το «$1» έχει μη αποθηκευμένες αλλαγές.
+App/Close/Hint: Αν το κλείσεις τώρα, θα χαθούν.
+App/Close/Keep: Να μείνει ανοιχτό
+App/Close/Anyway: Κλείσιμο χωρίς αποθήκευση
+
 App/Unsaved/Closed: Το «$1» έκλεισε πριν αποθηκευτούν όλα.
 App/Unsaved/Kept: Αυτές οι αλλαγές διατηρήθηκαν:
 App/Unsaved/KeptFrom: Αυτές οι αλλαγές ($1) διατηρήθηκαν:
@@ -384,10 +389,6 @@ App/Phone/NoPath: Αυτό το αρχείο δεν είναι αποθηκευ�
 App/Phone/Missing: Μετακινήθηκε, μετονομάστηκε ή διαγράφηκε, ή η κάρτα του δεν είναι στη συσκευή.
 App/Phone/Closed: Αυτό το wiki δεν είναι πια ανοιχτό.
 App/Phone/FolderName: Όνομα του νέου φακέλου
-App/Phone/Unsaved: Το «$1» έχει μη αποθηκευμένες αλλαγές.
-App/Phone/UnsavedHint: Αν το κλείσεις τώρα, θα χαθούν.
-App/Phone/KeepOpen: Να μείνει ανοιχτό
-App/Phone/CloseAnyway: Κλείσιμο χωρίς αποθήκευση
 App/Phone/NotReachable: Το «$1» δεν είναι προσβάσιμο από άλλες συσκευές
 App/Phone/OpenLink: Να ανοίξει αυτός ο σύνδεσμος με άλλη εφαρμογή;
 App/Phone/NoApp: Καμία εφαρμογή σε αυτήν τη συσκευή δεν μπορεί να το ανοίξει.

@@ -329,6 +329,11 @@ App/Changed/LoadAgain: Torna a carregar
 App/Changed/GoOn: Continua
 App/Changed/More/other: … i $1 més
 
+App/Close/Question: «$1» té canvis sense desar.
+App/Close/Hint: Si el tanqueu ara, es perdran.
+App/Close/Keep: Deixa’l obert
+App/Close/Anyway: Tanca sense desar
+
 App/Unsaved/Closed: «$1» s’ha tancat abans que tot estigués desat.
 App/Unsaved/Kept: S’han conservat aquests canvis:
 App/Unsaved/KeptFrom: S’han conservat aquests canvis del $1:
@@ -384,10 +389,6 @@ App/Phone/NoPath: Aquest fitxer no és al dispositiu mateix, i per això no es p
 App/Phone/Missing: S’ha mogut, se n’ha canviat el nom o s’ha suprimit, o la seva targeta de memòria no és al dispositiu.
 App/Phone/Closed: Aquest wiki ja no està obert.
 App/Phone/FolderName: Nom de la carpeta nova
-App/Phone/Unsaved: «$1» té canvis sense desar.
-App/Phone/UnsavedHint: Si el tanqueu ara, es perdran.
-App/Phone/KeepOpen: Deixa’l obert
-App/Phone/CloseAnyway: Tanca sense desar
 App/Phone/NotReachable: No es pot accedir a «$1» des d’altres dispositius
 App/Phone/OpenLink: Voleu obrir aquest enllaç amb una altra aplicació?
 App/Phone/NoApp: Cap aplicació d’aquest dispositiu no pot obrir això.

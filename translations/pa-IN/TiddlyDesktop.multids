@@ -329,6 +329,11 @@ App/Changed/LoadAgain: ਮੁੜ-ਲੋਡ ਕਰੋ
 App/Changed/GoOn: ਜਾਰੀ ਰੱਖੋ
 App/Changed/More/other: … ਅਤੇ $1 ਹੋਰ
 
+App/Close/Question: “$1” ਵਿੱਚ ਨਾ ਸੰਭਾਲੀਆਂ ਤਬਦੀਲੀਆਂ ਹਨ।
+App/Close/Hint: ਜੇ ਤੁਸੀਂ ਉਸਨੂੰ ਹੁਣੇ ਬੰਦ ਕਰਦੇ ਹੋ, ਤਾਂ ਉਹ ਗੁਆਚ ਜਾਣਗੀਆਂ।
+App/Close/Keep: ਖੁੱਲ੍ਹੀ ਰੱਖੋ
+App/Close/Anyway: ਸੰਭਾਲੇ ਬਿਨਾਂ ਬੰਦ ਕਰੋ
+
 App/Unsaved/Closed: ਸਭ ਕੁਝ ਸੰਭਾਲੇ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ “$1” ਬੰਦ ਹੋ ਗਈ।
 App/Unsaved/Kept: ਇਹ ਤਬਦੀਲੀਆਂ ਸਾਂਭ ਕੇ ਰੱਖੀਆਂ ਗਈਆਂ ਹਨ:
 App/Unsaved/KeptFrom: $1 ਦੀਆਂ ਇਹ ਤਬਦੀਲੀਆਂ ਸਾਂਭ ਕੇ ਰੱਖੀਆਂ ਗਈਆਂ ਹਨ:
@@ -384,10 +389,6 @@ App/Phone/NoPath: ਇਹ ਫ਼ਾਈਲ ਇਸੇ ਡੀਵਾਈਸ ’ਤੇ 
 App/Phone/Missing: ਉਸਨੂੰ ਕਿਤੇ ਹੋਰ ਲਿਜਾਇਆ ਗਿਆ ਹੈ, ਉਸਦਾ ਨਾਮ ਬਦਲ ਦਿੱਤਾ ਗਿਆ ਹੈ, ਉਸਨੂੰ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ ਜਾਂ ਉਸਦਾ ਕਾਰਡ ਡੀਵਾਈਸ ਵਿੱਚ ਨਹੀਂ ਹੈ।
 App/Phone/Closed: ਇਹ ਵਿਕੀ ਹੁਣ ਖੁੱਲ੍ਹੀ ਨਹੀਂ ਹੈ।
 App/Phone/FolderName: ਨਵੇਂ ਫੋਲਡਰ ਦਾ ਨਾਮ
-App/Phone/Unsaved: “$1” ਵਿੱਚ ਨਾ ਸੰਭਾਲੀਆਂ ਤਬਦੀਲੀਆਂ ਹਨ।
-App/Phone/UnsavedHint: ਜੇ ਤੁਸੀਂ ਉਸਨੂੰ ਹੁਣੇ ਬੰਦ ਕਰਦੇ ਹੋ, ਤਾਂ ਉਹ ਗੁਆਚ ਜਾਣਗੀਆਂ।
-App/Phone/KeepOpen: ਖੁੱਲ੍ਹੀ ਰੱਖੋ
-App/Phone/CloseAnyway: ਸੰਭਾਲੇ ਬਿਨਾਂ ਬੰਦ ਕਰੋ
 App/Phone/NotReachable: ਹੋਰ ਡੀਵਾਈਸ “$1” ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕਦੇ
 App/Phone/OpenLink: ਕੀ ਇਹ ਲਿੰਕ ਕਿਸੇ ਹੋਰ ਐਪ ਨਾਲ ਖੋਲ੍ਹਣਾ ਹੈ?
 App/Phone/NoApp: ਇਸ ਡੀਵਾਈਸ ਦੀ ਕੋਈ ਵੀ ਐਪ ਇਸਨੂੰ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦੀ।

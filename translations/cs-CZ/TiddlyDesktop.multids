@@ -335,6 +335,11 @@ App/Changed/More/one: … a $1 další
 App/Changed/More/few: … a $1 další
 App/Changed/More/other: … a $1 dalších
 
+App/Close/Question: Wiki „$1“ má neuložené změny.
+App/Close/Hint: Pokud ji teď zavřete, přijdete o ně.
+App/Close/Keep: Nechat otevřenou
+App/Close/Anyway: Zavřít bez uložení
+
 App/Unsaved/Closed: Wiki „$1“ se zavřela dřív, než se všechno uložilo.
 App/Unsaved/Kept: Tyto změny zůstaly zachované:
 App/Unsaved/KeptFrom: Tyto změny ze dne $1 zůstaly zachované:
@@ -394,10 +399,6 @@ App/Phone/NoPath: Tento soubor není uložený přímo v zařízení, proto ho o
 App/Phone/Missing: Wiki byla přesunuta, přejmenována nebo smazána, nebo v zařízení není její paměťová karta.
 App/Phone/Closed: Tato wiki už není otevřená.
 App/Phone/FolderName: Název nové složky
-App/Phone/Unsaved: Wiki „$1“ má neuložené změny.
-App/Phone/UnsavedHint: Pokud ji teď zavřete, přijdete o ně.
-App/Phone/KeepOpen: Nechat otevřenou
-App/Phone/CloseAnyway: Zavřít bez uložení
 App/Phone/NotReachable: Wiki „$1“ není dostupná pro jiná zařízení
 App/Phone/OpenLink: Otevřít tento odkaz v jiné aplikaci?
 App/Phone/NoApp: Žádná aplikace v tomto zařízení to neumí otevřít.

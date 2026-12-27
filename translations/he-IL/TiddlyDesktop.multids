@@ -336,6 +336,11 @@ App/Changed/More/one: … ועוד אחד
 App/Changed/More/two: … ועוד שניים
 App/Changed/More/other: … ועוד $1
 
+App/Close/Question: בוויקי ״$1״ יש שינויים שלא נשמרו.
+App/Close/Hint: אם הוא ייסגר עכשיו, הם יאבדו.
+App/Close/Keep: להשאיר פתוח
+App/Close/Anyway: סגירה בלי לשמור
+
 App/Unsaved/Closed: הוויקי ״$1״ נסגר לפני שהכול נשמר.
 App/Unsaved/Kept: השינויים האלה נשמרו בצד:
 App/Unsaved/KeptFrom: השינויים האלה מ־$1 נשמרו בצד:
@@ -395,10 +400,6 @@ App/Phone/NoPath: הקובץ הזה לא שמור במכשיר עצמו, ולכ�
 App/Phone/Missing: הוא הועבר למקום אחר, קיבל שם אחר או נמחק, או שכרטיס הזיכרון שלו לא נמצא במכשיר.
 App/Phone/Closed: הוויקי הזה כבר לא פתוח.
 App/Phone/FolderName: שם התיקייה החדשה
-App/Phone/Unsaved: בוויקי ״$1״ יש שינויים שלא נשמרו.
-App/Phone/UnsavedHint: אם הוא ייסגר עכשיו, הם יאבדו.
-App/Phone/KeepOpen: להשאיר פתוח
-App/Phone/CloseAnyway: סגירה בלי לשמור
 App/Phone/NotReachable: מכשירים אחרים לא יכולים להגיע לוויקי ״$1״
 App/Phone/OpenLink: לפתוח את הקישור הזה באפליקציה אחרת?
 App/Phone/NoApp: אין במכשיר הזה אפליקציה שיכולה לפתוח את זה.

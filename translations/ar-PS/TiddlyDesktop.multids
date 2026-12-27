@@ -348,6 +348,11 @@ App/Changed/More/few: … و$1 أخرى
 App/Changed/More/many: … و$1 أخرى
 App/Changed/More/other: … و$1 أخرى
 
+App/Close/Question: في الويكي «$1» تغييرات غير محفوظة.
+App/Close/Hint: إذا أغلقته الآن، فستفقدها.
+App/Close/Keep: إبقاؤه مفتوحًا
+App/Close/Anyway: إغلاق بدون حفظ
+
 App/Unsaved/Closed: أُغلق الويكي «$1» قبل حفظ كل شيء.
 App/Unsaved/Kept: تم الاحتفاظ بهذه التغييرات:
 App/Unsaved/KeptFrom: تم الاحتفاظ بهذه التغييرات التي تعود إلى $1:
@@ -419,10 +424,6 @@ App/Phone/NoPath: هذا الملف غير مخزّن على الجهاز نفس
 App/Phone/Missing: نُقل أو أُعيدت تسميته أو حُذف، أو أن بطاقة الذاكرة التي كان عليها ليست في الجهاز.
 App/Phone/Closed: لم يعد هذا الويكي مفتوحًا.
 App/Phone/FolderName: اسم المجلد الجديد
-App/Phone/Unsaved: في الويكي «$1» تغييرات غير محفوظة.
-App/Phone/UnsavedHint: إذا أغلقته الآن، فستفقدها.
-App/Phone/KeepOpen: إبقاؤه مفتوحًا
-App/Phone/CloseAnyway: إغلاق بدون حفظ
 App/Phone/NotReachable: لا يمكن للأجهزة الأخرى الوصول إلى الويكي «$1»
 App/Phone/OpenLink: هل تريد فتح هذا الرابط بتطبيق آخر؟
 App/Phone/NoApp: لا يوجد على هذا الجهاز تطبيق يمكنه فتح هذا.

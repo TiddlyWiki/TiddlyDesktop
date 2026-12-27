@@ -329,6 +329,11 @@ App/Changed/LoadAgain: Recargar
 App/Changed/GoOn: Continuar
 App/Changed/More/other: … y $1 más
 
+App/Close/Question: «$1» tiene cambios sin guardar.
+App/Close/Hint: Si lo cierras ahora, se perderán.
+App/Close/Keep: Dejarlo abierto
+App/Close/Anyway: Cerrar sin guardar
+
 App/Unsaved/Closed: «$1» se cerró antes de que se guardara todo.
 App/Unsaved/Kept: Se han conservado estos cambios:
 App/Unsaved/KeptFrom: Se han conservado estos cambios del $1:
@@ -384,10 +389,6 @@ App/Phone/NoPath: Este archivo no está guardado en el propio dispositivo, así 
 App/Phone/Missing: Se ha movido, renombrado o borrado, o su tarjeta no está en el dispositivo.
 App/Phone/Closed: Este wiki ya no está abierto.
 App/Phone/FolderName: Nombre de la nueva carpeta
-App/Phone/Unsaved: «$1» tiene cambios sin guardar.
-App/Phone/UnsavedHint: Si lo cierras ahora, se perderán.
-App/Phone/KeepOpen: Dejarlo abierto
-App/Phone/CloseAnyway: Cerrar sin guardar
 App/Phone/NotReachable: Otros dispositivos no pueden acceder a «$1»
 App/Phone/OpenLink: ¿Abrir este enlace con otra aplicación?
 App/Phone/NoApp: Ninguna aplicación de este dispositivo puede abrir esto.

@@ -331,6 +331,11 @@ App/Changed/GoOn: Weitermachen
 App/Changed/More/one: … und $1 weiterer
 App/Changed/More/other: … und $1 weitere
 
+App/Close/Question: „$1“ hat ungespeicherte Änderungen.
+App/Close/Hint: Wenn du es jetzt schließt, gehen sie verloren.
+App/Close/Keep: Offen lassen
+App/Close/Anyway: Ohne Speichern schließen
+
 App/Unsaved/Closed: „$1“ wurde geschlossen, bevor alles gespeichert war.
 App/Unsaved/Kept: Diese Änderungen wurden aufgehoben:
 App/Unsaved/KeptFrom: Diese Änderungen vom $1 wurden aufgehoben:
@@ -387,10 +392,6 @@ App/Phone/NoPath: Diese Datei liegt nicht auf dem Gerät selbst und kann deshalb
 App/Phone/Missing: Die Datei wurde verschoben, umbenannt oder gelöscht, oder ihre Speicherkarte ist nicht im Gerät.
 App/Phone/Closed: Dieses Wiki ist nicht mehr offen.
 App/Phone/FolderName: Name des neuen Ordners
-App/Phone/Unsaved: „$1“ hat ungespeicherte Änderungen.
-App/Phone/UnsavedHint: Wenn du es jetzt schließt, gehen sie verloren.
-App/Phone/KeepOpen: Offen lassen
-App/Phone/CloseAnyway: Ohne Speichern schließen
 App/Phone/NotReachable: „$1“ ist für andere Geräte nicht erreichbar
 App/Phone/OpenLink: Diesen Link mit einer anderen App öffnen?
 App/Phone/NoApp: Keine App auf diesem Gerät kann das öffnen.

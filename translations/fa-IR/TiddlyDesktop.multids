@@ -329,6 +329,11 @@ App/Changed/LoadAgain: بارگذاری دوباره
 App/Changed/GoOn: ادامه دادن
 App/Changed/More/other: … و $1 مورد دیگر
 
+App/Close/Question: ویکی «$1» تغییرات ذخیره‌نشده دارد.
+App/Close/Hint: اگر اکنون آن را ببندید، از دست می‌روند.
+App/Close/Keep: باز بماند
+App/Close/Anyway: بستن بدون ذخیره
+
 App/Unsaved/Closed: ویکی «$1» پیش از ذخیره شدن همه‌چیز بسته شد.
 App/Unsaved/Kept: این تغییرات نگه داشته شده‌اند:
 App/Unsaved/KeptFrom: این تغییرات مربوط به $1 نگه داشته شده‌اند:
@@ -384,10 +389,6 @@ App/Phone/NoPath: این فایل روی خود دستگاه نیست، برای
 App/Phone/Missing: جابه‌جا شده، نامش تغییر کرده یا پاک شده است، یا کارت حافظه‌ی آن در دستگاه نیست.
 App/Phone/Closed: این ویکی دیگر باز نیست.
 App/Phone/FolderName: نام پوشه‌ی جدید
-App/Phone/Unsaved: ویکی «$1» تغییرات ذخیره‌نشده دارد.
-App/Phone/UnsavedHint: اگر اکنون آن را ببندید، از دست می‌روند.
-App/Phone/KeepOpen: باز بماند
-App/Phone/CloseAnyway: بستن بدون ذخیره
 App/Phone/NotReachable: ویکی «$1» برای دستگاه‌های دیگر در دسترس نیست
 App/Phone/OpenLink: این پیوند با برنامه‌ی دیگری باز شود؟
 App/Phone/NoApp: هیچ برنامه‌ای در این دستگاه نمی‌تواند این را باز کند.

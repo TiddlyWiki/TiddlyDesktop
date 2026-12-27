@@ -329,6 +329,11 @@ App/Changed/LoadAgain: Ladda om
 App/Changed/GoOn: Fortsätt
 App/Changed/More/other: … och $1 till
 
+App/Close/Question: ”$1” har osparade ändringar.
+App/Close/Hint: Om du stänger den nu går de förlorade.
+App/Close/Keep: Låt den vara öppen
+App/Close/Anyway: Stäng utan att spara
+
 App/Unsaved/Closed: ”$1” stängdes innan allt hade sparats.
 App/Unsaved/Kept: Dessa ändringar finns kvar:
 App/Unsaved/KeptFrom: Dessa ändringar från $1 finns kvar:
@@ -384,10 +389,6 @@ App/Phone/NoPath: Denna fil finns inte på själva enheten, så den kan inte öp
 App/Phone/Missing: Den har flyttats, bytt namn eller tagits bort, eller så sitter minneskortet som den ligger på inte i enheten.
 App/Phone/Closed: Denna wiki är inte öppen längre.
 App/Phone/FolderName: Namn på den nya mappen
-App/Phone/Unsaved: ”$1” har osparade ändringar.
-App/Phone/UnsavedHint: Om du stänger den nu går de förlorade.
-App/Phone/KeepOpen: Låt den vara öppen
-App/Phone/CloseAnyway: Stäng utan att spara
 App/Phone/NotReachable: ”$1” kan inte nås från andra enheter
 App/Phone/OpenLink: Öppna denna länk med en annan app?
 App/Phone/NoApp: Ingen app på denna enhet kan öppna detta.

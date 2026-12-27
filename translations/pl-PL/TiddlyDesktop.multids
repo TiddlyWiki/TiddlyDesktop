@@ -339,6 +339,11 @@ App/Changed/More/few: … i jeszcze $1
 App/Changed/More/many: … i jeszcze $1
 App/Changed/More/other: … i jeszcze $1
 
+App/Close/Question: Wiki „$1” ma niezapisane zmiany.
+App/Close/Hint: Jeśli teraz ją zamkniesz, przepadną.
+App/Close/Keep: Zostaw otwartą
+App/Close/Anyway: Zamknij bez zapisywania
+
 App/Unsaved/Closed: Wiki „$1” została zamknięta, zanim wszystko zostało zapisane.
 App/Unsaved/Kept: Te zmiany zostały zachowane:
 App/Unsaved/KeptFrom: Te zmiany z $1 zostały zachowane:
@@ -402,10 +407,6 @@ App/Phone/NoPath: Ten plik nie jest zapisany na samym urządzeniu, więc nie mo�
 App/Phone/Missing: Wiki została przeniesiona lub usunięta, ma nową nazwę albo karta pamięci nie jest włożona do urządzenia.
 App/Phone/Closed: Ta wiki nie jest już otwarta.
 App/Phone/FolderName: Nazwa nowego folderu
-App/Phone/Unsaved: Wiki „$1” ma niezapisane zmiany.
-App/Phone/UnsavedHint: Jeśli teraz ją zamkniesz, przepadną.
-App/Phone/KeepOpen: Zostaw otwartą
-App/Phone/CloseAnyway: Zamknij bez zapisywania
 App/Phone/NotReachable: Wiki „$1” nie jest dostępna dla innych urządzeń
 App/Phone/OpenLink: Otworzyć ten link w innej aplikacji?
 App/Phone/NoApp: Żadna aplikacja na tym urządzeniu nie może tego otworzyć.

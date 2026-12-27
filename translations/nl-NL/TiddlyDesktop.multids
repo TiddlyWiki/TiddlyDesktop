@@ -329,6 +329,11 @@ App/Changed/LoadAgain: Opnieuw laden
 App/Changed/GoOn: Doorgaan
 App/Changed/More/other: … en nog $1
 
+App/Close/Question: “$1” heeft niet-opgeslagen wijzigingen.
+App/Close/Hint: Als je de wiki nu sluit, gaan ze verloren.
+App/Close/Keep: Open laten
+App/Close/Anyway: Sluiten zonder opslaan
+
 App/Unsaved/Closed: “$1” werd gesloten voordat alles was opgeslagen.
 App/Unsaved/Kept: Deze wijzigingen zijn bewaard:
 App/Unsaved/KeptFrom: Deze wijzigingen van $1 zijn bewaard:
@@ -384,10 +389,6 @@ App/Phone/NoPath: Dit bestand staat niet op het apparaat zelf en kan daarom niet
 App/Phone/Missing: De wiki is verplaatst, hernoemd of verwijderd, of de geheugenkaart waarop hij staat zit niet in het apparaat.
 App/Phone/Closed: Deze wiki is niet meer open.
 App/Phone/FolderName: Naam van de nieuwe map
-App/Phone/Unsaved: “$1” heeft niet-opgeslagen wijzigingen.
-App/Phone/UnsavedHint: Als je de wiki nu sluit, gaan ze verloren.
-App/Phone/KeepOpen: Open laten
-App/Phone/CloseAnyway: Sluiten zonder opslaan
 App/Phone/NotReachable: “$1” is niet bereikbaar voor andere apparaten
 App/Phone/OpenLink: Deze link openen met een andere app?
 App/Phone/NoApp: Geen enkele app op dit apparaat kan dit openen.

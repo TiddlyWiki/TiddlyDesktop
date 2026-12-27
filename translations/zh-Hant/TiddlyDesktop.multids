@@ -328,6 +328,11 @@ App/Changed/LoadAgain: 重新載入
 App/Changed/GoOn: 繼續
 App/Changed/More/other: … 以及另外 $1 個
 
+App/Close/Question: 「$1」有未儲存的變更。
+App/Close/Hint: 如果現在關閉，這些變更將會遺失。
+App/Close/Keep: 保持開啟
+App/Close/Anyway: 不儲存，直接關閉
+
 App/Unsaved/Closed: 「$1」在全部儲存之前就關閉了。
 App/Unsaved/Kept: 已保留下列變更：
 App/Unsaved/KeptFrom: 已保留 $1 的下列變更：
@@ -379,10 +384,6 @@ App/Phone/NoPath: 此檔案並非存放在裝置本身，因此無法從這裡�
 App/Phone/Missing: 它已被移動、重新命名或刪除，或是所在的記憶卡不在裝置中。
 App/Phone/Closed: 此維基已關閉。
 App/Phone/FolderName: 新資料夾的名稱
-App/Phone/Unsaved: 「$1」有未儲存的變更。
-App/Phone/UnsavedHint: 如果現在關閉，這些變更將會遺失。
-App/Phone/KeepOpen: 保持開啟
-App/Phone/CloseAnyway: 不儲存，直接關閉
 App/Phone/NotReachable: 其他裝置無法連線到「$1」
 App/Phone/OpenLink: 要用其他應用程式開啟此連結嗎？
 App/Phone/NoApp: 此裝置上沒有可以開啟它的應用程式。

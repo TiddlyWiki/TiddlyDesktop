@@ -340,6 +340,11 @@ App/Changed/More/few: … и ещё $1
 App/Changed/More/many: … и ещё $1
 App/Changed/More/other: … и ещё $1
 
+App/Close/Question: В вики «$1» есть несохранённые изменения.
+App/Close/Hint: Если закрыть её сейчас, они пропадут.
+App/Close/Keep: Не закрывать
+App/Close/Anyway: Закрыть без сохранения
+
 App/Unsaved/Closed: Вики «$1» закрылась до того, как всё было сохранено.
 App/Unsaved/Kept: Эти изменения не потеряны:
 App/Unsaved/KeptFrom: Эти изменения от $1 не потеряны:
@@ -403,10 +408,6 @@ App/Phone/NoPath: Этот файл хранится не на самом уст
 App/Phone/Missing: Файл перемещён, переименован или удалён, либо его карты памяти нет в устройстве.
 App/Phone/Closed: Эта вики уже закрыта.
 App/Phone/FolderName: Имя новой папки
-App/Phone/Unsaved: В вики «$1» есть несохранённые изменения.
-App/Phone/UnsavedHint: Если закрыть её сейчас, они пропадут.
-App/Phone/KeepOpen: Не закрывать
-App/Phone/CloseAnyway: Закрыть без сохранения
 App/Phone/NotReachable: Вики «$1» недоступна для других устройств
 App/Phone/OpenLink: Открыть эту ссылку в другом приложении?
 App/Phone/NoApp: На этом устройстве нет приложения, которое может это открыть.

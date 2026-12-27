@@ -160,7 +160,7 @@ function serve(ses, record) {
 		try {
 			return await record.server.handle(request);
 		} catch(e) {
-			return new Response("<!doctype html><meta charset=utf-8><title>Could not start</title><style>:root{color-scheme:light dark}body{font:15px system-ui;margin:3em}</style><h1>This folder wiki could not start</h1><pre>" +
+			return new Response("<!doctype html><html dir=" + texts.now.direction + "><meta charset=utf-8><title>" + record.title.replace(/[&<]/g, " ") + "</title><style>:root{color-scheme:light dark}body{font:15px system-ui;margin:3em}</style><h1>" + say("Wiki/NotOpened") + "</h1><pre dir=ltr>" +
 				String(e.message).replace(/[&<]/g, c => c === "&" ? "&amp;" : "&lt;") + "</pre>", {status: 500, headers: {"content-type": "text/html; charset=utf-8"}});
 		}
 	});
@@ -221,8 +221,8 @@ function guard(contents, record) {
 			return;
 		}
 		record.closing = record.flushed = false;
-		const choice = dialog.showMessageBoxSync(BrowserWindow.fromWebContents(contents), {type: "warning", message: "“" + record.title + "” has unsaved changes.",
-			detail: "If you close it now, they are lost.", buttons: ["Keep it open", "Close without saving"], defaultId: 0, cancelId: 0});
+		const choice = dialog.showMessageBoxSync(BrowserWindow.fromWebContents(contents), {type: "warning", message: say("Close/Question", record.title),
+			detail: say("Close/Hint"), buttons: [say("Close/Keep"), say("Close/Anyway")], defaultId: 0, cancelId: 0});
 		if(choice === 1) {
 			record.lost = contents === record.win.webContents;
 			return event.preventDefault();

@@ -332,6 +332,11 @@ App/Changed/GoOn: Продолжи
 App/Changed/More/one: … и уште $1
 App/Changed/More/other: … и уште $1
 
+App/Close/Question: Викито „$1“ има незачувани промени.
+App/Close/Hint: Ако го затворите сега, тие ќе се изгубат.
+App/Close/Keep: Остави го отворено
+App/Close/Anyway: Затвори без зачувување
+
 App/Unsaved/Closed: Викито „$1“ се затвори пред сѐ да биде зачувано.
 App/Unsaved/Kept: Овие промени се сочувани:
 App/Unsaved/KeptFrom: Овие промени од $1 се сочувани:
@@ -387,10 +392,6 @@ App/Phone/NoPath: Овој фајл не се чува на самиот уре�
 App/Phone/Missing: Фајлот е преместен, преименуван или избришан, или неговата мемориска картичка не е во уредот.
 App/Phone/Closed: Ова вики веќе не е отворено.
 App/Phone/FolderName: Име на новата папка
-App/Phone/Unsaved: Викито „$1“ има незачувани промени.
-App/Phone/UnsavedHint: Ако го затворите сега, тие ќе се изгубат.
-App/Phone/KeepOpen: Остави го отворено
-App/Phone/CloseAnyway: Затвори без зачувување
 App/Phone/NotReachable: Викито „$1“ не е достапно за други уреди
 App/Phone/OpenLink: Да се отвори овој линк со друга апликација?
 App/Phone/NoApp: Ниедна апликација на овој уред не може да го отвори ова.

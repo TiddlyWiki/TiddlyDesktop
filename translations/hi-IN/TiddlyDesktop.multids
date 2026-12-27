@@ -329,6 +329,11 @@ App/Changed/LoadAgain: फिर से लोड करें
 App/Changed/GoOn: जारी रखें
 App/Changed/More/other: … और $1 अन्य
 
+App/Close/Question: “$1” में सेव न किए गए बदलाव हैं।
+App/Close/Hint: अगर आप उसे अभी बंद करते हैं, तो वे खो जाएंगे।
+App/Close/Keep: खुला रखें
+App/Close/Anyway: सेव किए बिना बंद करें
+
 App/Unsaved/Closed: सब कुछ सेव होने से पहले ही “$1” बंद हो गया।
 App/Unsaved/Kept: ये बदलाव सुरक्षित रखे गए हैं:
 App/Unsaved/KeptFrom: $1 के ये बदलाव सुरक्षित रखे गए हैं:
@@ -384,10 +389,6 @@ App/Phone/NoPath: यह फ़ाइल इसी डिवाइस पर स
 App/Phone/Missing: उसे कहीं और ले जाया गया है, उसका नाम बदल दिया गया है, उसे मिटा दिया गया है या उसका कार्ड डिवाइस में नहीं है।
 App/Phone/Closed: यह विकि अब खुला नहीं है।
 App/Phone/FolderName: नए फ़ोल्डर का नाम
-App/Phone/Unsaved: “$1” में सेव न किए गए बदलाव हैं।
-App/Phone/UnsavedHint: अगर आप उसे अभी बंद करते हैं, तो वे खो जाएंगे।
-App/Phone/KeepOpen: खुला रखें
-App/Phone/CloseAnyway: सेव किए बिना बंद करें
 App/Phone/NotReachable: दूसरे डिवाइस “$1” तक नहीं पहुंच सकते
 App/Phone/OpenLink: क्या यह लिंक किसी दूसरे ऐप्लिकेशन से खोलना है?
 App/Phone/NoApp: इस डिवाइस का कोई भी ऐप्लिकेशन इसे नहीं खोल सकता।

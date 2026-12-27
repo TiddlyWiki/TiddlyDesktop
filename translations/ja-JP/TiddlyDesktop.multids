@@ -328,6 +328,11 @@ App/Changed/LoadAgain: 再読み込み
 App/Changed/GoOn: 続ける
 App/Changed/More/other: … ほか $1 個
 
+App/Close/Question: 「$1」に保存していない変更があります。
+App/Close/Hint: 今閉じると、変更は失われます。
+App/Close/Keep: 開いたままにする
+App/Close/Anyway: 保存せずに閉じる
+
 App/Unsaved/Closed: 「$1」は、すべてが保存される前に閉じられました。
 App/Unsaved/Kept: 次の変更は失われずに残っています:
 App/Unsaved/KeptFrom: $1 の次の変更は失われずに残っています:
@@ -379,10 +384,6 @@ App/Phone/NoPath: このファイルはデバイス本体に保存されてい�
 App/Phone/Missing: 移動、名前の変更、または削除が行われたか、カードがデバイスに入っていません。
 App/Phone/Closed: この Wiki はもう開いていません。
 App/Phone/FolderName: 新しいフォルダーの名前
-App/Phone/Unsaved: 「$1」に保存していない変更があります。
-App/Phone/UnsavedHint: 今閉じると、変更は失われます。
-App/Phone/KeepOpen: 開いたままにする
-App/Phone/CloseAnyway: 保存せずに閉じる
 App/Phone/NotReachable: 他のデバイスから「$1」にアクセスできません
 App/Phone/OpenLink: このリンクを別のアプリで開きますか？
 App/Phone/NoApp: これを開けるアプリがこのデバイスにありません。
