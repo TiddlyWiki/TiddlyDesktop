@@ -556,8 +556,28 @@ async function languages() {
 	ok("and the open settings", await sees(S, "/Backups/.test(document.body.innerText) && !/Sicherungen/.test(document.body.innerText)"));
 	await choose("he-IL");
 	ok("Hebrew goes from right to left", await until(async() => await html() === "he-IL rtl"), await html());
+	// A menu begins at its own end of its button, and takes the whole width where there is no room for that
+	const usual = win(LIST).getContentSize(), menus = "document.querySelectorAll('.td-toolbar .tc-drop-down')", outside = [];
+	for(const [name, look] of [["fr-FR", "original"], ["fr-FR", "automatic"], ["he-IL", "original"], ["he-IL", "automatic"]]) {
+		await choose(name);
+		await back("$tw.wiki.addTiddler({title: '$:/config/Quicksilver/Look', text: '" + look + "'}); 1");
+		await until(async() => await page("getComputedStyle(document.querySelector('.td-toolbar')).display === 'flex'") === (look !== "original"), 3000);
+		await until(async() => (await html()).startsWith(name));
+		for(const width of [980, 430]) {
+			win(LIST).setContentSize(width, usual[1]);
+			await until(() => page("Math.abs(innerWidth - " + width + ") < 3"), 2000);
+			for(const n of [0, 1]) {
+				await page("document.querySelectorAll('.td-toolbar-item > button.td-button')[" + n + "].click(); 1");
+				if(!await until(() => page(menus + ".length === 1 && (b => b.left >= 0 && b.right <= innerWidth && b.width > 250)(" + menus + "[0].getBoundingClientRect())"), 2000)) { outside.push(name + " " + look + " " + width + " menu " + n); }
+				await page("document.body.click(); 1");
+				await until(() => page(menus + ".length === 0"), 2000);
+			}
+		}
+	}
+	win(LIST).setContentSize(...usual);
+	ok("the menus stay inside the window, in both directions and when it is narrow", !outside.length, outside.join(", "));
 	ok("where the logo is at the right", await until(() => page("document.querySelector('.td-logo').getBoundingClientRect().left > innerWidth / 2"), 2000));
-	ok("English fills in where there is no translation yet", await until(async() => { const now = await bar(); return now.length > 10 && !/TiddlyDesktop\/|undefined/.test(now); }), await bar());
+	ok("and everything in the bar has a text", await until(async() => { const now = await bar(); return now.length > 10 && !/TiddlyDesktop\/|undefined/.test(now); }), await bar());
 	// Languages that say only what is different from another one
 	await choose("de-AT");
 	ok("Austria has the German texts", await until(async() => await bar() === GERMAN), await bar());

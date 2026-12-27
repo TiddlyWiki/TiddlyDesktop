@@ -101,6 +101,7 @@ History/Now: jetzt
 History/First: Die erste Version
 History/OnlySettings: Nur Einstellungen
 History/WithDeleted: $1 (gelöscht)
+History/More/one: und $1 weiterer
 History/More/other: und $1 weitere
 History/Choose: Wähle eine Version, um zu sehen, was darin geändert wurde.
 History/Back: Zu dieser Version zurückkehren
@@ -327,6 +328,7 @@ App/Changed/BroughtIn: Deine Änderungen sind gespeichert, und diese Tiddler von
 App/Changed/WhenLoaded: Du siehst sie, wenn das Wiki neu geladen wird.
 App/Changed/LoadAgain: Neu laden
 App/Changed/GoOn: Weitermachen
+App/Changed/More/one: … und $1 weiterer
 App/Changed/More/other: … und $1 weitere
 
 App/Unsaved/Closed: „$1“ wurde geschlossen, bevor alles gespeichert war.

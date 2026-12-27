@@ -1,0 +1,58 @@
+title: $:/language/TiddlyDesktop/Help/Internals/Text
+
+! Arkitektur
+
+~TiddlyDesktop är själv en ~TiddlyWiki, inställd som en blandning av konfigurationen för Node.js och den för webbläsare. Till skillnad från ~TiddlyWiki-HTML-filer i en vanlig webbläsare använder backstage-wikin fil-API:erna i Node.js för att synkronisera enskilda tiddlerfiler med filsystemet, samtidigt som den visar ett användargränssnitt direkt i "backstage"-fönstret.
+
+!! Programmet ~TiddlyDesktop
+
+Själva programmet ~TiddlyDesktop är byggt med Electron och börjar med filen `src/main.js`. Det visar fönstret med wikilistan med en bild från förra gången och läser in backstage-wikin, som sedan visar den riktiga wikilistan i fönstret.
+
+Programmet ger backstage-wikin grundläggande funktioner genom det globala objektet `$tw.desktop`. De handlar främst om att hantera en lista över "wikifönster", som vart och ett kan vara:
+
+* Ett "backstage-tiddlerfönster" som visar en tiddler från backstage-wikin
+* Ett "wikifilfönster" som visar en avskärmad ~TiddlyWiki-HTML-fil som går att redigera
+* Ett "wikimappfönster" som visar en avskärmad ~TiddlyWiki-wikimapp
+
+Det finns också ett särskilt backstage-fönster som visar själva backstage-wikin.
+
+!!! ~TiddlyDesktops egna adresser
+
+~TiddlyDesktop har egna adresser för de olika typerna av fönster:
+
+* `backstage://<title>` för ett backstage-tiddlerfönster
+* `wikifile://<path>` för ett wikifilfönster
+* `wikifolder://<path>` för ett wikimappfönster
+
+!! Backstage-wikin
+
+Backstage-wikin innehåller ~TiddlyDesktops användargränssnitt och konfiguration. Från början är den tom, bortsett från backstage-insticksprogrammen (se nedan).
+
+Till konfigurationen i backstage-wikin hör:
+
+* `$:/TiddlyDesktop/Config/title/<url>` med wikins läsbara rubrik
+* `$:/TiddlyDesktop/Config/favicon/<url>` med webbplatsikonen
+* `$:/TiddlyDesktop/Config/host/<url>` med IP-adressen där en wikimapp kan nås över HTTP
+* `$:/TiddlyDesktop/Config/port/<url>` med porten där en wikimapp kan nås över HTTP
+
+!! Backstage-insticksprogrammen
+
+Till backstage-wikin hör insticksprogrammet `tiddlywiki/tiddlydesktop`. Det läggs inte till i de wikier som du öppnar med ~TiddlyDesktop. Det ger backstage-wikin följande:
+
+* Några meddelanden som hanteras i rotwidgeten:
+** `tiddlydesktop-open-backstage-wiki` öppnar fönstret med backstage-wikin
+** `tiddlydesktop-add-wiki-url` lägger till en wikifil eller wikimapp utifrån dess adress
+** `tiddlydesktop-add-wiki-path` lägger till en wikifil eller wikimapp utifrån dess sökväg
+** `tiddlydesktop-remove-wiki-url` tar bort wikin med denna adress från listan
+** `tiddlydesktop-reveal-backups-wiki-url` visar mappen med en wikis säkerhetskopior
+** `tiddlydesktop-open-config-folder` visar ~TiddlyDesktops konfigurationsmapp
+** `tiddlydesktop-reveal-url-in-shell` visar var en wikifil eller wikimapp ligger
+* Widgeten `<$droplink>`, en kopia av kärnans widget `<$dropzone>` som även känner till sökvägen till filerna som släpps på den
+
+Insticksprogrammet `tiddlywiki/quicksilver` står för startsidans utseende och för det som är nytt på den, till exempel sökningen, historiken och inkorgen.
+
+!! Så sparas wikilistan
+
+Varje wiki i wikilistan är en konfigurationstiddler med taggen `wikilist`. Wikimappar har dessutom taggen `wikifolder`, och ~TiddlyWiki-HTML-filer har dessutom taggen `wikifile`.
+
+Tiddlerns rubrik är filens eller wikimappens `wikifile://`- eller `wikifolder://`-adress.

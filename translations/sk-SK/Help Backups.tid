@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+Keď pracujete so súbormi ~TiddlyWiki, záloha sa vytvorí automaticky vždy, keď sa pri ukladaní zmien prepíše súbor. Predchádzajúci obsah súboru sa skopíruje do súboru zálohy, ktorý sa volá napríklad `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Názov zálohy sa skladá z názvu súboru ~TiddlyWiki a dátumu:
+
+```
+index.20150109082810000.html
+```
+
+Cestu k zálohám môžete zmeniť tu: <<settings>>.
+
+Zálohy môžete ukladať do podpriečinka vedľa každého súboru:
+
+```
+./$filename$_backup/
+```
+
+Alebo všetky na jedno miesto:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Keď cesta obsahuje `$filepath$`, automaticky vznikajú podpriečinky podľa priečinka každého zálohovaného súboru. Cesty potom vyzerajú napríklad takto: `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

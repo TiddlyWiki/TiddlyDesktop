@@ -1,0 +1,11 @@
+title: $:/language/TiddlyDesktop/Help/Development/Text
+
+! ~GitHub
+
+~TiddlyDesktop은 ~GitHub에서 개발되고 있습니다:
+
+https://github.com/TiddlyWiki/TiddlyDesktop
+
+! Chromium ~DevTools 사용하기
+
+~TiddlyDesktop의 모든 창에서 F12 키를 누르면 Chromium의 ~DevTools가 열립니다

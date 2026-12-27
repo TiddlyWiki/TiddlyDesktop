@@ -1,0 +1,58 @@
+title: $:/language/TiddlyDesktop/Help/Internals/Text
+
+! Architettura
+
+~TiddlyDesktop è a sua volta un ~TiddlyWiki, a metà strada tra la configurazione per Node.js e quella per il browser. A differenza di un file HTML ~TiddlyWiki in un normale browser, il wiki Backstage usa le API di Node.js per i file per sincronizzare ogni frammento con un file su disco, e allo stesso tempo mostra la sua interfaccia direttamente nella finestra “Backstage”.
+
+!! L’applicazione ~TiddlyDesktop
+
+L’applicazione principale è costruita con Electron e comincia dal file `src/main.js`. Mostra la finestra dell’elenco dei wiki con un’immagine dell’ultima volta e carica il wiki Backstage, che poi disegna in quella finestra il vero elenco dei wiki.
+
+L’applicazione principale mette a disposizione del wiki Backstage alcuni servizi di base tramite l’oggetto globale `$tw.desktop`. Servono soprattutto a gestire un elenco di “finestre wiki”, ognuna delle quali può essere:
+
+* Una “finestra di frammento Backstage”, che mostra dal vivo un frammento del wiki Backstage
+* Una “finestra di file wiki”, che mostra un file HTML ~TiddlyWiki isolato e modificabile
+* Una “finestra di cartella wiki”, che mostra una cartella wiki ~TiddlyWiki isolata
+
+C’è anche una finestra speciale, che mostra il wiki Backstage stesso.
+
+!!! Gli indirizzi di ~TiddlyDesktop
+
+~TiddlyDesktop ha indirizzi propri per i diversi tipi di finestra:
+
+* `backstage://<title>` per una finestra di frammento Backstage
+* `wikifile://<path>` per una finestra di file wiki
+* `wikifolder://<path>` per una finestra di cartella wiki
+
+!! Il wiki Backstage
+
+Il wiki Backstage contiene l’interfaccia e la configurazione di ~TiddlyDesktop. All’inizio è vuoto, a parte i plugin Backstage (vedi sotto).
+
+La configurazione nel wiki Backstage comprende:
+
+* `$:/TiddlyDesktop/Config/title/<url>` con il titolo leggibile del wiki
+* `$:/TiddlyDesktop/Config/favicon/<url>` con la favicon
+* `$:/TiddlyDesktop/Config/host/<url>` con l’indirizzo IP usato per rendere accessibili le cartelle wiki via HTTP
+* `$:/TiddlyDesktop/Config/port/<url>` con la porta usata per rendere accessibili le cartelle wiki via HTTP
+
+!! I plugin Backstage
+
+Il wiki Backstage contiene il plugin `tiddlywiki/tiddlydesktop`, che gli aggiunge quanto segue. Questo plugin non viene aggiunto ai wiki che apri con ~TiddlyDesktop.
+
+* Diversi messaggi, gestiti dal widget radice:
+** `tiddlydesktop-open-backstage-wiki` apre la finestra del wiki Backstage
+** `tiddlydesktop-add-wiki-url` aggiunge un file o una cartella wiki tramite l’indirizzo
+** `tiddlydesktop-add-wiki-path` aggiunge un file o una cartella wiki tramite il percorso
+** `tiddlydesktop-remove-wiki-url` rimuove dall’elenco il wiki con quell’indirizzo
+** `tiddlydesktop-reveal-backups-wiki-url` mostra la cartella dei backup di un wiki
+** `tiddlydesktop-open-config-folder` mostra la cartella di configurazione di ~TiddlyDesktop
+** `tiddlydesktop-reveal-url-in-shell` mostra la posizione di un file o di una cartella wiki
+* Il widget `<$droplink>`, una copia del widget `<$dropzone>` del core, che in più conosce il percorso dei file trascinati
+
+Il plugin `tiddlywiki/quicksilver` aggiunge l’aspetto della pagina iniziale e le sue novità, come la ricerca, la cronologia e le note in arrivo.
+
+!! Come viene salvato l’elenco dei wiki
+
+Ogni voce dell’elenco dei wiki è un frammento di configurazione con l’etichetta `wikilist`. Le voci delle cartelle wiki hanno in più l’etichetta `wikifolder`, quelle dei file HTML ~TiddlyWiki l’etichetta `wikifile`.
+
+Il titolo del frammento è l’indirizzo `wikifile://` o `wikifolder://` del file o della cartella wiki.

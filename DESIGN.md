@@ -318,5 +318,5 @@ has taken over after 1.7 to 2.4 s. The first start, which unpacks, takes 2 to 3 
 3. Ghost frame, save guard, time machine, search, quick capture, hibernation. **Done.**
    Then drafts, find, size, update, file and folder, links between wikis. **Done.**
 4. Windows and macOS builds, including the legacy Mac build.
-5. Languages. **Done: switching, English and German.** To do: the others.
+5. Languages. **Done: all that TiddlyWiki has.** The translations are made by machine. Except for the German one, native speakers still have to check them.
 6. Port from the preview what is still wanted: plugin chooser, collaboration.

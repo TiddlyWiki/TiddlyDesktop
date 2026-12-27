@@ -42,10 +42,13 @@ object Speech {
         try { fresh.writeText(speech.toString()); if (!fresh.renameTo(file)) throw IOException("could not be renamed") } catch (e: IOException) { Log.w("TiddlyDesktop", "speech", e) }
     }
 
-    /** A text by its key in TiddlyDesktop.multids, without the "App/" they all begin with. $1, $2 and so on stand for the values. */
+    /**
+     * A text by its key in TiddlyDesktop.multids, without the "App/" they all begin with. $1, $2 and so on stand for the values.
+     * Where it goes from right to left, two signs that nobody sees keep a name together that goes the other way, see speak.js.
+     */
     fun say(key: String, vararg values: Any): String {
         val text = current().getJSONObject("texts").optString("App/$key").ifEmpty { english.optString("App/$key").ifEmpty { key } }
-        return value.replace(text) { match -> values.getOrNull(match.groupValues[1].toInt() - 1)?.toString() ?: match.value }
+        return value.replace(text) { match -> values.getOrNull(match.groupValues[1].toInt() - 1)?.let { if (it is String && direction == View.LAYOUT_DIRECTION_RTL) "\u2068$it\u2069" else it.toString() } ?: match.value }
     }
 }
 
@@ -54,6 +57,15 @@ fun android.view.Window.directed() { decorView.layoutDirection = Speech.directio
 fun <T : android.app.Dialog> T.directed(): T {
     window?.directed()
     // Android cuts a title off after two lines. Ours begin with the name of a wiki, which can be long, and what is asked comes last.
-    findViewById<android.widget.TextView>(context.resources.getIdentifier("alertTitle", "id", "android"))?.let { it.isSingleLine = false; it.maxLines = 6 }
+    findViewById<android.widget.TextView>(context.resources.getIdentifier("alertTitle", "id", "android"))?.let {
+        it.isSingleLine = false
+        it.maxLines = 6
+        // It has been laid out already, at the side where the phone's own language begins, and would stay there
+        it.textDirection = if (Speech.direction == View.LAYOUT_DIRECTION_RTL) View.TEXT_DIRECTION_RTL else View.TEXT_DIRECTION_LTR
+        it.textAlignment = View.TEXT_ALIGNMENT_TEXT_START
+        val title = it.text
+        it.text = ""
+        it.text = title
+    }
     return this
 }

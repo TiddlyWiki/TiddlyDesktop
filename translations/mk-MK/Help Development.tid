@@ -1,0 +1,11 @@
+title: $:/language/TiddlyDesktop/Help/Development/Text
+
+! ~GitHub
+
+~TiddlyDesktop се развива на ~GitHub:
+
+https://github.com/TiddlyWiki/TiddlyDesktop
+
+! Алатките за програмери на Chromium
+
+Копчето F12 ги отвора ~DevTools, алатките за програмери на Chromium, во секој прозорец на ~TiddlyDesktop

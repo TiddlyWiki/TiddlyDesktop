@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+Quando trabalha com ficheiros ~TiddlyWiki, é feita automaticamente uma cópia de segurança sempre que, ao guardar alterações, um ficheiro é substituído. O conteúdo anterior do ficheiro é copiado para um ficheiro de cópia de segurança com um nome como `\MyData\index.html_backup\index.20150107172517000.html`.
+
+O nome da cópia de segurança é composto pelo nome do ficheiro ~TiddlyWiki e por uma data, assim:
+
+```
+index.20150109082810000.html
+```
+
+O caminho das cópias de segurança pode ser alterado nas <<settings>>.
+
+Pode guardar as cópias de segurança numa subpasta ao lado de cada ficheiro:
+
+```
+./$filename$_backup/
+```
+
+Ou pode guardá-las todas no mesmo local:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Se incluir `$filepath$` no caminho, são criadas automaticamente subpastas conforme a pasta onde está cada ficheiro. O resultado são caminhos como `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

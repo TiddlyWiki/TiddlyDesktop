@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+對於以檔案為基礎的 TiddlyWiki 5 維基，每次儲存變更並覆寫檔案時，都會自動進行備份。檔案原本的內容會複製到備份檔案，檔名類似 `\MyData\index.html_backup\index.20150107172517000.html`。
+
+備份檔案的路徑可以是絕對路徑，也可以是相對於 ~TiddlyWiki 檔案所在資料夾的相對路徑。備份路徑可以包含下列特殊標記：
+
+* `$filename$` 代表 ~TiddlyWiki 檔案的 URL 中的檔名部分
+* `$filepath$` 代表 ~TiddlyWiki 檔案的 URL 中的完整檔案路徑

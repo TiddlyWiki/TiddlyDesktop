@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+~TiddlyWiki ファイルを使っているときは、変更の保存でファイルが上書きされるたびに、自動的にバックアップが作成されます。ファイルの以前の内容は、`\MyData\index.html_backup\index.20150107172517000.html` のような名前のバックアップファイルにコピーされます。
+
+バックアップファイルの名前は、次のように ~TiddlyWiki ファイルの名前と日時を組み合わせたものです:
+
+```
+index.20150109082810000.html
+```
+
+バックアップ先のパスは<<settings>>で変更できます。
+
+次のように、各ファイルと同じ場所にあるサブフォルダーに保存できます:
+
+```
+./$filename$_backup/
+```
+
+または、次のように 1 か所にまとめて保存することもできます:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+バックアップのパスに `$filepath$` を入れると、元のファイルがあるフォルダーの階層に合わせて、サブフォルダーが自動的に作成されます。その場合のパスは `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html` のようになります。
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

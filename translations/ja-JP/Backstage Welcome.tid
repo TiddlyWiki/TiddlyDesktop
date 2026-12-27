@@ -1,0 +1,10 @@
+title: $:/language/TiddlyDesktop/Backstage/Welcome
+
+@@.tc-alert
+~TiddlyDesktop の内部設定用 Wiki へようこそ。<br><br>
+よくわからないまま変更すると、~TiddlyDesktop が動かなくなることがあります。<br><br>
+設定を消去すれば元に戻せます。<<folder>>を開いて ~TiddlyDesktop を終了し、フォルダーを削除してから ~TiddlyDesktop を起動し直してください。登録した Wiki の一覧は失われます。
+
+@@
+
+この注意を守れば、ここをあちこち見て回るのは ~TiddlyDesktop のしくみを知るよい方法です。たとえば、次のようなものがあります:

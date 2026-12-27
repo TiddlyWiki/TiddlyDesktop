@@ -1,0 +1,422 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: OK
+Common/Cancel: Avbryt
+
+Toolbar/AddWiki: Lägg till wiki
+Toolbar/AddWikiFile: Lägg till wikifil
+Toolbar/AddWikiFileHint: En enda HTML-fil som är en TiddlyWiki
+Toolbar/AddWikiFolder: Lägg till wikimapp
+Toolbar/AddWikiFolderHint: En mapp som innehåller en tiddlywiki.info-fil
+Toolbar/CreateWiki: Skapa ny wiki
+Toolbar/CreateWikiFile: Skapa ny wikifil
+Toolbar/CreateWikiFileHint: En enda HTML-fil, med TiddlyWiki $1
+Toolbar/CreateWikiFolder: Skapa ny wikimapp
+Toolbar/CreateWikiFolderHint: En mapp där varje tiddler är en egen fil
+Toolbar/MyWiki: Min wiki
+Toolbar/CreateFromTemplate: Skapa från en mall
+Toolbar/NoTemplates: Det finns inga mallar – se Inställningar
+Toolbar/Source: (från $1)
+Toolbar/CloneExisting: Kopiera en befintlig wiki
+Toolbar/NoWikisToClone: Det finns inga wikier att kopiera
+Toolbar/Settings: Inställningar
+Toolbar/Help: Hjälp
+Toolbar/Backstage: Backstage
+
+List/SearchPlaceholder: sök
+List/ClearSearch: Rensa sökning
+List/DeleteUnusedTags: ta bort oanvända taggar
+List/Empty: Lägg till en TiddlyWiki-fil eller en TiddlyWiki-mapp för att komma igång. Klicka på någon av knapparna ovan, eller dra hit filen eller mappen från din filhanterare.
+List/NoneFound: Ingen wiki har detta i rubriken.
+List/Drop: Släpp dina TiddlyWiki-filer här för att lägga till dem
+
+Row/Untitled: Namnlös
+Row/Open: öppna
+Row/Reveal: visa i mapp
+Row/History: historik
+Row/HistoryHint: Tidigare versioner av denna wiki
+Row/Remove: ta ur listan
+Row/Advanced: avancerat
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: uppdatera
+Row/UpdateHint: Uppdatera denna wiki till den TiddlyWiki som följer med TiddlyDesktop
+
+Advanced/EnableBackups: gör säkerhetskopior
+Advanced/RevealBackups: visa säkerhetskopior
+Advanced/Links: länkar
+Advanced/LinksHint: Länkar mellan denna wiki och andra
+Advanced/ToFolder: gör en mapp av den…
+Advanced/ToFolderHint: Gör en wikimapp av denna fil, där varje tiddler är en egen fil. Denna wiki förblir som den är.
+Advanced/ToFile: gör en enda fil av den…
+Advanced/ToFileHint: Gör en enda fil av denna mapp. Denna wiki förblir som den är.
+Advanced/Converting: Gör en wiki till av den …
+Advanced/Title: Rubrik:
+Advanced/Host: Värd:
+Advanced/Port: Port:
+Advanced/Credentials: Inloggningsuppgifter:
+Advanced/Readers: Får läsa:
+Advanced/Writers: Får skriva:
+
+Update/Question: Uppdatera TiddlyWiki från $1 till $2?
+Update/Hint: Insticksprogrammen som följer med TiddlyWiki uppdateras också. Wikin som den är nu finns kvar i historiken, så du kan gå tillbaka när som helst.
+Update/Prerelease: En prerelease är en förhandsversion av TiddlyWiki som det fortfarande arbetas på.
+Update/Yes: Uppdatera
+Update/Working: Uppdaterar …
+Update/Done: Denna wiki har nu TiddlyWiki $1.
+Update/Plugins: Uppdaterade insticksprogram: $1.
+Update/Own: Vissa delar av TiddlyWiki är anpassade i denna wiki och förblir som de är: $1.
+Update/Advice: Om något inte fungerar som förut kan du välja versionen före denna i historiken.
+Update/History: Historik
+Update/Failed: Wikin har inte uppdaterats.
+
+Found/Title: I dina wikier
+Found/None: Ingen tiddler innehåller detta.
+Found/Count/one: $1 tiddler
+Found/Count/other: $1 tiddlers
+Found/Best/other: $1 tiddlers, de $2 bästa
+
+Inbox/Title: Inkorg
+Inbox/Put: Lägg i…
+Inbox/Waiting: Försvinner när $1 har sparats
+Inbox/Delete: Ta bort denna anteckning
+Inbox/NoWiki: Lägg till en wiki först.
+Inbox/Unnamed: Anteckning $1
+
+Note/Window: Ny anteckning
+Note/Title: Rubrik, om det behövs
+Note/Text: Skriv ner något
+Note/Hint: Anteckningen väntar i wikilistans inkorg tills du ger den en plats.
+Note/Keep: Spara
+
+History/Window: Historik för $1
+History/Find: Hitta en tiddler
+History/None: Det finns inga tidigare versioner ännu. Från och med nu tillkommer en varje gång wikin sparas.
+History/Today: I dag $1
+History/Yesterday: I går $1
+History/Time: 0hh:0mm
+History/Date: DD/MM 0hh:0mm
+History/DateAndYear: YYYY-0MM-0DD 0hh:0mm
+History/Now: nu
+History/First: Den första versionen
+History/OnlySettings: Bara inställningar
+History/WithDeleted: $1 (borttagen)
+History/More/other: och $1 till
+History/Choose: Välj en version för att se vad som ändrades i den.
+History/Back: Gå tillbaka till denna version
+History/BackHint: Wikin som den är nu finns kvar som en egen version
+History/Save: Spara som fil…
+History/Changed: Ändrade
+History/New: Nya
+History/Deleted: Borttagna
+History/System: Inställningar och system-tiddlers
+History/Restore: Återställ denna
+History/StateNow: nu
+History/StateDeleted: borttagen
+
+Links/Window: Länkar till och från $1
+Links/In: Länkar hit från andra wikier
+Links/NoneToTiddler: Ingen annan wiki i listan har en länk till denna tiddler.
+Links/NoneToWiki: Ingen annan wiki i listan har en länk till denna.
+Links/Out: Länkar till andra wikier
+Links/NoneOut: Denna wiki har inga länkar till andra i listan.
+Links/LeadsTo: leder till ”$1”
+Links/LeadsToWiki: leder till själva wikin
+Links/From: från ”$1”
+Links/HintComputer: Så här gör du en länk: Högerklicka i texten som du håller på att skriva och välj ”Länk till en tiddler i en annan wiki”. Eller högerklicka på en tiddler, välj ”Kopiera länk” och klistra in länken i en tiddler i en annan wiki. En länk går efter wikins namn, så den fungerar även när båda wikierna har flyttats eller finns på en annan dator eller en telefon.
+Links/HintPhone: Så här gör du en länk: Håll fingret på texten som du håller på att skriva och tryck på ”Länk till annan wiki”. Eller dra nedåt längst upp i en wiki, tryck på ”Kopiera länk” och klistra in länken i en tiddler i en annan wiki. En länk går efter wikins namn, så den fungerar även när båda wikierna har flyttats eller finns på en annan dator eller en telefon.
+Links/Copy: Kopiera länk
+Links/CopyHint: Kopiera en länk till denna tiddler, för en annan wiki
+
+Merge/Window: Två versioner av $1
+Merge/Whole: Wikins fil har ändrats från annat håll sedan du öppnade wikin. De två versionerna går inte att jämföra, eftersom innehållet är krypterat eller filen har en annan form.
+Merge/KeepBoth: Behåll båda
+Merge/KeepMine: Behåll bara min
+Merge/WholeHint: ”Behåll båda” lägger din version i en ny fil bredvid wikin, och fönstret visar den andra. ”Behåll bara min” skriver över den andra, som finns kvar bland säkerhetskopiorna.
+Merge/Tiddlers: Wikins fil har ändrats från annat håll sedan du öppnade wikin. Det mesta har redan slagits samman, men dessa tiddlers har ändrats på båda hållen. Vilken version vill du behålla?
+Merge/Mine: Din, från det öppna fönstret
+Merge/Theirs: Den andra, från filen
+Merge/Deleted: Borttagen
+Merge/Save: Spara wikin
+Merge/Kept: Båda versionerna finns kvar i wikins historik.
+Merge/Beside: Din version finns nu i en egen fil: $1
+Merge/Saved: Sparat.
+
+Settings/Window: Inställningar för TiddlyDesktop
+Settings/Version: Version $1
+Settings/Missing: Denna tiddler saknas.
+Settings/ResetToDefault: Återställ till standard
+
+Settings/Backups: Säkerhetskopior
+Settings/Backups/Classic: (Säkerhetskopior av ~TiddlyWiki Classic-wikier ställs in i själva wikin, se "txtBackupFolder" i ~AdvancedOptions.)
+
+Settings/Flags: Chromium-flaggor
+Settings/Flags/Text: Med dessa flaggor styr du Chromium, webbläsaren i ~TiddlyDesktop.
+Settings/Flags/Reference: Lista över Chromium-flaggor
+Settings/Flags/Open: Öppna Chromium-flaggor
+
+Settings/Keys: Sökning och anteckningar
+Settings/Keys/Text: Dessa kortkommandon fungerar i alla program så länge ~TiddlyDesktop är igång. Sökningen går igenom tiddlers i alla wikier i listan, öppna eller inte. En ny anteckning hamnar i wikilistans inkorg.
+Settings/Keys/Search: Sök
+Settings/Keys/Note: Ny anteckning
+Settings/Keys/Taken: Ett annat program använder redan detta kortkommando, eller så ger denna skrivbordsmiljö inga kortkommandon till program.
+Settings/Keys/Unknown: Detta är inget kortkommando.
+Settings/Keys/Background: Låt TiddlyDesktop vara igång i meddelandefältet när det sista fönstret stängs
+Settings/Keys/Linux: En del skrivbordsmiljöer för Linux, till exempel Hyprland och Sway, sköter alla kortkommandon i sina egna inställningar. Koppla dem där till `tiddlydesktop-quicksilver --search` och `tiddlydesktop-quicksilver --note`.
+Settings/Keys/PhoneSearch: Sökfältet i wikilistan söker i tiddlers i alla wikier i listan, öppna eller inte.
+Settings/Keys/PhoneNote: Nya anteckningar hamnar i wikilistans inkorg. Dela text eller en bild från valfri app med ~TiddlyDesktop, lägg widgeten ”Ny anteckning” på startskärmen eller håll fingret på ikonen för ~TiddlyDesktop en stund.
+
+Settings/Look: Utseende
+Settings/Look/OldBrowser: Webbläsarmotorn på denna enhet är för gammal för det nya utseendet, så du ser utseendet från tidigare versioner. En uppdatering av ”Android System WebView” eller Chrome från Play Butik ändrar på det.
+Settings/Look/Text: Startsidan har samma språk, palett och tema som backstage-wikin. Du kan välja dem här också.
+Settings/Look/Language: Språk
+Settings/Look/Palette: Palett
+Settings/Look/Theme: Tema
+Settings/Look/More: Fler teman finns i backstage-wikins bibliotek med insticksprogram.
+Settings/Look/New: Det nya utseendet
+Settings/Look/Original: Utseendet från tidigare versioner
+
+Settings/Memory: Hastighet och minne
+Settings/Memory/Pictures: Visa en bild av en wiki medan den startar
+Settings/Memory/PicturesHint: Bilden tas när wikin har startat och stannar på denna enhet. Det tas aldrig någon bild av en krypterad wiki.
+Settings/Memory/Sleep: Försätt wikier i viloläge när de inte har använts på <<minutes>> minuter
+Settings/Memory/SleepHint: En wiki i viloläge frigör sitt minne och visar en bild av sig själv. Den vaknar när du klickar på den, med samma tiddlers öppna. En wiki med osparade ändringar eller en öppen redigerare håller sig vaken. Med 0 hålls alla wikier vakna.
+
+Settings/Templates: Mallar
+Settings/Templates/Empty: Tom TiddlyWiki-fil
+Settings/Templates/EmptyPrerelease: Tom TiddlyWiki-fil (prerelease)
+Settings/Templates/Delete: Ta bort
+Settings/Templates/DeleteHint: Ta bort denna mall
+Settings/Templates/BuiltIn: (inbyggd)
+Settings/Templates/New: Lägg till en ny mall
+Settings/Templates/Caption: Namn:
+Settings/Templates/Source: Källa:
+Settings/Templates/Invalid: Ogiltig källa
+Settings/Templates/Add: Lägg till mall
+Settings/Templates/Patterns: Källan måste ha någon av dessa former:
+Settings/Templates/Examples: Exempel:
+
+Settings/UserConfig: Konfigurationsmapp
+Settings/UserConfig/Text: I denna mapp sparar ~TiddlyDesktop sin konfiguration. Undermappen `user-config-tiddlywiki` innehåller backstage-wikin. Om du har problem med ~TiddlyDesktop kan du ta bort hela konfigurationsmappen. Då börjar ~TiddlyDesktop om med standardinställningarna.
+Settings/UserConfig/Open: Öppna konfigurationsmappen
+
+Settings/WikiListTitle: Rubrik på fönstret med wikilistan
+
+Help/Window: Hjälp för TiddlyDesktop
+Help/Select: Välj ett ämne i innehållsförteckningen. Klicka på pilen för att fälla ut ett ämne.
+Help/Introduction: Introduktion
+Help/Introduction/Version: Detta är TiddlyDesktop version $1
+Help/Usage: Användning
+Help/Backups: Säkerhetskopior
+Help/Internals: Intern uppbyggnad
+Help/Development: Utveckling
+
+Backstage/Title: ~TiddlyDesktop Backstage
+Backstage/Subtitle: bakom kulisserna i ~TiddlyDesktop
+Backstage/ThisFolder: denna mapp
+
+App/OK: OK
+App/Cancel: Avbryt
+App/Allow: Tillåt
+App/DontAllow: Tillåt inte
+App/Open: Öppna
+App/Later: Senare
+
+App/Menu/File: Arkiv
+App/Menu/WikiList: Wikilista
+App/Menu/NewWiki: Ny wiki…
+App/Menu/NewFolderWiki: Ny wikimapp…
+App/Menu/OpenFile: Öppna fil…
+App/Menu/OpenFolder: Öppna mapp…
+App/Menu/CloseWindow: Stäng fönster
+App/Menu/Quit: Avsluta
+App/Menu/Edit: Redigera
+App/Menu/Undo: Ångra
+App/Menu/Redo: Gör om
+App/Menu/Cut: Klipp ut
+App/Menu/Copy: Kopiera
+App/Menu/Paste: Klistra in
+App/Menu/PasteAndMatchStyle: Klistra in och matcha stil
+App/Menu/Delete: Ta bort
+App/Menu/SelectAll: Markera allt
+App/Menu/Link: Länk till en tiddler i en annan wiki…
+App/Menu/Find: Sök…
+App/Menu/FindNext: Sök nästa
+App/Menu/FindPrevious: Sök föregående
+App/Menu/View: Visa
+App/Menu/Reload: Ladda om
+App/Menu/ActualSize: Verklig storlek
+App/Menu/ZoomIn: Zooma in
+App/Menu/ZoomOut: Zooma ut
+App/Menu/FullScreen: Helskärm av/på
+App/Menu/DevTools: Utvecklarverktyg av/på
+App/Menu/Window: Fönster
+App/Menu/Minimize: Minimera
+App/Menu/Zoom: Zooma
+App/Menu/Front: Lägg alla överst
+App/Menu/About: Om $1
+App/Menu/Services: Tjänster
+App/Menu/Hide: Göm $1
+App/Menu/HideOthers: Göm övriga
+App/Menu/ShowAll: Visa alla
+App/Menu/QuitApp: Avsluta $1
+
+App/Tray/Search: Sök
+App/Tray/NewNote: Ny anteckning
+App/Tray/Settings: Inställningar
+App/Tray/Help: Hjälp
+
+App/Page/AddWord: Lägg till i ordlista
+App/Page/OpenLink: Öppna länk i webbläsare
+App/Page/CopyLink: Kopiera länk
+App/Page/CopyImage: Kopiera bild
+App/Page/SaveImage: Spara bild som…
+App/Page/Link: Länk till en tiddler i en annan wiki…
+App/Page/CopyLinkTo: Kopiera länk till ”$1”
+App/Page/Links: Länkar hit från andra wikier
+
+App/Bar/Find: Sök på sidan
+App/Bar/Previous: Föregående (Skift+Enter)
+App/Bar/Next: Nästa (Enter)
+App/Bar/Close: Stäng (Esc)
+App/Bar/Count: $1 av $2
+App/Bar/NotFound: hittades inte
+App/Bar/Smaller: Mindre
+App/Bar/Larger: Större
+App/Bar/Reset: Återställ
+App/Bar/Link: Länk till en tiddler i en annan wiki
+App/Bar/Tiddlers: Tiddlers
+App/Bar/WikiItself: Själva wikin, $1
+App/Bar/NoTiddler: Ingen tiddler i dina andra wikier innehåller detta.
+App/Bar/NoCursor: Markören står inte i någon text, så länken kopieras. Klistra in den där du vill ha den.
+App/Bar/Copied: Länken har kopierats.
+
+App/Choose/NewWiki: Ny wiki
+App/Choose/NewFolderWiki: Ny wikimapp
+App/Choose/CreateFolder: Skapa mapp
+App/Choose/MyWiki: Min wiki
+
+App/Wiki/NotOpened: Denna wiki kunde inte öppnas
+App/Wiki/NotAWiki: Välj en .html-fil från TiddlyWiki eller en mapp som innehåller en tiddlywiki.info-fil.
+App/Wiki/Missing: Den har flyttats, bytt namn eller tagits bort, eller så är enheten som den ligger på inte ansluten.
+App/Wiki/OpenFailed: Wikin kunde inte öppnas.
+App/Wiki/NotCreated: Wikin kunde inte skapas
+App/Wiki/SaveFirst: ”$1” har ändringar som inte har sparats. Spara wikin först.
+App/Wiki/DidNotStart: ”$1” startade inte.
+App/Wiki/NoTiddlers: Detta är ingen TiddlyWiki som kan ta emot tiddlers.
+App/Wiki/IsOpen: Denna wiki är öppen. Välj ett annat namn.
+App/Wiki/NewReady: Den nya wikin är klar.
+App/Wiki/NotInList: ”$1” finns inte i listan över wikier.
+App/Wiki/NotInListHint: När den har öppnats en gång fungerar länkar till den.
+App/Wiki/FindIt: Hitta den…
+App/Wiki/Permission: Får ”$1” använda detta: $2?
+App/Wiki/ShowFiles: Får ”$1” visa filer från denna mapp?
+App/Wiki/OpenLink: Öppna denna länk med ett annat program?
+App/Wiki/NotReachable: ”$1” kan inte nås från andra datorer
+App/Wiki/NoFile: Detta fönster har ingen wikifil
+App/Wiki/NotSaved: Dina ändringar har inte sparats.
+App/Wiki/StillNotSaved: Wikin har inte sparats.
+
+App/NoPage: Denna version har ingen sida för $1
+App/NoPageHint: Chromiums flaggor fungerar ändå: lägg till dem på kommandoraden när du startar TiddlyDesktop, till exempel --force-device-scale-factor=1.5
+
+App/Changed/Outside: ”$1” har ändrats utanför detta fönster.
+App/Changed/OutsideHint: Ladda om wikin för att se ändringarna. Om du fortsätter utan dem slås de samman med dina när du sparar.
+App/Changed/Also: ”$1” har också ändrats utanför detta fönster.
+App/Changed/BroughtIn: Dina ändringar har sparats, och dessa tiddlers från andra hållet finns också i filen:
+App/Changed/WhenLoaded: Du ser dem när wikin laddas om.
+App/Changed/LoadAgain: Ladda om
+App/Changed/GoOn: Fortsätt
+App/Changed/More/other: … och $1 till
+
+App/Unsaved/Closed: ”$1” stängdes innan allt hade sparats.
+App/Unsaved/Kept: Dessa ändringar finns kvar:
+App/Unsaved/KeptFrom: Dessa ändringar från $1 finns kvar:
+App/Unsaved/Locked: Ändringarna som finns kvar är krypterade med ett annat lösenord, så de går inte att hämta tillbaka med detta.
+App/Unsaved/Bring: Hämta tillbaka dem
+App/Unsaved/NotNow: Inte nu
+App/Unsaved/Throw: Släng dem
+
+App/Crashed/Twice: ”$1” har kraschat två gånger.
+App/Crashed/Hint: Det som inte hade sparats finns kvar.
+App/Crashed/Again: Försök igen
+App/Crashed/Close: Stäng
+
+App/Copy/Exists: $1 finns redan. Välj ett annat namn.
+App/Copy/ExistsOrOpen: $1 finns redan. Välj ett annat namn, eller öppna den i stället.
+App/Copy/Open: $1 är öppen. Stäng den först, eller välj ett annat namn.
+App/Copy/Nothing: Det finns inget att kopiera på $1
+App/Copy/NoWiki: Det finns ingen TiddlyWiki på $1
+App/Copy/Answered: $1 svarade med $2
+App/Copy/NotReached: $1 kunde inte nås.
+App/Copy/Offline: tiddlywiki.com kunde inte nås, så den nya wikin använder den TiddlyWiki som följer med TiddlyDesktop, version $1.
+App/Copy/NoWikiAt: Det finns ingen wiki på $1
+App/Copy/NoCredentials: Filen med inloggningsuppgifter finns inte: $1
+
+App/Save/Empty: En tom wiki sparas inte
+App/Save/NotThere: Denna wiki får inte skriva till $1
+App/Save/OneAtATime: I en wikimapp återställs tiddlers en i taget.
+App/Save/SameMoment: Wikin sparades i samma ögonblick. Försök igen.
+App/Save/Unreadable: Denna version går inte längre att läsa.
+
+App/Make/OnlyTiddlyWiki5: Bara en fil med TiddlyWiki 5 kan uppdateras.
+App/Make/Encrypted: Denna wiki är krypterad, så bara wikin själv kan läsa den.
+App/Make/NoTiddlers: Inga tiddlers hittades i $1
+App/Make/OtherFile: Denna wiki har TiddlyWiki i en egen fil bredvid. Den kan bara uppdateras tillsammans med den filen.
+App/Make/Lost: Inget har ändrats, eftersom något då skulle ha gått förlorat: $1
+App/Make/Already: Denna wiki har redan TiddlyWiki $1.
+App/Make/Pictures/one: $1 bild eller annan fil finns nu i mappen ”files” i den nya wikin.
+App/Make/Pictures/other: $1 bilder och andra filer finns nu i mappen ”files” i den nya wikin.
+App/Make/NoPictures/one: $1 tiddler visar en fil som inte kunde tas med.
+App/Make/NoPictures/other: $1 tiddlers visar filer som inte kunde tas med.
+App/Make/Files/one: Mappen ”files” med $1 fil finns nu bredvid den nya wikin, som visar sina bilder därifrån.
+App/Make/Files/other: Mappen ”files” med $1 filer finns nu bredvid den nya wikin, som visar sina bilder därifrån.
+App/Make/NoFiles/one: $1 fil kopierades inte, eftersom det redan finns en annan med samma namn i $2.
+App/Make/NoFiles/other: $1 filer kopierades inte, eftersom det redan finns andra med samma namn i $2.
+App/Make/NoFolder: Det finns ingen wiki i $1
+App/Make/Stopped: TiddlyWiki avslutades under starten
+
+App/Phone/AccessTitle: Åtkomst till dina filer
+App/Phone/AccessText: Dina wikier är vanliga filer på denna enhet, var du än har dem. För att kunna öppna och spara dem där behöver TiddlyDesktop åtkomst till alla filer.
+App/Phone/AccessYes: Till inställningar
+App/Phone/NoAccess: TiddlyDesktop har inte åtkomst till dina filer.
+App/Phone/NoPath: Denna fil finns inte på själva enheten, så den kan inte öppnas härifrån. Kopiera den till enheten först.
+App/Phone/Missing: Den har flyttats, bytt namn eller tagits bort, eller så sitter minneskortet som den ligger på inte i enheten.
+App/Phone/Closed: Denna wiki är inte öppen längre.
+App/Phone/FolderName: Namn på den nya mappen
+App/Phone/Unsaved: ”$1” har osparade ändringar.
+App/Phone/UnsavedHint: Om du stänger den nu går de förlorade.
+App/Phone/KeepOpen: Låt den vara öppen
+App/Phone/CloseAnyway: Stäng utan att spara
+App/Phone/NotReachable: ”$1” kan inte nås från andra enheter
+App/Phone/OpenLink: Öppna denna länk med en annan app?
+App/Phone/NoApp: Ingen app på denna enhet kan öppna detta.
+App/Phone/SavedTo: Sparad i Nedladdningar: $1
+App/Phone/NotSaved: ”$1” kunde inte sparas.
+App/Phone/NotInListHint: Lägg till den i listan, så fungerar länkar till den.
+App/Phone/LeftBehind: Allt sparades inte
+App/Phone/Search: Sök
+App/Phone/NewNote: Ny anteckning
+App/Phone/NoteTitle: Rubrik, om det behövs
+App/Phone/NoteText: Skriv ner något
+App/Phone/NoteKeep: Spara
+App/Phone/NoteKept: I wikilistans inkorg
+App/Phone/NoteLarge: Denna bild är för stor för en anteckning.
+App/Phone/NoteFailed: Anteckningen kunde inte sparas.
+App/Phone/Find: Sök i denna wiki
+App/Phone/Previous: Föregående
+App/Phone/Next: Nästa
+App/Phone/Close: Stäng
+App/Phone/Size: Textstorlek. Tryck för att återgå till ursprunglig storlek.
+App/Phone/Smaller: Mindre text
+App/Phone/Larger: Större text
+App/Phone/Links: Länkar
+App/Phone/CopyLinkTo: För en annan wiki: kopiera länk till
+App/Phone/WholeWiki: ”$1” som helhet
+App/Phone/SearchTiddlers: Sök bland alla tiddlers i denna wiki
+App/Phone/NoTiddler: Ingen rubrik innehåller detta.
+App/Phone/LinkToWiki: Länk till annan wiki
+App/Phone/SearchWikis: Sök i dina andra wikier
+App/Phone/LinkCopied: Länk kopierad
+App/Phone/PullHint: Dra nedåt längst upp i en wiki för att söka i den eller ändra storleken
+App/Phone/NoHelper: TiddlyDesktops hjälpprocess startar inte på denna enhet.

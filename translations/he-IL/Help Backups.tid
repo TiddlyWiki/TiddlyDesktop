@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+בעבודה עם קובצי ~TiddlyWiki נוצר גיבוי אוטומטי בכל פעם ששמירת שינויים מחליפה קובץ קיים. התוכן הקודם של הקובץ מועתק לקובץ גיבוי עם שם כמו `\MyData\index.html_backup\index.20150107172517000.html`.
+
+השם של קובץ הגיבוי מורכב מהשם של קובץ ה־~TiddlyWiki ומתאריך, כך:
+
+```
+index.20150109082810000.html
+```
+
+את הנתיב של הגיבויים אפשר לשנות ב<<settings>>.
+
+אפשר לשמור גיבויים בתיקיית משנה ליד כל קובץ, כך:
+
+```
+./$filename$_backup/
+```
+
+או לשמור את כל הגיבויים במקום מרכזי אחד, כך:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+אם כוללים את `$filepath$` בנתיב הגיבוי, נוצרות מעצמן תיקיות משנה לפי התיקיות של כל קובץ מגובה. מתקבלים נתיבים כמו `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

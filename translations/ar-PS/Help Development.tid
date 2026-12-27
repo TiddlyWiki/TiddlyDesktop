@@ -1,0 +1,11 @@
+title: $:/language/TiddlyDesktop/Help/Development/Text
+
+! ~GitHub
+
+يجري تطوير ~TiddlyDesktop على ~GitHub:
+
+https://github.com/TiddlyWiki/TiddlyDesktop
+
+! استخدام ~DevTools في Chromium
+
+يفتح المفتاح F12 أدوات ~DevTools الخاصة بمتصفح Chromium في أي نافذة من نوافذ ~TiddlyDesktop.

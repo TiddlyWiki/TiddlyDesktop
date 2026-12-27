@@ -1,0 +1,10 @@
+title: $:/language/TiddlyDesktop/Backstage/Welcome
+
+@@.tc-alert
+Välkommen till ~TiddlyDesktops interna konfigurationswiki.<br><br>
+Om du ändrar något här utan att veta vad du gör kan det hända att ~TiddlyDesktop inte fungerar som det ska efteråt.<br><br>
+Du kan rätta till det genom att rensa konfigurationen: öppna <<folder>>, avsluta ~TiddlyDesktop och ta bort mappen innan du startar ~TiddlyDesktop igen. Då försvinner listan över dina wikier.
+
+@@
+
+Om du tar varningen på allvar är det här ett bra ställe att titta runt på och lära sig hur ~TiddlyDesktop fungerar. Du kan till exempel titta på:

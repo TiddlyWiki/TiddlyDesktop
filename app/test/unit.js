@@ -11,7 +11,7 @@ const textsOf = file => Object.fromEntries([...read(fs.readFileSync(file, "utf8"
 
 // The texts of TiddlyDesktop: every one that is asked for is there, and every translation has the same things in it as the English one
 function translations() {
-	const {pick, own, list} = require("../src/brain/languages"), {speaker, OURS} = require("../src/brain/speak"), root = path.join(__dirname, "..", ".."), english = own("en-GB"), keys = Object.keys(english);
+	const {pick, own, list, speech} = require("../src/brain/languages"), {speaker, OURS} = require("../src/brain/speak"), root = path.join(__dirname, "..", ".."), english = own("en-GB"), keys = Object.keys(english);
 	for(const [wished, name] of [["de-AT,en", "de-AT"], ["de", "de-DE"], ["de-CH", "de-CH"], ["de-LI", "de-DE"], ["en-US", "en-US"], ["en-AU", "en-GB"], ["en", "en-GB"], ["pt-BR", "pt-BR"], ["pt", "pt-PT"], ["zh-TW", "zh-TW"], ["zh-MO", "zh-Hant"], ["zh-Hant-HK", "zh-HK"], ["zh-CN", "zh-CN"], ["zh-SG", "zh-Hans"], ["zh", "zh-Hans"], ["fr-CA", "fr-FR"],
 		["ar", "ar-PS"], ["xx,ja", "ja-JP"], ["he_IL.UTF-8".split(".")[0], "he-IL"], ["tlh", "en-GB"], ["", "en-GB"]]) {
 		const names = ["en-GB"].concat(list().map(f => f.name)), found = pick(wished.split(","));
@@ -25,6 +25,7 @@ function translations() {
 	assert.deepEqual([1, 3, 5, 22].map(n => polish("n", n)), ["1 dzień", "3 dni", "5 dni!", "22 dni"]);
 	assert.equal(say("en", {a: "$1 of $2, $3 $&"})("a", "$2", "x"), "$2 of x, $3 $&", "what is put in is not looked at again");
 	assert.equal(say("en", {})("nothing", 1), "nothing");
+	assert.equal(say("he-IL", {a: "$1: $2"})("a", "Wiki", 3), "\u2068Wiki\u2069: 3", "a name stays together where the text goes the other way");
 
 	// Everything the pages and the program say
 	const folders = ["plugins/tiddlydesktop", "plugins/quicksilver", "app/src"], asked = new Map(), read = [];
@@ -41,15 +42,40 @@ function translations() {
 	const known = key => key in english || key + "/other" in english, missing = [...asked].filter(([key]) => !known(key) && !(key.startsWith("App/") && known(key.slice(4))));
 	assert.equal(missing.map(m => m.join(" in ")).join("\n"), "", "texts that nobody has written");
 
-	const marks = text => (text.match(/\$\d|<<[\w-]+>>|`[^`]*`|\{\{[^}]*\}\}|^!+|^\*+|```/gm) || []).sort().join(" ");
+	// A form for more than one number, such as the Russian "one" for 21, has to say which, and the others may leave it out
+	const marks = (text, few) => ((few ? text.replace(/\$1 ?/g, "") : text).match(/\$\d|<<[\w-]+>>|`[^`]*`|\{\{[^}]*\}\}|^!+|^\*+|```/gm) || []).sort().join(" ");
+	const plurals = keys.filter(key => key.endsWith("/other")).map(key => key.slice(0, -6)), label = text => text.replace(/\s*[…:：]$/, "").toLowerCase();
+	// Texts that tell the user to press something have to call it by its name
+	const named = {"Merge/WholeHint": ["Merge/KeepBoth", "Merge/KeepMine"], "Links/HintComputer": ["App/Page/Link"], "Links/HintPhone": ["App/Phone/LinkToWiki", "App/Page/CopyLink"], "Settings/Keys/PhoneNote": ["App/Phone/NewNote"],
+		"Help/Usage/Text": ["Toolbar/AddWiki", "Toolbar/AddWikiFile", "Toolbar/AddWikiFolder", "Toolbar/CreateWiki", "Row/Open", "Row/Reveal", "Row/History", "Row/Remove", "Row/Advanced", "Advanced/EnableBackups", "Advanced/RevealBackups", "Advanced/Links", "Advanced/ToFolder", "Advanced/ToFile", "Advanced/Host", "Advanced/Port", "Advanced/Credentials", "Advanced/Readers", "Advanced/Writers"]};
 	for(const name of fs.readdirSync(path.join(root, "translations")).filter(f => fs.statSync(path.join(root, "translations", f)).isDirectory())) {
-		const texts = own(name), base = key => english[key] === undefined ? english[key.replace(/[^/]*$/, "other")] : english[key];
-		assert.equal(keys.filter(key => !(key in texts) && !/\/(?:one|other)$/.test(key)).join("\n"), "", name + " lacks these");
+		// Some have only what is different from the language they build on
+		const texts = Object.assign({}, list().find(f => f.name === name).dependents ? Object.assign({}, name.startsWith("en") ? english : {}, speech(name).texts) : own(name)), base = key => english[key] === undefined ? english[key.replace(/[^/]*$/, "other")] : english[key];
+		assert.equal(keys.filter(key => !(key in texts) && !/\/one$/.test(key)).join("\n"), "", name + " lacks these");
 		for(const key of Object.keys(texts)) {
 			assert(typeof base(key) === "string", name + " has a text that English has not: " + key);
-			assert.equal(marks(texts[key]).replace(/\$1 ?/g, key.endsWith("/one") ? "" : "$&"), marks(base(key)).replace(/\$1 ?/g, key.endsWith("/one") ? "" : "$&"), name + ": " + key);
+			const few = /\/(?:zero|one|two)$/.test(key);
+			assert.equal(marks(texts[key], few), marks(base(key), few), name + ": " + key);
 		}
+		// In TiddlyWiki, MMM is the whole name of a month, and there is no MMMM: that would be shown as "MarchM"
+		for(const key of ["History/Date", "History/DateAndYear"]) { assert(/DD/.test(texts[key]) && /MM|mmm/.test(texts[key]) && !/MMMM|mmmm/.test(texts[key]) && texts[key].includes("0hh:0mm"), name + ": " + key + " is not a format for dates, " + texts[key]); }
+		const rules = new Intl.PluralRules(name), numbers = {};
+		for(let n = 0; n <= 200; n++) { (numbers[rules.select(n)] = numbers[rules.select(n)] || []).push(n); }
+		for(const key of plurals) {
+			for(const form of Object.keys(numbers)) {
+				const text = texts[key + "/" + form];
+				// Where the English text is the same for one and for several, the form for one may be missing
+				assert(text || numbers[form].every(n => n < 2) && !(key + "/one" in english) || form === "other", name + " lacks " + key + "/" + form + ", for " + numbers[form].slice(0, 5));
+				assert(!text || text.includes("$1") || numbers[form].length === 1, name + ": " + key + "/" + form + " needs $1, it is for " + numbers[form].slice(0, 5));
+			}
+		}
+		for(const [key, others] of Object.entries(named)) { for(const other of others) { assert(texts[key].toLowerCase().includes(label(texts[other])), name + ": " + key + " does not call " + other + " by its name, " + texts[other]); } }
+		const file = path.join(root, "translations", name, "TiddlyDesktop.multids"), lines = (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "").split("\n").filter(l => /^\w[\w/]*:/.test(l)).map(l => l.split(":")[0]);
+		assert.equal(lines.filter((key, i) => lines.indexOf(key) !== i).join("\n"), "", name + " has these twice");
 	}
+	// Swiss German is written without ß, and with other quotation marks
+	const german = own("de-DE"), swiss = speech("de-CH").texts;
+	for(const key of Object.keys(german)) { assert.equal(swiss[key], german[key].replace(/ß/g, "ss").replace(/„/g, "«").replace(/“/g, "»"), "de-CH: " + key); }
 	assert(OURS.startsWith("$:/language/"));
 	return everyLanguage();
 }

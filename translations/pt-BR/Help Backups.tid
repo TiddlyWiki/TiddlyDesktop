@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+Quando você trabalha com arquivos do ~TiddlyWiki, um backup é feito automaticamente sempre que um arquivo é substituído ao salvar alterações. O conteúdo anterior do arquivo é copiado para um arquivo de backup com um nome como `\MyData\index.html_backup\index.20150107172517000.html`.
+
+O nome do backup é formado pelo nome do arquivo do ~TiddlyWiki e uma data, assim:
+
+```
+index.20150109082810000.html
+```
+
+Você pode mudar o caminho dos backups nas <<settings>>.
+
+Os backups podem ficar em uma subpasta ao lado de cada arquivo:
+
+```
+./$filename$_backup/
+```
+
+Ou todos em um mesmo lugar:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Se você incluir `$filepath$` no caminho, serão criadas automaticamente subpastas de acordo com a pasta em que está cada arquivo. O resultado são caminhos como `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

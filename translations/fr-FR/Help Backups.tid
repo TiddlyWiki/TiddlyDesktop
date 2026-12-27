@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+Quand vous travaillez avec des fichiers ~TiddlyWiki, une sauvegarde est créée automatiquement chaque fois qu’un enregistrement écrase un fichier. Le contenu précédent du fichier est copié dans un fichier de sauvegarde, dont le nom est par exemple `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Le nom du fichier de sauvegarde se compose du nom du fichier ~TiddlyWiki et d’une date, comme ceci :
+
+```
+index.20150109082810000.html
+```
+
+Le chemin des sauvegardes se règle dans les <<settings>>.
+
+Vous pouvez garder les sauvegardes dans un sous-dossier à côté de chaque fichier :
+
+```
+./$filename$_backup/
+```
+
+Ou garder toutes les sauvegardes au même endroit :
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Avec `$filepath$` dans le chemin, des sous-dossiers sont créés automatiquement pour le dossier de chaque fichier sauvegardé. Les chemins ressemblent alors à `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

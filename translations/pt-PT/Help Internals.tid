@@ -1,0 +1,58 @@
+title: $:/language/TiddlyDesktop/Help/Internals/Text
+
+! Arquitetura
+
+O ~TiddlyDesktop é ele próprio uma ~TiddlyWiki, configurada como uma mistura da versão para Node.js e da versão para o navegador. Ao contrário de um ficheiro HTML da ~TiddlyWiki num navegador normal, a wiki dos bastidores guarda cada tiddler como um ficheiro separado através das API de ficheiros do Node.js e, ao mesmo tempo, mostra a sua interface diretamente na janela dos bastidores («backstage»).
+
+!! A aplicação ~TiddlyDesktop
+
+A aplicação principal é feita com o Electron e começa no ficheiro `src/main.js`. Mostra primeiro a janela da lista de wikis com uma imagem da última vez e carrega a wiki dos bastidores, que depois desenha nessa janela a verdadeira lista de wikis.
+
+A aplicação principal disponibiliza serviços básicos à wiki dos bastidores através do objeto global `$tw.desktop`. Servem sobretudo para gerir uma lista de «janelas de wiki», cada uma das quais pode ser:
+
+* Uma «janela de tiddler dos bastidores», que mostra uma vista dinâmica de um determinado tiddler da wiki dos bastidores
+* Uma «janela de ficheiro wiki», que mostra um ficheiro HTML da ~TiddlyWiki isolado que pode ser editado
+* Uma «janela de pasta wiki», que mostra uma pasta wiki da ~TiddlyWiki isolada
+
+Há ainda uma janela especial, a dos bastidores, que mostra a própria wiki dos bastidores.
+
+!!! Os endereços próprios do ~TiddlyDesktop
+
+O ~TiddlyDesktop usa os seus próprios esquemas de URL para os diferentes tipos de janela:
+
+* `backstage://<title>` para uma janela de tiddler dos bastidores
+* `wikifile://<path>` para uma janela de ficheiro wiki
+* `wikifolder://<path>` para uma janela de pasta wiki
+
+!! A wiki dos bastidores
+
+A wiki dos bastidores contém a interface e a configuração do ~TiddlyDesktop. No início está vazia, à exceção das extensões dos bastidores (ver abaixo).
+
+A configuração na wiki dos bastidores inclui:
+
+* `$:/TiddlyDesktop/Config/title/<url>` com o título legível da wiki
+* `$:/TiddlyDesktop/Config/favicon/<url>` com o favicon
+* `$:/TiddlyDesktop/Config/host/<url>` com o endereço IP em que uma pasta wiki é servida por HTTP
+* `$:/TiddlyDesktop/Config/port/<url>` com a porta em que uma pasta wiki é servida por HTTP
+
+!! As extensões dos bastidores
+
+A wiki dos bastidores inclui a extensão `tiddlywiki/tiddlydesktop`, que lhe acrescenta o seguinte. Esta extensão não é adicionada às wikis que abre com o ~TiddlyDesktop.
+
+* Várias mensagens tratadas no widget raiz:
+** `tiddlydesktop-open-backstage-wiki` para abrir a janela da wiki dos bastidores
+** `tiddlydesktop-add-wiki-url` para adicionar um ficheiro ou uma pasta wiki pelo URL
+** `tiddlydesktop-add-wiki-path` para adicionar um ficheiro ou uma pasta wiki pelo caminho
+** `tiddlydesktop-remove-wiki-url` para remover uma wiki da lista pelo URL
+** `tiddlydesktop-reveal-backups-wiki-url` para mostrar a pasta com as cópias de segurança de uma wiki
+** `tiddlydesktop-open-config-folder` para mostrar a pasta de configuração do ~TiddlyDesktop
+** `tiddlydesktop-reveal-url-in-shell` para mostrar onde está um ficheiro ou uma pasta wiki
+* O widget `<$droplink>`, uma cópia do widget `<$dropzone>` do núcleo que também reconhece o caminho de origem dos ficheiros largados nele
+
+A extensão `tiddlywiki/quicksilver` traz a aparência da página inicial e o que há de novo nela, como a pesquisa, o histórico e a caixa de entrada.
+
+!! Como é guardada a lista de wikis
+
+Cada entrada da lista de wikis é um tiddler de configuração com a etiqueta `wikilist`. As entradas de pastas wiki têm também a etiqueta `wikifolder`. As entradas de ficheiros HTML da ~TiddlyWiki têm também a etiqueta `wikifile`.
+
+O título do tiddler é o endereço `wikifile://` ou `wikifolder://` do ficheiro ou da pasta wiki.

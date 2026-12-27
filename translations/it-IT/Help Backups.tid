@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+Quando lavori con file ~TiddlyWiki, viene creato automaticamente un backup ogni volta che un salvataggio sovrascrive un file. Il contenuto precedente del file viene copiato in un file di backup, con un nome come `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Il nome del file di backup è composto dal nome del file ~TiddlyWiki e da una data, così:
+
+```
+index.20150109082810000.html
+```
+
+Il percorso dei backup si può cambiare nelle <<settings>>.
+
+Puoi tenere i backup in una sottocartella accanto a ogni file:
+
+```
+./$filename$_backup/
+```
+
+Oppure tutti i backup in un unico posto:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Con `$filepath$` nel percorso vengono create automaticamente delle sottocartelle per la cartella di ogni file salvato nei backup. I percorsi diventano allora come `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

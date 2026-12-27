@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+使用 ~TiddlyWiki 檔案時，每次儲存變更並覆寫檔案時，都會自動進行備份。檔案原本的內容會複製到備份檔案，檔名類似 `\MyData\index.html_backup\index.20150107172517000.html`。
+
+備份檔案的名稱由 ~TiddlyWiki 檔案的名稱加上日期組成，例如：
+
+```
+index.20150109082810000.html
+```
+
+備份路徑可以在<<settings>>中變更。
+
+您可以將備份存放在每個檔案旁邊的子資料夾：
+
+```
+./$filename$_backup/
+```
+
+也可以將所有備份集中存放在同一個位置：
+
+```
+/Users/me/TiddlyBackups/
+```
+
+如果在備份路徑中加入 `$filepath$`，就會依照所備份檔案的各層資料夾自動建立子資料夾。這樣產生的路徑類似 `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`。
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+Kopia zapasowa pliku z TiddlyWiki 5 powstaje automatycznie za każdym razem, gdy zapisanie zmian nadpisuje plik. Poprzednia zawartość pliku jest kopiowana do pliku kopii zapasowej o nazwie takiej jak `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Ścieżka kopii zapasowej może być bezwzględna albo względna wobec folderu, w którym jest plik ~TiddlyWiki. Może zawierać te symbole:
+
+* `$filename$` oznacza nazwę pliku ~TiddlyWiki
+* `$filepath$` oznacza całą ścieżkę pliku ~TiddlyWiki

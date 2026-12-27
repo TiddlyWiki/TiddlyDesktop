@@ -1,0 +1,42 @@
+title: $:/language/TiddlyDesktop/
+
+Links/LeadsTo: führt zu «$1»
+Links/From: aus «$1»
+Links/HintComputer: So machst du einen Link: Klicke mit der rechten Maustaste in den Text, den du gerade schreibst, und wähle «Link zu einem Tiddler in einem anderen Wiki». Oder klicke mit der rechten Maustaste auf einen Tiddler, wähle «Link kopieren» und füge ihn in einen Tiddler eines anderen Wikis ein. Ein Link richtet sich nach dem Namen des Wikis. Er funktioniert also auch dann noch, wenn beide verschoben wurden oder auf einem anderen Computer oder Handy sind.
+Links/HintPhone: So machst du einen Link: Halte den Finger auf den Text, den du gerade schreibst, und tippe auf «Link zu anderem Wiki». Oder ziehe ein Wiki ganz oben nach unten, tippe auf «Link kopieren» und füge ihn in einen Tiddler eines anderen Wikis ein. Ein Link richtet sich nach dem Namen des Wikis. Er funktioniert also auch dann noch, wenn beide verschoben wurden oder auf einem anderen Computer oder Handy sind.
+Merge/WholeHint: «Beide behalten» legt deine Version in eine neue Datei neben dem Wiki, und das Fenster zeigt die andere. «Nur meine behalten» überschreibt die andere, die in den Sicherungen bleibt.
+Settings/Keys/PhoneNote: Neue Notizen kommen in den Eingang der Wiki-Liste. Teile Text oder ein Bild aus einer beliebigen App mit ~TiddlyDesktop, lege das Widget «Neue Notiz» auf deinen Startbildschirm, oder halte das Symbol von ~TiddlyDesktop einen Moment gedrückt.
+Settings/Look/OldBrowser: Der Browser dieses Geräts ist zu alt für das neue Aussehen, deshalb siehst du das der früheren Versionen. Eine Aktualisierung von «Android System WebView» oder Chrome im Play Store ändert das.
+App/Menu/CloseWindow: Fenster schliessen
+App/Menu/ActualSize: Originalgrösse
+App/Menu/ZoomIn: Vergrössern
+App/Page/CopyLinkTo: Link zu «$1» kopieren
+App/Bar/Close: Schliessen (Esc)
+App/Bar/Larger: Grösser
+App/Wiki/SaveFirst: «$1» hat Änderungen, die nicht gespeichert sind. Speichere es zuerst.
+App/Wiki/DidNotStart: «$1» ist nicht gestartet.
+App/Wiki/NotInList: «$1» ist nicht in der Liste der Wikis.
+App/Wiki/Permission: Darf «$1» das benutzen: $2?
+App/Wiki/ShowFiles: Darf «$1» Dateien aus diesem Ordner zeigen?
+App/Wiki/NotReachable: «$1» ist für andere Computer nicht erreichbar
+App/Changed/Outside: «$1» wurde ausserhalb dieses Fensters geändert.
+App/Changed/Also: «$1» wurde auch ausserhalb dieses Fensters geändert.
+App/Unsaved/Closed: «$1» wurde geschlossen, bevor alles gespeichert war.
+App/Crashed/Twice: «$1» ist zweimal abgestürzt.
+App/Crashed/Close: Schliessen
+App/Copy/Open: $1 ist offen. Schliesse es zuerst, oder wähle einen anderen Namen.
+App/Make/Pictures/one: $1 Bild oder andere Datei liegt jetzt im Ordner «files» des neuen Wikis.
+App/Make/Pictures/other: $1 Bilder und andere Dateien liegen jetzt im Ordner «files» des neuen Wikis.
+App/Make/Files/one: Der Ordner «files» mit $1 Datei liegt jetzt neben dem neuen Wiki, das seine Bilder von dort zeigt.
+App/Make/Files/other: Der Ordner «files» mit $1 Dateien liegt jetzt neben dem neuen Wiki, das seine Bilder von dort zeigt.
+App/Phone/Unsaved: «$1» hat ungespeicherte Änderungen.
+App/Phone/UnsavedHint: Wenn du es jetzt schliesst, gehen sie verloren.
+App/Phone/CloseAnyway: Ohne Speichern schliessen
+App/Phone/NotReachable: «$1» ist für andere Geräte nicht erreichbar
+App/Phone/NotSaved: «$1» konnte nicht gespeichert werden.
+App/Phone/NoteLarge: Dieses Bild ist zu gross für eine Notiz.
+App/Phone/Close: Schliessen
+App/Phone/Size: Textgrösse. Antippen für die ursprüngliche Grösse.
+App/Phone/Larger: Grösserer Text
+App/Phone/WholeWiki: «$1» als Ganzes
+App/Phone/PullHint: Ziehe ein Wiki oben nach unten, um darin zu suchen oder seine Grösse zu ändern

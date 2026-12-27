@@ -1,0 +1,76 @@
+title: $:/language/TiddlyDesktop/Help/Usage/Text
+
+! Začíname
+
+~TiddlyDesktop je prehliadač, v ktorom môžete pracovať priamo so súbormi a priečinkami ~TiddlyWiki vo svojom počítači.
+
+Wiki sa otvárajú v okne ~TiddlyDesktop. To dokáže všetko, čo moderný prehliadač, a navyše ukladá zmeny priamo do súboru.
+
+! Okno so zoznamom wiki
+
+Po spustení zobrazí ~TiddlyDesktop zoznam wiki. Sú v ňom všetky wiki, ktoré ~TiddlyDesktop pozná, aby ste ich mohli otvoriť jedným kliknutím.
+
+Na začiatku je zoznam prázdny. Wiki pridáte takto:
+
+* Presuňte do okna súbory alebo priečinky zo správcu súborov
+* Kliknite na ''Pridať wiki'', potom na ''Pridať súbor wiki'' alebo ''Pridať priečinok wiki'' a vyberte súbor alebo priečinok
+* Kliknite na ''Vytvoriť novú wiki''
+
+Každá wiki má tieto tlačidlá:
+
+* ''otvoriť'' otvorí wiki v novom okne
+* ''zobraziť'' ukáže súbor alebo priečinok wiki v správcovi súborov
+* ''história'' ukáže staršie verzie wiki a vráti to, čo sa zmenilo alebo vymazalo
+* ''odobrať'' odoberie súbor alebo priečinok wiki zo zoznamu. Samotná wiki zostane tam, kde je
+* ''pokročilé'' ukáže ďalšie možnosti pre súbory a priečinky
+
+Vyhľadávacie pole nad zoznamom prehľadáva názvy vašich wiki aj tiddlery vo všetkých wiki.
+
+!! Pokročilé možnosti
+
+* ''zálohovať'' a ''zobraziť zálohy'' sa týkajú záloh, ktoré vznikajú pri každom uložení súboru
+* ''odkazy'' ukáže, ktoré wiki majú odkazy na túto, a naopak
+* ''urobiť z nej priečinok'' a ''urobiť z nej jeden súbor'' vytvoria ďalšiu wiki v tej druhej podobe
+
+K priečinkom wiki sa dá pristupovať aj cez HTTP z ľubovoľného prehliadača, kým je wiki otvorená v ~TiddlyDesktop:
+
+* ''Hostiteľ'': IP adresa, na ktorej má byť wiki dostupná. S `127.0.0.1` je dostupná iba pre prehliadače v tom istom počítači, s `0.0.0.0` vo všetkých sieťach
+* ''Port'': port, na ktorom má byť wiki dostupná. Pre prvú sa zvyčajne volí `8080`. Každá otvorená wiki musí mať iný port
+* ''Prihlasovacie údaje'': súbor s menami a heslami používateľov, `users.csv` v priečinku wiki
+* ''Môžu čítať'' a ''Môžu meniť'': kto môže wiki čítať a kto ju môže meniť. `(anon)` sú všetci, `(authenticated)` sú všetci, ktorí majú heslo
+
+Súbor `tiddlywiki.info` v priečinku wiki musí obsahovať oba pluginy, ''tiddlyweb'' aj ''filesystem''. Napríklad:
+
+```
+{
+    "description": "Basic client-server edition",
+    "plugins": [
+        "tiddlywiki/tiddlyweb",
+        "tiddlywiki/filesystem",
+        "tiddlywiki/highlight"
+    ],
+    "themes": [
+        "tiddlywiki/vanilla",
+        "tiddlywiki/snowwhite"
+    ]
+}
+```
+
+Wiki otvoríte tak, že do prehliadača zadáte túto adresu:
+
+```
+http://<host>:<port>/
+```
+
+Napríklad:
+
+```
+http://127.0.0.1:8080/
+```
+
+! Možnosti príkazového riadka
+
+Keď ~TiddlyDesktop spúšťate v termináli alebo odkazom na ploche, môžete mu zadať wiki, ktoré má otvoriť, a tieto možnosti:
+
+* `--search` na hľadanie vo všetkých wiki
+* `--note` na napísanie novej poznámky

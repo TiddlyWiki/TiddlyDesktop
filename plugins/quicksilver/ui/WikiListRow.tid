@@ -18,9 +18,11 @@ title: WikiListRow
 {{$:/core/images/folder}}
 </$list>
 <$button message="tiddlydesktop-add-wiki-url" param=<<currentTiddler>> class="tc-btn-invisible td-wiki-open-title">
+<span dir="auto">
 <$view tiddler="""$:/TiddlyDesktop/Config/title/$(currentTiddler)$""">
 <$text text={{$:/language/TiddlyDesktop/Row/Untitled}}/>
 </$view>
+</span>
 </$button>
 </div>
 <div class="td-wiki-where">

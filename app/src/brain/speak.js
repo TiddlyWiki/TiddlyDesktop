@@ -15,7 +15,11 @@ const NOTHING = "{\"tiddlers\":{} }";
 Returns say(key, ...values), which gives the text for a key, with the values in place of $1, $2 and so on. `find` returns a text or
 undefined. Where there are texts for one and for several things, the first value is their number, and the rules of the language decide:
 some have more forms than two.
+
+In a text that goes from right to left, a name such as "My TiddlyWiki – a notebook" would be mixed up with the words and the quotation
+marks around it. The two signs that nobody sees keep it together, whichever direction it has.
 */
+const RIGHT_TO_LEFT = /^(?:ar|fa|he|ur|yi)(?:-|$)/i;
 const speaker = (find, tag) => (key, ...values) => {
 	let text = find(key);
 	if(text === undefined && typeof values[0] === "number") {
@@ -24,7 +28,7 @@ const speaker = (find, tag) => (key, ...values) => {
 		text = find(key + "/" + form);
 		if(text === undefined) { text = find(key + "/other"); }
 	}
-	return (text === undefined ? key : text).replace(/\$(\d)/g, (all, n) => n > 0 && n <= values.length ? String(values[n - 1]) : all);
+	return (text === undefined ? key : text).replace(/\$(\d)/g, (all, n) => n > 0 && n <= values.length ? (typeof values[n - 1] === "string" && RIGHT_TO_LEFT.test(tag()) ? "\u2068" + values[n - 1] + "\u2069" : String(values[n - 1])) : all);
 };
 
 /*

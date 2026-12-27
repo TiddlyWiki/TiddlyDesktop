@@ -1,0 +1,9 @@
+title: $:/language/TiddlyDesktop/Help/Introduction/Text
+
+!! 欢迎使用 ~TiddlyDesktop
+
+~TiddlyDesktop 既支持 https://classic.tiddlywiki.com 的经典版 2.x.x，也支持 https://tiddlywiki.com 的当前版本 5。
+
+您可以用它离线使用 ~TiddlyWiki 维基，包括传统的单个 HTML 文件格式，以及（当前版本的）“维基文件夹”格式，其中每个条目都存储为单独的文件。
+
+下面是一段介绍 ~TiddlyDesktop 用法的简短英文视频，其中展示的是较早的版本：

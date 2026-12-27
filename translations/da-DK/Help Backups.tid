@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+Når du arbejder med ~TiddlyWiki-filer, laves der automatisk en sikkerhedskopi, hver gang en fil bliver overskrevet, når du gemmer. Filens tidligere indhold kopieres til en sikkerhedskopi med et filnavn som `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Navnet på sikkerhedskopien består af navnet på ~TiddlyWiki-filen og en dato:
+
+```
+index.20150109082810000.html
+```
+
+Du kan ændre stien til sikkerhedskopierne under <<settings>>.
+
+Du kan have sikkerhedskopierne i en undermappe ved siden af hver fil:
+
+```
+./$filename$_backup/
+```
+
+Eller du kan samle alle sikkerhedskopier ét sted:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Med `$filepath$` i stien oprettes der automatisk undermapper for den mappe, som hver fil ligger i. Så ser stierne for eksempel sådan ud: `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

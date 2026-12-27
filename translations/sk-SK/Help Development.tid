@@ -1,0 +1,11 @@
+title: $:/language/TiddlyDesktop/Help/Development/Text
+
+! ~GitHub
+
+~TiddlyDesktop sa vyvíja na ~GitHube:
+
+https://github.com/TiddlyWiki/TiddlyDesktop
+
+! ~DevTools v Chromiu
+
+Kláves F12 otvorí ~DevTools Chromia v každom okne ~TiddlyDesktop.

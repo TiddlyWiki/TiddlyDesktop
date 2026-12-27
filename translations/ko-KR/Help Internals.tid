@@ -1,0 +1,58 @@
+title: $:/language/TiddlyDesktop/Help/Internals/Text
+
+! 구조
+
+~TiddlyDesktop은 그 자체가 하나의 ~TiddlyWiki이며, Node.js 구성과 브라우저 구성을 혼합한 형태로 실행됩니다. 일반 브라우저에서 여는 ~TiddlyWiki HTML 파일과 달리, 백스테이지 위키는 Node.js의 파일 API를 사용하여 티들러를 하나씩 개별 파일로 파일 시스템과 동기화하면서 동시에 “백스테이지” 창에 사용자 인터페이스를 직접 표시합니다.
+
+!! ~TiddlyDesktop 애플리케이션
+
+~TiddlyDesktop의 주 애플리케이션은 Electron으로 만들어졌으며 `src/main.js` 파일에서 시작합니다. 먼저 지난번의 스크린샷으로 위키 목록 창을 표시하고 백스테이지 위키를 불러오면, 백스테이지 위키가 그 창에 실제 위키 목록을 표시합니다.
+
+주 애플리케이션은 전역 객체 `$tw.desktop`을 통해 백스테이지 위키에 저수준 서비스를 제공합니다. 이 서비스는 주로 “위키 창” 목록을 관리하며, 각 창은 다음 중 하나입니다:
+
+* “백스테이지 티들러 창”: 백스테이지 위키에서 지정한 티들러를 동적으로 표시합니다
+* “위키 파일 창”: 샌드박스 안에서 ~TiddlyWiki HTML 파일을 표시하며, 편집도 할 수 있습니다
+* “위키 폴더 창”: 샌드박스 안에서 ~TiddlyWiki 위키 폴더를 표시합니다
+
+백스테이지 위키 자체를 표시하는 특별한 백스테이지 창도 있습니다.
+
+!!! ~TiddlyDesktop의 유사 URL 스킴
+
+~TiddlyDesktop은 창의 종류를 나타내는 URL을 만들 때 유사 스킴을 사용합니다:
+
+* `backstage://<title>` 형식은 백스테이지 티들러 창
+* `wikifile://<path>` 형식은 위키 파일 창
+* `wikifolder://<path>` 형식은 위키 폴더 창
+
+!! 백스테이지 위키
+
+백스테이지 위키에는 ~TiddlyDesktop의 사용자 인터페이스와 설정 데이터가 들어 있습니다. 처음에는 백스테이지 플러그인(아래 참고)을 제외하면 비어 있습니다.
+
+백스테이지 위키의 설정 데이터는 다음과 같습니다:
+
+* `$:/TiddlyDesktop/Config/title/<url>`: 사람이 읽을 수 있는 위키 제목
+* `$:/TiddlyDesktop/Config/favicon/<url>`: 파비콘
+* `$:/TiddlyDesktop/Config/host/<url>`: HTTP로 위키 폴더를 제공할 때 사용하는 IP 호스트
+* `$:/TiddlyDesktop/Config/port/<url>`: HTTP로 위키 폴더를 제공할 때 사용하는 IP 포트
+
+!! 백스테이지 플러그인
+
+백스테이지 위키에는 다음 기능을 추가하는 `tiddlywiki/tiddlydesktop` 플러그인이 들어 있습니다. 이 플러그인은 ~TiddlyDesktop에서 여는 위키에는 추가되지 않습니다.
+
+* 루트 위젯에서 처리하는 몇 가지 메시지:
+** `tiddlydesktop-open-backstage-wiki`: 백스테이지 위키 창을 엽니다
+** `tiddlydesktop-add-wiki-url`: 위키 파일이나 폴더를 URL로 추가합니다
+** `tiddlydesktop-add-wiki-path`: 위키 파일이나 폴더를 경로로 추가합니다
+** `tiddlydesktop-remove-wiki-url`: URL로 지정한 위키를 목록에서 제거합니다
+** `tiddlydesktop-reveal-backups-wiki-url`: 위키의 백업 폴더를 보여줍니다
+** `tiddlydesktop-open-config-folder`: ~TiddlyDesktop의 설정 폴더를 보여줍니다
+** `tiddlydesktop-reveal-url-in-shell`: 위키 파일이나 폴더의 위치를 보여줍니다
+* `<$droplink>` 위젯: 코어의 `<$dropzone>` 위젯을 복제한 것으로, 끌어다 놓은 파일의 원본 경로도 처리할 수 있습니다
+
+`tiddlywiki/quicksilver` 플러그인은 시작 페이지의 디자인과 검색, 버전 기록, 메모함 같은 새 기능을 추가합니다.
+
+!! 백스테이지의 구조
+
+위키 목록 창의 각 항목은 `wikilist` 태그가 붙은 설정 티들러입니다. 위키 폴더 항목에는 `wikifolder` 태그가, ~TiddlyWiki HTML 파일 항목에는 `wikifile` 태그가 추가로 붙습니다.
+
+티들러의 제목은 해당 파일이나 위키 폴더의 `wikifile://` 또는 `wikifolder://` 주소입니다.

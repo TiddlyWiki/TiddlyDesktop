@@ -1,0 +1,76 @@
+title: $:/language/TiddlyDesktop/Help/Usage/Text
+
+! Začínáme
+
+~TiddlyDesktop je prohlížeč, ve kterém můžete pracovat přímo se soubory a složkami ~TiddlyWiki ve svém počítači.
+
+Wiki se otevírají v okně ~TiddlyDesktop. To umí všechno, co moderní prohlížeč, a navíc ukládá změny přímo do souboru.
+
+! Okno se seznamem wiki
+
+Po spuštění zobrazí ~TiddlyDesktop seznam wiki. Jsou v něm všechny wiki, které ~TiddlyDesktop zná, abyste je mohli otevřít jedním kliknutím.
+
+Na začátku je seznam prázdný. Wiki přidáte takto:
+
+* Přetáhněte do okna soubory nebo složky ze správce souborů
+* Klikněte na ''Přidat wiki'', pak na ''Přidat soubor wiki'' nebo ''Přidat složku wiki'' a vyberte soubor nebo složku
+* Klikněte na ''Vytvořit novou wiki''
+
+Každá wiki má tato tlačítka:
+
+* ''otevřít'' otevře wiki v novém okně
+* ''zobrazit'' ukáže soubor nebo složku wiki ve správci souborů
+* ''historie'' ukáže dřívější verze wiki a vrátí to, co se změnilo nebo smazalo
+* ''odebrat'' odebere soubor nebo složku wiki ze seznamu. Samotná wiki zůstane, kde je
+* ''pokročilé'' ukáže další možnosti pro soubory a složky
+
+Vyhledávací pole nad seznamem prohledává názvy vašich wiki i tiddlery ve všech wiki.
+
+!! Pokročilé možnosti
+
+* ''zálohovat'' a ''zobrazit zálohy'' se týkají záloh, které vznikají při každém uložení souboru
+* ''odkazy'' ukáže, které wiki mají odkazy na tuto, a naopak
+* ''udělat z ní složku'' a ''udělat z ní jeden soubor'' vytvoří další wiki v té druhé podobě
+
+Ke složkám wiki se dá přistupovat i přes HTTP z libovolného prohlížeče, dokud je wiki otevřená v ~TiddlyDesktop:
+
+* ''Hostitel'': IP adresa, na které má být wiki dostupná. S `127.0.0.1` je dostupná jen pro prohlížeče ve stejném počítači, s `0.0.0.0` ve všech sítích
+* ''Port'': port, na kterém má být wiki dostupná. Pro první se obvykle volí `8080`. Každá otevřená wiki musí mít jiný port
+* ''Přihlašovací údaje'': soubor se jmény a hesly uživatelů, `users.csv` ve složce wiki
+* ''Smí číst'' a ''Smí měnit'': kdo smí wiki číst a kdo ji smí měnit. `(anon)` jsou všichni, `(authenticated)` jsou všichni, kdo mají heslo
+
+Soubor `tiddlywiki.info` ve složce wiki musí obsahovat oba pluginy, ''tiddlyweb'' i ''filesystem''. Například:
+
+```
+{
+    "description": "Basic client-server edition",
+    "plugins": [
+        "tiddlywiki/tiddlyweb",
+        "tiddlywiki/filesystem",
+        "tiddlywiki/highlight"
+    ],
+    "themes": [
+        "tiddlywiki/vanilla",
+        "tiddlywiki/snowwhite"
+    ]
+}
+```
+
+Wiki otevřete tak, že do prohlížeče zadáte tuto adresu:
+
+```
+http://<host>:<port>/
+```
+
+Například:
+
+```
+http://127.0.0.1:8080/
+```
+
+! Možnosti příkazového řádku
+
+Když ~TiddlyDesktop spouštíte v terminálu nebo zástupcem, můžete mu zadat wiki, které má otevřít, a tyto možnosti:
+
+* `--search` pro hledání ve všech wiki
+* `--note` pro napsání nové poznámky

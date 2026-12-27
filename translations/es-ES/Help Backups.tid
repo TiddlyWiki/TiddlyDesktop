@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+Cuando trabajas con archivos de ~TiddlyWiki, se hace una copia de seguridad cada vez que, al guardar los cambios, se sobrescribe un archivo. El contenido anterior del archivo se copia en un archivo de copia de seguridad con un nombre como `\MyData\index.html_backup\index.20150107172517000.html`.
+
+El nombre de la copia de seguridad se compone del nombre del archivo de ~TiddlyWiki y de una fecha, así:
+
+```
+index.20150109082810000.html
+```
+
+La ruta de las copias de seguridad se puede cambiar en <<settings>>.
+
+Puedes guardar las copias de seguridad en una subcarpeta al lado de cada archivo:
+
+```
+./$filename$_backup/
+```
+
+O puedes guardarlas todas en un mismo lugar:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Si incluyes `$filepath$` en la ruta, se crean automáticamente subcarpetas según la carpeta en la que está cada archivo. El resultado son rutas como `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

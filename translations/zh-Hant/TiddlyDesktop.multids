@@ -1,0 +1,417 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: 確定
+Common/Cancel: 取消
+
+Toolbar/AddWiki: 加入維基
+Toolbar/AddWikiFile: 加入維基檔案
+Toolbar/AddWikiFileHint: 單一 HTML 檔案形式的 TiddlyWiki
+Toolbar/AddWikiFolder: 加入維基資料夾
+Toolbar/AddWikiFolderHint: 內含 tiddlywiki.info 檔案的資料夾
+Toolbar/CreateWiki: 建立新維基
+Toolbar/CreateWikiFile: 建立新維基檔案
+Toolbar/CreateWikiFileHint: 單一 HTML 檔案，使用 TiddlyWiki $1
+Toolbar/CreateWikiFolder: 建立新維基資料夾
+Toolbar/CreateWikiFolderHint: 每個條目各自存成一個檔案的資料夾
+Toolbar/MyWiki: 我的維基
+Toolbar/CreateFromTemplate: 從範本建立
+Toolbar/NoTemplates: 尚未定義範本，請參閱「設定」
+Toolbar/Source: （來自 $1）
+Toolbar/CloneExisting: 複製現有的維基
+Toolbar/NoWikisToClone: 沒有可複製的維基
+Toolbar/Settings: 設定
+Toolbar/Help: 說明
+Toolbar/Backstage: 後台
+
+List/SearchPlaceholder: 搜尋
+List/ClearSearch: 清除搜尋
+List/DeleteUnusedTags: 刪除未使用的標籤
+List/Empty: 請先加入 TiddlyWiki 檔案或資料夾。點擊上方的按鈕來選取，或從檔案管理員拖放到這裡。
+List/NoneFound: 沒有標題包含此內容的維基。
+List/Drop: 將 TiddlyWiki 檔案拖放到這裡即可加入
+
+Row/Untitled: 未命名
+Row/Open: 開啟
+Row/Reveal: 顯示位置
+Row/History: 歷史記錄
+Row/HistoryHint: 此維基的先前版本
+Row/Remove: 移除
+Row/Advanced: 進階
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki 經典版 $1
+Row/Update: 更新
+Row/UpdateHint: 將此維基更新為 TiddlyDesktop 隨附的 TiddlyWiki 版本
+
+Advanced/EnableBackups: 啟用備份
+Advanced/RevealBackups: 顯示備份
+Advanced/Links: 連結
+Advanced/LinksHint: 此維基與其他維基之間的連結
+Advanced/ToFolder: 另存為資料夾…
+Advanced/ToFolderHint: 以此檔案產生一個維基資料夾，其中每個條目各自存成一個檔案。此維基維持不變。
+Advanced/ToFile: 另存為單一檔案…
+Advanced/ToFileHint: 以此資料夾產生一個單一檔案。此維基維持不變。
+Advanced/Converting: 正在產生另一個維基…
+Advanced/Title: 標題：
+Advanced/Host: 主機：
+Advanced/Port: 連接埠：
+Advanced/Credentials: 登入憑證：
+Advanced/Readers: 讀取權限：
+Advanced/Writers: 寫入權限：
+
+Update/Question: 要將 TiddlyWiki 從 $1 更新到 $2 嗎？
+Update/Hint: TiddlyWiki 隨附的插件也會一併更新。維基目前的狀態會保留在歷史記錄中，您隨時可以還原。
+Update/Prerelease: 預先發行版是仍在開發中的 TiddlyWiki 版本。
+Update/Yes: 更新
+Update/Working: 正在更新…
+Update/Done: 此維基現在使用 TiddlyWiki $1。
+Update/Plugins: 已更新的插件：$1。
+Update/Own: 此維基自行修改過 TiddlyWiki 的某些部分，這些部分維持不變：$1。
+Update/Advice: 如果有功能不像以往那樣正常運作，請在歷史記錄中選擇此版本的前一個版本。
+Update/History: 歷史記錄
+Update/Failed: 維基未能更新。
+
+Found/Title: 在您的維基中
+Found/None: 沒有條目包含此內容。
+Found/Count/other: $1 個條目
+Found/Best/other: 共 $1 個條目，顯示最符合的 $2 個
+
+Inbox/Title: 收件匣
+Inbox/Put: 放入…
+Inbox/Waiting: 「$1」儲存後，便條會從這裡消失
+Inbox/Delete: 刪除此便條
+Inbox/NoWiki: 請先加入一個維基。
+Inbox/Unnamed: 便條 $1
+
+Note/Window: 新增便條
+Note/Title: 標題（可省略）
+Note/Text: 寫點什麼
+Note/Hint: 便條會留在維基列表的收件匣中，直到您把它放入某個維基。
+Note/Keep: 儲存
+
+History/Window: 「$1」的歷史記錄
+History/Find: 尋找條目
+History/None: 還沒有先前的版本。從現在起，每次儲存維基時都會保留一個版本。
+History/Today: 今天 $1
+History/Yesterday: 昨天 $1
+History/Time: 0hh:0mm
+History/Date: MM月DD日 0hh:0mm
+History/DateAndYear: YYYY年MM月DD日 0hh:0mm
+History/Now: 目前
+History/First: 最初的版本
+History/OnlySettings: 僅變更了設定
+History/WithDeleted: $1（已刪除）
+History/More/other: 以及另外 $1 個
+History/Choose: 選擇一個版本，查看其中變更了什麼。
+History/Back: 還原到此版本
+History/BackHint: 維基目前的狀態會另外保留為一個版本
+History/Save: 另存為檔案…
+History/Changed: 已變更
+History/New: 新增
+History/Deleted: 已刪除
+History/System: 設定和系統條目
+History/Restore: 還原此項目
+History/StateNow: 目前
+History/StateDeleted: 已刪除
+
+Links/Window: 「$1」的連結
+Links/In: 來自其他維基的連結
+Links/NoneToTiddler: 列表中沒有其他維基連結到此條目。
+Links/NoneToWiki: 列表中沒有其他維基連結到此維基。
+Links/Out: 通往其他維基的連結
+Links/NoneOut: 此維基沒有連結到列表中的其他維基。
+Links/LeadsTo: 連到「$1」
+Links/LeadsToWiki: 連到維基本身
+Links/From: 來自「$1」
+Links/HintComputer: 若要建立連結，請在正在編寫的文字上按滑鼠右鍵，然後選擇「連結到其他維基中的條目」。您也可以在條目上按滑鼠右鍵，選擇「複製…的連結」，再貼到另一個維基的條目中。連結是依維基的名稱尋找，所以就算兩個維基都搬了位置，或是換到另一台電腦或手機上，連結依然有效。
+Links/HintPhone: 若要建立連結，請長按正在編寫的文字，然後輕觸「連結到其他維基」。您也可以在維基頂端往下拉，輕觸「複製連結」，再貼到另一個維基的條目中。連結是依維基的名稱尋找，所以就算兩個維基都搬了位置，或是換到另一台電腦或手機上，連結依然有效。
+Links/Copy: 複製連結
+Links/CopyHint: 複製此條目的連結，供其他維基使用
+
+Merge/Window: 「$1」的兩個版本
+Merge/Whole: 自您開啟此維基以來，它的檔案已在別處變更過。由於條目已加密或檔案的格式不同，無法比較這兩個版本。
+Merge/KeepBoth: 兩者都保留
+Merge/KeepMine: 只保留我的版本
+Merge/WholeHint: 「兩者都保留」會將您的版本存成維基旁邊的一個新檔案，視窗則顯示另一個版本。「只保留我的版本」會覆寫另一個版本，但它仍會留在備份中。
+Merge/Tiddlers: 自您開啟此維基以來，它的檔案已在別處變更過。大部分內容已經合併，但下列條目在兩邊都有變更。您想保留哪個版本？
+Merge/Mine: 您的版本，來自開啟的視窗
+Merge/Theirs: 另一個版本，來自檔案
+Merge/Deleted: 已刪除
+Merge/Save: 儲存維基
+Merge/Kept: 兩個版本都會保留在此維基的歷史記錄中。
+Merge/Beside: 您的版本現已存成單獨的檔案：$1
+Merge/Saved: 已儲存。
+
+Settings/Window: TiddlyDesktop 設定
+Settings/Version: 版本 $1
+Settings/Missing: 找不到此條目。
+Settings/ResetToDefault: 重設為預設值
+
+Settings/Backups: 備份
+Settings/Backups/Classic: （請注意，~TiddlyWiki 經典版維基的備份是在該維基內管理，請參閱 ~AdvancedOptions 中的「txtBackupFolder」。）
+
+Settings/Flags: Chromium 旗標
+Settings/Flags/Text: 這些旗標用來控制 Chromium，也就是 ~TiddlyDesktop 內建的瀏覽器元件。
+Settings/Flags/Reference: Chromium 旗標參考資料
+Settings/Flags/Open: 開啟 Chromium 旗標
+
+Settings/Keys: 搜尋與便條
+Settings/Keys/Text: 只要 ~TiddlyDesktop 正在執行，這些快捷鍵在任何程式中都有效。搜尋會尋找列表中所有維基的條目，無論維基是否已開啟。新的便條會放入維基列表的收件匣。
+Settings/Keys/Search: 搜尋
+Settings/Keys/Note: 新增便條
+Settings/Keys/Taken: 此快捷鍵已由其他程式使用，或是此桌面環境不提供快捷鍵給程式。
+Settings/Keys/Unknown: 這不是有效的快捷鍵。
+Settings/Keys/Background: 關閉最後一個視窗後，讓 TiddlyDesktop 繼續在系統匣中執行
+Settings/Keys/Linux: 有些 Linux 桌面環境（例如 Hyprland 和 Sway）的快捷鍵全由自己的設定管理。請在那裡將快捷鍵指定給 `tiddlydesktop-quicksilver --search` 和 `tiddlydesktop-quicksilver --note`。
+Settings/Keys/PhoneSearch: 維基列表的搜尋欄位會尋找列表中所有維基的條目，無論維基是否已開啟。
+Settings/Keys/PhoneNote: 新的便條會放入維基列表的收件匣。您可以從任何應用程式將文字或圖片分享到 ~TiddlyDesktop、將「新增便條」小工具加到主畫面，或是長按 ~TiddlyDesktop 的圖示。
+
+Settings/Look: 外觀
+Settings/Look/OldBrowser: 此裝置的瀏覽器引擎太舊，不支援新外觀，因此您看到的是舊版外觀。在 Play 商店更新「Android System WebView」或 Chrome 之後，就能使用新外觀。
+Settings/Look/Text: 起始頁面使用後台維基的語言、調色盤和佈景主題。您也可以在這裡選擇。
+Settings/Look/Language: 語言
+Settings/Look/Palette: 調色盤
+Settings/Look/Theme: 佈景主題
+Settings/Look/More: 後台維基的插件程式庫中有更多佈景主題。
+Settings/Look/New: 新外觀
+Settings/Look/Original: 舊版外觀
+
+Settings/Memory: 速度與記憶體
+Settings/Memory/Pictures: 維基啟動時先顯示其截圖
+Settings/Memory/PicturesHint: 截圖會在維基啟動後產生，只存放在此裝置上。加密的維基不會產生截圖。
+Settings/Memory/Sleep: 讓超過 <<minutes>> 分鐘未使用的維基進入休眠
+Settings/Memory/SleepHint: 休眠的維基會釋出記憶體，並顯示自己的截圖。點擊即可喚醒，先前開啟的條目仍會開著。有未儲存的變更或正在編輯條目的維基不會休眠。設為 0 則所有維基都不休眠。
+
+Settings/Templates: 範本
+Settings/Templates/Empty: 空白 TiddlyWiki 檔案
+Settings/Templates/EmptyPrerelease: 空白 TiddlyWiki 檔案（預先發行版）
+Settings/Templates/Delete: 刪除
+Settings/Templates/DeleteHint: 刪除此範本
+Settings/Templates/BuiltIn: （內建）
+Settings/Templates/New: 加入新範本
+Settings/Templates/Caption: 名稱：
+Settings/Templates/Source: 來源：
+Settings/Templates/Invalid: 來源無效
+Settings/Templates/Add: 加入範本
+Settings/Templates/Patterns: 來源必須符合下列其中一種格式：
+Settings/Templates/Examples: 範例：
+
+Settings/UserConfig: 使用者設定資料夾
+Settings/UserConfig/Text: ~TiddlyDesktop 將內部設定存放在此資料夾，其中的子資料夾 `user-config-tiddlywiki` 就是後台維基的資料夾。如果 ~TiddlyDesktop 發生問題，您可以刪除整個設定資料夾，讓 ~TiddlyDesktop 恢復為預設設定。
+Settings/UserConfig/Open: 開啟使用者設定資料夾
+
+Settings/WikiListTitle: 維基列表視窗的標題
+
+Help/Window: TiddlyDesktop 說明
+Help/Select: 請從目錄中選擇主題。點擊箭頭可展開主題。
+Help/Introduction: 簡介
+Help/Introduction/Version: 這是 TiddlyDesktop $1 版
+Help/Usage: 使用方式
+Help/Backups: 備份
+Help/Internals: 內部運作
+Help/Development: 開發
+
+Backstage/Title: ~TiddlyDesktop 後台
+Backstage/Subtitle: ~TiddlyDesktop 的幕後
+Backstage/ThisFolder: 此資料夾
+
+App/OK: 確定
+App/Cancel: 取消
+App/Allow: 允許
+App/DontAllow: 不允許
+App/Open: 開啟
+App/Later: 稍後
+
+App/Menu/File: 檔案
+App/Menu/WikiList: 維基列表
+App/Menu/NewWiki: 建立新維基…
+App/Menu/NewFolderWiki: 建立新維基資料夾…
+App/Menu/OpenFile: 開啟檔案…
+App/Menu/OpenFolder: 開啟資料夾…
+App/Menu/CloseWindow: 關閉視窗
+App/Menu/Quit: 結束
+App/Menu/Edit: 編輯
+App/Menu/Undo: 復原
+App/Menu/Redo: 重做
+App/Menu/Cut: 剪下
+App/Menu/Copy: 複製
+App/Menu/Paste: 貼上
+App/Menu/PasteAndMatchStyle: 貼上並符合樣式
+App/Menu/Delete: 刪除
+App/Menu/SelectAll: 全選
+App/Menu/Link: 連結到其他維基中的條目…
+App/Menu/Find: 尋找…
+App/Menu/FindNext: 尋找下一個
+App/Menu/FindPrevious: 尋找上一個
+App/Menu/View: 檢視
+App/Menu/Reload: 重新載入
+App/Menu/ActualSize: 實際大小
+App/Menu/ZoomIn: 放大
+App/Menu/ZoomOut: 縮小
+App/Menu/FullScreen: 切換全螢幕
+App/Menu/DevTools: 切換開發人員工具
+App/Menu/Window: 視窗
+App/Menu/Minimize: 縮到最小
+App/Menu/Zoom: 縮放
+App/Menu/Front: 將此程式所有視窗移至最前
+App/Menu/About: 關於 $1
+App/Menu/Services: 服務
+App/Menu/Hide: 隱藏 $1
+App/Menu/HideOthers: 隱藏其他
+App/Menu/ShowAll: 顯示全部
+App/Menu/QuitApp: 結束 $1
+
+App/Tray/Search: 搜尋
+App/Tray/NewNote: 新增便條
+App/Tray/Settings: 設定
+App/Tray/Help: 說明
+
+App/Page/AddWord: 加入字典
+App/Page/OpenLink: 在瀏覽器中開啟連結
+App/Page/CopyLink: 複製連結
+App/Page/CopyImage: 複製圖片
+App/Page/SaveImage: 另存圖片…
+App/Page/Link: 連結到其他維基中的條目…
+App/Page/CopyLinkTo: 複製「$1」的連結
+App/Page/Links: 來自其他維基的連結
+
+App/Bar/Find: 在頁面中尋找
+App/Bar/Previous: 上一個 (Shift+Enter)
+App/Bar/Next: 下一個 (Enter)
+App/Bar/Close: 關閉 (Esc)
+App/Bar/Count: $1/$2
+App/Bar/NotFound: 找不到
+App/Bar/Smaller: 縮小
+App/Bar/Larger: 放大
+App/Bar/Reset: 重設
+App/Bar/Link: 連結到其他維基中的條目
+App/Bar/Tiddlers: 條目
+App/Bar/WikiItself: 維基本身，$1
+App/Bar/NoTiddler: 您的其他維基中沒有包含此內容的條目。
+App/Bar/NoCursor: 游標不在文字中，因此會改為複製連結。請將它貼到需要的地方。
+App/Bar/Copied: 已複製連結。
+
+App/Choose/NewWiki: 建立新維基
+App/Choose/NewFolderWiki: 建立新維基資料夾
+App/Choose/CreateFolder: 建立資料夾
+App/Choose/MyWiki: 我的維基
+
+App/Wiki/NotOpened: 無法開啟此維基
+App/Wiki/NotAWiki: 請選擇 TiddlyWiki 的 .html 檔案，或內含 tiddlywiki.info 檔案的資料夾。
+App/Wiki/Missing: 它已被移動、重新命名或刪除，或是所在的磁碟機未連接。
+App/Wiki/OpenFailed: 無法開啟維基。
+App/Wiki/NotCreated: 無法建立維基
+App/Wiki/SaveFirst: 「$1」有未儲存的變更。請先儲存。
+App/Wiki/DidNotStart: 「$1」未能啟動。
+App/Wiki/NoTiddlers: 這不是可以接收條目的 TiddlyWiki。
+App/Wiki/IsOpen: 此維基已開啟。請選擇其他名稱。
+App/Wiki/NewReady: 新維基已準備就緒。
+App/Wiki/NotInList: 「$1」不在維基列表中。
+App/Wiki/NotInListHint: 只要開啟過一次，通往它的連結就能使用。
+App/Wiki/FindIt: 尋找…
+App/Wiki/Permission: 要允許「$1」使用 $2 權限嗎？
+App/Wiki/ShowFiles: 要允許「$1」顯示此資料夾中的檔案嗎？
+App/Wiki/OpenLink: 要用其他程式開啟此連結嗎？
+App/Wiki/NotReachable: 其他電腦無法連線到「$1」
+App/Wiki/NoFile: 此視窗沒有對應的維基檔案
+App/Wiki/NotSaved: 您的變更未能儲存。
+App/Wiki/StillNotSaved: 維基未能儲存。
+
+App/NoPage: 此版本沒有 $1 頁面
+App/NoPageHint: Chromium 的命令列參數仍然有效：啟動 TiddlyDesktop 時將它們加到命令列，例如 --force-device-scale-factor=1.5
+
+App/Changed/Outside: 「$1」已在此視窗之外變更。
+App/Changed/OutsideHint: 重新載入即可看到這些變更。如果直接繼續，儲存時會將它們與您的變更合併。
+App/Changed/Also: 「$1」在此視窗之外也有變更。
+App/Changed/BroughtIn: 您的變更已儲存，另一邊的下列條目也已寫入檔案：
+App/Changed/WhenLoaded: 重新載入維基後就能看到它們。
+App/Changed/LoadAgain: 重新載入
+App/Changed/GoOn: 繼續
+App/Changed/More/other: … 以及另外 $1 個
+
+App/Unsaved/Closed: 「$1」在全部儲存之前就關閉了。
+App/Unsaved/Kept: 已保留下列變更：
+App/Unsaved/KeptFrom: 已保留 $1 的下列變更：
+App/Unsaved/Locked: 保留的變更是以另一組密碼加密，因此無法用目前的密碼還原。
+App/Unsaved/Bring: 還原變更
+App/Unsaved/NotNow: 以後再說
+App/Unsaved/Throw: 捨棄變更
+
+App/Crashed/Twice: 「$1」已兩次停止運作。
+App/Crashed/Hint: 未儲存的內容已保留下來。
+App/Crashed/Again: 再試一次
+App/Crashed/Close: 關閉
+
+App/Copy/Exists: $1 已存在。請選擇其他名稱。
+App/Copy/ExistsOrOpen: $1 已存在。請選擇其他名稱，或直接開啟它。
+App/Copy/Open: $1 已開啟。請先將它關閉，或選擇其他名稱。
+App/Copy/Nothing: $1 中沒有可複製的內容
+App/Copy/NoWiki: $1 不是 TiddlyWiki
+App/Copy/Answered: $1 回應了狀態碼 $2
+App/Copy/NotReached: 無法連線到 $1。
+App/Copy/Offline: 無法連線到 tiddlywiki.com，因此新維基使用 TiddlyDesktop 隨附的 TiddlyWiki，版本 $1。
+App/Copy/NoWikiAt: 在 $1 找不到維基
+App/Copy/NoCredentials: 登入憑證檔案不存在：$1
+
+App/Save/Empty: 無法儲存空的維基
+App/Save/NotThere: 此維基不能寫入 $1
+App/Save/OneAtATime: 在維基資料夾中，條目只能逐一還原。
+App/Save/SameMoment: 維基剛好在同一時間被儲存。請再試一次。
+App/Save/Unreadable: 此版本已無法讀取。
+
+App/Make/OnlyTiddlyWiki5: 只能更新使用 TiddlyWiki 5 的檔案。
+App/Make/Encrypted: 此維基已加密，只有它自己才能讀取其內容。
+App/Make/NoTiddlers: 在 $1 中找不到條目
+App/Make/OtherFile: 此維基的 TiddlyWiki 位於旁邊的另一個檔案中，只能與該檔案一起更新。
+App/Make/Lost: 未做任何變更，否則會遺失下列內容：$1
+App/Make/Already: 此維基已在使用 TiddlyWiki $1。
+App/Make/Pictures/other: $1 個圖片和其他檔案現已放入新維基的「files」資料夾。
+App/Make/NoPictures/other: 有 $1 個條目所顯示的檔案未能一併帶入。
+App/Make/Files/other: 內含 $1 個檔案的「files」資料夾現在位於新維基旁邊，新維基會從中讀取圖片。
+App/Make/NoFiles/other: 有 $1 個檔案未複製，因為 $2 中已有同名檔案。
+App/Make/NoFolder: $1 中沒有維基
+App/Make/Stopped: TiddlyWiki 在啟動時停止運作
+
+App/Phone/AccessTitle: 存取您的檔案
+App/Phone/AccessText: 您的維基是此裝置上的一般檔案，放在哪裡都可以。若要在原處開啟和儲存它們，TiddlyDesktop 需要存取所有檔案的權限。
+App/Phone/AccessYes: 前往設定
+App/Phone/NoAccess: TiddlyDesktop 無法存取您的檔案。
+App/Phone/NoPath: 此檔案並非存放在裝置本身，因此無法從這裡開啟。請先將它複製到裝置上。
+App/Phone/Missing: 它已被移動、重新命名或刪除，或是所在的記憶卡不在裝置中。
+App/Phone/Closed: 此維基已關閉。
+App/Phone/FolderName: 新資料夾的名稱
+App/Phone/Unsaved: 「$1」有未儲存的變更。
+App/Phone/UnsavedHint: 如果現在關閉，這些變更將會遺失。
+App/Phone/KeepOpen: 保持開啟
+App/Phone/CloseAnyway: 不儲存，直接關閉
+App/Phone/NotReachable: 其他裝置無法連線到「$1」
+App/Phone/OpenLink: 要用其他應用程式開啟此連結嗎？
+App/Phone/NoApp: 此裝置上沒有可以開啟它的應用程式。
+App/Phone/SavedTo: 已儲存到「下載」：$1
+App/Phone/NotSaved: 無法儲存「$1」。
+App/Phone/NotInListHint: 將它加入列表後，通往它的連結就能使用。
+App/Phone/LeftBehind: 有內容未儲存
+App/Phone/Search: 搜尋
+App/Phone/NewNote: 新增便條
+App/Phone/NoteTitle: 標題（可省略）
+App/Phone/NoteText: 寫點什麼
+App/Phone/NoteKeep: 儲存
+App/Phone/NoteKept: 已放入維基列表的收件匣
+App/Phone/NoteLarge: 這張圖片太大，無法放入便條。
+App/Phone/NoteFailed: 無法寫入便條。
+App/Phone/Find: 在此維基中尋找
+App/Phone/Previous: 上一個
+App/Phone/Next: 下一個
+App/Phone/Close: 關閉
+App/Phone/Size: 文字大小。輕觸即可恢復原始大小。
+App/Phone/Smaller: 縮小文字
+App/Phone/Larger: 放大文字
+App/Phone/Links: 連結
+App/Phone/CopyLinkTo: 複製下列內容的連結，供其他維基使用
+App/Phone/WholeWiki: 整個「$1」
+App/Phone/SearchTiddlers: 搜尋此維基的所有條目
+App/Phone/NoTiddler: 沒有標題包含此內容。
+App/Phone/LinkToWiki: 連結到其他維基
+App/Phone/SearchWikis: 搜尋您的其他維基
+App/Phone/LinkCopied: 已複製連結
+App/Phone/PullHint: 在維基頂端往下拉，可以尋找文字或調整大小
+App/Phone/NoHelper: TiddlyDesktop 的輔助程序無法在此裝置上啟動。

@@ -1,0 +1,11 @@
+title: $:/language/TiddlyDesktop/Help/Development/Text
+
+! ~GitHub
+
+~TiddlyDesktop 在 ~GitHub 上开发：
+
+https://github.com/TiddlyWiki/TiddlyDesktop
+
+! 使用 Chromium ~DevTools
+
+在任何 ~TiddlyDesktop 窗口中按 F12 键，即可打开 Chromium 的 ~DevTools

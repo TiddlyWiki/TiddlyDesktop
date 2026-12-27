@@ -1,0 +1,422 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: ठीक है
+Common/Cancel: रद्द करें
+
+Toolbar/AddWiki: विकि जोड़ें
+Toolbar/AddWikiFile: विकि फ़ाइल जोड़ें
+Toolbar/AddWikiFileHint: एक HTML फ़ाइल, जो TiddlyWiki है
+Toolbar/AddWikiFolder: विकि फ़ोल्डर जोड़ें
+Toolbar/AddWikiFolderHint: एक फ़ोल्डर, जिसमें tiddlywiki.info फ़ाइल है
+Toolbar/CreateWiki: नया विकि बनाएं
+Toolbar/CreateWikiFile: नई विकि फ़ाइल बनाएं
+Toolbar/CreateWikiFileHint: एक HTML फ़ाइल, TiddlyWiki $1 के साथ
+Toolbar/CreateWikiFolder: नया विकि फ़ोल्डर बनाएं
+Toolbar/CreateWikiFolderHint: एक फ़ोल्डर, जिसमें हर tiddler की अपनी अलग फ़ाइल होती है
+Toolbar/MyWiki: मेरा विकि
+Toolbar/CreateFromTemplate: टेंप्लेट से बनाएं
+Toolbar/NoTemplates: कोई टेंप्लेट मौजूद नहीं है – सेटिंग देखें
+Toolbar/Source: ($1 से)
+Toolbar/CloneExisting: मौजूदा विकि का क्लोन बनाएं
+Toolbar/NoWikisToClone: क्लोन बनाने के लिए कोई विकि नहीं है
+Toolbar/Settings: सेटिंग
+Toolbar/Help: सहायता
+Toolbar/Backstage: बैकस्टेज
+
+List/SearchPlaceholder: खोजें
+List/ClearSearch: खोज साफ़ करें
+List/DeleteUnusedTags: इस्तेमाल न होने वाले टैग मिटाएं
+List/Empty: शुरू करने के लिए कोई TiddlyWiki फ़ाइल या फ़ोल्डर जोड़ें। ऊपर दिए गए किसी बटन पर क्लिक करके उसे चुनें या अपने फ़ाइल मैनेजर से खींचकर यहां छोड़ें।
+List/NoneFound: किसी भी विकि के शीर्षक में यह नहीं है।
+List/Drop: अपनी TiddlyWiki फ़ाइलें जोड़ने के लिए उन्हें यहां छोड़ें
+
+Row/Untitled: बिना शीर्षक
+Row/Open: खोलें
+Row/Reveal: दिखाएं
+Row/History: इतिहास
+Row/HistoryHint: इस विकि के पुराने वर्शन
+Row/Remove: हटाएं
+Row/Advanced: उन्नत
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: अपडेट करें
+Row/UpdateHint: इस विकि को TiddlyDesktop के TiddlyWiki पर अपडेट करें
+
+Advanced/EnableBackups: बैकअप चालू करें
+Advanced/RevealBackups: बैकअप दिखाएं
+Advanced/Links: लिंक
+Advanced/LinksHint: इस विकि और दूसरे विकियों के बीच के लिंक
+Advanced/ToFolder: इससे फ़ोल्डर बनाएं…
+Advanced/ToFolderHint: इस फ़ाइल से एक विकि फ़ोल्डर बनाता है, जिसमें हर tiddler की अपनी अलग फ़ाइल होती है। यह विकि जैसा है वैसा ही रहता है।
+Advanced/ToFile: इससे एक ही फ़ाइल बनाएं…
+Advanced/ToFileHint: इस फ़ोल्डर से एक ही फ़ाइल बनाता है। यह विकि जैसा है वैसा ही रहता है।
+Advanced/Converting: इससे एक और विकि बनाया जा रहा है …
+Advanced/Title: शीर्षक:
+Advanced/Host: होस्ट:
+Advanced/Port: पोर्ट:
+Advanced/Credentials: क्रेडेंशियल:
+Advanced/Readers: पढ़ने वाले:
+Advanced/Writers: लिखने वाले:
+
+Update/Question: क्या TiddlyWiki को $1 से $2 पर अपडेट करना है?
+Update/Hint: TiddlyWiki के साथ आने वाले प्लगइन भी अपडेट हो जाते हैं। विकि अभी जैसा है, वैसा उसके इतिहास में बना रहता है, इसलिए आप कभी भी वापस जा सकते हैं।
+Update/Prerelease: प्री-रिलीज़ TiddlyWiki का ऐसा वर्शन है जिस पर अभी काम चल रहा है।
+Update/Yes: अपडेट करें
+Update/Working: अपडेट हो रहा है …
+Update/Done: इस विकि में अब TiddlyWiki $1 है।
+Update/Plugins: ये प्लगइन अपडेट किए गए: $1।
+Update/Own: इसमें TiddlyWiki के कुछ हिस्सों के अपने वर्शन हैं, जो वैसे ही रहते हैं: $1।
+Update/Advice: अगर कुछ पहले की तरह काम न करे, तो इसके इतिहास में इससे ठीक पहले वाला वर्शन चुनें।
+Update/History: इतिहास
+Update/Failed: विकि अपडेट नहीं हुआ।
+
+Found/Title: आपके विकियों में
+Found/None: किसी भी tiddler में यह नहीं है।
+Found/Count/one: $1 tiddler
+Found/Count/other: $1 tiddlers
+Found/Best/other: $1 tiddlers, सबसे उपयुक्त $2
+
+Inbox/Title: इनबॉक्स
+Inbox/Put: इसमें डालें…
+Inbox/Waiting: $1 के सेव होते ही हट जाएगा
+Inbox/Delete: यह नोट मिटाएं
+Inbox/NoWiki: पहले कोई विकि जोड़ें।
+Inbox/Unnamed: नोट $1
+
+Note/Window: नया नोट
+Note/Title: शीर्षक, अगर ज़रूरी हो
+Note/Text: कुछ लिखें
+Note/Hint: जब तक आप इसे कहीं नहीं डालते, यह विकि सूची के इनबॉक्स में रहेगा।
+Note/Keep: रखें
+
+History/Window: $1 का इतिहास
+History/Find: tiddler ढूंढें
+History/None: अभी कोई पुराना वर्शन नहीं है। अब से हर बार विकि सेव होने पर एक वर्शन रखा जाएगा।
+History/Today: आज $1
+History/Yesterday: कल $1
+History/Time: 0hh:0mm
+History/Date: DD MMM, 0hh:0mm
+History/DateAndYear: DD MMM YYYY, 0hh:0mm
+History/Now: अभी
+History/First: पहला वर्शन
+History/OnlySettings: सिर्फ़ सेटिंग
+History/WithDeleted: $1 (मिटाया गया)
+History/More/other: और $1 अन्य
+History/Choose: कोई वर्शन चुनें और देखें कि उसमें क्या बदला गया था।
+History/Back: इस वर्शन पर वापस जाएं
+History/BackHint: विकि अभी जैसा है, वैसा एक अलग वर्शन के रूप में बना रहता है
+History/Save: फ़ाइल के रूप में सेव करें…
+History/Changed: बदले गए
+History/New: नए
+History/Deleted: मिटाए गए
+History/System: सेटिंग और सिस्टम tiddlers
+History/Restore: इसे वापस लाएं
+History/StateNow: अभी
+History/StateDeleted: मिटाया गया
+
+Links/Window: $1 के लिंक
+Links/In: दूसरे विकियों से यहां आने वाले लिंक
+Links/NoneToTiddler: सूची के किसी दूसरे विकि में इस tiddler का लिंक नहीं है।
+Links/NoneToWiki: सूची के किसी दूसरे विकि में इस विकि का लिंक नहीं है।
+Links/Out: दूसरे विकियों पर जाने वाले लिंक
+Links/NoneOut: इस विकि में सूची के किसी दूसरे विकि का लिंक नहीं है।
+Links/LeadsTo: “$1” पर ले जाता है
+Links/LeadsToWiki: सीधे विकि पर ले जाता है
+Links/From: “$1” से
+Links/HintComputer: लिंक बनाने के लिए, आप जो टेक्स्ट लिख रहे हैं उस पर राइट क्लिक करें और “दूसरे विकि के tiddler का लिंक” चुनें। या किसी tiddler पर राइट क्लिक करें, “लिंक कॉपी करें” चुनें और उसे दूसरे विकि के किसी tiddler में चिपकाएं। लिंक विकि के नाम से चलता है, इसलिए वह तब भी काम करता है जब दोनों को कहीं और ले जाया गया हो या वे किसी दूसरे कंप्यूटर या फ़ोन पर हों।
+Links/HintPhone: लिंक बनाने के लिए, आप जो टेक्स्ट लिख रहे हैं उस पर उंगली दबाकर रखें और “दूसरे विकि का लिंक” पर टैप करें। या किसी विकि को ऊपर से नीचे की ओर खींचें, “लिंक कॉपी करें” पर टैप करें और उसे दूसरे विकि के किसी tiddler में चिपकाएं। लिंक विकि के नाम से चलता है, इसलिए वह तब भी काम करता है जब दोनों को कहीं और ले जाया गया हो या वे किसी दूसरे कंप्यूटर या फ़ोन पर हों।
+Links/Copy: लिंक कॉपी करें
+Links/CopyHint: दूसरे विकि के लिए इस tiddler का लिंक कॉपी करें
+
+Merge/Window: $1 के दो वर्शन
+Merge/Whole: जब से आपने यह विकि खोला है, इसकी फ़ाइल कहीं और से बदल दी गई है। दोनों की तुलना नहीं की जा सकती, क्योंकि tiddlers एन्क्रिप्ट किए हुए हैं या फ़ाइल का रूप अलग है।
+Merge/KeepBoth: दोनों रखें
+Merge/KeepMine: सिर्फ़ मेरा रखें
+Merge/WholeHint: “दोनों रखें” आपके वर्शन को विकि के पास ही एक नई फ़ाइल में डालता है और विंडो में दूसरा वर्शन दिखता है। “सिर्फ़ मेरा रखें” दूसरे वर्शन की जगह आपका वर्शन सेव करता है। दूसरा वर्शन बैकअप में बना रहता है।
+Merge/Tiddlers: जब से आपने यह विकि खोला है, इसकी फ़ाइल कहीं और से बदल दी गई है। ज़्यादातर बदलाव पहले ही मिला दिए गए हैं, लेकिन ये tiddlers दोनों तरफ़ बदले गए थे। आप कौन-सा वर्शन रखना चाहते हैं?
+Merge/Mine: आपका, खुली विंडो से
+Merge/Theirs: दूसरा, फ़ाइल से
+Merge/Deleted: मिटाया गया
+Merge/Save: विकि सेव करें
+Merge/Kept: दोनों वर्शन विकि के इतिहास में बने रहते हैं।
+Merge/Beside: आपका वर्शन अब एक अलग फ़ाइल में है: $1
+Merge/Saved: सेव हो गया।
+
+Settings/Window: TiddlyDesktop की सेटिंग
+Settings/Version: वर्शन $1
+Settings/Missing: यह tiddler मौजूद नहीं है।
+Settings/ResetToDefault: डिफ़ॉल्ट पर रीसेट करें
+
+Settings/Backups: बैकअप
+Settings/Backups/Classic: (ध्यान दें कि ~TiddlyWiki Classic के विकियों के बैकअप उसी विकि के अंदर मैनेज होते हैं – ~AdvancedOptions में "txtBackupFolder" देखें।)
+
+Settings/Flags: Chromium फ़्लैग
+Settings/Flags/Text: इन फ़्लैग से Chromium को कंट्रोल किया जाता है, जो ~TiddlyDesktop के अंदर का ब्राउज़र है।
+Settings/Flags/Reference: Chromium फ़्लैग की सूची
+Settings/Flags/Open: Chromium फ़्लैग खोलें
+
+Settings/Keys: खोज और नोट
+Settings/Keys/Text: जब तक ~TiddlyDesktop चल रहा है, ये शॉर्टकट हर प्रोग्राम में काम करते हैं। खोज, सूची के सभी विकियों के tiddlers में होती है, चाहे वे खुले हों या नहीं। नया नोट विकि सूची के इनबॉक्स में जाता है।
+Settings/Keys/Search: खोजें
+Settings/Keys/Note: नया नोट
+Settings/Keys/Taken: यह शॉर्टकट पहले से किसी दूसरे प्रोग्राम के पास है या यह डेस्कटॉप, प्रोग्रामों को शॉर्टकट नहीं देता।
+Settings/Keys/Unknown: यह शॉर्टकट नहीं है।
+Settings/Keys/Background: आखिरी विंडो बंद होने पर भी TiddlyDesktop को सिस्टम ट्रे में चालू रखें
+Settings/Keys/Linux: कुछ Linux डेस्कटॉप, जैसे Hyprland और Sway, सभी शॉर्टकट अपनी ही सेटिंग में रखते हैं। वहां शॉर्टकट को `tiddlydesktop-quicksilver --search` और `tiddlydesktop-quicksilver --note` से जोड़ें।
+Settings/Keys/PhoneSearch: विकि सूची का खोज फ़ील्ड, सूची के सभी विकियों के tiddlers में खोजता है, चाहे वे खुले हों या नहीं।
+Settings/Keys/PhoneNote: नए नोट विकि सूची के इनबॉक्स में जाते हैं। किसी भी ऐप्लिकेशन से टेक्स्ट या तस्वीर ~TiddlyDesktop के साथ शेयर करें, अपनी होम स्क्रीन पर “नया नोट” विजेट लगाएं या ~TiddlyDesktop के आइकॉन को थोड़ी देर दबाकर रखें।
+
+Settings/Look: रंग-रूप
+Settings/Look/OldBrowser: इस डिवाइस का ब्राउज़र इंजन नए रंग-रूप के लिए बहुत पुराना है, इसलिए आपको पुराने वर्शन का रंग-रूप दिख रहा है। Play Store से “Android System WebView” या Chrome को अपडेट करने पर यह बदल जाएगा।
+Settings/Look/Text: शुरुआती पेज की भाषा, पैलेट और थीम वही होती हैं जो बैकस्टेज विकि की हैं। आप उन्हें यहां भी चुन सकते हैं।
+Settings/Look/Language: भाषा
+Settings/Look/Palette: पैलेट
+Settings/Look/Theme: थीम
+Settings/Look/More: बैकस्टेज विकि की प्लगइन लाइब्रेरी में और थीम मौजूद हैं।
+Settings/Look/New: नया रंग-रूप
+Settings/Look/Original: पुराने वर्शन का रंग-रूप
+
+Settings/Memory: रफ़्तार और मेमोरी
+Settings/Memory/Pictures: जब तक विकि शुरू हो रहा हो, उसकी तस्वीर दिखाएं
+Settings/Memory/PicturesHint: तस्वीर विकि के शुरू हो जाने पर ली जाती है और इसी डिवाइस पर रहती है। एन्क्रिप्ट किए हुए विकि की तस्वीर कभी नहीं ली जाती।
+Settings/Memory/Sleep: <<minutes>> मिनट से इस्तेमाल न हुए विकियों को स्लीप मोड में डालें
+Settings/Memory/SleepHint: स्लीप मोड में विकि अपनी मेमोरी खाली कर देता है और अपनी एक तस्वीर दिखाता है। क्लिक करने पर वह उन्हीं खुले tiddlers के साथ जाग जाता है। जिस विकि में सेव न किए गए बदलाव हों या एडिटर खुला हो, वह जागता रहता है। 0 डालने पर सभी विकि जागते रहते हैं।
+
+Settings/Templates: टेंप्लेट
+Settings/Templates/Empty: खाली TiddlyWiki फ़ाइल
+Settings/Templates/EmptyPrerelease: खाली TiddlyWiki फ़ाइल (प्री-रिलीज़)
+Settings/Templates/Delete: मिटाएं
+Settings/Templates/DeleteHint: यह टेंप्लेट मिटाएं
+Settings/Templates/BuiltIn: (पहले से मौजूद)
+Settings/Templates/New: नया टेंप्लेट जोड़ें
+Settings/Templates/Caption: नाम:
+Settings/Templates/Source: स्रोत:
+Settings/Templates/Invalid: अमान्य स्रोत
+Settings/Templates/Add: टेंप्लेट जोड़ें
+Settings/Templates/Patterns: स्रोत इनमें से किसी एक पैटर्न जैसा होना चाहिए:
+Settings/Templates/Examples: उदाहरण:
+
+Settings/UserConfig: उपयोगकर्ता कॉन्फ़िगरेशन फ़ोल्डर
+Settings/UserConfig/Text: इस फ़ोल्डर में ~TiddlyDesktop अपना अंदरूनी कॉन्फ़िगरेशन रखता है। इसके सबफ़ोल्डर `user-config-tiddlywiki` में बैकस्टेज विकि है। अगर आपको ~TiddlyDesktop में समस्याएं आ रही हैं, तो पूरा कॉन्फ़िगरेशन फ़ोल्डर मिटाकर आप ~TiddlyDesktop को डिफ़ॉल्ट सेटिंग पर रीसेट कर सकते हैं।
+Settings/UserConfig/Open: उपयोगकर्ता कॉन्फ़िगरेशन फ़ोल्डर खोलें
+
+Settings/WikiListTitle: विकि सूची की विंडो का शीर्षक
+
+Help/Window: TiddlyDesktop की सहायता
+Help/Select: विषय-सूची में से कोई विषय चुनें। किसी विषय को खोलने के लिए तीर पर क्लिक करें।
+Help/Introduction: परिचय
+Help/Introduction/Version: यह TiddlyDesktop का वर्शन $1 है
+Help/Usage: इस्तेमाल
+Help/Backups: बैकअप
+Help/Internals: अंदरूनी जानकारी
+Help/Development: डेवलपमेंट
+
+Backstage/Title: ~TiddlyDesktop का बैकस्टेज
+Backstage/Subtitle: ~TiddlyDesktop के पर्दे के पीछे
+Backstage/ThisFolder: यह फ़ोल्डर
+
+App/OK: ठीक है
+App/Cancel: रद्द करें
+App/Allow: अनुमति दें
+App/DontAllow: अनुमति न दें
+App/Open: खोलें
+App/Later: बाद में
+
+App/Menu/File: फ़ाइल
+App/Menu/WikiList: विकि सूची
+App/Menu/NewWiki: नया विकि…
+App/Menu/NewFolderWiki: नया विकि फ़ोल्डर…
+App/Menu/OpenFile: फ़ाइल खोलें…
+App/Menu/OpenFolder: फ़ोल्डर खोलें…
+App/Menu/CloseWindow: विंडो बंद करें
+App/Menu/Quit: बाहर निकलें
+App/Menu/Edit: संपादित करें
+App/Menu/Undo: पूर्ववत करें
+App/Menu/Redo: फिर से करें
+App/Menu/Cut: काटें
+App/Menu/Copy: कॉपी करें
+App/Menu/Paste: चिपकाएं
+App/Menu/PasteAndMatchStyle: चिपकाएं और शैली मिलाएं
+App/Menu/Delete: मिटाएं
+App/Menu/SelectAll: सभी चुनें
+App/Menu/Link: दूसरे विकि के tiddler का लिंक…
+App/Menu/Find: ढूंढें…
+App/Menu/FindNext: अगला ढूंढें
+App/Menu/FindPrevious: पिछला ढूंढें
+App/Menu/View: देखें
+App/Menu/Reload: फिर से लोड करें
+App/Menu/ActualSize: असल साइज़
+App/Menu/ZoomIn: ज़ूम इन करें
+App/Menu/ZoomOut: ज़ूम आउट करें
+App/Menu/FullScreen: फ़ुल स्क्रीन चालू/बंद करें
+App/Menu/DevTools: डेवलपर टूल चालू/बंद करें
+App/Menu/Window: विंडो
+App/Menu/Minimize: छोटा करें
+App/Menu/Zoom: ज़ूम करें
+App/Menu/Front: सभी को सामने लाएं
+App/Menu/About: $1 के बारे में
+App/Menu/Services: सेवाएं
+App/Menu/Hide: $1 को छिपाएं
+App/Menu/HideOthers: अन्य को छिपाएं
+App/Menu/ShowAll: सभी दिखाएं
+App/Menu/QuitApp: $1 से बाहर निकलें
+
+App/Tray/Search: खोजें
+App/Tray/NewNote: नया नोट
+App/Tray/Settings: सेटिंग
+App/Tray/Help: सहायता
+
+App/Page/AddWord: शब्दकोश में जोड़ें
+App/Page/OpenLink: लिंक को ब्राउज़र में खोलें
+App/Page/CopyLink: लिंक कॉपी करें
+App/Page/CopyImage: इमेज कॉपी करें
+App/Page/SaveImage: इमेज इस रूप में सेव करें…
+App/Page/Link: दूसरे विकि के tiddler का लिंक…
+App/Page/CopyLinkTo: “$1” का लिंक कॉपी करें
+App/Page/Links: दूसरे विकियों से यहां आने वाले लिंक
+
+App/Bar/Find: पेज में ढूंढें
+App/Bar/Previous: पिछला (Shift+Enter)
+App/Bar/Next: अगला (Enter)
+App/Bar/Close: बंद करें (Esc)
+App/Bar/Count: $2 में से $1
+App/Bar/NotFound: नहीं मिला
+App/Bar/Smaller: छोटा करें
+App/Bar/Larger: बड़ा करें
+App/Bar/Reset: रीसेट करें
+App/Bar/Link: दूसरे विकि के tiddler का लिंक
+App/Bar/Tiddlers: Tiddlers
+App/Bar/WikiItself: पूरा विकि, $1
+App/Bar/NoTiddler: आपके दूसरे विकियों के किसी भी tiddler में यह नहीं है।
+App/Bar/NoCursor: कर्सर किसी टेक्स्ट में नहीं है, इसलिए लिंक कॉपी किया जाएगा। आप उसे जहां चाहें वहां चिपकाएं।
+App/Bar/Copied: लिंक कॉपी हो गया।
+
+App/Choose/NewWiki: नया विकि
+App/Choose/NewFolderWiki: नया विकि फ़ोल्डर
+App/Choose/CreateFolder: फ़ोल्डर बनाएं
+App/Choose/MyWiki: मेरा विकि
+
+App/Wiki/NotOpened: यह विकि खोला नहीं जा सका
+App/Wiki/NotAWiki: TiddlyWiki की कोई .html फ़ाइल या ऐसा फ़ोल्डर चुनें जिसमें tiddlywiki.info फ़ाइल हो।
+App/Wiki/Missing: उसे कहीं और ले जाया गया है, उसका नाम बदल दिया गया है, उसे मिटा दिया गया है या उसकी ड्राइव कनेक्ट नहीं है।
+App/Wiki/OpenFailed: विकि खोला नहीं जा सका।
+App/Wiki/NotCreated: विकि बनाया नहीं जा सका
+App/Wiki/SaveFirst: “$1” में ऐसे बदलाव हैं जो सेव नहीं हुए हैं। पहले उसे सेव करें।
+App/Wiki/DidNotStart: “$1” शुरू नहीं हुआ।
+App/Wiki/NoTiddlers: यह ऐसा TiddlyWiki नहीं है जिसमें tiddlers डाले जा सकें।
+App/Wiki/IsOpen: यह विकि खुला हुआ है। कोई दूसरा नाम चुनें।
+App/Wiki/NewReady: नया विकि तैयार है।
+App/Wiki/NotInList: “$1” विकियों की सूची में नहीं है।
+App/Wiki/NotInListHint: एक बार खुल जाने के बाद उसके लिंक काम करने लगते हैं।
+App/Wiki/FindIt: ढूंढें…
+App/Wiki/Permission: क्या “$1” को इसके इस्तेमाल की अनुमति देनी है: $2?
+App/Wiki/ShowFiles: क्या “$1” को इस फ़ोल्डर की फ़ाइलें दिखाने की अनुमति देनी है?
+App/Wiki/OpenLink: क्या यह लिंक किसी दूसरे प्रोग्राम से खोलना है?
+App/Wiki/NotReachable: दूसरे कंप्यूटर “$1” तक नहीं पहुंच सकते
+App/Wiki/NoFile: इस विंडो की कोई विकि फ़ाइल नहीं है
+App/Wiki/NotSaved: आपके बदलाव सेव नहीं हुए हैं।
+App/Wiki/StillNotSaved: विकि सेव नहीं हुआ है।
+
+App/NoPage: इस वर्शन में $1 के लिए कोई पेज नहीं है
+App/NoPageHint: Chromium के फ़्लैग फिर भी काम करते हैं: TiddlyDesktop शुरू करते समय उन्हें कमांड लाइन में जोड़ें, उदाहरण के लिए --force-device-scale-factor=1.5
+
+App/Changed/Outside: “$1” को इस विंडो के बाहर बदला गया है।
+App/Changed/OutsideHint: बदलाव देखने के लिए उसे फिर से लोड करें। अगर आप उनके बिना आगे बढ़ते हैं, तो सेव करने पर वे आपके बदलावों के साथ मिला दिए जाएंगे।
+App/Changed/Also: “$1” को इस विंडो के बाहर भी बदला गया है।
+App/Changed/BroughtIn: आपके बदलाव सेव हो गए हैं और दूसरी तरफ़ के ये tiddlers भी फ़ाइल में हैं:
+App/Changed/WhenLoaded: विकि के फिर से लोड होने पर ये आपको दिखेंगे।
+App/Changed/LoadAgain: फिर से लोड करें
+App/Changed/GoOn: जारी रखें
+App/Changed/More/other: … और $1 अन्य
+
+App/Unsaved/Closed: सब कुछ सेव होने से पहले ही “$1” बंद हो गया।
+App/Unsaved/Kept: ये बदलाव सुरक्षित रखे गए हैं:
+App/Unsaved/KeptFrom: $1 के ये बदलाव सुरक्षित रखे गए हैं:
+App/Unsaved/Locked: सुरक्षित रखे गए बदलाव किसी दूसरे पासवर्ड से एन्क्रिप्ट किए हुए हैं, इसलिए उन्हें इस पासवर्ड से वापस नहीं लाया जा सकता।
+App/Unsaved/Bring: वापस लाएं
+App/Unsaved/NotNow: अभी नहीं
+App/Unsaved/Throw: खारिज करें
+
+App/Crashed/Twice: “$1” ने दो बार काम करना बंद कर दिया है।
+App/Crashed/Hint: जो सेव नहीं हुआ था, उसे सुरक्षित रखा गया है।
+App/Crashed/Again: फिर से कोशिश करें
+App/Crashed/Close: बंद करें
+
+App/Copy/Exists: $1 पहले से मौजूद है। कोई दूसरा नाम चुनें।
+App/Copy/ExistsOrOpen: $1 पहले से मौजूद है। कोई दूसरा नाम चुनें या उसी को खोलें।
+App/Copy/Open: $1 खुला हुआ है। पहले उसे बंद करें या कोई दूसरा नाम चुनें।
+App/Copy/Nothing: $1 पर कॉपी करने के लिए कुछ नहीं है
+App/Copy/NoWiki: $1 पर कोई TiddlyWiki नहीं है
+App/Copy/Answered: $1 से यह जवाब मिला: $2
+App/Copy/NotReached: $1 तक नहीं पहुंचा जा सका।
+App/Copy/Offline: tiddlywiki.com तक नहीं पहुंचा जा सका, इसलिए नए विकि में वही TiddlyWiki है जो TiddlyDesktop के साथ आता है (वर्शन $1)।
+App/Copy/NoWikiAt: $1 पर कोई विकि नहीं है
+App/Copy/NoCredentials: क्रेडेंशियल वाली फ़ाइल मौजूद नहीं है: $1
+
+App/Save/Empty: खाली विकि सेव नहीं किया जाता
+App/Save/NotThere: इस विकि को $1 में लिखने की अनुमति नहीं है
+App/Save/OneAtATime: विकि फ़ोल्डर में tiddlers एक-एक करके वापस लाए जाते हैं।
+App/Save/SameMoment: विकि ठीक उसी समय सेव हुआ था। फिर से कोशिश करें।
+App/Save/Unreadable: यह वर्शन अब पढ़ा नहीं जा सकता।
+
+App/Make/OnlyTiddlyWiki5: सिर्फ़ TiddlyWiki 5 वाली फ़ाइल अपडेट की जा सकती है।
+App/Make/Encrypted: यह विकि एन्क्रिप्ट किया हुआ है, इसलिए इसे खुद विकि के अलावा कोई और नहीं पढ़ सकता।
+App/Make/NoTiddlers: $1 में कोई tiddler नहीं मिला
+App/Make/OtherFile: इस विकि का TiddlyWiki इसके पास ही एक अलग फ़ाइल में है। इसे सिर्फ़ उस फ़ाइल के साथ ही अपडेट किया जा सकता है।
+App/Make/Lost: कुछ भी नहीं बदला गया, क्योंकि ऐसा करने से यह खो जाता: $1
+App/Make/Already: इस विकि में पहले से TiddlyWiki $1 है।
+App/Make/Pictures/one: $1 तस्वीर या दूसरी फ़ाइल अब नए विकि के “files” फ़ोल्डर में है।
+App/Make/Pictures/other: $1 तस्वीरें और दूसरी फ़ाइलें अब नए विकि के “files” फ़ोल्डर में हैं।
+App/Make/NoPictures/one: $1 tiddler ऐसी फ़ाइल दिखाता है जो साथ नहीं लाई जा सकी।
+App/Make/NoPictures/other: $1 tiddlers ऐसी फ़ाइलें दिखाते हैं जो साथ नहीं लाई जा सकीं।
+App/Make/Files/one: $1 फ़ाइल वाला “files” फ़ोल्डर अब नए विकि के पास है, जो अपनी तस्वीरें वहीं से दिखाता है।
+App/Make/Files/other: $1 फ़ाइलों वाला “files” फ़ोल्डर अब नए विकि के पास है, जो अपनी तस्वीरें वहीं से दिखाता है।
+App/Make/NoFiles/one: $1 फ़ाइल कॉपी नहीं हुई, क्योंकि $2 में उसी नाम की एक और फ़ाइल पहले से है।
+App/Make/NoFiles/other: $1 फ़ाइलें कॉपी नहीं हुईं, क्योंकि $2 में उन्हीं नामों की दूसरी फ़ाइलें पहले से हैं।
+App/Make/NoFolder: $1 में कोई विकि नहीं है
+App/Make/Stopped: TiddlyWiki शुरू होते समय बंद हो गया
+
+App/Phone/AccessTitle: आपकी फ़ाइलों का ऐक्सेस
+App/Phone/AccessText: आपके विकि इस डिवाइस पर मौजूद साधारण फ़ाइलें हैं, चाहे आप उन्हें कहीं भी रखें। उन्हें वहीं खोलने और सेव करने के लिए TiddlyDesktop को सभी फ़ाइलों का ऐक्सेस चाहिए।
+App/Phone/AccessYes: सेटिंग पर जाएं
+App/Phone/NoAccess: TiddlyDesktop के पास आपकी फ़ाइलों का ऐक्सेस नहीं है।
+App/Phone/NoPath: यह फ़ाइल इसी डिवाइस पर सेव नहीं है, इसलिए इसे यहां से नहीं खोला जा सकता। पहले इसे डिवाइस पर कॉपी करें।
+App/Phone/Missing: उसे कहीं और ले जाया गया है, उसका नाम बदल दिया गया है, उसे मिटा दिया गया है या उसका कार्ड डिवाइस में नहीं है।
+App/Phone/Closed: यह विकि अब खुला नहीं है।
+App/Phone/FolderName: नए फ़ोल्डर का नाम
+App/Phone/Unsaved: “$1” में सेव न किए गए बदलाव हैं।
+App/Phone/UnsavedHint: अगर आप उसे अभी बंद करते हैं, तो वे खो जाएंगे।
+App/Phone/KeepOpen: खुला रखें
+App/Phone/CloseAnyway: सेव किए बिना बंद करें
+App/Phone/NotReachable: दूसरे डिवाइस “$1” तक नहीं पहुंच सकते
+App/Phone/OpenLink: क्या यह लिंक किसी दूसरे ऐप्लिकेशन से खोलना है?
+App/Phone/NoApp: इस डिवाइस का कोई भी ऐप्लिकेशन इसे नहीं खोल सकता।
+App/Phone/SavedTo: डाउनलोड में सेव किया गया: $1
+App/Phone/NotSaved: “$1” को सेव नहीं किया जा सका।
+App/Phone/NotInListHint: उसे सूची में जोड़ें, फिर उसके लिंक काम करेंगे।
+App/Phone/LeftBehind: सब कुछ सेव नहीं हुआ
+App/Phone/Search: खोजें
+App/Phone/NewNote: नया नोट
+App/Phone/NoteTitle: शीर्षक, अगर ज़रूरी हो
+App/Phone/NoteText: कुछ लिखें
+App/Phone/NoteKeep: रखें
+App/Phone/NoteKept: विकि सूची के इनबॉक्स में है
+App/Phone/NoteLarge: यह तस्वीर नोट के लिए बहुत बड़ी है।
+App/Phone/NoteFailed: नोट लिखा नहीं जा सका।
+App/Phone/Find: इस विकि में ढूंढें
+App/Phone/Previous: पिछला
+App/Phone/Next: अगला
+App/Phone/Close: बंद करें
+App/Phone/Size: टेक्स्ट का साइज़। मूल साइज़ के लिए टैप करें।
+App/Phone/Smaller: छोटा टेक्स्ट
+App/Phone/Larger: बड़ा टेक्स्ट
+App/Phone/Links: लिंक
+App/Phone/CopyLinkTo: दूसरे विकि के लिए इसका लिंक कॉपी करें
+App/Phone/WholeWiki: पूरा “$1”
+App/Phone/SearchTiddlers: इस विकि के सभी tiddlers में खोजें
+App/Phone/NoTiddler: किसी भी शीर्षक में यह नहीं है।
+App/Phone/LinkToWiki: दूसरे विकि का लिंक
+App/Phone/SearchWikis: अपने दूसरे विकियों में खोजें
+App/Phone/LinkCopied: लिंक कॉपी हो गया
+App/Phone/PullHint: विकि में टेक्स्ट ढूंढने या उसका साइज़ बदलने के लिए उसे ऊपर से नीचे की ओर खींचें
+App/Phone/NoHelper: TiddlyDesktop की सहायक प्रोसेस इस डिवाइस पर शुरू नहीं होती।

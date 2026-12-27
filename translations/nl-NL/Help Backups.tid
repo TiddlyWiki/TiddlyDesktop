@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+Als je met ~TiddlyWiki-bestanden werkt, wordt er automatisch een back-up gemaakt telkens wanneer bij het opslaan een bestand wordt overschreven. De vorige inhoud van het bestand wordt gekopieerd naar een back-upbestand met een naam als `\MyData\index.html_backup\index.20150107172517000.html`.
+
+De naam van het back-upbestand bestaat uit de naam van het ~TiddlyWiki-bestand en een datum:
+
+```
+index.20150109082810000.html
+```
+
+Het pad voor de back-ups kun je wijzigen bij de <<settings>>.
+
+Je kunt back-ups bewaren in een submap naast elk bestand:
+
+```
+./$filename$_backup/
+```
+
+Of je bewaart alle back-ups op één centrale plek:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Met `$filepath$` in het pad worden er vanzelf submappen gemaakt voor de map van elk bestand waarvan een back-up wordt gemaakt. De paden zien er dan zo uit: `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

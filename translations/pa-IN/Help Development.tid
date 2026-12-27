@@ -1,0 +1,11 @@
+title: $:/language/TiddlyDesktop/Help/Development/Text
+
+! ~GitHub
+
+~TiddlyDesktop ਦਾ ਵਿਕਾਸ ~GitHub ’ਤੇ ਹੁੰਦਾ ਹੈ:
+
+https://github.com/TiddlyWiki/TiddlyDesktop
+
+! Chromium ਦੇ ~DevTools ਦੀ ਵਰਤੋਂ
+
+F12 ਕੁੰਜੀ ~TiddlyDesktop ਦੀ ਕਿਸੇ ਵੀ ਵਿੰਡੋ ਵਿੱਚ Chromium ਦੇ ~DevTools ਖੋਲ੍ਹਦੀ ਹੈ।

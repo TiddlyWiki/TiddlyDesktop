@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+Záloha souboru s TiddlyWiki 5 se vytvoří automaticky pokaždé, když se při ukládání změn přepíše soubor. Předchozí obsah souboru se zkopíruje do souboru zálohy, který se jmenuje například `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Cesta k záloze může být absolutní, nebo relativní vůči složce, ve které je soubor ~TiddlyWiki. Může obsahovat tyto zástupné znaky:
+
+* `$filename$` zastupuje název souboru ~TiddlyWiki
+* `$filepath$` zastupuje celou cestu k souboru ~TiddlyWiki

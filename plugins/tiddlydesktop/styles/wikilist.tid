@@ -66,6 +66,12 @@ tags: $:/tags/Stylesheet
 	color: <<colour wikilist-url>>;
 }
 
+/* An address goes from left to right in every language */
+[dir=rtl] .td-wikilist .td-wiki-url {
+	direction: ltr;
+	text-align: right;
+}
+
 .td-wikilist .td-wikilist-item .td-wiki-toolbar {
 	font-size: 0.8em;
 	margin-top: 0.5em;

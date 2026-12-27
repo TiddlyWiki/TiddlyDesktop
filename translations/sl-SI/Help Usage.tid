@@ -1,0 +1,76 @@
+title: $:/language/TiddlyDesktop/Help/Usage/Text
+
+! Prvi koraki
+
+~TiddlyDesktop je poseben brskalnik, s katerim lahko neposredno delate z datotekami in mapami ~TiddlyWiki v svojem računalniku.
+
+Wikiji se odprejo v oknu ~TiddlyDesktopa. To zna vse, kar zna sodoben brskalnik, poleg tega pa spremembe shranjuje neposredno v datoteko.
+
+! Okno s seznamom wikijev
+
+Ob zagonu ~TiddlyDesktop prikaže okno s seznamom wikijev. Na njem so vsi wikiji, ki jih ~TiddlyDesktop pozna, tako da jih lahko odprete z enim klikom.
+
+Na začetku je seznam prazen. Wikije dodate tako:
+
+* Povlecite datoteke ali mape iz upravitelja datotek
+* Kliknite ''Dodaj wiki'', nato ''Dodaj wiki datoteko'' ali ''Dodaj wiki mapo'' in izberite datoteko ali mapo
+* Kliknite ''Ustvari nov wiki''
+
+Vsak wiki ima te gumbe:
+
+* ''odpri'' odpre wiki v novem oknu
+* ''pokaži'' pokaže datoteko ali mapo wikija v upravitelju datotek
+* ''zgodovina'' pokaže prejšnje različice wikija in povrne, kar je bilo spremenjeno ali izbrisano
+* ''odstrani'' odstrani datoteko ali mapo wikija s seznama. Sam wiki ostane, kjer je
+* ''napredno'' pokaže dodatne možnosti za datoteke in mape
+
+Iskalno polje nad seznamom išče po naslovih vaših wikijev in po tiddlerjih v vseh wikijih.
+
+!! Napredne možnosti
+
+* ''ustvarjaj varnostne kopije'' in ''pokaži varnostne kopije'' za varnostne kopije, ki nastanejo ob vsakem shranjevanju datoteke
+* ''povezave'' pokaže, kateri wikiji imajo povezave do tega, in obratno
+* ''naredi iz njega mapo'' in ''naredi iz njega eno datoteko'' naredita še en wiki druge vrste
+
+Do wiki map lahko prek HTTP dostopate tudi iz katerega koli brskalnika, dokler je wiki odprt v ~TiddlyDesktopu:
+
+* ''Gostitelj'': naslov IP, na katerem naj bo wiki dosegljiv. Naslov `127.0.0.1` pomeni, da je dosegljiv samo za brskalnike v istem računalniku, `0.0.0.0` pa, da je dosegljiv v vseh omrežjih
+* ''Vrata'': vrata, na katerih naj bo wiki dosegljiv. Za prvega so običajna `8080`. Vsak odprt wiki mora imeti svoja vrata
+* ''Poverilnice'': datoteka z imeni in gesli uporabnikov, `users.csv` v mapi wikija
+* ''Branje'' in ''Pisanje'': kdo sme wiki brati in kdo ga sme spreminjati. `(anon)` so vsi, `(authenticated)` so vsi z geslom
+
+Datoteka `tiddlywiki.info` v wiki mapi mora vsebovati oba vtičnika, ''tiddlyweb'' in ''filesystem''. Na primer:
+
+```
+{
+    "description": "Basic client-server edition",
+    "plugins": [
+        "tiddlywiki/tiddlyweb",
+        "tiddlywiki/filesystem",
+        "tiddlywiki/highlight"
+    ],
+    "themes": [
+        "tiddlywiki/vanilla",
+        "tiddlywiki/snowwhite"
+    ]
+}
+```
+
+Wiki odprete tako, da v brskalnik vnesete ta naslov:
+
+```
+http://<host>:<port>/
+```
+
+Na primer:
+
+```
+http://127.0.0.1:8080/
+```
+
+! Možnosti za ukazno vrstico
+
+Ko ~TiddlyDesktop zaženete iz terminala ali z bližnjico, lahko navedete wikije, ki naj jih odpre, in ti možnosti:
+
+* `--search` za iskanje po vseh wikijih
+* `--note` za pisanje novega zapiska

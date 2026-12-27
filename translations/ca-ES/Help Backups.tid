@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+Quan treballeu amb fitxers de ~TiddlyWiki, es fa automàticament una còpia de seguretat cada vegada que en desar se sobreescriu un fitxer. El contingut anterior del fitxer es copia en un fitxer de còpia de seguretat, amb un nom com ara `\MyData\index.html_backup\index.20150107172517000.html`.
+
+El nom del fitxer de còpia de seguretat es compon del nom del fitxer de ~TiddlyWiki i d’una data, així:
+
+```
+index.20150109082810000.html
+```
+
+El camí de les còpies de seguretat es pot canviar als <<settings>>.
+
+Podeu desar les còpies de seguretat en una subcarpeta al costat de cada fitxer:
+
+```
+./$filename$_backup/
+```
+
+O bé totes les còpies de seguretat en un mateix lloc:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Amb `$filepath$` al camí, es creen automàticament subcarpetes per a la carpeta de cada fitxer. Els camins queden aleshores així: `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

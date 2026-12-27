@@ -1,0 +1,76 @@
+title: $:/language/TiddlyDesktop/Help/Usage/Text
+
+! Primers passos
+
+~TiddlyDesktop és un navegador especial que us permet treballar directament amb els fitxers i les carpetes de ~TiddlyWiki del vostre ordinador.
+
+Els wikis s’obren en una finestra de ~TiddlyDesktop, que té totes les capacitats d’un navegador modern i, a més, pot desar els canvis directament al fitxer.
+
+! La finestra de la llista de wikis
+
+En iniciar-se, ~TiddlyDesktop mostra la llista de wikis. Conté tots els wikis que ~TiddlyDesktop coneix, perquè els pugueu obrir amb un sol clic.
+
+Al principi, la llista és buida. Podeu afegir wikis d’aquestes maneres:
+
+* Arrossegueu fitxers o carpetes des del gestor de fitxers
+* Feu clic a ''Afegeix un wiki'', després a ''Afegeix un fitxer wiki'' o ''Afegeix una carpeta wiki'', i trieu el fitxer o la carpeta
+* Feu clic a ''Crea un wiki nou''
+
+Cada wiki té aquests botons:
+
+* ''obre'' obre el wiki en una finestra nova
+* ''ubicació'' mostra el fitxer o la carpeta del wiki al gestor de fitxers
+* ''historial'' mostra versions anteriors del wiki i permet recuperar el que s’ha canviat o suprimit
+* ''treu'' treu el fitxer o la carpeta de la llista. El wiki mateix es queda on és
+* ''avançat'' mostra més opcions per a fitxers i carpetes
+
+El camp de cerca que hi ha damunt de la llista cerca als títols dels vostres wikis i als tiddlers de tots ells.
+
+!! Opcions avançades
+
+* ''activa les còpies de seguretat'' i ''mostra les còpies de seguretat'' per a les còpies que es fan d’un fitxer cada vegada que es desa
+* ''enllaços'' per veure quins wikis tenen enllaços a aquest, i a l’inrevés
+* ''fes-ne una carpeta'' i ''fes-ne un sol fitxer'' per crear un altre wiki de l’altre tipus
+
+També es pot accedir a les carpetes wiki per HTTP des de qualsevol navegador, mentre el wiki estigui obert a ~TiddlyDesktop:
+
+* ''Amfitrió'': l’adreça IP on s’ha de poder accedir al wiki. Amb `127.0.0.1` només s’hi pot accedir des de navegadors del mateix ordinador, amb `0.0.0.0` des de totes les xarxes
+* ''Port'': el port on s’ha de poder accedir al wiki. `8080` és l’opció habitual per al primer. Cada wiki obert necessita un port diferent
+* ''Credencials'': un fitxer amb els noms i les contrasenyes dels usuaris, `users.csv` a la carpeta del wiki
+* ''Accés de lectura'' i ''Accés d’escriptura'': qui pot llegir el wiki i qui el pot modificar. `(anon)` és tothom, `(authenticated)` és tothom que té una contrasenya
+
+El fitxer `tiddlywiki.info` de la carpeta wiki ha d’incloure els dos connectors ''tiddlyweb'' i ''filesystem''. Per exemple:
+
+```
+{
+    "description": "Basic client-server edition",
+    "plugins": [
+        "tiddlywiki/tiddlyweb",
+        "tiddlywiki/filesystem",
+        "tiddlywiki/highlight"
+    ],
+    "themes": [
+        "tiddlywiki/vanilla",
+        "tiddlywiki/snowwhite"
+    ]
+}
+```
+
+Per obrir el wiki, escriviu aquesta adreça en un navegador:
+
+```
+http://<host>:<port>/
+```
+
+Per exemple:
+
+```
+http://127.0.0.1:8080/
+```
+
+! Opcions de la línia d’ordres
+
+Quan inicieu ~TiddlyDesktop des d’un terminal o amb una drecera, podeu indicar els wikis que ha d’obrir i aquestes opcions:
+
+* `--search` per cercar a tots els wikis
+* `--note` per escriure una nota nova

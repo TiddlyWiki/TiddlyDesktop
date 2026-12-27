@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+~TiddlyWiki 파일로 작업할 때는 변경 사항을 저장하면서 파일을 덮어쓸 때마다 자동으로 백업이 만들어집니다. 파일의 이전 내용은 `\MyData\index.html_backup\index.20150107172517000.html` 같은 이름의 백업 파일로 복사됩니다.
+
+백업 파일의 이름은 다음과 같이 ~TiddlyWiki 파일의 이름에 날짜를 붙인 것입니다:
+
+```
+index.20150109082810000.html
+```
+
+백업 경로는 <<settings>>에서 바꿀 수 있습니다.
+
+다음과 같이 각 파일 옆의 하위 폴더에 백업을 저장할 수 있습니다:
+
+```
+./$filename$_backup/
+```
+
+또는 다음과 같이 백업을 한곳에 모아 저장할 수도 있습니다:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+백업 경로에 `$filepath$` 표시를 넣으면 백업하는 파일의 상위 폴더마다 하위 폴더가 자동으로 만들어집니다. 그러면 경로는 `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html` 같은 형태가 됩니다.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

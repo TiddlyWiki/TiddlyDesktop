@@ -1,0 +1,422 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: تأیید
+Common/Cancel: لغو
+
+Toolbar/AddWiki: افزودن ویکی
+Toolbar/AddWikiFile: افزودن فایل ویکی
+Toolbar/AddWikiFileHint: یک فایل HTML که خودش یک TiddlyWiki است
+Toolbar/AddWikiFolder: افزودن پوشه‌ی ویکی
+Toolbar/AddWikiFolderHint: پوشه‌ای که فایل tiddlywiki.info در آن است
+Toolbar/CreateWiki: ساختن ویکی جدید
+Toolbar/CreateWikiFile: ساختن فایل ویکی جدید
+Toolbar/CreateWikiFileHint: یک فایل HTML با TiddlyWiki $1
+Toolbar/CreateWikiFolder: ساختن پوشه‌ی ویکی جدید
+Toolbar/CreateWikiFolderHint: پوشه‌ای که در آن هر تیدلر یک فایل جداگانه است
+Toolbar/MyWiki: ویکی من
+Toolbar/CreateFromTemplate: ساختن از روی الگو
+Toolbar/NoTemplates: الگویی تعریف نشده است – تنظیمات را ببینید
+Toolbar/Source: (از $1)
+Toolbar/CloneExisting: کپی گرفتن از یک ویکی موجود
+Toolbar/NoWikisToClone: ویکی‌ای برای کپی گرفتن وجود ندارد
+Toolbar/Settings: تنظیمات
+Toolbar/Help: راهنما
+Toolbar/Backstage: پشت صحنه
+
+List/SearchPlaceholder: جستجو
+List/ClearSearch: پاک کردن جستجو
+List/DeleteUnusedTags: پاک کردن برچسب‌های بی‌استفاده
+List/Empty: برای شروع، یک فایل یا پوشه‌ی TiddlyWiki اضافه کنید. با دکمه‌های بالا آن را انتخاب کنید، یا آن را از مدیر فایل بکشید و اینجا رها کنید.
+List/NoneFound: این متن در عنوان هیچ ویکی‌ای نیست.
+List/Drop: فایل‌های TiddlyWiki را اینجا رها کنید تا اضافه شوند
+
+Row/Untitled: بی‌عنوان
+Row/Open: باز کردن
+Row/Reveal: نمایش در پوشه
+Row/History: تاریخچه
+Row/HistoryHint: نسخه‌های قبلی این ویکی
+Row/Remove: برداشتن
+Row/Advanced: پیشرفته
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: به‌روزرسانی
+Row/UpdateHint: به‌روزرسانی این ویکی به نسخه‌ی TiddlyWiki که همراه TiddlyDesktop است
+
+Advanced/EnableBackups: فعال کردن پشتیبان‌گیری
+Advanced/RevealBackups: نمایش نسخه‌های پشتیبان
+Advanced/Links: پیوندها
+Advanced/LinksHint: پیوندهای بین این ویکی و ویکی‌های دیگر
+Advanced/ToFolder: ساختن پوشه از آن…
+Advanced/ToFolderHint: از این فایل یک پوشه‌ی ویکی می‌سازد که در آن هر تیدلر یک فایل جداگانه است. خود این ویکی تغییری نمی‌کند.
+Advanced/ToFile: ساختن یک فایل واحد از آن…
+Advanced/ToFileHint: از این پوشه یک فایل واحد می‌سازد. خود این ویکی تغییری نمی‌کند.
+Advanced/Converting: در حال ساختن ویکی دیگری از آن…
+Advanced/Title: عنوان:
+Advanced/Host: میزبان:
+Advanced/Port: پورت:
+Advanced/Credentials: اطلاعات ورود:
+Advanced/Readers: اجازه‌ی خواندن:
+Advanced/Writers: اجازه‌ی نوشتن:
+
+Update/Question: از TiddlyWiki $1 به TiddlyWiki $2 به‌روزرسانی شود؟
+Update/Hint: افزونه‌هایی که همراه TiddlyWiki هستند نیز به‌روزرسانی می‌شوند. ویکی به همین شکلی که اکنون هست در تاریخچه‌اش می‌ماند، پس هر زمان که بخواهید می‌توانید به آن برگردید.
+Update/Prerelease: «پیش‌انتشار» نسخه‌ای از TiddlyWiki است که هنوز روی آن کار می‌شود.
+Update/Yes: به‌روزرسانی
+Update/Working: در حال به‌روزرسانی…
+Update/Done: این ویکی اکنون TiddlyWiki $1 دارد.
+Update/Plugins: افزونه‌های به‌روزشده: $1.
+Update/Own: این ویکی از بعضی بخش‌های TiddlyWiki نسخه‌ی خودش را دارد و آن‌ها همان‌طور که هستند می‌مانند: $1.
+Update/Advice: اگر چیزی مثل قبل کار نکرد، در تاریخچه‌ی آن نسخه‌ی پیش از این را انتخاب کنید.
+Update/History: تاریخچه
+Update/Failed: ویکی به‌روزرسانی نشد.
+
+Found/Title: در ویکی‌های شما
+Found/None: این متن در هیچ تیدلری نیست.
+Found/Count/one: $1 تیدلر
+Found/Count/other: $1 تیدلر
+Found/Best/other: $2 مورد برتر از $1 تیدلر
+
+Inbox/Title: صندوق ورودی
+Inbox/Put: گذاشتن در…
+Inbox/Waiting: پس از ذخیره‌ی «$1» از اینجا می‌رود
+Inbox/Delete: پاک کردن این یادداشت
+Inbox/NoWiki: اول یک ویکی اضافه کنید.
+Inbox/Unnamed: یادداشت $1
+
+Note/Window: یادداشت جدید
+Note/Title: عنوان، اگر لازم است
+Note/Text: چیزی بنویسید
+Note/Hint: یادداشت در صندوق ورودی فهرست ویکی‌ها می‌ماند تا جایی برایش انتخاب کنید.
+Note/Keep: نگه داشتن
+
+History/Window: تاریخچه‌ی $1
+History/Find: پیدا کردن تیدلر
+History/None: هنوز نسخه‌ی قبلی وجود ندارد. از این پس، هر بار که ویکی ذخیره شود یک نسخه نگه داشته می‌شود.
+History/Today: امروز $1
+History/Yesterday: دیروز $1
+History/Time: 0hh:0mm
+History/Date: 0MM/0DD، 0hh:0mm
+History/DateAndYear: YYYY/0MM/0DD، 0hh:0mm
+History/Now: اکنون
+History/First: نسخه‌ی اول
+History/OnlySettings: فقط تنظیمات
+History/WithDeleted: $1 (پاک‌شده)
+History/More/other: و $1 مورد دیگر
+History/Choose: نسخه‌ای را انتخاب کنید تا ببینید چه چیزی در آن تغییر کرده است.
+History/Back: برگشتن به این نسخه
+History/BackHint: ویکی به شکل کنونی‌اش به صورت یک نسخه‌ی جداگانه می‌ماند
+History/Save: ذخیره به صورت فایل…
+History/Changed: تغییرکرده
+History/New: جدید
+History/Deleted: پاک‌شده
+History/System: تنظیمات و تیدلرهای سیستمی
+History/Restore: بازگرداندن این تیدلر
+History/StateNow: اکنون
+History/StateDeleted: پاک‌شده
+
+Links/Window: پیوندهای $1
+Links/In: پیوندهای ویکی‌های دیگر به اینجا
+Links/NoneToTiddler: هیچ ویکی دیگری در فهرست به این تیدلر پیوند ندارد.
+Links/NoneToWiki: هیچ ویکی دیگری در فهرست به این ویکی پیوند ندارد.
+Links/Out: پیوندها به ویکی‌های دیگر
+Links/NoneOut: این ویکی به ویکی‌های دیگر فهرست پیوندی ندارد.
+Links/LeadsTo: به «$1» می‌رود
+Links/LeadsToWiki: به خود ویکی می‌رود
+Links/From: از «$1»
+Links/HintComputer: برای ساختن پیوند، روی متنی که می‌نویسید راست‌کلیک کنید و «پیوند به تیدلری در ویکی دیگر» را انتخاب کنید. یا روی یک تیدلر راست‌کلیک کنید، «کپی پیوند» را انتخاب کنید و آن را در تیدلری از یک ویکی دیگر بچسبانید. پیوند بر پایه‌ی نام ویکی است، پس حتی اگر هر دو ویکی جابه‌جا شده باشند یا روی کامپیوتر یا گوشی دیگری باشند، باز هم کار می‌کند.
+Links/HintPhone: برای ساختن پیوند، انگشتتان را روی متنی که می‌نویسید نگه دارید و روی «پیوند به ویکی دیگر» ضربه بزنید. یا ویکی را از بالا به پایین بکشید، روی «کپی پیوند» ضربه بزنید و آن را در تیدلری از یک ویکی دیگر بچسبانید. پیوند بر پایه‌ی نام ویکی است، پس حتی اگر هر دو ویکی جابه‌جا شده باشند یا روی کامپیوتر یا گوشی دیگری باشند، باز هم کار می‌کند.
+Links/Copy: کپی پیوند
+Links/CopyHint: کپی کردن پیوند به این تیدلر، برای یک ویکی دیگر
+
+Merge/Window: دو نسخه از $1
+Merge/Whole: از زمانی که این ویکی را باز کرده‌اید، فایل آن از جای دیگری تغییر کرده است. این دو را نمی‌توان با هم مقایسه کرد، چون تیدلرها رمزگذاری شده‌اند یا فایل ساختار دیگری دارد.
+Merge/KeepBoth: نگه داشتن هر دو
+Merge/KeepMine: نگه داشتن فقط نسخه‌ی من
+Merge/WholeHint: «نگه داشتن هر دو» نسخه‌ی شما را در فایل جدیدی کنار ویکی می‌گذارد و پنجره نسخه‌ی دیگر را نشان می‌دهد. «نگه داشتن فقط نسخه‌ی من» نسخه‌ی شما را به جای نسخه‌ی دیگر ذخیره می‌کند و آن نسخه در نسخه‌های پشتیبان می‌ماند.
+Merge/Tiddlers: از زمانی که این ویکی را باز کرده‌اید، فایل آن از جای دیگری تغییر کرده است. بیشتر تغییرات با هم ادغام شده‌اند، اما این تیدلرها در هر دو طرف تغییر کرده‌اند. کدام نسخه را می‌خواهید نگه دارید؟
+Merge/Mine: نسخه‌ی شما، از پنجره‌ی باز
+Merge/Theirs: نسخه‌ی دیگر، از فایل
+Merge/Deleted: پاک‌شده
+Merge/Save: ذخیره‌ی ویکی
+Merge/Kept: هر دو نسخه در تاریخچه‌ی ویکی می‌مانند.
+Merge/Beside: نسخه‌ی شما اکنون در فایل جداگانه‌ای است: $1
+Merge/Saved: ذخیره شد.
+
+Settings/Window: تنظیمات TiddlyDesktop
+Settings/Version: نسخه‌ی $1
+Settings/Missing: این تیدلر وجود ندارد.
+Settings/ResetToDefault: برگرداندن به پیش‌فرض
+
+Settings/Backups: نسخه‌های پشتیبان
+Settings/Backups/Classic: (نسخه‌های پشتیبان ویکی‌های ~TiddlyWiki Classic در خود آن ویکی تنظیم می‌شوند؛ «txtBackupFolder» را در ~AdvancedOptions ببینید.)
+
+Settings/Flags: گزینه‌های Chromium
+Settings/Flags/Text: این گزینه‌ها برای کنترل Chromium هستند، مرورگری که درون ~TiddlyDesktop کار می‌کند.
+Settings/Flags/Reference: فهرست گزینه‌های Chromium
+Settings/Flags/Open: باز کردن گزینه‌های Chromium
+
+Settings/Keys: جستجو و یادداشت‌ها
+Settings/Keys/Text: این میانبرها تا وقتی ~TiddlyDesktop در حال اجراست در همه‌ی برنامه‌ها کار می‌کنند. جستجو تیدلرهای همه‌ی ویکی‌های فهرست را می‌گردد، چه باز باشند چه نباشند. یادداشت جدید به صندوق ورودی فهرست ویکی‌ها می‌رود.
+Settings/Keys/Search: جستجو
+Settings/Keys/Note: یادداشت جدید
+Settings/Keys/Taken: برنامه‌ی دیگری از این میانبر استفاده می‌کند، یا این میزکار به برنامه‌ها میانبر نمی‌دهد.
+Settings/Keys/Unknown: این یک میانبر نیست.
+Settings/Keys/Background: ادامه‌ی کار TiddlyDesktop در ناحیه‌ی اعلان، وقتی آخرین پنجره‌ی آن بسته می‌شود
+Settings/Keys/Linux: بعضی میزکارهای لینوکس، مانند Hyprland و Sway، همه‌ی میانبرها را به تنظیمات خودشان می‌سپارند. در آنجا میانبرها را به `tiddlydesktop-quicksilver --search` و `tiddlydesktop-quicksilver --note` اختصاص دهید.
+Settings/Keys/PhoneSearch: کادر جستجوی فهرست ویکی‌ها تیدلرهای همه‌ی ویکی‌های فهرست را می‌گردد، چه باز باشند چه نباشند.
+Settings/Keys/PhoneNote: یادداشت‌های جدید به صندوق ورودی فهرست ویکی‌ها می‌روند. از هر برنامه‌ای متن یا تصویری را با ~TiddlyDesktop هم‌رسانی کنید، ابزارک «یادداشت جدید» را روی صفحه‌ی اصلی بگذارید، یا انگشتتان را کمی روی نماد ~TiddlyDesktop نگه دارید.
+
+Settings/Look: ظاهر
+Settings/Look/OldBrowser: موتور مرورگر این دستگاه برای ظاهر جدید بیش از حد قدیمی است، برای همین ظاهر نسخه‌های قبلی را می‌بینید. با به‌روزرسانی «Android System WebView» یا Chrome از فروشگاه Play این وضع تغییر می‌کند.
+Settings/Look/Text: زبان، پالت و قالب صفحه‌ی آغازین همان زبان، پالت و قالب ویکی پشت صحنه است. آن‌ها را اینجا هم می‌توانید انتخاب کنید.
+Settings/Look/Language: زبان
+Settings/Look/Palette: پالت
+Settings/Look/Theme: قالب
+Settings/Look/More: قالب‌های بیشتر در کتابخانه‌ی افزونه‌های ویکی پشت صحنه هستند.
+Settings/Look/New: ظاهر جدید
+Settings/Look/Original: ظاهر نسخه‌های قبلی
+
+Settings/Memory: سرعت و حافظه
+Settings/Memory/Pictures: نمایش تصویری از ویکی تا وقتی راه‌اندازی می‌شود
+Settings/Memory/PicturesHint: تصویر پس از راه‌اندازی ویکی گرفته می‌شود و روی همین دستگاه می‌ماند. از ویکی رمزگذاری‌شده هیچ‌وقت تصویری گرفته نمی‌شود.
+Settings/Memory/Sleep: خواباندن ویکی‌هایی که <<minutes>> دقیقه استفاده نشده‌اند
+Settings/Memory/SleepHint: ویکی خوابیده حافظه‌اش را آزاد می‌کند و تصویری از خودش نشان می‌دهد. با کلیک روی آن بیدار می‌شود و همان تیدلرها در آن باز هستند. ویکی‌ای که تغییرات ذخیره‌نشده یا ویرایشگر باز دارد بیدار می‌ماند. با عدد 0 همه‌ی ویکی‌ها بیدار می‌مانند.
+
+Settings/Templates: الگوها
+Settings/Templates/Empty: فایل خالی TiddlyWiki
+Settings/Templates/EmptyPrerelease: فایل خالی TiddlyWiki (پیش‌انتشار)
+Settings/Templates/Delete: پاک کردن
+Settings/Templates/DeleteHint: پاک کردن این الگو
+Settings/Templates/BuiltIn: (داخلی)
+Settings/Templates/New: افزودن الگوی جدید
+Settings/Templates/Caption: نام:
+Settings/Templates/Source: منبع:
+Settings/Templates/Invalid: منبع نامعتبر
+Settings/Templates/Add: افزودن الگو
+Settings/Templates/Patterns: منبع باید به یکی از این شکل‌ها باشد:
+Settings/Templates/Examples: نمونه‌ها:
+
+Settings/UserConfig: پوشه‌ی پیکربندی کاربر
+Settings/UserConfig/Text: ~TiddlyDesktop پیکربندی داخلی خود را در این پوشه نگه می‌دارد. زیرپوشه‌ی `user-config-tiddlywiki` پوشه‌ی ویکی پشت صحنه است. اگر با ~TiddlyDesktop مشکلی دارید، می‌توانید کل پوشه‌ی پیکربندی را پاک کنید تا ~TiddlyDesktop به تنظیمات پیش‌فرض برگردد.
+Settings/UserConfig/Open: باز کردن پوشه‌ی پیکربندی کاربر
+
+Settings/WikiListTitle: عنوان پنجره‌ی فهرست ویکی‌ها
+
+Help/Window: راهنمای TiddlyDesktop
+Help/Select: موضوعی را از فهرست مطالب انتخاب کنید. برای باز شدن یک موضوع، روی پیکان کلیک کنید.
+Help/Introduction: معرفی
+Help/Introduction/Version: این نسخه‌ی $1 از TiddlyDesktop است
+Help/Usage: طرز استفاده
+Help/Backups: نسخه‌های پشتیبان
+Help/Internals: ساختار داخلی
+Help/Development: توسعه
+
+Backstage/Title: پشت صحنه‌ی ~TiddlyDesktop
+Backstage/Subtitle: آنچه پشت پرده‌ی ~TiddlyDesktop می‌گذرد
+Backstage/ThisFolder: این پوشه
+
+App/OK: تأیید
+App/Cancel: لغو
+App/Allow: اجازه دادن
+App/DontAllow: اجازه ندادن
+App/Open: باز کردن
+App/Later: بعداً
+
+App/Menu/File: فایل
+App/Menu/WikiList: فهرست ویکی‌ها
+App/Menu/NewWiki: ویکی جدید…
+App/Menu/NewFolderWiki: پوشه‌ی ویکی جدید…
+App/Menu/OpenFile: باز کردن فایل…
+App/Menu/OpenFolder: باز کردن پوشه…
+App/Menu/CloseWindow: بستن پنجره
+App/Menu/Quit: خروج
+App/Menu/Edit: ویرایش
+App/Menu/Undo: واگرد
+App/Menu/Redo: انجام دوباره
+App/Menu/Cut: برش
+App/Menu/Copy: کپی
+App/Menu/Paste: چسباندن
+App/Menu/PasteAndMatchStyle: چسباندن و هماهنگ کردن سبک
+App/Menu/Delete: حذف
+App/Menu/SelectAll: انتخاب همه
+App/Menu/Link: پیوند به تیدلری در ویکی دیگر…
+App/Menu/Find: پیدا کردن…
+App/Menu/FindNext: پیدا کردن بعدی
+App/Menu/FindPrevious: پیدا کردن قبلی
+App/Menu/View: نمایش
+App/Menu/Reload: بارگذاری دوباره
+App/Menu/ActualSize: اندازه‌ی واقعی
+App/Menu/ZoomIn: بزرگ‌نمایی
+App/Menu/ZoomOut: کوچک‌نمایی
+App/Menu/FullScreen: حالت تمام‌صفحه
+App/Menu/DevTools: ابزارهای توسعه‌دهنده
+App/Menu/Window: پنجره
+App/Menu/Minimize: کوچک کردن
+App/Menu/Zoom: زوم
+App/Menu/Front: آوردن همه به جلو
+App/Menu/About: درباره‌ی $1
+App/Menu/Services: سرویس‌ها
+App/Menu/Hide: پنهان کردن $1
+App/Menu/HideOthers: پنهان کردن بقیه
+App/Menu/ShowAll: نمایش همه
+App/Menu/QuitApp: خروج از $1
+
+App/Tray/Search: جستجو
+App/Tray/NewNote: یادداشت جدید
+App/Tray/Settings: تنظیمات
+App/Tray/Help: راهنما
+
+App/Page/AddWord: افزودن به واژه‌نامه
+App/Page/OpenLink: باز کردن پیوند در مرورگر
+App/Page/CopyLink: کپی پیوند
+App/Page/CopyImage: کپی تصویر
+App/Page/SaveImage: ذخیره‌ی تصویر با نام…
+App/Page/Link: پیوند به تیدلری در ویکی دیگر…
+App/Page/CopyLinkTo: کپی پیوند به «$1»
+App/Page/Links: پیوندهای ویکی‌های دیگر به آن
+
+App/Bar/Find: پیدا کردن در صفحه
+App/Bar/Previous: قبلی (Shift+Enter)
+App/Bar/Next: بعدی (Enter)
+App/Bar/Close: بستن (Esc)
+App/Bar/Count: $1 از $2
+App/Bar/NotFound: پیدا نشد
+App/Bar/Smaller: کوچک‌تر
+App/Bar/Larger: بزرگ‌تر
+App/Bar/Reset: بازنشانی
+App/Bar/Link: پیوند به تیدلری در ویکی دیگر
+App/Bar/Tiddlers: تیدلرها
+App/Bar/WikiItself: خود ویکی، $1
+App/Bar/NoTiddler: این متن در هیچ تیدلری از ویکی‌های دیگر شما نیست.
+App/Bar/NoCursor: مکان‌نما در هیچ متنی نیست، برای همین پیوند کپی می‌شود. آن را هر جا که می‌خواهید بچسبانید.
+App/Bar/Copied: پیوند کپی شد.
+
+App/Choose/NewWiki: ویکی جدید
+App/Choose/NewFolderWiki: پوشه‌ی ویکی جدید
+App/Choose/CreateFolder: ساختن پوشه
+App/Choose/MyWiki: ویکی من
+
+App/Wiki/NotOpened: این ویکی باز نشد
+App/Wiki/NotAWiki: یک فایل HTML از نوع TiddlyWiki یا پوشه‌ای را انتخاب کنید که فایل tiddlywiki.info در آن باشد.
+App/Wiki/Missing: جابه‌جا شده، نامش تغییر کرده یا پاک شده است، یا درایو آن وصل نیست.
+App/Wiki/OpenFailed: ویکی باز نشد.
+App/Wiki/NotCreated: ویکی ساخته نشد
+App/Wiki/SaveFirst: ویکی «$1» تغییرات ذخیره‌نشده دارد. اول آن را ذخیره کنید.
+App/Wiki/DidNotStart: ویکی «$1» راه‌اندازی نشد.
+App/Wiki/NoTiddlers: این TiddlyWiki نمی‌تواند تیدلر دریافت کند.
+App/Wiki/IsOpen: این ویکی باز است. نام دیگری انتخاب کنید.
+App/Wiki/NewReady: ویکی جدید آماده است.
+App/Wiki/NotInList: ویکی «$1» در فهرست ویکی‌ها نیست.
+App/Wiki/NotInListHint: وقتی یک بار باز شود، پیوندها به آن کار می‌کنند.
+App/Wiki/FindIt: پیدا کردن آن…
+App/Wiki/Permission: ویکی «$1» اجازه دارد از $2 استفاده کند؟
+App/Wiki/ShowFiles: ویکی «$1» اجازه دارد فایل‌های این پوشه را نمایش دهد؟
+App/Wiki/OpenLink: این پیوند با برنامه‌ی دیگری باز شود؟
+App/Wiki/NotReachable: ویکی «$1» برای کامپیوترهای دیگر در دسترس نیست
+App/Wiki/NoFile: این پنجره فایل ویکی ندارد
+App/Wiki/NotSaved: تغییرات شما ذخیره نشده است.
+App/Wiki/StillNotSaved: ویکی ذخیره نشده است.
+
+App/NoPage: این نسخه صفحه‌ای برای $1 ندارد
+App/NoPageHint: گزینه‌های Chromium همچنان کار می‌کنند: هنگام اجرای TiddlyDesktop آن‌ها را به خط فرمان اضافه کنید، برای نمونه: TiddlyDesktop --force-device-scale-factor=1.5
+
+App/Changed/Outside: ویکی «$1» بیرون از این پنجره تغییر کرده است.
+App/Changed/OutsideHint: برای دیدن تغییرات، آن را دوباره بارگذاری کنید. اگر بدون آن‌ها ادامه دهید، هنگام ذخیره با تغییرات شما ادغام می‌شوند.
+App/Changed/Also: ویکی «$1» بیرون از این پنجره هم تغییر کرده است.
+App/Changed/BroughtIn: تغییرات شما ذخیره شد و این تیدلرها از طرف دیگر نیز در فایل هستند:
+App/Changed/WhenLoaded: وقتی ویکی دوباره بارگذاری شود، آن‌ها را می‌بینید.
+App/Changed/LoadAgain: بارگذاری دوباره
+App/Changed/GoOn: ادامه دادن
+App/Changed/More/other: … و $1 مورد دیگر
+
+App/Unsaved/Closed: ویکی «$1» پیش از ذخیره شدن همه‌چیز بسته شد.
+App/Unsaved/Kept: این تغییرات نگه داشته شده‌اند:
+App/Unsaved/KeptFrom: این تغییرات مربوط به $1 نگه داشته شده‌اند:
+App/Unsaved/Locked: تغییرات نگه‌داشته‌شده با رمز دیگری رمزگذاری شده‌اند، برای همین با این رمز نمی‌توان آن‌ها را بازگرداند.
+App/Unsaved/Bring: بازگرداندن آن‌ها
+App/Unsaved/NotNow: حالا نه
+App/Unsaved/Throw: دور انداختن آن‌ها
+
+App/Crashed/Twice: ویکی «$1» دو بار از کار افتاده است.
+App/Crashed/Hint: آنچه ذخیره نشده بود نگه داشته شده است.
+App/Crashed/Again: تلاش دوباره
+App/Crashed/Close: بستن آن
+
+App/Copy/Exists: فایل یا پوشه‌ی $1 از قبل وجود دارد. نام دیگری انتخاب کنید.
+App/Copy/ExistsOrOpen: فایل یا پوشه‌ی $1 از قبل وجود دارد. نام دیگری انتخاب کنید، یا به جای آن همان را باز کنید.
+App/Copy/Open: ویکی $1 باز است. اول آن را ببندید، یا نام دیگری انتخاب کنید.
+App/Copy/Nothing: چیزی برای کپی در $1 نیست
+App/Copy/NoWiki: هیچ TiddlyWiki در $1 نیست
+App/Copy/Answered: پاسخ $1 این بود: $2
+App/Copy/NotReached: دسترسی به $1 ممکن نشد.
+App/Copy/Offline: دسترسی به tiddlywiki.com ممکن نشد، برای همین ویکی جدید از TiddlyWiki همراه TiddlyDesktop استفاده می‌کند، نسخه‌ی $1.
+App/Copy/NoWikiAt: هیچ ویکی‌ای در $1 نیست
+App/Copy/NoCredentials: فایل اطلاعات ورود وجود ندارد: $1
+
+App/Save/Empty: ویکی خالی ذخیره نمی‌شود
+App/Save/NotThere: این ویکی اجازه ندارد در $1 بنویسد
+App/Save/OneAtATime: در پوشه‌ی ویکی، تیدلرها یکی‌یکی بازگردانده می‌شوند.
+App/Save/SameMoment: ویکی در همان لحظه ذخیره شد. دوباره امتحان کنید.
+App/Save/Unreadable: این نسخه دیگر خواندنی نیست.
+
+App/Make/OnlyTiddlyWiki5: فقط فایلی را که TiddlyWiki 5 دارد می‌توان به‌روزرسانی کرد.
+App/Make/Encrypted: این ویکی رمزگذاری شده است، برای همین جز خود ویکی چیزی نمی‌تواند آن را بخواند.
+App/Make/NoTiddlers: هیچ تیدلری در $1 پیدا نشد
+App/Make/OtherFile: در این ویکی، TiddlyWiki در فایل جداگانه‌ای کنار آن است. فقط همراه با آن فایل می‌توان آن را به‌روزرسانی کرد.
+App/Make/Lost: چیزی تغییر نکرد، چون با این کار چیزهایی از دست می‌رفت: $1
+App/Make/Already: این ویکی از قبل TiddlyWiki $1 دارد.
+App/Make/Pictures/one: اکنون $1 تصویر یا فایل دیگر در پوشه‌ی «files» ویکی جدید است.
+App/Make/Pictures/other: اکنون $1 تصویر و فایل دیگر در پوشه‌ی «files» ویکی جدید است.
+App/Make/NoPictures/one: $1 تیدلر فایلی را نمایش می‌دهد که کپی کردنش ممکن نبود.
+App/Make/NoPictures/other: $1 تیدلر فایل‌هایی را نمایش می‌دهد که کپی کردنشان ممکن نبود.
+App/Make/Files/one: پوشه‌ی «files» با $1 فایل اکنون کنار ویکی جدید است و ویکی تصویرهایش را از آنجا نمایش می‌دهد.
+App/Make/Files/other: پوشه‌ی «files» با $1 فایل اکنون کنار ویکی جدید است و ویکی تصویرهایش را از آنجا نمایش می‌دهد.
+App/Make/NoFiles/one: $1 فایل کپی نشد، چون فایل دیگری با همین نام در $2 هست.
+App/Make/NoFiles/other: $1 فایل کپی نشد، چون فایل‌های دیگری با همین نام‌ها در $2 هست.
+App/Make/NoFolder: هیچ ویکی‌ای در $1 نیست
+App/Make/Stopped: کار TiddlyWiki هنگام راه‌اندازی متوقف شد
+
+App/Phone/AccessTitle: دسترسی به فایل‌های شما
+App/Phone/AccessText: ویکی‌های شما فایل‌هایی معمولی روی این دستگاه هستند، هر جا که آن‌ها را نگه دارید. TiddlyDesktop برای باز کردن و ذخیره‌ی آن‌ها در همان جا، به همه‌ی فایل‌ها دسترسی لازم دارد.
+App/Phone/AccessYes: رفتن به تنظیمات
+App/Phone/NoAccess: برنامه‌ی TiddlyDesktop به فایل‌های شما دسترسی ندارد.
+App/Phone/NoPath: این فایل روی خود دستگاه نیست، برای همین نمی‌توان آن را از اینجا باز کرد. اول آن را روی دستگاه کپی کنید.
+App/Phone/Missing: جابه‌جا شده، نامش تغییر کرده یا پاک شده است، یا کارت حافظه‌ی آن در دستگاه نیست.
+App/Phone/Closed: این ویکی دیگر باز نیست.
+App/Phone/FolderName: نام پوشه‌ی جدید
+App/Phone/Unsaved: ویکی «$1» تغییرات ذخیره‌نشده دارد.
+App/Phone/UnsavedHint: اگر اکنون آن را ببندید، از دست می‌روند.
+App/Phone/KeepOpen: باز بماند
+App/Phone/CloseAnyway: بستن بدون ذخیره
+App/Phone/NotReachable: ویکی «$1» برای دستگاه‌های دیگر در دسترس نیست
+App/Phone/OpenLink: این پیوند با برنامه‌ی دیگری باز شود؟
+App/Phone/NoApp: هیچ برنامه‌ای در این دستگاه نمی‌تواند این را باز کند.
+App/Phone/SavedTo: در «بارگیری‌ها» ذخیره شد: $1
+App/Phone/NotSaved: ذخیره‌ی «$1» ممکن نشد.
+App/Phone/NotInListHint: آن را به فهرست اضافه کنید تا پیوندها به آن کار کنند.
+App/Phone/LeftBehind: بعضی چیزها ذخیره نشده است
+App/Phone/Search: جستجو
+App/Phone/NewNote: یادداشت جدید
+App/Phone/NoteTitle: عنوان، اگر لازم است
+App/Phone/NoteText: چیزی بنویسید
+App/Phone/NoteKeep: نگه داشتن
+App/Phone/NoteKept: در صندوق ورودی فهرست ویکی‌ها
+App/Phone/NoteLarge: این تصویر برای یادداشت خیلی بزرگ است.
+App/Phone/NoteFailed: یادداشت نوشته نشد.
+App/Phone/Find: پیدا کردن در این ویکی
+App/Phone/Previous: قبلی
+App/Phone/Next: بعدی
+App/Phone/Close: بستن
+App/Phone/Size: اندازه‌ی متن. برای اندازه‌ی اصلی ضربه بزنید.
+App/Phone/Smaller: متن کوچک‌تر
+App/Phone/Larger: متن بزرگ‌تر
+App/Phone/Links: پیوندها
+App/Phone/CopyLinkTo: کپی پیوند، برای یک ویکی دیگر، به:
+App/Phone/WholeWiki: کل ویکی «$1»
+App/Phone/SearchTiddlers: جستجو در همه‌ی تیدلرهای این ویکی
+App/Phone/NoTiddler: این متن در هیچ عنوانی نیست.
+App/Phone/LinkToWiki: پیوند به ویکی دیگر
+App/Phone/SearchWikis: جستجو در ویکی‌های دیگر شما
+App/Phone/LinkCopied: پیوند کپی شد
+App/Phone/PullHint: برای پیدا کردن متن در ویکی یا تغییر اندازه‌ی آن، ویکی را از بالا به پایین بکشید
+App/Phone/NoHelper: فرایند کمکی TiddlyDesktop در این دستگاه راه‌اندازی نمی‌شود.

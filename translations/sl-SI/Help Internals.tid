@@ -1,0 +1,58 @@
+title: $:/language/TiddlyDesktop/Help/Internals/Text
+
+! Zgradba
+
+~TiddlyDesktop je tudi sam ~TiddlyWiki, mešanica oblike za Node.js in oblike za brskalnik. Drugače kot datoteke HTML ~TiddlyWiki v navadnem brskalniku zaodrni wiki prek Node.js hrani vsak tiddler kot svojo datoteko, hkrati pa prikazuje svoj uporabniški vmesnik neposredno v oknu »Zaodrje«.
+
+!! Program ~TiddlyDesktop
+
+Glavni program ~TiddlyDesktop je zgrajen z Electronom in se začne z datoteko `src/main.js`. Okno s seznamom wikijev najprej pokaže s sliko od zadnjič in naloži zaodrni wiki, ki nato v to okno izriše pravi seznam.
+
+Program zaodrnemu wikiju prek globalnega `$tw.desktop` ponuja osnovne storitve. Namenjene so predvsem upravljanju »oken wikijev«. Vsako od njih je lahko:
+
+* »Okno zaodrnega tiddlerja«, ki prikazuje tiddler iz zaodrnega wikija
+* »Okno wiki datoteke«, ki prikazuje izolirano datoteko HTML ~TiddlyWiki, ki jo je mogoče urejati
+* »Okno wiki mape«, ki prikazuje izolirano wiki mapo ~TiddlyWiki
+
+Poleg tega obstaja posebno okno, ki prikazuje sam zaodrni wiki.
+
+!!! Naslovi v ~TiddlyDesktopu
+
+Za različne vrste oken ~TiddlyDesktop uporablja svoje naslove:
+
+* `backstage://<title>` za okno zaodrnega tiddlerja
+* `wikifile://<path>` za okno wiki datoteke
+* `wikifolder://<path>` za okno wiki mape
+
+!! Zaodrni wiki
+
+Zaodrni wiki vsebuje uporabniški vmesnik in konfiguracijo ~TiddlyDesktopa. Na začetku je prazen, razen zaodrnih vtičnikov (glejte spodaj).
+
+Konfiguracija v zaodrnem wikiju obsega:
+
+* `$:/TiddlyDesktop/Config/title/<url>` z berljivim naslovom wikija
+* `$:/TiddlyDesktop/Config/favicon/<url>` z ikono wikija
+* `$:/TiddlyDesktop/Config/host/<url>` z naslovom IP, na katerem je wiki mapa dosegljiva prek HTTP
+* `$:/TiddlyDesktop/Config/port/<url>` z vrati, na katerih je wiki mapa dosegljiva prek HTTP
+
+!! Zaodrni vtičniki
+
+Zaodrni wiki vsebuje vtičnik `tiddlywiki/tiddlydesktop`, ki mu doda spodaj našteto. V wikije, ki jih odpirate v ~TiddlyDesktopu, se ta vtičnik ne doda.
+
+* Več sporočil, ki jih obdela korenski gradnik:
+** `tiddlydesktop-open-backstage-wiki` odpre okno zaodrnega wikija
+** `tiddlydesktop-add-wiki-url` doda wiki datoteko ali wiki mapo z njenim naslovom URL
+** `tiddlydesktop-add-wiki-path` doda wiki datoteko ali wiki mapo z njeno potjo
+** `tiddlydesktop-remove-wiki-url` s seznama odstrani wiki s tem naslovom URL
+** `tiddlydesktop-reveal-backups-wiki-url` pokaže mapo z varnostnimi kopijami wikija
+** `tiddlydesktop-open-config-folder` pokaže konfiguracijsko mapo ~TiddlyDesktopa
+** `tiddlydesktop-reveal-url-in-shell` pokaže, kje je wiki datoteka ali wiki mapa
+* Gradnik `<$droplink>`, kopijo gradnika `<$dropzone>` iz jedra, ki pozna tudi izvorno pot povlečenih datotek
+
+Vtičnik `tiddlywiki/quicksilver` doda videz začetne strani in vse, kar je na njej novega, na primer iskanje, zgodovino in nabiralnik.
+
+!! Kako je shranjen seznam wikijev
+
+Vsak vnos v oknu s seznamom wikijev je tiddler z oznako `wikilist`. Vnosi za wiki mape imajo še oznako `wikifolder`, vnosi za datoteke HTML ~TiddlyWiki pa oznako `wikifile`.
+
+Naslov tiddlerja je URL `wikifile://` ali `wikifolder://` datoteke oziroma wiki mape.

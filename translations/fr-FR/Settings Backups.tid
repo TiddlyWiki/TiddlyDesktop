@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+Pour les fichiers avec TiddlyWiki 5, une sauvegarde est créée automatiquement chaque fois qu’un enregistrement écrase un fichier. Le contenu précédent du fichier est copié dans un fichier de sauvegarde, dont le nom est par exemple `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Le chemin du fichier de sauvegarde peut être absolu, ou relatif au dossier qui contient le fichier ~TiddlyWiki. Il peut contenir ces éléments spéciaux :
+
+* `$filename$` représente le nom du fichier ~TiddlyWiki
+* `$filepath$` représente le chemin complet du fichier ~TiddlyWiki

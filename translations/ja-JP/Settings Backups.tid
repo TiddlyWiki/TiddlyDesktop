@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+ファイル形式の TiddlyWiki 5 の Wiki では、変更の保存でファイルが上書きされるたびに、自動的にバックアップが作成されます。ファイルの以前の内容は、`\MyData\index.html_backup\index.20150107172517000.html` のような名前のバックアップファイルにコピーされます。
+
+バックアップファイルのパスには、絶対パスか、~TiddlyWiki ファイルがあるフォルダーからの相対パスを指定できます。パスには次の特別な記号を使えます:
+
+* `$filename$` は、~TiddlyWiki ファイルの URL のうちファイル名の部分を表します
+* `$filepath$` は、~TiddlyWiki ファイルの URL のファイルパス全体を表します

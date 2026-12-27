@@ -1,0 +1,433 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: אישור
+Common/Cancel: ביטול
+
+Toolbar/AddWiki: הוספת ויקי
+Toolbar/AddWikiFile: הוספת קובץ ויקי
+Toolbar/AddWikiFileHint: קובץ HTML אחד שהוא TiddlyWiki
+Toolbar/AddWikiFolder: הוספת תיקיית ויקי
+Toolbar/AddWikiFolderHint: תיקייה שיש בה קובץ tiddlywiki.info
+Toolbar/CreateWiki: יצירת ויקי חדש
+Toolbar/CreateWikiFile: יצירת קובץ ויקי חדש
+Toolbar/CreateWikiFileHint: קובץ HTML אחד, עם TiddlyWiki $1
+Toolbar/CreateWikiFolder: יצירת תיקיית ויקי חדשה
+Toolbar/CreateWikiFolderHint: תיקייה שבה כל טידלר הוא קובץ נפרד
+Toolbar/MyWiki: הוויקי שלי
+Toolbar/CreateFromTemplate: יצירה מתבנית
+Toolbar/NoTemplates: לא הוגדרו תבניות – ראו בהגדרות
+Toolbar/Source: (מתוך $1)
+Toolbar/CloneExisting: שכפול ויקי קיים
+Toolbar/NoWikisToClone: אין ויקי שאפשר לשכפל
+Toolbar/Settings: הגדרות
+Toolbar/Help: עזרה
+Toolbar/Backstage: מאחורי הקלעים
+
+List/SearchPlaceholder: חיפוש
+List/ClearSearch: ניקוי החיפוש
+List/DeleteUnusedTags: מחיקת תגים שאינם בשימוש
+List/Empty: כדי להתחיל, צריך להוסיף קובץ או תיקייה של TiddlyWiki. אפשר לבחור אותם בעזרת הכפתורים שלמעלה, או לגרור אותם לכאן ממנהל הקבצים.
+List/NoneFound: אין ויקי שהטקסט הזה מופיע בכותרת שלו.
+List/Drop: שחרור קובצי TiddlyWiki כאן יוסיף אותם
+
+Row/Untitled: ללא כותרת
+Row/Open: פתיחה
+Row/Reveal: הצגה בתיקייה
+Row/History: היסטוריה
+Row/HistoryHint: גרסאות קודמות של הוויקי הזה
+Row/Remove: הסרה
+Row/Advanced: מתקדם
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: עדכון
+Row/UpdateHint: עדכון הוויקי הזה לגרסת TiddlyWiki שמגיעה עם TiddlyDesktop
+
+Advanced/EnableBackups: הפעלת גיבויים
+Advanced/RevealBackups: הצגת הגיבויים
+Advanced/Links: קישורים
+Advanced/LinksHint: קישורים בין הוויקי הזה לוויקים אחרים
+Advanced/ToFolder: יצירת תיקייה ממנו…
+Advanced/ToFolderHint: יוצר מהקובץ הזה תיקיית ויקי שבה כל טידלר הוא קובץ נפרד. הוויקי הזה נשאר כמו שהוא.
+Advanced/ToFile: יצירת קובץ אחד ממנו…
+Advanced/ToFileHint: יוצר קובץ אחד מהתיקייה הזאת. הוויקי הזה נשאר כמו שהוא.
+Advanced/Converting: נוצר ממנו ויקי נוסף…
+Advanced/Title: כותרת:
+Advanced/Host: מארח:
+Advanced/Port: פורט:
+Advanced/Credentials: פרטי התחברות:
+Advanced/Readers: הרשאת קריאה:
+Advanced/Writers: הרשאת כתיבה:
+
+Update/Question: לעדכן מ־TiddlyWiki $1 ל־TiddlyWiki $2?
+Update/Hint: גם הפלאגינים שמגיעים עם TiddlyWiki מתעדכנים. הוויקי כפי שהוא עכשיו נשאר בהיסטוריה שלו, כך שאפשר לחזור אליו בכל עת.
+Update/Prerelease: גרסת טרום־הפצה היא גרסה של TiddlyWiki שעדיין עובדים עליה.
+Update/Yes: עדכון
+Update/Working: מתבצע עדכון…
+Update/Done: בוויקי הזה יש עכשיו TiddlyWiki $1.
+Update/Plugins: פלאגינים שעודכנו: $1.
+Update/Own: יש בו גרסה משלו של כמה חלקים של TiddlyWiki, והם נשארים כמו שהם: $1.
+Update/Advice: אם משהו לא עובד כמו קודם, אפשר לבחור בהיסטוריה שלו את הגרסה שלפני הגרסה הזאת.
+Update/History: היסטוריה
+Update/Failed: הוויקי לא עודכן.
+
+Found/Title: בוויקים שלך
+Found/None: אין טידלר שמכיל את הטקסט הזה.
+Found/Count/one: טידלר אחד
+Found/Count/two: שני טידלרים
+Found/Count/other: $1 טידלרים
+Found/Best/one: $2 הטובים ביותר מתוך טידלר אחד
+Found/Best/two: $2 הטובים ביותר מתוך שני טידלרים
+Found/Best/other: $2 הטובים ביותר מתוך $1 טידלרים
+
+Inbox/Title: תיבת הפתקים
+Inbox/Put: העברה אל…
+Inbox/Waiting: ייעלם אחרי השמירה של ״$1״
+Inbox/Delete: מחיקת הפתק הזה
+Inbox/NoWiki: קודם צריך להוסיף ויקי.
+Inbox/Unnamed: פתק $1
+
+Note/Window: פתק חדש
+Note/Title: כותרת, אם צריך
+Note/Text: כאן אפשר לכתוב
+Note/Hint: הפתק מחכה בתיבת הפתקים שברשימת הוויקים עד שיימצא לו מקום.
+Note/Keep: שמירה
+
+History/Window: ההיסטוריה של $1
+History/Find: חיפוש טידלר
+History/None: עדיין אין גרסאות קודמות. מעכשיו תישמר גרסה בכל שמירה של הוויקי.
+History/Today: היום $1
+History/Yesterday: אתמול $1
+History/Time: 0hh:0mm
+History/Date: DD בMMM, 0hh:0mm
+History/DateAndYear: DD בMMM YYYY, 0hh:0mm
+History/Now: עכשיו
+History/First: הגרסה הראשונה
+History/OnlySettings: הגדרות בלבד
+History/WithDeleted: $1 (נמחק)
+History/More/one: ועוד אחד
+History/More/two: ועוד שניים
+History/More/other: ועוד $1
+History/Choose: יש לבחור גרסה כדי לראות מה השתנה בה.
+History/Back: חזרה לגרסה הזאת
+History/BackHint: הוויקי כפי שהוא עכשיו נשאר כגרסה נפרדת
+History/Save: שמירה כקובץ…
+History/Changed: השתנו
+History/New: חדשים
+History/Deleted: נמחקו
+History/System: הגדרות וטידלרי מערכת
+History/Restore: שחזור הטידלר הזה
+History/StateNow: עכשיו
+History/StateDeleted: נמחק
+
+Links/Window: הקישורים של $1
+Links/In: קישורים לכאן מוויקים אחרים
+Links/NoneToTiddler: לאף ויקי אחר ברשימה אין קישור לטידלר הזה.
+Links/NoneToWiki: לאף ויקי אחר ברשימה אין קישור לוויקי הזה.
+Links/Out: קישורים לוויקים אחרים
+Links/NoneOut: בוויקי הזה אין קישורים לוויקים אחרים ברשימה.
+Links/LeadsTo: מוביל אל ״$1״
+Links/LeadsToWiki: מוביל לוויקי עצמו
+Links/From: מתוך ״$1״
+Links/HintComputer: כדי ליצור קישור, לוחצים לחיצה ימנית על הטקסט שכותבים ובוחרים ״קישור לטידלר בוויקי אחר״. אפשר גם ללחוץ לחיצה ימנית על טידלר, לבחור ״העתקת קישור״ ולהדביק את הקישור בטידלר של ויקי אחר. הקישור מסתמך על שם הוויקי, ולכן הוא ממשיך לעבוד גם אם שני הוויקים הועברו למקום אחר, או נמצאים במחשב אחר או בטלפון.
+Links/HintPhone: כדי ליצור קישור, לוחצים לחיצה ארוכה על הטקסט שכותבים ומקישים על ״קישור לוויקי אחר״. אפשר גם למשוך ויקי מלמעלה למטה, להקיש על ״העתקת קישור״ ולהדביק את הקישור בטידלר של ויקי אחר. הקישור מסתמך על שם הוויקי, ולכן הוא ממשיך לעבוד גם אם שני הוויקים הועברו למקום אחר, או נמצאים במחשב אחר או בטלפון.
+Links/Copy: העתקת קישור
+Links/CopyHint: העתקת קישור לטידלר הזה, לשימוש בוויקי אחר
+
+Merge/Window: שתי גרסאות של $1
+Merge/Whole: משהו אחר שינה את הקובץ של הוויקי הזה מאז שהוא נפתח. אי אפשר להשוות בין שתי הגרסאות, כי הטידלרים מוצפנים או שלקובץ יש מבנה אחר.
+Merge/KeepBoth: להשאיר את שתיהן
+Merge/KeepMine: להשאיר רק את שלי
+Merge/WholeHint: ״להשאיר את שתיהן״ שומר את הגרסה שלך בקובץ חדש ליד הוויקי, והחלון מציג את הגרסה האחרת. ״להשאיר רק את שלי״ מחליף את הגרסה האחרת בגרסה שלך, והגרסה האחרת נשארת בגיבויים.
+Merge/Tiddlers: משהו אחר שינה את הקובץ של הוויקי הזה מאז שהוא נפתח. רוב השינויים כבר מוזגו, אבל הטידלרים האלה השתנו בשני הצדדים. איזו גרסה להשאיר?
+Merge/Mine: הגרסה שלך, מהחלון הפתוח
+Merge/Theirs: הגרסה האחרת, מהקובץ
+Merge/Deleted: נמחק
+Merge/Save: שמירת הוויקי
+Merge/Kept: שתי הגרסאות נשארות בהיסטוריה של הוויקי.
+Merge/Beside: הגרסה שלך נמצאת עכשיו בקובץ נפרד: $1
+Merge/Saved: נשמר.
+
+Settings/Window: ההגדרות של TiddlyDesktop
+Settings/Version: גרסה $1
+Settings/Missing: הטידלר הזה חסר.
+Settings/ResetToDefault: איפוס לברירת המחדל
+
+Settings/Backups: גיבויים
+Settings/Backups/Classic: (הגיבויים של ויקים מסוג ~TiddlyWiki Classic מוגדרים בתוך הוויקי עצמו, ראו ״txtBackupFolder״ ב־~AdvancedOptions.)
+
+Settings/Flags: אפשרויות Chromium
+Settings/Flags/Text: האפשרויות האלה שולטות ב־Chromium, הדפדפן שפועל בתוך ~TiddlyDesktop.
+Settings/Flags/Reference: רשימת האפשרויות של Chromium
+Settings/Flags/Open: פתיחת האפשרויות של Chromium
+
+Settings/Keys: חיפוש ופתקים
+Settings/Keys/Text: הקיצורים האלה פועלים בכל תוכנה כל עוד ~TiddlyDesktop פועל. החיפוש עובר על הטידלרים של כל הוויקים ברשימה, גם אם הם לא פתוחים. פתק חדש נכנס לתיבת הפתקים שברשימת הוויקים.
+Settings/Keys/Search: חיפוש
+Settings/Keys/Note: פתק חדש
+Settings/Keys/Taken: תוכנה אחרת כבר משתמשת בקיצור הזה, או ששולחן העבודה הזה לא מאפשר לתוכנות להשתמש בקיצורים.
+Settings/Keys/Unknown: זה לא קיצור מקשים.
+Settings/Keys/Background: להשאיר את TiddlyDesktop פועל במגש המערכת אחרי שהחלון האחרון שלו נסגר
+Settings/Keys/Linux: יש שולחנות עבודה של לינוקס, כמו Hyprland ו־Sway, שמשאירים את כל הקיצורים להגדרות שלהם. שם צריך לשייך את הקיצורים לפקודות `tiddlydesktop-quicksilver --search` ו־`tiddlydesktop-quicksilver --note`.
+Settings/Keys/PhoneSearch: שדה החיפוש של רשימת הוויקים עובר על הטידלרים של כל הוויקים ברשימה, גם אם הם לא פתוחים.
+Settings/Keys/PhoneNote: פתקים חדשים נכנסים לתיבת הפתקים שברשימת הוויקים. אפשר לשתף טקסט או תמונה מכל אפליקציה עם ~TiddlyDesktop, להוסיף את הווידג׳ט ״פתק חדש״ למסך הבית, או ללחוץ לחיצה ארוכה על הסמל של ~TiddlyDesktop.
+
+Settings/Look: מראה
+Settings/Look/OldBrowser: מנוע הדפדפן במכשיר הזה ישן מדי בשביל המראה החדש, ולכן מוצג המראה של גרסאות קודמות. עדכון של ״Android System WebView״ או של Chrome מחנות Play ישנה את זה.
+Settings/Look/Text: השפה, פלטת הצבעים והתימה של דף הפתיחה הן אלה של הוויקי שמאחורי הקלעים. אפשר לבחור אותן גם כאן.
+Settings/Look/Language: שפה
+Settings/Look/Palette: פלטת צבעים
+Settings/Look/Theme: תימה
+Settings/Look/More: תימות נוספות נמצאות בספריית הפלאגינים של הוויקי שמאחורי הקלעים.
+Settings/Look/New: המראה החדש
+Settings/Look/Original: המראה של גרסאות קודמות
+
+Settings/Memory: מהירות וזיכרון
+Settings/Memory/Pictures: הצגת תמונה של הוויקי בזמן שהוא עולה
+Settings/Memory/PicturesHint: התמונה מצולמת אחרי שהוויקי עלה, ונשארת במכשיר הזה. ויקי מוצפן לעולם לא מצולם.
+Settings/Memory/Sleep: להרדים ויקים שלא היו בשימוש במשך הזמן הזה, בדקות: <<minutes>>
+Settings/Memory/SleepHint: ויקי רדום משחרר את הזיכרון שלו ומציג תמונה של עצמו. הוא מתעורר בלחיצה עליו, עם אותם טידלרים פתוחים. ויקי עם שינויים שלא נשמרו או עם עורך פתוח נשאר ער. הערך 0 משאיר את כולם ערים.
+
+Settings/Templates: תבניות
+Settings/Templates/Empty: קובץ TiddlyWiki ריק
+Settings/Templates/EmptyPrerelease: קובץ TiddlyWiki ריק (טרום־הפצה)
+Settings/Templates/Delete: מחיקה
+Settings/Templates/DeleteHint: מחיקת התבנית הזאת
+Settings/Templates/BuiltIn: (מובנית)
+Settings/Templates/New: הוספת תבנית חדשה
+Settings/Templates/Caption: שם:
+Settings/Templates/Source: מקור:
+Settings/Templates/Invalid: מקור לא תקין
+Settings/Templates/Add: הוספת התבנית
+Settings/Templates/Patterns: המקור צריך להתאים לאחד מהדפוסים האלה:
+Settings/Templates/Examples: דוגמאות:
+
+Settings/UserConfig: תיקיית התצורה
+Settings/UserConfig/Text: זו התיקייה שבה ~TiddlyDesktop שומר את התצורה הפנימית שלו. תיקיית המשנה `user-config-tiddlywiki` מכילה את הוויקי שמאחורי הקלעים. אם יש בעיות עם ~TiddlyDesktop, אפשר למחוק את כל תיקיית התצורה כדי להחזיר את ~TiddlyDesktop להגדרות ברירת המחדל.
+Settings/UserConfig/Open: פתיחת תיקיית התצורה
+
+Settings/WikiListTitle: כותרת החלון של רשימת הוויקים
+
+Help/Window: העזרה של TiddlyDesktop
+Help/Select: יש לבחור נושא מתוכן העניינים. לחיצה על החץ פותחת את תת־הנושאים.
+Help/Introduction: מבוא
+Help/Introduction/Version: זהו TiddlyDesktop גרסה $1
+Help/Usage: שימוש
+Help/Backups: גיבויים
+Help/Internals: המבנה הפנימי
+Help/Development: פיתוח
+
+Backstage/Title: מאחורי הקלעים של ~TiddlyDesktop
+Backstage/Subtitle: החלק של ~TiddlyDesktop שבדרך כלל לא רואים
+Backstage/ThisFolder: התיקייה הזאת
+
+App/OK: אישור
+App/Cancel: ביטול
+App/Allow: לאפשר
+App/DontAllow: לא לאפשר
+App/Open: פתיחה
+App/Later: אחר כך
+
+App/Menu/File: קובץ
+App/Menu/WikiList: רשימת הוויקים
+App/Menu/NewWiki: ויקי חדש…
+App/Menu/NewFolderWiki: תיקיית ויקי חדשה…
+App/Menu/OpenFile: פתיחת קובץ…
+App/Menu/OpenFolder: פתיחת תיקייה…
+App/Menu/CloseWindow: סגירת החלון
+App/Menu/Quit: יציאה
+App/Menu/Edit: עריכה
+App/Menu/Undo: ביטול פעולה
+App/Menu/Redo: ביצוע מחדש
+App/Menu/Cut: גזירה
+App/Menu/Copy: העתקה
+App/Menu/Paste: הדבקה
+App/Menu/PasteAndMatchStyle: הדבקה והתאמת סגנון
+App/Menu/Delete: מחיקה
+App/Menu/SelectAll: בחירת הכול
+App/Menu/Link: קישור לטידלר בוויקי אחר…
+App/Menu/Find: חיפוש…
+App/Menu/FindNext: חיפוש הבא
+App/Menu/FindPrevious: חיפוש הקודם
+App/Menu/View: תצוגה
+App/Menu/Reload: טעינה מחדש
+App/Menu/ActualSize: גודל ממשי
+App/Menu/ZoomIn: הגדלה
+App/Menu/ZoomOut: הקטנה
+App/Menu/FullScreen: מסך מלא
+App/Menu/DevTools: כלי מפתחים
+App/Menu/Window: חלון
+App/Menu/Minimize: מזעור
+App/Menu/Zoom: זום
+App/Menu/Front: העברת הכול לחזית
+App/Menu/About: אודות $1
+App/Menu/Services: שירותים
+App/Menu/Hide: הסתרת $1
+App/Menu/HideOthers: הסתרת האחרים
+App/Menu/ShowAll: הצגת הכול
+App/Menu/QuitApp: יציאה מ־$1
+
+App/Tray/Search: חיפוש
+App/Tray/NewNote: פתק חדש
+App/Tray/Settings: הגדרות
+App/Tray/Help: עזרה
+
+App/Page/AddWord: הוספה למילון
+App/Page/OpenLink: פתיחת הקישור בדפדפן
+App/Page/CopyLink: העתקת קישור
+App/Page/CopyImage: העתקת תמונה
+App/Page/SaveImage: שמירת תמונה בשם…
+App/Page/Link: קישור לטידלר בוויקי אחר…
+App/Page/CopyLinkTo: העתקת קישור אל ״$1״
+App/Page/Links: קישורים אליו מוויקים אחרים
+
+App/Bar/Find: חיפוש בדף
+App/Bar/Previous: הקודם (Shift+Enter)
+App/Bar/Next: הבא (Enter)
+App/Bar/Close: סגירה (Esc)
+App/Bar/Count: $1 מתוך $2
+App/Bar/NotFound: לא נמצא
+App/Bar/Smaller: הקטנה
+App/Bar/Larger: הגדלה
+App/Bar/Reset: איפוס
+App/Bar/Link: קישור לטידלר בוויקי אחר
+App/Bar/Tiddlers: טידלרים
+App/Bar/WikiItself: הוויקי עצמו, $1
+App/Bar/NoTiddler: אין בוויקים האחרים שלך טידלר שמכיל את הטקסט הזה.
+App/Bar/NoCursor: הסמן לא נמצא בתוך טקסט, ולכן הקישור יועתק. אפשר להדביק אותו בכל מקום.
+App/Bar/Copied: הקישור הועתק.
+
+App/Choose/NewWiki: ויקי חדש
+App/Choose/NewFolderWiki: תיקיית ויקי חדשה
+App/Choose/CreateFolder: יצירת תיקייה
+App/Choose/MyWiki: הוויקי שלי
+
+App/Wiki/NotOpened: לא ניתן היה לפתוח את הוויקי הזה
+App/Wiki/NotAWiki: יש לבחור קובץ HTML של TiddlyWiki, או תיקייה שיש בה קובץ tiddlywiki.info.
+App/Wiki/Missing: הוא הועבר למקום אחר, קיבל שם אחר או נמחק, או שהכונן שלו לא מחובר.
+App/Wiki/OpenFailed: לא ניתן היה לפתוח את הוויקי.
+App/Wiki/NotCreated: לא ניתן היה ליצור את הוויקי
+App/Wiki/SaveFirst: בוויקי ״$1״ יש שינויים שלא נשמרו. קודם צריך לשמור אותו.
+App/Wiki/DidNotStart: הוויקי ״$1״ לא עלה.
+App/Wiki/NoTiddlers: זה לא TiddlyWiki שאפשר להוסיף לו טידלרים.
+App/Wiki/IsOpen: הוויקי הזה פתוח. צריך לבחור שם אחר.
+App/Wiki/NewReady: הוויקי החדש מוכן.
+App/Wiki/NotInList: הוויקי ״$1״ לא נמצא ברשימת הוויקים.
+App/Wiki/NotInListHint: אחרי שהוא ייפתח פעם אחת, קישורים אליו יעבדו.
+App/Wiki/FindIt: חיפוש הוויקי…
+App/Wiki/Permission: לאפשר לוויקי ״$1״ להשתמש ב־$2?
+App/Wiki/ShowFiles: לאפשר לוויקי ״$1״ להציג קבצים מהתיקייה הזאת?
+App/Wiki/OpenLink: לפתוח את הקישור הזה בתוכנה אחרת?
+App/Wiki/NotReachable: מחשבים אחרים לא יכולים להגיע לוויקי ״$1״
+App/Wiki/NoFile: לחלון הזה אין קובץ ויקי
+App/Wiki/NotSaved: השינויים שלך לא נשמרו.
+App/Wiki/StillNotSaved: הוויקי לא נשמר.
+
+App/NoPage: בגרסה הזאת אין דף עבור $1
+App/NoPageHint: האפשרויות של Chromium עדיין פועלות: אפשר להוסיף אותן לשורת הפקודה שמפעילה את TiddlyDesktop, למשל: TiddlyDesktop --force-device-scale-factor=1.5
+
+App/Changed/Outside: הוויקי ״$1״ השתנה מחוץ לחלון הזה.
+App/Changed/OutsideHint: כדי לראות את השינויים צריך לטעון אותו מחדש. אם ממשיכים בלעדיהם, הם ימוזגו עם השינויים שלך בזמן השמירה.
+App/Changed/Also: הוויקי ״$1״ השתנה גם מחוץ לחלון הזה.
+App/Changed/BroughtIn: השינויים שלך נשמרו, וגם הטידלרים האלה מהצד השני נמצאים עכשיו בקובץ:
+App/Changed/WhenLoaded: הם יופיעו אחרי טעינה מחדש של הוויקי.
+App/Changed/LoadAgain: טעינה מחדש
+App/Changed/GoOn: להמשיך
+App/Changed/More/one: … ועוד אחד
+App/Changed/More/two: … ועוד שניים
+App/Changed/More/other: … ועוד $1
+
+App/Unsaved/Closed: הוויקי ״$1״ נסגר לפני שהכול נשמר.
+App/Unsaved/Kept: השינויים האלה נשמרו בצד:
+App/Unsaved/KeptFrom: השינויים האלה מ־$1 נשמרו בצד:
+App/Unsaved/Locked: השינויים שנשמרו בצד מוצפנים בסיסמה אחרת, ולכן אי אפשר לשחזר אותם בסיסמה הזאת.
+App/Unsaved/Bring: שחזור השינויים
+App/Unsaved/NotNow: לא עכשיו
+App/Unsaved/Throw: מחיקת השינויים
+
+App/Crashed/Twice: הוויקי ״$1״ הפסיק לעבוד פעמיים.
+App/Crashed/Hint: מה שעוד לא נשמר בוויקי נשמר בצד.
+App/Crashed/Again: לנסות שוב
+App/Crashed/Close: סגירת הוויקי
+
+App/Copy/Exists: כבר קיים $1. צריך לבחור שם אחר.
+App/Copy/ExistsOrOpen: כבר קיים $1. אפשר לבחור שם אחר, או לפתוח אותו במקום זאת.
+App/Copy/Open: הוויקי $1 פתוח. צריך לסגור אותו קודם, או לבחור שם אחר.
+App/Copy/Nothing: אין מה להעתיק מ־$1
+App/Copy/NoWiki: אין TiddlyWiki ב־$1
+App/Copy/Answered: התשובה של $1 הייתה $2
+App/Copy/NotReached: לא ניתן היה להגיע אל $1.
+App/Copy/Offline: לא ניתן היה להגיע אל tiddlywiki.com, ולכן הוויקי החדש משתמש ב־TiddlyWiki שמגיע עם TiddlyDesktop, גרסה $1.
+App/Copy/NoWikiAt: אין ויקי ב־$1
+App/Copy/NoCredentials: הקובץ עם פרטי ההתחברות לא קיים: $1
+
+App/Save/Empty: אי אפשר לשמור ויקי ריק
+App/Save/NotThere: לוויקי הזה אין הרשאה לכתוב אל $1
+App/Save/OneAtATime: בתיקיית ויקי משחזרים טידלרים אחד אחד.
+App/Save/SameMoment: הוויקי נשמר באותו רגע. אפשר לנסות שוב.
+App/Save/Unreadable: כבר אי אפשר לקרוא את הגרסה הזאת.
+
+App/Make/OnlyTiddlyWiki5: אפשר לעדכן רק קובץ עם TiddlyWiki 5.
+App/Make/Encrypted: הוויקי הזה מוצפן, ולכן רק הוויקי עצמו יכול לקרוא אותו.
+App/Make/NoTiddlers: לא נמצאו טידלרים ב־$1
+App/Make/OtherFile: ה־TiddlyWiki של הוויקי הזה נמצא בקובץ נפרד לידו. אפשר לעדכן אותו רק יחד עם הקובץ ההוא.
+App/Make/Lost: דבר לא השתנה, כי משהו היה הולך לאיבוד: $1
+App/Make/Already: בוויקי הזה כבר יש TiddlyWiki $1.
+App/Make/Pictures/one: קובץ אחד (תמונה או קובץ אחר) נמצא עכשיו בתיקייה ״files״ של הוויקי החדש.
+App/Make/Pictures/two: שני קבצים (תמונות או קבצים אחרים) נמצאים עכשיו בתיקייה ״files״ של הוויקי החדש.
+App/Make/Pictures/other: $1 קבצים (תמונות וקבצים אחרים) נמצאים עכשיו בתיקייה ״files״ של הוויקי החדש.
+App/Make/NoPictures/one: טידלר אחד מציג קובץ שלא ניתן היה להעתיק.
+App/Make/NoPictures/two: שני טידלרים מציגים קבצים שלא ניתן היה להעתיק.
+App/Make/NoPictures/other: $1 טידלרים מציגים קבצים שלא ניתן היה להעתיק.
+App/Make/Files/one: התיקייה ״files״ עם קובץ אחד נמצאת עכשיו ליד הוויקי החדש, שמציג משם את התמונות שלו.
+App/Make/Files/two: התיקייה ״files״ עם שני קבצים נמצאת עכשיו ליד הוויקי החדש, שמציג משם את התמונות שלו.
+App/Make/Files/other: התיקייה ״files״ עם $1 קבצים נמצאת עכשיו ליד הוויקי החדש, שמציג משם את התמונות שלו.
+App/Make/NoFiles/one: קובץ אחד לא הועתק, כי ב־$2 כבר יש קובץ אחר באותו שם.
+App/Make/NoFiles/two: שני קבצים לא הועתקו, כי ב־$2 כבר יש קבצים אחרים באותם שמות.
+App/Make/NoFiles/other: $1 קבצים לא הועתקו, כי ב־$2 כבר יש קבצים אחרים באותם שמות.
+App/Make/NoFolder: אין ויקי ב־$1
+App/Make/Stopped: ההפעלה של TiddlyWiki נעצרה באמצע
+
+App/Phone/AccessTitle: גישה לקבצים שלך
+App/Phone/AccessText: הוויקים שלך הם קבצים רגילים במכשיר הזה, בכל מקום שבו הם שמורים. כדי לפתוח ולשמור אותם שם, TiddlyDesktop צריך גישה לכל הקבצים.
+App/Phone/AccessYes: מעבר להגדרות
+App/Phone/NoAccess: אין ל־TiddlyDesktop גישה לקבצים שלך.
+App/Phone/NoPath: הקובץ הזה לא שמור במכשיר עצמו, ולכן אי אפשר לפתוח אותו מכאן. קודם צריך להעתיק אותו למכשיר.
+App/Phone/Missing: הוא הועבר למקום אחר, קיבל שם אחר או נמחק, או שכרטיס הזיכרון שלו לא נמצא במכשיר.
+App/Phone/Closed: הוויקי הזה כבר לא פתוח.
+App/Phone/FolderName: שם התיקייה החדשה
+App/Phone/Unsaved: בוויקי ״$1״ יש שינויים שלא נשמרו.
+App/Phone/UnsavedHint: אם הוא ייסגר עכשיו, הם יאבדו.
+App/Phone/KeepOpen: להשאיר פתוח
+App/Phone/CloseAnyway: סגירה בלי לשמור
+App/Phone/NotReachable: מכשירים אחרים לא יכולים להגיע לוויקי ״$1״
+App/Phone/OpenLink: לפתוח את הקישור הזה באפליקציה אחרת?
+App/Phone/NoApp: אין במכשיר הזה אפליקציה שיכולה לפתוח את זה.
+App/Phone/SavedTo: נשמר בתיקייה ״הורדות״: $1
+App/Phone/NotSaved: לא ניתן היה לשמור את ״$1״.
+App/Phone/NotInListHint: אחרי שמוסיפים אותו לרשימה, קישורים אליו עובדים.
+App/Phone/LeftBehind: לא הכול נשמר
+App/Phone/Search: חיפוש
+App/Phone/NewNote: פתק חדש
+App/Phone/NoteTitle: כותרת, אם צריך
+App/Phone/NoteText: כאן אפשר לכתוב
+App/Phone/NoteKeep: שמירה
+App/Phone/NoteKept: בתיבת הפתקים שברשימת הוויקים
+App/Phone/NoteLarge: התמונה הזאת גדולה מדי בשביל פתק.
+App/Phone/NoteFailed: לא ניתן היה לכתוב את הפתק.
+App/Phone/Find: חיפוש בוויקי הזה
+App/Phone/Previous: הקודם
+App/Phone/Next: הבא
+App/Phone/Close: סגירה
+App/Phone/Size: גודל הטקסט. הקשה מחזירה לגודל המקורי.
+App/Phone/Smaller: הקטנת הטקסט
+App/Phone/Larger: הגדלת הטקסט
+App/Phone/Links: קישורים
+App/Phone/CopyLinkTo: העתקת קישור, לשימוש בוויקי אחר, אל:
+App/Phone/WholeWiki: הוויקי ״$1״ כולו
+App/Phone/SearchTiddlers: חיפוש בכל הטידלרים של הוויקי הזה
+App/Phone/NoTiddler: אין כותרת שמכילה את הטקסט הזה.
+App/Phone/LinkToWiki: קישור לוויקי אחר
+App/Phone/SearchWikis: חיפוש בוויקים האחרים שלך
+App/Phone/LinkCopied: הקישור הועתק
+App/Phone/PullHint: מושכים ויקי מלמעלה למטה כדי לחפש בו טקסט או לשנות את הגודל שלו
+App/Phone/NoHelper: תהליך העזר של TiddlyDesktop לא עולה במכשיר הזה.

@@ -1,0 +1,9 @@
+title: $:/language/TiddlyDesktop/Help/Introduction/Text
+
+!! ~TiddlyDesktop へようこそ
+
+~TiddlyDesktop は、https://classic.tiddlywiki.com にあるクラシックバージョン 2.x.x と、https://tiddlywiki.com にある現在のバージョン 5 の両方に対応しています。
+
+~TiddlyWiki の Wiki をオフラインで使えます。対応しているのは、従来からある単一の HTML ファイル形式と、（現在のバージョンでは）Tiddler が 1 つずつ別のファイルとして保存される「Wiki フォルダー」形式です。
+
+~TiddlyDesktop の使い方を紹介する短い動画（英語）です。以前のバージョンの画面が使われています:

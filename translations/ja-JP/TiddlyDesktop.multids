@@ -1,0 +1,417 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: OK
+Common/Cancel: キャンセル
+
+Toolbar/AddWiki: Wiki を追加
+Toolbar/AddWikiFile: Wiki ファイルを追加
+Toolbar/AddWikiFileHint: 1 つの HTML ファイルになっている TiddlyWiki
+Toolbar/AddWikiFolder: Wiki フォルダーを追加
+Toolbar/AddWikiFolderHint: tiddlywiki.info ファイルを含むフォルダー
+Toolbar/CreateWiki: 新しい Wiki を作成
+Toolbar/CreateWikiFile: 新しい Wiki ファイルを作成
+Toolbar/CreateWikiFileHint: 1 つの HTML ファイル（TiddlyWiki $1）
+Toolbar/CreateWikiFolder: 新しい Wiki フォルダーを作成
+Toolbar/CreateWikiFolderHint: Tiddler が 1 つずつ別のファイルになるフォルダー
+Toolbar/MyWiki: マイ Wiki
+Toolbar/CreateFromTemplate: テンプレートから作成
+Toolbar/NoTemplates: テンプレートがありません。設定をご覧ください
+Toolbar/Source: （$1 から）
+Toolbar/CloneExisting: 既存の Wiki を複製
+Toolbar/NoWikisToClone: 複製できる Wiki がありません
+Toolbar/Settings: 設定
+Toolbar/Help: ヘルプ
+Toolbar/Backstage: バックステージ
+
+List/SearchPlaceholder: 検索
+List/ClearSearch: 検索をクリア
+List/DeleteUnusedTags: 使われていないタグを削除
+List/Empty: まず TiddlyWiki のファイルかフォルダーを追加してください。上のボタンから選ぶか、ファイルマネージャーからここにドラッグ＆ドロップします。
+List/NoneFound: この文字列をタイトルに含む Wiki はありません。
+List/Drop: TiddlyWiki ファイルをここにドロップすると追加されます
+
+Row/Untitled: 無題
+Row/Open: 開く
+Row/Reveal: 場所を表示
+Row/History: 履歴
+Row/HistoryHint: この Wiki の以前のバージョン
+Row/Remove: 一覧から外す
+Row/Advanced: 詳細
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: 更新
+Row/UpdateHint: この Wiki を TiddlyDesktop に付属の TiddlyWiki に更新します
+
+Advanced/EnableBackups: バックアップする
+Advanced/RevealBackups: バックアップを表示
+Advanced/Links: リンク
+Advanced/LinksHint: この Wiki と他の Wiki の間のリンク
+Advanced/ToFolder: フォルダー形式で保存…
+Advanced/ToFolderHint: このファイルをもとに、Tiddler が 1 つずつ別のファイルになる Wiki フォルダーを作ります。この Wiki はそのまま残ります。
+Advanced/ToFile: 単一ファイル形式で保存…
+Advanced/ToFileHint: このフォルダーをもとに 1 つのファイルを作ります。この Wiki はそのまま残ります。
+Advanced/Converting: 別の Wiki を作成しています…
+Advanced/Title: タイトル:
+Advanced/Host: ホスト:
+Advanced/Port: ポート:
+Advanced/Credentials: 認証情報:
+Advanced/Readers: 閲覧できる人:
+Advanced/Writers: 編集できる人:
+
+Update/Question: TiddlyWiki を $1 から $2 に更新しますか？
+Update/Hint: TiddlyWiki に付属のプラグインも更新されます。Wiki の現在の状態は履歴に残るので、いつでも元に戻せます。
+Update/Prerelease: プレリリース版は、まだ開発中の TiddlyWiki です。
+Update/Yes: 更新
+Update/Working: 更新しています…
+Update/Done: この Wiki は TiddlyWiki $1 になりました。
+Update/Plugins: 更新されたプラグイン: $1。
+Update/Own: この Wiki では TiddlyWiki の一部が独自に変更されています。次の部分はそのまま残ります: $1。
+Update/Advice: 以前のように動作しないところがある場合は、履歴でこの 1 つ前のバージョンを選んでください。
+Update/History: 履歴
+Update/Failed: Wiki は更新されませんでした。
+
+Found/Title: Wiki 内の検索結果
+Found/None: 一致する Tiddler はありません。
+Found/Count/other: $1 個の Tiddler
+Found/Best/other: $1 個の Tiddler、上位 $2 個を表示
+
+Inbox/Title: インボックス
+Inbox/Put: Wiki に入れる…
+Inbox/Waiting: 「$1」を保存すると、ここから消えます
+Inbox/Delete: このメモを削除
+Inbox/NoWiki: まず Wiki を追加してください。
+Inbox/Unnamed: メモ $1
+
+Note/Window: 新しいメモ
+Note/Title: タイトル（省略可）
+Note/Text: メモを入力
+Note/Hint: メモは、入れる Wiki を決めるまで Wiki 一覧のインボックスに残ります。
+Note/Keep: 保存
+
+History/Window: 「$1」の履歴
+History/Find: Tiddler を検索
+History/None: 以前のバージョンはまだありません。これからは、Wiki を保存するたびにバージョンが残ります。
+History/Today: 今日 $1
+History/Yesterday: 昨日 $1
+History/Time: 0hh:0mm
+History/Date: MM月DD日 0hh:0mm
+History/DateAndYear: YYYY年MM月DD日 0hh:0mm
+History/Now: 現在
+History/First: 最初のバージョン
+History/OnlySettings: 設定のみ
+History/WithDeleted: $1（削除）
+History/More/other: ほか $1 個
+History/Choose: バージョンを選ぶと、変更された内容が表示されます。
+History/Back: このバージョンに戻す
+History/BackHint: Wiki の現在の状態も、1 つのバージョンとして残ります
+History/Save: ファイルとして保存…
+History/Changed: 変更
+History/New: 新規
+History/Deleted: 削除
+History/System: 設定とシステム Tiddler
+History/Restore: これを復元
+History/StateNow: 現在
+History/StateDeleted: 削除
+
+Links/Window: 「$1」のリンク
+Links/In: 他の Wiki からのリンク
+Links/NoneToTiddler: 一覧にある他の Wiki に、この Tiddler へのリンクはありません。
+Links/NoneToWiki: 一覧にある他の Wiki に、この Wiki へのリンクはありません。
+Links/Out: 他の Wiki へのリンク
+Links/NoneOut: この Wiki には、一覧にある他の Wiki へのリンクはありません。
+Links/LeadsTo: リンク先:「$1」
+Links/LeadsToWiki: リンク先: Wiki 自体
+Links/From: リンク元:「$1」
+Links/HintComputer: リンクを作るには、入力中のテキストを右クリックして「他の Wiki の Tiddler へのリンク」を選びます。または、Tiddler を右クリックして「リンクをコピー」を選び、別の Wiki の Tiddler に貼り付けます。リンクは Wiki の名前をもとにたどるので、両方の Wiki を移動しても、別のコンピューターやスマートフォンに移しても使えます。
+Links/HintPhone: リンクを作るには、入力中のテキストを長押しして「他の Wiki へのリンク」をタップします。または、Wiki の上端を下に引いて「リンクをコピー」をタップし、別の Wiki の Tiddler に貼り付けます。リンクは Wiki の名前をもとにたどるので、両方の Wiki を移動しても、別のコンピューターやスマートフォンに移しても使えます。
+Links/Copy: リンクをコピー
+Links/CopyHint: 他の Wiki で使えるように、この Tiddler へのリンクをコピーします
+
+Merge/Window: 「$1」の 2 つのバージョン
+Merge/Whole: この Wiki を開いた後に、ファイルが別のところで変更されました。Tiddler が暗号化されているか、ファイルの形式が異なるため、2 つを比較できません。
+Merge/KeepBoth: 両方を残す
+Merge/KeepMine: 自分のバージョンだけを残す
+Merge/WholeHint: 「両方を残す」を選ぶと、あなたのバージョンは Wiki と同じ場所に新しいファイルとして保存され、ウィンドウにはもう一方が表示されます。「自分のバージョンだけを残す」を選ぶと、もう一方は上書きされますが、バックアップには残ります。
+Merge/Tiddlers: この Wiki を開いた後に、ファイルが別のところで変更されました。ほとんどの変更はすでに統合されていますが、次の Tiddler は両方で変更されています。どちらのバージョンを残しますか？
+Merge/Mine: あなたのバージョン（開いているウィンドウ）
+Merge/Theirs: もう一方のバージョン（ファイル）
+Merge/Deleted: 削除されています
+Merge/Save: Wiki を保存
+Merge/Kept: どちらのバージョンも Wiki の履歴に残ります。
+Merge/Beside: あなたのバージョンは別のファイルに保存されました: $1
+Merge/Saved: 保存しました。
+
+Settings/Window: TiddlyDesktop の設定
+Settings/Version: バージョン $1
+Settings/Missing: この Tiddler はありません。
+Settings/ResetToDefault: デフォルトに戻す
+
+Settings/Backups: バックアップ
+Settings/Backups/Classic: （~TiddlyWiki Classic の Wiki のバックアップは、その Wiki の中で管理されます。~AdvancedOptions の「txtBackupFolder」をご覧ください。）
+
+Settings/Flags: Chromium フラグ
+Settings/Flags/Text: これらのフラグは、~TiddlyDesktop に組み込まれているブラウザー Chromium を制御します。
+Settings/Flags/Reference: Chromium フラグの一覧
+Settings/Flags/Open: Chromium フラグを開く
+
+Settings/Keys: 検索とメモ
+Settings/Keys/Text: これらのショートカットキーは、~TiddlyDesktop の実行中、どのプログラムでも使えます。検索では、開いているかどうかにかかわらず、一覧にあるすべての Wiki の Tiddler を探します。新しいメモは Wiki 一覧のインボックスに入ります。
+Settings/Keys/Search: 検索
+Settings/Keys/Note: 新しいメモ
+Settings/Keys/Taken: このショートカットキーは他のプログラムですでに使われているか、このデスクトップではプログラムがショートカットキーを使えません。
+Settings/Keys/Unknown: 有効なショートカットキーではありません。
+Settings/Keys/Background: 最後のウィンドウを閉じても、TiddlyDesktop を通知領域で実行し続ける
+Settings/Keys/Linux: Hyprland や Sway など一部の Linux デスクトップでは、ショートカットキーはすべてデスクトップ側の設定で管理されます。その設定で `tiddlydesktop-quicksilver --search` と `tiddlydesktop-quicksilver --note` にキーを割り当ててください。
+Settings/Keys/PhoneSearch: Wiki 一覧の検索欄では、開いているかどうかにかかわらず、一覧にあるすべての Wiki の Tiddler を探します。
+Settings/Keys/PhoneNote: 新しいメモは Wiki 一覧のインボックスに入ります。メモを作るには、アプリからテキストや画像を ~TiddlyDesktop に共有するか、「新しいメモ」ウィジェットをホーム画面に置くか、~TiddlyDesktop のアイコンを長押しします。
+
+Settings/Look: 外観
+Settings/Look/OldBrowser: このデバイスのブラウザーエンジンは古く、新しい外観に対応していないため、以前のバージョンの外観で表示されています。Play ストアで「Android System WebView」または Chrome を更新すると、新しい外観になります。
+Settings/Look/Text: スタートページには、バックステージ Wiki の言語、パレット、テーマが使われます。ここで選ぶこともできます。
+Settings/Look/Language: 言語
+Settings/Look/Palette: パレット
+Settings/Look/Theme: テーマ
+Settings/Look/More: その他のテーマは、バックステージ Wiki のプラグインライブラリにあります。
+Settings/Look/New: 新しい外観
+Settings/Look/Original: 以前のバージョンの外観
+
+Settings/Memory: 速度とメモリ
+Settings/Memory/Pictures: Wiki の起動中にスクリーンショットを表示する
+Settings/Memory/PicturesHint: スクリーンショットは Wiki の起動後に作成され、このデバイスにだけ保存されます。暗号化された Wiki のスクリーンショットは作成されません。
+Settings/Memory/Sleep: <<minutes>> 分間使われていない Wiki をスリープさせる
+Settings/Memory/SleepHint: スリープ中の Wiki はメモリを解放し、代わりにスクリーンショットを表示します。クリックすると、同じ Tiddler が開いた状態で再開します。保存していない変更や編集中の Tiddler がある Wiki はスリープしません。0 にすると、どの Wiki もスリープしません。
+
+Settings/Templates: テンプレート
+Settings/Templates/Empty: 空の TiddlyWiki ファイル
+Settings/Templates/EmptyPrerelease: 空の TiddlyWiki ファイル（プレリリース版）
+Settings/Templates/Delete: 削除
+Settings/Templates/DeleteHint: このテンプレートを削除します
+Settings/Templates/BuiltIn: （組み込み）
+Settings/Templates/New: 新しいテンプレートを追加
+Settings/Templates/Caption: 名前:
+Settings/Templates/Source: ソース:
+Settings/Templates/Invalid: 無効なソースです
+Settings/Templates/Add: テンプレートを追加
+Settings/Templates/Patterns: ソースは次のいずれかの形式で指定してください:
+Settings/Templates/Examples: 例:
+
+Settings/UserConfig: ユーザー設定フォルダー
+Settings/UserConfig/Text: ~TiddlyDesktop が内部の設定を保存するフォルダーです。サブフォルダー `user-config-tiddlywiki` が、バックステージ Wiki のフォルダーです。~TiddlyDesktop に問題がある場合は、設定フォルダーをまるごと削除すると、~TiddlyDesktop をデフォルトの設定に戻せます。
+Settings/UserConfig/Open: ユーザー設定フォルダーを開く
+
+Settings/WikiListTitle: Wiki 一覧ウィンドウのタイトル
+
+Help/Window: TiddlyDesktop ヘルプ
+Help/Select: 目次からトピックを選んでください。矢印をクリックするとトピックが展開されます。
+Help/Introduction: はじめに
+Help/Introduction/Version: TiddlyDesktop バージョン $1
+Help/Usage: 使い方
+Help/Backups: バックアップ
+Help/Internals: 内部のしくみ
+Help/Development: 開発
+
+Backstage/Title: ~TiddlyDesktop バックステージ
+Backstage/Subtitle: ~TiddlyDesktop の舞台裏
+Backstage/ThisFolder: このフォルダー
+
+App/OK: OK
+App/Cancel: キャンセル
+App/Allow: 許可
+App/DontAllow: 許可しない
+App/Open: 開く
+App/Later: 後で
+
+App/Menu/File: ファイル
+App/Menu/WikiList: Wiki 一覧
+App/Menu/NewWiki: 新しい Wiki…
+App/Menu/NewFolderWiki: 新しい Wiki フォルダー…
+App/Menu/OpenFile: ファイルを開く…
+App/Menu/OpenFolder: フォルダーを開く…
+App/Menu/CloseWindow: ウィンドウを閉じる
+App/Menu/Quit: 終了
+App/Menu/Edit: 編集
+App/Menu/Undo: 元に戻す
+App/Menu/Redo: やり直す
+App/Menu/Cut: 切り取り
+App/Menu/Copy: コピー
+App/Menu/Paste: 貼り付け
+App/Menu/PasteAndMatchStyle: スタイルを合わせて貼り付け
+App/Menu/Delete: 削除
+App/Menu/SelectAll: すべて選択
+App/Menu/Link: 他の Wiki の Tiddler へのリンク…
+App/Menu/Find: 検索…
+App/Menu/FindNext: 次を検索
+App/Menu/FindPrevious: 前を検索
+App/Menu/View: 表示
+App/Menu/Reload: 再読み込み
+App/Menu/ActualSize: 実際のサイズ
+App/Menu/ZoomIn: 拡大
+App/Menu/ZoomOut: 縮小
+App/Menu/FullScreen: フルスクリーンの切り替え
+App/Menu/DevTools: 開発者ツールの表示/非表示
+App/Menu/Window: ウィンドウ
+App/Menu/Minimize: 最小化
+App/Menu/Zoom: 拡大/縮小
+App/Menu/Front: すべてを手前に移動
+App/Menu/About: $1 について
+App/Menu/Services: サービス
+App/Menu/Hide: $1 を非表示
+App/Menu/HideOthers: ほかを非表示
+App/Menu/ShowAll: すべてを表示
+App/Menu/QuitApp: $1 を終了
+
+App/Tray/Search: 検索
+App/Tray/NewNote: 新しいメモ
+App/Tray/Settings: 設定
+App/Tray/Help: ヘルプ
+
+App/Page/AddWord: 辞書に追加
+App/Page/OpenLink: リンクをブラウザーで開く
+App/Page/CopyLink: リンクをコピー
+App/Page/CopyImage: 画像をコピー
+App/Page/SaveImage: 名前を付けて画像を保存…
+App/Page/Link: 他の Wiki の Tiddler へのリンク…
+App/Page/CopyLinkTo: 「$1」へのリンクをコピー
+App/Page/Links: 他の Wiki からのリンク
+
+App/Bar/Find: ページ内を検索
+App/Bar/Previous: 前へ (Shift+Enter)
+App/Bar/Next: 次へ (Enter)
+App/Bar/Close: 閉じる (Esc)
+App/Bar/Count: $1/$2
+App/Bar/NotFound: 見つかりません
+App/Bar/Smaller: 縮小
+App/Bar/Larger: 拡大
+App/Bar/Reset: リセット
+App/Bar/Link: 他の Wiki の Tiddler へのリンク
+App/Bar/Tiddlers: Tiddler
+App/Bar/WikiItself: Wiki 自体、$1
+App/Bar/NoTiddler: 他の Wiki に一致する Tiddler はありません。
+App/Bar/NoCursor: カーソルがテキストの中にないため、リンクはコピーされます。必要な場所に貼り付けてください。
+App/Bar/Copied: リンクをコピーしました。
+
+App/Choose/NewWiki: 新しい Wiki
+App/Choose/NewFolderWiki: 新しい Wiki フォルダー
+App/Choose/CreateFolder: フォルダーを作成
+App/Choose/MyWiki: マイ Wiki
+
+App/Wiki/NotOpened: この Wiki を開けませんでした
+App/Wiki/NotAWiki: TiddlyWiki の .html ファイルか、tiddlywiki.info ファイルを含むフォルダーを選んでください。
+App/Wiki/Missing: 移動、名前の変更、または削除が行われたか、ドライブが接続されていません。
+App/Wiki/OpenFailed: Wiki を開けませんでした。
+App/Wiki/NotCreated: Wiki を作成できませんでした
+App/Wiki/SaveFirst: 「$1」に保存していない変更があります。先に保存してください。
+App/Wiki/DidNotStart: 「$1」は起動しませんでした。
+App/Wiki/NoTiddlers: これは Tiddler を受け取れる TiddlyWiki ではありません。
+App/Wiki/IsOpen: この Wiki は開いています。別の名前を選んでください。
+App/Wiki/NewReady: 新しい Wiki の準備ができました。
+App/Wiki/NotInList: 「$1」は Wiki 一覧にありません。
+App/Wiki/NotInListHint: 一度開くと、この Wiki へのリンクが使えるようになります。
+App/Wiki/FindIt: 探す…
+App/Wiki/Permission: 「$1」に $2 の使用を許可しますか？
+App/Wiki/ShowFiles: 「$1」にこのフォルダーのファイルの表示を許可しますか？
+App/Wiki/OpenLink: このリンクを別のプログラムで開きますか？
+App/Wiki/NotReachable: 他のコンピューターから「$1」にアクセスできません
+App/Wiki/NoFile: このウィンドウには Wiki ファイルがありません
+App/Wiki/NotSaved: 変更は保存されていません。
+App/Wiki/StillNotSaved: Wiki は保存されていません。
+
+App/NoPage: このバージョンには $1 のページがありません
+App/NoPageHint: Chromium のコマンドラインスイッチは引き続き使えます。TiddlyDesktop を起動するときにコマンドラインに追加してください。例: --force-device-scale-factor=1.5
+
+App/Changed/Outside: 「$1」がこのウィンドウの外で変更されました。
+App/Changed/OutsideHint: 変更を見るには、再読み込みしてください。このまま続けると、保存するときにあなたの変更と統合されます。
+App/Changed/Also: 「$1」はこのウィンドウの外でも変更されています。
+App/Changed/BroughtIn: あなたの変更を保存しました。もう一方で変更された次の Tiddler もファイルに入っています:
+App/Changed/WhenLoaded: Wiki を再読み込みすると表示されます。
+App/Changed/LoadAgain: 再読み込み
+App/Changed/GoOn: 続ける
+App/Changed/More/other: … ほか $1 個
+
+App/Unsaved/Closed: 「$1」は、すべてが保存される前に閉じられました。
+App/Unsaved/Kept: 次の変更は失われずに残っています:
+App/Unsaved/KeptFrom: $1 の次の変更は失われずに残っています:
+App/Unsaved/Locked: 残っている変更は別のパスワードで暗号化されているため、現在のパスワードでは元に戻せません。
+App/Unsaved/Bring: 変更を復元
+App/Unsaved/NotNow: 今はしない
+App/Unsaved/Throw: 変更を破棄
+
+App/Crashed/Twice: 「$1」の動作が 2 回停止しました。
+App/Crashed/Hint: 保存されていなかった内容は失われずに残っています。
+App/Crashed/Again: もう一度試す
+App/Crashed/Close: 閉じる
+
+App/Copy/Exists: $1 はすでに存在します。別の名前を選んでください。
+App/Copy/ExistsOrOpen: $1 はすでに存在します。別の名前を選ぶか、既存のものを開いてください。
+App/Copy/Open: $1 は開いています。先に閉じるか、別の名前を選んでください。
+App/Copy/Nothing: $1 にはコピーできるものがありません
+App/Copy/NoWiki: $1 に TiddlyWiki はありません
+App/Copy/Answered: $1 からステータス $2 が返されました
+App/Copy/NotReached: $1 に接続できませんでした。
+App/Copy/Offline: tiddlywiki.com に接続できなかったため、新しい Wiki には TiddlyDesktop に付属の TiddlyWiki（バージョン $1）を使います。
+App/Copy/NoWikiAt: $1 に Wiki はありません
+App/Copy/NoCredentials: 認証情報のファイルが存在しません: $1
+
+App/Save/Empty: 空の Wiki は保存できません
+App/Save/NotThere: この Wiki は $1 に書き込めません
+App/Save/OneAtATime: Wiki フォルダーでは、Tiddler は 1 つずつ復元します。
+App/Save/SameMoment: ちょうど同じときに Wiki が保存されました。もう一度お試しください。
+App/Save/Unreadable: このバージョンはもう読み込めません。
+
+App/Make/OnlyTiddlyWiki5: 更新できるのは TiddlyWiki 5 のファイルだけです。
+App/Make/Encrypted: この Wiki は暗号化されているため、内容を読み取れるのはこの Wiki 自体だけです。
+App/Make/NoTiddlers: $1 に Tiddler が見つかりませんでした
+App/Make/OtherFile: この Wiki の TiddlyWiki は、同じ場所にある別のファイルに入っています。更新するには、そのファイルも一緒に更新する必要があります。
+App/Make/Lost: 次のものが失われるおそれがあったため、何も変更しませんでした: $1
+App/Make/Already: この Wiki はすでに TiddlyWiki $1 です。
+App/Make/Pictures/other: 画像などのファイル $1 個が、新しい Wiki の「files」フォルダーに入りました。
+App/Make/NoPictures/other: $1 個の Tiddler に、一緒に移せなかったファイルが表示されています。
+App/Make/Files/other: $1 個のファイルが入った「files」フォルダーが、新しい Wiki と同じ場所にあります。新しい Wiki はそこにある画像を表示します。
+App/Make/NoFiles/other: $2 に同じ名前のファイルがすでにあるため、$1 個のファイルはコピーされませんでした。
+App/Make/NoFolder: $1 に Wiki はありません
+App/Make/Stopped: TiddlyWiki が起動中に停止しました
+
+App/Phone/AccessTitle: ファイルへのアクセス
+App/Phone/AccessText: Wiki はこのデバイス上の普通のファイルで、好きな場所に置けます。その場所で開いて保存するために、TiddlyDesktop にはすべてのファイルへのアクセス権が必要です。
+App/Phone/AccessYes: 設定に移動
+App/Phone/NoAccess: TiddlyDesktop にはファイルへのアクセス権がありません。
+App/Phone/NoPath: このファイルはデバイス本体に保存されていないため、ここからは開けません。先にデバイスにコピーしてください。
+App/Phone/Missing: 移動、名前の変更、または削除が行われたか、カードがデバイスに入っていません。
+App/Phone/Closed: この Wiki はもう開いていません。
+App/Phone/FolderName: 新しいフォルダーの名前
+App/Phone/Unsaved: 「$1」に保存していない変更があります。
+App/Phone/UnsavedHint: 今閉じると、変更は失われます。
+App/Phone/KeepOpen: 開いたままにする
+App/Phone/CloseAnyway: 保存せずに閉じる
+App/Phone/NotReachable: 他のデバイスから「$1」にアクセスできません
+App/Phone/OpenLink: このリンクを別のアプリで開きますか？
+App/Phone/NoApp: これを開けるアプリがこのデバイスにありません。
+App/Phone/SavedTo: 「ダウンロード」に保存しました: $1
+App/Phone/NotSaved: 「$1」を保存できませんでした。
+App/Phone/NotInListHint: 一覧に追加すると、この Wiki へのリンクが使えるようになります。
+App/Phone/LeftBehind: 保存されていないものがあります
+App/Phone/Search: 検索
+App/Phone/NewNote: 新しいメモ
+App/Phone/NoteTitle: タイトル（省略可）
+App/Phone/NoteText: メモを入力
+App/Phone/NoteKeep: 保存
+App/Phone/NoteKept: Wiki 一覧のインボックスに入れました
+App/Phone/NoteLarge: この画像はメモには大きすぎます。
+App/Phone/NoteFailed: メモを保存できませんでした。
+App/Phone/Find: この Wiki 内を検索
+App/Phone/Previous: 前へ
+App/Phone/Next: 次へ
+App/Phone/Close: 閉じる
+App/Phone/Size: 文字の大きさ。タップすると元の大きさに戻ります。
+App/Phone/Smaller: 文字を小さく
+App/Phone/Larger: 文字を大きく
+App/Phone/Links: リンク
+App/Phone/CopyLinkTo: 他の Wiki 用にリンクをコピー
+App/Phone/WholeWiki: 「$1」全体
+App/Phone/SearchTiddlers: この Wiki のすべての Tiddler を検索
+App/Phone/NoTiddler: 一致するタイトルはありません。
+App/Phone/LinkToWiki: 他の Wiki へのリンク
+App/Phone/SearchWikis: 他の Wiki を検索
+App/Phone/LinkCopied: リンクをコピーしました
+App/Phone/PullHint: Wiki の上端を下に引くと、テキストの検索や文字の大きさの変更ができます
+App/Phone/NoHelper: TiddlyDesktop の補助プロセスがこのデバイスで起動しません。

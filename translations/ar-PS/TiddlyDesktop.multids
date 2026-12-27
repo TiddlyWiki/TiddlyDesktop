@@ -1,0 +1,457 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: موافق
+Common/Cancel: إلغاء
+
+Toolbar/AddWiki: إضافة ويكي
+Toolbar/AddWikiFile: إضافة ملف ويكي
+Toolbar/AddWikiFileHint: ملف HTML واحد هو TiddlyWiki
+Toolbar/AddWikiFolder: إضافة مجلد ويكي
+Toolbar/AddWikiFolderHint: مجلد يحتوي على ملف tiddlywiki.info
+Toolbar/CreateWiki: إنشاء ويكي جديد
+Toolbar/CreateWikiFile: إنشاء ملف ويكي جديد
+Toolbar/CreateWikiFileHint: ملف HTML واحد، مع TiddlyWiki $1
+Toolbar/CreateWikiFolder: إنشاء مجلد ويكي جديد
+Toolbar/CreateWikiFolderHint: مجلد يكون فيه كل تدلر ملفًا مستقلًا
+Toolbar/MyWiki: الويكي الخاص بي
+Toolbar/CreateFromTemplate: إنشاء من قالب
+Toolbar/NoTemplates: لا توجد قوالب – راجع الإعدادات
+Toolbar/Source: (من $1)
+Toolbar/CloneExisting: استنساخ ويكي موجود
+Toolbar/NoWikisToClone: لا يوجد ويكي يمكن استنساخه
+Toolbar/Settings: الإعدادات
+Toolbar/Help: المساعدة
+Toolbar/Backstage: الكواليس
+
+List/SearchPlaceholder: بحث
+List/ClearSearch: مسح البحث
+List/DeleteUnusedTags: حذف الوسوم غير المستخدمة
+List/Empty: للبدء، أضف ملف TiddlyWiki أو مجلد TiddlyWiki. انقر على الأزرار أعلاه لاختياره، أو اسحبه من مدير الملفات وأفلته هنا.
+List/NoneFound: لا يوجد ويكي يحتوي عنوانه على هذا النص.
+List/Drop: أفلت ملفات TiddlyWiki هنا لإضافتها
+
+Row/Untitled: بلا عنوان
+Row/Open: فتح
+Row/Reveal: عرض في المجلد
+Row/History: السجل
+Row/HistoryHint: الإصدارات السابقة من هذا الويكي
+Row/Remove: إزالة
+Row/Advanced: متقدم
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: تحديث
+Row/UpdateHint: تحديث هذا الويكي إلى إصدار TiddlyWiki المرفق مع TiddlyDesktop
+
+Advanced/EnableBackups: تفعيل النسخ الاحتياطي
+Advanced/RevealBackups: عرض النسخ الاحتياطية
+Advanced/Links: الروابط
+Advanced/LinksHint: الروابط بين هذا الويكي وغيره
+Advanced/ToFolder: إنشاء مجلد منه…
+Advanced/ToFolderHint: ينشئ من هذا الملف مجلد ويكي يكون فيه كل تدلر ملفًا مستقلًا. ويبقى هذا الويكي كما هو.
+Advanced/ToFile: إنشاء ملف واحد منه…
+Advanced/ToFileHint: ينشئ ملفًا واحدًا من هذا المجلد. ويبقى هذا الويكي كما هو.
+Advanced/Converting: جارٍ إنشاء ويكي آخر منه…
+Advanced/Title: العنوان:
+Advanced/Host: المضيف:
+Advanced/Port: المنفذ:
+Advanced/Credentials: بيانات الدخول:
+Advanced/Readers: إذن القراءة:
+Advanced/Writers: إذن الكتابة:
+
+Update/Question: هل تريد التحديث من TiddlyWiki $1 إلى TiddlyWiki $2؟
+Update/Hint: تُحدَّث أيضًا البرامج المساعدة المرفقة مع TiddlyWiki. ويبقى الويكي بحالته الحالية في سجله، فيمكنك الرجوع إليها في أي وقت.
+Update/Prerelease: الإصدار التمهيدي هو إصدار من TiddlyWiki ما زال العمل عليه جاريًا.
+Update/Yes: تحديث
+Update/Working: جارٍ التحديث…
+Update/Done: يستخدم هذا الويكي الآن TiddlyWiki $1.
+Update/Plugins: البرامج المساعدة التي حُدِّثت: $1.
+Update/Own: يحتوي هذا الويكي على نسخ خاصة به من بعض أجزاء TiddlyWiki، وهي تبقى كما هي: $1.
+Update/Advice: إذا لم يعد شيء ما يعمل كما كان، فاختر من السجل الإصدار الذي يسبق هذا الإصدار.
+Update/History: السجل
+Update/Failed: لم يُحدَّث الويكي.
+
+Found/Title: في الويكيات الخاصة بك
+Found/None: لا يوجد تدلر يحتوي على هذا النص.
+Found/Count/zero: لا توجد تدلرز
+Found/Count/one: تدلر واحد
+Found/Count/two: تدلران
+Found/Count/few: $1 تدلرز
+Found/Count/many: $1 تدلرًا
+Found/Count/other: $1 تدلر
+Found/Best/zero: أفضل $2 من أصل $1 تدلر
+Found/Best/one: أفضل $2 من أصل تدلر واحد
+Found/Best/two: أفضل $2 من أصل تدلرين
+Found/Best/few: أفضل $2 من أصل $1 تدلرز
+Found/Best/many: أفضل $2 من أصل $1 تدلرًا
+Found/Best/other: أفضل $2 من أصل $1 تدلر
+
+Inbox/Title: صندوق الوارد
+Inbox/Put: وضع في…
+Inbox/Waiting: تختفي بعد حفظ «$1»
+Inbox/Delete: حذف هذه الملاحظة
+Inbox/NoWiki: أضف ويكي أولًا.
+Inbox/Unnamed: ملاحظة $1
+
+Note/Window: ملاحظة جديدة
+Note/Title: عنوان، إن لزم
+Note/Text: اكتب شيئًا
+Note/Hint: تنتظر الملاحظة في صندوق الوارد في قائمة الويكيات إلى أن تختار لها مكانًا.
+Note/Keep: احتفاظ
+
+History/Window: سجل $1
+History/Find: البحث عن تدلر
+History/None: لا توجد إصدارات سابقة بعد. من الآن فصاعدًا، يُحتفظ بإصدار عند كل حفظ للويكي.
+History/Today: اليوم $1
+History/Yesterday: أمس $1
+History/Time: 0hh:0mm
+History/Date: DD MMM، 0hh:0mm
+History/DateAndYear: DD MMM YYYY، 0hh:0mm
+History/Now: الآن
+History/First: الإصدار الأول
+History/OnlySettings: الإعدادات فقط
+History/WithDeleted: $1 (محذوف)
+History/More/zero: ولا شيء غيرها
+History/More/one: وواحد آخر
+History/More/two: واثنان آخران
+History/More/few: و$1 أخرى
+History/More/many: و$1 أخرى
+History/More/other: و$1 أخرى
+History/Choose: اختر إصدارًا لترى ما تغيّر فيه.
+History/Back: الرجوع إلى هذا الإصدار
+History/BackHint: يبقى الويكي بحالته الحالية إصدارًا مستقلًا
+History/Save: حفظ كملف…
+History/Changed: المعدّلة
+History/New: الجديدة
+History/Deleted: المحذوفة
+History/System: الإعدادات وتدلرز النظام
+History/Restore: استعادة هذا التدلر
+History/StateNow: الآن
+History/StateDeleted: محذوف
+
+Links/Window: روابط $1
+Links/In: روابط إلى هنا من ويكيات أخرى
+Links/NoneToTiddler: لا يوجد في القائمة ويكي آخر فيه رابط إلى هذا التدلر.
+Links/NoneToWiki: لا يوجد في القائمة ويكي آخر فيه رابط إلى هذا الويكي.
+Links/Out: روابط إلى ويكيات أخرى
+Links/NoneOut: ليس في هذا الويكي روابط إلى ويكيات أخرى في القائمة.
+Links/LeadsTo: يؤدي إلى «$1»
+Links/LeadsToWiki: يؤدي إلى الويكي نفسه
+Links/From: من «$1»
+Links/HintComputer: لإنشاء رابط، انقر بزر الفأرة الأيمن على النص الذي تكتبه واختر «رابط إلى تدلر في ويكي آخر». أو انقر بزر الفأرة الأيمن على تدلر واختر «نسخ الرابط»، ثم الصقه في تدلر في ويكي آخر. يعتمد الرابط على اسم الويكي، لذلك يظل يعمل حتى لو نُقل الاثنان إلى مكان آخر أو كانا على كمبيوتر آخر أو هاتف.
+Links/HintPhone: لإنشاء رابط، اضغط مطولًا على النص الذي تكتبه وانقر على «رابط إلى ويكي آخر». أو اسحب الويكي من أعلاه إلى الأسفل وانقر على «نسخ الرابط»، ثم الصقه في تدلر في ويكي آخر. يعتمد الرابط على اسم الويكي، لذلك يظل يعمل حتى لو نُقل الاثنان إلى مكان آخر أو كانا على كمبيوتر آخر أو هاتف.
+Links/Copy: نسخ الرابط
+Links/CopyHint: نسخ رابط إلى هذا التدلر لاستخدامه في ويكي آخر
+
+Merge/Window: إصداران من $1
+Merge/Whole: عُدِّل ملف هذا الويكي من جهة أخرى منذ أن فتحته. لا يمكن مقارنة الإصدارين، لأن التدلرز مشفّرة أو لأن بنية الملف مختلفة.
+Merge/KeepBoth: الاحتفاظ بكليهما
+Merge/KeepMine: الاحتفاظ بإصداري فقط
+Merge/WholeHint: يضع «الاحتفاظ بكليهما» إصدارك في ملف جديد بجوار الويكي، وتعرض النافذة الإصدار الآخر. أما «الاحتفاظ بإصداري فقط» فيحفظ إصدارك فوق الإصدار الآخر، الذي يبقى في النسخ الاحتياطية.
+Merge/Tiddlers: عُدِّل ملف هذا الويكي من جهة أخرى منذ أن فتحته. دُمجت معظم التغييرات بالفعل، لكن هذه التدلرز عُدِّلت في الجهتين. أي إصدار تريد الاحتفاظ به؟
+Merge/Mine: إصدارك، من النافذة المفتوحة
+Merge/Theirs: الإصدار الآخر، من الملف
+Merge/Deleted: محذوف
+Merge/Save: حفظ الويكي
+Merge/Kept: يبقى الإصداران في سجل الويكي.
+Merge/Beside: إصدارك الآن في ملف مستقل: $1
+Merge/Saved: تم الحفظ.
+
+Settings/Window: إعدادات TiddlyDesktop
+Settings/Version: الإصدار $1
+Settings/Missing: هذا التدلر مفقود.
+Settings/ResetToDefault: استعادة الإعداد الافتراضي
+
+Settings/Backups: النسخ الاحتياطية
+Settings/Backups/Classic: (تُضبط النسخ الاحتياطية لويكيات ~TiddlyWiki Classic داخل الويكي نفسه، راجع «txtBackupFolder» في ~AdvancedOptions.)
+
+Settings/Flags: خيارات Chromium
+Settings/Flags/Text: تتحكم هذه الخيارات في Chromium، وهو المتصفح الذي يعمل داخل ~TiddlyDesktop.
+Settings/Flags/Reference: قائمة خيارات Chromium
+Settings/Flags/Open: فتح خيارات Chromium
+
+Settings/Keys: البحث والملاحظات
+Settings/Keys/Text: تعمل هذه الاختصارات في كل البرامج ما دام ~TiddlyDesktop قيد التشغيل. يشمل البحث تدلرز كل الويكيات في القائمة، سواء كانت مفتوحة أم لا. وتذهب الملاحظة الجديدة إلى صندوق الوارد في قائمة الويكيات.
+Settings/Keys/Search: بحث
+Settings/Keys/Note: ملاحظة جديدة
+Settings/Keys/Taken: يستخدم برنامج آخر هذا الاختصار، أو أن سطح المكتب هذا لا يتيح الاختصارات للبرامج.
+Settings/Keys/Unknown: هذا ليس اختصارًا.
+Settings/Keys/Background: إبقاء TiddlyDesktop قيد التشغيل في علبة النظام عند إغلاق آخر نافذة له
+Settings/Keys/Linux: بعض أسطح مكتب لينكس، مثل Hyprland وSway، تترك كل الاختصارات لإعداداتها الخاصة. اربط الاختصارات هناك بالأمرين `tiddlydesktop-quicksilver --search` و`tiddlydesktop-quicksilver --note`.
+Settings/Keys/PhoneSearch: يبحث حقل البحث في قائمة الويكيات في تدلرز كل الويكيات في القائمة، سواء كانت مفتوحة أم لا.
+Settings/Keys/PhoneNote: تذهب الملاحظات الجديدة إلى صندوق الوارد في قائمة الويكيات. شارك نصًا أو صورة من أي تطبيق مع ~TiddlyDesktop، أو ضع التطبيق المصغّر «ملاحظة جديدة» على الشاشة الرئيسية، أو اضغط مطولًا على رمز ~TiddlyDesktop.
+
+Settings/Look: المظهر
+Settings/Look/OldBrowser: محرك المتصفح في هذا الجهاز أقدم من أن يعرض المظهر الجديد، لذلك ترى مظهر الإصدارات السابقة. لتغيير ذلك، حدّث «Android System WebView» أو Chrome من متجر Play.
+Settings/Look/Text: تستخدم صفحة البداية لغة ويكي الكواليس ونظام ألوانه وثيمه. ويمكنك اختيارها هنا أيضًا.
+Settings/Look/Language: اللغة
+Settings/Look/Palette: نظام الألوان
+Settings/Look/Theme: الثيم
+Settings/Look/More: تجد المزيد من الثيمات في مكتبة البرامج المساعدة في ويكي الكواليس.
+Settings/Look/New: المظهر الجديد
+Settings/Look/Original: مظهر الإصدارات السابقة
+
+Settings/Memory: السرعة والذاكرة
+Settings/Memory/Pictures: عرض صورة للويكي أثناء بدء تشغيله
+Settings/Memory/PicturesHint: تُلتقط الصورة بعد بدء تشغيل الويكي وتبقى على هذا الجهاز. ولا تُلتقط أبدًا صورة لويكي مشفّر.
+Settings/Memory/Sleep: إدخال الويكيات غير المستخدمة في وضع السكون بعد هذه المدة بالدقائق: <<minutes>>
+Settings/Memory/SleepHint: الويكي في وضع السكون يحرّر ذاكرته ويعرض صورة له. ويستيقظ عند النقر عليه، والتدلرز نفسها مفتوحة فيه. أما الويكي الذي فيه تغييرات غير محفوظة أو محرر مفتوح فيبقى مستيقظًا. والقيمة 0 تُبقي كل الويكيات مستيقظة.
+
+Settings/Templates: القوالب
+Settings/Templates/Empty: ملف TiddlyWiki فارغ
+Settings/Templates/EmptyPrerelease: ملف TiddlyWiki فارغ (إصدار تمهيدي)
+Settings/Templates/Delete: حذف
+Settings/Templates/DeleteHint: حذف هذا القالب
+Settings/Templates/BuiltIn: (مضمّن)
+Settings/Templates/New: إضافة قالب جديد
+Settings/Templates/Caption: الاسم:
+Settings/Templates/Source: المصدر:
+Settings/Templates/Invalid: مصدر غير صالح
+Settings/Templates/Add: إضافة القالب
+Settings/Templates/Patterns: يجب أن يطابق المصدر أحد هذه الأنماط:
+Settings/Templates/Examples: أمثلة:
+
+Settings/UserConfig: مجلد إعدادات المستخدم
+Settings/UserConfig/Text: هذا هو المجلد الذي يخزّن فيه ~TiddlyDesktop إعداداته الداخلية. ويحتوي المجلد الفرعي `user-config-tiddlywiki` على ويكي الكواليس. إذا واجهت مشكلات في ~TiddlyDesktop، يمكنك حذف مجلد الإعدادات بأكمله ليعود ~TiddlyDesktop إلى الإعدادات الافتراضية.
+Settings/UserConfig/Open: فتح مجلد إعدادات المستخدم
+
+Settings/WikiListTitle: عنوان نافذة قائمة الويكيات
+
+Help/Window: مساعدة TiddlyDesktop
+Help/Select: اختر موضوعًا من جدول المحتويات. انقر على السهم لتوسيع الموضوع.
+Help/Introduction: مقدمة
+Help/Introduction/Version: هذا هو الإصدار $1 من TiddlyDesktop
+Help/Usage: الاستخدام
+Help/Backups: النسخ الاحتياطية
+Help/Internals: البنية الداخلية
+Help/Development: التطوير
+
+Backstage/Title: كواليس ~TiddlyDesktop
+Backstage/Subtitle: ما يجري خلف الستار في ~TiddlyDesktop
+Backstage/ThisFolder: هذا المجلد
+
+App/OK: موافق
+App/Cancel: إلغاء
+App/Allow: السماح
+App/DontAllow: عدم السماح
+App/Open: فتح
+App/Later: لاحقًا
+
+App/Menu/File: ملف
+App/Menu/WikiList: قائمة الويكيات
+App/Menu/NewWiki: ويكي جديد…
+App/Menu/NewFolderWiki: مجلد ويكي جديد…
+App/Menu/OpenFile: فتح ملف…
+App/Menu/OpenFolder: فتح مجلد…
+App/Menu/CloseWindow: إغلاق النافذة
+App/Menu/Quit: إنهاء
+App/Menu/Edit: تحرير
+App/Menu/Undo: تراجع
+App/Menu/Redo: إعادة
+App/Menu/Cut: قص
+App/Menu/Copy: نسخ
+App/Menu/Paste: لصق
+App/Menu/PasteAndMatchStyle: لصق ومطابقة النمط
+App/Menu/Delete: حذف
+App/Menu/SelectAll: تحديد الكل
+App/Menu/Link: رابط إلى تدلر في ويكي آخر…
+App/Menu/Find: بحث…
+App/Menu/FindNext: بحث عن التالي
+App/Menu/FindPrevious: بحث عن السابق
+App/Menu/View: عرض
+App/Menu/Reload: إعادة تحميل
+App/Menu/ActualSize: الحجم الفعلي
+App/Menu/ZoomIn: تكبير
+App/Menu/ZoomOut: تصغير
+App/Menu/FullScreen: تبديل ملء الشاشة
+App/Menu/DevTools: تبديل أدوات المطور
+App/Menu/Window: نافذة
+App/Menu/Minimize: تصغير
+App/Menu/Zoom: تكبير/تصغير
+App/Menu/Front: إحضار الكل إلى المقدمة
+App/Menu/About: حول $1
+App/Menu/Services: الخدمات
+App/Menu/Hide: إخفاء $1
+App/Menu/HideOthers: إخفاء الأخرى
+App/Menu/ShowAll: إظهار الكل
+App/Menu/QuitApp: إنهاء $1
+
+App/Tray/Search: بحث
+App/Tray/NewNote: ملاحظة جديدة
+App/Tray/Settings: الإعدادات
+App/Tray/Help: المساعدة
+
+App/Page/AddWord: إضافة إلى القاموس
+App/Page/OpenLink: فتح الرابط في المتصفح
+App/Page/CopyLink: نسخ الرابط
+App/Page/CopyImage: نسخ الصورة
+App/Page/SaveImage: حفظ الصورة باسم…
+App/Page/Link: رابط إلى تدلر في ويكي آخر…
+App/Page/CopyLinkTo: نسخ الرابط إلى «$1»
+App/Page/Links: روابط إليه من ويكيات أخرى
+
+App/Bar/Find: البحث في الصفحة
+App/Bar/Previous: السابق (Shift+Enter)
+App/Bar/Next: التالي (Enter)
+App/Bar/Close: إغلاق (Esc)
+App/Bar/Count: $1 من $2
+App/Bar/NotFound: لا توجد نتائج
+App/Bar/Smaller: أصغر
+App/Bar/Larger: أكبر
+App/Bar/Reset: إعادة تعيين
+App/Bar/Link: رابط إلى تدلر في ويكي آخر
+App/Bar/Tiddlers: التدلرز
+App/Bar/WikiItself: الويكي نفسه، $1
+App/Bar/NoTiddler: لا يوجد في الويكيات الأخرى تدلر يحتوي على هذا النص.
+App/Bar/NoCursor: المؤشر ليس داخل نص، لذلك سيُنسخ الرابط. الصقه حيث تريد.
+App/Bar/Copied: تم نسخ الرابط.
+
+App/Choose/NewWiki: ويكي جديد
+App/Choose/NewFolderWiki: مجلد ويكي جديد
+App/Choose/CreateFolder: إنشاء مجلد
+App/Choose/MyWiki: الويكي الخاص بي
+
+App/Wiki/NotOpened: تعذّر فتح هذا الويكي
+App/Wiki/NotAWiki: اختر ملف TiddlyWiki بصيغة HTML، أو مجلدًا يحتوي على ملف tiddlywiki.info.
+App/Wiki/Missing: نُقل أو أُعيدت تسميته أو حُذف، أو أن محرك الأقراص الذي كان عليه غير متصل.
+App/Wiki/OpenFailed: تعذّر فتح الويكي.
+App/Wiki/NotCreated: تعذّر إنشاء الويكي
+App/Wiki/SaveFirst: في الويكي «$1» تغييرات غير محفوظة. احفظه أولًا.
+App/Wiki/DidNotStart: لم يبدأ تشغيل الويكي «$1».
+App/Wiki/NoTiddlers: هذا ليس TiddlyWiki يمكن إضافة تدلرز إليه.
+App/Wiki/IsOpen: هذا الويكي مفتوح. اختر اسمًا آخر.
+App/Wiki/NewReady: الويكي الجديد جاهز.
+App/Wiki/NotInList: الويكي «$1» ليس في قائمة الويكيات.
+App/Wiki/NotInListHint: بعد فتحه مرة واحدة، تعمل الروابط إليه.
+App/Wiki/FindIt: البحث عنه…
+App/Wiki/Permission: هل تسمح للويكي «$1» باستخدام: $2؟
+App/Wiki/ShowFiles: هل تسمح للويكي «$1» بعرض ملفات من هذا المجلد؟
+App/Wiki/OpenLink: هل تريد فتح هذا الرابط ببرنامج آخر؟
+App/Wiki/NotReachable: لا يمكن لأجهزة الكمبيوتر الأخرى الوصول إلى الويكي «$1»
+App/Wiki/NoFile: ليس لهذه النافذة ملف ويكي
+App/Wiki/NotSaved: لم تُحفظ تغييراتك.
+App/Wiki/StillNotSaved: لم يُحفظ الويكي.
+
+App/NoPage: لا توجد في هذا الإصدار صفحة للعنوان $1
+App/NoPageHint: ما زالت خيارات Chromium تعمل: أضفها إلى سطر الأوامر عند بدء تشغيل TiddlyDesktop، مثلًا: TiddlyDesktop --force-device-scale-factor=1.5
+
+App/Changed/Outside: عُدِّل الويكي «$1» خارج هذه النافذة.
+App/Changed/OutsideHint: أعد تحميله لترى التغييرات. وإذا تابعت من دونها، فستُدمج مع تغييراتك عند الحفظ.
+App/Changed/Also: عُدِّل الويكي «$1» خارج هذه النافذة أيضًا.
+App/Changed/BroughtIn: حُفظت تغييراتك، وأصبحت هذه التدلرز من الجهة الأخرى في الملف أيضًا:
+App/Changed/WhenLoaded: ستراها عند إعادة تحميل الويكي.
+App/Changed/LoadAgain: إعادة تحميل
+App/Changed/GoOn: متابعة
+App/Changed/More/zero: … ولا شيء غيرها
+App/Changed/More/one: … وواحد آخر
+App/Changed/More/two: … واثنان آخران
+App/Changed/More/few: … و$1 أخرى
+App/Changed/More/many: … و$1 أخرى
+App/Changed/More/other: … و$1 أخرى
+
+App/Unsaved/Closed: أُغلق الويكي «$1» قبل حفظ كل شيء.
+App/Unsaved/Kept: تم الاحتفاظ بهذه التغييرات:
+App/Unsaved/KeptFrom: تم الاحتفاظ بهذه التغييرات التي تعود إلى $1:
+App/Unsaved/Locked: التغييرات التي تم الاحتفاظ بها مشفّرة بكلمة مرور أخرى، لذلك لا يمكن استعادتها بكلمة المرور هذه.
+App/Unsaved/Bring: استعادتها
+App/Unsaved/NotNow: ليس الآن
+App/Unsaved/Throw: التخلص منها
+
+App/Crashed/Twice: توقف الويكي «$1» عن العمل مرتين.
+App/Crashed/Hint: تم الاحتفاظ بما لم يُحفظ.
+App/Crashed/Again: إعادة المحاولة
+App/Crashed/Close: إغلاقه
+
+App/Copy/Exists: يوجد $1 بالفعل. اختر اسمًا آخر.
+App/Copy/ExistsOrOpen: يوجد $1 بالفعل. اختر اسمًا آخر، أو افتحه بدلًا من ذلك.
+App/Copy/Open: الويكي $1 مفتوح. أغلقه أولًا، أو اختر اسمًا آخر.
+App/Copy/Nothing: لا يوجد شيء لنسخه في $1
+App/Copy/NoWiki: لا يوجد TiddlyWiki في $1
+App/Copy/Answered: ردّ $1 بالرمز $2
+App/Copy/NotReached: تعذّر الوصول إلى $1.
+App/Copy/Offline: تعذّر الوصول إلى tiddlywiki.com، لذلك يستخدم الويكي الجديد TiddlyWiki المرفق مع TiddlyDesktop، الإصدار $1.
+App/Copy/NoWikiAt: لا يوجد ويكي في $1
+App/Copy/NoCredentials: ملف بيانات الدخول غير موجود: $1
+
+App/Save/Empty: لا يمكن حفظ ويكي فارغ
+App/Save/NotThere: لا يُسمح لهذا الويكي بالكتابة في $1
+App/Save/OneAtATime: في مجلد الويكي، تُستعاد التدلرز واحدًا تلو الآخر.
+App/Save/SameMoment: حُفظ الويكي في اللحظة نفسها. حاول مرة أخرى.
+App/Save/Unreadable: لم تعد قراءة هذا الإصدار ممكنة.
+
+App/Make/OnlyTiddlyWiki5: لا يمكن تحديث إلا الملفات التي تستخدم TiddlyWiki 5.
+App/Make/Encrypted: هذا الويكي مشفّر، لذلك لا يستطيع قراءته إلا الويكي نفسه.
+App/Make/NoTiddlers: لم يُعثر على تدلرز في $1
+App/Make/OtherFile: يوجد TiddlyWiki الخاص بهذا الويكي في ملف مستقل بجواره. ولا يمكن تحديثه إلا مع ذلك الملف.
+App/Make/Lost: لم يُغيَّر شيء، لأن ذلك كان سيؤدي إلى فقدان: $1
+App/Make/Already: يستخدم هذا الويكي بالفعل TiddlyWiki $1.
+App/Make/Pictures/zero: لا توجد صور أو ملفات أخرى في المجلد «files» في الويكي الجديد.
+App/Make/Pictures/one: يوجد الآن ملف واحد (صورة أو غيرها) في المجلد «files» في الويكي الجديد.
+App/Make/Pictures/two: يوجد الآن ملفان (صور أو غيرها) في المجلد «files» في الويكي الجديد.
+App/Make/Pictures/few: توجد الآن $1 ملفات (صور وغيرها) في المجلد «files» في الويكي الجديد.
+App/Make/Pictures/many: يوجد الآن $1 ملفًا (صور وغيرها) في المجلد «files» في الويكي الجديد.
+App/Make/Pictures/other: يوجد الآن $1 ملف (صور وغيرها) في المجلد «files» في الويكي الجديد.
+App/Make/NoPictures/zero: لا توجد تدلرز تعرض ملفات تعذّر نسخها.
+App/Make/NoPictures/one: يوجد تدلر واحد يعرض ملفًا تعذّر نسخه.
+App/Make/NoPictures/two: يوجد تدلران يعرضان ملفات تعذّر نسخها.
+App/Make/NoPictures/few: توجد $1 تدلرز تعرض ملفات تعذّر نسخها.
+App/Make/NoPictures/many: يوجد $1 تدلرًا تعرض ملفات تعذّر نسخها.
+App/Make/NoPictures/other: يوجد $1 تدلر تعرض ملفات تعذّر نسخها.
+App/Make/Files/zero: يوجد الآن بجوار الويكي الجديد المجلد «files»، وهو فارغ.
+App/Make/Files/one: يوجد الآن بجوار الويكي الجديد المجلد «files» وفيه ملف واحد، ويعرض الويكي صوره من هناك.
+App/Make/Files/two: يوجد الآن بجوار الويكي الجديد المجلد «files» وفيه ملفان، ويعرض الويكي صوره من هناك.
+App/Make/Files/few: يوجد الآن بجوار الويكي الجديد المجلد «files» وفيه $1 ملفات، ويعرض الويكي صوره من هناك.
+App/Make/Files/many: يوجد الآن بجوار الويكي الجديد المجلد «files» وفيه $1 ملفًا، ويعرض الويكي صوره من هناك.
+App/Make/Files/other: يوجد الآن بجوار الويكي الجديد المجلد «files» وفيه $1 ملف، ويعرض الويكي صوره من هناك.
+App/Make/NoFiles/zero: نُسخت كل الملفات إلى $2.
+App/Make/NoFiles/one: لم يُنسخ ملف واحد، لأن في $2 ملفًا آخر بالاسم نفسه.
+App/Make/NoFiles/two: لم يُنسخ ملفان، لأن في $2 ملفات أخرى بالأسماء نفسها.
+App/Make/NoFiles/few: لم تُنسخ $1 ملفات، لأن في $2 ملفات أخرى بالأسماء نفسها.
+App/Make/NoFiles/many: لم يُنسخ $1 ملفًا، لأن في $2 ملفات أخرى بالأسماء نفسها.
+App/Make/NoFiles/other: لم يُنسخ $1 ملف، لأن في $2 ملفات أخرى بالأسماء نفسها.
+App/Make/NoFolder: لا يوجد ويكي في $1
+App/Make/Stopped: توقف TiddlyWiki أثناء بدء التشغيل
+
+App/Phone/AccessTitle: الوصول إلى ملفاتك
+App/Phone/AccessText: الويكيات الخاصة بك ملفات عادية على هذا الجهاز، أينما تحتفظ بها. ولفتحها وحفظها هناك، يحتاج TiddlyDesktop إلى إذن بالوصول إلى كل الملفات.
+App/Phone/AccessYes: الانتقال إلى الإعدادات
+App/Phone/NoAccess: ليس لدى TiddlyDesktop إذن بالوصول إلى ملفاتك.
+App/Phone/NoPath: هذا الملف غير مخزّن على الجهاز نفسه، لذلك لا يمكن فتحه من هنا. انسخه إلى الجهاز أولًا.
+App/Phone/Missing: نُقل أو أُعيدت تسميته أو حُذف، أو أن بطاقة الذاكرة التي كان عليها ليست في الجهاز.
+App/Phone/Closed: لم يعد هذا الويكي مفتوحًا.
+App/Phone/FolderName: اسم المجلد الجديد
+App/Phone/Unsaved: في الويكي «$1» تغييرات غير محفوظة.
+App/Phone/UnsavedHint: إذا أغلقته الآن، فستفقدها.
+App/Phone/KeepOpen: إبقاؤه مفتوحًا
+App/Phone/CloseAnyway: إغلاق بدون حفظ
+App/Phone/NotReachable: لا يمكن للأجهزة الأخرى الوصول إلى الويكي «$1»
+App/Phone/OpenLink: هل تريد فتح هذا الرابط بتطبيق آخر؟
+App/Phone/NoApp: لا يوجد على هذا الجهاز تطبيق يمكنه فتح هذا.
+App/Phone/SavedTo: تم الحفظ في التنزيلات: $1
+App/Phone/NotSaved: تعذّر حفظ «$1».
+App/Phone/NotInListHint: أضفه إلى القائمة، وعندها تعمل الروابط إليه.
+App/Phone/LeftBehind: لم يُحفظ كل شيء
+App/Phone/Search: بحث
+App/Phone/NewNote: ملاحظة جديدة
+App/Phone/NoteTitle: عنوان، إن لزم
+App/Phone/NoteText: اكتب شيئًا
+App/Phone/NoteKeep: احتفاظ
+App/Phone/NoteKept: في صندوق الوارد في قائمة الويكيات
+App/Phone/NoteLarge: هذه الصورة أكبر من أن توضع في ملاحظة.
+App/Phone/NoteFailed: تعذّرت كتابة الملاحظة.
+App/Phone/Find: البحث في هذا الويكي
+App/Phone/Previous: السابق
+App/Phone/Next: التالي
+App/Phone/Close: إغلاق
+App/Phone/Size: حجم النص. انقر لاستعادة الحجم الأصلي.
+App/Phone/Smaller: نص أصغر
+App/Phone/Larger: نص أكبر
+App/Phone/Links: الروابط
+App/Phone/CopyLinkTo: نسخ رابط لاستخدامه في ويكي آخر، يؤدي إلى:
+App/Phone/WholeWiki: الويكي «$1» بأكمله
+App/Phone/SearchTiddlers: البحث في كل تدلرز هذا الويكي
+App/Phone/NoTiddler: لا يوجد عنوان يحتوي على هذا النص.
+App/Phone/LinkToWiki: رابط إلى ويكي آخر
+App/Phone/SearchWikis: البحث في الويكيات الأخرى
+App/Phone/LinkCopied: تم نسخ الرابط
+App/Phone/PullHint: اسحب الويكي من أعلاه إلى الأسفل للبحث عن نص فيه أو لتغيير حجمه
+App/Phone/NoHelper: لا تبدأ العملية المساعدة الخاصة ببرنامج TiddlyDesktop على هذا الجهاز.

@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+Van bestanden met TiddlyWiki 5 wordt automatisch een back-up gemaakt telkens wanneer bij het opslaan een bestand wordt overschreven. De vorige inhoud van het bestand wordt gekopieerd naar een back-upbestand met een naam als `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Het pad van het back-upbestand kan een volledig pad zijn, of een relatief pad vanuit de map waarin het ~TiddlyWiki-bestand staat. Het mag deze plaatshouders bevatten:
+
+* `$filename$` staat voor de bestandsnaam van het ~TiddlyWiki-bestand
+* `$filepath$` staat voor het hele pad van het ~TiddlyWiki-bestand

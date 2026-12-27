@@ -1,0 +1,422 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: OK
+Common/Cancel: Annuleren
+
+Toolbar/AddWiki: Wiki toevoegen
+Toolbar/AddWikiFile: Wikibestand toevoegen
+Toolbar/AddWikiFileHint: Eén HTML-bestand dat een TiddlyWiki is
+Toolbar/AddWikiFolder: Wikimap toevoegen
+Toolbar/AddWikiFolderHint: Een map waarin een bestand tiddlywiki.info staat
+Toolbar/CreateWiki: Nieuwe wiki maken
+Toolbar/CreateWikiFile: Nieuw wikibestand maken
+Toolbar/CreateWikiFileHint: Eén HTML-bestand, met TiddlyWiki $1
+Toolbar/CreateWikiFolder: Nieuwe wikimap maken
+Toolbar/CreateWikiFolderHint: Een map waarin elke tiddler een eigen bestand is
+Toolbar/MyWiki: Mijn wiki
+Toolbar/CreateFromTemplate: Maken op basis van een sjabloon
+Toolbar/NoTemplates: Er zijn geen sjablonen – zie Instellingen
+Toolbar/Source: (van $1)
+Toolbar/CloneExisting: Bestaande wiki kopiëren
+Toolbar/NoWikisToClone: Er zijn geen wiki's om te kopiëren
+Toolbar/Settings: Instellingen
+Toolbar/Help: Help
+Toolbar/Backstage: Backstage
+
+List/SearchPlaceholder: zoeken
+List/ClearSearch: Zoekopdracht wissen
+List/DeleteUnusedTags: ongebruikte labels verwijderen
+List/Empty: Voeg een TiddlyWiki-bestand of -map toe om te beginnen. Klik op een van de knoppen hierboven, of sleep het bestand of de map hierheen vanuit je bestandsbeheerder.
+List/NoneFound: Geen enkele wiki heeft dit in de titel.
+List/Drop: Laat je TiddlyWiki-bestanden hier los om ze toe te voegen
+
+Row/Untitled: Naamloos
+Row/Open: openen
+Row/Reveal: in map tonen
+Row/History: geschiedenis
+Row/HistoryHint: Eerdere versies van deze wiki
+Row/Remove: uit lijst halen
+Row/Advanced: geavanceerd
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: bijwerken
+Row/UpdateHint: Deze wiki bijwerken naar de TiddlyWiki van TiddlyDesktop
+
+Advanced/EnableBackups: back-ups maken
+Advanced/RevealBackups: back-ups tonen
+Advanced/Links: links
+Advanced/LinksHint: Links tussen deze wiki en andere
+Advanced/ToFolder: er een map van maken…
+Advanced/ToFolderHint: Maakt van dit bestand een wikimap, waarin elke tiddler een eigen bestand is. Deze wiki blijft zoals hij is.
+Advanced/ToFile: er één bestand van maken…
+Advanced/ToFileHint: Maakt van deze map één bestand. Deze wiki blijft zoals hij is.
+Advanced/Converting: Er wordt nog een wiki van gemaakt …
+Advanced/Title: Titel:
+Advanced/Host: Host:
+Advanced/Port: Poort:
+Advanced/Credentials: Inloggegevens:
+Advanced/Readers: Mogen lezen:
+Advanced/Writers: Mogen schrijven:
+
+Update/Question: TiddlyWiki bijwerken van $1 naar $2?
+Update/Hint: De plugins die bij TiddlyWiki horen, worden ook bijgewerkt. De wiki zoals hij nu is, blijft in de geschiedenis staan, dus je kunt altijd terug.
+Update/Prerelease: Een prerelease is een voorlopige versie van TiddlyWiki waaraan nog wordt gewerkt.
+Update/Yes: Bijwerken
+Update/Working: Bezig met bijwerken …
+Update/Done: Deze wiki heeft nu TiddlyWiki $1.
+Update/Plugins: Bijgewerkte plugins: $1.
+Update/Own: Sommige onderdelen van TiddlyWiki zijn in deze wiki aangepast en blijven zoals ze zijn: $1.
+Update/Advice: Als iets niet meer werkt zoals voorheen, kies dan in de geschiedenis de versie vóór deze.
+Update/History: Geschiedenis
+Update/Failed: De wiki is niet bijgewerkt.
+
+Found/Title: In je wiki's
+Found/None: Geen enkele tiddler bevat dit.
+Found/Count/one: $1 tiddler
+Found/Count/other: $1 tiddlers
+Found/Best/other: $1 tiddlers, de beste $2
+
+Inbox/Title: Inbox
+Inbox/Put: Plaatsen in…
+Inbox/Waiting: Verdwijnt zodra $1 is opgeslagen
+Inbox/Delete: Deze notitie verwijderen
+Inbox/NoWiki: Voeg eerst een wiki toe.
+Inbox/Unnamed: Notitie $1
+
+Note/Window: Nieuwe notitie
+Note/Title: Titel, als die nodig is
+Note/Text: Schrijf iets op
+Note/Hint: De notitie wacht in de inbox van de wikilijst tot je er een plek voor kiest.
+Note/Keep: Bewaren
+
+History/Window: Geschiedenis van $1
+History/Find: Tiddler zoeken
+History/None: Er zijn nog geen eerdere versies. Vanaf nu komt er telkens een bij als de wiki wordt opgeslagen.
+History/Today: Vandaag $1
+History/Yesterday: Gisteren $1
+History/Time: 0hh:0mm
+History/Date: DD MMM 0hh:0mm
+History/DateAndYear: DD MMM YYYY 0hh:0mm
+History/Now: nu
+History/First: De eerste versie
+History/OnlySettings: Alleen instellingen
+History/WithDeleted: $1 (verwijderd)
+History/More/other: en nog $1
+History/Choose: Kies een versie om te zien wat erin is gewijzigd.
+History/Back: Teruggaan naar deze versie
+History/BackHint: De wiki zoals hij nu is, blijft als aparte versie bewaard
+History/Save: Opslaan als bestand…
+History/Changed: Gewijzigd
+History/New: Nieuw
+History/Deleted: Verwijderd
+History/System: Instellingen en systeemtiddlers
+History/Restore: Dit herstellen
+History/StateNow: nu
+History/StateDeleted: verwijderd
+
+Links/Window: Links van en naar $1
+Links/In: Links hierheen vanuit andere wiki's
+Links/NoneToTiddler: Geen andere wiki in de lijst heeft een link naar deze tiddler.
+Links/NoneToWiki: Geen andere wiki in de lijst heeft een link naar deze wiki.
+Links/Out: Links naar andere wiki's
+Links/NoneOut: Deze wiki heeft geen links naar andere wiki's in de lijst.
+Links/LeadsTo: verwijst naar “$1”
+Links/LeadsToWiki: verwijst naar de wiki zelf
+Links/From: uit “$1”
+Links/HintComputer: Zo maak je een link: klik met de rechtermuisknop in de tekst die je aan het schrijven bent en kies “Link naar een tiddler in een andere wiki”. Of klik met de rechtermuisknop op een tiddler, kies “Link kopiëren” en plak de link in een tiddler van een andere wiki. Een link gaat uit van de naam van de wiki en werkt dus ook nog als beide wiki's zijn verplaatst of op een andere computer of een telefoon staan.
+Links/HintPhone: Zo maak je een link: houd je vinger op de tekst die je aan het schrijven bent en tik op “Link naar andere wiki”. Of trek een wiki bovenaan naar beneden, tik op “Link kopiëren” en plak de link in een tiddler van een andere wiki. Een link gaat uit van de naam van de wiki en werkt dus ook nog als beide wiki's zijn verplaatst of op een andere computer of een telefoon staan.
+Links/Copy: Link kopiëren
+Links/CopyHint: Een link naar deze tiddler kopiëren, voor een andere wiki
+
+Merge/Window: Twee versies van $1
+Merge/Whole: Het bestand van deze wiki is van buitenaf gewijzigd sinds je de wiki hebt geopend. De twee versies kunnen niet worden vergeleken, omdat de tiddlers versleuteld zijn of het bestand een andere vorm heeft.
+Merge/KeepBoth: Beide bewaren
+Merge/KeepMine: Alleen mijn versie bewaren
+Merge/WholeHint: Met “Beide bewaren” komt jouw versie in een nieuw bestand naast de wiki en toont het venster de andere versie. Met “Alleen mijn versie bewaren” wordt de andere versie overschreven. Die blijft wel in de back-ups staan.
+Merge/Tiddlers: Het bestand van deze wiki is van buitenaf gewijzigd sinds je de wiki hebt geopend. Het meeste is al samengevoegd, maar deze tiddlers zijn aan beide kanten gewijzigd. Welke versie wil je bewaren?
+Merge/Mine: Jouw versie, uit het open venster
+Merge/Theirs: De andere versie, uit het bestand
+Merge/Deleted: Verwijderd
+Merge/Save: Wiki opslaan
+Merge/Kept: Beide versies blijven in de geschiedenis van de wiki.
+Merge/Beside: Jouw versie staat nu in een eigen bestand: $1
+Merge/Saved: Opgeslagen.
+
+Settings/Window: Instellingen van TiddlyDesktop
+Settings/Version: Versie $1
+Settings/Missing: Deze tiddler ontbreekt.
+Settings/ResetToDefault: Standaardwaarde herstellen
+
+Settings/Backups: Back-ups
+Settings/Backups/Classic: (Back-ups van ~TiddlyWiki Classic-wiki's worden in de wiki zelf ingesteld, zie "txtBackupFolder" in ~AdvancedOptions.)
+
+Settings/Flags: Chromium-vlaggen
+Settings/Flags/Text: Met deze vlaggen regel je hoe Chromium werkt, de browser in ~TiddlyDesktop.
+Settings/Flags/Reference: Overzicht van de Chromium-vlaggen
+Settings/Flags/Open: Chromium-vlaggen openen
+
+Settings/Keys: Zoeken en notities
+Settings/Keys/Text: Deze sneltoetsen werken in elk programma zolang ~TiddlyDesktop actief is. Er wordt gezocht in de tiddlers van alle wiki's in de lijst, of ze nu open zijn of niet. Een nieuwe notitie komt in de inbox van de wikilijst.
+Settings/Keys/Search: Zoeken
+Settings/Keys/Note: Nieuwe notitie
+Settings/Keys/Taken: Een ander programma gebruikt deze sneltoets al, of deze bureaubladomgeving geeft geen sneltoetsen aan programma's.
+Settings/Keys/Unknown: Dit is geen sneltoets.
+Settings/Keys/Background: TiddlyDesktop actief houden in het systeemvak wanneer het laatste venster wordt gesloten
+Settings/Keys/Linux: Sommige bureaubladomgevingen voor Linux, zoals Hyprland en Sway, regelen alle sneltoetsen in hun eigen instellingen. Koppel ze daar aan `tiddlydesktop-quicksilver --search` en `tiddlydesktop-quicksilver --note`.
+Settings/Keys/PhoneSearch: Het zoekveld van de wikilijst doorzoekt de tiddlers van alle wiki's in de lijst, of ze nu open zijn of niet.
+Settings/Keys/PhoneNote: Nieuwe notities komen in de inbox van de wikilijst. Deel tekst of een afbeelding vanuit een willekeurige app met ~TiddlyDesktop, zet de widget “Nieuwe notitie” op je startscherm of houd het pictogram van ~TiddlyDesktop even ingedrukt.
+
+Settings/Look: Uiterlijk
+Settings/Look/OldBrowser: De browser-engine van dit apparaat is te oud voor het nieuwe uiterlijk, daarom zie je het uiterlijk van eerdere versies. Een update van “Android System WebView” of Chrome uit de Play Store verandert dat.
+Settings/Look/Text: De startpagina heeft de taal, het palet en het thema van de backstage-wiki. Je kunt ze ook hier kiezen.
+Settings/Look/Language: Taal
+Settings/Look/Palette: Palet
+Settings/Look/Theme: Thema
+Settings/Look/More: Meer thema's vind je in de pluginbibliotheek van de backstage-wiki.
+Settings/Look/New: Het nieuwe uiterlijk
+Settings/Look/Original: Het uiterlijk van eerdere versies
+
+Settings/Memory: Snelheid en geheugen
+Settings/Memory/Pictures: Een afbeelding van een wiki tonen terwijl die opstart
+Settings/Memory/PicturesHint: De afbeelding wordt gemaakt zodra de wiki is opgestart en blijft op dit apparaat. Van een versleutelde wiki wordt nooit een afbeelding gemaakt.
+Settings/Memory/Sleep: Wiki's in slaapstand zetten die <<minutes>> minuten niet zijn gebruikt
+Settings/Memory/SleepHint: Een wiki in slaapstand geeft geheugen vrij en toont een afbeelding van zichzelf. Als je erop klikt, wordt de wiki wakker met dezelfde tiddlers open. Een wiki met niet-opgeslagen wijzigingen of een open editor blijft wakker. Met 0 blijven alle wiki's wakker.
+
+Settings/Templates: Sjablonen
+Settings/Templates/Empty: Leeg TiddlyWiki-bestand
+Settings/Templates/EmptyPrerelease: Leeg TiddlyWiki-bestand (prerelease)
+Settings/Templates/Delete: Verwijderen
+Settings/Templates/DeleteHint: Dit sjabloon verwijderen
+Settings/Templates/BuiltIn: (ingebouwd)
+Settings/Templates/New: Nieuw sjabloon toevoegen
+Settings/Templates/Caption: Naam:
+Settings/Templates/Source: Bron:
+Settings/Templates/Invalid: Ongeldige bron
+Settings/Templates/Add: Sjabloon toevoegen
+Settings/Templates/Patterns: De bron moet een van deze vormen hebben:
+Settings/Templates/Examples: Voorbeelden:
+
+Settings/UserConfig: Configuratiemap
+Settings/UserConfig/Text: In deze map bewaart ~TiddlyDesktop zijn configuratie. De submap `user-config-tiddlywiki` bevat de backstage-wiki. Als je problemen hebt met ~TiddlyDesktop, kun je de hele configuratiemap verwijderen. ~TiddlyDesktop begint dan opnieuw met de standaardinstellingen.
+Settings/UserConfig/Open: Configuratiemap openen
+
+Settings/WikiListTitle: Titel van het venster met de wikilijst
+
+Help/Window: Help voor TiddlyDesktop
+Help/Select: Kies een onderwerp in de inhoudsopgave. Klik op het pijltje om een onderwerp uit te klappen.
+Help/Introduction: Inleiding
+Help/Introduction/Version: Dit is TiddlyDesktop versie $1
+Help/Usage: Gebruik
+Help/Backups: Back-ups
+Help/Internals: Interne werking
+Help/Development: Ontwikkeling
+
+Backstage/Title: ~TiddlyDesktop Backstage
+Backstage/Subtitle: achter de schermen van ~TiddlyDesktop
+Backstage/ThisFolder: deze map
+
+App/OK: OK
+App/Cancel: Annuleren
+App/Allow: Toestaan
+App/DontAllow: Niet toestaan
+App/Open: Openen
+App/Later: Later
+
+App/Menu/File: Bestand
+App/Menu/WikiList: Wikilijst
+App/Menu/NewWiki: Nieuwe wiki…
+App/Menu/NewFolderWiki: Nieuwe wikimap…
+App/Menu/OpenFile: Bestand openen…
+App/Menu/OpenFolder: Map openen…
+App/Menu/CloseWindow: Venster sluiten
+App/Menu/Quit: Afsluiten
+App/Menu/Edit: Bewerken
+App/Menu/Undo: Ongedaan maken
+App/Menu/Redo: Opnieuw
+App/Menu/Cut: Knippen
+App/Menu/Copy: Kopiëren
+App/Menu/Paste: Plakken
+App/Menu/PasteAndMatchStyle: Plakken en stijl aanpassen
+App/Menu/Delete: Verwijderen
+App/Menu/SelectAll: Alles selecteren
+App/Menu/Link: Link naar een tiddler in een andere wiki…
+App/Menu/Find: Zoeken…
+App/Menu/FindNext: Volgende zoeken
+App/Menu/FindPrevious: Vorige zoeken
+App/Menu/View: Beeld
+App/Menu/Reload: Opnieuw laden
+App/Menu/ActualSize: Ware grootte
+App/Menu/ZoomIn: Inzoomen
+App/Menu/ZoomOut: Uitzoomen
+App/Menu/FullScreen: Volledig scherm aan/uit
+App/Menu/DevTools: Ontwikkelaarstools aan/uit
+App/Menu/Window: Venster
+App/Menu/Minimize: Minimaliseren
+App/Menu/Zoom: Zoomen
+App/Menu/Front: Alles op voorgrond
+App/Menu/About: Over $1
+App/Menu/Services: Voorzieningen
+App/Menu/Hide: Verberg $1
+App/Menu/HideOthers: Verberg andere
+App/Menu/ShowAll: Toon alles
+App/Menu/QuitApp: Stop $1
+
+App/Tray/Search: Zoeken
+App/Tray/NewNote: Nieuwe notitie
+App/Tray/Settings: Instellingen
+App/Tray/Help: Help
+
+App/Page/AddWord: Toevoegen aan woordenboek
+App/Page/OpenLink: Link openen in browser
+App/Page/CopyLink: Link kopiëren
+App/Page/CopyImage: Afbeelding kopiëren
+App/Page/SaveImage: Afbeelding opslaan als…
+App/Page/Link: Link naar een tiddler in een andere wiki…
+App/Page/CopyLinkTo: Link naar “$1” kopiëren
+App/Page/Links: Links hierheen vanuit andere wiki's
+
+App/Bar/Find: Zoeken op pagina
+App/Bar/Previous: Vorige (Shift+Enter)
+App/Bar/Next: Volgende (Enter)
+App/Bar/Close: Sluiten (Esc)
+App/Bar/Count: $1 van $2
+App/Bar/NotFound: niet gevonden
+App/Bar/Smaller: Kleiner
+App/Bar/Larger: Groter
+App/Bar/Reset: Herstellen
+App/Bar/Link: Link naar een tiddler in een andere wiki
+App/Bar/Tiddlers: Tiddlers
+App/Bar/WikiItself: De wiki zelf, $1
+App/Bar/NoTiddler: Geen enkele tiddler in je andere wiki's bevat dit.
+App/Bar/NoCursor: De cursor staat niet in een tekst, daarom wordt de link gekopieerd. Plak hem waar je hem wilt hebben.
+App/Bar/Copied: De link is gekopieerd.
+
+App/Choose/NewWiki: Nieuwe wiki
+App/Choose/NewFolderWiki: Nieuwe wikimap
+App/Choose/CreateFolder: Map maken
+App/Choose/MyWiki: Mijn wiki
+
+App/Wiki/NotOpened: Deze wiki kon niet worden geopend
+App/Wiki/NotAWiki: Kies een .html-bestand van TiddlyWiki, of een map waarin een bestand tiddlywiki.info staat.
+App/Wiki/Missing: De wiki is verplaatst, hernoemd of verwijderd, of de schijf waarop hij staat is niet aangesloten.
+App/Wiki/OpenFailed: De wiki kon niet worden geopend.
+App/Wiki/NotCreated: De wiki kon niet worden gemaakt
+App/Wiki/SaveFirst: “$1” heeft wijzigingen die niet zijn opgeslagen. Sla de wiki eerst op.
+App/Wiki/DidNotStart: “$1” is niet gestart.
+App/Wiki/NoTiddlers: Dit is geen TiddlyWiki waarin je tiddlers kunt plaatsen.
+App/Wiki/IsOpen: Deze wiki is open. Kies een andere naam.
+App/Wiki/NewReady: De nieuwe wiki is klaar.
+App/Wiki/NotInList: “$1” staat niet in de lijst met wiki's.
+App/Wiki/NotInListHint: Zodra de wiki een keer is geopend, werken links ernaartoe.
+App/Wiki/FindIt: Zoeken…
+App/Wiki/Permission: Mag “$1” dit gebruiken: $2?
+App/Wiki/ShowFiles: Mag “$1” bestanden uit deze map tonen?
+App/Wiki/OpenLink: Deze link openen met een ander programma?
+App/Wiki/NotReachable: “$1” is niet bereikbaar voor andere computers
+App/Wiki/NoFile: Dit venster heeft geen wikibestand
+App/Wiki/NotSaved: Je wijzigingen zijn niet opgeslagen.
+App/Wiki/StillNotSaved: De wiki is niet opgeslagen.
+
+App/NoPage: Deze versie heeft geen pagina voor $1
+App/NoPageHint: De vlaggen van Chromium werken nog wel: geef ze op de opdrachtregel mee wanneer je TiddlyDesktop start, bijvoorbeeld --force-device-scale-factor=1.5
+
+App/Changed/Outside: “$1” is buiten dit venster gewijzigd.
+App/Changed/OutsideHint: Laad de wiki opnieuw om de wijzigingen te zien. Als je zonder die wijzigingen doorgaat, worden ze bij het opslaan met die van jou samengevoegd.
+App/Changed/Also: “$1” is ook buiten dit venster gewijzigd.
+App/Changed/BroughtIn: Je wijzigingen zijn opgeslagen, en deze tiddlers van de andere kant staan ook in het bestand:
+App/Changed/WhenLoaded: Je ziet ze wanneer de wiki opnieuw wordt geladen.
+App/Changed/LoadAgain: Opnieuw laden
+App/Changed/GoOn: Doorgaan
+App/Changed/More/other: … en nog $1
+
+App/Unsaved/Closed: “$1” werd gesloten voordat alles was opgeslagen.
+App/Unsaved/Kept: Deze wijzigingen zijn bewaard:
+App/Unsaved/KeptFrom: Deze wijzigingen van $1 zijn bewaard:
+App/Unsaved/Locked: De bewaarde wijzigingen zijn met een ander wachtwoord versleuteld en kunnen dus niet met dit wachtwoord worden teruggehaald.
+App/Unsaved/Bring: Terughalen
+App/Unsaved/NotNow: Niet nu
+App/Unsaved/Throw: Weggooien
+
+App/Crashed/Twice: “$1” is twee keer vastgelopen.
+App/Crashed/Hint: Wat niet was opgeslagen, is bewaard.
+App/Crashed/Again: Opnieuw proberen
+App/Crashed/Close: Sluiten
+
+App/Copy/Exists: $1 bestaat al. Kies een andere naam.
+App/Copy/ExistsOrOpen: $1 bestaat al. Kies een andere naam, of open deze wiki.
+App/Copy/Open: $1 is open. Sluit de wiki eerst, of kies een andere naam.
+App/Copy/Nothing: Er is niets te kopiëren op $1
+App/Copy/NoWiki: Er is geen TiddlyWiki op $1
+App/Copy/Answered: $1 antwoordde met $2
+App/Copy/NotReached: $1 kon niet worden bereikt.
+App/Copy/Offline: tiddlywiki.com kon niet worden bereikt. Daarom gebruikt de nieuwe wiki de TiddlyWiki die bij TiddlyDesktop hoort, versie $1.
+App/Copy/NoWikiAt: Er is geen wiki op $1
+App/Copy/NoCredentials: Het bestand met de inloggegevens bestaat niet: $1
+
+App/Save/Empty: Een lege wiki wordt niet opgeslagen
+App/Save/NotThere: Deze wiki mag niet schrijven naar $1
+App/Save/OneAtATime: In een wikimap worden tiddlers één voor één hersteld.
+App/Save/SameMoment: De wiki werd op hetzelfde moment opgeslagen. Probeer het opnieuw.
+App/Save/Unreadable: Deze versie kan niet meer worden gelezen.
+
+App/Make/OnlyTiddlyWiki5: Alleen een bestand met TiddlyWiki 5 kan worden bijgewerkt.
+App/Make/Encrypted: Deze wiki is versleuteld, dus alleen de wiki zelf kan de inhoud lezen.
+App/Make/NoTiddlers: Er zijn geen tiddlers gevonden in $1
+App/Make/OtherFile: Bij deze wiki staat TiddlyWiki in een apart bestand ernaast. De wiki kan alleen samen met dat bestand worden bijgewerkt.
+App/Make/Lost: Er is niets gewijzigd, omdat er dan iets verloren zou zijn gegaan: $1
+App/Make/Already: Deze wiki heeft TiddlyWiki $1 al.
+App/Make/Pictures/one: $1 afbeelding of ander bestand staat nu in de map “files” van de nieuwe wiki.
+App/Make/Pictures/other: $1 afbeeldingen en andere bestanden staan nu in de map “files” van de nieuwe wiki.
+App/Make/NoPictures/one: $1 tiddler toont een bestand dat niet kon worden meegenomen.
+App/Make/NoPictures/other: $1 tiddlers tonen bestanden die niet konden worden meegenomen.
+App/Make/Files/one: De map “files” met $1 bestand staat nu naast de nieuwe wiki, die de afbeeldingen daaruit toont.
+App/Make/Files/other: De map “files” met $1 bestanden staat nu naast de nieuwe wiki, die de afbeeldingen daaruit toont.
+App/Make/NoFiles/one: $1 bestand is niet gekopieerd, omdat er al een ander bestand met dezelfde naam in $2 staat.
+App/Make/NoFiles/other: $1 bestanden zijn niet gekopieerd, omdat er al andere bestanden met dezelfde namen in $2 staan.
+App/Make/NoFolder: Er is geen wiki in $1
+App/Make/Stopped: TiddlyWiki is tijdens het opstarten gestopt
+
+App/Phone/AccessTitle: Toegang tot je bestanden
+App/Phone/AccessText: Je wiki's zijn gewone bestanden op dit apparaat, waar je ze ook bewaart. Om ze daar te openen en op te slaan, heeft TiddlyDesktop toegang tot alle bestanden nodig.
+App/Phone/AccessYes: Naar instellingen
+App/Phone/NoAccess: TiddlyDesktop heeft geen toegang tot je bestanden.
+App/Phone/NoPath: Dit bestand staat niet op het apparaat zelf en kan daarom niet van hieruit worden geopend. Kopieer het eerst naar het apparaat.
+App/Phone/Missing: De wiki is verplaatst, hernoemd of verwijderd, of de geheugenkaart waarop hij staat zit niet in het apparaat.
+App/Phone/Closed: Deze wiki is niet meer open.
+App/Phone/FolderName: Naam van de nieuwe map
+App/Phone/Unsaved: “$1” heeft niet-opgeslagen wijzigingen.
+App/Phone/UnsavedHint: Als je de wiki nu sluit, gaan ze verloren.
+App/Phone/KeepOpen: Open laten
+App/Phone/CloseAnyway: Sluiten zonder opslaan
+App/Phone/NotReachable: “$1” is niet bereikbaar voor andere apparaten
+App/Phone/OpenLink: Deze link openen met een andere app?
+App/Phone/NoApp: Geen enkele app op dit apparaat kan dit openen.
+App/Phone/SavedTo: Opgeslagen in Downloads: $1
+App/Phone/NotSaved: “$1” kon niet worden opgeslagen.
+App/Phone/NotInListHint: Voeg de wiki toe aan de lijst, dan werken links ernaartoe.
+App/Phone/LeftBehind: Niet alles is opgeslagen
+App/Phone/Search: Zoeken
+App/Phone/NewNote: Nieuwe notitie
+App/Phone/NoteTitle: Titel, als die nodig is
+App/Phone/NoteText: Schrijf iets op
+App/Phone/NoteKeep: Bewaren
+App/Phone/NoteKept: In de inbox van de wikilijst
+App/Phone/NoteLarge: Deze afbeelding is te groot voor een notitie.
+App/Phone/NoteFailed: De notitie kon niet worden bewaard.
+App/Phone/Find: Zoeken in deze wiki
+App/Phone/Previous: Vorige
+App/Phone/Next: Volgende
+App/Phone/Close: Sluiten
+App/Phone/Size: Tekstgrootte. Tik voor de oorspronkelijke grootte.
+App/Phone/Smaller: Kleinere tekst
+App/Phone/Larger: Grotere tekst
+App/Phone/Links: Links
+App/Phone/CopyLinkTo: Voor een andere wiki kopiëren: link naar
+App/Phone/WholeWiki: “$1” als geheel
+App/Phone/SearchTiddlers: Alle tiddlers van deze wiki doorzoeken
+App/Phone/NoTiddler: Geen enkele titel bevat dit.
+App/Phone/LinkToWiki: Link naar andere wiki
+App/Phone/SearchWikis: Je andere wiki's doorzoeken
+App/Phone/LinkCopied: Link gekopieerd
+App/Phone/PullHint: Trek een wiki bovenaan naar beneden om erin te zoeken of de grootte te wijzigen
+App/Phone/NoHelper: Het hulpproces van TiddlyDesktop start niet op dit apparaat.

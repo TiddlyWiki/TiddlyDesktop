@@ -1,0 +1,76 @@
+title: $:/language/TiddlyDesktop/Help/Usage/Text
+
+! Primeiros passos
+
+O ~TiddlyDesktop é um navegador próprio que lhe permite trabalhar diretamente com os ficheiros e as pastas ~TiddlyWiki que tem no seu computador.
+
+As wikis abrem-se numa janela do ~TiddlyDesktop, que faz tudo o que um navegador moderno faz e, além disso, consegue guardar as alterações diretamente no disco.
+
+! A janela com a lista de wikis
+
+Ao iniciar, o ~TiddlyDesktop mostra a lista de wikis. Nela estão todas as wikis que adicionou ao ~TiddlyDesktop, para que as possa abrir com um único clique.
+
+No início, a lista está vazia. Pode adicionar wikis destas formas:
+
+* Arraste ficheiros ou pastas do explorador de ficheiros do seu sistema e largue-os na janela
+* Clique em ''Adicionar wiki'', depois em ''Adicionar ficheiro wiki'' ou ''Adicionar pasta wiki'', e escolha o ficheiro ou a pasta
+* Clique em ''Criar nova wiki''
+
+Cada wiki tem estes botões:
+
+* ''abrir'' abre a wiki numa nova janela
+* ''ver na pasta'' mostra o ficheiro ou a pasta wiki no explorador de ficheiros do seu sistema
+* ''histórico'' mostra as versões anteriores da wiki e permite recuperar o que foi alterado ou eliminado
+* ''remover'' remove o ficheiro ou a pasta wiki da lista. A wiki continua onde está
+* ''avançado'' mostra mais opções para ficheiros e pastas
+
+O campo de pesquisa por cima da lista procura nos títulos das suas wikis e nos tiddlers de todas elas.
+
+!! Opções avançadas
+
+* ''fazer cópias de segurança'' e ''ver cópias de segurança'' são para as cópias que são feitas de um ficheiro sempre que é guardado
+* ''ligações'' mostra que wikis têm ligações para esta, e vice-versa
+* ''copiar como pasta'' e ''copiar como ficheiro único'' criam outra wiki do outro tipo
+
+Também é possível aceder às pastas wiki por HTTP a partir de qualquer navegador, desde que a wiki esteja aberta no ~TiddlyDesktop:
+
+* ''Host'': o endereço IP em que o servidor deve ficar à escuta. Escolha `127.0.0.1` para que só os navegadores do mesmo computador possam aceder à wiki, ou `0.0.0.0` para permitir o acesso a partir de todas as redes
+* ''Porta'': a porta em que o servidor deve ficar à escuta. Para a primeira wiki, é costume usar `8080`. Cada wiki aberta precisa de uma porta diferente
+* ''Credenciais'': um ficheiro com os nomes e as palavras-passe dos utilizadores, `users.csv` na pasta da wiki
+* ''Podem ler'' e ''Podem escrever'': quem pode ler a wiki e quem a pode alterar. `(anon)` é qualquer pessoa, `(authenticated)` é qualquer pessoa com palavra-passe
+
+O ficheiro `tiddlywiki.info` da pasta wiki tem de incluir as extensões ''tiddlyweb'' e ''filesystem''. Por exemplo:
+
+```
+{
+    "description": "Basic client-server edition",
+    "plugins": [
+        "tiddlywiki/tiddlyweb",
+        "tiddlywiki/filesystem",
+        "tiddlywiki/highlight"
+    ],
+    "themes": [
+        "tiddlywiki/vanilla",
+        "tiddlywiki/snowwhite"
+    ]
+}
+```
+
+Para abrir a wiki, vá a este endereço num navegador:
+
+```
+http://<host>:<port>/
+```
+
+Por exemplo:
+
+```
+http://127.0.0.1:8080/
+```
+
+! Opções da linha de comandos
+
+Se iniciar o ~TiddlyDesktop num terminal ou através de um atalho, pode indicar as wikis que deve abrir e estas opções:
+
+* `--search` para pesquisar em todas as wikis
+* `--note` para escrever uma nova nota

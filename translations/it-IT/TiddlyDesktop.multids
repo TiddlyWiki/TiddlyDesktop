@@ -1,0 +1,424 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: OK
+Common/Cancel: Annulla
+
+Toolbar/AddWiki: Aggiungi wiki
+Toolbar/AddWikiFile: Aggiungi file wiki
+Toolbar/AddWikiFileHint: Un file HTML che è un TiddlyWiki
+Toolbar/AddWikiFolder: Aggiungi cartella wiki
+Toolbar/AddWikiFolderHint: Una cartella che contiene un file tiddlywiki.info
+Toolbar/CreateWiki: Crea nuovo wiki
+Toolbar/CreateWikiFile: Crea nuovo file wiki
+Toolbar/CreateWikiFileHint: Un file HTML con TiddlyWiki $1
+Toolbar/CreateWikiFolder: Crea nuova cartella wiki
+Toolbar/CreateWikiFolderHint: Una cartella in cui ogni frammento è un file a sé
+Toolbar/MyWiki: Il mio wiki
+Toolbar/CreateFromTemplate: Crea da un modello
+Toolbar/NoTemplates: Nessun modello definito – vedi Impostazioni
+Toolbar/Source: (da $1)
+Toolbar/CloneExisting: Clona un wiki esistente
+Toolbar/NoWikisToClone: Nessun wiki da clonare
+Toolbar/Settings: Impostazioni
+Toolbar/Help: Aiuto
+Toolbar/Backstage: Backstage
+
+List/SearchPlaceholder: Cerca
+List/ClearSearch: Cancella la ricerca
+List/DeleteUnusedTags: Elimina le etichette non usate
+List/Empty: Per iniziare, aggiungi un file o una cartella TiddlyWiki. Fai clic su uno dei pulsanti qui sopra, oppure trascina qui il file o la cartella dal tuo gestore di file.
+List/NoneFound: Nessun wiki ha questo testo nel titolo.
+List/Drop: Rilascia qui i tuoi file TiddlyWiki per aggiungerli
+
+Row/Untitled: Senza titolo
+Row/Open: Apri
+Row/Reveal: Posizione
+Row/History: Cronologia
+Row/HistoryHint: Versioni precedenti di questo wiki
+Row/Remove: Rimuovi
+Row/Advanced: Avanzate
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: Aggiorna
+Row/UpdateHint: Aggiorna questo wiki al TiddlyWiki di TiddlyDesktop
+
+Advanced/EnableBackups: Attiva i backup
+Advanced/RevealBackups: Mostra i backup
+Advanced/Links: Link
+Advanced/LinksHint: Link tra questo wiki e gli altri
+Advanced/ToFolder: Copia come cartella…
+Advanced/ToFolderHint: Crea da questo file una cartella wiki, in cui ogni frammento è un file a sé. Questo wiki resta com’è.
+Advanced/ToFile: Copia come file singolo…
+Advanced/ToFileHint: Crea da questa cartella un file singolo. Questo wiki resta com’è.
+Advanced/Converting: Creazione di un altro wiki da questo…
+Advanced/Title: Titolo:
+Advanced/Host: Host:
+Advanced/Port: Porta:
+Advanced/Credentials: Credenziali:
+Advanced/Readers: Accesso in lettura:
+Advanced/Writers: Accesso in scrittura:
+
+Update/Question: Aggiornare TiddlyWiki dalla versione $1 alla versione $2?
+Update/Hint: Vengono aggiornati anche i plugin forniti con TiddlyWiki. Il wiki com’è adesso resta nella sua cronologia, quindi puoi tornare indietro in qualsiasi momento.
+Update/Prerelease: Una versione preliminare è una versione di TiddlyWiki ancora in lavorazione.
+Update/Yes: Aggiorna
+Update/Working: Aggiornamento in corso…
+Update/Done: Ora questo wiki usa TiddlyWiki $1.
+Update/Plugins: Plugin aggiornati: $1.
+Update/Own: Alcune parti di TiddlyWiki sono state adattate in questo wiki e restano come sono: $1.
+Update/Advice: Se qualcosa non funziona più come prima, scegli nella cronologia la versione precedente a questa.
+Update/History: Cronologia
+Update/Failed: Il wiki non è stato aggiornato.
+
+Found/Title: Nei tuoi wiki
+Found/None: Nessun frammento contiene questo testo.
+Found/Count/one: $1 frammento
+Found/Count/other: $1 frammenti
+Found/Best/other: $1 frammenti, i $2 migliori
+
+Inbox/Title: In arrivo
+Inbox/Put: Sposta in…
+Inbox/Waiting: Scompare quando il wiki $1 viene salvato
+Inbox/Delete: Elimina questa nota
+Inbox/NoWiki: Prima aggiungi un wiki.
+Inbox/Unnamed: Nota $1
+
+Note/Window: Nuova nota
+Note/Title: Titolo, se serve
+Note/Text: Scrivi qualcosa
+Note/Hint: Resta tra le note in arrivo dell’elenco dei wiki finché non le trovi un posto.
+Note/Keep: Conserva
+
+History/Window: Cronologia di “$1”
+History/Find: Cerca un frammento
+History/None: Non ci sono ancora versioni precedenti. D’ora in poi ne viene conservata una ogni volta che il wiki viene salvato.
+History/Today: Oggi, $1
+History/Yesterday: Ieri, $1
+History/Time: 0hh:0mm
+History/Date: DD MMM, 0hh:0mm
+History/DateAndYear: DD MMM YYYY, 0hh:0mm
+History/Now: attuale
+History/First: La prima versione
+History/OnlySettings: Solo impostazioni
+History/WithDeleted: $1 (eliminato)
+History/More/one: e $1 altro
+History/More/other: e altri $1
+History/Choose: Scegli una versione per vedere che cosa è stato modificato.
+History/Back: Torna a questa versione
+History/BackHint: Il wiki com’è adesso viene conservato come versione a sé
+History/Save: Salva come file…
+History/Changed: Modificati
+History/New: Nuovi
+History/Deleted: Eliminati
+History/System: Impostazioni e frammenti di sistema
+History/Restore: Ripristina questa versione
+History/StateNow: attuale
+History/StateDeleted: eliminato
+
+Links/Window: Link di “$1”
+Links/In: Link da altri wiki
+Links/NoneToTiddler: Nessun altro wiki dell’elenco ha un link a questo frammento.
+Links/NoneToWiki: Nessun altro wiki dell’elenco ha un link a questo.
+Links/Out: Link ad altri wiki
+Links/NoneOut: Questo wiki non ha link ad altri wiki dell’elenco.
+Links/LeadsTo: porta a “$1”
+Links/LeadsToWiki: porta al wiki stesso
+Links/From: da “$1”
+Links/HintComputer: Per creare un link, fai clic con il tasto destro nel testo che stai scrivendo e scegli “Link a un frammento di un altro wiki”. Oppure fai clic con il tasto destro su un frammento, scegli “Copia link” e incollalo in un frammento di un altro wiki. Un link si basa sul nome del wiki, quindi funziona anche quando entrambi sono stati spostati o si trovano su un altro computer o su un telefono.
+Links/HintPhone: Per creare un link, tieni il dito premuto sul testo che stai scrivendo e tocca “Link a un altro wiki”. Oppure trascina un wiki verso il basso dal suo bordo superiore, tocca “Copia link” e incollalo in un frammento di un altro wiki. Un link si basa sul nome del wiki, quindi funziona anche quando entrambi sono stati spostati o si trovano su un altro computer o su un telefono.
+Links/Copy: Copia link
+Links/CopyHint: Copia un link a questo frammento, per un altro wiki
+
+Merge/Window: Due versioni di “$1”
+Merge/Whole: Il file di questo wiki è stato modificato altrove da quando l’hai aperto. Le due versioni non si possono confrontare, perché i frammenti sono cifrati o il file ha un’altra forma.
+Merge/KeepBoth: Conserva entrambe
+Merge/KeepMine: Conserva solo la mia
+Merge/WholeHint: “Conserva entrambe” mette la tua versione in un nuovo file accanto al wiki, e la finestra mostra l’altra. “Conserva solo la mia” sovrascrive l’altra, che resta nei backup.
+Merge/Tiddlers: Il file di questo wiki è stato modificato altrove da quando l’hai aperto. Quasi tutto è già stato unito, ma questi frammenti sono stati modificati da entrambe le parti. Quale versione vuoi conservare?
+Merge/Mine: La tua, dalla finestra aperta
+Merge/Theirs: L’altra, dal file
+Merge/Deleted: Eliminato
+Merge/Save: Salva il wiki
+Merge/Kept: Entrambe le versioni restano nella cronologia del wiki.
+Merge/Beside: La tua versione è ora in un file a sé: $1
+Merge/Saved: Salvato.
+
+Settings/Window: Impostazioni di TiddlyDesktop
+Settings/Version: Versione $1
+Settings/Missing: Frammento mancante.
+Settings/ResetToDefault: Ripristina il valore predefinito
+
+Settings/Backups: Backup
+Settings/Backups/Classic: (I backup dei wiki ~TiddlyWiki Classic si impostano nel wiki stesso, vedi “txtBackupFolder” in ~AdvancedOptions.)
+
+Settings/Flags: Opzioni di Chromium
+Settings/Flags/Text: Queste opzioni servono a regolare Chromium, il browser che fa parte di ~TiddlyDesktop.
+Settings/Flags/Reference: Elenco delle opzioni di Chromium
+Settings/Flags/Open: Apri le opzioni di Chromium
+
+Settings/Keys: Ricerca e note
+Settings/Keys/Text: Queste scorciatoie funzionano in ogni programma finché ~TiddlyDesktop è in esecuzione. La ricerca esamina i frammenti di tutti i wiki dell’elenco, aperti o no. Una nuova nota finisce tra le note in arrivo dell’elenco dei wiki.
+Settings/Keys/Search: Cerca
+Settings/Keys/Note: Nuova nota
+Settings/Keys/Taken: Un altro programma usa già questa scorciatoia, oppure questo ambiente desktop non ne concede ai programmi.
+Settings/Keys/Unknown: Questa non è una scorciatoia.
+Settings/Keys/Background: Mantieni TiddlyDesktop in esecuzione nell’area di notifica quando si chiude la sua ultima finestra
+Settings/Keys/Linux: Alcuni ambienti desktop Linux, come Hyprland e Sway, gestiscono tutte le scorciatoie nelle proprie impostazioni. Assegnale lì a `tiddlydesktop-quicksilver --search` e a `tiddlydesktop-quicksilver --note`.
+Settings/Keys/PhoneSearch: Il campo di ricerca dell’elenco dei wiki esamina i frammenti di tutti i wiki dell’elenco, aperti o no.
+Settings/Keys/PhoneNote: Le nuove note finiscono tra le note in arrivo dell’elenco dei wiki. Condividi un testo o un’immagine con ~TiddlyDesktop da qualsiasi app, metti il widget “Nuova nota” nella schermata Home, oppure tieni premuta per un momento l’icona di ~TiddlyDesktop.
+
+Settings/Look: Aspetto
+Settings/Look/OldBrowser: Il motore web di questo dispositivo è troppo vecchio per il nuovo aspetto, quindi vedi quello delle versioni precedenti. Per cambiarlo basta aggiornare “Android System WebView” o Chrome dal Play Store.
+Settings/Look/Text: La pagina iniziale ha la lingua, la tavolozza e il tema del wiki Backstage. Puoi sceglierli anche qui.
+Settings/Look/Language: Lingua
+Settings/Look/Palette: Tavolozza
+Settings/Look/Theme: Tema
+Settings/Look/More: Altri temi si trovano nella libreria dei plugin del wiki Backstage.
+Settings/Look/New: Il nuovo aspetto
+Settings/Look/Original: L’aspetto delle versioni precedenti
+
+Settings/Memory: Velocità e memoria
+Settings/Memory/Pictures: Mostra un’immagine del wiki mentre si avvia
+Settings/Memory/PicturesHint: L’immagine viene catturata dopo l’avvio del wiki e resta su questo dispositivo. Di un wiki cifrato non ne esiste mai una.
+Settings/Memory/Sleep: Sospendi i wiki che non vengono usati da <<minutes>> min
+Settings/Memory/SleepHint: Un wiki sospeso libera la sua memoria e mostra un’immagine di sé. Si riattiva quando ci fai clic, con gli stessi frammenti aperti. Un wiki con modifiche non salvate o con un editor aperto resta attivo. Con 0 restano tutti attivi.
+
+Settings/Templates: Modelli
+Settings/Templates/Empty: File TiddlyWiki vuoto
+Settings/Templates/EmptyPrerelease: File TiddlyWiki vuoto (versione preliminare)
+Settings/Templates/Delete: Elimina
+Settings/Templates/DeleteHint: Elimina questo modello
+Settings/Templates/BuiltIn: (integrato)
+Settings/Templates/New: Aggiungi un nuovo modello
+Settings/Templates/Caption: Nome:
+Settings/Templates/Source: Origine:
+Settings/Templates/Invalid: Origine non valida
+Settings/Templates/Add: Aggiungi modello
+Settings/Templates/Patterns: L’origine deve avere una di queste forme:
+Settings/Templates/Examples: Esempi:
+
+Settings/UserConfig: Cartella di configurazione
+Settings/UserConfig/Text: In questa cartella ~TiddlyDesktop salva la sua configurazione. La sottocartella `user-config-tiddlywiki` contiene il wiki Backstage. Se hai problemi con ~TiddlyDesktop, puoi eliminare l’intera cartella di configurazione: ~TiddlyDesktop riparte allora con le impostazioni predefinite.
+Settings/UserConfig/Open: Apri la cartella di configurazione
+
+Settings/WikiListTitle: Titolo della finestra con l’elenco dei wiki
+
+Help/Window: Aiuto di TiddlyDesktop
+Help/Select: Scegli un argomento nel sommario. Fai clic sulla freccia per espandere un argomento.
+Help/Introduction: Introduzione
+Help/Introduction/Version: Questo è TiddlyDesktop, versione $1
+Help/Usage: Utilizzo
+Help/Backups: Backup
+Help/Internals: Funzionamento interno
+Help/Development: Sviluppo
+
+Backstage/Title: Backstage di ~TiddlyDesktop
+Backstage/Subtitle: dietro le quinte di ~TiddlyDesktop
+Backstage/ThisFolder: questa cartella
+
+App/OK: OK
+App/Cancel: Annulla
+App/Allow: Consenti
+App/DontAllow: Non consentire
+App/Open: Apri
+App/Later: Più tardi
+
+App/Menu/File: File
+App/Menu/WikiList: Elenco dei wiki
+App/Menu/NewWiki: Nuovo wiki…
+App/Menu/NewFolderWiki: Nuova cartella wiki…
+App/Menu/OpenFile: Apri file…
+App/Menu/OpenFolder: Apri cartella…
+App/Menu/CloseWindow: Chiudi finestra
+App/Menu/Quit: Esci
+App/Menu/Edit: Modifica
+App/Menu/Undo: Annulla
+App/Menu/Redo: Ripeti
+App/Menu/Cut: Taglia
+App/Menu/Copy: Copia
+App/Menu/Paste: Incolla
+App/Menu/PasteAndMatchStyle: Incolla e adatta stile
+App/Menu/Delete: Elimina
+App/Menu/SelectAll: Seleziona tutto
+App/Menu/Link: Link a un frammento di un altro wiki…
+App/Menu/Find: Trova…
+App/Menu/FindNext: Trova successivo
+App/Menu/FindPrevious: Trova precedente
+App/Menu/View: Visualizza
+App/Menu/Reload: Ricarica
+App/Menu/ActualSize: Dimensioni reali
+App/Menu/ZoomIn: Ingrandisci
+App/Menu/ZoomOut: Riduci
+App/Menu/FullScreen: Attiva/disattiva schermo intero
+App/Menu/DevTools: Mostra/nascondi strumenti di sviluppo
+App/Menu/Window: Finestra
+App/Menu/Minimize: Riduci a icona
+App/Menu/Zoom: Ridimensiona
+App/Menu/Front: Porta tutto in primo piano
+App/Menu/About: Informazioni su $1
+App/Menu/Services: Servizi
+App/Menu/Hide: Nascondi $1
+App/Menu/HideOthers: Nascondi altre
+App/Menu/ShowAll: Mostra tutte
+App/Menu/QuitApp: Esci da $1
+
+App/Tray/Search: Cerca
+App/Tray/NewNote: Nuova nota
+App/Tray/Settings: Impostazioni
+App/Tray/Help: Aiuto
+
+App/Page/AddWord: Aggiungi al dizionario
+App/Page/OpenLink: Apri link nel browser
+App/Page/CopyLink: Copia link
+App/Page/CopyImage: Copia immagine
+App/Page/SaveImage: Salva immagine con nome…
+App/Page/Link: Link a un frammento di un altro wiki…
+App/Page/CopyLinkTo: Copia link a “$1”
+App/Page/Links: Link da altri wiki
+
+App/Bar/Find: Trova nella pagina
+App/Bar/Previous: Precedente (Maiusc+Invio)
+App/Bar/Next: Successivo (Invio)
+App/Bar/Close: Chiudi (Esc)
+App/Bar/Count: $1 di $2
+App/Bar/NotFound: non trovato
+App/Bar/Smaller: Più piccolo
+App/Bar/Larger: Più grande
+App/Bar/Reset: Reimposta
+App/Bar/Link: Link a un frammento di un altro wiki
+App/Bar/Tiddlers: Frammenti
+App/Bar/WikiItself: Il wiki stesso, $1
+App/Bar/NoTiddler: Nessun frammento degli altri tuoi wiki contiene questo testo.
+App/Bar/NoCursor: Il cursore non è in un testo, quindi il link verrà copiato. Incollalo dove vuoi.
+App/Bar/Copied: Il link è stato copiato.
+
+App/Choose/NewWiki: Nuovo wiki
+App/Choose/NewFolderWiki: Nuova cartella wiki
+App/Choose/CreateFolder: Crea cartella
+App/Choose/MyWiki: Il mio wiki
+
+App/Wiki/NotOpened: Impossibile aprire questo wiki
+App/Wiki/NotAWiki: Scegli un file .html di TiddlyWiki, oppure una cartella che contiene un file tiddlywiki.info.
+App/Wiki/Missing: È stato spostato, rinominato o eliminato, oppure la sua unità non è collegata.
+App/Wiki/OpenFailed: Impossibile aprire il wiki.
+App/Wiki/NotCreated: Impossibile creare il wiki
+App/Wiki/SaveFirst: “$1” ha modifiche non salvate. Salvalo prima.
+App/Wiki/DidNotStart: “$1” non si è avviato.
+App/Wiki/NoTiddlers: Questo non è un TiddlyWiki che può ricevere frammenti.
+App/Wiki/IsOpen: Questo wiki è aperto. Scegli un altro nome.
+App/Wiki/NewReady: Il nuovo wiki è pronto.
+App/Wiki/NotInList: “$1” non è nell’elenco dei wiki.
+App/Wiki/NotInListHint: Quando sarà stato aperto una volta, i link a questo wiki funzioneranno.
+App/Wiki/FindIt: Cerca…
+App/Wiki/Permission: Consentire a “$1” di usare: $2?
+App/Wiki/ShowFiles: Consentire a “$1” di mostrare i file di questa cartella?
+App/Wiki/OpenLink: Aprire questo link con un altro programma?
+App/Wiki/NotReachable: “$1” non è raggiungibile da altri computer
+App/Wiki/NoFile: Questa finestra non ha un file wiki
+App/Wiki/NotSaved: Le tue modifiche non sono state salvate.
+App/Wiki/StillNotSaved: Il wiki non è stato salvato.
+
+App/NoPage: Questa versione non ha una pagina per $1
+App/NoPageHint: Le opzioni di Chromium funzionano comunque: aggiungile alla riga di comando quando avvii TiddlyDesktop, per esempio --force-device-scale-factor=1.5
+
+App/Changed/Outside: “$1” è stato modificato fuori da questa finestra.
+App/Changed/OutsideHint: Ricaricalo per vedere le modifiche. Se continui senza ricaricarlo, verranno unite alle tue quando salvi.
+App/Changed/Also: “$1” è stato modificato anche fuori da questa finestra.
+App/Changed/BroughtIn: Le tue modifiche sono salvate, e nel file ci sono anche questi frammenti dell’altra versione:
+App/Changed/WhenLoaded: Li vedrai quando il wiki verrà ricaricato.
+App/Changed/LoadAgain: Ricarica
+App/Changed/GoOn: Continua
+App/Changed/More/one: … e $1 altro
+App/Changed/More/other: … e altri $1
+
+App/Unsaved/Closed: “$1” è stato chiuso prima che tutto fosse salvato.
+App/Unsaved/Kept: Queste modifiche sono state conservate:
+App/Unsaved/KeptFrom: Queste modifiche del $1 sono state conservate:
+App/Unsaved/Locked: Le modifiche conservate sono cifrate con un’altra password, quindi con questa non si possono recuperare.
+App/Unsaved/Bring: Recupera
+App/Unsaved/NotNow: Non ora
+App/Unsaved/Throw: Scarta
+
+App/Crashed/Twice: “$1” ha smesso di funzionare due volte.
+App/Crashed/Hint: Ciò che non era salvato è stato conservato.
+App/Crashed/Again: Riprova
+App/Crashed/Close: Chiudi
+
+App/Copy/Exists: $1 esiste già. Scegli un altro nome.
+App/Copy/ExistsOrOpen: $1 esiste già. Scegli un altro nome, oppure aprilo.
+App/Copy/Open: $1 è aperto. Chiudilo prima, oppure scegli un altro nome.
+App/Copy/Nothing: Non c’è niente da copiare in questa posizione: $1
+App/Copy/NoWiki: Non c’è nessun TiddlyWiki in questa posizione: $1
+App/Copy/Answered: $1 ha risposto: $2
+App/Copy/NotReached: Impossibile raggiungere $1.
+App/Copy/Offline: Impossibile raggiungere tiddlywiki.com. Il nuovo wiki usa quindi il TiddlyWiki fornito con TiddlyDesktop, versione $1.
+App/Copy/NoWikiAt: Non c’è nessun wiki in questa posizione: $1
+App/Copy/NoCredentials: Il file delle credenziali non esiste: $1
+
+App/Save/Empty: Un wiki vuoto non viene salvato
+App/Save/NotThere: Questo wiki non può scrivere in $1
+App/Save/OneAtATime: In una cartella wiki i frammenti si ripristinano uno alla volta.
+App/Save/SameMoment: Il wiki è stato salvato nello stesso momento. Riprova.
+App/Save/Unreadable: Questa versione non è più leggibile.
+
+App/Make/OnlyTiddlyWiki5: Si può aggiornare solo un file con TiddlyWiki 5.
+App/Make/Encrypted: Questo wiki è cifrato: solo il wiki stesso può leggerlo.
+App/Make/NoTiddlers: Nessun frammento trovato in $1
+App/Make/OtherFile: Questo wiki ha il suo TiddlyWiki in un file a sé, accanto. Si può aggiornare solo insieme a quel file.
+App/Make/Lost: Non è stato modificato nulla, perché qualcosa sarebbe andato perso: $1
+App/Make/Already: Questo wiki usa già TiddlyWiki $1.
+App/Make/Pictures/one: $1 immagine o altro file si trova ora nella cartella “files” del nuovo wiki.
+App/Make/Pictures/other: $1 immagini e altri file si trovano ora nella cartella “files” del nuovo wiki.
+App/Make/NoPictures/one: $1 frammento mostra un file che non è stato possibile includere.
+App/Make/NoPictures/other: $1 frammenti mostrano file che non è stato possibile includere.
+App/Make/Files/one: La cartella “files” con $1 file si trova ora accanto al nuovo wiki, che prende da lì le sue immagini.
+App/Make/Files/other: La cartella “files” con $1 file si trova ora accanto al nuovo wiki, che prende da lì le sue immagini.
+App/Make/NoFiles/one: $1 file non è stato copiato, perché in $2 ce n’è già un altro con lo stesso nome.
+App/Make/NoFiles/other: $1 file non sono stati copiati, perché in $2 ce ne sono già altri con lo stesso nome.
+App/Make/NoFolder: Non c’è nessun wiki in $1
+App/Make/Stopped: TiddlyWiki si è interrotto durante l’avvio
+
+App/Phone/AccessTitle: Accesso ai tuoi file
+App/Phone/AccessText: I tuoi wiki sono normali file su questo dispositivo, ovunque tu li tenga. Per aprirli e salvarli lì, TiddlyDesktop ha bisogno dell’accesso a tutti i file.
+App/Phone/AccessYes: Vai alle impostazioni
+App/Phone/NoAccess: TiddlyDesktop non ha accesso ai tuoi file.
+App/Phone/NoPath: Questo file non si trova sul dispositivo stesso, quindi non si può aprire da qui. Prima copialo sul dispositivo.
+App/Phone/Missing: È stato spostato, rinominato o eliminato, oppure la sua scheda di memoria non è nel dispositivo.
+App/Phone/Closed: Questo wiki non è più aperto.
+App/Phone/FolderName: Nome della nuova cartella
+App/Phone/Unsaved: “$1” ha modifiche non salvate.
+App/Phone/UnsavedHint: Se lo chiudi adesso, andranno perse.
+App/Phone/KeepOpen: Lascia aperto
+App/Phone/CloseAnyway: Chiudi senza salvare
+App/Phone/NotReachable: “$1” non è raggiungibile da altri dispositivi
+App/Phone/OpenLink: Aprire questo link con un’altra app?
+App/Phone/NoApp: Nessuna app su questo dispositivo può aprirlo.
+App/Phone/SavedTo: Salvato in Download: $1
+App/Phone/NotSaved: Impossibile salvare “$1”.
+App/Phone/NotInListHint: Aggiungilo all’elenco e i link a questo wiki funzioneranno.
+App/Phone/LeftBehind: Non tutto è stato salvato
+App/Phone/Search: Cerca
+App/Phone/NewNote: Nuova nota
+App/Phone/NoteTitle: Titolo, se serve
+App/Phone/NoteText: Scrivi qualcosa
+App/Phone/NoteKeep: Conserva
+App/Phone/NoteKept: Tra le note in arrivo dell’elenco dei wiki
+App/Phone/NoteLarge: Questa immagine è troppo grande per una nota.
+App/Phone/NoteFailed: Impossibile scrivere la nota.
+App/Phone/Find: Trova in questo wiki
+App/Phone/Previous: Precedente
+App/Phone/Next: Successivo
+App/Phone/Close: Chiudi
+App/Phone/Size: Dimensione del testo. Tocca per tornare a quella originale.
+App/Phone/Smaller: Testo più piccolo
+App/Phone/Larger: Testo più grande
+App/Phone/Links: Link
+App/Phone/CopyLinkTo: Copia, per un altro wiki, un link a
+App/Phone/WholeWiki: “$1” per intero
+App/Phone/SearchTiddlers: Cerca in tutti i frammenti di questo wiki
+App/Phone/NoTiddler: Nessun titolo contiene questo testo.
+App/Phone/LinkToWiki: Link a un altro wiki
+App/Phone/SearchWikis: Cerca negli altri tuoi wiki
+App/Phone/LinkCopied: Link copiato
+App/Phone/PullHint: Trascina un wiki verso il basso dal suo bordo superiore per cercare del testo al suo interno o cambiarne la dimensione
+App/Phone/NoHelper: Il processo ausiliario di TiddlyDesktop non si avvia su questo dispositivo.

@@ -1,0 +1,11 @@
+title: $:/language/TiddlyDesktop/Help/Development/Text
+
+! ~GitHub
+
+توسعه‌ی ~TiddlyDesktop در ~GitHub انجام می‌شود:
+
+https://github.com/TiddlyWiki/TiddlyDesktop
+
+! استفاده از ~DevTools در Chromium
+
+کلید F12 در هر پنجره‌ی ~TiddlyDesktop ابزار ~DevTools مرورگر Chromium را باز می‌کند.

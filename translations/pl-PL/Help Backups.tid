@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+Gdy pracujesz z plikami ~TiddlyWiki, kopia zapasowa powstaje automatycznie za każdym razem, gdy zapisanie zmian nadpisuje plik. Poprzednia zawartość pliku jest kopiowana do pliku kopii zapasowej o nazwie takiej jak `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Nazwa kopii zapasowej składa się z nazwy pliku ~TiddlyWiki i daty:
+
+```
+index.20150109082810000.html
+```
+
+Ścieżkę kopii zapasowych możesz zmienić tutaj: <<settings>>.
+
+Kopie zapasowe możesz przechowywać w podfolderze obok każdego pliku:
+
+```
+./$filename$_backup/
+```
+
+Albo wszystkie w jednym miejscu:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Jeśli ścieżka zawiera `$filepath$`, automatycznie powstają podfoldery dla folderu każdego kopiowanego pliku. Ścieżki wyglądają wtedy tak: `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+När du arbetar med ~TiddlyWiki-filer görs en säkerhetskopia automatiskt varje gång en fil skrivs över när du sparar. Filens tidigare innehåll kopieras till en säkerhetskopia med ett filnamn som `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Säkerhetskopians namn består av ~TiddlyWiki-filens namn och ett datum:
+
+```
+index.20150109082810000.html
+```
+
+Du kan ändra sökvägen för säkerhetskopiorna under <<settings>>.
+
+Du kan ha säkerhetskopiorna i en undermapp bredvid varje fil:
+
+```
+./$filename$_backup/
+```
+
+Eller så samlar du alla säkerhetskopior på ett ställe:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Med `$filepath$` i sökvägen skapas automatiskt undermappar för mappen där varje säkerhetskopierad fil ligger. Sökvägarna ser då ut så här: `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

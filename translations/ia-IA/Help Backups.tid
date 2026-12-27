@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+Quando tu labora con files de ~TiddlyWiki, un copia de securitate es facite automaticamente cata vice que un file es superscribite durante le salvamento. Le contento anterior del file es copiate a un file de securitate con un nomine como `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Le nomine del copia de securitate consiste del nomine del file de ~TiddlyWiki e un data, assi:
+
+```
+index.20150109082810000.html
+```
+
+Tu pote cambiar le percurso del copias de securitate in le <<settings>>.
+
+Tu pote conservar le copias de securitate in un subdossier juxta cata file, assi:
+
+```
+./$filename$_backup/
+```
+
+O tu pote conservar omne copias de securitate in un sol loco, assi:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Con `$filepath$` in le percurso, subdossiers es create automaticamente pro cata dossier superior del file. Le percursos es alora como `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

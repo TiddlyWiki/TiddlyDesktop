@@ -1,0 +1,441 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: V redu
+Common/Cancel: Prekliči
+
+Toolbar/AddWiki: Dodaj wiki
+Toolbar/AddWikiFile: Dodaj wiki datoteko
+Toolbar/AddWikiFileHint: Ena datoteka HTML, ki je TiddlyWiki
+Toolbar/AddWikiFolder: Dodaj wiki mapo
+Toolbar/AddWikiFolderHint: Mapa, v kateri je datoteka tiddlywiki.info
+Toolbar/CreateWiki: Ustvari nov wiki
+Toolbar/CreateWikiFile: Ustvari novo wiki datoteko
+Toolbar/CreateWikiFileHint: Ena datoteka HTML s TiddlyWikijem $1
+Toolbar/CreateWikiFolder: Ustvari novo wiki mapo
+Toolbar/CreateWikiFolderHint: Mapa, v kateri je vsak tiddler svoja datoteka
+Toolbar/MyWiki: Moj wiki
+Toolbar/CreateFromTemplate: Ustvari iz predloge
+Toolbar/NoTemplates: Ni predlog – glejte »Nastavitve«
+Toolbar/Source: (iz $1)
+Toolbar/CloneExisting: Kloniraj obstoječi wiki
+Toolbar/NoWikisToClone: Ni wikijev za kloniranje
+Toolbar/Settings: Nastavitve
+Toolbar/Help: Pomoč
+Toolbar/Backstage: Zaodrje
+
+List/SearchPlaceholder: iskanje
+List/ClearSearch: Počisti iskanje
+List/DeleteUnusedTags: izbriši neuporabljene oznake
+List/Empty: Za začetek dodajte datoteko ali mapo TiddlyWiki. Kliknite enega od gumbov zgoraj ali pa datoteko ali mapo povlecite sem iz upravitelja datotek.
+List/NoneFound: Noben wiki nima tega v naslovu.
+List/Drop: Spustite datoteke TiddlyWiki sem, da jih dodate
+
+Row/Untitled: Brez naslova
+Row/Open: odpri
+Row/Reveal: pokaži
+Row/History: zgodovina
+Row/HistoryHint: Prejšnje različice tega wikija
+Row/Remove: odstrani
+Row/Advanced: napredno
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: posodobi
+Row/UpdateHint: Posodobi ta wiki na različico TiddlyWikija, ki jo ima TiddlyDesktop
+
+Advanced/EnableBackups: ustvarjaj varnostne kopije
+Advanced/RevealBackups: pokaži varnostne kopije
+Advanced/Links: povezave
+Advanced/LinksHint: Povezave med tem wikijem in drugimi
+Advanced/ToFolder: naredi iz njega mapo…
+Advanced/ToFolderHint: Iz te datoteke naredi wiki mapo, v kateri je vsak tiddler svoja datoteka. Ta wiki ostane tak, kot je.
+Advanced/ToFile: naredi iz njega eno datoteko…
+Advanced/ToFileHint: Iz te mape naredi eno samo datoteko. Ta wiki ostane tak, kot je.
+Advanced/Converting: Iz njega nastaja še en wiki …
+Advanced/Title: Naslov:
+Advanced/Host: Gostitelj:
+Advanced/Port: Vrata:
+Advanced/Credentials: Poverilnice:
+Advanced/Readers: Branje:
+Advanced/Writers: Pisanje:
+
+Update/Question: Želite posodobiti TiddlyWiki z različice $1 na $2?
+Update/Hint: Posodobijo se tudi vtičniki, ki so priloženi TiddlyWikiju. Wiki, kakršen je zdaj, ostane v svoji zgodovini, zato se lahko kadar koli vrnete.
+Update/Prerelease: Predizdaja je različica TiddlyWikija, ki je še v razvoju.
+Update/Yes: Posodobi
+Update/Working: Posodabljanje …
+Update/Done: Ta wiki ima zdaj TiddlyWiki $1.
+Update/Plugins: Posodobljeni vtičniki: $1.
+Update/Own: Nekateri deli TiddlyWikija so v tem wikiju prilagojeni in ostanejo, kakršni so: $1.
+Update/Advice: Če kaj ne deluje več tako kot prej, v zgodovini izberite različico pred to.
+Update/History: Zgodovina
+Update/Failed: Wiki ni bil posodobljen.
+
+Found/Title: V vaših wikijih
+Found/None: Tega ni v nobenem tiddlerju.
+Found/Count/one: $1 tiddler
+Found/Count/two: $1 tiddlerja
+Found/Count/few: $1 tiddlerji
+Found/Count/other: $1 tiddlerjev
+Found/Best/one: $1 tiddler, najboljših $2
+Found/Best/two: $1 tiddlerja, najboljših $2
+Found/Best/few: $1 tiddlerji, najboljših $2
+Found/Best/other: $1 tiddlerjev, najboljših $2
+
+Inbox/Title: Nabiralnik
+Inbox/Put: Premakni v…
+Inbox/Waiting: Izgine, ko se wiki »$1« shrani
+Inbox/Delete: Izbriši ta zapisek
+Inbox/NoWiki: Najprej dodajte wiki.
+Inbox/Unnamed: Zapisek $1
+
+Note/Window: Nov zapisek
+Note/Title: Naslov, če ga potrebuje
+Note/Text: Zapišite si kaj
+Note/Hint: V nabiralniku na seznamu wikijev bo počakal, dokler mu ne najdete mesta.
+Note/Keep: Shrani
+
+History/Window: Zgodovina wikija »$1«
+History/Find: Poišči tiddler
+History/None: Prejšnjih različic še ni. Odslej se ob vsakem shranjevanju wikija ohrani ena.
+History/Today: Danes ob $1
+History/Yesterday: Včeraj ob $1
+History/Time: 0hh:0mm
+History/Date: DD. mmm ob 0hh:0mm
+History/DateAndYear: DD. mmm YYYY ob 0hh:0mm
+History/Now: zdaj
+History/First: Prva različica
+History/OnlySettings: Samo nastavitve
+History/WithDeleted: $1 (izbrisan)
+History/More/one: in še $1
+History/More/two: in še $1
+History/More/few: in še $1
+History/More/other: in še $1
+History/Choose: Izberite različico in si oglejte, kaj je bilo v njej spremenjeno.
+History/Back: Vrni se na to različico
+History/BackHint: Wiki, kakršen je zdaj, ostane kot samostojna različica
+History/Save: Shrani kot datoteko…
+History/Changed: Spremenjeni
+History/New: Novi
+History/Deleted: Izbrisani
+History/System: Nastavitve in sistemski tiddlerji
+History/Restore: Obnovi to
+History/StateNow: zdaj
+History/StateDeleted: izbrisan
+
+Links/Window: Povezave wikija »$1«
+Links/In: Povezave sem iz drugih wikijev
+Links/NoneToTiddler: Noben drug wiki na seznamu nima povezave do tega tiddlerja.
+Links/NoneToWiki: Noben drug wiki na seznamu nima povezave do tega.
+Links/Out: Povezave do drugih wikijev
+Links/NoneOut: Ta wiki nima povezav do drugih na seznamu.
+Links/LeadsTo: vodi do »$1«
+Links/LeadsToWiki: vodi do samega wikija
+Links/From: iz »$1«
+Links/HintComputer: Povezavo ustvarite tako, da z desnim gumbom miške kliknete besedilo, ki ga pišete, in izberete »Povezava do tiddlerja v drugem wikiju«. Lahko pa z desnim gumbom miške kliknete tiddler, izberete »Kopiraj povezavo« in jo prilepite v tiddler drugega wikija. Povezava najde wiki po imenu, zato deluje tudi, če sta oba wikija premaknjena ali sta v drugem računalniku ali telefonu.
+Links/HintPhone: Povezavo ustvarite tako, da pridržite prst na besedilu, ki ga pišete, in se dotaknete možnosti »Povezava do drugega wikija«. Lahko pa wiki na vrhu povlečete navzdol, se dotaknete možnosti »Kopiraj povezavo« in jo prilepite v tiddler drugega wikija. Povezava najde wiki po imenu, zato deluje tudi, če sta oba wikija premaknjena ali sta v drugem računalniku ali telefonu.
+Links/Copy: Kopiraj povezavo
+Links/CopyHint: Kopiraj povezavo do tega tiddlerja za drug wiki
+
+Merge/Window: Dve različici wikija »$1«
+Merge/Whole: Odkar ste odprli ta wiki, je nekaj drugega spremenilo njegovo datoteko. Različic ni mogoče primerjati, ker so tiddlerji šifrirani ali ker ima datoteka drugačno obliko.
+Merge/KeepBoth: Obdrži obe
+Merge/KeepMine: Obdrži samo mojo
+Merge/WholeHint: »Obdrži obe« shrani vašo različico v novo datoteko poleg wikija, okno pa pokaže drugo. »Obdrži samo mojo« prepiše drugo različico, ki ostane v varnostnih kopijah.
+Merge/Tiddlers: Odkar ste odprli ta wiki, je nekaj drugega spremenilo njegovo datoteko. Večina je že združena, ti tiddlerji pa so bili spremenjeni na obeh straneh. Katero različico želite obdržati?
+Merge/Mine: Vaša, iz odprtega okna
+Merge/Theirs: Druga, iz datoteke
+Merge/Deleted: Izbrisan
+Merge/Save: Shrani wiki
+Merge/Kept: Obe različici ostaneta v zgodovini wikija.
+Merge/Beside: Vaša različica je zdaj v svoji datoteki: $1
+Merge/Saved: Shranjeno.
+
+Settings/Window: Nastavitve TiddlyDesktopa
+Settings/Version: Različica $1
+Settings/Missing: Ta tiddler manjka.
+Settings/ResetToDefault: Ponastavi na privzeto
+
+Settings/Backups: Varnostne kopije
+Settings/Backups/Classic: (Varnostne kopije wikijev ~TiddlyWiki Classic se nastavijo v samem wikiju, glejte "txtBackupFolder" v ~AdvancedOptions.)
+
+Settings/Flags: Zastavice Chromiuma
+Settings/Flags/Text: S temi zastavicami se upravlja Chromium, brskalnik v ~TiddlyDesktopu.
+Settings/Flags/Reference: Seznam zastavic Chromiuma
+Settings/Flags/Open: Odpri zastavice Chromiuma
+
+Settings/Keys: Iskanje in zapiski
+Settings/Keys/Text: Te bližnjice delujejo v vsakem programu, dokler je ~TiddlyDesktop zagnan. Iskanje pregleda tiddlerje vseh wikijev na seznamu, odprtih ali ne. Nov zapisek gre v nabiralnik na seznamu wikijev.
+Settings/Keys/Search: Iskanje
+Settings/Keys/Note: Nov zapisek
+Settings/Keys/Taken: To bližnjico že uporablja drug program ali pa to namizje programom ne dodeljuje bližnjic.
+Settings/Keys/Unknown: To ni bližnjica na tipkovnici.
+Settings/Keys/Background: TiddlyDesktop naj ostane zagnan v področju za obvestila, ko se zapre njegovo zadnje okno
+Settings/Keys/Linux: Nekatera namizja za Linux, na primer Hyprland in Sway, vse bližnjice upravljajo v svojih nastavitvah. Tam jih povežite z ukazoma `tiddlydesktop-quicksilver --search` in `tiddlydesktop-quicksilver --note`.
+Settings/Keys/PhoneSearch: Iskalno polje na seznamu wikijev pregleda tiddlerje vseh wikijev na seznamu, odprtih ali ne.
+Settings/Keys/PhoneNote: Novi zapiski gredo v nabiralnik na seznamu wikijev. Iz katere koli aplikacije delite besedilo ali sliko s ~TiddlyDesktopom, na začetni zaslon dodajte pripomoček »Nov zapisek« ali pridržite ikono ~TiddlyDesktopa.
+
+Settings/Look: Videz
+Settings/Look/OldBrowser: Brskalnik te naprave je prestar za novi videz, zato vidite videz prejšnjih različic. To spremenite s posodobitvijo aplikacije »Android System WebView« ali Chrome iz Trgovine Play.
+Settings/Look/Text: Začetna stran ima jezik, paleto in temo zaodrnega wikija. Izberete jih lahko tudi tukaj.
+Settings/Look/Language: Jezik
+Settings/Look/Palette: Paleta
+Settings/Look/Theme: Tema
+Settings/Look/More: Več tem je v knjižnici vtičnikov zaodrnega wikija.
+Settings/Look/New: Novi videz
+Settings/Look/Original: Videz prejšnjih različic
+
+Settings/Memory: Hitrost in pomnilnik
+Settings/Memory/Pictures: Med zagonom wikija pokaži njegovo sliko
+Settings/Memory/PicturesHint: Slika nastane, ko se wiki zažene, in ostane v tej napravi. Slika šifriranega wikija ne nastane nikoli.
+Settings/Memory/Sleep: Uspavaj wikije, ki niso bili uporabljeni <<minutes>> min
+Settings/Memory/SleepHint: Speči wiki sprosti svoj pomnilnik in kaže svojo sliko. Ko ga kliknete, se zbudi z istimi odprtimi tiddlerji. Wiki z neshranjenimi spremembami ali odprtim urejevalnikom ostane buden. Pri vrednosti 0 ostanejo budni vsi.
+
+Settings/Templates: Predloge
+Settings/Templates/Empty: Prazna datoteka TiddlyWiki
+Settings/Templates/EmptyPrerelease: Prazna datoteka TiddlyWiki (predizdaja)
+Settings/Templates/Delete: Izbriši
+Settings/Templates/DeleteHint: Izbriši to predlogo
+Settings/Templates/BuiltIn: (vgrajena)
+Settings/Templates/New: Dodaj novo predlogo
+Settings/Templates/Caption: Ime:
+Settings/Templates/Source: Vir:
+Settings/Templates/Invalid: Neveljaven vir
+Settings/Templates/Add: Dodaj predlogo
+Settings/Templates/Patterns: Vir mora imeti eno od teh oblik:
+Settings/Templates/Examples: Primeri:
+
+Settings/UserConfig: Konfiguracijska mapa
+Settings/UserConfig/Text: V tej mapi ~TiddlyDesktop hrani svojo konfiguracijo. Podmapa `user-config-tiddlywiki` vsebuje zaodrni wiki. Če imate s ~TiddlyDesktopom težave, lahko izbrišete celotno konfiguracijsko mapo. ~TiddlyDesktop se nato vrne na privzete nastavitve.
+Settings/UserConfig/Open: Odpri konfiguracijsko mapo
+
+Settings/WikiListTitle: Naslov okna s seznamom wikijev
+
+Help/Window: Pomoč za TiddlyDesktop
+Help/Select: Izberite poglavje v kazalu. Poglavje razširite s klikom puščice.
+Help/Introduction: Uvod
+Help/Introduction/Version: To je TiddlyDesktop, različica $1
+Help/Usage: Uporaba
+Help/Backups: Varnostne kopije
+Help/Internals: Notranja zgradba
+Help/Development: Razvoj
+
+Backstage/Title: Zaodrje ~TiddlyDesktopa
+Backstage/Subtitle: za kulisami ~TiddlyDesktopa
+Backstage/ThisFolder: to mapo
+
+App/OK: V redu
+App/Cancel: Prekliči
+App/Allow: Dovoli
+App/DontAllow: Ne dovoli
+App/Open: Odpri
+App/Later: Pozneje
+
+App/Menu/File: Datoteka
+App/Menu/WikiList: Seznam wikijev
+App/Menu/NewWiki: Nov wiki…
+App/Menu/NewFolderWiki: Nova wiki mapa…
+App/Menu/OpenFile: Odpri datoteko…
+App/Menu/OpenFolder: Odpri mapo…
+App/Menu/CloseWindow: Zapri okno
+App/Menu/Quit: Izhod
+App/Menu/Edit: Uredi
+App/Menu/Undo: Razveljavi
+App/Menu/Redo: Uveljavi
+App/Menu/Cut: Izreži
+App/Menu/Copy: Kopiraj
+App/Menu/Paste: Prilepi
+App/Menu/PasteAndMatchStyle: Prilepi in uskladi slog
+App/Menu/Delete: Izbriši
+App/Menu/SelectAll: Izberi vse
+App/Menu/Link: Povezava do tiddlerja v drugem wikiju…
+App/Menu/Find: Najdi…
+App/Menu/FindNext: Najdi naslednje
+App/Menu/FindPrevious: Najdi prejšnje
+App/Menu/View: Pogled
+App/Menu/Reload: Znova naloži
+App/Menu/ActualSize: Dejanska velikost
+App/Menu/ZoomIn: Povečaj
+App/Menu/ZoomOut: Pomanjšaj
+App/Menu/FullScreen: Celozaslonski način
+App/Menu/DevTools: Orodja za razvijalce
+App/Menu/Window: Okno
+App/Menu/Minimize: Minimiraj
+App/Menu/Zoom: Povečava
+App/Menu/Front: Postavi vse v ospredje
+App/Menu/About: O programu $1
+App/Menu/Services: Storitve
+App/Menu/Hide: Skrij $1
+App/Menu/HideOthers: Skrij ostale
+App/Menu/ShowAll: Pokaži vse
+App/Menu/QuitApp: Končaj $1
+
+App/Tray/Search: Iskanje
+App/Tray/NewNote: Nov zapisek
+App/Tray/Settings: Nastavitve
+App/Tray/Help: Pomoč
+
+App/Page/AddWord: Dodaj v slovar
+App/Page/OpenLink: Odpri povezavo v brskalniku
+App/Page/CopyLink: Kopiraj povezavo
+App/Page/CopyImage: Kopiraj sliko
+App/Page/SaveImage: Shrani sliko kot…
+App/Page/Link: Povezava do tiddlerja v drugem wikiju…
+App/Page/CopyLinkTo: Kopiraj povezavo do »$1«
+App/Page/Links: Povezave do njega iz drugih wikijev
+
+App/Bar/Find: Najdi na strani
+App/Bar/Previous: Prejšnje (Shift+Enter)
+App/Bar/Next: Naslednje (Enter)
+App/Bar/Close: Zapri (Esc)
+App/Bar/Count: $1 od $2
+App/Bar/NotFound: ni najdeno
+App/Bar/Smaller: Manjše
+App/Bar/Larger: Večje
+App/Bar/Reset: Ponastavi
+App/Bar/Link: Povezava do tiddlerja v drugem wikiju
+App/Bar/Tiddlers: Tiddlerji
+App/Bar/WikiItself: Sam wiki, $1
+App/Bar/NoTiddler: Tega ni v nobenem tiddlerju vaših drugih wikijev.
+App/Bar/NoCursor: Kazalka ni v besedilu, zato bo povezava kopirana. Prilepite jo, kamor želite.
+App/Bar/Copied: Povezava je kopirana.
+
+App/Choose/NewWiki: Nov wiki
+App/Choose/NewFolderWiki: Nova wiki mapa
+App/Choose/CreateFolder: Ustvari mapo
+App/Choose/MyWiki: Moj wiki
+
+App/Wiki/NotOpened: Tega wikija ni bilo mogoče odpreti
+App/Wiki/NotAWiki: Izberite datoteko TiddlyWiki s končnico .html ali mapo, v kateri je datoteka tiddlywiki.info.
+App/Wiki/Missing: Bil je premaknjen, preimenovan ali izbrisan ali pa njegov pogon ni priključen.
+App/Wiki/OpenFailed: Wikija ni bilo mogoče odpreti.
+App/Wiki/NotCreated: Wikija ni bilo mogoče ustvariti
+App/Wiki/SaveFirst: Wiki »$1« ima neshranjene spremembe. Najprej ga shranite.
+App/Wiki/DidNotStart: Wiki »$1« se ni zagnal.
+App/Wiki/NoTiddlers: To ni TiddlyWiki, ki bi lahko sprejel tiddlerje.
+App/Wiki/IsOpen: Ta wiki je odprt. Izberite drugo ime.
+App/Wiki/NewReady: Novi wiki je pripravljen.
+App/Wiki/NotInList: Wikija »$1« ni na seznamu.
+App/Wiki/NotInListHint: Ko ga enkrat odprete, bodo povezave do njega delovale.
+App/Wiki/FindIt: Poišči ga…
+App/Wiki/Permission: Ali sme wiki »$1« uporabljati: $2?
+App/Wiki/ShowFiles: Ali sme wiki »$1« prikazovati datoteke iz te mape?
+App/Wiki/OpenLink: Želite to povezavo odpreti z drugim programom?
+App/Wiki/NotReachable: Wiki »$1« ni dosegljiv za druge računalnike
+App/Wiki/NoFile: To okno nima wiki datoteke
+App/Wiki/NotSaved: Vaše spremembe niso bile shranjene.
+App/Wiki/StillNotSaved: Wiki ni bil shranjen.
+
+App/NoPage: Ta različica nima strani za $1
+App/NoPageHint: Stikala Chromiuma vseeno delujejo: dodajte jih v ukazno vrstico, ko zaženete TiddlyDesktop, na primer --force-device-scale-factor=1.5
+
+App/Changed/Outside: Wiki »$1« je bil spremenjen zunaj tega okna.
+App/Changed/OutsideHint: Znova ga naložite, da vidite spremembe. Če nadaljujete brez njih, se ob shranjevanju združijo z vašimi.
+App/Changed/Also: Wiki »$1« je bil spremenjen tudi zunaj tega okna.
+App/Changed/BroughtIn: Vaše spremembe so shranjene, v datoteki pa so tudi ti tiddlerji z druge strani:
+App/Changed/WhenLoaded: Videli jih boste, ko se wiki znova naloži.
+App/Changed/LoadAgain: Znova naloži
+App/Changed/GoOn: Nadaljuj
+App/Changed/More/one: … in še $1
+App/Changed/More/two: … in še $1
+App/Changed/More/few: … in še $1
+App/Changed/More/other: … in še $1
+
+App/Unsaved/Closed: Wiki »$1« se je zaprl, preden je bilo vse shranjeno.
+App/Unsaved/Kept: Te spremembe so se ohranile:
+App/Unsaved/KeptFrom: Te spremembe z dne $1 so se ohranile:
+App/Unsaved/Locked: Ohranjene spremembe so šifrirane z drugim geslom, zato jih s tem ni mogoče povrniti.
+App/Unsaved/Bring: Povrni jih
+App/Unsaved/NotNow: Ne zdaj
+App/Unsaved/Throw: Zavrzi jih
+
+App/Crashed/Twice: Wiki »$1« je dvakrat prenehal delovati.
+App/Crashed/Hint: Neshranjene spremembe so se ohranile.
+App/Crashed/Again: Poskusi znova
+App/Crashed/Close: Zapri ga
+
+App/Copy/Exists: $1 že obstaja. Izberite drugo ime.
+App/Copy/ExistsOrOpen: $1 že obstaja. Izberite drugo ime ali raje odprite obstoječi wiki.
+App/Copy/Open: Wiki $1 je odprt. Najprej ga zaprite ali izberite drugo ime.
+App/Copy/Nothing: Tukaj ni ničesar za kopiranje: $1
+App/Copy/NoWiki: Tukaj ni TiddlyWikija: $1
+App/Copy/Answered: Odgovor z naslova $1: $2
+App/Copy/NotReached: Naslov $1 ni bil dosegljiv.
+App/Copy/Offline: Spletno mesto tiddlywiki.com ni bilo dosegljivo, zato novi wiki uporablja TiddlyWiki, ki je priložen TiddlyDesktopu, različica $1.
+App/Copy/NoWikiAt: Tukaj ni wikija: $1
+App/Copy/NoCredentials: Datoteka s poverilnicami ne obstaja: $1
+
+App/Save/Empty: Prazen wiki se ne shrani
+App/Save/NotThere: Ta wiki ne sme pisati v $1
+App/Save/OneAtATime: V wiki mapi se tiddlerji obnavljajo posamično.
+App/Save/SameMoment: Wiki je bil shranjen v istem trenutku. Poskusite znova.
+App/Save/Unreadable: Te različice ni več mogoče prebrati.
+
+App/Make/OnlyTiddlyWiki5: Posodobiti je mogoče samo datoteko s TiddlyWikijem 5.
+App/Make/Encrypted: Ta wiki je šifriran, zato ga lahko prebere samo on sam.
+App/Make/NoTiddlers: Tukaj ni bilo najdenih tiddlerjev: $1
+App/Make/OtherFile: TiddlyWiki tega wikija je v ločeni datoteki poleg njega. Posodobiti ga je mogoče samo skupaj s to datoteko.
+App/Make/Lost: Nič ni bilo spremenjeno, ker bi se sicer nekaj izgubilo: $1
+App/Make/Already: Ta wiki že ima TiddlyWiki $1.
+App/Make/Pictures/one: $1 slika ali druga datoteka je zdaj v mapi »files« novega wikija.
+App/Make/Pictures/two: $1 sliki ali drugi datoteki sta zdaj v mapi »files« novega wikija.
+App/Make/Pictures/few: $1 slike in druge datoteke so zdaj v mapi »files« novega wikija.
+App/Make/Pictures/other: $1 slik in drugih datotek je zdaj v mapi »files« novega wikija.
+App/Make/NoPictures/one: $1 tiddler prikazuje datoteko, ki je ni bilo mogoče prenesti.
+App/Make/NoPictures/two: $1 tiddlerja prikazujeta datoteke, ki jih ni bilo mogoče prenesti.
+App/Make/NoPictures/few: $1 tiddlerji prikazujejo datoteke, ki jih ni bilo mogoče prenesti.
+App/Make/NoPictures/other: $1 tiddlerjev prikazuje datoteke, ki jih ni bilo mogoče prenesti.
+App/Make/Files/one: Poleg novega wikija je zdaj mapa »files«, v kateri je $1 datoteka. Wiki od tam prikazuje svoje slike.
+App/Make/Files/two: Poleg novega wikija je zdaj mapa »files«, v kateri sta $1 datoteki. Wiki od tam prikazuje svoje slike.
+App/Make/Files/few: Poleg novega wikija je zdaj mapa »files«, v kateri so $1 datoteke. Wiki od tam prikazuje svoje slike.
+App/Make/Files/other: Poleg novega wikija je zdaj mapa »files«, v kateri je $1 datotek. Wiki od tam prikazuje svoje slike.
+App/Make/NoFiles/one: $1 datoteka ni bila kopirana, ker je v mapi $2 že druga z istim imenom.
+App/Make/NoFiles/two: $1 datoteki nista bili kopirani, ker sta v mapi $2 že drugi z istima imenoma.
+App/Make/NoFiles/few: $1 datoteke niso bile kopirane, ker so v mapi $2 že druge z istimi imeni.
+App/Make/NoFiles/other: $1 datotek ni bilo kopiranih, ker so v mapi $2 že druge z istimi imeni.
+App/Make/NoFolder: Tukaj ni wikija: $1
+App/Make/Stopped: TiddlyWiki se je med zagonom ustavil
+
+App/Phone/AccessTitle: Dostop do vaših datotek
+App/Phone/AccessText: Vaši wikiji so običajne datoteke v tej napravi, kjer koli jih hranite. Da jih lahko TiddlyDesktop tam odpira in shranjuje, potrebuje dostop do vseh datotek.
+App/Phone/AccessYes: Odpri nastavitve
+App/Phone/NoAccess: TiddlyDesktop nima dostopa do vaših datotek.
+App/Phone/NoPath: Ta datoteka ni shranjena v sami napravi, zato je od tu ni mogoče odpreti. Najprej jo kopirajte v napravo.
+App/Phone/Missing: Datoteka je bila premaknjena, preimenovana ali izbrisana ali pa njene pomnilniške kartice ni v napravi.
+App/Phone/Closed: Ta wiki ni več odprt.
+App/Phone/FolderName: Ime nove mape
+App/Phone/Unsaved: Wiki »$1« ima neshranjene spremembe.
+App/Phone/UnsavedHint: Če ga zaprete zdaj, bodo izgubljene.
+App/Phone/KeepOpen: Pusti odprt
+App/Phone/CloseAnyway: Zapri brez shranjevanja
+App/Phone/NotReachable: Wiki »$1« ni dosegljiv za druge naprave
+App/Phone/OpenLink: Želite to povezavo odpreti z drugo aplikacijo?
+App/Phone/NoApp: Tega ne more odpreti nobena aplikacija v tej napravi.
+App/Phone/SavedTo: Shranjeno v mapo Prenosi: $1
+App/Phone/NotSaved: Datoteke »$1« ni bilo mogoče shraniti.
+App/Phone/NotInListHint: Dodajte ga na seznam, nato bodo povezave do njega delovale.
+App/Phone/LeftBehind: Ni bilo vse shranjeno
+App/Phone/Search: Iskanje
+App/Phone/NewNote: Nov zapisek
+App/Phone/NoteTitle: Naslov, če ga potrebuje
+App/Phone/NoteText: Zapišite si kaj
+App/Phone/NoteKeep: Shrani
+App/Phone/NoteKept: V nabiralniku na seznamu wikijev
+App/Phone/NoteLarge: Ta slika je prevelika za zapisek.
+App/Phone/NoteFailed: Zapiska ni bilo mogoče shraniti.
+App/Phone/Find: Najdi v tem wikiju
+App/Phone/Previous: Prejšnje
+App/Phone/Next: Naslednje
+App/Phone/Close: Zapri
+App/Phone/Size: Velikost besedila. Dotaknite se za prvotno velikost.
+App/Phone/Smaller: Manjše besedilo
+App/Phone/Larger: Večje besedilo
+App/Phone/Links: Povezave
+App/Phone/CopyLinkTo: Kopiraj povezavo za drug wiki do
+App/Phone/WholeWiki: Celoten wiki »$1«
+App/Phone/SearchTiddlers: Išči po vseh tiddlerjih tega wikija
+App/Phone/NoTiddler: Tega ni v nobenem naslovu.
+App/Phone/LinkToWiki: Povezava do drugega wikija
+App/Phone/SearchWikis: Išči po svojih drugih wikijih
+App/Phone/LinkCopied: Povezava je kopirana
+App/Phone/PullHint: Wiki na vrhu povlecite navzdol, če želite v njem poiskati besedilo ali spremeniti velikost
+App/Phone/NoHelper: Pomožni proces TiddlyDesktopa se v tej napravi ne zažene.

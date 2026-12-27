@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+Dels fitxers amb TiddlyWiki 5 es fa automàticament una còpia de seguretat cada vegada que en desar se sobreescriu un fitxer. El contingut anterior del fitxer es copia en un fitxer de còpia de seguretat, amb un nom com ara `\MyData\index.html_backup\index.20150107172517000.html`.
+
+El camí del fitxer de còpia de seguretat pot ser absolut o relatiu a la carpeta que conté el fitxer de ~TiddlyWiki. Pot contenir aquests elements especials:
+
+* `$filename$` representa el nom del fitxer de ~TiddlyWiki
+* `$filepath$` representa el camí complet del fitxer de ~TiddlyWiki

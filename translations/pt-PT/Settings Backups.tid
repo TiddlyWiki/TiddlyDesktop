@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+Das wikis TiddlyWiki 5 que são um ficheiro é feita automaticamente uma cópia de segurança sempre que, ao guardar alterações, um ficheiro é substituído. O conteúdo anterior do ficheiro é copiado para um ficheiro de cópia de segurança com um nome como `\MyData\index.html_backup\index.20150107172517000.html`.
+
+O caminho da cópia de segurança pode ser absoluto ou relativo à pasta que contém o ficheiro ~TiddlyWiki. Pode incluir estes marcadores especiais:
+
+* `$filename$` representa o nome do ficheiro ~TiddlyWiki
+* `$filepath$` representa o caminho completo do ficheiro ~TiddlyWiki

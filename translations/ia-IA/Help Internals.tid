@@ -1,0 +1,58 @@
+title: $:/language/TiddlyDesktop/Help/Internals/Text
+
+! Architectura
+
+~TiddlyDesktop es ipse un ~TiddlyWiki, configurate como un mixtura del forma pro Node.js e del forma pro navigatores. A differentia del files HTML de ~TiddlyWiki in un navigator ordinari, le wiki Backstage salva cata nota como un file separate per medio de Node.js, e al mesme tempore monstra su interfacie directemente in le fenestra "Backstage".
+
+!! Le application ~TiddlyDesktop
+
+Le application ~TiddlyDesktop es construite con Electron e comencia con le file `src/main.js`. Illo monstra le fenestra con le lista de wikis con un imagine del ultime vice, e carga le wiki Backstage, que alora pone le ver lista de wikis in iste fenestra.
+
+Per le objecto global `$tw.desktop`, le application offere servicios de basse nivello al wiki Backstage. Illos concerne principalmente le gestion de un lista de "fenestras wiki". Cata un pote esser:
+
+* Un "fenestra de nota de Backstage", que monstra un certe nota del wiki Backstage
+* Un "fenestra de file wiki", que monstra un file HTML de ~TiddlyWiki isolate, con le possibilitate de rediger lo
+* Un "fenestra de dossier wiki", que monstra un dossier wiki de ~TiddlyWiki isolate
+
+Il ha etiam un fenestra special que monstra le wiki Backstage mesme.
+
+!!! Le adresses de ~TiddlyDesktop
+
+~TiddlyDesktop usa proprie pseudo-schemas pro le adresses del differente typos de fenestra:
+
+* `backstage://<title>` pro un fenestra de nota de Backstage
+* `wikifile://<path>` pro un fenestra de file wiki
+* `wikifolder://<path>` pro un fenestra de dossier wiki
+
+!! Le wiki Backstage
+
+Le wiki Backstage contine le interfacie e le configuration de ~TiddlyDesktop. Al initio illo es vacue, a parte le extensiones de Backstage (vide infra).
+
+Le configuration in le wiki Backstage include:
+
+* `$:/TiddlyDesktop/Config/title/<url>` con le titulo legibile del wiki
+* `$:/TiddlyDesktop/Config/favicon/<url>` con le favicon
+* `$:/TiddlyDesktop/Config/host/<url>` con le adresse IP usate pro servir dossiers wiki per HTTP
+* `$:/TiddlyDesktop/Config/port/<url>` con le porto usate pro servir dossiers wiki per HTTP
+
+!! Le extensiones de Backstage
+
+Le wiki Backstage include le extension `tiddlywiki/tiddlydesktop`, que adde le sequente capacitates al wiki Backstage. Iste extension non es addite al wikis que tu aperi con ~TiddlyDesktop.
+
+* Plure messages que es tractate per le widget radice:
+** `tiddlydesktop-open-backstage-wiki` aperi le fenestra del wiki Backstage
+** `tiddlydesktop-add-wiki-url` adde le adresse de un file o dossier wiki
+** `tiddlydesktop-add-wiki-path` adde le percurso de un file o dossier wiki
+** `tiddlydesktop-remove-wiki-url` remove un wiki del lista per su adresse
+** `tiddlydesktop-reveal-backups-wiki-url` monstra le dossier con le copias de securitate de un wiki
+** `tiddlydesktop-open-config-folder` monstra le dossier de configuration de ~TiddlyDesktop
+** `tiddlydesktop-reveal-url-in-shell` monstra le loco de un file o dossier wiki
+* Le widget `<$droplink>`, un clon del widget `<$dropzone>` del nucleo, que in plus cognosce le percurso original del files que on lassa cader sur illo
+
+Le extension `tiddlywiki/quicksilver` adde le apparentia del pagina initial, e lo que es nove in illo, como le cerca, le chronologia e le cassa de entrata.
+
+!! Como le lista de wikis es conservate
+
+Cata entrata in le lista de wikis es un nota de configuration con le etiquetta `wikilist`. Le entratas pro dossiers wiki ha in plus le etiquetta `wikifolder`. Le entratas pro files HTML de ~TiddlyWiki ha in plus le etiquetta `wikifile`.
+
+Le titulo del nota es le adresse `wikifile://` o `wikifolder://` del file o dossier wiki.

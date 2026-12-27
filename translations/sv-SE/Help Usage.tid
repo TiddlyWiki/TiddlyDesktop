@@ -1,0 +1,76 @@
+title: $:/language/TiddlyDesktop/Help/Usage/Text
+
+! Kom igång
+
+~TiddlyDesktop är en särskild webbläsare som låter dig arbeta direkt med ~TiddlyWiki-filer och ~TiddlyWiki-mappar på din dator.
+
+Wikier öppnas i ett ~TiddlyDesktop-fönster. Det kan allt som en modern webbläsare kan, och dessutom spara ändringar direkt i filen.
+
+! Fönstret med wikilistan
+
+När ~TiddlyDesktop startar visas wikilistan. Där finns alla wikier som ~TiddlyDesktop känner till, så att du kan öppna dem med ett enda klick.
+
+Från början är listan tom. Så här lägger du till wikier:
+
+* Dra filer eller mappar från din filhanterare till fönstret
+* Klicka på ''Lägg till wiki'', sedan på ''Lägg till wikifil'' eller ''Lägg till wikimapp'', och välj filen eller mappen
+* Klicka på ''Skapa ny wiki''
+
+Varje wiki har dessa knappar:
+
+* ''öppna'' öppnar wikin i ett nytt fönster
+* ''visa i mapp'' visar filen eller mappen i din filhanterare
+* ''historik'' visar tidigare versioner av wikin och hämtar tillbaka det som har ändrats eller tagits bort
+* ''ta ur listan'' tar bort filen eller mappen från listan. Själva wikin finns kvar där den är
+* ''avancerat'' visar fler alternativ för filer och mappar
+
+Sökfältet ovanför listan söker efter dina wikiers rubriker och efter tiddlers i alla wikier.
+
+!! Avancerade alternativ
+
+* ''gör säkerhetskopior'' och ''visa säkerhetskopior'' för säkerhetskopiorna som görs av en fil varje gång den sparas
+* ''länkar'' visar vilka wikier som har länkar till denna, och tvärtom
+* ''gör en mapp av den'' och ''gör en enda fil av den'' gör en wiki till, av det andra slaget
+
+Wikimappar kan också öppnas över HTTP från vilken webbläsare som helst, så länge wikin är öppen i ~TiddlyDesktop:
+
+* ''Värd'': IP-adressen där wikin ska kunna nås. Med `127.0.0.1` kan den bara nås från webbläsare på samma dator, med `0.0.0.0` på alla nätverk
+* ''Port'': porten där wikin ska kunna nås. `8080` är ett vanligt val för den första. Varje öppen wiki behöver en egen port
+* ''Inloggningsuppgifter'': en fil med användarnas namn och lösenord, `users.csv` i wikins mapp
+* ''Får läsa'' och ''Får skriva'': vem som får läsa wikin och vem som får ändra den. `(anon)` är alla, `(authenticated)` är alla som har ett lösenord
+
+Filen `tiddlywiki.info` i wikimappen måste innehålla båda insticksprogrammen ''tiddlyweb'' och ''filesystem''. Till exempel:
+
+```
+{
+    "description": "Basic client-server edition",
+    "plugins": [
+        "tiddlywiki/tiddlyweb",
+        "tiddlywiki/filesystem",
+        "tiddlywiki/highlight"
+    ],
+    "themes": [
+        "tiddlywiki/vanilla",
+        "tiddlywiki/snowwhite"
+    ]
+}
+```
+
+Öppna wikin genom att gå till denna adress i en webbläsare:
+
+```
+http://<host>:<port>/
+```
+
+Till exempel:
+
+```
+http://127.0.0.1:8080/
+```
+
+! Kommandoradsalternativ
+
+När du startar ~TiddlyDesktop från ett terminalfönster eller med en genväg kan du ange vilka wikier det ska öppna, och dessa alternativ:
+
+* `--search` för att söka i alla wikier
+* `--note` för att skriva en ny anteckning

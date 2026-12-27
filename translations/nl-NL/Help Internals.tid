@@ -1,0 +1,58 @@
+title: $:/language/TiddlyDesktop/Help/Internals/Text
+
+! Architectuur
+
+~TiddlyDesktop is zelf ook een ~TiddlyWiki, in een mengvorm van de configuratie voor Node.js en die voor de browser. Anders dan ~TiddlyWiki-HTML-bestanden in een gewone browser gebruikt de backstage-wiki de bestands-API's van Node.js om losse tiddlerbestanden met het bestandssysteem te synchroniseren, terwijl de wiki ook direct een gebruikersinterface toont in het "backstage"-venster.
+
+!! Het programma ~TiddlyDesktop
+
+Het eigenlijke programma ~TiddlyDesktop is gebouwd met Electron en begint met het bestand `src/main.js`. Het toont het venster met de wikilijst met een afbeelding van de vorige keer, en laadt de backstage-wiki, die daarna de echte wikilijst in dat venster zet.
+
+Het programma biedt de backstage-wiki basisfuncties aan via het globale object `$tw.desktop`. Het gaat daarbij vooral om het beheer van een lijst met "wikivensters". Dat kunnen zijn:
+
+* Een "backstage-tiddlervenster", dat een tiddler uit de backstage-wiki toont
+* Een "wikibestandsvenster", dat een afgeschermd ~TiddlyWiki-HTML-bestand toont dat je kunt bewerken
+* Een "wikimapvenster", dat een afgeschermde ~TiddlyWiki-wikimap toont
+
+Daarnaast is er een speciaal backstage-venster, dat de backstage-wiki zelf toont.
+
+!!! De eigen adressen van ~TiddlyDesktop
+
+Voor de verschillende soorten vensters heeft ~TiddlyDesktop eigen adressen:
+
+* `backstage://<title>` voor een backstage-tiddlervenster
+* `wikifile://<path>` voor een wikibestandsvenster
+* `wikifolder://<path>` voor een wikimapvenster
+
+!! De backstage-wiki
+
+De backstage-wiki bevat de gebruikersinterface en de configuratie van ~TiddlyDesktop. In het begin is deze wiki leeg, op de backstage-plugins na (zie hieronder).
+
+Tot de configuratie in de backstage-wiki behoren:
+
+* `$:/TiddlyDesktop/Config/title/<url>` met de leesbare titel van de wiki
+* `$:/TiddlyDesktop/Config/favicon/<url>` met het favicon
+* `$:/TiddlyDesktop/Config/host/<url>` met het IP-adres waarop een wikimap via HTTP bereikbaar is
+* `$:/TiddlyDesktop/Config/port/<url>` met de poort waarop een wikimap via HTTP bereikbaar is
+
+!! De backstage-plugins
+
+De backstage-wiki bevat de plugin `tiddlywiki/tiddlydesktop`. In de wiki's die je met ~TiddlyDesktop opent, komt deze plugin niet. Hij voegt het volgende toe aan de backstage-wiki:
+
+* Een aantal berichten die in de root-widget worden afgehandeld:
+** `tiddlydesktop-open-backstage-wiki` opent het venster van de backstage-wiki
+** `tiddlydesktop-add-wiki-url` voegt een wikibestand of wikimap toe op basis van het adres
+** `tiddlydesktop-add-wiki-path` voegt een wikibestand of wikimap toe op basis van het pad
+** `tiddlydesktop-remove-wiki-url` haalt de wiki met dit adres uit de lijst
+** `tiddlydesktop-reveal-backups-wiki-url` toont de map met de back-ups van een wiki
+** `tiddlydesktop-open-config-folder` toont de configuratiemap van ~TiddlyDesktop
+** `tiddlydesktop-reveal-url-in-shell` toont waar een wikibestand of wikimap staat
+* De widget `<$droplink>`, een kopie van de widget `<$dropzone>` uit de kern, die ook het pad kent van de bestanden die je erop neerzet
+
+De plugin `tiddlywiki/quicksilver` zorgt voor het uiterlijk van de startpagina en voor wat daar nieuw is, zoals het zoeken, de geschiedenis en de inbox.
+
+!! Hoe de wikilijst is opgeslagen
+
+Elke wiki in de wikilijst is een configuratietiddler met het label `wikilist`. Wikimappen hebben daarnaast het label `wikifolder`, ~TiddlyWiki-HTML-bestanden het label `wikifile`.
+
+De titel van de tiddler is het `wikifile://`- of `wikifolder://`-adres van het bestand of de wikimap.

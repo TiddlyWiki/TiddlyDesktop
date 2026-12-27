@@ -1,0 +1,432 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: OK
+Common/Cancel: Zrušiť
+
+Toolbar/AddWiki: Pridať wiki
+Toolbar/AddWikiFile: Pridať súbor wiki
+Toolbar/AddWikiFileHint: Jeden súbor HTML, ktorý je TiddlyWiki
+Toolbar/AddWikiFolder: Pridať priečinok wiki
+Toolbar/AddWikiFolderHint: Priečinok, ktorý obsahuje súbor tiddlywiki.info
+Toolbar/CreateWiki: Vytvoriť novú wiki
+Toolbar/CreateWikiFile: Vytvoriť nový súbor wiki
+Toolbar/CreateWikiFileHint: Jeden súbor HTML s TiddlyWiki $1
+Toolbar/CreateWikiFolder: Vytvoriť nový priečinok wiki
+Toolbar/CreateWikiFolderHint: Priečinok, v ktorom je každý tiddler samostatným súborom
+Toolbar/MyWiki: Moja wiki
+Toolbar/CreateFromTemplate: Vytvoriť zo šablóny
+Toolbar/NoTemplates: Žiadne šablóny – pozrite Nastavenia
+Toolbar/Source: (z $1)
+Toolbar/CloneExisting: Skopírovať existujúcu wiki
+Toolbar/NoWikisToClone: Žiadna wiki na skopírovanie
+Toolbar/Settings: Nastavenia
+Toolbar/Help: Pomocník
+Toolbar/Backstage: Zákulisie
+
+List/SearchPlaceholder: hľadať
+List/ClearSearch: Vymazať hľadanie
+List/DeleteUnusedTags: vymazať nepoužité štítky
+List/Empty: Začnite tým, že pridáte súbor alebo priečinok TiddlyWiki. Kliknite na niektoré z tlačidiel hore alebo sem súbor či priečinok presuňte zo správcu súborov.
+List/NoneFound: Žiadna wiki toto nemá v názve.
+List/Drop: Pustite sem súbory TiddlyWiki a pridajú sa do zoznamu
+
+Row/Untitled: Bez názvu
+Row/Open: otvoriť
+Row/Reveal: zobraziť
+Row/History: história
+Row/HistoryHint: Staršie verzie tejto wiki
+Row/Remove: odobrať
+Row/Advanced: pokročilé
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: aktualizovať
+Row/UpdateHint: Aktualizovať túto wiki na verziu TiddlyWiki, ktorú má TiddlyDesktop
+
+Advanced/EnableBackups: zálohovať
+Advanced/RevealBackups: zobraziť zálohy
+Advanced/Links: odkazy
+Advanced/LinksHint: Odkazy medzi touto wiki a ostatnými
+Advanced/ToFolder: urobiť z nej priečinok…
+Advanced/ToFolderHint: Vytvorí z tohto súboru priečinok wiki, v ktorom je každý tiddler samostatným súborom. Táto wiki zostane taká, aká je.
+Advanced/ToFile: urobiť z nej jeden súbor…
+Advanced/ToFileHint: Vytvorí z tohto priečinka jeden súbor. Táto wiki zostane taká, aká je.
+Advanced/Converting: Vzniká z nej ďalšia wiki…
+Advanced/Title: Názov:
+Advanced/Host: Hostiteľ:
+Advanced/Port: Port:
+Advanced/Credentials: Prihlasovacie údaje:
+Advanced/Readers: Môžu čítať:
+Advanced/Writers: Môžu meniť:
+
+Update/Question: Aktualizovať TiddlyWiki z $1 na $2?
+Update/Hint: Aktualizujú sa aj pluginy, ktoré sú súčasťou TiddlyWiki. Súčasná podoba wiki zostane v jej histórii, takže sa k nej môžete kedykoľvek vrátiť.
+Update/Prerelease: Predbežná verzia je verzia TiddlyWiki, na ktorej sa ešte pracuje.
+Update/Yes: Aktualizovať
+Update/Working: Prebieha aktualizácia…
+Update/Done: Táto wiki má teraz TiddlyWiki $1.
+Update/Plugins: Aktualizované pluginy: $1.
+Update/Own: Táto wiki má vlastné verzie niektorých častí TiddlyWiki. Tie zostávajú také, aké sú: $1.
+Update/Advice: Ak niečo nefunguje tak ako predtým, vyberte v histórii predchádzajúcu verziu.
+Update/History: História
+Update/Failed: Wiki nebola aktualizovaná.
+
+Found/Title: Vo vašich wiki
+Found/None: Žiadny tiddler toto neobsahuje.
+Found/Count/one: $1 tiddler
+Found/Count/few: $1 tiddlery
+Found/Count/other: $1 tiddlerov
+Found/Best/few: $1 tiddlery, tu je $2 najlepších
+Found/Best/other: $1 tiddlerov, tu je $2 najlepších
+
+Inbox/Title: Poznámky na zaradenie
+Inbox/Put: Zaradiť do…
+Inbox/Waiting: Zmizne, keď sa uloží wiki „$1“
+Inbox/Delete: Vymazať túto poznámku
+Inbox/NoWiki: Najprv pridajte nejakú wiki.
+Inbox/Unnamed: Poznámka $1
+
+Note/Window: Nová poznámka
+Note/Title: Názov, ak ho potrebuje
+Note/Text: Niečo si poznačte
+Note/Hint: Počká v zozname wiki medzi poznámkami na zaradenie, kým pre ňu nenájdete miesto.
+Note/Keep: Uložiť
+
+History/Window: História wiki „$1“
+History/Find: Nájsť tiddler
+History/None: Zatiaľ tu nie sú žiadne staršie verzie. Odteraz sa pri každom uložení wiki jedna uchová.
+History/Today: Dnes o $1
+History/Yesterday: Včera o $1
+History/Time: 0hh:0mm
+History/Date: DD. MMM o 0hh:0mm
+History/DateAndYear: DD. MMM YYYY o 0hh:0mm
+History/Now: teraz
+History/First: Prvá verzia
+History/OnlySettings: Iba nastavenia
+History/WithDeleted: $1 (vymazané)
+History/More/one: a $1 ďalší
+History/More/few: a $1 ďalšie
+History/More/other: a $1 ďalších
+History/Choose: Vyberte verziu a uvidíte, čo sa v nej zmenilo.
+History/Back: Vrátiť sa k tejto verzii
+History/BackHint: Súčasná podoba wiki zostane ako samostatná verzia
+History/Save: Uložiť ako súbor…
+History/Changed: Zmenené
+History/New: Nové
+History/Deleted: Vymazané
+History/System: Nastavenia a systémové tiddlery
+History/Restore: Obnoviť tento tiddler
+History/StateNow: teraz
+History/StateDeleted: vymazané
+
+Links/Window: Odkazy wiki „$1“
+Links/In: Odkazy z iných wiki
+Links/NoneToTiddler: Žiadna iná wiki v zozname nemá odkaz na tento tiddler.
+Links/NoneToWiki: Žiadna iná wiki v zozname nemá odkaz na túto.
+Links/Out: Odkazy na iné wiki
+Links/NoneOut: Táto wiki nemá odkazy na iné v zozname.
+Links/LeadsTo: vedie na tiddler „$1“
+Links/LeadsToWiki: vedie na samotnú wiki
+Links/From: z tiddlera „$1“
+Links/HintComputer: Odkaz vytvoríte tak, že kliknete pravým tlačidlom myši na text, ktorý práve píšete, a vyberiete „Odkaz na tiddler v inej wiki“. Alebo kliknite pravým tlačidlom na tiddler, vyberte „Kopírovať odkaz“ a prilepte ho do tiddlera v inej wiki. Odkaz hľadá wiki podľa mena, takže funguje aj vtedy, keď sa obe presunú alebo sú v inom počítači či telefóne.
+Links/HintPhone: Odkaz vytvoríte tak, že podržíte prst na texte, ktorý práve píšete, a klepnete na „Odkaz na inú wiki“. Alebo wiki úplne hore potiahnite nadol, klepnite na „Kopírovať odkaz“ a prilepte ho do tiddlera v inej wiki. Odkaz hľadá wiki podľa mena, takže funguje aj vtedy, keď sa obe presunú alebo sú v inom počítači či telefóne.
+Links/Copy: Kopírovať odkaz
+Links/CopyHint: Kopírovať odkaz na tento tiddler, aby ste ho mohli prilepiť do inej wiki
+
+Merge/Window: Dve verzie wiki „$1“
+Merge/Whole: Súbor tejto wiki sa od jej otvorenia zmenil aj mimo jej okna. Tieto dve verzie sa nedajú porovnať, pretože tiddlery sú zašifrované alebo má súbor inú podobu.
+Merge/KeepBoth: Ponechať obe
+Merge/KeepMine: Ponechať iba moju
+Merge/WholeHint: „Ponechať obe“ uloží vašu verziu do nového súboru vedľa wiki a okno zobrazí tú druhú. „Ponechať iba moju“ prepíše tú druhú, ktorá zostane v zálohách.
+Merge/Tiddlers: Súbor tejto wiki sa od jej otvorenia zmenil aj mimo jej okna. Väčšina zmien je už zlúčená, ale tieto tiddlery sa zmenili na oboch stranách. Ktorú verziu chcete ponechať?
+Merge/Mine: Vaša, z otvoreného okna
+Merge/Theirs: Tá druhá, zo súboru
+Merge/Deleted: Vymazané
+Merge/Save: Uložiť wiki
+Merge/Kept: Obe verzie zostávajú v histórii wiki.
+Merge/Beside: Vaša verzia je teraz v samostatnom súbore: $1
+Merge/Saved: Uložené.
+
+Settings/Window: Nastavenia TiddlyDesktop
+Settings/Version: Verzia $1
+Settings/Missing: Tento tiddler chýba.
+Settings/ResetToDefault: Obnoviť predvolené
+
+Settings/Backups: Zálohy
+Settings/Backups/Classic: (Zálohy wiki s ~TiddlyWiki Classic sa nastavujú priamo v danej wiki, pozrite "txtBackupFolder" v ~AdvancedOptions).
+
+Settings/Flags: Prepínače Chromia
+Settings/Flags/Text: Týmito prepínačmi sa ovláda Chromium, prehliadač vnútri ~TiddlyDesktop.
+Settings/Flags/Reference: Prehľad prepínačov Chromia
+Settings/Flags/Open: Otvoriť prepínače Chromia
+
+Settings/Keys: Hľadanie a poznámky
+Settings/Keys/Text: Tieto klávesové skratky fungujú v každom programe, kým beží ~TiddlyDesktop. Hľadanie prechádza tiddlery všetkých wiki v zozname, či už sú otvorené, alebo nie. Nová poznámka príde do zoznamu wiki medzi poznámky na zaradenie.
+Settings/Keys/Search: Hľadať
+Settings/Keys/Note: Nová poznámka
+Settings/Keys/Taken: Túto skratku už má iný program alebo toto pracovné prostredie skratky programom neprideľuje.
+Settings/Keys/Unknown: Toto nie je klávesová skratka.
+Settings/Keys/Background: Po zatvorení posledného okna nechať TiddlyDesktop bežať v oblasti oznámení
+Settings/Keys/Linux: Niektoré pracovné prostredia v Linuxe, napríklad Hyprland a Sway, spravujú všetky skratky vo vlastných nastaveniach. Priraďte ich tam k príkazom `tiddlydesktop-quicksilver --search` a `tiddlydesktop-quicksilver --note`.
+Settings/Keys/PhoneSearch: Vyhľadávacie pole v zozname wiki prechádza tiddlery všetkých wiki v zozname, či už sú otvorené, alebo nie.
+Settings/Keys/PhoneNote: Nové poznámky prídu do zoznamu wiki medzi poznámky na zaradenie. Zdieľajte text alebo obrázok z ľubovoľnej aplikácie do ~TiddlyDesktop, dajte si na plochu miniaplikáciu „Nová poznámka“ alebo chvíľu podržte ikonu ~TiddlyDesktop.
+
+Settings/Look: Vzhľad
+Settings/Look/OldBrowser: Prehliadač tohto zariadenia je na nový vzhľad príliš starý, preto vidíte vzhľad starších verzií. Zmení to aktualizácia aplikácie „Android System WebView“ alebo Chrome z Obchodu Play.
+Settings/Look/Text: Úvodná stránka má jazyk, paletu a tému zákulisnej wiki. Vybrať ich môžete aj tu.
+Settings/Look/Language: Jazyk
+Settings/Look/Palette: Paleta
+Settings/Look/Theme: Téma
+Settings/Look/More: Ďalšie témy nájdete v knižnici pluginov zákulisnej wiki.
+Settings/Look/New: Nový vzhľad
+Settings/Look/Original: Vzhľad starších verzií
+
+Settings/Memory: Rýchlosť a pamäť
+Settings/Memory/Pictures: Pri spúšťaní wiki zobraziť jej obrázok
+Settings/Memory/PicturesHint: Obrázok vznikne, keď sa wiki spustí, a zostane v tomto zariadení. Zo zašifrovanej wiki nevznikne nikdy.
+Settings/Memory/Sleep: Uspať wiki, ktoré sa nepoužívali <<minutes>> min
+Settings/Memory/SleepHint: Uspaná wiki uvoľní pamäť a zobrazuje svoj obrázok. Zobudí sa, keď na ňu kliknete, s rovnakými otvorenými tiddlermi. Wiki s neuloženými zmenami alebo otvoreným editorom sa neuspí. Pri hodnote 0 sa neuspí žiadna.
+
+Settings/Templates: Šablóny
+Settings/Templates/Empty: Prázdny súbor TiddlyWiki
+Settings/Templates/EmptyPrerelease: Prázdny súbor TiddlyWiki (predbežná verzia)
+Settings/Templates/Delete: Vymazať
+Settings/Templates/DeleteHint: Vymazať túto šablónu
+Settings/Templates/BuiltIn: (vstavaná)
+Settings/Templates/New: Pridať novú šablónu
+Settings/Templates/Caption: Názov:
+Settings/Templates/Source: Zdroj:
+Settings/Templates/Invalid: Neplatný zdroj
+Settings/Templates/Add: Pridať šablónu
+Settings/Templates/Patterns: Zdroj musí mať jednu z týchto podôb:
+Settings/Templates/Examples: Príklady:
+
+Settings/UserConfig: Priečinok s konfiguráciou
+Settings/UserConfig/Text: V tomto priečinku má ~TiddlyDesktop uloženú svoju konfiguráciu. Podpriečinok `user-config-tiddlywiki` obsahuje zákulisnú wiki. Ak máte s ~TiddlyDesktop problémy, môžete celý priečinok s konfiguráciou vymazať. ~TiddlyDesktop potom začne odznova s predvolenými nastaveniami.
+Settings/UserConfig/Open: Otvoriť priečinok s konfiguráciou
+
+Settings/WikiListTitle: Názov okna so zoznamom wiki
+
+Help/Window: Pomocník pre TiddlyDesktop
+Help/Select: Vyberte tému v obsahu. Kliknutím na šípku tému rozbalíte.
+Help/Introduction: Úvod
+Help/Introduction/Version: Toto je TiddlyDesktop, verzia $1
+Help/Usage: Používanie
+Help/Backups: Zálohy
+Help/Internals: Ako to funguje vnútri
+Help/Development: Vývoj
+
+Backstage/Title: Zákulisie ~TiddlyDesktop
+Backstage/Subtitle: za oponou ~TiddlyDesktop
+Backstage/ThisFolder: tento priečinok
+
+App/OK: OK
+App/Cancel: Zrušiť
+App/Allow: Povoliť
+App/DontAllow: Nepovoliť
+App/Open: Otvoriť
+App/Later: Neskôr
+
+App/Menu/File: Súbor
+App/Menu/WikiList: Zoznam wiki
+App/Menu/NewWiki: Nová wiki…
+App/Menu/NewFolderWiki: Nový priečinok wiki…
+App/Menu/OpenFile: Otvoriť súbor…
+App/Menu/OpenFolder: Otvoriť priečinok…
+App/Menu/CloseWindow: Zatvoriť okno
+App/Menu/Quit: Ukončiť
+App/Menu/Edit: Upraviť
+App/Menu/Undo: Späť
+App/Menu/Redo: Znova
+App/Menu/Cut: Vystrihnúť
+App/Menu/Copy: Kopírovať
+App/Menu/Paste: Prilepiť
+App/Menu/PasteAndMatchStyle: Prilepiť a prispôsobiť štýl
+App/Menu/Delete: Vymazať
+App/Menu/SelectAll: Vybrať všetko
+App/Menu/Link: Odkaz na tiddler v inej wiki…
+App/Menu/Find: Nájsť…
+App/Menu/FindNext: Nájsť ďalšie
+App/Menu/FindPrevious: Nájsť predchádzajúce
+App/Menu/View: Zobraziť
+App/Menu/Reload: Načítať znova
+App/Menu/ActualSize: Skutočná veľkosť
+App/Menu/ZoomIn: Zväčšiť
+App/Menu/ZoomOut: Zmenšiť
+App/Menu/FullScreen: Celá obrazovka
+App/Menu/DevTools: Nástroje pre vývojárov
+App/Menu/Window: Okno
+App/Menu/Minimize: Minimalizovať
+App/Menu/Zoom: Zväčšiť okno
+App/Menu/Front: Presunúť všetko dopredu
+App/Menu/About: O aplikácii $1
+App/Menu/Services: Služby
+App/Menu/Hide: Skryť $1
+App/Menu/HideOthers: Skryť ostatné
+App/Menu/ShowAll: Zobraziť všetko
+App/Menu/QuitApp: Ukončiť $1
+
+App/Tray/Search: Hľadať
+App/Tray/NewNote: Nová poznámka
+App/Tray/Settings: Nastavenia
+App/Tray/Help: Pomocník
+
+App/Page/AddWord: Pridať do slovníka
+App/Page/OpenLink: Otvoriť odkaz v prehliadači
+App/Page/CopyLink: Kopírovať odkaz
+App/Page/CopyImage: Kopírovať obrázok
+App/Page/SaveImage: Uložiť obrázok ako…
+App/Page/Link: Odkaz na tiddler v inej wiki…
+App/Page/CopyLinkTo: Kopírovať odkaz na „$1“
+App/Page/Links: Odkazy z iných wiki
+
+App/Bar/Find: Nájsť na stránke
+App/Bar/Previous: Predchádzajúce (Shift+Enter)
+App/Bar/Next: Ďalšie (Enter)
+App/Bar/Close: Zatvoriť (Esc)
+App/Bar/Count: $1 z $2
+App/Bar/NotFound: nenájdené
+App/Bar/Smaller: Zmenšiť
+App/Bar/Larger: Zväčšiť
+App/Bar/Reset: Resetovať
+App/Bar/Link: Odkaz na tiddler v inej wiki
+App/Bar/Tiddlers: Tiddlery
+App/Bar/WikiItself: Samotná wiki, $1
+App/Bar/NoTiddler: Žiadny tiddler vo vašich ostatných wiki toto neobsahuje.
+App/Bar/NoCursor: Kurzor nie je v žiadnom texte, preto sa odkaz skopíruje. Prilepte ho tam, kde ho potrebujete.
+App/Bar/Copied: Odkaz bol skopírovaný.
+
+App/Choose/NewWiki: Nová wiki
+App/Choose/NewFolderWiki: Nový priečinok wiki
+App/Choose/CreateFolder: Vytvoriť priečinok
+App/Choose/MyWiki: Moja wiki
+
+App/Wiki/NotOpened: Túto wiki sa nepodarilo otvoriť
+App/Wiki/NotAWiki: Vyberte súbor .html, ktorý je TiddlyWiki, alebo priečinok, ktorý obsahuje súbor tiddlywiki.info.
+App/Wiki/Missing: Wiki bola presunutá, premenovaná či vymazaná, alebo nie je pripojený jej disk.
+App/Wiki/OpenFailed: Wiki sa nepodarilo otvoriť.
+App/Wiki/NotCreated: Wiki sa nepodarilo vytvoriť
+App/Wiki/SaveFirst: Wiki „$1“ má neuložené zmeny. Najprv ju uložte.
+App/Wiki/DidNotStart: Wiki „$1“ sa nespustila.
+App/Wiki/NoTiddlers: Toto nie je TiddlyWiki, do ktorej sa dajú pridávať tiddlery.
+App/Wiki/IsOpen: Táto wiki je otvorená. Zvoľte iný názov.
+App/Wiki/NewReady: Nová wiki je pripravená.
+App/Wiki/NotInList: Wiki „$1“ nie je v zozname wiki.
+App/Wiki/NotInListHint: Keď ju raz otvoríte, odkazy na ňu budú fungovať.
+App/Wiki/FindIt: Nájsť ju…
+App/Wiki/Permission: Môže wiki „$1“ používať: $2?
+App/Wiki/ShowFiles: Môže wiki „$1“ zobrazovať súbory z tohto priečinka?
+App/Wiki/OpenLink: Otvoriť tento odkaz v inom programe?
+App/Wiki/NotReachable: Wiki „$1“ nie je dostupná pre iné počítače
+App/Wiki/NoFile: Toto okno nemá súbor wiki
+App/Wiki/NotSaved: Vaše zmeny neboli uložené.
+App/Wiki/StillNotSaved: Wiki nebola uložená.
+
+App/NoPage: Táto verzia nemá stránku $1
+App/NoPageHint: Prepínače Chromia fungujú aj tak: pridajte ich do príkazového riadka, keď TiddlyDesktop spúšťate, napríklad --force-device-scale-factor=1.5
+
+App/Changed/Outside: Wiki „$1“ sa zmenila mimo tohto okna.
+App/Changed/OutsideHint: Zmeny uvidíte, keď ju načítate znova. Ak budete pokračovať bez nich, zlúčia sa s vašimi pri ukladaní.
+App/Changed/Also: Wiki „$1“ sa zmenila aj mimo tohto okna.
+App/Changed/BroughtIn: Vaše zmeny sú uložené a v súbore sú aj tieto tiddlery z druhej strany:
+App/Changed/WhenLoaded: Uvidíte ich, keď sa wiki načíta znova.
+App/Changed/LoadAgain: Načítať znova
+App/Changed/GoOn: Pokračovať
+App/Changed/More/one: … a $1 ďalší
+App/Changed/More/few: … a $1 ďalšie
+App/Changed/More/other: … a $1 ďalších
+
+App/Unsaved/Closed: Wiki „$1“ sa zatvorila skôr, ako sa všetko uložilo.
+App/Unsaved/Kept: Tieto zmeny zostali zachované:
+App/Unsaved/KeptFrom: Tieto zmeny zo dňa $1 zostali zachované:
+App/Unsaved/Locked: Zachované zmeny sú zašifrované iným heslom, takže týmto sa obnoviť nedajú.
+App/Unsaved/Bring: Obnoviť ich
+App/Unsaved/NotNow: Teraz nie
+App/Unsaved/Throw: Zahodiť ich
+
+App/Crashed/Twice: Wiki „$1“ už dvakrát prestala fungovať.
+App/Crashed/Hint: Čo nebolo uložené, zostalo zachované.
+App/Crashed/Again: Skúsiť znova
+App/Crashed/Close: Zatvoriť
+
+App/Copy/Exists: $1 už existuje. Zvoľte iný názov.
+App/Copy/ExistsOrOpen: $1 už existuje. Zvoľte iný názov alebo otvorte túto existujúcu wiki.
+App/Copy/Open: Wiki $1 je otvorená. Najprv ju zatvorte alebo zvoľte iný názov.
+App/Copy/Nothing: Nie je tu čo kopírovať: $1
+App/Copy/NoWiki: Nie je tu žiadna TiddlyWiki: $1
+App/Copy/Answered: Odpoveď z $1: $2
+App/Copy/NotReached: Nepodarilo sa spojiť s $1.
+App/Copy/Offline: Nepodarilo sa spojiť s tiddlywiki.com, preto nová wiki používa TiddlyWiki, ktorá je súčasťou TiddlyDesktop, vo verzii $1.
+App/Copy/NoWikiAt: Nie je tu žiadna wiki: $1
+App/Copy/NoCredentials: Súbor s prihlasovacími údajmi neexistuje: $1
+
+App/Save/Empty: Prázdna wiki sa neuloží
+App/Save/NotThere: Táto wiki nesmie zapisovať do $1
+App/Save/OneAtATime: V priečinku wiki sa tiddlery obnovujú po jednom.
+App/Save/SameMoment: Wiki sa ukladala v rovnakej chvíli. Skúste to znova.
+App/Save/Unreadable: Táto verzia sa už nedá prečítať.
+
+App/Make/OnlyTiddlyWiki5: Aktualizovať sa dá iba súbor s TiddlyWiki 5.
+App/Make/Encrypted: Táto wiki je zašifrovaná, takže ju dokáže prečítať iba ona sama.
+App/Make/NoTiddlers: V súbore $1 sa nenašli žiadne tiddlery
+App/Make/OtherFile: Táto wiki má TiddlyWiki v samostatnom súbore vedľa seba. Aktualizovať sa dá iba spolu s týmto súborom.
+App/Make/Lost: Nič sa nezmenilo, pretože by sa pritom niečo stratilo: $1
+App/Make/Already: Táto wiki už má TiddlyWiki $1.
+App/Make/Pictures/one: $1 obrázok alebo iný súbor je teraz v priečinku „files“ novej wiki.
+App/Make/Pictures/few: $1 obrázky a iné súbory sú teraz v priečinku „files“ novej wiki.
+App/Make/Pictures/other: $1 obrázkov a iných súborov je teraz v priečinku „files“ novej wiki.
+App/Make/NoPictures/one: $1 tiddler zobrazuje súbor, ktorý sa nepodarilo skopírovať.
+App/Make/NoPictures/few: $1 tiddlery zobrazujú súbory, ktoré sa nepodarilo skopírovať.
+App/Make/NoPictures/other: $1 tiddlerov zobrazuje súbory, ktoré sa nepodarilo skopírovať.
+App/Make/Files/one: Priečinok „files“, v ktorom je $1 súbor, je teraz vedľa novej wiki, ktorá odtiaľ zobrazuje svoje obrázky.
+App/Make/Files/few: Priečinok „files“, v ktorom sú $1 súbory, je teraz vedľa novej wiki, ktorá odtiaľ zobrazuje svoje obrázky.
+App/Make/Files/other: Priečinok „files“, v ktorom je $1 súborov, je teraz vedľa novej wiki, ktorá odtiaľ zobrazuje svoje obrázky.
+App/Make/NoFiles/one: $1 súbor sa neskopíroval, pretože v priečinku $2 už je iný s rovnakým názvom.
+App/Make/NoFiles/few: $1 súbory sa neskopírovali, pretože v priečinku $2 už sú iné s rovnakými názvami.
+App/Make/NoFiles/other: $1 súborov sa neskopírovalo, pretože v priečinku $2 už sú iné s rovnakými názvami.
+App/Make/NoFolder: V priečinku $1 nie je žiadna wiki
+App/Make/Stopped: TiddlyWiki sa pri spúšťaní zastavila
+
+App/Phone/AccessTitle: Prístup k vašim súborom
+App/Phone/AccessText: Vaše wiki sú obyčajné súbory v tomto zariadení, nech ich máte kdekoľvek. Aby ich tam TiddlyDesktop mohol otvárať a ukladať, potrebuje prístup ku všetkým súborom.
+App/Phone/AccessYes: Prejsť do nastavení
+App/Phone/NoAccess: TiddlyDesktop nemá prístup k vašim súborom.
+App/Phone/NoPath: Tento súbor nie je uložený priamo v zariadení, preto sa odtiaľto nedá otvoriť. Najprv ho do zariadenia skopírujte.
+App/Phone/Missing: Wiki bola presunutá, premenovaná či vymazaná, alebo v zariadení nie je jej pamäťová karta.
+App/Phone/Closed: Táto wiki už nie je otvorená.
+App/Phone/FolderName: Názov nového priečinka
+App/Phone/Unsaved: Wiki „$1“ má neuložené zmeny.
+App/Phone/UnsavedHint: Ak ju teraz zatvoríte, prídete o ne.
+App/Phone/KeepOpen: Nechať otvorenú
+App/Phone/CloseAnyway: Zatvoriť bez uloženia
+App/Phone/NotReachable: Wiki „$1“ nie je dostupná pre iné zariadenia
+App/Phone/OpenLink: Otvoriť tento odkaz v inej aplikácii?
+App/Phone/NoApp: Žiadna aplikácia v tomto zariadení to nevie otvoriť.
+App/Phone/SavedTo: Uložené do priečinka Stiahnuté: $1
+App/Phone/NotSaved: „$1“ sa nepodarilo uložiť.
+App/Phone/NotInListHint: Pridajte ju do zoznamu a odkazy na ňu budú fungovať.
+App/Phone/LeftBehind: Neuložilo sa všetko
+App/Phone/Search: Hľadať
+App/Phone/NewNote: Nová poznámka
+App/Phone/NoteTitle: Názov, ak ho potrebuje
+App/Phone/NoteText: Niečo si poznačte
+App/Phone/NoteKeep: Uložiť
+App/Phone/NoteKept: V zozname wiki medzi poznámkami na zaradenie
+App/Phone/NoteLarge: Tento obrázok je na poznámku príliš veľký.
+App/Phone/NoteFailed: Poznámku sa nepodarilo zapísať.
+App/Phone/Find: Nájsť v tejto wiki
+App/Phone/Previous: Predchádzajúce
+App/Phone/Next: Ďalšie
+App/Phone/Close: Zatvoriť
+App/Phone/Size: Veľkosť textu. Klepnutím obnovíte pôvodnú veľkosť.
+App/Phone/Smaller: Menší text
+App/Phone/Larger: Väčší text
+App/Phone/Links: Odkazy
+App/Phone/CopyLinkTo: Kam má skopírovaný odkaz viesť?
+App/Phone/WholeWiki: „$1“ ako celok
+App/Phone/SearchTiddlers: Hľadať vo všetkých tiddleroch tejto wiki
+App/Phone/NoTiddler: Žiadny názov toto neobsahuje.
+App/Phone/LinkToWiki: Odkaz na inú wiki
+App/Phone/SearchWikis: Hľadať vo vašich ostatných wiki
+App/Phone/LinkCopied: Odkaz skopírovaný
+App/Phone/PullHint: Keď wiki úplne hore potiahnete nadol, môžete v nej hľadať text alebo zmeniť jej veľkosť
+App/Phone/NoHelper: Pomocný proces TiddlyDesktop sa v tomto zariadení nespustí.

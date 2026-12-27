@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+Varnostna kopija datoteke s TiddlyWikijem 5 se ustvari samodejno vsakič, ko se ob shranjevanju prepiše kakšna datoteka. Prejšnja vsebina datoteke se kopira v varnostno datoteko z imenom, kot je `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Pot varnostne datoteke je lahko absolutna ali relativna glede na mapo, v kateri je datoteka ~TiddlyWiki. Vsebuje lahko te posebne izraze:
+
+* `$filename$` pomeni ime datoteke ~TiddlyWiki
+* `$filepath$` pomeni celotno pot datoteke ~TiddlyWiki

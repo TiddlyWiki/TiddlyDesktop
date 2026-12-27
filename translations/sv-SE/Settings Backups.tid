@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+En säkerhetskopia av filer med TiddlyWiki 5 görs automatiskt varje gång en fil skrivs över när du sparar. Filens tidigare innehåll kopieras till en säkerhetskopia med ett filnamn som `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Säkerhetskopians sökväg kan vara en fullständig sökväg eller en relativ sökväg som utgår från mappen där ~TiddlyWiki-filen ligger. Den kan innehålla dessa platshållare:
+
+* `$filename$` står för ~TiddlyWiki-filens filnamn
+* `$filepath$` står för hela sökvägen till ~TiddlyWiki-filen

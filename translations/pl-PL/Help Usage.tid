@@ -1,0 +1,76 @@
+title: $:/language/TiddlyDesktop/Help/Usage/Text
+
+! Pierwsze kroki
+
+~TiddlyDesktop to przeglądarka, która pozwala pracować bezpośrednio z plikami i folderami ~TiddlyWiki na twoim komputerze.
+
+Wiki otwierają się w oknie ~TiddlyDesktop. Potrafi ono wszystko to, co nowoczesna przeglądarka, a do tego zapisuje zmiany bezpośrednio w pliku.
+
+! Okno z listą wiki
+
+Po uruchomieniu ~TiddlyDesktop pokazuje listę wiki. Są na niej wszystkie wiki, które ~TiddlyDesktop zna, więc możesz je otworzyć jednym kliknięciem.
+
+Na początku lista jest pusta. Wiki możesz dodać na kilka sposobów:
+
+* Przeciągnij pliki lub foldery z menedżera plików do okna
+* Kliknij ''Dodaj wiki'', potem ''Dodaj plik wiki'' lub ''Dodaj folder wiki'' i wybierz plik lub folder
+* Kliknij ''Utwórz nową wiki''
+
+Każda wiki ma te przyciski:
+
+* ''otwórz'' otwiera wiki w nowym oknie
+* ''pokaż'' pokazuje plik lub folder wiki w menedżerze plików
+* ''historia'' pokazuje wcześniejsze wersje wiki i pozwala przywrócić to, co zostało zmienione lub usunięte
+* ''usuń z listy'' usuwa plik lub folder wiki z listy. Sama wiki pozostaje na swoim miejscu
+* ''zaawansowane'' pokazuje dalsze opcje dla plików i folderów
+
+Pole wyszukiwania nad listą przeszukuje tytuły twoich wiki i tiddlery we wszystkich wiki.
+
+!! Opcje zaawansowane
+
+* ''twórz kopie zapasowe'' i ''pokaż kopie zapasowe'' dotyczą kopii, które powstają przy każdym zapisaniu pliku
+* ''linki'' pokazuje, które wiki mają linki do tej, i odwrotnie
+* ''zrób z niej folder'' i ''zrób z niej jeden plik'' tworzą z niej nową wiki w tej drugiej postaci
+
+Z folderów wiki można też korzystać przez HTTP w dowolnej przeglądarce, dopóki wiki jest otwarta w ~TiddlyDesktop:
+
+* ''Host'': adres IP, pod którym wiki ma być dostępna. Z `127.0.0.1` jest dostępna tylko dla przeglądarek na tym samym komputerze, a z `0.0.0.0` we wszystkich sieciach
+* ''Port'': port, na którym wiki ma być dostępna. Dla pierwszej zwykle wybiera się `8080`. Każda otwarta wiki musi mieć inny port
+* ''Dane logowania'': plik z nazwami i hasłami użytkowników, `users.csv` w folderze wiki
+* ''Mogą czytać'' i ''Mogą zmieniać'': kto może czytać wiki, a kto ją zmieniać. `(anon)` to wszyscy, `(authenticated)` to wszyscy, którzy mają hasło
+
+Plik `tiddlywiki.info` w folderze wiki musi zawierać obie wtyczki, ''tiddlyweb'' i ''filesystem''. Na przykład:
+
+```
+{
+    "description": "Basic client-server edition",
+    "plugins": [
+        "tiddlywiki/tiddlyweb",
+        "tiddlywiki/filesystem",
+        "tiddlywiki/highlight"
+    ],
+    "themes": [
+        "tiddlywiki/vanilla",
+        "tiddlywiki/snowwhite"
+    ]
+}
+```
+
+Aby otworzyć wiki, wpisz w przeglądarce ten adres:
+
+```
+http://<host>:<port>/
+```
+
+Na przykład:
+
+```
+http://127.0.0.1:8080/
+```
+
+! Opcje wiersza poleceń
+
+Gdy uruchamiasz ~TiddlyDesktop w terminalu albo za pomocą skrótu, możesz podać wiki, które ma otworzyć, i te opcje:
+
+* `--search`, aby szukać we wszystkich wiki
+* `--note`, aby napisać nową notatkę

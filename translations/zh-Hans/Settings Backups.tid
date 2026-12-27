@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+对于基于文件的 TiddlyWiki 5 维基，每次保存更改并覆盖文件时，都会自动进行备份。文件原来的内容会被复制到一个备份文件，文件名类似于 `\MyData\index.html_backup\index.20150107172517000.html`。
+
+备份文件的路径可以是绝对路径，也可以是相对于 ~TiddlyWiki 文件所在文件夹的相对路径。备份路径可以包含以下特殊标记：
+
+* `$filename$` 代表 ~TiddlyWiki 文件的 URL 中的文件名部分
+* `$filepath$` 代表 ~TiddlyWiki 文件的 URL 中的完整文件路径

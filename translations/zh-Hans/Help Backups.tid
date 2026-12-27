@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+使用 ~TiddlyWiki 文件时，每次保存更改并覆盖文件时，都会自动进行备份。文件原来的内容会被复制到一个备份文件，文件名类似于 `\MyData\index.html_backup\index.20150107172517000.html`。
+
+备份文件的名称由 ~TiddlyWiki 文件的名称加上日期组成，例如：
+
+```
+index.20150109082810000.html
+```
+
+备份路径可以在<<settings>>中更改。
+
+您可以将备份存放在每个文件旁边的子文件夹中：
+
+```
+./$filename$_backup/
+```
+
+也可以将所有备份集中存放在一个位置：
+
+```
+/Users/me/TiddlyBackups/
+```
+
+如果在备份路径中加入 `$filepath$`，就会按照被备份文件所在的各级文件夹自动创建子文件夹。这样得到的路径类似于 `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`。
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

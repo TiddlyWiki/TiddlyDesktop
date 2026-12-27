@@ -1,0 +1,58 @@
+title: $:/language/TiddlyDesktop/Help/Internals/Text
+
+! Architektura
+
+~TiddlyDesktop je sám také ~TiddlyWiki: spojuje verzi pro Node.js s verzí pro prohlížeč. Na rozdíl od souborů HTML s ~TiddlyWiki v běžném prohlížeči ukládá zákulisní wiki své tiddlery přes Node.js jako samostatné soubory a zároveň zobrazuje své rozhraní přímo v okně "zákulisí".
+
+!! Program ~TiddlyDesktop
+
+Program je postavený na Electronu a začíná souborem `src/main.js`. Nejdřív ukáže okno se seznamem wiki s obrázkem z minulého spuštění a načte zákulisní wiki, která pak do tohoto okna vykreslí skutečný seznam wiki.
+
+Přes globální objekt `$tw.desktop` nabízí program zákulisní wiki jednoduché služby. Jde hlavně o správu "oken wiki". Každé z nich může být jedním z těchto:
+
+* "Okno zákulisního tiddleru", které zobrazuje vybraný tiddler ze zákulisní wiki
+* "Okno souboru wiki", které zobrazuje izolovaný soubor HTML s ~TiddlyWiki a umožňuje ho upravovat
+* "Okno složky wiki", které zobrazuje izolovanou složku wiki s ~TiddlyWiki
+
+K tomu existuje ještě okno zákulisí, které zobrazuje samotnou zákulisní wiki.
+
+!!! Adresy v ~TiddlyDesktop
+
+Pro různé druhy oken má ~TiddlyDesktop vlastní adresy:
+
+* `backstage://<title>` pro okno zákulisního tiddleru
+* `wikifile://<path>` pro okno souboru wiki
+* `wikifolder://<path>` pro okno složky wiki
+
+!! Zákulisní wiki
+
+Zákulisní wiki obsahuje rozhraní a konfiguraci ~TiddlyDesktop. Na začátku je prázdná, až na zákulisní pluginy (viz níže).
+
+Ke konfiguraci v zákulisní wiki patří:
+
+* `$:/TiddlyDesktop/Config/title/<url>` s čitelným názvem wiki
+* `$:/TiddlyDesktop/Config/favicon/<url>` s ikonou wiki
+* `$:/TiddlyDesktop/Config/host/<url>` s IP adresou, na které je složka wiki dostupná přes HTTP
+* `$:/TiddlyDesktop/Config/port/<url>` s portem, na kterém je složka wiki dostupná přes HTTP
+
+!! Zákulisní pluginy
+
+Zákulisní wiki obsahuje plugin `tiddlywiki/tiddlydesktop`, který do ní přidává to, co je uvedeno níže. Do wiki, které v ~TiddlyDesktop otevíráte, se tento plugin nepřidává.
+
+* Několik zpráv, které zpracovává kořenový widget:
+** `tiddlydesktop-open-backstage-wiki` otevře okno zákulisní wiki
+** `tiddlydesktop-add-wiki-url` přidá soubor nebo složku wiki podle adresy
+** `tiddlydesktop-add-wiki-path` přidá soubor nebo složku wiki podle cesty
+** `tiddlydesktop-remove-wiki-url` odebere ze seznamu wiki s touto adresou
+** `tiddlydesktop-reveal-backups-wiki-url` zobrazí složku se zálohami wiki
+** `tiddlydesktop-open-config-folder` zobrazí složku s konfigurací ~TiddlyDesktop
+** `tiddlydesktop-reveal-url-in-shell` zobrazí, kde je soubor nebo složka wiki
+* Widget `<$droplink>`, kopii základního widgetu `<$dropzone>`, která navíc zná cestu k přetaženým souborům
+
+Plugin `tiddlywiki/quicksilver` přidává vzhled úvodní stránky a to, co je na ní nové, například hledání, historii a poznámky k zařazení.
+
+!! Jak je uložený seznam wiki
+
+Každá položka v seznamu wiki je tiddler se štítkem `wikilist`. Složky wiki mají navíc štítek `wikifolder`, soubory HTML s ~TiddlyWiki štítek `wikifile`.
+
+Názvem tiddleru je adresa souboru nebo složky wiki, která začíná `wikifile://` nebo `wikifolder://`.

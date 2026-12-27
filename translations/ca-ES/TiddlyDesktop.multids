@@ -1,0 +1,422 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: D’acord
+Common/Cancel: Anul·la
+
+Toolbar/AddWiki: Afegeix un wiki
+Toolbar/AddWikiFile: Afegeix un fitxer wiki
+Toolbar/AddWikiFileHint: Un fitxer HTML que és un TiddlyWiki
+Toolbar/AddWikiFolder: Afegeix una carpeta wiki
+Toolbar/AddWikiFolderHint: Una carpeta que conté un fitxer tiddlywiki.info
+Toolbar/CreateWiki: Crea un wiki nou
+Toolbar/CreateWikiFile: Crea un fitxer wiki nou
+Toolbar/CreateWikiFileHint: Un fitxer HTML, amb TiddlyWiki $1
+Toolbar/CreateWikiFolder: Crea una carpeta wiki nova
+Toolbar/CreateWikiFolderHint: Una carpeta on cada tiddler és un fitxer a part
+Toolbar/MyWiki: El meu wiki
+Toolbar/CreateFromTemplate: Crea a partir d’una plantilla
+Toolbar/NoTemplates: No hi ha cap plantilla definida – vegeu Paràmetres
+Toolbar/Source: (de $1)
+Toolbar/CloneExisting: Clona un wiki existent
+Toolbar/NoWikisToClone: No hi ha cap wiki per clonar
+Toolbar/Settings: Paràmetres
+Toolbar/Help: Ajuda
+Toolbar/Backstage: Backstage
+
+List/SearchPlaceholder: cerca
+List/ClearSearch: Neteja la cerca
+List/DeleteUnusedTags: suprimeix les etiquetes no utilitzades
+List/Empty: Per començar, afegiu un fitxer o una carpeta de TiddlyWiki. Feu clic a un dels botons de dalt, o arrossegueu el fitxer o la carpeta fins aquí des del gestor de fitxers.
+List/NoneFound: Cap wiki no té aquest text al títol.
+List/Drop: Deixeu anar aquí els vostres fitxers de TiddlyWiki per afegir-los
+
+Row/Untitled: Sense títol
+Row/Open: obre
+Row/Reveal: ubicació
+Row/History: historial
+Row/HistoryHint: Versions anteriors d’aquest wiki
+Row/Remove: treu
+Row/Advanced: avançat
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: actualitza
+Row/UpdateHint: Actualitza aquest wiki al TiddlyWiki de TiddlyDesktop
+
+Advanced/EnableBackups: activa les còpies de seguretat
+Advanced/RevealBackups: mostra les còpies de seguretat
+Advanced/Links: enllaços
+Advanced/LinksHint: Enllaços entre aquest wiki i els altres
+Advanced/ToFolder: fes-ne una carpeta…
+Advanced/ToFolderHint: Crea a partir d’aquest fitxer una carpeta wiki on cada tiddler és un fitxer a part. Aquest wiki es queda com està.
+Advanced/ToFile: fes-ne un sol fitxer…
+Advanced/ToFileHint: Crea un sol fitxer a partir d’aquesta carpeta. Aquest wiki es queda com està.
+Advanced/Converting: S’està creant un altre wiki a partir d’aquest…
+Advanced/Title: Títol:
+Advanced/Host: Amfitrió:
+Advanced/Port: Port:
+Advanced/Credentials: Credencials:
+Advanced/Readers: Accés de lectura:
+Advanced/Writers: Accés d’escriptura:
+
+Update/Question: Voleu actualitzar TiddlyWiki de la versió $1 a la versió $2?
+Update/Hint: També s’actualitzen els connectors que venen amb TiddlyWiki. El wiki tal com és ara es queda a l’historial, de manera que podeu tornar enrere en qualsevol moment.
+Update/Prerelease: Una versió preliminar és una versió de TiddlyWiki en què encara es treballa.
+Update/Yes: Actualitza
+Update/Working: S’està actualitzant…
+Update/Done: Ara aquest wiki té TiddlyWiki $1.
+Update/Plugins: Connectors actualitzats: $1.
+Update/Own: Algunes parts de TiddlyWiki estan adaptades en aquest wiki i es queden com estan: $1.
+Update/Advice: Si alguna cosa no funciona com abans, trieu a l’historial la versió anterior a aquesta.
+Update/History: Historial
+Update/Failed: El wiki no s’ha actualitzat.
+
+Found/Title: Als vostres wikis
+Found/None: Cap tiddler no conté aquest text.
+Found/Count/one: $1 tiddler
+Found/Count/other: $1 tiddlers
+Found/Best/other: $1 tiddlers, els $2 millors
+
+Inbox/Title: Safata d’entrada
+Inbox/Put: Mou a…
+Inbox/Waiting: Desapareixerà quan es desi el wiki $1
+Inbox/Delete: Suprimeix aquesta nota
+Inbox/NoWiki: Primer afegiu un wiki.
+Inbox/Unnamed: Nota $1
+
+Note/Window: Nota nova
+Note/Title: Títol, si cal
+Note/Text: Escriviu alguna cosa
+Note/Hint: Esperarà a la safata d’entrada de la llista de wikis fins que li trobeu un lloc.
+Note/Keep: Conserva
+
+History/Window: Historial de «$1»
+History/Find: Cerca un tiddler
+History/None: Encara no hi ha versions anteriors. A partir d’ara, se’n conserva una cada vegada que es desa el wiki.
+History/Today: Avui, $1
+History/Yesterday: Ahir, $1
+History/Time: 0hh:0mm
+History/Date: DD MMM, 0hh:0mm
+History/DateAndYear: DD MMM de YYYY, 0hh:0mm
+History/Now: actual
+History/First: La primera versió
+History/OnlySettings: Només paràmetres
+History/WithDeleted: $1 (suprimit)
+History/More/other: i $1 més
+History/Choose: Trieu una versió per veure què s’hi va canviar.
+History/Back: Torna a aquesta versió
+History/BackHint: El wiki tal com és ara es conserva com una versió a part
+History/Save: Desa com a fitxer…
+History/Changed: Modificats
+History/New: Nous
+History/Deleted: Suprimits
+History/System: Paràmetres i tiddlers del sistema
+History/Restore: Restaura aquesta versió
+History/StateNow: actual
+History/StateDeleted: suprimit
+
+Links/Window: Enllaços de «$1»
+Links/In: Enllaços des d’altres wikis
+Links/NoneToTiddler: Cap altre wiki de la llista no té enllaços a aquest tiddler.
+Links/NoneToWiki: Cap altre wiki de la llista no té enllaços a aquest.
+Links/Out: Enllaços a altres wikis
+Links/NoneOut: Aquest wiki no té enllaços a altres wikis de la llista.
+Links/LeadsTo: porta a «$1»
+Links/LeadsToWiki: porta al wiki mateix
+Links/From: des de «$1»
+Links/HintComputer: Per fer un enllaç, feu clic amb el botó dret al text que esteu escrivint i trieu «Enllaç a un tiddler d’un altre wiki». O bé feu clic amb el botó dret en un tiddler, trieu «Copia l’enllaç» i enganxeu-lo en un tiddler d’un altre wiki. Un enllaç es guia pel nom del wiki, i per això continua funcionant quan tots dos s’han mogut de lloc o són en un altre ordinador o en un telèfon.
+Links/HintPhone: Per fer un enllaç, mantingueu el dit sobre el text que esteu escrivint i toqueu «Enllaç a un altre wiki». O bé estireu un wiki cap avall des de la part superior, toqueu «Copia l’enllaç» i enganxeu-lo en un tiddler d’un altre wiki. Un enllaç es guia pel nom del wiki, i per això continua funcionant quan tots dos s’han mogut de lloc o són en un altre ordinador o en un telèfon.
+Links/Copy: Copia l’enllaç
+Links/CopyHint: Copia un enllaç a aquest tiddler, per a un altre wiki
+
+Merge/Window: Dues versions de «$1»
+Merge/Whole: El fitxer d’aquest wiki s’ha modificat en un altre lloc des que l’heu obert. Les dues versions no es poden comparar, perquè els tiddlers estan encriptats o el fitxer té una altra forma.
+Merge/KeepBoth: Conserva les dues
+Merge/KeepMine: Conserva només la meva
+Merge/WholeHint: «Conserva les dues» posa la vostra versió en un fitxer nou al costat del wiki, i la finestra mostra l’altra. «Conserva només la meva» sobreescriu l’altra, que es queda a les còpies de seguretat.
+Merge/Tiddlers: El fitxer d’aquest wiki s’ha modificat en un altre lloc des que l’heu obert. Gairebé tot ja s’ha combinat, però aquests tiddlers s’han modificat a totes dues bandes. Quina versió voleu conservar?
+Merge/Mine: La vostra, de la finestra oberta
+Merge/Theirs: L’altra, del fitxer
+Merge/Deleted: Suprimit
+Merge/Save: Desa el wiki
+Merge/Kept: Totes dues versions es queden a l’historial del wiki.
+Merge/Beside: La vostra versió és ara en un fitxer a part: $1
+Merge/Saved: S’ha desat.
+
+Settings/Window: Paràmetres de TiddlyDesktop
+Settings/Version: Versió $1
+Settings/Missing: Falta el tiddler.
+Settings/ResetToDefault: Restableix el valor per omissió
+
+Settings/Backups: Còpies de seguretat
+Settings/Backups/Classic: (Les còpies de seguretat dels wikis de ~TiddlyWiki Classic es configuren al wiki mateix, vegeu «txtBackupFolder» a ~AdvancedOptions.)
+
+Settings/Flags: Opcions de Chromium
+Settings/Flags/Text: Aquestes opcions serveixen per controlar Chromium, el navegador que hi ha dins de ~TiddlyDesktop.
+Settings/Flags/Reference: Llista d’opcions de Chromium
+Settings/Flags/Open: Obre les opcions de Chromium
+
+Settings/Keys: Cerca i notes
+Settings/Keys/Text: Aquestes dreceres funcionen a tots els programes mentre ~TiddlyDesktop està en marxa. La cerca recorre els tiddlers de tots els wikis de la llista, oberts o no. Una nota nova va a la safata d’entrada de la llista de wikis.
+Settings/Keys/Search: Cerca
+Settings/Keys/Note: Nota nova
+Settings/Keys/Taken: Un altre programa ja té aquesta drecera, o aquest escriptori no en dona als programes.
+Settings/Keys/Unknown: Això no és una drecera.
+Settings/Keys/Background: Mantén TiddlyDesktop en marxa a l’àrea de notificació quan se’n tanqui l’última finestra
+Settings/Keys/Linux: Alguns escriptoris de Linux, com ara Hyprland i Sway, gestionen totes les dreceres als seus propis paràmetres. Assigneu-les allà a `tiddlydesktop-quicksilver --search` i a `tiddlydesktop-quicksilver --note`.
+Settings/Keys/PhoneSearch: El camp de cerca de la llista de wikis recorre els tiddlers de tots els wikis de la llista, oberts o no.
+Settings/Keys/PhoneNote: Les notes noves van a la safata d’entrada de la llista de wikis. Compartiu text o una imatge amb ~TiddlyDesktop des de qualsevol aplicació, poseu el widget «Nota nova» a la pantalla d’inici, o mantingueu premuda un moment la icona de ~TiddlyDesktop.
+
+Settings/Look: Aparença
+Settings/Look/OldBrowser: El motor web d’aquest dispositiu és massa antic per a la nova aparença, i per això veieu la de les versions anteriors. Ho podeu canviar actualitzant «Android System WebView» o Chrome des de Play Store.
+Settings/Look/Text: La pàgina d’inici té l’idioma, la paleta i el tema del wiki Backstage. També els podeu triar aquí.
+Settings/Look/Language: Idioma
+Settings/Look/Palette: Paleta
+Settings/Look/Theme: Tema
+Settings/Look/More: Hi ha més temes a la biblioteca de connectors del wiki Backstage.
+Settings/Look/New: La nova aparença
+Settings/Look/Original: L’aparença de les versions anteriors
+
+Settings/Memory: Velocitat i memòria
+Settings/Memory/Pictures: Mostra una imatge del wiki mentre s’inicia
+Settings/Memory/PicturesHint: La imatge es fa quan el wiki ja s’ha iniciat i es queda en aquest dispositiu. D’un wiki encriptat no n’hi ha mai cap.
+Settings/Memory/Sleep: Adorm els wikis que no s’han utilitzat durant <<minutes>> min
+Settings/Memory/SleepHint: Un wiki adormit allibera la seva memòria i mostra una imatge de si mateix. Es desperta quan hi feu clic, amb els mateixos tiddlers oberts. Un wiki amb canvis sense desar o amb un editor obert es queda despert. Amb 0, tots es queden desperts.
+
+Settings/Templates: Plantilles
+Settings/Templates/Empty: Fitxer de TiddlyWiki buit
+Settings/Templates/EmptyPrerelease: Fitxer de TiddlyWiki buit (versió preliminar)
+Settings/Templates/Delete: Suprimeix
+Settings/Templates/DeleteHint: Suprimeix aquesta plantilla
+Settings/Templates/BuiltIn: (integrada)
+Settings/Templates/New: Afegeix una plantilla nova
+Settings/Templates/Caption: Nom:
+Settings/Templates/Source: Origen:
+Settings/Templates/Invalid: L’origen no és vàlid
+Settings/Templates/Add: Afegeix la plantilla
+Settings/Templates/Patterns: L’origen ha de tenir una d’aquestes formes:
+Settings/Templates/Examples: Exemples:
+
+Settings/UserConfig: Carpeta de configuració
+Settings/UserConfig/Text: En aquesta carpeta, ~TiddlyDesktop hi desa la seva configuració. La subcarpeta `user-config-tiddlywiki` conté el wiki Backstage. Si teniu problemes amb ~TiddlyDesktop, podeu suprimir tota la carpeta de configuració. Aleshores ~TiddlyDesktop torna a començar amb els paràmetres per omissió.
+Settings/UserConfig/Open: Obre la carpeta de configuració
+
+Settings/WikiListTitle: Títol de la finestra de la llista de wikis
+
+Help/Window: Ajuda de TiddlyDesktop
+Help/Select: Trieu un tema a l’índex. Feu clic a la fletxa per desplegar un tema.
+Help/Introduction: Introducció
+Help/Introduction/Version: Això és TiddlyDesktop, versió $1
+Help/Usage: Ús
+Help/Backups: Còpies de seguretat
+Help/Internals: Funcionament intern
+Help/Development: Desenvolupament
+
+Backstage/Title: Backstage de ~TiddlyDesktop
+Backstage/Subtitle: entre bastidors a ~TiddlyDesktop
+Backstage/ThisFolder: aquesta carpeta
+
+App/OK: D’acord
+App/Cancel: Anul·la
+App/Allow: Permet
+App/DontAllow: No ho permetis
+App/Open: Obre
+App/Later: Més tard
+
+App/Menu/File: Fitxer
+App/Menu/WikiList: Llista de wikis
+App/Menu/NewWiki: Wiki nou…
+App/Menu/NewFolderWiki: Carpeta wiki nova…
+App/Menu/OpenFile: Obre un fitxer…
+App/Menu/OpenFolder: Obre una carpeta…
+App/Menu/CloseWindow: Tanca la finestra
+App/Menu/Quit: Surt
+App/Menu/Edit: Edita
+App/Menu/Undo: Desfés
+App/Menu/Redo: Refés
+App/Menu/Cut: Retalla
+App/Menu/Copy: Copia
+App/Menu/Paste: Enganxa
+App/Menu/PasteAndMatchStyle: Enganxa i adapta l’estil
+App/Menu/Delete: Suprimeix
+App/Menu/SelectAll: Selecciona-ho tot
+App/Menu/Link: Enllaç a un tiddler d’un altre wiki…
+App/Menu/Find: Cerca…
+App/Menu/FindNext: Cerca el següent
+App/Menu/FindPrevious: Cerca l’anterior
+App/Menu/View: Visualitza
+App/Menu/Reload: Torna a carregar
+App/Menu/ActualSize: Mida real
+App/Menu/ZoomIn: Amplia
+App/Menu/ZoomOut: Redueix
+App/Menu/FullScreen: Activa o desactiva la pantalla completa
+App/Menu/DevTools: Mostra o amaga les eines de desenvolupament
+App/Menu/Window: Finestra
+App/Menu/Minimize: Minimitza
+App/Menu/Zoom: Zoom
+App/Menu/Front: Porta-ho tot al davant
+App/Menu/About: Quant a $1
+App/Menu/Services: Serveis
+App/Menu/Hide: Amaga $1
+App/Menu/HideOthers: Amaga els altres
+App/Menu/ShowAll: Mostra-ho tot
+App/Menu/QuitApp: Surt de $1
+
+App/Tray/Search: Cerca
+App/Tray/NewNote: Nota nova
+App/Tray/Settings: Paràmetres
+App/Tray/Help: Ajuda
+
+App/Page/AddWord: Afegeix al diccionari
+App/Page/OpenLink: Obre l’enllaç al navegador
+App/Page/CopyLink: Copia l’enllaç
+App/Page/CopyImage: Copia la imatge
+App/Page/SaveImage: Anomena i desa la imatge…
+App/Page/Link: Enllaç a un tiddler d’un altre wiki…
+App/Page/CopyLinkTo: Copia l’enllaç a «$1»
+App/Page/Links: Enllaços des d’altres wikis
+
+App/Bar/Find: Cerca a la pàgina
+App/Bar/Previous: Anterior (Maj+Retorn)
+App/Bar/Next: Següent (Retorn)
+App/Bar/Close: Tanca (Esc)
+App/Bar/Count: $1 de $2
+App/Bar/NotFound: no s’ha trobat
+App/Bar/Smaller: Més petit
+App/Bar/Larger: Més gran
+App/Bar/Reset: Restableix
+App/Bar/Link: Enllaç a un tiddler d’un altre wiki
+App/Bar/Tiddlers: Tiddlers
+App/Bar/WikiItself: El wiki mateix, $1
+App/Bar/NoTiddler: Cap tiddler dels vostres altres wikis no conté aquest text.
+App/Bar/NoCursor: El cursor no és en cap text, i per això es copiarà l’enllaç. Enganxeu-lo on vulgueu.
+App/Bar/Copied: S’ha copiat l’enllaç.
+
+App/Choose/NewWiki: Wiki nou
+App/Choose/NewFolderWiki: Carpeta wiki nova
+App/Choose/CreateFolder: Crea la carpeta
+App/Choose/MyWiki: El meu wiki
+
+App/Wiki/NotOpened: No s’ha pogut obrir aquest wiki
+App/Wiki/NotAWiki: Trieu un fitxer .html de TiddlyWiki, o una carpeta que contingui un fitxer tiddlywiki.info.
+App/Wiki/Missing: S’ha mogut, se n’ha canviat el nom o s’ha suprimit, o la seva unitat no està connectada.
+App/Wiki/OpenFailed: No s’ha pogut obrir el wiki.
+App/Wiki/NotCreated: No s’ha pogut crear el wiki
+App/Wiki/SaveFirst: «$1» té canvis sense desar. Deseu-lo primer.
+App/Wiki/DidNotStart: «$1» no s’ha iniciat.
+App/Wiki/NoTiddlers: Això no és un TiddlyWiki que pugui rebre tiddlers.
+App/Wiki/IsOpen: Aquest wiki està obert. Trieu un altre nom.
+App/Wiki/NewReady: El wiki nou ja està a punt.
+App/Wiki/NotInList: «$1» no és a la llista de wikis.
+App/Wiki/NotInListHint: Quan s’hagi obert una vegada, els enllaços a aquest wiki funcionaran.
+App/Wiki/FindIt: Cerca…
+App/Wiki/Permission: Voleu permetre que «$1» utilitzi: $2?
+App/Wiki/ShowFiles: Voleu permetre que «$1» mostri fitxers d’aquesta carpeta?
+App/Wiki/OpenLink: Voleu obrir aquest enllaç amb un altre programa?
+App/Wiki/NotReachable: No es pot accedir a «$1» des d’altres ordinadors
+App/Wiki/NoFile: Aquesta finestra no té cap fitxer wiki
+App/Wiki/NotSaved: Els vostres canvis no s’han desat.
+App/Wiki/StillNotSaved: El wiki no s’ha desat.
+
+App/NoPage: Aquesta versió no té cap pàgina per a $1
+App/NoPageHint: Les opcions de Chromium funcionen igualment: afegiu-les a la línia d’ordres quan inicieu TiddlyDesktop, per exemple --force-device-scale-factor=1.5
+
+App/Changed/Outside: «$1» s’ha modificat fora d’aquesta finestra.
+App/Changed/OutsideHint: Torneu-lo a carregar per veure els canvis. Si continueu sense fer-ho, es combinaran amb els vostres quan deseu.
+App/Changed/Also: «$1» també s’ha modificat fora d’aquesta finestra.
+App/Changed/BroughtIn: Els vostres canvis s’han desat, i aquests tiddlers de l’altra banda també són al fitxer:
+App/Changed/WhenLoaded: Els veureu quan es torni a carregar el wiki.
+App/Changed/LoadAgain: Torna a carregar
+App/Changed/GoOn: Continua
+App/Changed/More/other: … i $1 més
+
+App/Unsaved/Closed: «$1» s’ha tancat abans que tot estigués desat.
+App/Unsaved/Kept: S’han conservat aquests canvis:
+App/Unsaved/KeptFrom: S’han conservat aquests canvis del $1:
+App/Unsaved/Locked: Els canvis conservats estan encriptats amb una altra contrasenya, i amb aquesta no es poden recuperar.
+App/Unsaved/Bring: Recupera
+App/Unsaved/NotNow: Ara no
+App/Unsaved/Throw: Descarta
+
+App/Crashed/Twice: «$1» ha deixat de funcionar dues vegades.
+App/Crashed/Hint: El que no estava desat s’ha conservat.
+App/Crashed/Again: Torna-ho a provar
+App/Crashed/Close: Tanca
+
+App/Copy/Exists: $1 ja existeix. Trieu un altre nom.
+App/Copy/ExistsOrOpen: $1 ja existeix. Trieu un altre nom, o bé obriu-lo.
+App/Copy/Open: $1 està obert. Tanqueu-lo primer, o trieu un altre nom.
+App/Copy/Nothing: No hi ha res per copiar en aquesta ubicació: $1
+App/Copy/NoWiki: No hi ha cap TiddlyWiki en aquesta ubicació: $1
+App/Copy/Answered: $1 ha respost: $2
+App/Copy/NotReached: No s’ha pogut accedir a $1.
+App/Copy/Offline: No s’ha pogut accedir a tiddlywiki.com. Per això el wiki nou té el TiddlyWiki que ve amb TiddlyDesktop, versió $1.
+App/Copy/NoWikiAt: No hi ha cap wiki en aquesta ubicació: $1
+App/Copy/NoCredentials: El fitxer de les credencials no existeix: $1
+
+App/Save/Empty: Un wiki buit no es desa
+App/Save/NotThere: Aquest wiki no pot escriure a $1
+App/Save/OneAtATime: En una carpeta wiki, els tiddlers es restauren d’un en un.
+App/Save/SameMoment: El wiki s’ha desat en el mateix moment. Torneu-ho a provar.
+App/Save/Unreadable: Aquesta versió ja no es pot llegir.
+
+App/Make/OnlyTiddlyWiki5: Només es pot actualitzar un fitxer amb TiddlyWiki 5.
+App/Make/Encrypted: Aquest wiki està encriptat, i només el wiki mateix el pot llegir.
+App/Make/NoTiddlers: No s’ha trobat cap tiddler a $1
+App/Make/OtherFile: Aquest wiki té el seu TiddlyWiki en un fitxer a part, al costat. Només es pot actualitzar juntament amb aquell fitxer.
+App/Make/Lost: No s’ha canviat res, perquè s’hauria perdut alguna cosa: $1
+App/Make/Already: Aquest wiki ja té TiddlyWiki $1.
+App/Make/Pictures/one: $1 imatge o fitxer d’un altre tipus és ara a la carpeta «files» del wiki nou.
+App/Make/Pictures/other: $1 imatges i altres fitxers són ara a la carpeta «files» del wiki nou.
+App/Make/NoPictures/one: $1 tiddler mostra un fitxer que no s’ha pogut incloure.
+App/Make/NoPictures/other: $1 tiddlers mostren fitxers que no s’han pogut incloure.
+App/Make/Files/one: La carpeta «files» amb $1 fitxer és ara al costat del wiki nou, que n’agafa les imatges.
+App/Make/Files/other: La carpeta «files» amb $1 fitxers és ara al costat del wiki nou, que n’agafa les imatges.
+App/Make/NoFiles/one: $1 fitxer no s’ha copiat, perquè a $2 ja n’hi ha un altre amb el mateix nom.
+App/Make/NoFiles/other: $1 fitxers no s’han copiat, perquè a $2 ja n’hi ha d’altres amb el mateix nom.
+App/Make/NoFolder: No hi ha cap wiki a $1
+App/Make/Stopped: TiddlyWiki s’ha aturat mentre s’iniciava
+
+App/Phone/AccessTitle: Accés als vostres fitxers
+App/Phone/AccessText: Els vostres wikis són fitxers normals en aquest dispositiu, els tingueu on els tingueu. Per obrir-los i desar-los al seu lloc, TiddlyDesktop necessita accés a tots els fitxers.
+App/Phone/AccessYes: Ves a la configuració
+App/Phone/NoAccess: TiddlyDesktop no té accés als vostres fitxers.
+App/Phone/NoPath: Aquest fitxer no és al dispositiu mateix, i per això no es pot obrir des d’aquí. Copieu-lo primer al dispositiu.
+App/Phone/Missing: S’ha mogut, se n’ha canviat el nom o s’ha suprimit, o la seva targeta de memòria no és al dispositiu.
+App/Phone/Closed: Aquest wiki ja no està obert.
+App/Phone/FolderName: Nom de la carpeta nova
+App/Phone/Unsaved: «$1» té canvis sense desar.
+App/Phone/UnsavedHint: Si el tanqueu ara, es perdran.
+App/Phone/KeepOpen: Deixa’l obert
+App/Phone/CloseAnyway: Tanca sense desar
+App/Phone/NotReachable: No es pot accedir a «$1» des d’altres dispositius
+App/Phone/OpenLink: Voleu obrir aquest enllaç amb una altra aplicació?
+App/Phone/NoApp: Cap aplicació d’aquest dispositiu no pot obrir això.
+App/Phone/SavedTo: S’ha desat a Baixades: $1
+App/Phone/NotSaved: No s’ha pogut desar «$1».
+App/Phone/NotInListHint: Afegiu-lo a la llista i els enllaços a aquest wiki funcionaran.
+App/Phone/LeftBehind: No s’ha desat tot
+App/Phone/Search: Cerca
+App/Phone/NewNote: Nota nova
+App/Phone/NoteTitle: Títol, si cal
+App/Phone/NoteText: Escriviu alguna cosa
+App/Phone/NoteKeep: Conserva
+App/Phone/NoteKept: A la safata d’entrada de la llista de wikis
+App/Phone/NoteLarge: Aquesta imatge és massa gran per a una nota.
+App/Phone/NoteFailed: No s’ha pogut escriure la nota.
+App/Phone/Find: Cerca en aquest wiki
+App/Phone/Previous: Anterior
+App/Phone/Next: Següent
+App/Phone/Close: Tanca
+App/Phone/Size: Mida del text. Toqueu per tornar a la mida original.
+App/Phone/Smaller: Text més petit
+App/Phone/Larger: Text més gran
+App/Phone/Links: Enllaços
+App/Phone/CopyLinkTo: Copia, per a un altre wiki, un enllaç a
+App/Phone/WholeWiki: «$1» sencer
+App/Phone/SearchTiddlers: Cerca a tots els tiddlers d’aquest wiki
+App/Phone/NoTiddler: Cap títol no conté aquest text.
+App/Phone/LinkToWiki: Enllaç a un altre wiki
+App/Phone/SearchWikis: Cerca als vostres altres wikis
+App/Phone/LinkCopied: S’ha copiat l’enllaç
+App/Phone/PullHint: Estireu un wiki cap avall des de la part superior per cercar-hi text o canviar-ne la mida
+App/Phone/NoHelper: El procés auxiliar de TiddlyDesktop no s’inicia en aquest dispositiu.

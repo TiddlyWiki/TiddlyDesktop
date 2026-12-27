@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+As wikis do TiddlyWiki 5 que são um arquivo ganham um backup automático sempre que o arquivo é substituído ao salvar alterações. O conteúdo anterior do arquivo é copiado para um arquivo de backup com um nome como `\MyData\index.html_backup\index.20150107172517000.html`.
+
+O caminho do backup pode ser absoluto ou relativo à pasta que contém o arquivo do ~TiddlyWiki. Ele pode incluir estes marcadores especiais:
+
+* `$filename$` representa o nome do arquivo do ~TiddlyWiki
+* `$filepath$` representa o caminho completo do arquivo do ~TiddlyWiki

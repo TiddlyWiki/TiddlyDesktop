@@ -1,0 +1,425 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: Во ред
+Common/Cancel: Откажи
+
+Toolbar/AddWiki: Додај вики
+Toolbar/AddWikiFile: Додај вики-фајл
+Toolbar/AddWikiFileHint: Еден HTML-фајл што е TiddlyWiki
+Toolbar/AddWikiFolder: Додај вики-папка
+Toolbar/AddWikiFolderHint: Папка во која има фајл tiddlywiki.info
+Toolbar/CreateWiki: Креирај ново вики
+Toolbar/CreateWikiFile: Креирај нов вики-фајл
+Toolbar/CreateWikiFileHint: Еден HTML-фајл со TiddlyWiki $1
+Toolbar/CreateWikiFolder: Креирај нова вики-папка
+Toolbar/CreateWikiFolderHint: Папка во која секој запис е посебен фајл
+Toolbar/MyWiki: Моето вики
+Toolbar/CreateFromTemplate: Креирај од шаблон
+Toolbar/NoTemplates: Нема шаблони – видете во „Поставки“
+Toolbar/Source: (од $1)
+Toolbar/CloneExisting: Клонирај постоечко вики
+Toolbar/NoWikisToClone: Нема викија за клонирање
+Toolbar/Settings: Поставки
+Toolbar/Help: Помош
+Toolbar/Backstage: Зад сцената
+
+List/SearchPlaceholder: пребарувај
+List/ClearSearch: Исчисти го пребарувањето
+List/DeleteUnusedTags: избриши ги неупотребените ознаки
+List/Empty: За почеток, додајте фајл или папка на TiddlyWiki. Кликнете на некое од копчињата погоре, или довлечете го фајлот или папката тука од вашиот менаџер за фајлови.
+List/NoneFound: Ова го нема во насловот на ниедно вики.
+List/Drop: Пуштете ги тука вашите фајлови на TiddlyWiki за да ги додадете
+
+Row/Untitled: Без наслов
+Row/Open: отвори
+Row/Reveal: прикажи
+Row/History: историја
+Row/HistoryHint: Претходни верзии на ова вики
+Row/Remove: отстрани
+Row/Advanced: напредно
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: ажурирај
+Row/UpdateHint: Ажурирај го ова вики на верзијата на TiddlyWiki од TiddlyDesktop
+
+Advanced/EnableBackups: прави резервни копии
+Advanced/RevealBackups: прикажи ги резервните копии
+Advanced/Links: линкови
+Advanced/LinksHint: Линкови меѓу ова вики и други
+Advanced/ToFolder: направи папка од него…
+Advanced/ToFolderHint: Од овој фајл прави вики-папка во која секој запис е посебен фајл. Ова вики останува какво што е.
+Advanced/ToFile: направи еден фајл од него…
+Advanced/ToFileHint: Од оваа папка прави еден фајл. Ова вики останува какво што е.
+Advanced/Converting: Од него се прави уште едно вики …
+Advanced/Title: Наслов:
+Advanced/Host: Хост:
+Advanced/Port: Порта:
+Advanced/Credentials: Најавни податоци:
+Advanced/Readers: Читање:
+Advanced/Writers: Менување:
+
+Update/Question: Да се ажурира TiddlyWiki од $1 на $2?
+Update/Hint: Се ажурираат и плагените што доаѓаат со TiddlyWiki. Викито какво што е сега останува во својата историја, па можете да се вратите во секое време.
+Update/Prerelease: Предиздание е верзија на TiddlyWiki на која сѐ уште се работи.
+Update/Yes: Ажурирај
+Update/Working: Се ажурира …
+Update/Done: Ова вики сега има TiddlyWiki $1.
+Update/Plugins: Ажурирани плагени: $1.
+Update/Own: Некои делови од TiddlyWiki се изменети во ова вики и остануваат какви што се: $1.
+Update/Advice: Ако нешто не работи како порано, во историјата изберете ја верзијата пред оваа.
+Update/History: Историја
+Update/Failed: Викито не е ажурирано.
+
+Found/Title: Во вашите викија
+Found/None: Ова го нема во ниеден запис.
+Found/Count/one: $1 запис
+Found/Count/other: $1 записи
+Found/Best/one: $1 запис, најдобрите $2
+Found/Best/other: $1 записи, најдобрите $2
+
+Inbox/Title: Сандаче
+Inbox/Put: Стави во…
+Inbox/Waiting: Исчезнува штом ќе се зачува викито „$1“
+Inbox/Delete: Избриши ја оваа белешка
+Inbox/NoWiki: Прво додајте вики.
+Inbox/Unnamed: Белешка $1
+
+Note/Window: Нова белешка
+Note/Title: Наслов, ако е потребен
+Note/Text: Запишете нешто
+Note/Hint: Ќе чека во сандачето на листата со викија додека не ѝ најдете место.
+Note/Keep: Зачувај
+
+History/Window: Историја на „$1“
+History/Find: Најди запис
+History/None: Сѐ уште нема претходни верзии. Отсега при секое зачувување на викито ќе се чува по една.
+History/Today: Денес во $1
+History/Yesterday: Вчера во $1
+History/Time: 0hh:0mm
+History/Date: DD MMM во 0hh:0mm
+History/DateAndYear: DD MMM YYYY во 0hh:0mm
+History/Now: сега
+History/First: Првата верзија
+History/OnlySettings: Само поставки
+History/WithDeleted: $1 (избришан)
+History/More/one: и уште $1
+History/More/other: и уште $1
+History/Choose: Изберете верзија за да видите што е променето во неа.
+History/Back: Врати се на оваа верзија
+History/BackHint: Викито какво што е сега останува како посебна верзија
+History/Save: Зачувај како фајл…
+History/Changed: Променети
+History/New: Нови
+History/Deleted: Избришани
+History/System: Поставки и системски записи
+History/Restore: Врати го ова
+History/StateNow: сега
+History/StateDeleted: избришан
+
+Links/Window: Линкови на „$1“
+Links/In: Линкови од други викија
+Links/NoneToTiddler: Ниедно друго вики од листата нема линк до овој запис.
+Links/NoneToWiki: Ниедно друго вики од листата нема линк до ова.
+Links/Out: Линкови до други викија
+Links/NoneOut: Ова вики нема линкови до други од листата.
+Links/LeadsTo: води до „$1“
+Links/LeadsToWiki: води до самото вики
+Links/From: од „$1“
+Links/HintComputer: За да направите линк, кликнете со десното копче на текстот што го пишувате и изберете „Линк до запис во друго вики“. Или кликнете со десното копче на некој запис, изберете „Копирај линк“ и залепете го во запис на друго вики. Линкот го наоѓа викито според името, па работи и кога двете викија се преместени, или се на друг компјутер или телефон.
+Links/HintPhone: За да направите линк, задржете го прстот на текстот што го пишувате и допрете „Линк до друго вики“. Или повлечете го викито надолу од врвот, допрете „Копирај линк“ и залепете го во запис на друго вики. Линкот го наоѓа викито според името, па работи и кога двете викија се преместени, или се на друг компјутер или телефон.
+Links/Copy: Копирај линк
+Links/CopyHint: Копирај линк до овој запис, за друго вики
+
+Merge/Window: Две верзии на „$1“
+Merge/Whole: Откако го отворивте ова вики, нешто друго го промени неговиот фајл. Двете верзии не може да се споредат, бидејќи записите се шифрирани или фајлот има друг облик.
+Merge/KeepBoth: Задржи ги двете
+Merge/KeepMine: Задржи ја само мојата
+Merge/WholeHint: „Задржи ги двете“ ја става вашата верзија во нов фајл покрај викито, а прозорецот ја прикажува другата. „Задржи ја само мојата“ ја презапишува другата, која останува во резервните копии.
+Merge/Tiddlers: Откако го отворивте ова вики, нешто друго го промени неговиот фајл. Поголемиот дел веќе е споен, но овие записи се променети на двете страни. Која верзија сакате да ја задржите?
+Merge/Mine: Вашата, од отворениот прозорец
+Merge/Theirs: Другата, од фајлот
+Merge/Deleted: Избришан
+Merge/Save: Зачувај го викито
+Merge/Kept: Двете верзии остануваат во историјата на викито.
+Merge/Beside: Вашата верзија сега е во посебен фајл: $1
+Merge/Saved: Зачувано.
+
+Settings/Window: Поставки на TiddlyDesktop
+Settings/Version: Верзија $1
+Settings/Missing: Овој запис недостасува.
+Settings/ResetToDefault: Врати на стандардно
+
+Settings/Backups: Резервни копии
+Settings/Backups/Classic: (Резервните копии на викијата со ~TiddlyWiki Classic се поставуваат во самото вики, видете "txtBackupFolder" во ~AdvancedOptions.)
+
+Settings/Flags: Прекинувачи на Chromium
+Settings/Flags/Text: Овие прекинувачи управуваат со Chromium, прелистувачот во ~TiddlyDesktop.
+Settings/Flags/Reference: Преглед на прекинувачите на Chromium
+Settings/Flags/Open: Отвори ги прекинувачите на Chromium
+
+Settings/Keys: Пребарување и белешки
+Settings/Keys/Text: Овие кратенки работат во секоја програма додека работи ~TiddlyDesktop. Пребарувањето ги опфаќа записите во сите викија од листата, отворени или не. Новата белешка оди во сандачето на листата со викија.
+Settings/Keys/Search: Пребарување
+Settings/Keys/Note: Нова белешка
+Settings/Keys/Taken: Друга програма веќе ја користи оваа кратенка, или работната околина не им дава кратенки на програмите.
+Settings/Keys/Unknown: Ова не е кратенка за тастатура.
+Settings/Keys/Background: Остави го TiddlyDesktop да работи во областа за известувања кога ќе се затвори неговиот последен прозорец
+Settings/Keys/Linux: Некои работни околини на Linux, како Hyprland и Sway, управуваат со сите кратенки во своите поставки. Таму поврзете ги со `tiddlydesktop-quicksilver --search` и `tiddlydesktop-quicksilver --note`.
+Settings/Keys/PhoneSearch: Полето за пребарување во листата со викија ги пребарува записите во сите викија од листата, отворени или не.
+Settings/Keys/PhoneNote: Новите белешки одат во сандачето на листата со викија. Споделете текст или слика од која било апликација со ~TiddlyDesktop, ставете го виџетот „Нова белешка“ на почетниот екран, или задржете го прстот на иконата на ~TiddlyDesktop.
+
+Settings/Look: Изглед
+Settings/Look/OldBrowser: Прелистувачот на овој уред е престар за новиот изглед, па затоа го гледате изгледот на претходните верзии. Тоа се менува со ажурирање на „Android System WebView“ или Chrome од Play Store.
+Settings/Look/Text: Почетната страница ги има јазикот, палетата и темата на викито зад сцената. Можете да ги изберете и тука.
+Settings/Look/Language: Јазик
+Settings/Look/Palette: Палета
+Settings/Look/Theme: Тема
+Settings/Look/More: Повеќе теми има во библиотеката со плагени на викито зад сцената.
+Settings/Look/New: Новиот изглед
+Settings/Look/Original: Изгледот на претходните верзии
+
+Settings/Memory: Брзина и меморија
+Settings/Memory/Pictures: Прикажувај слика од викито додека се отвора
+Settings/Memory/PicturesHint: Сликата се прави кога викито ќе се отвори и останува на овој уред. Од шифрирано вики никогаш не се прави слика.
+Settings/Memory/Sleep: Приспивај ги викијата што не се користени <<minutes>> мин.
+Settings/Memory/SleepHint: Заспаното вики ја ослободува меморијата и прикажува слика од себе. Се буди кога ќе кликнете на него, со истите отворени записи. Вики со незачувани промени или со отворен уредник останува будно. Со 0 остануваат будни сите.
+
+Settings/Templates: Шаблони
+Settings/Templates/Empty: Празен TiddlyWiki-фајл
+Settings/Templates/EmptyPrerelease: Празен TiddlyWiki-фајл (предиздание)
+Settings/Templates/Delete: Избриши
+Settings/Templates/DeleteHint: Избриши го овој шаблон
+Settings/Templates/BuiltIn: (вграден)
+Settings/Templates/New: Додај нов шаблон
+Settings/Templates/Caption: Име:
+Settings/Templates/Source: Извор:
+Settings/Templates/Invalid: Неважечки извор
+Settings/Templates/Add: Додај шаблон
+Settings/Templates/Patterns: Изворот мора да има еден од овие облици:
+Settings/Templates/Examples: Примери:
+
+Settings/UserConfig: Папка со конфигурација
+Settings/UserConfig/Text: Во оваа папка ~TiddlyDesktop ја чува својата конфигурација. Потпапката `user-config-tiddlywiki` го содржи викито зад сцената. Ако имате проблеми со ~TiddlyDesktop, можете да ја избришете целата папка со конфигурација. Тогаш ~TiddlyDesktop се враќа на стандардните поставки.
+Settings/UserConfig/Open: Отвори ја папката со конфигурација
+
+Settings/WikiListTitle: Наслов на прозорецот со листата со викија
+
+Help/Window: Помош за TiddlyDesktop
+Help/Select: Изберете поглавје од содржината. Кликнете на стрелката за да го отворите поглавјето.
+Help/Introduction: Вовед
+Help/Introduction/Version: Ова е TiddlyDesktop, верзија $1
+Help/Usage: Користење
+Help/Backups: Резервни копии
+Help/Internals: Внатрешна градба
+Help/Development: Развој
+
+Backstage/Title: ~TiddlyDesktop зад сцената
+Backstage/Subtitle: зад кулисите на ~TiddlyDesktop
+Backstage/ThisFolder: оваа папка
+
+App/OK: Во ред
+App/Cancel: Откажи
+App/Allow: Дозволи
+App/DontAllow: Не дозволувај
+App/Open: Отвори
+App/Later: Подоцна
+
+App/Menu/File: Фајл
+App/Menu/WikiList: Листа со викија
+App/Menu/NewWiki: Ново вики…
+App/Menu/NewFolderWiki: Нова вики-папка…
+App/Menu/OpenFile: Отвори фајл…
+App/Menu/OpenFolder: Отвори папка…
+App/Menu/CloseWindow: Затвори го прозорецот
+App/Menu/Quit: Излез
+App/Menu/Edit: Уреди
+App/Menu/Undo: Врати
+App/Menu/Redo: Повтори
+App/Menu/Cut: Исечи
+App/Menu/Copy: Копирај
+App/Menu/Paste: Залепи
+App/Menu/PasteAndMatchStyle: Залепи и приспособи го стилот
+App/Menu/Delete: Избриши
+App/Menu/SelectAll: Избери сѐ
+App/Menu/Link: Линк до запис во друго вики…
+App/Menu/Find: Најди…
+App/Menu/FindNext: Најди следно
+App/Menu/FindPrevious: Најди претходно
+App/Menu/View: Приказ
+App/Menu/Reload: Вчитај повторно
+App/Menu/ActualSize: Вистинска големина
+App/Menu/ZoomIn: Зголеми
+App/Menu/ZoomOut: Намали
+App/Menu/FullScreen: Цел екран
+App/Menu/DevTools: Алатки за програмери
+App/Menu/Window: Прозорец
+App/Menu/Minimize: Минимизирај
+App/Menu/Zoom: Зумирај
+App/Menu/Front: Стави ги сите напред
+App/Menu/About: За $1
+App/Menu/Services: Услуги
+App/Menu/Hide: Сокриј го $1
+App/Menu/HideOthers: Сокриј ги другите
+App/Menu/ShowAll: Прикажи ги сите
+App/Menu/QuitApp: Излези од $1
+
+App/Tray/Search: Пребарување
+App/Tray/NewNote: Нова белешка
+App/Tray/Settings: Поставки
+App/Tray/Help: Помош
+
+App/Page/AddWord: Додај во речникот
+App/Page/OpenLink: Отвори го линкот во прелистувач
+App/Page/CopyLink: Копирај линк
+App/Page/CopyImage: Копирај слика
+App/Page/SaveImage: Зачувај ја сликата како…
+App/Page/Link: Линк до запис во друго вики…
+App/Page/CopyLinkTo: Копирај линк до „$1“
+App/Page/Links: Линкови до него од други викија
+
+App/Bar/Find: Најди на страницата
+App/Bar/Previous: Претходно (Shift+Enter)
+App/Bar/Next: Следно (Enter)
+App/Bar/Close: Затвори (Esc)
+App/Bar/Count: $1 од $2
+App/Bar/NotFound: не е најдено
+App/Bar/Smaller: Помало
+App/Bar/Larger: Поголемо
+App/Bar/Reset: Ресетирај
+App/Bar/Link: Линк до запис во друго вики
+App/Bar/Tiddlers: Записи
+App/Bar/WikiItself: Самото вики, $1
+App/Bar/NoTiddler: Ова го нема во ниеден запис од вашите други викија.
+App/Bar/NoCursor: Курсорот не е во текст, па линкот ќе се копира. Залепете го каде што сакате.
+App/Bar/Copied: Линкот е копиран.
+
+App/Choose/NewWiki: Ново вики
+App/Choose/NewFolderWiki: Нова вики-папка
+App/Choose/CreateFolder: Креирај папка
+App/Choose/MyWiki: Моето вики
+
+App/Wiki/NotOpened: Ова вики не можеше да се отвори
+App/Wiki/NotAWiki: Изберете .html-фајл на TiddlyWiki, или папка во која има фајл tiddlywiki.info.
+App/Wiki/Missing: Преместено е, преименувано или избришано, или неговиот диск не е поврзан.
+App/Wiki/OpenFailed: Викито не можеше да се отвори.
+App/Wiki/NotCreated: Викито не можеше да се креира
+App/Wiki/SaveFirst: Викито „$1“ има промени што не се зачувани. Прво зачувајте го.
+App/Wiki/DidNotStart: Викито „$1“ не стартуваше.
+App/Wiki/NoTiddlers: Ова не е TiddlyWiki што може да прима записи.
+App/Wiki/IsOpen: Ова вики е отворено. Изберете друго име.
+App/Wiki/NewReady: Новото вики е подготвено.
+App/Wiki/NotInList: Викито „$1“ не е во листата.
+App/Wiki/NotInListHint: Линковите до него ќе работат откако еднаш ќе го отворите.
+App/Wiki/FindIt: Најди го…
+App/Wiki/Permission: Дали викито „$1“ смее да користи: $2?
+App/Wiki/ShowFiles: Дали викито „$1“ смее да прикажува фајлови од оваа папка?
+App/Wiki/OpenLink: Да се отвори овој линк со друга програма?
+App/Wiki/NotReachable: Викито „$1“ не е достапно за други компјутери
+App/Wiki/NoFile: Овој прозорец нема вики-фајл
+App/Wiki/NotSaved: Вашите промени не се зачувани.
+App/Wiki/StillNotSaved: Викито не е зачувано.
+
+App/NoPage: Оваа верзија нема страница за $1
+App/NoPageHint: Прекинувачите на Chromium сепак работат: додајте ги во командната линија кога го стартувате TiddlyDesktop, на пример --force-device-scale-factor=1.5
+
+App/Changed/Outside: Викито „$1“ е променето надвор од овој прозорец.
+App/Changed/OutsideHint: Вчитајте го повторно за да ги видите промените. Ако продолжите без нив, ќе се спојат со вашите кога ќе зачувате.
+App/Changed/Also: Викито „$1“ е променето и надвор од овој прозорец.
+App/Changed/BroughtIn: Вашите промени се зачувани, а во фајлот се и овие записи од другата страна:
+App/Changed/WhenLoaded: Ќе ги видите кога викито ќе се вчита повторно.
+App/Changed/LoadAgain: Вчитај повторно
+App/Changed/GoOn: Продолжи
+App/Changed/More/one: … и уште $1
+App/Changed/More/other: … и уште $1
+
+App/Unsaved/Closed: Викито „$1“ се затвори пред сѐ да биде зачувано.
+App/Unsaved/Kept: Овие промени се сочувани:
+App/Unsaved/KeptFrom: Овие промени од $1 се сочувани:
+App/Unsaved/Locked: Сочуваните промени се шифрирани со друга лозинка, па со оваа не може да се вратат.
+App/Unsaved/Bring: Врати ги
+App/Unsaved/NotNow: Не сега
+App/Unsaved/Throw: Отфрли ги
+
+App/Crashed/Twice: Викито „$1“ двапати престана да работи.
+App/Crashed/Hint: Незачуваните промени се сочувани.
+App/Crashed/Again: Обиди се повторно
+App/Crashed/Close: Затвори го
+
+App/Copy/Exists: $1 веќе постои. Изберете друго име.
+App/Copy/ExistsOrOpen: $1 веќе постои. Изберете друго име, или отворете го постоечкото вики.
+App/Copy/Open: Викито $1 е отворено. Прво затворете го, или изберете друго име.
+App/Copy/Nothing: Тука нема што да се копира: $1
+App/Copy/NoWiki: Тука нема TiddlyWiki: $1
+App/Copy/Answered: $1 одговори со $2
+App/Copy/NotReached: Не можеше да се воспостави врска со $1.
+App/Copy/Offline: Не можеше да се воспостави врска со tiddlywiki.com, па новото вики го користи TiddlyWiki што доаѓа со TiddlyDesktop, верзија $1.
+App/Copy/NoWikiAt: Тука нема вики: $1
+App/Copy/NoCredentials: Фајлот со најавните податоци не постои: $1
+
+App/Save/Empty: Празно вики не се зачувува
+App/Save/NotThere: Ова вики не смее да запишува во $1
+App/Save/OneAtATime: Во вики-папка записите се враќаат еден по еден.
+App/Save/SameMoment: Викито беше зачувано во истиот момент. Обидете се повторно.
+App/Save/Unreadable: Оваа верзија веќе не може да се прочита.
+
+App/Make/OnlyTiddlyWiki5: Може да се ажурира само фајл со TiddlyWiki 5.
+App/Make/Encrypted: Ова вики е шифрирано, па ништо освен самото вики не може да го прочита.
+App/Make/NoTiddlers: Не се најдени записи во $1
+App/Make/OtherFile: TiddlyWiki на ова вики е во посебен фајл покрај него. Може да се ажурира само заедно со тој фајл.
+App/Make/Lost: Ништо не е променето, бидејќи инаку ќе се изгубеше нешто: $1
+App/Make/Already: Ова вики веќе има TiddlyWiki $1.
+App/Make/Pictures/one: $1 слика или друг фајл сега е во папката „files“ на новото вики.
+App/Make/Pictures/other: $1 слики и други фајлови сега се во папката „files“ на новото вики.
+App/Make/NoPictures/one: $1 запис прикажува фајл што не можеше да се пренесе.
+App/Make/NoPictures/other: $1 записи прикажуваат фајлови што не можеа да се пренесат.
+App/Make/Files/one: Папката „files“ со $1 фајл сега е покрај новото вики, кое оттаму ги прикажува сликите.
+App/Make/Files/other: Папката „files“ со $1 фајлови сега е покрај новото вики, кое оттаму ги прикажува сликите.
+App/Make/NoFiles/one: $1 фајл не е копиран, бидејќи во $2 веќе има друг со исто име.
+App/Make/NoFiles/other: $1 фајлови не се копирани, бидејќи во $2 веќе има други со исти имиња.
+App/Make/NoFolder: Нема вики во $1
+App/Make/Stopped: TiddlyWiki престана да работи при стартувањето
+
+App/Phone/AccessTitle: Пристап до вашите фајлови
+App/Phone/AccessText: Вашите викија се обични фајлови на овој уред, каде и да ги чувате. За да ги отвора и зачувува таму, на TiddlyDesktop му треба пристап до сите фајлови.
+App/Phone/AccessYes: Оди во поставки
+App/Phone/NoAccess: TiddlyDesktop нема пристап до вашите фајлови.
+App/Phone/NoPath: Овој фајл не се чува на самиот уред, па не може да се отвори оттука. Прво копирајте го на уредот.
+App/Phone/Missing: Фајлот е преместен, преименуван или избришан, или неговата мемориска картичка не е во уредот.
+App/Phone/Closed: Ова вики веќе не е отворено.
+App/Phone/FolderName: Име на новата папка
+App/Phone/Unsaved: Викито „$1“ има незачувани промени.
+App/Phone/UnsavedHint: Ако го затворите сега, тие ќе се изгубат.
+App/Phone/KeepOpen: Остави го отворено
+App/Phone/CloseAnyway: Затвори без зачувување
+App/Phone/NotReachable: Викито „$1“ не е достапно за други уреди
+App/Phone/OpenLink: Да се отвори овој линк со друга апликација?
+App/Phone/NoApp: Ниедна апликација на овој уред не може да го отвори ова.
+App/Phone/SavedTo: Зачувано во „Преземања“: $1
+App/Phone/NotSaved: Фајлот „$1“ не можеше да се зачува.
+App/Phone/NotInListHint: Додајте го во листата, па линковите до него ќе работат.
+App/Phone/LeftBehind: Не беше зачувано сѐ
+App/Phone/Search: Пребарување
+App/Phone/NewNote: Нова белешка
+App/Phone/NoteTitle: Наслов, ако е потребен
+App/Phone/NoteText: Запишете нешто
+App/Phone/NoteKeep: Зачувај
+App/Phone/NoteKept: Во сандачето на листата со викија
+App/Phone/NoteLarge: Оваа слика е преголема за белешка.
+App/Phone/NoteFailed: Белешката не можеше да се зачува.
+App/Phone/Find: Најди во ова вики
+App/Phone/Previous: Претходно
+App/Phone/Next: Следно
+App/Phone/Close: Затвори
+App/Phone/Size: Големина на текстот. Допрете за првобитната големина.
+App/Phone/Smaller: Помал текст
+App/Phone/Larger: Поголем текст
+App/Phone/Links: Линкови
+App/Phone/CopyLinkTo: Копирај за друго вики линк до
+App/Phone/WholeWiki: Целото вики „$1“
+App/Phone/SearchTiddlers: Пребарувај ги сите записи на ова вики
+App/Phone/NoTiddler: Ова го нема во ниеден наслов.
+App/Phone/LinkToWiki: Линк до друго вики
+App/Phone/SearchWikis: Пребарувај ги другите ваши викија
+App/Phone/LinkCopied: Линкот е копиран
+App/Phone/PullHint: Повлечете го викито надолу од врвот за да најдете текст во него или да ја смените големината
+App/Phone/NoHelper: Помошниот процес на TiddlyDesktop не се стартува на овој уред.

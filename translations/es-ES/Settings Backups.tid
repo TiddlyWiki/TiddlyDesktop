@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+Los wikis de TiddlyWiki 5 que son un archivo tienen una copia de seguridad automática cada vez que, al guardar los cambios, se sobrescribe un archivo. El contenido anterior del archivo se copia en un archivo de copia de seguridad con un nombre como `\MyData\index.html_backup\index.20150107172517000.html`.
+
+La ruta de la copia de seguridad puede ser absoluta o relativa a la carpeta que contiene el archivo de ~TiddlyWiki. Puede incluir estos marcadores especiales:
+
+* `$filename$` equivale al nombre del archivo de ~TiddlyWiki
+* `$filepath$` equivale a la ruta completa del archivo de ~TiddlyWiki

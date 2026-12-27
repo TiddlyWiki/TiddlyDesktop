@@ -1,0 +1,11 @@
+title: $:/language/TiddlyDesktop/Help/Development/Text
+
+! ~GitHub
+
+~TiddlyDesktop wordt ontwikkeld op ~GitHub:
+
+https://github.com/TiddlyWiki/TiddlyDesktop
+
+! De ~DevTools van Chromium gebruiken
+
+Met de toets F12 open je in elk venster van ~TiddlyDesktop de ~DevTools van Chromium

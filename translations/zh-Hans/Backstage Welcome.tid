@@ -1,0 +1,10 @@
+title: $:/language/TiddlyDesktop/Backstage/Welcome
+
+@@.tc-alert
+欢迎来到 ~TiddlyDesktop 的内部配置维基。<br><br>
+如果不清楚自己在做什么就进行更改，可能会损坏 ~TiddlyDesktop。<br><br>
+清除配置即可修复：打开<<folder>>，退出 ~TiddlyDesktop，然后删除该文件夹，再重新启动 ~TiddlyDesktop。您的维基列表将会丢失。
+
+@@
+
+只要留意上面的警告，在这里四处看看是了解 ~TiddlyDesktop 工作原理的好办法。值得一看的内容包括：

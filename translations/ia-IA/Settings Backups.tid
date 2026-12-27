@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+Un copia de securitate de files wiki con TiddlyWiki 5 es facite automaticamente cata vice que un file es superscribite durante le salvamento. Le contento anterior del file es copiate a un file de securitate con un nomine como `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Le percurso del copia de securitate pote esser absolute, o relative al dossier que contine le file de ~TiddlyWiki. Illo pote continer iste parolas special:
+
+* `$filename$` pro le nomine del file de ~TiddlyWiki
+* `$filepath$` pro le percurso complete del file de ~TiddlyWiki

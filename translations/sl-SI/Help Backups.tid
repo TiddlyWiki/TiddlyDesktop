@@ -1,0 +1,29 @@
+title: $:/language/TiddlyDesktop/Help/Backups/Text
+
+Pri delu z datotekami ~TiddlyWiki se varnostna kopija ustvari samodejno vsakič, ko se ob shranjevanju prepiše kakšna datoteka. Prejšnja vsebina datoteke se kopira v varnostno datoteko z imenom, kot je `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Ime varnostne datoteke je sestavljeno iz imena datoteke ~TiddlyWiki in datuma, na primer:
+
+```
+index.20150109082810000.html
+```
+
+Pot za varnostne kopije lahko spremenite tukaj: <<settings>>.
+
+Varnostne kopije lahko hranite v podmapi poleg vsake datoteke:
+
+```
+./$filename$_backup/
+```
+
+Ali pa vse na enem mestu:
+
+```
+/Users/me/TiddlyBackups/
+```
+
+Če v pot vključite `$filepath$`, se samodejno ustvarijo podmape za mapo vsake kopirane datoteke. Poti so potem videti tako: `Users/me/TiddlyBackups/Users/me/myWikis/index.html/index.20150109082810000.html`.
+
+```
+/Users/me/TiddlyBackups/$filepath$
+```

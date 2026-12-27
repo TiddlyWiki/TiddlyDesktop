@@ -1,0 +1,417 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: 확인
+Common/Cancel: 취소
+
+Toolbar/AddWiki: 위키 추가
+Toolbar/AddWikiFile: 위키 파일 추가
+Toolbar/AddWikiFileHint: TiddlyWiki가 담긴 HTML 파일 하나
+Toolbar/AddWikiFolder: 위키 폴더 추가
+Toolbar/AddWikiFolderHint: tiddlywiki.info 파일이 들어 있는 폴더
+Toolbar/CreateWiki: 새 위키 만들기
+Toolbar/CreateWikiFile: 새 위키 파일 만들기
+Toolbar/CreateWikiFileHint: HTML 파일 하나, TiddlyWiki $1 버전
+Toolbar/CreateWikiFolder: 새 위키 폴더 만들기
+Toolbar/CreateWikiFolderHint: 티들러마다 파일이 하나씩 있는 폴더
+Toolbar/MyWiki: 내 위키
+Toolbar/CreateFromTemplate: 템플릿으로 만들기
+Toolbar/NoTemplates: 템플릿이 없습니다. 설정을 확인하세요
+Toolbar/Source: ($1에서)
+Toolbar/CloneExisting: 기존 위키 복제
+Toolbar/NoWikisToClone: 복제할 수 있는 위키가 없습니다
+Toolbar/Settings: 설정
+Toolbar/Help: 도움말
+Toolbar/Backstage: 백스테이지
+
+List/SearchPlaceholder: 검색
+List/ClearSearch: 검색 지우기
+List/DeleteUnusedTags: 사용하지 않는 태그 삭제
+List/Empty: 먼저 TiddlyWiki 파일이나 폴더를 추가하세요. 위의 버튼을 클릭해 찾아보거나, 파일 관리자에서 여기로 끌어다 놓으면 됩니다.
+List/NoneFound: 제목에 이 내용이 있는 위키가 없습니다.
+List/Drop: TiddlyWiki 파일을 여기에 놓으면 추가됩니다
+
+Row/Untitled: 제목 없음
+Row/Open: 열기
+Row/Reveal: 위치 보기
+Row/History: 버전 기록
+Row/HistoryHint: 이 위키의 이전 버전
+Row/Remove: 목록에서 제거
+Row/Advanced: 고급
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki 클래식 $1
+Row/Update: 업데이트
+Row/UpdateHint: 이 위키를 TiddlyDesktop에 포함된 TiddlyWiki 버전으로 업데이트합니다
+
+Advanced/EnableBackups: 백업 사용
+Advanced/RevealBackups: 백업 보기
+Advanced/Links: 링크
+Advanced/LinksHint: 이 위키와 다른 위키 사이의 링크
+Advanced/ToFolder: 폴더로 만들기…
+Advanced/ToFolderHint: 이 파일로 티들러마다 파일이 하나씩 있는 위키 폴더를 만듭니다. 이 위키는 그대로 남습니다.
+Advanced/ToFile: 단일 파일로 만들기…
+Advanced/ToFileHint: 이 폴더로 파일 하나를 만듭니다. 이 위키는 그대로 남습니다.
+Advanced/Converting: 다른 위키를 만드는 중…
+Advanced/Title: 제목:
+Advanced/Host: 호스트:
+Advanced/Port: 포트:
+Advanced/Credentials: 로그인 정보:
+Advanced/Readers: 읽기 권한:
+Advanced/Writers: 쓰기 권한:
+
+Update/Question: TiddlyWiki를 $1 버전에서 $2 버전으로 업데이트할까요?
+Update/Hint: TiddlyWiki에 포함된 플러그인도 함께 업데이트됩니다. 위키의 현재 상태는 버전 기록에 남으므로 언제든지 되돌릴 수 있습니다.
+Update/Prerelease: 시험판은 아직 개발 중인 TiddlyWiki 버전입니다.
+Update/Yes: 업데이트
+Update/Working: 업데이트하는 중…
+Update/Done: 이제 이 위키는 TiddlyWiki $1 버전입니다.
+Update/Plugins: 업데이트된 플러그인: $1.
+Update/Own: 이 위키에는 TiddlyWiki의 일부가 따로 수정되어 있으며, 이 부분은 그대로 유지됩니다: $1.
+Update/Advice: 이전처럼 작동하지 않는 것이 있으면 버전 기록에서 이 버전의 바로 앞 버전을 선택하세요.
+Update/History: 버전 기록
+Update/Failed: 위키를 업데이트하지 못했습니다.
+
+Found/Title: 내 위키 검색 결과
+Found/None: 이 내용이 있는 티들러가 없습니다.
+Found/Count/other: 티들러 $1개
+Found/Best/other: 티들러 $1개 중 가장 알맞은 $2개
+
+Inbox/Title: 메모함
+Inbox/Put: 위키에 넣기…
+Inbox/Waiting: “$1” 위키를 저장하면 여기에서 사라집니다
+Inbox/Delete: 이 메모 삭제
+Inbox/NoWiki: 먼저 위키를 추가하세요.
+Inbox/Unnamed: 메모 $1
+
+Note/Window: 새 메모
+Note/Title: 제목 (선택 사항)
+Note/Text: 메모를 입력하세요
+Note/Hint: 메모는 위키에 넣을 때까지 위키 목록의 메모함에 남아 있습니다.
+Note/Keep: 저장
+
+History/Window: “$1” 버전 기록
+History/Find: 티들러 찾기
+History/None: 아직 이전 버전이 없습니다. 이제부터 위키를 저장할 때마다 버전이 하나씩 보관됩니다.
+History/Today: 오늘 $1
+History/Yesterday: 어제 $1
+History/Time: 0hh:0mm
+History/Date: MMM DD일 0hh:0mm
+History/DateAndYear: YYYY년 MMM DD일 0hh:0mm
+History/Now: 현재
+History/First: 첫 버전
+History/OnlySettings: 설정만 변경됨
+History/WithDeleted: $1 (삭제됨)
+History/More/other: 외 $1개
+History/Choose: 버전을 선택하면 변경된 내용을 볼 수 있습니다.
+History/Back: 이 버전으로 되돌리기
+History/BackHint: 위키의 현재 상태도 별도의 버전으로 남습니다
+History/Save: 파일로 저장…
+History/Changed: 변경됨
+History/New: 추가됨
+History/Deleted: 삭제됨
+History/System: 설정 및 시스템 티들러
+History/Restore: 이 항목 복원
+History/StateNow: 현재
+History/StateDeleted: 삭제됨
+
+Links/Window: “$1” 링크
+Links/In: 다른 위키에서 오는 링크
+Links/NoneToTiddler: 목록의 다른 위키에는 이 티들러로 연결되는 링크가 없습니다.
+Links/NoneToWiki: 목록의 다른 위키에는 이 위키로 연결되는 링크가 없습니다.
+Links/Out: 다른 위키로 가는 링크
+Links/NoneOut: 이 위키에는 목록의 다른 위키로 연결되는 링크가 없습니다.
+Links/LeadsTo: “$1” 티들러로 연결됨
+Links/LeadsToWiki: 위키 자체로 연결됨
+Links/From: “$1” 티들러에서 연결됨
+Links/HintComputer: 링크를 만들려면 작성 중인 텍스트를 마우스 오른쪽 버튼으로 클릭하고 “다른 위키의 티들러로 링크”를 선택하세요. 또는 티들러를 마우스 오른쪽 버튼으로 클릭하고 “링크 복사”를 선택한 다음 다른 위키의 티들러에 붙여넣으세요. 링크는 위키의 이름을 따라가므로, 두 위키를 모두 옮기거나 다른 컴퓨터나 휴대전화로 가져가도 계속 작동합니다.
+Links/HintPhone: 링크를 만들려면 작성 중인 텍스트를 길게 누르고 “다른 위키로 링크”를 탭하세요. 또는 위키를 맨 위에서 아래로 당기고 “링크 복사”를 탭한 다음 다른 위키의 티들러에 붙여넣으세요. 링크는 위키의 이름을 따라가므로, 두 위키를 모두 옮기거나 다른 컴퓨터나 휴대전화로 가져가도 계속 작동합니다.
+Links/Copy: 링크 복사
+Links/CopyHint: 다른 위키에 넣을 수 있도록 이 티들러의 링크를 복사합니다
+
+Merge/Window: “$1” 위키의 두 버전
+Merge/Whole: 이 위키를 연 뒤에 다른 곳에서 위키 파일이 변경되었습니다. 티들러가 암호화되어 있거나 파일의 형식이 달라서 두 버전을 비교할 수 없습니다.
+Merge/KeepBoth: 둘 다 유지
+Merge/KeepMine: 내 버전만 유지
+Merge/WholeHint: “둘 다 유지”를 선택하면 내 버전은 위키 옆에 새 파일로 저장되고 창에는 다른 버전이 표시됩니다. “내 버전만 유지”를 선택하면 다른 버전을 덮어쓰지만, 그 버전은 백업에 남습니다.
+Merge/Tiddlers: 이 위키를 연 뒤에 다른 곳에서 위키 파일이 변경되었습니다. 대부분은 이미 합쳤지만, 다음 티들러는 양쪽에서 모두 변경되었습니다. 어느 버전을 유지할까요?
+Merge/Mine: 내 버전 (열려 있는 창)
+Merge/Theirs: 다른 버전 (파일)
+Merge/Deleted: 삭제됨
+Merge/Save: 위키 저장
+Merge/Kept: 두 버전 모두 위키의 버전 기록에 남습니다.
+Merge/Beside: 내 버전을 별도의 파일로 저장했습니다: $1
+Merge/Saved: 저장했습니다.
+
+Settings/Window: TiddlyDesktop 설정
+Settings/Version: 버전 $1
+Settings/Missing: 티들러가 없습니다.
+Settings/ResetToDefault: 기본값으로 재설정
+
+Settings/Backups: 백업
+Settings/Backups/Classic: (~TiddlyWiki 클래식 위키의 백업은 해당 위키 안에서 관리합니다. ~AdvancedOptions의 “txtBackupFolder”를 참고하세요.)
+
+Settings/Flags: Chromium 플래그
+Settings/Flags/Text: 이 플래그는 ~TiddlyDesktop에 들어 있는 브라우저 구성 요소인 Chromium을 제어합니다.
+Settings/Flags/Reference: Chromium 플래그 목록
+Settings/Flags/Open: Chromium 플래그 열기
+
+Settings/Keys: 검색과 메모
+Settings/Keys/Text: 이 단축키는 ~TiddlyDesktop이 실행되는 동안 모든 프로그램에서 작동합니다. 검색은 목록에 있는 모든 위키의 티들러를 찾으며, 위키가 열려 있지 않아도 됩니다. 새 메모는 위키 목록의 메모함으로 들어갑니다.
+Settings/Keys/Search: 검색
+Settings/Keys/Note: 새 메모
+Settings/Keys/Taken: 다른 프로그램이 이미 이 단축키를 사용하고 있거나, 이 데스크톱에서는 프로그램이 단축키를 사용할 수 없습니다.
+Settings/Keys/Unknown: 올바른 단축키가 아닙니다.
+Settings/Keys/Background: 마지막 창을 닫아도 TiddlyDesktop을 시스템 트레이에서 계속 실행
+Settings/Keys/Linux: Hyprland, Sway 등 일부 Linux 데스크톱에서는 모든 단축키를 데스크톱 자체 설정에서 관리합니다. 그 설정에서 `tiddlydesktop-quicksilver --search` 및 `tiddlydesktop-quicksilver --note` 명령에 단축키를 지정하세요.
+Settings/Keys/PhoneSearch: 위키 목록의 검색란은 목록에 있는 모든 위키의 티들러를 찾으며, 위키가 열려 있지 않아도 됩니다.
+Settings/Keys/PhoneNote: 새 메모는 위키 목록의 메모함으로 들어갑니다. 메모를 만들려면 아무 앱에서나 텍스트나 이미지를 ~TiddlyDesktop으로 공유하거나, “새 메모” 위젯을 홈 화면에 추가하거나, ~TiddlyDesktop 아이콘을 길게 누르세요.
+
+Settings/Look: 디자인
+Settings/Look/OldBrowser: 이 기기의 브라우저 엔진이 오래되어 새 디자인을 표시할 수 없으므로 이전 버전의 디자인으로 표시됩니다. Play 스토어에서 “Android System WebView” 또는 Chrome을 업데이트하면 새 디자인을 볼 수 있습니다.
+Settings/Look/Text: 시작 페이지는 백스테이지 위키의 언어, 팔레트, 테마를 따릅니다. 여기에서도 선택할 수 있습니다.
+Settings/Look/Language: 언어
+Settings/Look/Palette: 팔레트
+Settings/Look/Theme: 테마
+Settings/Look/More: 백스테이지 위키의 플러그인 라이브러리에 더 많은 테마가 있습니다.
+Settings/Look/New: 새 디자인
+Settings/Look/Original: 이전 버전의 디자인
+
+Settings/Memory: 속도와 메모리
+Settings/Memory/Pictures: 위키가 시작되는 동안 스크린샷 표시
+Settings/Memory/PicturesHint: 스크린샷은 위키가 시작된 뒤에 만들어지며 이 기기에만 저장됩니다. 암호화된 위키의 스크린샷은 만들지 않습니다.
+Settings/Memory/Sleep: <<minutes>>분 동안 사용하지 않은 위키를 잠자기 상태로 전환
+Settings/Memory/SleepHint: 잠자는 위키는 메모리를 비우고 자신의 스크린샷을 표시합니다. 클릭하면 열려 있던 티들러 그대로 깨어납니다. 저장하지 않은 변경 사항이 있거나 티들러를 편집 중인 위키는 잠들지 않습니다. 0으로 설정하면 모든 위키가 깨어 있습니다.
+
+Settings/Templates: 템플릿
+Settings/Templates/Empty: 빈 TiddlyWiki 파일
+Settings/Templates/EmptyPrerelease: 빈 TiddlyWiki 파일 (시험판)
+Settings/Templates/Delete: 삭제
+Settings/Templates/DeleteHint: 이 템플릿 삭제
+Settings/Templates/BuiltIn: (기본 제공)
+Settings/Templates/New: 새 템플릿 추가
+Settings/Templates/Caption: 이름:
+Settings/Templates/Source: 원본:
+Settings/Templates/Invalid: 잘못된 원본입니다
+Settings/Templates/Add: 템플릿 추가
+Settings/Templates/Patterns: 원본은 다음 형식 중 하나여야 합니다:
+Settings/Templates/Examples: 예:
+
+Settings/UserConfig: 사용자 설정 폴더
+Settings/UserConfig/Text: ~TiddlyDesktop이 내부 설정을 저장하는 폴더입니다. 하위 폴더 `user-config-tiddlywiki` 안에 백스테이지 위키가 있습니다. ~TiddlyDesktop에 문제가 있으면 설정 폴더 전체를 삭제하여 ~TiddlyDesktop을 기본 설정으로 되돌릴 수 있습니다.
+Settings/UserConfig/Open: 사용자 설정 폴더 열기
+
+Settings/WikiListTitle: 위키 목록 창의 제목
+
+Help/Window: TiddlyDesktop 도움말
+Help/Select: 목차에서 주제를 선택하세요. 화살표를 클릭하면 주제가 펼쳐집니다.
+Help/Introduction: 소개
+Help/Introduction/Version: TiddlyDesktop 버전 $1
+Help/Usage: 사용법
+Help/Backups: 백업
+Help/Internals: 내부 구조
+Help/Development: 개발
+
+Backstage/Title: ~TiddlyDesktop 백스테이지
+Backstage/Subtitle: ~TiddlyDesktop의 무대 뒤
+Backstage/ThisFolder: 이 폴더
+
+App/OK: 확인
+App/Cancel: 취소
+App/Allow: 허용
+App/DontAllow: 허용 안 함
+App/Open: 열기
+App/Later: 나중에
+
+App/Menu/File: 파일
+App/Menu/WikiList: 위키 목록
+App/Menu/NewWiki: 새 위키…
+App/Menu/NewFolderWiki: 새 위키 폴더…
+App/Menu/OpenFile: 파일 열기…
+App/Menu/OpenFolder: 폴더 열기…
+App/Menu/CloseWindow: 창 닫기
+App/Menu/Quit: 종료
+App/Menu/Edit: 편집
+App/Menu/Undo: 실행 취소
+App/Menu/Redo: 다시 실행
+App/Menu/Cut: 잘라내기
+App/Menu/Copy: 복사
+App/Menu/Paste: 붙여넣기
+App/Menu/PasteAndMatchStyle: 붙여넣고 스타일 일치시키기
+App/Menu/Delete: 삭제
+App/Menu/SelectAll: 모두 선택
+App/Menu/Link: 다른 위키의 티들러로 링크…
+App/Menu/Find: 찾기…
+App/Menu/FindNext: 다음 찾기
+App/Menu/FindPrevious: 이전 찾기
+App/Menu/View: 보기
+App/Menu/Reload: 새로 고침
+App/Menu/ActualSize: 실제 크기
+App/Menu/ZoomIn: 확대
+App/Menu/ZoomOut: 축소
+App/Menu/FullScreen: 전체 화면 켜기/끄기
+App/Menu/DevTools: 개발자 도구 켜기/끄기
+App/Menu/Window: 창
+App/Menu/Minimize: 최소화
+App/Menu/Zoom: 확대/축소
+App/Menu/Front: 모두 앞으로 가져오기
+App/Menu/About: $1에 관하여
+App/Menu/Services: 서비스
+App/Menu/Hide: $1 가리기
+App/Menu/HideOthers: 기타 가리기
+App/Menu/ShowAll: 모두 보기
+App/Menu/QuitApp: $1 종료
+
+App/Tray/Search: 검색
+App/Tray/NewNote: 새 메모
+App/Tray/Settings: 설정
+App/Tray/Help: 도움말
+
+App/Page/AddWord: 사전에 추가
+App/Page/OpenLink: 브라우저에서 링크 열기
+App/Page/CopyLink: 링크 복사
+App/Page/CopyImage: 이미지 복사
+App/Page/SaveImage: 이미지를 다른 이름으로 저장…
+App/Page/Link: 다른 위키의 티들러로 링크…
+App/Page/CopyLinkTo: “$1” 링크 복사
+App/Page/Links: 다른 위키에서 오는 링크
+
+App/Bar/Find: 페이지에서 찾기
+App/Bar/Previous: 이전 (Shift+Enter)
+App/Bar/Next: 다음 (Enter)
+App/Bar/Close: 닫기 (Esc)
+App/Bar/Count: $1/$2
+App/Bar/NotFound: 찾을 수 없음
+App/Bar/Smaller: 축소
+App/Bar/Larger: 확대
+App/Bar/Reset: 재설정
+App/Bar/Link: 다른 위키의 티들러로 링크
+App/Bar/Tiddlers: 티들러
+App/Bar/WikiItself: 위키 자체, $1
+App/Bar/NoTiddler: 다른 위키에 이 내용이 있는 티들러가 없습니다.
+App/Bar/NoCursor: 텍스트 안에 커서가 없으므로 링크를 대신 복사합니다. 원하는 곳에 붙여넣으세요.
+App/Bar/Copied: 링크를 복사했습니다.
+
+App/Choose/NewWiki: 새 위키
+App/Choose/NewFolderWiki: 새 위키 폴더
+App/Choose/CreateFolder: 폴더 만들기
+App/Choose/MyWiki: 내 위키
+
+App/Wiki/NotOpened: 이 위키를 열 수 없습니다
+App/Wiki/NotAWiki: TiddlyWiki의 .html 파일을 선택하거나, tiddlywiki.info 파일이 들어 있는 폴더를 선택하세요.
+App/Wiki/Missing: 이동했거나 이름이 바뀌었거나 삭제되었습니다. 또는 드라이브가 연결되어 있지 않습니다.
+App/Wiki/OpenFailed: 위키를 열 수 없습니다.
+App/Wiki/NotCreated: 위키를 만들 수 없습니다
+App/Wiki/SaveFirst: “$1” 위키에 저장하지 않은 변경 사항이 있습니다. 먼저 저장하세요.
+App/Wiki/DidNotStart: “$1” 위키가 시작되지 않았습니다.
+App/Wiki/NoTiddlers: 티들러를 넣을 수 있는 TiddlyWiki가 아닙니다.
+App/Wiki/IsOpen: 이 위키는 열려 있습니다. 다른 이름을 선택하세요.
+App/Wiki/NewReady: 새 위키가 준비되었습니다.
+App/Wiki/NotInList: “$1” 위키가 위키 목록에 없습니다.
+App/Wiki/NotInListHint: 한 번 열고 나면 이 위키로 연결되는 링크가 작동합니다.
+App/Wiki/FindIt: 찾기…
+App/Wiki/Permission: “$1” 위키에 $2 권한을 허용할까요?
+App/Wiki/ShowFiles: “$1” 위키가 이 폴더의 파일을 표시하도록 허용할까요?
+App/Wiki/OpenLink: 이 링크를 다른 프로그램으로 열까요?
+App/Wiki/NotReachable: 다른 컴퓨터에서 “$1” 위키에 연결할 수 없습니다
+App/Wiki/NoFile: 이 창에는 위키 파일이 없습니다
+App/Wiki/NotSaved: 변경 사항이 저장되지 않았습니다.
+App/Wiki/StillNotSaved: 위키가 저장되지 않았습니다.
+
+App/NoPage: 이 버전에는 $1 페이지가 없습니다
+App/NoPageHint: Chromium의 명령줄 스위치는 계속 사용할 수 있습니다. TiddlyDesktop을 시작할 때 명령줄에 추가하세요. 예: --force-device-scale-factor=1.5
+
+App/Changed/Outside: “$1” 위키가 이 창 밖에서 변경되었습니다.
+App/Changed/OutsideHint: 변경 사항을 보려면 다시 불러오세요. 그냥 계속하면 저장할 때 내 변경 사항과 합쳐집니다.
+App/Changed/Also: “$1” 위키가 이 창 밖에서도 변경되었습니다.
+App/Changed/BroughtIn: 내 변경 사항을 저장했습니다. 다른 쪽의 다음 티들러도 파일에 들어 있습니다:
+App/Changed/WhenLoaded: 위키를 다시 불러오면 볼 수 있습니다.
+App/Changed/LoadAgain: 다시 불러오기
+App/Changed/GoOn: 계속
+App/Changed/More/other: … 외 $1개
+
+App/Unsaved/Closed: 모두 저장되기 전에 “$1” 위키가 닫혔습니다.
+App/Unsaved/Kept: 다음 변경 사항을 보관해 두었습니다:
+App/Unsaved/KeptFrom: $1의 다음 변경 사항을 보관해 두었습니다:
+App/Unsaved/Locked: 보관된 변경 사항은 다른 비밀번호로 암호화되어 있어 지금 비밀번호로는 복원할 수 없습니다.
+App/Unsaved/Bring: 복원
+App/Unsaved/NotNow: 나중에
+App/Unsaved/Throw: 버리기
+
+App/Crashed/Twice: “$1” 위키가 두 번 멈췄습니다.
+App/Crashed/Hint: 저장되지 않은 내용은 보관해 두었습니다.
+App/Crashed/Again: 다시 시도
+App/Crashed/Close: 닫기
+
+App/Copy/Exists: $1 항목이 이미 있습니다. 다른 이름을 선택하세요.
+App/Copy/ExistsOrOpen: $1 항목이 이미 있습니다. 다른 이름을 선택하거나, 대신 그 항목을 여세요.
+App/Copy/Open: $1 항목이 열려 있습니다. 먼저 닫거나 다른 이름을 선택하세요.
+App/Copy/Nothing: $1에 복사할 내용이 없습니다
+App/Copy/NoWiki: $1에 TiddlyWiki가 없습니다
+App/Copy/Answered: $1에서 상태 코드 $2 응답을 받았습니다
+App/Copy/NotReached: $1에 연결할 수 없습니다.
+App/Copy/Offline: tiddlywiki.com에 연결할 수 없어서 새 위키에는 TiddlyDesktop에 포함된 TiddlyWiki $1 버전을 사용합니다.
+App/Copy/NoWikiAt: $1에 위키가 없습니다
+App/Copy/NoCredentials: 로그인 정보 파일이 없습니다: $1
+
+App/Save/Empty: 빈 위키는 저장하지 않습니다
+App/Save/NotThere: 이 위키는 $1에 쓸 수 없습니다
+App/Save/OneAtATime: 위키 폴더에서는 티들러를 한 번에 하나씩 복원합니다.
+App/Save/SameMoment: 같은 순간에 위키가 저장되었습니다. 다시 시도하세요.
+App/Save/Unreadable: 이 버전은 더 이상 읽을 수 없습니다.
+
+App/Make/OnlyTiddlyWiki5: TiddlyWiki 5 파일만 업데이트할 수 있습니다.
+App/Make/Encrypted: 이 위키는 암호화되어 있어 위키 자체에서만 내용을 읽을 수 있습니다.
+App/Make/NoTiddlers: $1에서 티들러를 찾을 수 없습니다
+App/Make/OtherFile: 이 위키는 TiddlyWiki가 옆에 있는 별도의 파일에 들어 있습니다. 그 파일과 함께만 업데이트할 수 있습니다.
+App/Make/Lost: 다음 내용이 손실될 수 있어 아무것도 변경하지 않았습니다: $1
+App/Make/Already: 이 위키는 이미 TiddlyWiki $1 버전입니다.
+App/Make/Pictures/other: 이미지와 기타 파일 $1개가 새 위키의 “files” 폴더에 있습니다.
+App/Make/NoPictures/other: 티들러 $1개에 함께 가져오지 못한 파일이 표시되어 있습니다.
+App/Make/Files/other: 파일 $1개가 들어 있는 “files” 폴더가 새 위키 옆에 있습니다. 새 위키는 이 폴더의 이미지를 표시합니다.
+App/Make/NoFiles/other: $2에 같은 이름의 파일이 이미 있어 파일 $1개를 복사하지 않았습니다.
+App/Make/NoFolder: $1에 위키가 없습니다
+App/Make/Stopped: TiddlyWiki가 시작하는 중에 중지되었습니다
+
+App/Phone/AccessTitle: 파일 접근 권한
+App/Phone/AccessText: 위키는 이 기기에 있는 일반 파일이며, 원하는 곳에 둘 수 있습니다. 그 자리에서 위키를 열고 저장하려면 TiddlyDesktop에 모든 파일에 대한 접근 권한이 필요합니다.
+App/Phone/AccessYes: 설정으로 이동
+App/Phone/NoAccess: TiddlyDesktop에 파일 접근 권한이 없습니다.
+App/Phone/NoPath: 이 파일은 기기 자체에 저장되어 있지 않아 여기에서 열 수 없습니다. 먼저 기기로 복사하세요.
+App/Phone/Missing: 이동했거나 이름이 바뀌었거나 삭제되었습니다. 또는 카드가 기기에 없습니다.
+App/Phone/Closed: 이 위키는 더 이상 열려 있지 않습니다.
+App/Phone/FolderName: 새 폴더 이름
+App/Phone/Unsaved: “$1” 위키에 저장하지 않은 변경 사항이 있습니다.
+App/Phone/UnsavedHint: 지금 닫으면 변경 사항이 사라집니다.
+App/Phone/KeepOpen: 열어 두기
+App/Phone/CloseAnyway: 저장하지 않고 닫기
+App/Phone/NotReachable: 다른 기기에서 “$1” 위키에 연결할 수 없습니다
+App/Phone/OpenLink: 이 링크를 다른 앱으로 열까요?
+App/Phone/NoApp: 이 기기에는 이 항목을 열 수 있는 앱이 없습니다.
+App/Phone/SavedTo: “다운로드”에 저장됨: $1
+App/Phone/NotSaved: “$1” 항목을 저장할 수 없습니다.
+App/Phone/NotInListHint: 목록에 추가하면 이 위키로 연결되는 링크가 작동합니다.
+App/Phone/LeftBehind: 저장되지 않은 내용이 있습니다
+App/Phone/Search: 검색
+App/Phone/NewNote: 새 메모
+App/Phone/NoteTitle: 제목 (선택 사항)
+App/Phone/NoteText: 메모를 입력하세요
+App/Phone/NoteKeep: 저장
+App/Phone/NoteKept: 위키 목록의 메모함에 넣었습니다
+App/Phone/NoteLarge: 이 이미지는 메모에 넣기에 너무 큽니다.
+App/Phone/NoteFailed: 메모를 저장할 수 없습니다.
+App/Phone/Find: 이 위키에서 찾기
+App/Phone/Previous: 이전
+App/Phone/Next: 다음
+App/Phone/Close: 닫기
+App/Phone/Size: 글자 크기. 탭하면 원래 크기로 돌아갑니다.
+App/Phone/Smaller: 글자 작게
+App/Phone/Larger: 글자 크게
+App/Phone/Links: 링크
+App/Phone/CopyLinkTo: 다른 위키에 넣을 링크 복사
+App/Phone/WholeWiki: “$1” 위키 전체
+App/Phone/SearchTiddlers: 이 위키의 모든 티들러 검색
+App/Phone/NoTiddler: 이 내용이 있는 제목이 없습니다.
+App/Phone/LinkToWiki: 다른 위키로 링크
+App/Phone/SearchWikis: 다른 위키 검색
+App/Phone/LinkCopied: 링크 복사됨
+App/Phone/PullHint: 위키를 맨 위에서 아래로 당기면 텍스트를 찾거나 크기를 바꿀 수 있습니다
+App/Phone/NoHelper: 이 기기에서 TiddlyDesktop의 도우미 프로세스가 시작되지 않습니다.

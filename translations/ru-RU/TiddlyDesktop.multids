@@ -1,0 +1,441 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: ОК
+Common/Cancel: Отмена
+
+Toolbar/AddWiki: Добавить вики
+Toolbar/AddWikiFile: Добавить вики-файл
+Toolbar/AddWikiFileHint: Один HTML-файл с TiddlyWiki
+Toolbar/AddWikiFolder: Добавить вики-папку
+Toolbar/AddWikiFolderHint: Папка, в которой есть файл tiddlywiki.info
+Toolbar/CreateWiki: Создать новую вики
+Toolbar/CreateWikiFile: Создать новый вики-файл
+Toolbar/CreateWikiFileHint: Один HTML-файл с TiddlyWiki $1
+Toolbar/CreateWikiFolder: Создать новую вики-папку
+Toolbar/CreateWikiFolderHint: Папка, в которой каждая заметка хранится в отдельном файле
+Toolbar/MyWiki: Моя вики
+Toolbar/CreateFromTemplate: Создать из шаблона
+Toolbar/NoTemplates: Шаблонов нет — см. «Настройки»
+Toolbar/Source: (из $1)
+Toolbar/CloneExisting: Скопировать существующую вики
+Toolbar/NoWikisToClone: Нет вики, которые можно скопировать
+Toolbar/Settings: Настройки
+Toolbar/Help: Справка
+Toolbar/Backstage: Закулисье
+
+List/SearchPlaceholder: поиск
+List/ClearSearch: Очистить поиск
+List/DeleteUnusedTags: удалить неиспользуемые метки
+List/Empty: Для начала добавьте файл или папку TiddlyWiki. Нажмите одну из кнопок выше или перетащите файл или папку сюда из файлового менеджера.
+List/NoneFound: Ни в одном названии вики этого нет.
+List/Drop: Перетащите сюда файлы TiddlyWiki, чтобы добавить их
+
+Row/Untitled: Без названия
+Row/Open: открыть
+Row/Reveal: показать
+Row/History: история
+Row/HistoryHint: Прежние версии этой вики
+Row/Remove: убрать
+Row/Advanced: дополнительно
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: обновить
+Row/UpdateHint: Обновить эту вики до версии TiddlyWiki из TiddlyDesktop
+
+Advanced/EnableBackups: делать резервные копии
+Advanced/RevealBackups: показать резервные копии
+Advanced/Links: ссылки
+Advanced/LinksHint: Ссылки между этой вики и другими
+Advanced/ToFolder: сделать из неё папку…
+Advanced/ToFolderHint: Создаёт из этого файла вики-папку, в которой каждая заметка хранится в отдельном файле. Эта вики останется без изменений.
+Advanced/ToFile: сделать из неё один файл…
+Advanced/ToFileHint: Создаёт из этой папки один файл. Эта вики останется без изменений.
+Advanced/Converting: Создаётся ещё одна вики …
+Advanced/Title: Название:
+Advanced/Host: Хост:
+Advanced/Port: Порт:
+Advanced/Credentials: Учётные данные:
+Advanced/Readers: Чтение:
+Advanced/Writers: Запись:
+
+Update/Question: Обновить TiddlyWiki с версии $1 до $2?
+Update/Hint: Плагины, которые входят в TiddlyWiki, тоже будут обновлены. Нынешнее состояние вики останется в её истории, так что вернуться можно в любой момент.
+Update/Prerelease: Предварительная версия — это версия TiddlyWiki, работа над которой ещё идёт.
+Update/Yes: Обновить
+Update/Working: Обновление …
+Update/Done: Теперь в этой вики TiddlyWiki $1.
+Update/Plugins: Обновлены плагины: $1.
+Update/Own: Некоторые части TiddlyWiki в этой вики переделаны и останутся как есть: $1.
+Update/Advice: Если что-то перестанет работать как раньше, выберите в истории предыдущую версию.
+Update/History: История
+Update/Failed: Вики не обновлена.
+
+Found/Title: В ваших вики
+Found/None: Ни в одной заметке этого нет.
+Found/Count/one: $1 заметка
+Found/Count/few: $1 заметки
+Found/Count/many: $1 заметок
+Found/Count/other: $1 заметки
+Found/Best/one: $1 заметка, показаны лучшие $2
+Found/Best/few: $1 заметки, показаны лучшие $2
+Found/Best/many: $1 заметок, показаны лучшие $2
+Found/Best/other: $1 заметки, показаны лучшие $2
+
+Inbox/Title: Входящие
+Inbox/Put: Поместить в…
+Inbox/Waiting: Исчезнет, когда вики «$1» будет сохранена
+Inbox/Delete: Удалить эту записку
+Inbox/NoWiki: Сначала добавьте вики.
+Inbox/Unnamed: Записка $1
+
+Note/Window: Новая записка
+Note/Title: Заголовок, если он нужен
+Note/Text: Запишите что-нибудь
+Note/Hint: Она подождёт во «Входящих» в списке вики, пока вы не найдёте ей место.
+Note/Keep: Сохранить
+
+History/Window: История вики «$1»
+History/Find: Найти заметку
+History/None: Прежних версий пока нет. Теперь они будут появляться при каждом сохранении вики.
+History/Today: Сегодня в $1
+History/Yesterday: Вчера в $1
+History/Time: 0hh:0mm
+History/Date: DD MMM в 0hh:0mm
+History/DateAndYear: DD MMM YYYY в 0hh:0mm
+History/Now: сейчас
+History/First: Первая версия
+History/OnlySettings: Только настройки
+History/WithDeleted: $1 (удалена)
+History/More/one: и ещё $1
+History/More/few: и ещё $1
+History/More/many: и ещё $1
+History/More/other: и ещё $1
+History/Choose: Выберите версию, чтобы посмотреть, что в ней изменилось.
+History/Back: Вернуться к этой версии
+History/BackHint: Нынешнее состояние вики останется отдельной версией
+History/Save: Сохранить как файл…
+History/Changed: Изменённые
+History/New: Новые
+History/Deleted: Удалённые
+History/System: Настройки и системные заметки
+History/Restore: Восстановить
+History/StateNow: сейчас
+History/StateDeleted: удалена
+
+Links/Window: Ссылки вики «$1»
+Links/In: Ссылки сюда из других вики
+Links/NoneToTiddler: Ни в одной другой вики из списка нет ссылок на эту заметку.
+Links/NoneToWiki: Ни в одной другой вики из списка нет ссылок на эту.
+Links/Out: Ссылки на другие вики
+Links/NoneOut: В этой вики нет ссылок на другие вики из списка.
+Links/LeadsTo: ведёт к заметке «$1»
+Links/LeadsToWiki: ведёт к самой вики
+Links/From: из заметки «$1»
+Links/HintComputer: Чтобы создать ссылку, щёлкните правой кнопкой мыши по тексту, который вы пишете, и выберите «Ссылка на заметку в другой вики». Или щёлкните правой кнопкой мыши по заметке, выберите «Копировать ссылку» и вставьте её в заметку другой вики. Ссылка находит вики по имени, поэтому она работает и тогда, когда обе вики перемещены или находятся на другом компьютере или телефоне.
+Links/HintPhone: Чтобы создать ссылку, удерживайте палец на тексте, который вы пишете, и нажмите «Ссылка на другую вики». Или потяните вики вниз за верхний край, нажмите «Копировать ссылку» и вставьте её в заметку другой вики. Ссылка находит вики по имени, поэтому она работает и тогда, когда обе вики перемещены или находятся на другом компьютере или телефоне.
+Links/Copy: Копировать ссылку
+Links/CopyHint: Копировать ссылку на эту заметку для другой вики
+
+Merge/Window: Две версии вики «$1»
+Merge/Whole: Пока вики была открыта, её файл был изменён извне. Сравнить две версии нельзя, потому что заметки зашифрованы или файл устроен иначе.
+Merge/KeepBoth: Оставить обе
+Merge/KeepMine: Оставить только мою
+Merge/WholeHint: «Оставить обе» запишет вашу версию в новый файл рядом с вики, а в окне появится другая. «Оставить только мою» запишет вашу версию поверх другой, а та останется в резервных копиях.
+Merge/Tiddlers: Пока вики была открыта, её файл был изменён извне. Почти всё уже объединено, но эти заметки изменены с обеих сторон. Какую версию вы хотите оставить?
+Merge/Mine: Ваша, из открытого окна
+Merge/Theirs: Другая, из файла
+Merge/Deleted: Удалена
+Merge/Save: Сохранить вики
+Merge/Kept: Обе версии останутся в истории вики.
+Merge/Beside: Ваша версия теперь в отдельном файле: $1
+Merge/Saved: Сохранено.
+
+Settings/Window: Настройки TiddlyDesktop
+Settings/Version: Версия $1
+Settings/Missing: Этой заметки нет.
+Settings/ResetToDefault: Вернуть значение по умолчанию
+
+Settings/Backups: Резервные копии
+Settings/Backups/Classic: (Резервные копии для вики ~TiddlyWiki Classic настраиваются в самой вики, см. "txtBackupFolder" в ~AdvancedOptions.)
+
+Settings/Flags: Флаги Chromium
+Settings/Flags/Text: Эти флаги управляют Chromium — браузером, который встроен в ~TiddlyDesktop.
+Settings/Flags/Reference: Справочник по флагам Chromium
+Settings/Flags/Open: Открыть флаги Chromium
+
+Settings/Keys: Поиск и записки
+Settings/Keys/Text: Эти сочетания клавиш действуют в любой программе, пока работает ~TiddlyDesktop. Поиск просматривает заметки всех вики из списка, открыты они или нет. Новая записка попадает во «Входящие» в списке вики.
+Settings/Keys/Search: Поиск
+Settings/Keys/Note: Новая записка
+Settings/Keys/Taken: Это сочетание клавиш уже занято другой программой, или рабочая среда не даёт программам назначать клавиши.
+Settings/Keys/Unknown: Такого сочетания клавиш нет.
+Settings/Keys/Background: Оставлять TiddlyDesktop работать в области уведомлений, когда закрыто последнее окно
+Settings/Keys/Linux: Некоторые рабочие среды Linux, например Hyprland и Sway, управляют всеми клавишами в собственных настройках. Назначьте там клавиши для команд `tiddlydesktop-quicksilver --search` и `tiddlydesktop-quicksilver --note`.
+Settings/Keys/PhoneSearch: Поле поиска в списке вики просматривает заметки всех вики из списка, открыты они или нет.
+Settings/Keys/PhoneNote: Новые записки попадают во «Входящие» в списке вики. Поделитесь текстом или изображением из любого приложения с ~TiddlyDesktop, добавьте на главный экран виджет «Новая записка» или нажмите и удерживайте значок ~TiddlyDesktop.
+
+Settings/Look: Внешний вид
+Settings/Look/OldBrowser: Браузерный движок этого устройства слишком старый для нового внешнего вида, поэтому вы видите внешний вид прежних версий. Чтобы это изменить, обновите «Android System WebView» или Chrome в Play Маркете.
+Settings/Look/Text: Язык, цветовая схема и тема начальной страницы — те же, что в закулисной вики. Их можно выбрать и здесь.
+Settings/Look/Language: Язык
+Settings/Look/Palette: Цветовая схема
+Settings/Look/Theme: Тема
+Settings/Look/More: Другие темы есть в библиотеке плагинов закулисной вики.
+Settings/Look/New: Новый внешний вид
+Settings/Look/Original: Внешний вид прежних версий
+
+Settings/Memory: Скорость и память
+Settings/Memory/Pictures: Показывать снимок вики, пока она запускается
+Settings/Memory/PicturesHint: Снимок делается, когда вики запустилась, и остаётся на этом устройстве. Снимки зашифрованных вики не делаются никогда.
+Settings/Memory/Sleep: Усыплять вики, если ими не пользовались <<minutes>> мин.
+Settings/Memory/SleepHint: Спящая вики освобождает память и показывает свой снимок. Она просыпается, когда вы на неё нажимаете, и в ней открыты те же заметки. Вики с несохранёнными изменениями или открытым редактором не засыпает. Если указать 0, не засыпает ни одна вики.
+
+Settings/Templates: Шаблоны
+Settings/Templates/Empty: Пустой файл TiddlyWiki
+Settings/Templates/EmptyPrerelease: Пустой файл TiddlyWiki (предварительная версия)
+Settings/Templates/Delete: Удалить
+Settings/Templates/DeleteHint: Удалить этот шаблон
+Settings/Templates/BuiltIn: (встроенный)
+Settings/Templates/New: Добавить новый шаблон
+Settings/Templates/Caption: Название:
+Settings/Templates/Source: Источник:
+Settings/Templates/Invalid: Неверный источник
+Settings/Templates/Add: Добавить шаблон
+Settings/Templates/Patterns: Источник должен соответствовать одному из этих образцов:
+Settings/Templates/Examples: Примеры:
+
+Settings/UserConfig: Папка конфигурации
+Settings/UserConfig/Text: В этой папке ~TiddlyDesktop хранит свои настройки. Во вложенной папке `user-config-tiddlywiki` находится закулисная вики. Если с ~TiddlyDesktop возникли проблемы, можно удалить всю папку конфигурации: тогда ~TiddlyDesktop вернётся к настройкам по умолчанию.
+Settings/UserConfig/Open: Открыть папку конфигурации
+
+Settings/WikiListTitle: Заголовок окна со списком вики
+
+Help/Window: Справка TiddlyDesktop
+Help/Select: Выберите раздел в оглавлении. Нажмите на стрелку, чтобы раскрыть раздел.
+Help/Introduction: Введение
+Help/Introduction/Version: Это TiddlyDesktop версии $1
+Help/Usage: Использование
+Help/Backups: Резервные копии
+Help/Internals: Внутреннее устройство
+Help/Development: Разработка
+
+Backstage/Title: Закулисье ~TiddlyDesktop
+Backstage/Subtitle: за кулисами ~TiddlyDesktop
+Backstage/ThisFolder: эту папку
+
+App/OK: ОК
+App/Cancel: Отмена
+App/Allow: Разрешить
+App/DontAllow: Не разрешать
+App/Open: Открыть
+App/Later: Позже
+
+App/Menu/File: Файл
+App/Menu/WikiList: Список вики
+App/Menu/NewWiki: Новая вики…
+App/Menu/NewFolderWiki: Новая вики-папка…
+App/Menu/OpenFile: Открыть файл…
+App/Menu/OpenFolder: Открыть папку…
+App/Menu/CloseWindow: Закрыть окно
+App/Menu/Quit: Выход
+App/Menu/Edit: Правка
+App/Menu/Undo: Отменить
+App/Menu/Redo: Повторить
+App/Menu/Cut: Вырезать
+App/Menu/Copy: Копировать
+App/Menu/Paste: Вставить
+App/Menu/PasteAndMatchStyle: Вставить и согласовать стиль
+App/Menu/Delete: Удалить
+App/Menu/SelectAll: Выбрать все
+App/Menu/Link: Ссылка на заметку в другой вики…
+App/Menu/Find: Найти…
+App/Menu/FindNext: Найти далее
+App/Menu/FindPrevious: Найти ранее
+App/Menu/View: Вид
+App/Menu/Reload: Перезагрузить
+App/Menu/ActualSize: Фактический размер
+App/Menu/ZoomIn: Увеличить
+App/Menu/ZoomOut: Уменьшить
+App/Menu/FullScreen: Полноэкранный режим
+App/Menu/DevTools: Инструменты разработчика
+App/Menu/Window: Окно
+App/Menu/Minimize: Свернуть
+App/Menu/Zoom: Изменить масштаб
+App/Menu/Front: Все окна — на передний план
+App/Menu/About: О программе $1
+App/Menu/Services: Службы
+App/Menu/Hide: Скрыть $1
+App/Menu/HideOthers: Скрыть остальные
+App/Menu/ShowAll: Показать все
+App/Menu/QuitApp: Завершить $1
+
+App/Tray/Search: Поиск
+App/Tray/NewNote: Новая записка
+App/Tray/Settings: Настройки
+App/Tray/Help: Справка
+
+App/Page/AddWord: Добавить в словарь
+App/Page/OpenLink: Открыть ссылку в браузере
+App/Page/CopyLink: Копировать ссылку
+App/Page/CopyImage: Копировать изображение
+App/Page/SaveImage: Сохранить изображение как…
+App/Page/Link: Ссылка на заметку в другой вики…
+App/Page/CopyLinkTo: Копировать ссылку на «$1»
+App/Page/Links: Ссылки на неё из других вики
+
+App/Bar/Find: Найти на странице
+App/Bar/Previous: Назад (Shift+Enter)
+App/Bar/Next: Далее (Enter)
+App/Bar/Close: Закрыть (Esc)
+App/Bar/Count: $1 из $2
+App/Bar/NotFound: не найдено
+App/Bar/Smaller: Мельче
+App/Bar/Larger: Крупнее
+App/Bar/Reset: Сбросить
+App/Bar/Link: Ссылка на заметку в другой вики
+App/Bar/Tiddlers: Заметки
+App/Bar/WikiItself: Сама вики, $1
+App/Bar/NoTiddler: Ни в одной заметке других ваших вики этого нет.
+App/Bar/NoCursor: Курсор не стоит в тексте, поэтому ссылка будет скопирована. Вставьте её туда, куда нужно.
+App/Bar/Copied: Ссылка скопирована.
+
+App/Choose/NewWiki: Новая вики
+App/Choose/NewFolderWiki: Новая вики-папка
+App/Choose/CreateFolder: Создать папку
+App/Choose/MyWiki: Моя вики
+
+App/Wiki/NotOpened: Не удалось открыть эту вики
+App/Wiki/NotAWiki: Выберите файл TiddlyWiki с расширением .html или папку, в которой есть файл tiddlywiki.info.
+App/Wiki/Missing: Она перемещена, переименована или удалена, либо её диск не подключён.
+App/Wiki/OpenFailed: Не удалось открыть вики.
+App/Wiki/NotCreated: Не удалось создать вики
+App/Wiki/SaveFirst: В вики «$1» есть несохранённые изменения. Сначала сохраните её.
+App/Wiki/DidNotStart: Вики «$1» не запустилась.
+App/Wiki/NoTiddlers: Это не TiddlyWiki, в которую можно добавлять заметки.
+App/Wiki/IsOpen: Эта вики открыта. Выберите другое имя.
+App/Wiki/NewReady: Новая вики готова.
+App/Wiki/NotInList: Вики «$1» нет в списке.
+App/Wiki/NotInListHint: Ссылки на неё заработают, когда вы её хотя бы раз откроете.
+App/Wiki/FindIt: Найти…
+App/Wiki/Permission: Разрешить вики «$1» использовать: $2?
+App/Wiki/ShowFiles: Разрешить вики «$1» показывать файлы из этой папки?
+App/Wiki/OpenLink: Открыть эту ссылку в другой программе?
+App/Wiki/NotReachable: Вики «$1» недоступна для других компьютеров
+App/Wiki/NoFile: У этого окна нет вики-файла
+App/Wiki/NotSaved: Ваши изменения не сохранены.
+App/Wiki/StillNotSaved: Вики не сохранена.
+
+App/NoPage: В этой версии нет страницы для $1
+App/NoPageHint: Ключи Chromium всё равно работают: добавьте их в командную строку при запуске TiddlyDesktop, например --force-device-scale-factor=1.5
+
+App/Changed/Outside: Вики «$1» изменена вне этого окна.
+App/Changed/OutsideHint: Загрузите её заново, чтобы увидеть изменения. Если продолжить без них, при сохранении они будут объединены с вашими.
+App/Changed/Also: Вики «$1» изменена и вне этого окна.
+App/Changed/BroughtIn: Ваши изменения сохранены, и в файле есть также эти заметки с другой стороны:
+App/Changed/WhenLoaded: Вы увидите их, когда вики загрузится заново.
+App/Changed/LoadAgain: Загрузить заново
+App/Changed/GoOn: Продолжить
+App/Changed/More/one: … и ещё $1
+App/Changed/More/few: … и ещё $1
+App/Changed/More/many: … и ещё $1
+App/Changed/More/other: … и ещё $1
+
+App/Unsaved/Closed: Вики «$1» закрылась до того, как всё было сохранено.
+App/Unsaved/Kept: Эти изменения не потеряны:
+App/Unsaved/KeptFrom: Эти изменения от $1 не потеряны:
+App/Unsaved/Locked: Изменения не потеряны, но зашифрованы другим паролем, поэтому с нынешним паролем их не вернуть.
+App/Unsaved/Bring: Вернуть их
+App/Unsaved/NotNow: Не сейчас
+App/Unsaved/Throw: Отбросить их
+
+App/Crashed/Twice: Вики «$1» дважды аварийно завершила работу.
+App/Crashed/Hint: Несохранённые изменения не потеряны.
+App/Crashed/Again: Попробовать снова
+App/Crashed/Close: Закрыть
+
+App/Copy/Exists: $1 уже существует. Выберите другое имя.
+App/Copy/ExistsOrOpen: $1 уже существует. Выберите другое имя или откройте существующую вики.
+App/Copy/Open: Вики $1 открыта. Сначала закройте её или выберите другое имя.
+App/Copy/Nothing: Здесь нечего копировать: $1
+App/Copy/NoWiki: Здесь нет TiddlyWiki: $1
+App/Copy/Answered: Ответ от $1: $2
+App/Copy/NotReached: Не удалось связаться с $1.
+App/Copy/Offline: Не удалось связаться с tiddlywiki.com, поэтому в новой вики будет TiddlyWiki из состава TiddlyDesktop, версия $1.
+App/Copy/NoWikiAt: Здесь нет вики: $1
+App/Copy/NoCredentials: Файла с учётными данными нет: $1
+
+App/Save/Empty: Пустая вики не будет сохранена
+App/Save/NotThere: Этой вики нельзя записывать в $1
+App/Save/OneAtATime: В вики-папке заметки восстанавливаются по одной.
+App/Save/SameMoment: Вики сохранялась в этот же момент. Попробуйте ещё раз.
+App/Save/Unreadable: Эту версию больше нельзя прочитать.
+
+App/Make/OnlyTiddlyWiki5: Обновить можно только файл с TiddlyWiki 5.
+App/Make/Encrypted: Эта вики зашифрована, поэтому прочитать её может только она сама.
+App/Make/NoTiddlers: Заметок не найдено: $1
+App/Make/OtherFile: TiddlyWiki этой вики хранится в отдельном файле рядом с ней. Обновить её можно только вместе с этим файлом.
+App/Make/Lost: Ничего не изменено, потому что иначе кое-что было бы потеряно: $1
+App/Make/Already: В этой вики уже есть TiddlyWiki $1.
+App/Make/Pictures/one: $1 файл (изображение или другой) теперь лежит в папке «files» новой вики.
+App/Make/Pictures/few: $1 файла (изображения и другие) теперь лежат в папке «files» новой вики.
+App/Make/Pictures/many: $1 файлов (изображения и другие) теперь лежат в папке «files» новой вики.
+App/Make/Pictures/other: $1 файла (изображения и другие) теперь лежат в папке «files» новой вики.
+App/Make/NoPictures/one: $1 заметка показывает файл, который не удалось перенести.
+App/Make/NoPictures/few: $1 заметки показывают файлы, которые не удалось перенести.
+App/Make/NoPictures/many: $1 заметок показывают файлы, которые не удалось перенести.
+App/Make/NoPictures/other: $1 заметки показывают файлы, которые не удалось перенести.
+App/Make/Files/one: Папка «files» с $1 файлом теперь лежит рядом с новой вики, которая берёт изображения оттуда.
+App/Make/Files/few: Папка «files» с $1 файлами теперь лежит рядом с новой вики, которая берёт изображения оттуда.
+App/Make/Files/many: Папка «files» с $1 файлами теперь лежит рядом с новой вики, которая берёт изображения оттуда.
+App/Make/Files/other: Папка «files» с $1 файла теперь лежит рядом с новой вики, которая берёт изображения оттуда.
+App/Make/NoFiles/one: $1 файл не скопирован, потому что в папке $2 уже есть другой с таким же именем.
+App/Make/NoFiles/few: $1 файла не скопированы, потому что в папке $2 уже есть другие с такими же именами.
+App/Make/NoFiles/many: $1 файлов не скопированы, потому что в папке $2 уже есть другие с такими же именами.
+App/Make/NoFiles/other: $1 файла не скопированы, потому что в папке $2 уже есть другие с такими же именами.
+App/Make/NoFolder: Здесь нет вики: $1
+App/Make/Stopped: TiddlyWiki остановилась при запуске
+
+App/Phone/AccessTitle: Доступ к вашим файлам
+App/Phone/AccessText: Ваши вики — обычные файлы на этом устройстве, где бы вы их ни хранили. Чтобы открывать и сохранять их там, TiddlyDesktop нужен доступ ко всем файлам.
+App/Phone/AccessYes: Открыть настройки
+App/Phone/NoAccess: У TiddlyDesktop нет доступа к вашим файлам.
+App/Phone/NoPath: Этот файл хранится не на самом устройстве, поэтому отсюда его не открыть. Сначала скопируйте его на устройство.
+App/Phone/Missing: Файл перемещён, переименован или удалён, либо его карты памяти нет в устройстве.
+App/Phone/Closed: Эта вики уже закрыта.
+App/Phone/FolderName: Имя новой папки
+App/Phone/Unsaved: В вики «$1» есть несохранённые изменения.
+App/Phone/UnsavedHint: Если закрыть её сейчас, они пропадут.
+App/Phone/KeepOpen: Не закрывать
+App/Phone/CloseAnyway: Закрыть без сохранения
+App/Phone/NotReachable: Вики «$1» недоступна для других устройств
+App/Phone/OpenLink: Открыть эту ссылку в другом приложении?
+App/Phone/NoApp: На этом устройстве нет приложения, которое может это открыть.
+App/Phone/SavedTo: Сохранено в папку «Загрузки»: $1
+App/Phone/NotSaved: Не удалось сохранить файл «$1».
+App/Phone/NotInListHint: Добавьте её в список, и ссылки на неё заработают.
+App/Phone/LeftBehind: Не всё было сохранено
+App/Phone/Search: Поиск
+App/Phone/NewNote: Новая записка
+App/Phone/NoteTitle: Заголовок, если он нужен
+App/Phone/NoteText: Запишите что-нибудь
+App/Phone/NoteKeep: Сохранить
+App/Phone/NoteKept: Во «Входящих» в списке вики
+App/Phone/NoteLarge: Это изображение слишком большое для записки.
+App/Phone/NoteFailed: Не удалось сохранить записку.
+App/Phone/Find: Найти в этой вики
+App/Phone/Previous: Назад
+App/Phone/Next: Далее
+App/Phone/Close: Закрыть
+App/Phone/Size: Размер текста. Нажмите, чтобы вернуть исходный размер.
+App/Phone/Smaller: Уменьшить текст
+App/Phone/Larger: Увеличить текст
+App/Phone/Links: Ссылки
+App/Phone/CopyLinkTo: Копировать для другой вики ссылку на
+App/Phone/WholeWiki: Вся вики «$1»
+App/Phone/SearchTiddlers: Поиск по всем заметкам этой вики
+App/Phone/NoTiddler: Ни в одном заголовке этого нет.
+App/Phone/LinkToWiki: Ссылка на другую вики
+App/Phone/SearchWikis: Поиск в других ваших вики
+App/Phone/LinkCopied: Ссылка скопирована
+App/Phone/PullHint: Потяните вики вниз за верхний край, чтобы найти в ней текст или изменить её размер
+App/Phone/NoHelper: Вспомогательный процесс TiddlyDesktop не запускается на этом устройстве.

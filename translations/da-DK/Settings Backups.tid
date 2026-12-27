@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+Der laves automatisk en sikkerhedskopi af filer med TiddlyWiki 5, hver gang en fil bliver overskrevet, når du gemmer. Filens tidligere indhold kopieres til en sikkerhedskopi med et filnavn som `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Stien til sikkerhedskopien kan være en fuld sti eller en relativ sti, der går ud fra den mappe, som ~TiddlyWiki-filen ligger i. Stien kan indeholde disse pladsholdere:
+
+* `$filename$` står for filnavnet på ~TiddlyWiki-filen
+* `$filepath$` står for hele stien til ~TiddlyWiki-filen

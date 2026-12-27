@@ -1,0 +1,422 @@
+title: $:/language/TiddlyDesktop/
+
+Common/OK: OK
+Common/Cancel: Cancella
+
+Toolbar/AddWiki: Adde wiki
+Toolbar/AddWikiFile: Adde file wiki
+Toolbar/AddWikiFileHint: Un file HTML que es un TiddlyWiki
+Toolbar/AddWikiFolder: Adde dossier wiki
+Toolbar/AddWikiFolderHint: Un dossier que contine un file tiddlywiki.info
+Toolbar/CreateWiki: Crea nove wiki
+Toolbar/CreateWikiFile: Crea nove file wiki
+Toolbar/CreateWikiFileHint: Un file HTML, con TiddlyWiki $1
+Toolbar/CreateWikiFolder: Crea nove dossier wiki
+Toolbar/CreateWikiFolderHint: Un dossier ubi cata nota es un file separate
+Toolbar/MyWiki: Mi wiki
+Toolbar/CreateFromTemplate: Crea ab un modello
+Toolbar/NoTemplates: Nulle modello es definite – vide le preferentias
+Toolbar/Source: (de $1)
+Toolbar/CloneExisting: Clona un wiki existente
+Toolbar/NoWikisToClone: Nulle wiki es disponibile pro clonar
+Toolbar/Settings: Preferentias
+Toolbar/Help: Adjuta
+Toolbar/Backstage: Backstage
+
+List/SearchPlaceholder: cerca
+List/ClearSearch: Vacua le cerca
+List/DeleteUnusedTags: dele etiquettas non usate
+List/Empty: Adde un file o dossier de TiddlyWiki pro comenciar. Clicca sur un del buttones in alto, o trahe le file o dossier ab tu gestor de files e lassa lo cader ci.
+List/NoneFound: Nulle wiki ha isto in su titulo.
+List/Drop: Lassa cader ci tu files de TiddlyWiki pro adder los
+
+Row/Untitled: Sin titulo
+Row/Open: aperi
+Row/Reveal: monstra
+Row/History: chronologia
+Row/HistoryHint: Versiones anterior de iste wiki
+Row/Remove: remove
+Row/Advanced: avantiate
+Row/Version: TiddlyWiki $1
+Row/VersionClassic: TiddlyWiki Classic $1
+Row/Update: actualisa
+Row/UpdateHint: Actualisa iste wiki al TiddlyWiki de TiddlyDesktop
+
+Advanced/EnableBackups: activa copias de securitate
+Advanced/RevealBackups: monstra copias de securitate
+Advanced/Links: ligamines
+Advanced/LinksHint: Ligamines inter iste wiki e alteres
+Advanced/ToFolder: face un dossier de isto…
+Advanced/ToFolderHint: Face de iste file un dossier wiki, ubi cata nota es un file separate. Iste wiki remane como illo es.
+Advanced/ToFile: face un sol file de isto…
+Advanced/ToFileHint: Face de iste dossier un sol file. Iste wiki remane como illo es.
+Advanced/Converting: Un altere wiki es create de isto …
+Advanced/Title: Titulo:
+Advanced/Host: Adresse:
+Advanced/Port: Porto:
+Advanced/Credentials: Credentiales:
+Advanced/Readers: Lectores:
+Advanced/Writers: Scriptores:
+
+Update/Question: Actualisar TiddlyWiki de $1 a $2?
+Update/Hint: Le extensiones que veni con TiddlyWiki es etiam actualisate. Le wiki como illo es ora remane in su chronologia, dunque tu pote retornar a omne momento.
+Update/Prerelease: Un version preliminar es un version de TiddlyWiki super le qual on labora ancora.
+Update/Yes: Actualisa
+Update/Working: Actualisation in curso …
+Update/Done: Iste wiki ha ora TiddlyWiki $1.
+Update/Plugins: Extensiones actualisate: $1.
+Update/Own: Illo ha su proprie version de alcun partes de TiddlyWiki, que remane como illos es: $1.
+Update/Advice: Si alique non functiona como antea, selige in su chronologia le version ante iste.
+Update/History: Chronologia
+Update/Failed: Le wiki non ha essite actualisate.
+
+Found/Title: In tu wikis
+Found/None: Nulle nota contine isto.
+Found/Count/one: $1 nota
+Found/Count/other: $1 notas
+Found/Best/other: $1 notas, le melior $2
+
+Inbox/Title: Cassa de entrata
+Inbox/Put: Pone in…
+Inbox/Waiting: Dispare quando $1 es salvate
+Inbox/Delete: Dele iste annotation
+Inbox/NoWiki: Adde primo un wiki.
+Inbox/Unnamed: Annotation $1
+
+Note/Window: Nove annotation
+Note/Title: Titulo, si necessari
+Note/Text: Scribe alique
+Note/Hint: Illo attende in le cassa de entrata del lista de wikis usque tu trova un placia pro illo.
+Note/Keep: Conserva
+
+History/Window: Chronologia de $1
+History/Find: Trova un nota
+History/None: Il non ha ancora versiones anterior. Ab ora, un es conservate cata vice que le wiki es salvate.
+History/Today: Hodie, $1
+History/Yesterday: Heri, $1
+History/Time: 0hh:0mm
+History/Date: DD de MMM, 0hh:0mm
+History/DateAndYear: DD de MMM YYYY, 0hh:0mm
+History/Now: ora
+History/First: Le prime version
+History/OnlySettings: Solmente preferentias
+History/WithDeleted: $1 (delite)
+History/More/other: e $1 plus
+History/Choose: Selige un version pro vider lo que esseva cambiate in illo.
+History/Back: Retorna a iste version
+History/BackHint: Le wiki como illo es ora remane como un version separate
+History/Save: Salva como file…
+History/Changed: Cambiate
+History/New: Nove
+History/Deleted: Delite
+History/System: Preferentias e notas de systema
+History/Restore: Restaura isto
+History/StateNow: ora
+History/StateDeleted: delite
+
+Links/Window: Ligamines de $1
+Links/In: Ligamines ab altere wikis a isto
+Links/NoneToTiddler: Nulle altere wiki in le lista ha un ligamine a iste nota.
+Links/NoneToWiki: Nulle altere wiki in le lista ha un ligamine a iste.
+Links/Out: Ligamines a altere wikis
+Links/NoneOut: Iste wiki non ha ligamines a alteres in le lista.
+Links/LeadsTo: duce a “$1”
+Links/LeadsToWiki: duce al wiki mesme
+Links/From: de “$1”
+Links/HintComputer: Pro facer un ligamine, clicca a dextere sur le texto que tu scribe e selige “Ligamine a un nota in un altere wiki”. O clicca a dextere sur un nota, selige “Copiar ligamine”, e colla lo in un nota de un altere wiki. Un ligamine se basa sur le nomine del wiki, dunque illo functiona ancora quando ambes ha essite displaciate, o es in un altere computator o in un telephono.
+Links/HintPhone: Pro facer un ligamine, tene tu digito sur le texto que tu scribe e tocca “Ligamine a altere wiki”. O tira un wiki a basso ab su parte superior, tocca “Copiar ligamine”, e colla lo in un nota de un altere wiki. Un ligamine se basa sur le nomine del wiki, dunque illo functiona ancora quando ambes ha essite displaciate, o es in un altere computator o in un telephono.
+Links/Copy: Copia ligamine
+Links/CopyHint: Copia un ligamine a iste nota, pro un altere wiki
+
+Merge/Window: Duo versiones de $1
+Merge/Whole: Alique altere ha cambiate le file de iste wiki post que tu lo aperiva. Le duo versiones non pote esser comparate, proque le notas es codificate o le file ha un altere forma.
+Merge/KeepBoth: Conserva ambes
+Merge/KeepMine: Conserva solmente le mie
+Merge/WholeHint: “Conserva ambes” pone tu version in un nove file juxta le wiki, e le fenestra monstra le altere. “Conserva solmente le mie” superscribe le altere, que remane in le copias de securitate.
+Merge/Tiddlers: Alique altere ha cambiate le file de iste wiki post que tu lo aperiva. Le major parte ha jam essite fusionate, ma iste notas esseva cambiate in ambe lateres. Qual version vole tu conservar?
+Merge/Mine: Le tue, ab le fenestra aperte
+Merge/Theirs: Le altere, ab le file
+Merge/Deleted: Delite
+Merge/Save: Salva le wiki
+Merge/Kept: Ambe versiones remane in le chronologia del wiki.
+Merge/Beside: Tu version es ora in un file separate: $1
+Merge/Saved: Salvate.
+
+Settings/Window: Preferentias de TiddlyDesktop
+Settings/Version: Version $1
+Settings/Missing: Iste nota manca.
+Settings/ResetToDefault: Restaura le standard
+
+Settings/Backups: Copias de securitate
+Settings/Backups/Classic: (Le copias de securitate de wikis con ~TiddlyWiki Classic es gerite in le wiki mesme, vide "txtBackupFolder" in ~AdvancedOptions.)
+
+Settings/Flags: Parametros de Chromium
+Settings/Flags/Text: Iste parametros controla Chromium, le navigator intra ~TiddlyDesktop.
+Settings/Flags/Reference: Lista del parametros de Chromium
+Settings/Flags/Open: Aperi le parametros de Chromium
+
+Settings/Keys: Cerca e annotationes
+Settings/Keys/Text: Iste claves functiona in omne programma durante que ~TiddlyDesktop es active. Le cerca percurre le notas de omne wikis in le lista, aperte o non. Un nove annotation va al cassa de entrata del lista de wikis.
+Settings/Keys/Search: Cerca
+Settings/Keys/Note: Nove annotation
+Settings/Keys/Taken: Un altere programma ha jam iste clave, o iste scriptorio non da claves a programmas.
+Settings/Keys/Unknown: Isto non es un clave.
+Settings/Keys/Background: Lassa TiddlyDesktop active in le area de notification quando su ultime fenestra es claudite
+Settings/Keys/Linux: Alcun scriptorios de Linux, como Hyprland e Sway, reserva omne claves pro lor proprie preferentias. Associa los ibi a `tiddlydesktop-quicksilver --search` e `tiddlydesktop-quicksilver --note`.
+Settings/Keys/PhoneSearch: Le campo de cerca del lista de wikis percurre le notas de omne wikis in le lista, aperte o non.
+Settings/Keys/PhoneNote: Nove annotationes va al cassa de entrata del lista de wikis. Comparti texto o un imagine ab ulle application con ~TiddlyDesktop, pone le widget “Nove annotation” sur tu schermo initial, o preme le icone de ~TiddlyDesktop durante un momento.
+
+Settings/Look: Apparentia
+Settings/Look/OldBrowser: Le motor de navigation de iste apparato es troppo vetere pro le nove apparentia, dunque tu vide le apparentia de versiones anterior. Un actualisation de “Android System WebView” o Chrome ab le Play Store cambia isto.
+Settings/Look/Text: Le pagina initial ha le lingua, le paletta e le thema del wiki Backstage. Tu pote etiam seliger los ci.
+Settings/Look/Language: Lingua
+Settings/Look/Palette: Paletta
+Settings/Look/Theme: Thema
+Settings/Look/More: Plus de themas es in le bibliotheca de extensiones del wiki Backstage.
+Settings/Look/New: Le nove apparentia
+Settings/Look/Original: Le apparentia de versiones anterior
+
+Settings/Memory: Velocitate e memoria
+Settings/Memory/Pictures: Monstra un imagine de un wiki durante que illo se aperi
+Settings/Memory/PicturesHint: Le imagine es facite quando le wiki se ha aperite, e remane in iste apparato. Il non ha jammais un imagine de un wiki codificate.
+Settings/Memory/Sleep: Pone a dormir le wikis que non ha essite usate durante <<minutes>> minutas
+Settings/Memory/SleepHint: Un wiki que dormi libera su memoria e monstra un imagine de se mesme. Illo se evelia quando tu clicca sur illo, con le mesme notas aperte. Un wiki con cambios non salvate o con un editor aperte remane eveliate. Con 0, omnes remane eveliate.
+
+Settings/Templates: Modellos
+Settings/Templates/Empty: File de TiddlyWiki vacue
+Settings/Templates/EmptyPrerelease: File de TiddlyWiki vacue (version preliminar)
+Settings/Templates/Delete: Dele
+Settings/Templates/DeleteHint: Dele iste modello
+Settings/Templates/BuiltIn: (integrate)
+Settings/Templates/New: Adde un nove modello
+Settings/Templates/Caption: Nomine:
+Settings/Templates/Source: Fonte:
+Settings/Templates/Invalid: Fonte invalide
+Settings/Templates/Add: Adde modello
+Settings/Templates/Patterns: Le fonte debe haber un de iste formas:
+Settings/Templates/Examples: Exemplos:
+
+Settings/UserConfig: Dossier de configuration del usator
+Settings/UserConfig/Text: In iste dossier ~TiddlyDesktop conserva su configuration interne. Le subdossier `user-config-tiddlywiki` contine le wiki Backstage. Si tu ha problemas con ~TiddlyDesktop, tu pote deler tote le dossier de configuration pro restaurar le preferentias standard de ~TiddlyDesktop.
+Settings/UserConfig/Open: Aperi le dossier de configuration del usator
+
+Settings/WikiListTitle: Titulo del fenestra con le lista de wikis
+
+Help/Window: Adjuta de TiddlyDesktop
+Help/Select: Selige un topico in le tabula de contento. Clicca sur le flecha pro displicar un topico.
+Help/Introduction: Introduction
+Help/Introduction/Version: Isto es TiddlyDesktop version $1
+Help/Usage: Uso
+Help/Backups: Copias de securitate
+Help/Internals: Functionamento interne
+Help/Development: Disveloppamento
+
+Backstage/Title: ~TiddlyDesktop Backstage
+Backstage/Subtitle: detra le coulisses de ~TiddlyDesktop
+Backstage/ThisFolder: iste dossier
+
+App/OK: OK
+App/Cancel: Cancella
+App/Allow: Permitte
+App/DontAllow: Non permitte
+App/Open: Aperi
+App/Later: Plus tarde
+
+App/Menu/File: File
+App/Menu/WikiList: Lista de wikis
+App/Menu/NewWiki: Nove wiki…
+App/Menu/NewFolderWiki: Nove dossier wiki…
+App/Menu/OpenFile: Aperir file…
+App/Menu/OpenFolder: Aperir dossier…
+App/Menu/CloseWindow: Clauder fenestra
+App/Menu/Quit: Quitar
+App/Menu/Edit: Modificar
+App/Menu/Undo: Disfacer
+App/Menu/Redo: Refacer
+App/Menu/Cut: Taliar
+App/Menu/Copy: Copiar
+App/Menu/Paste: Collar
+App/Menu/PasteAndMatchStyle: Collar e adaptar le stilo
+App/Menu/Delete: Deler
+App/Menu/SelectAll: Seliger toto
+App/Menu/Link: Ligamine a un nota in un altere wiki…
+App/Menu/Find: Trovar…
+App/Menu/FindNext: Trovar le sequente
+App/Menu/FindPrevious: Trovar le precedente
+App/Menu/View: Vista
+App/Menu/Reload: Recargar
+App/Menu/ActualSize: Dimension real
+App/Menu/ZoomIn: Aggrandir
+App/Menu/ZoomOut: Reducer
+App/Menu/FullScreen: Activar/disactivar plen schermo
+App/Menu/DevTools: Monstrar/celar utensiles de disveloppator
+App/Menu/Window: Fenestra
+App/Menu/Minimize: Minimisar
+App/Menu/Zoom: Zoom
+App/Menu/Front: Portar omnes in avante
+App/Menu/About: A proposito de $1
+App/Menu/Services: Servicios
+App/Menu/Hide: Celar $1
+App/Menu/HideOthers: Celar alteres
+App/Menu/ShowAll: Monstrar omnes
+App/Menu/QuitApp: Quitar $1
+
+App/Tray/Search: Cercar
+App/Tray/NewNote: Nove annotation
+App/Tray/Settings: Preferentias
+App/Tray/Help: Adjuta
+
+App/Page/AddWord: Adder al dictionario
+App/Page/OpenLink: Aperir ligamine in le navigator
+App/Page/CopyLink: Copiar ligamine
+App/Page/CopyImage: Copiar imagine
+App/Page/SaveImage: Salvar imagine como…
+App/Page/Link: Ligamine a un nota in un altere wiki…
+App/Page/CopyLinkTo: Copiar ligamine a “$1”
+App/Page/Links: Ligamines ab altere wikis a isto
+
+App/Bar/Find: Trova in le pagina
+App/Bar/Previous: Precedente (Shift+Enter)
+App/Bar/Next: Sequente (Enter)
+App/Bar/Close: Claude (Esc)
+App/Bar/Count: $1 de $2
+App/Bar/NotFound: non trovate
+App/Bar/Smaller: Plus parve
+App/Bar/Larger: Plus grande
+App/Bar/Reset: Reinitialisa
+App/Bar/Link: Ligamine a un nota in un altere wiki
+App/Bar/Tiddlers: Notas
+App/Bar/WikiItself: Le wiki mesme, $1
+App/Bar/NoTiddler: Nulle nota in tu altere wikis contine isto.
+App/Bar/NoCursor: Le cursor non es in un texto, dunque le ligamine essera copiate. Colla lo ubi tu lo vole.
+App/Bar/Copied: Le ligamine ha essite copiate.
+
+App/Choose/NewWiki: Nove wiki
+App/Choose/NewFolderWiki: Nove dossier wiki
+App/Choose/CreateFolder: Crea dossier
+App/Choose/MyWiki: Mi wiki
+
+App/Wiki/NotOpened: Iste wiki non poteva esser aperite
+App/Wiki/NotAWiki: Selige un file .html de TiddlyWiki, o un dossier que contine un file tiddlywiki.info.
+App/Wiki/Missing: Illo ha essite displaciate, renominate o delite, o su disco non es connectite.
+App/Wiki/OpenFailed: Le wiki non poteva esser aperite.
+App/Wiki/NotCreated: Le wiki non poteva esser create
+App/Wiki/SaveFirst: “$1” ha cambios que non es salvate. Salva lo primo.
+App/Wiki/DidNotStart: “$1” non se ha aperite.
+App/Wiki/NoTiddlers: Isto non es un TiddlyWiki que pote reciper notas.
+App/Wiki/IsOpen: Iste wiki es aperte. Selige un altere nomine.
+App/Wiki/NewReady: Le nove wiki es preste.
+App/Wiki/NotInList: “$1” non es in le lista de wikis.
+App/Wiki/NotInListHint: Quando illo ha essite aperite un vice, le ligamines a illo functiona.
+App/Wiki/FindIt: Trova lo…
+App/Wiki/Permission: Permitter a “$1” usar: $2?
+App/Wiki/ShowFiles: Permitter a “$1” monstrar files ab iste dossier?
+App/Wiki/OpenLink: Aperir iste ligamine con un altere programma?
+App/Wiki/NotReachable: “$1” non es accessibile pro altere computatores
+App/Wiki/NoFile: Iste fenestra non ha un file wiki
+App/Wiki/NotSaved: Tu cambios non ha essite salvate.
+App/Wiki/StillNotSaved: Le wiki non ha essite salvate.
+
+App/NoPage: Iste version non ha un pagina pro $1
+App/NoPageHint: Le parametros de Chromium functiona totevia: adde los al linea de commando quando tu lancea TiddlyDesktop, per exemplo --force-device-scale-factor=1.5
+
+App/Changed/Outside: “$1” ha essite cambiate foras de iste fenestra.
+App/Changed/OutsideHint: Recarga lo pro vider le cambios. Si tu continua sin illos, illos essera fusionate con le tues quando tu salva.
+App/Changed/Also: “$1” ha etiam essite cambiate foras de iste fenestra.
+App/Changed/BroughtIn: Tu cambios es salvate, e iste notas del altere latere es etiam in le file:
+App/Changed/WhenLoaded: Tu los videra quando le wiki es recargate.
+App/Changed/LoadAgain: Recarga lo
+App/Changed/GoOn: Continua
+App/Changed/More/other: … e $1 plus
+
+App/Unsaved/Closed: “$1” esseva claudite ante que toto esseva salvate.
+App/Unsaved/Kept: Iste cambios ha essite conservate:
+App/Unsaved/KeptFrom: Iste cambios del $1 ha essite conservate:
+App/Unsaved/Locked: Le cambios conservate es codificate con un altere contrasigno, dunque illos non pote esser recuperate con iste.
+App/Unsaved/Bring: Recupera los
+App/Unsaved/NotNow: Non ora
+App/Unsaved/Throw: Abandona los
+
+App/Crashed/Twice: “$1” ha cessate de functionar duo vices.
+App/Crashed/Hint: Lo que non esseva salvate ha essite conservate.
+App/Crashed/Again: Essaya de novo
+App/Crashed/Close: Claude lo
+
+App/Copy/Exists: $1 existe jam. Selige un altere nomine.
+App/Copy/ExistsOrOpen: $1 existe jam. Selige un altere nomine, o aperi lo.
+App/Copy/Open: $1 es aperte. Claude lo primo, o selige un altere nomine.
+App/Copy/Nothing: Il ha nihil a copiar in $1
+App/Copy/NoWiki: Il non ha un TiddlyWiki in $1
+App/Copy/Answered: $1 ha respondite con $2
+App/Copy/NotReached: $1 non poteva esser attingite.
+App/Copy/Offline: tiddlywiki.com non poteva esser attingite, dunque le nove wiki usa le TiddlyWiki que veni con TiddlyDesktop, version $1.
+App/Copy/NoWikiAt: Il non ha un wiki in $1
+App/Copy/NoCredentials: Le file con le credentiales non existe: $1
+
+App/Save/Empty: Un wiki vacue non es salvate
+App/Save/NotThere: Iste wiki non ha le permission de scriber in $1
+App/Save/OneAtATime: In un dossier wiki, le notas es restaurate un a un.
+App/Save/SameMoment: Le wiki esseva salvate al mesme momento. Essaya de novo.
+App/Save/Unreadable: Iste version non pote plus esser legite.
+
+App/Make/OnlyTiddlyWiki5: Solmente un file con TiddlyWiki 5 pote esser actualisate.
+App/Make/Encrypted: Iste wiki es codificate, dunque solmente le wiki mesme pote leger lo.
+App/Make/NoTiddlers: Nulle notas esseva trovate in $1
+App/Make/OtherFile: Iste wiki ha TiddlyWiki in un file separate, juxta illo. Illo pote esser actualisate solmente insimul con ille file.
+App/Make/Lost: Nihil ha essite cambiate, proque alique haberea essite perdite: $1
+App/Make/Already: Iste wiki ha jam TiddlyWiki $1.
+App/Make/Pictures/one: $1 imagine o altere file es ora in le dossier “files” del nove wiki.
+App/Make/Pictures/other: $1 imagines e altere files es ora in le dossier “files” del nove wiki.
+App/Make/NoPictures/one: $1 nota monstra un file que non poteva esser includite.
+App/Make/NoPictures/other: $1 notas monstra files que non poteva esser includite.
+App/Make/Files/one: Le dossier “files” con $1 file es ora juxta le nove wiki, que monstra su imagines ab illo.
+App/Make/Files/other: Le dossier “files” con $1 files es ora juxta le nove wiki, que monstra su imagines ab illo.
+App/Make/NoFiles/one: $1 file non esseva copiate, proque il ha jam un altere con le mesme nomine in $2.
+App/Make/NoFiles/other: $1 files non esseva copiate, proque il ha jam alteres con le mesme nomines in $2.
+App/Make/NoFolder: Il non ha un wiki in $1
+App/Make/Stopped: TiddlyWiki ha cessate de functionar durante le lanceamento
+
+App/Phone/AccessTitle: Accesso a tu files
+App/Phone/AccessText: Tu wikis es files ordinari in iste apparato, ubicunque tu los conserva. Pro aperir e salvar los ibi, TiddlyDesktop ha besonio de accesso a omne files.
+App/Phone/AccessYes: Va al preferentias
+App/Phone/NoAccess: TiddlyDesktop non ha accesso a tu files.
+App/Phone/NoPath: Iste file non es conservate in le apparato mesme, dunque illo non pote esser aperite ab ci. Copia lo primo al apparato.
+App/Phone/Missing: Illo ha essite displaciate, renominate o delite, o su carta non es in le apparato.
+App/Phone/Closed: Iste wiki non es plus aperte.
+App/Phone/FolderName: Nomine del nove dossier
+App/Phone/Unsaved: “$1” ha cambios non salvate.
+App/Phone/UnsavedHint: Si tu lo claude ora, illos essera perdite.
+App/Phone/KeepOpen: Lassa lo aperte
+App/Phone/CloseAnyway: Claude sin salvar
+App/Phone/NotReachable: “$1” non es accessibile pro altere apparatos
+App/Phone/OpenLink: Aperir iste ligamine con un altere application?
+App/Phone/NoApp: Nulle application in iste apparato pote aperir isto.
+App/Phone/SavedTo: Salvate in Discargamentos: $1
+App/Phone/NotSaved: “$1” non poteva esser salvate.
+App/Phone/NotInListHint: Adde lo al lista, e le ligamines a illo functionara.
+App/Phone/LeftBehind: Non toto esseva salvate
+App/Phone/Search: Cerca
+App/Phone/NewNote: Nove annotation
+App/Phone/NoteTitle: Titulo, si necessari
+App/Phone/NoteText: Scribe alique
+App/Phone/NoteKeep: Conserva
+App/Phone/NoteKept: In le cassa de entrata del lista de wikis
+App/Phone/NoteLarge: Iste imagine es troppo grande pro un annotation.
+App/Phone/NoteFailed: Le annotation non poteva esser scribite.
+App/Phone/Find: Trova in iste wiki
+App/Phone/Previous: Precedente
+App/Phone/Next: Sequente
+App/Phone/Close: Claude
+App/Phone/Size: Dimension del texto. Tocca pro le dimension original.
+App/Phone/Smaller: Texto plus parve
+App/Phone/Larger: Texto plus grande
+App/Phone/Links: Ligamines
+App/Phone/CopyLinkTo: Copia un ligamine, pro un altere wiki, a
+App/Phone/WholeWiki: “$1” como un toto
+App/Phone/SearchTiddlers: Cerca in omne notas de iste wiki
+App/Phone/NoTiddler: Nulle titulo contine isto.
+App/Phone/LinkToWiki: Ligamine a altere wiki
+App/Phone/SearchWikis: Cerca in tu altere wikis
+App/Phone/LinkCopied: Ligamine copiate
+App/Phone/PullHint: Tira un wiki a basso ab su parte superior pro trovar texto in illo, o pro cambiar su dimension
+App/Phone/NoHelper: Le processo auxiliar de TiddlyDesktop non se lancea in iste apparato.

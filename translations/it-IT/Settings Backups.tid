@@ -1,0 +1,8 @@
+title: $:/language/TiddlyDesktop/Settings/Backups/Text
+
+Dei file con TiddlyWiki 5 viene creato automaticamente un backup ogni volta che un salvataggio sovrascrive un file. Il contenuto precedente del file viene copiato in un file di backup, con un nome come `\MyData\index.html_backup\index.20150107172517000.html`.
+
+Il percorso del file di backup può essere assoluto oppure relativo alla cartella che contiene il file ~TiddlyWiki. Può contenere questi elementi speciali:
+
+* `$filename$` sta per il nome del file ~TiddlyWiki
+* `$filepath$` sta per il percorso completo del file ~TiddlyWiki
