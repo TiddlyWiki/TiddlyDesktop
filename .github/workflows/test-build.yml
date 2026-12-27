@@ -40,6 +40,8 @@ jobs:
               After the first try to open it: *System Settings*, *Privacy & Security*, *Open Anyway*. On older ones, open it with the right mouse button.
             - **Linux:** make the `AppImage` executable and start it, or unpack the `tar.gz` and start `tiddlydesktop-quicksilver`.
             - **Android 7 or newer:** open the `apk` on the phone and allow it to be installed. Remove the test build before it first, because each build has a key of its own.
+
+            `SHA256SUMS.txt` has the checksum of each file, to see whether a download is complete and unchanged: `sha256sum --ignore-missing -c SHA256SUMS.txt` on Linux, `shasum -a 256 <file>` on a Mac, `Get-FileHash <file>` in the PowerShell of Windows.
         run: gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --prerelease --target "$GITHUB_SHA" --title "Quicksilver test build ${{ github.run_number }}" --notes "$NOTES" >/dev/null
 
   desktop:
@@ -123,3 +125,21 @@ jobs:
           cp android/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk "$file"
           ls -l "$file"
           gh release upload "$TAG" "$file" --clobber --repo "$GITHUB_REPOSITORY"
+
+  # Made from what is in the draft, so it covers what people download. If one of the builds has failed, those of the others count all the same
+  checksums:
+    needs: [draft, desktop, android]
+    if: ${{ !cancelled() && needs.draft.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Into the draft
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir files && cd files
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "TiddlyDesktop-Quicksilver-*"
+          sha256sum -- * > ../SHA256SUMS.txt
+          cat ../SHA256SUMS.txt
+          gh release upload "$TAG" ../SHA256SUMS.txt --clobber --repo "$GITHUB_REPOSITORY"

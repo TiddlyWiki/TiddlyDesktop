@@ -15,7 +15,7 @@ npm run dist            # installers for this platform
 
 A test build for all systems: push to the branch `quicksilver-build` of a fork (`git push fork quicksilver:quicksilver-build`).
 `.github/workflows/test-build.yml` puts the files into a draft release there. Only people who can write to that repository see it,
-until somebody publishes it. Nothing is signed. For the Mac, `identity` and `hardenedRuntime` in `package.json` say so, because
+until somebody publishes it. `SHA256SUMS.txt` there has the checksums of all files. Nothing is signed. For the Mac, `identity` and `hardenedRuntime` in `package.json` say so, because
 a Mac does not start programs without any signature. With a certificate, both have to go.
 
 It keeps its data in its own folder, `TiddlyDesktop-Quicksilver`, and does not touch an installed TiddlyDesktop.
