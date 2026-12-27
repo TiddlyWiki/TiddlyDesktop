@@ -177,19 +177,21 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents { display: grid; grid-template-columns: 220px minmax(0, 1fr); width: 100%; min-height: 100vh; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents { position: sticky; top: 0; align-self: start; justify-self: stretch; box-sizing: border-box; width: auto; min-width: 0; max-width: none; height: 100vh; overflow: auto; margin: 0; padding: 22px 12px; border: 0; border-right: 1px solid var(--line); background: var(--surface); z-index: 1; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents ol ol { padding-left: 14px; }
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents ol ol { padding-left: 20px; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents li { position: relative; margin: 0; font-weight: 450; }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents a { display: block; padding: 6px 12px 6px 22px; border: 0; border-radius: 8px; color: var(--muted); }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents li:not(:has(> button)) > a { padding-left: 14px; }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents a svg { display: none; }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents a:hover { background: var(--hover); color: var(--ink); text-decoration: none; }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .toc-item-selected > a, .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .toc-item-selected > a:hover { background: var(--hover); color: var(--ink); font-weight: 600; }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents li > button { position: absolute; left: 4px; top: 9px; width: 16px; height: 16px; z-index: 1; fill: var(--faint); }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents li > button svg { width: 9px; height: 9px; vertical-align: top; }
+/* An entry is one row: the arrow of a topic with others below it, or an empty place, and the name. All of the row leads there and lights up. */
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .tc-toc-item-row, .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents :is(.toc-item, .toc-item-selected) > .tc-toc-item-row:hover { position: relative; display: flex; align-items: stretch; margin: 0; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); }
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents :is(.toc-item, .toc-item-selected) > .tc-toc-item-row:hover, .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .toc-item-selected > .tc-toc-item-row { margin: 0; border: 0; background: var(--hover); color: var(--ink); }
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .tc-toc-item-row > .tc-toc-link { flex: 1; padding: 6px 12px 6px 14px; border-radius: 8px; color: inherit; font-weight: inherit; text-decoration: none; }
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .toc-item-selected > .tc-toc-item-row > .tc-toc-link { font-weight: 600; }
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .tc-toc-item-row > .tc-toc-link svg, .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .tc-toc-chevron-blank { display: none; }
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents button.tc-toc-chevron { position: absolute; left: 4px; top: 0; bottom: 0; width: 18px; padding: 0; fill: var(--faint); }
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents button.tc-toc-chevron ~ .tc-toc-link { padding-left: 24px; }
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents button.tc-toc-chevron svg { width: 9px; height: 9px; vertical-align: middle; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content { box-sizing: border-box; width: auto; max-width: 760px; margin: 0; padding: 26px 34px 60px; border: 0; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content > :first-child { margin-top: 0; }
 /* Both begin with a space */
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents a, .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content > * > h1:first-child, .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content > h1 { text-indent: -.27em; }
+.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .tc-toc-link, .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content > * > h1:first-child, .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content > h1 { text-indent: -.27em; }
 .td-backstage-tiddler-window .td-big-textarea { width: 100%; margin-bottom: 10px; }
 /* The templates in the settings have their colours written into them */
 .td-backstage-tiddler-window [style*="background:white"] { padding: 12px 14px !important; border: 1px solid var(--line); border-radius: 10px; background: var(--surface) !important; overflow: hidden; }
@@ -218,12 +220,12 @@ body.td-backstage-tiddler-window {
 	.td-backstage-tiddler-window .td-wikilist .td-wiki-panel { grid-column: 1 / -1; }
 	.td-backstage-tiddler-window .tc-tabbed-table-of-contents { display: block; min-height: 0; }
 	/* The topics become a few lines of buttons above the text */
-	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents { position: static; float: none; width: auto; height: auto; padding: 12px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents { display: block; position: static; float: none; width: auto; height: auto; padding: 12px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
 	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents > ol, .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents > div > ol { display: flex; flex-wrap: wrap; gap: 6px; }
-	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents a { padding: 7px 12px; border: 1px solid var(--line); }
-	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents li:not(:has(> button)) > a { padding: 7px 12px; }
-	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents li:has(> button) > a { padding-left: 24px; }
-	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents li > button { left: 7px; top: 12px; }
+	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents :is(.toc-item, .toc-item-selected) > .tc-toc-item-row, .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents :is(.toc-item, .toc-item-selected) > .tc-toc-item-row:hover { border: 1px solid var(--line); }
+	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents ol ol { margin-top: 6px; }
+	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents .tc-toc-item-row > .tc-toc-link { padding: 7px 12px; }
+	.td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents button.tc-toc-chevron ~ .tc-toc-link { padding-left: 24px; }
 	.td-backstage-tiddler-window .tc-tabbed-table-of-contents-content { float: none; width: auto; padding: 20px 18px 48px; }
 }
 /* Fingers need larger targets, and can not point at a row to see what it offers */

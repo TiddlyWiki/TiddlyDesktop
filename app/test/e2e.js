@@ -306,6 +306,9 @@ async function look() {
 	await page("[...document.querySelectorAll('.td-toolbar button')].find(b => b.textContent.trim() === 'Settings').click(); 1");
 	const settings = "$:/TiddlyDesktop/Settings";
 	await sees(settings, "[...document.querySelectorAll('.tc-table-of-contents a')].find(a => a.textContent.trim() === 'Look').click() || 1");
+	// TiddlyWiki has changed how it builds these entries before, and then two areas lit up inside each other
+	const inset = "[...document.querySelectorAll('.tc-table-of-contents li')].map(li => { const a = li.querySelector('a').getBoundingClientRect(), w = li.getBoundingClientRect(); return Math.round(Math.max(w.width - a.width, w.height - a.height)); })";
+	ok("every entry of the settings is one area, up to its frame", await sees(settings, inset + ".every(n => n <= 2) && " + inset + ".length > 4"), await win("backstage://" + settings).webContents.executeJavaScript(inset + ".join()"));
 	await sees(settings, "{ const s = document.querySelector('.td-setting select'); s.value = '$:/palettes/Vanilla'; s.dispatchEvent(new Event('change', {bubbles: true})); 1 }");
 	ok("the palette can be chosen in the settings", await until(async() => (await seen())[0] === "rgb(244, 244, 244)"), (await seen())[0]);
 	win("backstage://" + settings).close();
