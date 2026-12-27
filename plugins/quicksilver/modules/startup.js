@@ -3,7 +3,7 @@ title: $:/plugins/tiddlywiki/quicksilver/startup.js
 type: application/javascript
 module-type: startup
 
-Search in all wikis, their earlier versions, bringing two versions together, new versions of TiddlyWiki, links between
+Search in all wikis, their earlier versions, bringing two versions together, new versions of TiddlyWiki, plugins, links between
 wikis, and the inbox. The work is done outside
 the backstage wiki, see $tw.desktop.ask; here it becomes tiddlers that the windows show.
 
@@ -47,7 +47,13 @@ exports.startup = function() {
 		return false;
 	});
 	// Once the place for a new wiki has been chosen, the menu has done its work
-	for(const message of ["quicksilver-create", "tiddlydesktop-clone-wiki"]) { $tw.rootWidget.addEventListener(message, () => { $tw.popup.cancel(0); }); }
+	for(const kind of ["file", "folder"]) {
+		$tw.rootWidget.addEventListener("quicksilver-edition-" + kind, ({param, files}) => {
+			if(files && files[0]) { desktop.ask("edition", param, kind, files[0].path).catch(e => logger.alert(e.message)); }
+			return false;
+		});
+	}
+	for(const message of ["quicksilver-create", "quicksilver-edition-file", "quicksilver-edition-folder", "tiddlydesktop-clone-wiki"]) { $tw.rootWidget.addEventListener(message, () => { $tw.popup.cancel(0); }); }
 
 	// ---- Which TiddlyWiki a wiki has, and giving it the one of the app ----
 
@@ -89,6 +95,104 @@ exports.startup = function() {
 		desktop.ask("convert", param, files[0].path).catch(alerts).then(() => wiki.deleteTiddler(TEMP + "convert/" + param));
 		return false;
 	});
+
+	// ---- Plugins, themes and languages in a wiki ----
+
+	/*
+	PLUGINS says which wiki they are shown for, and what is happening. Below it is a tiddler for each of them: `installed` is what the
+	wiki has, and `chosen` is what it is to have once the user says so.
+	*/
+	const PLUGINS = TEMP + "plugins", ITEM = PLUGINS + "/", UPDATES = TEMP + "updates/", OPEN = "$:/state/popup/plugins/", ADVANCED = CONFIG + "advanced/";
+	const fieldsOf = title => (wiki.getTiddler(title) || {fields: {}}).fields, items = () => wiki.allTitles().filter(t => t.startsWith(ITEM)).map(fieldsOf);
+	const isOpen = (prefix, url) => !!wiki.getTiddlerText(prefix + url), openIn = prefix => wiki.allTitles().filter(t => t.startsWith(prefix) && wiki.getTiddlerText(t)).map(t => t.slice(prefix.length));
+	const listed = selector => { const list = desktop.windowList.windows.get("WikiListWindow"), found = list && list.doc.querySelector(selector); if(found) { found.scrollIntoView({block: "nearest"}); } };
+	const badge = (url, {updates}) => updates ? put({title: UPDATES + url, text: String(updates)}) : wiki.deleteTiddler(UPDATES + url);
+	let listing = 0;
+	async function listPlugins(url, why = "") {
+		const id = ++listing, same = fieldsOf(PLUGINS).wiki === url, waiting = new Map(same ? items().filter(f => f.chosen !== f.installed).map(f => [f.plugin, f.chosen]) : []);
+		if(!same) {
+			clear("plugins");
+			put({title: PLUGINS, wiki: url, text: "looking"});
+		}
+		let found;
+		try { found = await desktop.ask("plugins", url); } catch(e) {
+			if(id === listing) { clear("plugins/"); put({title: PLUGINS, wiki: url, text: "failed", why: e.message}); }
+			return;
+		}
+		badge(url, found);
+		if(id !== listing) { return; }
+		const wanted = new Set(found.items.map(item => ITEM + item.title));
+		for(const title of wiki.allTitles().filter(t => t.startsWith(ITEM) && !wanted.has(t))) { wiki.deleteTiddler(title); }
+		// What there is something to do with comes first, and then what the wiki has
+		const rank = item => item.newer ? 0 : item.there ? 1 : 2;
+		found.items.sort((a, b) => rank(a) - rank(b)).forEach(({title, section, label, text, version, there, newer, needs, fixed, core}, i) => {
+			const installed = there ? "yes" : "no";
+			put({title: ITEM + title, plugin: title, section, label, text, version, there, newer: newer ? "yes" : "no", installed, chosen: waiting.get(title) || installed, fixed: fixed ? "yes" : "no",
+				// With an older TiddlyWiki, those that belong to it are brought up to date together with it
+				later: newer && core && found.older ? "yes" : "no", needs: needs.join("\n"), order: String(i).padStart(5, "0"), search: [label, text, title].join(" ").toLowerCase()});
+		});
+		put({title: PLUGINS, wiki: url, text: why ? "failed" : "", why, version: found.version, app: found.app, older: found.older ? "yes" : "no"});
+		needed();
+	}
+	// What has been chosen brings along what it needs, and what is not chosen says who needs it
+	function needed(changed = []) {
+		const all = new Map(items().map(f => [f.plugin, f]));
+		for(const f of changed.map(title => all.get(title.slice(ITEM.length))).filter(f => f && f.chosen === "yes" && f.installed === "no")) {
+			for(const other of f.needs.split("\n").map(title => all.get(title)).filter(o => o && o.chosen === "no")) { put(Object.assign({}, other, {chosen: "yes"})); }
+		}
+		for(const f of items()) {
+			const by = f.chosen === "yes" ? "" : items().filter(o => o.chosen === "yes" && o.needs.split("\n").includes(f.plugin)).map(o => o.label).join(", ");
+			if((f["needed-by"] || "") !== by) { put(Object.assign({}, f, {"needed-by": by})); }
+		}
+	}
+	async function changePlugins(add, remove) {
+		const {wiki: url} = fieldsOf(PLUGINS);
+		put(Object.assign({}, fieldsOf(PLUGINS), {text: "working", why: ""}));
+		let why = "";
+		try { await desktop.ask("change-plugins", url, add, remove); } catch(e) { why = e.message; }
+		await listPlugins(url, why);
+	}
+	const countPlugins = async url => {
+		if(fieldsOf(PLUGINS).wiki === url && isOpen(OPEN, url)) { return listPlugins(url); }
+		if(fieldsOf(VERSION + url).kind !== "classic") { badge(url, await desktop.ask("plugins", url).catch(() => ({/* it says so itself when the list is opened */}))); }
+	};
+	const countOpen = () => Promise.all(openIn(ADVANCED).map(countPlugins));
+	on("plugin-update", title => changePlugins(title ? [title] : items().filter(f => f.newer === "yes" && f.later === "no").map(f => f.plugin), []));
+	on("plugin-apply", () => changePlugins(items().filter(f => f.chosen === "yes" && f.installed === "no").map(f => f.plugin), items().filter(f => f.chosen === "no" && f.installed === "yes").map(f => f.plugin)));
+	on("plugin-cancel", () => { items().filter(f => f.chosen !== f.installed).forEach(f => put(Object.assign({}, f, {chosen: f.installed}))); needed(); });
+	// The question is above the list of plugins
+	on("ask-update", url => { put({title: UPDATE + url, text: "ask"}); $tw.popup.cancel(1); setTimeout(() => listed(".td-wiki-panel"), 100); });
+	wiki.addEventListener("change", changes => {
+		const titles = Object.keys(changes), opened = prefix => titles.filter(t => t.startsWith(prefix) && wiki.getTiddlerText(t)).map(t => t.slice(prefix.length));
+		for(const url of opened(OPEN)) { listPlugins(url).then(() => setTimeout(() => listed(".td-plugins"), 50)); }
+		opened(ADVANCED).forEach(countPlugins);
+		const chosen = titles.filter(t => t.startsWith(ITEM));
+		if(chosen.length && fieldsOf(PLUGINS).text === "") { needed(chosen); }
+	});
+
+	// ---- The folders they come from, and the editions for new wikis ----
+
+	const FOLDERS = "$:/config/Quicksilver/Folders/", chosenFolders = kind => wiki.getTiddlerText(FOLDERS + kind, "").split("\n").filter(Boolean);
+	async function showFolders() {
+		const folders = await desktop.ask("folders"), editions = await desktop.ask("editions");
+		clear("folder/");
+		folders.forEach(({kind, path, variable, there, found}, i) => put({title: TEMP + "folder/" + kind + "/" + String(i).padStart(3, "0"), path, kind, variable,
+			text: there ? found ? say("Settings/Folders/Found", found) : say("Settings/Folders/Nothing") : say("Settings/Folders/Missing")}));
+		clear("edition/");
+		editions.forEach(({name, path, text}, i) => put({title: TEMP + "edition/" + String(i).padStart(3, "0"), name, path, text}));
+	}
+	$tw.rootWidget.addEventListener("quicksilver-add-folder", ({param, files}) => {
+		if(files && files[0]) { put({title: FOLDERS + param, text: [...new Set(chosenFolders(param).concat(files[0].path))].join("\n")}); }
+		return false;
+	});
+	on("remove-folder", (kind, {folder}) => {
+		const left = chosenFolders(kind).filter(f => f !== folder);
+		if(left.length) { put({title: FOLDERS + kind, text: left.join("\n")}); } else { wiki.deleteTiddler(FOLDERS + kind); }
+	});
+	const looked = () => Promise.all([showFolders(), countOpen()]).catch(e => logger.log(e.message));
+	// They are other folders now
+	desktop.on("library", looked);
+	setTimeout(looked, 1500);
 
 	// ---- Links between wikis ----
 
@@ -139,6 +243,7 @@ exports.startup = function() {
 	wiki.addEventListener("change", changes => {
 		// What has been found is said in the language of that moment
 		const spoken = "$:/language/TiddlyDesktop/Found/None" in changes, title = Object.keys(changes).find(t => t.startsWith(SEARCH)) || (spoken && wiki.allTitles().find(t => t.startsWith(SEARCH)));
+		if(spoken) { showFolders().catch(e => logger.log(e.message)); }
 		if(spoken && wiki.getTiddler(HISTORY)) { showHistory(current().wiki).catch(e => logger.log(e.message)); }
 		if(!title) { return; }
 		clearTimeout(timer);
@@ -194,6 +299,7 @@ exports.startup = function() {
 	desktop.on("wiki-saved", url => {
 		keepNotes(url);
 		if(isFile(url)) { readVersions([url]).catch(() => { /* only a number in the list */ }); }
+		if(isOpen(ADVANCED, url)) { countPlugins(url); }
 		// The version is written a moment after the wiki
 		if(wiki.getTiddler(HISTORY) && current().wiki === url) { setTimeout(() => showHistory(url).catch(() => {}), 500); }
 	});

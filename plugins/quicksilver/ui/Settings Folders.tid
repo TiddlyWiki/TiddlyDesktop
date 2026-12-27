@@ -1,0 +1,23 @@
+title: $:/TiddlyDesktop/Settings/Folders
+caption: {{$:/language/TiddlyDesktop/Settings/Folders}}
+tags: $:/TiddlyDesktop/Settings
+
+\define folders(kind,caption)
+<h3><$text text={{$:/language/TiddlyDesktop/Plugins/$caption$}}/></h3>
+<$list filter="[prefix[$:/temp/Quicksilver/folder/$kind$/]sort[title]]">
+<div class="td-folder">
+<bdi dir="ltr" class="td-folder-path"><$text text={{!!path}}/></bdi>
+<div class="tc-muted"><$text text={{!!text}}/><$list filter="[{!!variable}!match[]]" variable="name"><$text text=" · "/><$text text={{{ [{$:/language/TiddlyDesktop/Settings/Folders/Variable}split[$1]join<name>] }}}/></$list></div>
+<$list filter="[{!!variable}match[]]" variable="ignore"><$button class="td-button"><$action-sendmessage $message="quicksilver-remove-folder" $param="$kind$" folder={{!!path}}/><$text text={{$:/language/TiddlyDesktop/Row/Remove}}/></$button></$list>
+</div>
+</$list>
+<div class="td-file-input-wrapper"><$button class="td-button"><$text text={{$:/language/TiddlyDesktop/Settings/Folders/Add}}/></$button><$browse nwdirectory="yes" message="quicksilver-add-folder" param="$kind$"/></div>
+\end
+{{$:/language/TiddlyDesktop/Settings/Folders/Text}}
+
+<<folders plugins Plugins>>
+<<folders themes Themes>>
+<<folders languages Languages>>
+<<folders editions Editions>>
+
+{{$:/language/TiddlyDesktop/Settings/Folders/Editions}}

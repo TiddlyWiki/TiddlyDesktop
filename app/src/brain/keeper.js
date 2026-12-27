@@ -62,14 +62,18 @@ module.exports = ({data, settings, tell}) => {
 		await keep(wiki, wiki.path, true);
 	}
 
-	// Put a newer TiddlyWiki into the file. It has to be saved and not be changed meanwhile. Returns {from, to, plugins, own}, see rebuild.js.
-	async function update(wiki, boot) {
-		const stamp = () => { const s = fs.statSync(wiki.path); return s.mtimeMs + " " + s.size; }, before = stamp(), {text, ...made} = await ask("update", {file: wiki.path, boot});
+	// Something in the helper makes a new text for the file. It has to be saved and not be changed meanwhile.
+	async function remake(wiki, task, options) {
+		const stamp = () => { const s = fs.statSync(wiki.path); return s.mtimeMs + " " + s.size; }, before = stamp(), {text, ...made} = await ask(task, Object.assign({file: wiki.path}, options));
 		if(stamp() !== before) { throw new Error(say("Save/SameMoment")); }
 		await replace(wiki, text);
 		tell("wiki-saved", wiki.url);
 		return made;
 	}
+	// Put a newer TiddlyWiki into it. Returns {from, to, plugins, own}, see rebuild.js.
+	const update = (wiki, boot) => remake(wiki, "update", {boot});
+	// Put plugins into it, and take others out. options: {boot, add, remove}, with their titles, see library.js.
+	const plugins = (wiki, options) => remake(wiki, "plugins-in-file", options);
 
-	return {keep, loaded, save, goBack, update, drafts};
+	return {keep, loaded, save, goBack, update, plugins, drafts};
 };

@@ -30,6 +30,7 @@ O campo de pesquisa por cima da lista procura nos títulos das suas wikis e nos 
 
 * ''fazer cópias de segurança'' e ''ver cópias de segurança'' são para as cópias que são feitas de um ficheiro sempre que é guardado
 * ''ligações'' mostra que wikis têm ligações para esta, e vice-versa
+* ''extensões'' para colocar extensões, temas e idiomas na wiki, atualizá-los e removê-los. Um número diz quantos podem ser atualizados
 * ''copiar como pasta'' e ''copiar como ficheiro único'' criam outra wiki do outro tipo
 
 Também é possível aceder às pastas wiki por HTTP a partir de qualquer navegador, desde que a wiki esteja aberta no ~TiddlyDesktop:

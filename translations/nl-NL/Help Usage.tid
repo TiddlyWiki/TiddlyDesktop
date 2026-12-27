@@ -30,6 +30,7 @@ Het zoekveld boven de lijst zoekt naar de titels van je wiki's, en naar tiddlers
 
 * ''back-ups maken'' en ''back-ups tonen'' voor de back-ups die van een bestand worden gemaakt telkens als het wordt opgeslagen
 * ''links'' toont welke wiki's links naar deze wiki hebben, en omgekeerd
+* ''plugins'' om plugins, thema's en talen in de wiki te zetten, ze bij te werken en ze er weer uit te halen. Een getal zegt hoeveel er bijgewerkt kunnen worden
 * ''er een map van maken'' en ''er één bestand van maken'' maken er nog een wiki van, in de andere vorm
 
 Wikimappen zijn ook via HTTP te openen in elke andere browser, zolang de wiki in ~TiddlyDesktop open is:

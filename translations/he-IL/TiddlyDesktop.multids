@@ -46,6 +46,8 @@ Advanced/EnableBackups: הפעלת גיבויים
 Advanced/RevealBackups: הצגת הגיבויים
 Advanced/Links: קישורים
 Advanced/LinksHint: קישורים בין הוויקי הזה לוויקים אחרים
+Advanced/Plugins: פלאגינים
+Advanced/PluginsHint: פלאגינים, תימות ושפות לוויקי הזה
 Advanced/ToFolder: יצירת תיקייה ממנו…
 Advanced/ToFolderHint: יוצר מהקובץ הזה תיקיית ויקי שבה כל טידלר הוא קובץ נפרד. הוויקי הזה נשאר כמו שהוא.
 Advanced/ToFile: יצירת קובץ אחד ממנו…
@@ -57,6 +59,19 @@ Advanced/Port: פורט:
 Advanced/Credentials: פרטי התחברות:
 Advanced/Readers: הרשאת קריאה:
 Advanced/Writers: הרשאת כתיבה:
+
+Plugins/Plugins: פלאגינים
+Plugins/Themes: תימות
+Plugins/Languages: שפות
+Plugins/Editions: מהדורות
+Plugins/Looking: מתבצע חיפוש פלאגינים…
+Plugins/Working: הוויקי משתנה…
+Plugins/NoneFound: לא נמצא דבר.
+Plugins/Own: זו תיקייה בתוך הוויקי עצמו, ואפשר לשנות אותה רק שם.
+Plugins/NeededBy: נחוץ עבור $1
+Plugins/Older: בוויקי הזה יש TiddlyWiki $1, ומה שמגיע כאן עם TiddlyWiki נועד ל־$2. כדאי לעדכן קודם את הוויקי.
+Plugins/Apply: החלת השינויים ($1)
+Plugins/UpdateAll: עדכון הכול ($1)
 
 Update/Question: לעדכן מ־TiddlyWiki $1 ל־TiddlyWiki $2?
 Update/Hint: גם הפלאגינים שמגיעים עם TiddlyWiki מתעדכנים. הוויקי כפי שהוא עכשיו נשאר בהיסטוריה שלו, כך שאפשר לחזור אליו בכל עת.
@@ -159,6 +174,15 @@ Settings/Flags: אפשרויות Chromium
 Settings/Flags/Text: האפשרויות האלה שולטות ב־Chromium, הדפדפן שפועל בתוך ~TiddlyDesktop.
 Settings/Flags/Reference: רשימת האפשרויות של Chromium
 Settings/Flags/Open: פתיחת האפשרויות של Chromium
+
+Settings/Folders: פלאגינים ומהדורות
+Settings/Folders/Text: לכל ויקי ברשימה יש תחת ''מתקדם'' רשימה של פלאגינים, תימות ושפות. היא מציגה את מה שמגיע עם ~TiddlyWiki ואת מה שנמצא בתיקיות האלה. תיקיית ויקי מציינת רק את שמות הפלאגינים שהיא משתמשת בהם, ולכן הם צריכים להישאר במקומם.
+Settings/Folders/Add: הוספת תיקייה…
+Settings/Folders/Found: נמצאו: $1
+Settings/Folders/Nothing: לא נמצא בה דבר.
+Settings/Folders/Missing: התיקייה הזאת לא קיימת.
+Settings/Folders/Variable: מתוך $1
+Settings/Folders/Editions: מהדורות הן תיקיות ויקי להתחיל מהן. הן נמצאות בין התבניות תחת ״יצירת ויקי חדש״.
 
 Settings/Keys: חיפוש ופתקים
 Settings/Keys/Text: הקיצורים האלה פועלים בכל תוכנה כל עוד ~TiddlyDesktop פועל. החיפוש עובר על הטידלרים של כל הוויקים ברשימה, גם אם הם לא פתוחים. פתק חדש נכנס לתיבת הפתקים שברשימת הוויקים.
@@ -390,6 +414,7 @@ App/Make/NoFiles/one: קובץ אחד לא הועתק, כי ב־$2 כבר יש �
 App/Make/NoFiles/two: שני קבצים לא הועתקו, כי ב־$2 כבר יש קבצים אחרים באותם שמות.
 App/Make/NoFiles/other: $1 קבצים לא הועתקו, כי ב־$2 כבר יש קבצים אחרים באותם שמות.
 App/Make/NoFolder: אין ויקי ב־$1
+App/Make/NoPlugin: אין פלאגין בשם $1
 App/Make/Stopped: ההפעלה של TiddlyWiki נעצרה באמצע
 
 App/Phone/AccessTitle: גישה לקבצים שלך

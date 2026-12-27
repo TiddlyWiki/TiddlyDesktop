@@ -9,7 +9,7 @@ is when the app has gone, and only after the last write.
 const http = require("http"), fs = require("fs"), path = require("path");
 const app = __dirname, boot = path.join(app, "tiddlywiki", "boot", "boot.js"), empty = path.join(app, "resources", "empty.html"), {TD_DATA: data, TD_SOCKET: socket, TD_LANGUAGES: wished = "en"} = process.env;
 const {State} = require("./brain/state"), saving = require("./brain/save"), {settled, ask} = require("./brain/helper"), files = require("./brain/files"), wikis = require("./brain/wikis"), {FolderServer, stopAll} = require("./brain/folder-server"),
-	languages = require("./brain/languages"), texts = require("./brain/texts"), {say} = texts;
+	languages = require("./brain/languages"), texts = require("./brain/texts"), library = require("./brain/library"), {say} = texts;
 
 const state = new State(path.join(data, "state.json")), servers = new Map(); // window, or "backstage" -> FolderServer
 // What the messages from here are in: the language of the last time, or at the very first start what the user prefers
@@ -17,7 +17,7 @@ texts.use(state.data.language || languages.speech(languages.pick(wished.split(",
 const load = languages.loader(boot);
 const tell = (event, value) => process.stdout.write("@" + JSON.stringify([event, value]) + "\n");
 // The TiddlyDesktop plugin comes with the app, found the way TiddlyWiki finds any extra plugin library
-process.env.TIDDLYWIKI_PLUGIN_PATH = path.join(app, "resources", "plugins");
+library.use({ours: path.join(app, "resources", "plugins"), picked: state.data.settings.library});
 
 async function serve(window, folder, network, onProblem) {
 	let server = servers.get(window);
@@ -27,7 +27,7 @@ async function serve(window, folder, network, onProblem) {
 }
 
 // Wikis that are open, by their window: {id, path, url, kind, guard}
-const open = new Map(), answers = require("./brain/answers")(data), keeper = require("./brain/keeper")({data, settings: () => state.data.settings, tell});
+const open = new Map(), answers = require("./brain/answers")(data, boot), keeper = require("./brain/keeper")({data, settings: () => state.data.settings, tell});
 const wikiIn = window => { if(!open.has(window)) { throw new Error(say("Phone/Closed")); } return open.get(window); };
 // Copies that were left behind when Android ended the app
 fs.rmSync(path.join(data, "open"), {recursive: true, force: true});
@@ -74,6 +74,16 @@ const calls = {
 		if(!found || found.kind !== "tw5") { throw new Error(say("Make/OnlyTiddlyWiki5")); }
 		return keeper.update(open.get(window) || {id, path: target, url, kind: found.kind}, boot);
 	},
+	// Put plugins into a wiki, and take others out
+	async "change-plugins"({window, id, path: target, url, add, remove}) {
+		const {kind} = files.inspect(target) || {};
+		if(kind !== "folder") { await keeper.plugins(open.get(window) || {id, path: target, url, kind}, {boot, add, remove}); return; }
+		await ask("plugins-in-folder", {folder: target, boot, add, remove});
+		// It has read its plugins when it started
+		await calls["stop-folder"]({window});
+	},
+	// A new wiki from an edition
+	edition: ({edition, dest, folder}) => folder ? ask("folder-from", {edition, dest}) : ask("to-file", {folder: edition, dest, boot}),
 	// A file becomes a folder, or the other way round
 	convert: ({path: target, dest, folder}) => folder ? ask("to-file", {folder: target, dest, boot}) : ask("to-folder", {file: target, dest, boot}),
 	answer({name, args}) {
@@ -110,7 +120,10 @@ const calls = {
 		const {tag, direction, texts: own} = texts.use(JSON.parse(text));
 		state.set("language", {tag, direction, texts: own});
 	},
-	state: ({section, value}) => { state.set(section, value); },
+	state({section, value}) {
+		state.set(section, value);
+		if(section === "settings" && library.use({picked: value.library})) { tell("library", ""); }
+	},
 	flush: () => { state.flush(); }
 };
 

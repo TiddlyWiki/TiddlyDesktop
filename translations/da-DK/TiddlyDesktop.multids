@@ -46,6 +46,8 @@ Advanced/EnableBackups: lav sikkerhedskopier
 Advanced/RevealBackups: vis sikkerhedskopier
 Advanced/Links: links
 Advanced/LinksHint: Links mellem denne wiki og andre
+Advanced/Plugins: udvidelser
+Advanced/PluginsHint: Udvidelser, temaer og sprog til denne wiki
 Advanced/ToFolder: lav en mappe ud af den…
 Advanced/ToFolderHint: Laver en wikimappe ud af denne fil, hvor hver tiddler er sin egen fil. Denne wiki forbliver, som den er.
 Advanced/ToFile: lav en enkelt fil ud af den…
@@ -57,6 +59,19 @@ Advanced/Port: Port:
 Advanced/Credentials: Loginoplysninger:
 Advanced/Readers: Må læse:
 Advanced/Writers: Må skrive:
+
+Plugins/Plugins: Udvidelser
+Plugins/Themes: Temaer
+Plugins/Languages: Sprog
+Plugins/Editions: Udgaver
+Plugins/Looking: Leder efter udvidelser …
+Plugins/Working: Ændrer wikien …
+Plugins/NoneFound: Der blev ikke fundet noget.
+Plugins/Own: Dette er en mappe inde i wikien og kan kun ændres der.
+Plugins/NeededBy: Bruges af $1
+Plugins/Older: Denne wiki har TiddlyWiki $1, og det, der følger med TiddlyWiki her, er lavet til $2. Opdater wikien først.
+Plugins/Apply: Anvend ændringer ($1)
+Plugins/UpdateAll: Opdater alle ($1)
 
 Update/Question: Skal TiddlyWiki opdateres fra $1 til $2?
 Update/Hint: De udvidelser, der følger med TiddlyWiki, bliver også opdateret. Wikien, som den er nu, bliver i historikken, så du kan altid gå tilbage.
@@ -154,6 +169,15 @@ Settings/Flags: Chromium-flag
 Settings/Flags/Text: Med disse flag kan du styre Chromium, browseren i ~TiddlyDesktop.
 Settings/Flags/Reference: Oversigt over Chromium-flag
 Settings/Flags/Open: Åbn Chromium-flag
+
+Settings/Folders: Udvidelser og udgaver
+Settings/Folders/Text: Hver wiki har en liste med udvidelser, temaer og sprog under ''avanceret'' på wikilisten. Den viser, hvad der følger med ~TiddlyWiki, og hvad der er i disse mapper. En wikimappe nævner kun navnene på de udvidelser, den bruger, så de skal blive, hvor de er.
+Settings/Folders/Add: Tilføj en mappe …
+Settings/Folders/Found: Fundet: $1
+Settings/Folders/Nothing: Der blev ikke fundet noget i den.
+Settings/Folders/Missing: Denne mappe findes ikke.
+Settings/Folders/Variable: fra $1
+Settings/Folders/Editions: Udgaver er wikimapper at begynde med. De er blandt skabelonerne under »Opret ny wiki«.
 
 Settings/Keys: Søgning og noter
 Settings/Keys/Text: Disse genvejstaster virker i alle programmer, så længe ~TiddlyDesktop kører. Der søges i tiddlerne i alle wikier på listen, uanset om de er åbne. En ny note lander i wikilistens indbakke.
@@ -379,6 +403,7 @@ App/Make/Files/other: Mappen »files« med $1 filer ligger nu ved siden af den n
 App/Make/NoFiles/one: $1 fil blev ikke kopieret, fordi der allerede er en anden med samme navn i $2.
 App/Make/NoFiles/other: $1 filer blev ikke kopieret, fordi der allerede er andre med samme navne i $2.
 App/Make/NoFolder: Der er ingen wiki i $1
+App/Make/NoPlugin: Der er ingen udvidelse $1
 App/Make/Stopped: TiddlyWiki stoppede under opstarten
 
 App/Phone/AccessTitle: Adgang til dine filer

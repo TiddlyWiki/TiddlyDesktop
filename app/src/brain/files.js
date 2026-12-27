@@ -44,9 +44,9 @@ function versionOf(file) {
 	return tw5 ? {kind: "tw5", version: tw5[1]} : classic ? {kind: "classic", version: classic.slice(1).join(".")} : null;
 }
 
-// Is TiddlyWiki version a older than b? For TiddlyWiki itself, a prerelease and the release after it are the same.
+// Is version a older than b, of TiddlyWiki or of a plugin, which may say no more than "1.2"? For TiddlyWiki itself, a prerelease and the release after it are the same.
 function older(a, b) {
-	const parts = v => { const m = /^v?(\d+)\.(\d+)\.(\d+)(-[^+]*)?/.exec(v) || []; return [+m[1] || 0, +m[2] || 0, +m[3] || 0, m[4] ? 0 : 1]; }, x = parts(a), y = parts(b), at = x.findIndex((n, i) => n !== y[i]);
+	const parts = v => { const m = /^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:\.\d+)*(-[^+]*)?/.exec(v) || []; return [+m[1] || 0, +m[2] || 0, +m[3] || 0, m[4] ? 0 : 1]; }, x = parts(a), y = parts(b), at = x.findIndex((n, i) => n !== y[i]);
 	return at >= 0 && x[at] < y[at];
 }
 

@@ -80,4 +80,4 @@ jobs:
           script: |
             adb shell settings put global hide_error_dialogs 1
             adb install -g android/app/build/outputs/apk/debug/app-x86_64-debug.apk
-            node android/test/run.js emulator-5554 list old current classic folder attachments look guard history find unsaved view renew links pick writing whole picture
+            node android/test/run.js emulator-5554 list old current classic folder attachments look guard history find unsaved view renew plugins links pick writing whole picture

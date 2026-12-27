@@ -30,6 +30,7 @@ Das Suchfeld über der Liste sucht nach den Titeln deiner Wikis und nach Tiddler
 
 * ''Sicherungen anlegen'' und ''Sicherungen anzeigen'' für die Sicherungen, die bei jedem Speichern von einer Datei angelegt werden
 * ''Links'' zeigt, welche Wikis Links zu diesem haben, und umgekehrt
+* ''Plugins'' fügt dem Wiki Plugins, Themes und Sprachen hinzu, aktualisiert sie und nimmt sie wieder heraus. Eine Zahl sagt, wie viele aktualisiert werden können
 * ''einen Ordner daraus machen'' und ''eine einzelne Datei daraus machen'' machen ein weiteres Wiki der anderen Art
 
 Auf Wiki-Ordner kannst du auch mit jedem anderen Browser über HTTP zugreifen, solange das Wiki in ~TiddlyDesktop offen ist:

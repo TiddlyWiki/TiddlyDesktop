@@ -46,6 +46,8 @@ Advanced/EnableBackups: back-ups maken
 Advanced/RevealBackups: back-ups tonen
 Advanced/Links: links
 Advanced/LinksHint: Links tussen deze wiki en andere
+Advanced/Plugins: plugins
+Advanced/PluginsHint: Plugins, thema's en talen voor deze wiki
 Advanced/ToFolder: er een map van maken…
 Advanced/ToFolderHint: Maakt van dit bestand een wikimap, waarin elke tiddler een eigen bestand is. Deze wiki blijft zoals hij is.
 Advanced/ToFile: er één bestand van maken…
@@ -57,6 +59,19 @@ Advanced/Port: Poort:
 Advanced/Credentials: Inloggegevens:
 Advanced/Readers: Mogen lezen:
 Advanced/Writers: Mogen schrijven:
+
+Plugins/Plugins: Plugins
+Plugins/Themes: Thema's
+Plugins/Languages: Talen
+Plugins/Editions: Edities
+Plugins/Looking: Plugins zoeken …
+Plugins/Working: De wiki wordt gewijzigd …
+Plugins/NoneFound: Er is niets gevonden.
+Plugins/Own: Dit is een map in de wiki zelf en kan alleen daar worden gewijzigd.
+Plugins/NeededBy: Nodig voor $1
+Plugins/Older: Deze wiki heeft TiddlyWiki $1, en wat hier bij TiddlyWiki hoort, is gemaakt voor $2. Werk de wiki eerst bij.
+Plugins/Apply: Wijzigingen toepassen ($1)
+Plugins/UpdateAll: Alles bijwerken ($1)
 
 Update/Question: TiddlyWiki bijwerken van $1 naar $2?
 Update/Hint: De plugins die bij TiddlyWiki horen, worden ook bijgewerkt. De wiki zoals hij nu is, blijft in de geschiedenis staan, dus je kunt altijd terug.
@@ -154,6 +169,15 @@ Settings/Flags: Chromium-vlaggen
 Settings/Flags/Text: Met deze vlaggen regel je hoe Chromium werkt, de browser in ~TiddlyDesktop.
 Settings/Flags/Reference: Overzicht van de Chromium-vlaggen
 Settings/Flags/Open: Chromium-vlaggen openen
+
+Settings/Folders: Plugins en edities
+Settings/Folders/Text: Elke wiki heeft in de wikilijst onder ''geavanceerd'' een lijst met plugins, thema's en talen. Die toont wat bij ~TiddlyWiki hoort en wat er in deze mappen staat. Een wikimap noemt alleen de namen van de plugins die hij gebruikt, dus ze moeten blijven waar ze zijn.
+Settings/Folders/Add: Map toevoegen…
+Settings/Folders/Found: Gevonden: $1
+Settings/Folders/Nothing: Er is niets in gevonden.
+Settings/Folders/Missing: Deze map bestaat niet.
+Settings/Folders/Variable: uit $1
+Settings/Folders/Editions: Edities zijn wikimappen om mee te beginnen. Ze staan bij de sjablonen onder “Nieuwe wiki maken”.
 
 Settings/Keys: Zoeken en notities
 Settings/Keys/Text: Deze sneltoetsen werken in elk programma zolang ~TiddlyDesktop actief is. Er wordt gezocht in de tiddlers van alle wiki's in de lijst, of ze nu open zijn of niet. Een nieuwe notitie komt in de inbox van de wikilijst.
@@ -379,6 +403,7 @@ App/Make/Files/other: De map “files” met $1 bestanden staat nu naast de nieu
 App/Make/NoFiles/one: $1 bestand is niet gekopieerd, omdat er al een ander bestand met dezelfde naam in $2 staat.
 App/Make/NoFiles/other: $1 bestanden zijn niet gekopieerd, omdat er al andere bestanden met dezelfde namen in $2 staan.
 App/Make/NoFolder: Er is geen wiki in $1
+App/Make/NoPlugin: Er is geen plugin $1
 App/Make/Stopped: TiddlyWiki is tijdens het opstarten gestopt
 
 App/Phone/AccessTitle: Toegang tot je bestanden

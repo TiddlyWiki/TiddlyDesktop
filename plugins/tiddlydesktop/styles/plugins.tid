@@ -1,0 +1,170 @@
+title: $:/TiddlyDesktop/styles/plugins
+tags: $:/tags/Stylesheet
+
+\rules only filteredtranscludeinline transcludeinline macrodef macrocallinline
+
+.td-wiki-advanced {
+	position: relative;
+}
+
+/* How many there are of something, on a button */
+.td-count {
+	display: inline-block;
+	box-sizing: border-box;
+	min-width: 1.6em;
+	margin-inline-start: 0.5em;
+	padding: 0 0.45em;
+	border-radius: 1em;
+	background: <<colour primary>>;
+	color: <<colour background>>;
+	font-size: 0.85em;
+	font-weight: bold;
+	line-height: 1.6;
+	text-align: center;
+}
+
+/* As wide as the panel with its button. The list scrolls, and what is above and below it stays. */
+.tc-popup.td-plugins-popup {
+	left: 0 !important;
+	right: 0;
+}
+
+.td-plugins-popup .tc-drop-down.td-plugins {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	max-width: none;
+	max-height: 75vh;
+	overflow: hidden;
+	padding: 10px;
+	white-space: normal;
+}
+
+.td-plugins p {
+	margin: 4px;
+}
+
+.td-plugins-head {
+	display: flex;
+	flex-wrap: wrap;
+	flex: none;
+	align-items: center;
+	margin: 0 0 6px;
+}
+
+.tc-drop-down .td-plugins-head button.td-plugins-section {
+	display: inline-block;
+	width: auto;
+	margin-inline-end: 4px;
+	padding: 5px 9px;
+	border-radius: 4px;
+}
+
+.tc-drop-down .td-plugins-head button.td-selected {
+	font-weight: bold;
+	text-decoration: underline;
+}
+
+.td-plugins-head input[type=search] {
+	flex: 1 1 140px;
+	min-width: 0;
+}
+
+.td-plugins-list {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+}
+
+.td-plugins-list h3 {
+	margin: 10px 4px 4px;
+	font-size: 1em;
+}
+
+.td-plugin {
+	display: flex;
+	align-items: baseline;
+	padding: 5px 4px;
+}
+
+.td-plugin .tc-checkbox {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: baseline;
+	min-width: 0;
+}
+
+.td-plugin .tc-checkbox input {
+	flex: none;
+	margin-inline-end: 9px;
+}
+
+.td-plugin .tc-checkbox > span {
+	min-width: 0;
+}
+
+.td-plugin-text {
+	display: block;
+	font-size: 0.9em;
+}
+
+.td-plugin-version {
+	flex: none;
+	margin-inline-start: 10px;
+	font-size: 0.9em;
+}
+
+.tc-drop-down .td-plugins-note button, .tc-drop-down .td-plugin button {
+	display: inline-block;
+	flex: none;
+	width: auto;
+	margin-inline-start: 8px;
+	padding: 1px 9px;
+	border: 1px solid currentColor;
+	border-radius: 1em;
+	font-size: 0.9em;
+	text-decoration: none;
+}
+
+.td-plugins-note {
+	flex: none;
+	margin: 0 4px 10px;
+}
+
+.td-plugins-foot {
+	display: flex;
+	flex-wrap: wrap;
+	flex: none;
+	align-items: center;
+	padding: 8px 4px 0;
+}
+
+.tc-drop-down .td-plugins-foot button {
+	display: inline-block;
+	width: auto;
+	margin: 0;
+	margin-inline-end: 8px;
+}
+
+/* Editions among the templates for a new wiki, and the folders in the settings */
+.td-edition {
+	padding: 6px 14px;
+	color: <<colour foreground>>;
+}
+
+.td-create-wiki-dropdown .td-edition .td-file-input-wrapper {
+	display: inline-block;
+	margin: 5px 0 0;
+	margin-inline-end: 6px;
+}
+
+.td-folder {
+	margin: 0 0 12px;
+}
+
+.td-folder-path {
+	font-weight: 500;
+	word-break: break-all;
+}

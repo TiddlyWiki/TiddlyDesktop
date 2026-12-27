@@ -46,6 +46,8 @@ Advanced/EnableBackups: zálohovat
 Advanced/RevealBackups: zobrazit zálohy
 Advanced/Links: odkazy
 Advanced/LinksHint: Odkazy mezi touto wiki a ostatními
+Advanced/Plugins: pluginy
+Advanced/PluginsHint: Pluginy, témata a jazyky pro tuto wiki
 Advanced/ToFolder: udělat z ní složku…
 Advanced/ToFolderHint: Vytvoří z tohoto souboru složku wiki, ve které je každý tiddler samostatným souborem. Tato wiki zůstane, jak je.
 Advanced/ToFile: udělat z ní jeden soubor…
@@ -57,6 +59,19 @@ Advanced/Port: Port:
 Advanced/Credentials: Přihlašovací údaje:
 Advanced/Readers: Smí číst:
 Advanced/Writers: Smí měnit:
+
+Plugins/Plugins: Pluginy
+Plugins/Themes: Témata
+Plugins/Languages: Jazyky
+Plugins/Editions: Edice
+Plugins/Looking: Hledají se pluginy…
+Plugins/Working: Wiki se upravuje…
+Plugins/NoneFound: Nic se nenašlo.
+Plugins/Own: Tohle je složka přímo ve wiki a změnit ji lze jen tam.
+Plugins/NeededBy: Potřebuje ho: $1
+Plugins/Older: Tato wiki má TiddlyWiki $1, ale to, co je zde součástí TiddlyWiki, je určeno pro $2. Nejdříve wiki aktualizujte.
+Plugins/Apply: Použít změny ($1)
+Plugins/UpdateAll: Aktualizovat vše ($1)
 
 Update/Question: Aktualizovat TiddlyWiki z $1 na $2?
 Update/Hint: Aktualizují se i pluginy, které jsou součástí TiddlyWiki. Současná podoba wiki zůstane v její historii, takže se k ní můžete kdykoli vrátit.
@@ -158,6 +173,15 @@ Settings/Flags: Přepínače Chromia
 Settings/Flags/Text: Těmito přepínači se ovládá Chromium, prohlížeč uvnitř ~TiddlyDesktop.
 Settings/Flags/Reference: Přehled přepínačů Chromia
 Settings/Flags/Open: Otevřít přepínače Chromia
+
+Settings/Folders: Pluginy a edice
+Settings/Folders/Text: Každá wiki má v seznamu wiki pod ''pokročilé'' seznam pluginů, témat a jazyků. Ukazuje, co je součástí ~TiddlyWiki a co je v těchto složkách. Složka wiki uvádí jen názvy pluginů, které používá, takže musí zůstat tam, kde jsou.
+Settings/Folders/Add: Přidat složku…
+Settings/Folders/Found: Nalezeno: $1
+Settings/Folders/Nothing: Nic v ní není.
+Settings/Folders/Missing: Tato složka neexistuje.
+Settings/Folders/Variable: z $1
+Settings/Folders/Editions: Edice jsou složky wiki, se kterými lze začít. Najdete je mezi šablonami pod „Vytvořit novou wiki“.
 
 Settings/Keys: Hledání a poznámky
 Settings/Keys/Text: Tyto klávesové zkratky fungují v každém programu, dokud běží ~TiddlyDesktop. Hledání prochází tiddlery všech wiki v seznamu, ať jsou otevřené, nebo ne. Nová poznámka přijde do seznamu wiki mezi poznámky k zařazení.
@@ -389,6 +413,7 @@ App/Make/NoFiles/one: $1 soubor se nezkopíroval, protože ve složce $2 už je 
 App/Make/NoFiles/few: $1 soubory se nezkopírovaly, protože ve složce $2 už jsou jiné se stejnými názvy.
 App/Make/NoFiles/other: $1 souborů se nezkopírovalo, protože ve složce $2 už jsou jiné se stejnými názvy.
 App/Make/NoFolder: Ve složce $1 není žádná wiki
+App/Make/NoPlugin: Plugin $1 neexistuje
 App/Make/Stopped: TiddlyWiki se při spouštění zastavila
 
 App/Phone/AccessTitle: Přístup k vašim souborům

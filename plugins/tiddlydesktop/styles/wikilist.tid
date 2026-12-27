@@ -72,6 +72,11 @@ tags: $:/tags/Stylesheet
 	text-align: right;
 }
 
+.td-wikilist .td-wiki-update {
+	margin-inline-start: 0.6em;
+	text-decoration: underline;
+}
+
 .td-wikilist .td-wikilist-item .td-wiki-toolbar {
 	font-size: 0.8em;
 	margin-top: 0.5em;

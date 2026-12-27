@@ -30,6 +30,7 @@ Pole wyszukiwania nad listą przeszukuje tytuły twoich wiki i tiddlery we wszys
 
 * ''twórz kopie zapasowe'' i ''pokaż kopie zapasowe'' dotyczą kopii, które powstają przy każdym zapisaniu pliku
 * ''linki'' pokazuje, które wiki mają linki do tej, i odwrotnie
+* ''wtyczki'' pozwala dodawać do wiki wtyczki, motywy i języki, aktualizować je i usuwać. Liczba mówi, ile z nich można zaktualizować
 * ''zrób z niej folder'' i ''zrób z niej jeden plik'' tworzą z niej nową wiki w tej drugiej postaci
 
 Z folderów wiki można też korzystać przez HTTP w dowolnej przeglądarce, dopóki wiki jest otwarta w ~TiddlyDesktop:

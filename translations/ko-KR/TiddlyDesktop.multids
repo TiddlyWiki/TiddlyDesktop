@@ -46,6 +46,8 @@ Advanced/EnableBackups: 백업 사용
 Advanced/RevealBackups: 백업 보기
 Advanced/Links: 링크
 Advanced/LinksHint: 이 위키와 다른 위키 사이의 링크
+Advanced/Plugins: 플러그인
+Advanced/PluginsHint: 이 위키의 플러그인, 테마, 언어
 Advanced/ToFolder: 폴더로 만들기…
 Advanced/ToFolderHint: 이 파일로 티들러마다 파일이 하나씩 있는 위키 폴더를 만듭니다. 이 위키는 그대로 남습니다.
 Advanced/ToFile: 단일 파일로 만들기…
@@ -57,6 +59,19 @@ Advanced/Port: 포트:
 Advanced/Credentials: 로그인 정보:
 Advanced/Readers: 읽기 권한:
 Advanced/Writers: 쓰기 권한:
+
+Plugins/Plugins: 플러그인
+Plugins/Themes: 테마
+Plugins/Languages: 언어
+Plugins/Editions: 에디션
+Plugins/Looking: 플러그인을 찾는 중…
+Plugins/Working: 위키를 변경하는 중…
+Plugins/NoneFound: 아무것도 찾지 못했습니다.
+Plugins/Own: 위키 안에 있는 폴더이므로 그곳에서만 변경할 수 있습니다.
+Plugins/NeededBy: $1에 필요합니다
+Plugins/Older: 이 위키는 TiddlyWiki $1 버전이고, 여기 있는 TiddlyWiki 기본 제공 항목은 $2용입니다. 먼저 위키를 업데이트하세요.
+Plugins/Apply: 변경 사항 적용 ($1)
+Plugins/UpdateAll: 모두 업데이트 ($1)
 
 Update/Question: TiddlyWiki를 $1 버전에서 $2 버전으로 업데이트할까요?
 Update/Hint: TiddlyWiki에 포함된 플러그인도 함께 업데이트됩니다. 위키의 현재 상태는 버전 기록에 남으므로 언제든지 되돌릴 수 있습니다.
@@ -153,6 +168,15 @@ Settings/Flags: Chromium 플래그
 Settings/Flags/Text: 이 플래그는 ~TiddlyDesktop에 들어 있는 브라우저 구성 요소인 Chromium을 제어합니다.
 Settings/Flags/Reference: Chromium 플래그 목록
 Settings/Flags/Open: Chromium 플래그 열기
+
+Settings/Folders: 플러그인과 에디션
+Settings/Folders/Text: 위키 목록의 각 위키에는 ''고급'' 아래에 플러그인, 테마, 언어 목록이 있습니다. ~TiddlyWiki에 포함된 것과 다음 폴더에 있는 것이 표시됩니다. 위키 폴더에는 사용하는 플러그인의 이름만 적혀 있으므로 플러그인은 지금 있는 곳에 그대로 있어야 합니다.
+Settings/Folders/Add: 폴더 추가…
+Settings/Folders/Found: 찾은 항목: $1
+Settings/Folders/Nothing: 안에서 아무것도 찾지 못했습니다.
+Settings/Folders/Missing: 이 폴더가 없습니다.
+Settings/Folders/Variable: $1에서
+Settings/Folders/Editions: 에디션은 새 위키의 바탕이 되는 위키 폴더입니다. “새 위키 만들기”의 템플릿에 있습니다.
 
 Settings/Keys: 검색과 메모
 Settings/Keys/Text: 이 단축키는 ~TiddlyDesktop이 실행되는 동안 모든 프로그램에서 작동합니다. 검색은 목록에 있는 모든 위키의 티들러를 찾으며, 위키가 열려 있지 않아도 됩니다. 새 메모는 위키 목록의 메모함으로 들어갑니다.
@@ -374,6 +398,7 @@ App/Make/NoPictures/other: 티들러 $1개에 함께 가져오지 못한 파일�
 App/Make/Files/other: 파일 $1개가 들어 있는 “files” 폴더가 새 위키 옆에 있습니다. 새 위키는 이 폴더의 이미지를 표시합니다.
 App/Make/NoFiles/other: $2에 같은 이름의 파일이 이미 있어 파일 $1개를 복사하지 않았습니다.
 App/Make/NoFolder: $1에 위키가 없습니다
+App/Make/NoPlugin: $1 플러그인이 없습니다
 App/Make/Stopped: TiddlyWiki가 시작하는 중에 중지되었습니다
 
 App/Phone/AccessTitle: 파일 접근 권한

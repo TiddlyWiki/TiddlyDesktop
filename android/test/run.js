@@ -802,6 +802,89 @@ const groups = {
 		other = await opened(again, "tw5");
 		ok("a folder becomes a file, which opens", await phone.js(other, "$tw.wiki.getTiddlerText('Mein Text')+$tw.wiki.getTiddlerText('Im Ordner')") === TEXT + "x");
 	},
+	// Plugins, themes and languages in a wiki, from TiddlyWiki and from folders that are chosen in the settings, and editions
+	async plugins() {
+		const sdk = phone.fresh(), {read} = require("../../app/src/brain/tiddlers"), SHELF = "/storage/emulated/0/Documents/Aa ü", tmp = "/tmp/td-plugins-" + process.pid, put = (file, text) => { fs.writeFileSync(tmp, text); phone.push(tmp, file); fs.unlinkSync(tmp); };
+		phone.sh("rm -rf " + Phone.q(SHELF));
+		afterwards.push(() => phone.sh("rm -rf " + Phone.q(SHELF)));
+		put(SHELF + "/me/tool/plugin.info", JSON.stringify({title: "$:/plugins/me/tool", name: "Werkzeug", description: "Meins", version: "1.3", dependents: ["$:/plugins/me/base"]}));
+		put(SHELF + "/me/tool/shown.tid", "title: $:/plugins/me/tool/shown\ntags: $:/tags/PageTemplate\n\n<div id='tool-is-there'>1.3</div>");
+		put(SHELF + "/me/base/plugin.info", JSON.stringify({title: "$:/plugins/me/base", name: "Grundlage", version: "0.1.0"}));
+		put(SHELF + "/start/tiddlywiki.info", JSON.stringify({description: "Zum Anfangen", plugins: ["me/tool", "me/base"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
+		put(SHELF + "/start/tiddlers/Hallo.tid", "title: Hallo\n\nWelt");
+		const start = read(fs.readFileSync(EMPTY, "utf8")), one = HOME + "/neu ü.html", dir = HOME + "/Ordner ü", info = dir + "/tiddlywiki.info", of = file => read(phone.read(file)).tiddlers;
+		put(one, start.build(new Map(start.tiddlers).set("Mein Text", {title: "Mein Text", text: TEXT}).set("$:/plugins/me/tool", {title: "$:/plugins/me/tool", type: "application/json", "plugin-type": "plugin", version: "1.2", text: "{\"tiddlers\":{}}"})));
+		put(info, '{\n  "plugins": ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"],\n  "themes": ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]\n}\n');
+		phone.start();
+		await live();
+		const url = "wikifile://" + one, shot = name => { if(process.env.PICTURES) { phone.picture(process.env.PICTURES + "/plugins-" + name + ".png"); } }, row = u => "[...document.querySelectorAll('.td-wikilist-item')].find(r=>r.querySelector('.td-wiki-url').textContent.trim()===" + JSON.stringify(u) + ")",
+			LISTED = "document.querySelector('.td-plugins')", item = name => "[...document.querySelectorAll('.td-plugin')].find(p=>p.innerText.trim().startsWith(" + JSON.stringify(name) + "))", press = what => until(() => page("(" + what + ").click();1")), count = () => page("document.querySelectorAll('.td-plugin').length"),
+			idle = () => until(() => back("$tw.wiki.getTiddlerText('$:/temp/Quicksilver/plugins')===''"), 40000), foot = () => page("(document.querySelector('.td-plugins-foot')||{innerText:''}).innerText"),
+			advanced = async u => { await press("document.body"); await until(() => page("!" + LISTED), 3000); if(!await page("!!" + row(u) + ".querySelector('.td-wiki-advanced')")) { await press(row(u) + ".querySelector('.td-wikilist-button-advanced')"); } },
+			choosing = async u => { await advanced(u); await press(row(u) + ".querySelector('.td-wikilist-button-plugins')"); return until(async() => await count() > 5, 30000); };
+		await back("for(const [u,t] of [[" + JSON.stringify(url) + ",'wikilist wikifile'],[" + JSON.stringify("wikifolder://" + dir) + ",'wikilist wikifolder']]){$tw.wiki.addTiddler({title:u,tags:t,text:''})}1");
+		await until(() => page("!!" + row(url)));
+		ok("an entry lists TiddlyWiki's own plugins", await choosing(url) && await page("!!" + item("Markdown") + "&&!" + item("Werkzeug") + "&&!" + item("TiddlyWeb")), await page(LISTED + ".innerText.slice(0,200)"));
+
+		// A folder with more of them, chosen the way a person does it
+		await press("[...document.querySelectorAll('.td-toolbar button')].find(b=>b.textContent.trim()==='Settings')");
+		const settings = await phone.page(/Settings/), set = code => phone.js(settings, code);
+		await until(() => set("[...document.querySelectorAll('.tc-table-of-contents a')].find(a=>a.textContent.trim()==='Plugins and editions').click()||1"));
+		await until(() => set("document.querySelectorAll('.td-file-input-wrapper input').length===4"));
+		for(const [n, what, found] of [[0, "plugins", "Found: 2"], [3, "editions", "Found: 1"]]) {
+			await set("document.querySelectorAll('.td-file-input-wrapper input')[" + n + "].click();1");
+			if(!n) { await phone.tap(/^Aa ü$/); }
+			if(n) { await until(() => phone.see(/^Use this folder$|^Allow access to|^Aa ü$/i)); if(!phone.see(sdk < 30 ? /^Allow access to.*Aa/i : /^Files in Aa/i)) { await phone.tap(/^Aa ü$/); } }
+			await phone.tap(/^Use this folder$|^Allow access to/i);
+			if(await until(() => phone.see(/^Allow$/i), 4000)) { await phone.tap(/^Allow$/i); }
+			ok("a folder with " + what + " can be chosen in the settings", await until(() => set("[...document.querySelectorAll('.td-folder')].filter(e=>e.innerText.includes(" + JSON.stringify(SHELF) + ")&&e.innerText.includes(" + JSON.stringify(found) + ")).length===" + (n ? 2 : 1)), 15000) || await set("[...document.querySelectorAll('.td-folder')].map(e=>e.innerText).join('|')").then(t => t.includes(found)), await set("[...document.querySelectorAll('.td-folder')].map(e=>e.innerText).join('|')"));
+		}
+		shot("settings");
+		phone.back();
+		await until(async() => !(await phone.pages()).some(p => /Settings/.test(p.title)), 5000);
+		await advanced(url);
+		ok("the button says how many can be updated", await until(() => page(row(url) + ".querySelector('.td-wikilist-button-plugins .td-count').textContent==='1'"), 15000), await page(row(url) + ".querySelector('.td-wikilist-button-plugins').innerText"));
+		ok("the list has what is in that folder", await choosing(url) && await until(() => page("/^Werkzeug/.test(document.querySelector('.td-plugin').innerText.trim())"), 10000), await page(LISTED + ".innerText.slice(0,200)"));
+		shot("list");
+		ok("the list stays inside the screen", await page("(b=>b.left>=0&&b.right<=innerWidth+1&&b.width>200)(" + LISTED + ".getBoundingClientRect())"), await page("JSON.stringify(" + LISTED + ".getBoundingClientRect())+innerWidth"));
+		await press("(" + item("Werkzeug") + ").querySelector('button')");
+		ok("one can be updated", await until(() => { const t = of(one); return t.get("$:/plugins/me/tool").version === "1.3" && t.get("$:/plugins/me/base") && t.get("Mein Text").text === TEXT; }, 40000), await page(LISTED + ".innerText.slice(0,300)"));
+		await idle();
+		await press("(" + item("Markdown") + ").querySelector('input')");
+		await until(async() => /\(1\)/.test(await foot()), 4000);
+		await press("document.querySelector('.td-plugins-foot .td-primary')");
+		ok("and another one put in", await until(() => !!of(one).get("$:/plugins/tiddlywiki/markdown"), 40000), await foot());
+		await idle();
+		let wiki = await open(one, "tw5");
+		ok("the wiki works with them", await phone.js(wiki, "document.getElementById('tool-is-there').textContent+$tw.wiki.tiddlerExists('$:/plugins/tiddlywiki/markdown')") === "1.3true");
+		await until(() => back("$tw.desktop.ask('change-plugins'," + JSON.stringify(url) + ",[],['$:/plugins/tiddlywiki/markdown']).then(()=>1)"), 40000);
+		ok("an open wiki follows", await until(() => phone.js(wiki, "!$tw.wiki.tiddlerExists('$:/plugins/tiddlywiki/markdown')&&!!document.getElementById('tool-is-there')"), 30000));
+		await write(wiki, "Danach", "y");
+		ok("and can be saved", await until(() => (of(one).get("Danach") || {}).text === "y"));
+		phone.back();
+		await gone(one);
+
+		wiki = await open(dir, "folder");
+		await phone.js(wiki, "$tw.wiki.addTiddler({title:'Gerade eben',text:'z'});1");
+		await back("$tw.desktop.ask('change-plugins'," + JSON.stringify("wikifolder://" + dir) + ",['$:/plugins/me/tool','$:/languages/de-DE'],[]).then(()=>1)");
+		const now = JSON.parse(phone.read(info));
+		ok("a folder wiki names them in its file", now.plugins.join() === "tiddlywiki/tiddlyweb,tiddlywiki/filesystem,me/tool,me/base" && now.languages.join() === "de-DE", JSON.stringify(now));
+		ok("its server starts again with them, and has what was just written", await until(() => phone.js(wiki, "!!document.getElementById('tool-is-there')&&$tw.wiki.tiddlerExists('$:/languages/de-DE')&&$tw.wiki.getTiddlerText('Gerade eben')==='z'"), 30000));
+		phone.back();
+		await gone(dir);
+
+		phone.start();
+		await until(() => page("!!document.querySelector('.td-wikilist-item')"));
+		await press("document.body");
+		await press("[...document.querySelectorAll('.td-toolbar button')].find(b=>b.textContent.trim()==='Create new wiki')");
+		ok("editions are among the templates", await until(() => page("/^start\\s+Zum Anfangen/.test(document.querySelector('.td-edition').innerText.trim())"), 6000));
+		await sleep(400);
+		shot("create");
+		const made = HOME + "/aus Edition";
+		await until(() => back("$tw.desktop.ask('edition'," + JSON.stringify(SHELF + "/start") + ",'folder'," + JSON.stringify(made) + ").then(()=>1)"), 30000);
+		wiki = await opened(made, "folder");
+		ok("one becomes a wiki, which can save", await phone.js(wiki, "$tw.wiki.getTiddlerText('Hallo')==='Welt'&&!!document.getElementById('tool-is-there')") && await phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'Erster',text:'x'}));1") === 1 && await until(() => phone.exists(made + "/tiddlers/Erster.tid")));
+	},
 	// Copying a link: from a list that can be searched
 	async pick() {
 		const {book, notes, all, shot, pull, typed} = await twoWikis();

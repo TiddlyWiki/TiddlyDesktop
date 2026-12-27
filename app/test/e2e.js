@@ -36,6 +36,19 @@ if(group === "lifecycle") {
 	fs.copyFileSync(EMPTY, seeded);
 	process.argv.push(seeded);
 }
+// Folders with plugins and an edition, in the environment of the program
+const LIBRARY = path.join(WORK, "library ü");
+if(group === "plugins") {
+	const put = (file, text) => { fs.mkdirSync(path.dirname(path.join(LIBRARY, file)), {recursive: true}); fs.writeFileSync(path.join(LIBRARY, file), text); };
+	put("given/me/tool/plugin.info", JSON.stringify({title: "$:/plugins/me/tool", name: "Tool", description: "It is mine", version: "1.3", dependents: ["$:/plugins/me/base"]}));
+	put("given/me/tool/shown.tid", "title: $:/plugins/me/tool/shown\ntags: $:/tags/PageTemplate\n\n<div id='tool-is-there'>1.3</div>");
+	put("given/me/base/plugin.info", JSON.stringify({title: "$:/plugins/me/base", name: "Groundwork", description: "", version: "0.1.0"}));
+	put("chosen/me/night/plugin.info", JSON.stringify({title: "$:/themes/me/night", name: "Night", "plugin-type": "theme", version: "1.0.0"}));
+	put("editions/start/tiddlywiki.info", JSON.stringify({description: "To begin with", plugins: ["me/tool", "me/base"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
+	put("editions/start/tiddlers/Hello.tid", "title: Hello\n\nWorld");
+	process.env.TIDDLYWIKI_PLUGIN_PATH = path.join(LIBRARY, "given");
+	process.env.TIDDLYWIKI_EDITION_PATH = path.join(LIBRARY, "editions");
+}
 // What is on the screen first
 let first = null;
 if(group === "languages") {
@@ -1280,6 +1293,146 @@ async function renew() {
 	for(const w of [r, f, g]) { await close(w); }
 }
 
+// ---- Plugins, themes and languages in a wiki, and editions for new ones ----
+
+async function plugins() {
+	await until(() => shell.ready);
+	const file = path.join(WORK, "Neu.html"), old = path.join(WORK, "Alt.html"), classic = path.join(WORK, "Classic.html"), dir = path.join(WORK, "Ordner"), infoFile = path.join(dir, "tiddlywiki.info"), info = () => JSON.parse(fs.readFileSync(infoFile, "utf8"));
+	const start = read(fs.readFileSync(EMPTY, "utf8"));
+	fs.writeFileSync(file, start.build(new Map(start.tiddlers).set("Mine", {title: "Mine", text: TEXT}).set("$:/plugins/me/tool", {title: "$:/plugins/me/tool", type: "application/json", "plugin-type": "plugin", version: "1.2", text: "{\"tiddlers\":{}}"})));
+	fs.copyFileSync(fixture("5.3.6"), old);
+	fs.copyFileSync(path.join(FIX, "classic-2.10.2.html"), classic);
+	fs.mkdirSync(dir);
+	fs.writeFileSync(infoFile, '{\n  "plugins": ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"],\n  "themes": ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]\n}\n');
+	for(const w of [old, classic]) { await close(await open(w)); }
+	let r = await open(file), f = await open(dir);
+	// The buttons of an entry, and the rows in its list of plugins
+	const LISTED = "document.querySelector('.td-plugins')", item = name => "[...document.querySelectorAll('.td-plugin')].find(p => p.innerText.trim().startsWith(" + JSON.stringify(name) + "))", foot = () => page("(document.querySelector('.td-plugins-foot') || {innerText: ''}).innerText"),
+		press = what => until(() => page("(" + what + ").click(); 1"), 6000), ticked = name => page("(" + item(name) + ").querySelector('input').checked"), tick = name => press("(" + item(name) + ").querySelector('input')"),
+		badge = name => page("(b => b ? b.textContent : '')(" + rowOf(name) + ".querySelector('.td-wikilist-button-plugins .td-count'))"), apply = () => press("document.querySelector('.td-plugins-foot .td-primary')"),
+		idle = () => until(() => back("$tw.wiki.getTiddlerText('$:/temp/Quicksilver/plugins') === ''"), 15000), section = n => press("document.querySelectorAll('.td-plugins-section')[" + n + "]"),
+		advanced = async(name, open = true) => { const now = () => page("!!" + rowOf(name) + ".querySelector('.td-wiki-advanced')"); if(await now() !== open) { await press(rowOf(name) + ".querySelector('.td-wikilist-button-advanced')"); await until(async() => await now() === open, 3000); } },
+		list = async name => { await page("document.body.click(); 1"); await until(() => page("!" + LISTED), 3000); await advanced(name); await press(rowOf(name) + ".querySelector('.td-wikilist-button-plugins')"); return until(() => page("document.querySelectorAll('.td-plugin').length > 5"), 15000); };
+
+	await advanced("Neu");
+	ok("the button says how many can be updated", await until(async() => await badge("Neu") === "1", 8000), await badge("Neu"));
+	ok("and lists what there is", await list("Neu"), await page(LISTED + ".innerText"));
+	ok("in three parts, the one with something new first", (await page("[...document.querySelectorAll('.td-plugins-section')].map(b => b.innerText.replace(/\\s+/g, ' ').trim()).join()")) === "Plugins 1,Themes,Languages" && /^Tool/.test(await page("document.querySelector('.td-plugin').innerText.trim()")));
+	ok("from TiddlyWiki and from the folder", await page("!!" + item("Markdown") + " && !!" + item("Groundwork") + " && /1\\.2.*1\\.3/.test(" + item("Tool") + ".innerText)"));
+	ok("without what would do nothing in a file", !await page("!!" + item("TiddlyWeb") + " || !!" + item("Quicksilver")));
+	await section(1);
+	ok("themes", await until(() => page("!!" + item("Vanilla") + " && !" + item("Markdown")), 3000) && await ticked("Vanilla"));
+	await section(2);
+	ok("languages, called what people call them", await until(() => page("!!" + item("Deutsch")), 3000) && await page("document.querySelectorAll('.td-plugin').length > 30"));
+	await section(0);
+
+	await add(r, "Not saved", "x");
+	await until(() => js(r, "$tw.saverHandler.isDirty()"));
+	await press("(" + item("Tool") + ").querySelector('button')");
+	ok("nothing happens to a wiki with unsaved changes", await until(() => page("/changes that are not saved/.test(" + LISTED + ".innerText)"), 6000) && read(fs.readFileSync(file, "utf8")).tiddlers.get("$:/plugins/me/tool").version === "1.2", await page(LISTED + ".innerText.slice(0, 200)"));
+	await saveNow(r);
+	await until(() => texts(file)["Not saved"] === "x");
+	await press("(" + item("Tool") + ").querySelector('button')");
+	ok("one can be updated", await until(() => read(fs.readFileSync(file, "utf8")).tiddlers.get("$:/plugins/me/tool").version === "1.3", 15000));
+	ok("with what it needs", !!read(fs.readFileSync(file, "utf8")).tiddlers.get("$:/plugins/me/base"));
+	ok("the open wiki has it at once", await until(() => js(r, "(document.getElementById('tool-is-there') || {}).textContent"), 15000) === "1.3" && await textIn(r, "Mine") === TEXT && await textIn(r, "Not saved") === "x");
+	await idle();
+	ok("and nothing is left to update", await until(async() => await badge("Neu") === "", 5000) && await foot() === "", await foot());
+
+	await tick("CodeMirror Close Brackets");
+	ok("choosing one chooses what it needs", await until(async() => await ticked("CodeMirror Close Brackets") && await page("[...document.querySelectorAll('.td-plugin')].filter(p => p.querySelector('input').checked && p.innerText.startsWith('CodeMirror')).length >= 2"), 4000));
+	ok("and says how much is going to change", await until(async() => /Apply changes \((?:[2-9])\)/.test(await foot()), 3000), await foot());
+	await press("[...document.querySelectorAll('.td-plugins-foot button')][1]");
+	ok("which can be called off", await until(async() => await foot() === "" && !await ticked("CodeMirror Close Brackets"), 4000), await foot());
+	await tick("Groundwork");
+	ok("taking out what another one needs says so", await until(() => page("/Needed by Tool/.test(" + item("Groundwork") + ".innerText)"), 4000), await page(item("Groundwork") + ".innerText"));
+	await tick("Tool");
+	await tick("Markdown");
+	await until(async() => /\(3\)/.test(await foot()), 3000);
+	await apply();
+	ok("several at once", await until(() => { const t = read(fs.readFileSync(file, "utf8")).tiddlers; return !t.get("$:/plugins/me/tool") && !t.get("$:/plugins/me/base") && t.get("$:/plugins/tiddlywiki/markdown"); }, 15000), await foot());
+	ok("the open wiki follows", await until(() => js(r, "!document.getElementById('tool-is-there') && $tw.wiki.tiddlerExists('$:/plugins/tiddlywiki/markdown')"), 15000));
+	await idle();
+	ok("all of it is in the history", (await askList("history-list", "wikifile://" + file)).length >= 3);
+	ok("the wiki can still be saved", await (async() => { await until(() => js(r, READY.tw5)); await add(r, "After", "y"); await saveNow(r); return until(() => texts(file).After === "y", 6000); })());
+	{
+		const field = "document.querySelector('.td-plugins-head input')", look = text => page("{ const i = " + field + "; i.value = " + JSON.stringify(text) + "; i.dispatchEvent(new Event('input')); 1 }"), shown = () => page("[...document.querySelectorAll('.td-plugins-list h3, .td-plugin')].map(e => e.tagName === 'H3' ? '#' + e.innerText.trim() : e.innerText.trim().split('\\n')[0]).join()");
+		await look("DEUTSCH");
+		ok("the search looks in all three parts", await until(async() => /^#Languages,Deutsch/.test(await shown()), 3000), await shown());
+		await look("nothing like this");
+		ok("and says when there is nothing", await until(() => page("/Nothing was found/.test(" + LISTED + ".innerText)"), 3000));
+		await look("");
+	}
+
+	// A folder wiki only names them
+	ok("a folder wiki has the same list", await list("Ordner") && await until(() => page("!!" + item("Tool")), 5000) && await back("$tw.wiki.getTiddlerText('$:/temp/Quicksilver/plugins') === ''"));
+	ok("but not what it saves with, which it has already", !await page("!!" + item("TiddlyWeb")));
+	await js(f, "$tw.wiki.addTiddler({title: 'Just now', text: 'z'}); 1");
+	await tick("Tool");
+	await until(async() => /\(2\)/.test(await foot()), 3000);
+	await apply();
+	ok("they are named in its file", await until(() => info().plugins.slice().sort().join() === "me/base,me/tool,tiddlywiki/filesystem,tiddlywiki/tiddlyweb", 15000), fs.readFileSync(infoFile, "utf8"));
+	ok("its server starts again with them, and has what was just written", await until(() => js(f, "!!document.getElementById('tool-is-there') && $tw.wiki.getTiddlerText('Just now') === 'z'"), 20000));
+	await idle();
+	await close(f);
+	await tick("Tool");
+	await tick("Groundwork");
+	await until(async() => /\(2\)/.test(await foot()), 3000);
+	await apply();
+	ok("it need not be open for that", await until(() => info().plugins.join() === "tiddlywiki/tiddlyweb,tiddlywiki/filesystem", 15000) && !recordOf(dir));
+	await idle();
+
+	// With an older TiddlyWiki
+	ok("an older wiki has a list as well", await list("Alt"));
+	ok("which says that TiddlyWiki comes first", await until(() => page("/This wiki has TiddlyWiki 5\\.3\\.6/.test(" + LISTED + ".innerText)"), 5000) && await page("!document.querySelector('.td-plugins-all')"));
+	await press("document.querySelector('.td-plugins-note button')");
+	ok("and leads to the question", await until(() => page("!!" + rowOf("Alt") + ".querySelector('.td-is-ask') && !" + LISTED), 4000));
+	await advanced("Classic");
+	ok("a Classic wiki has no such button", await page("!" + rowOf("Classic") + ".querySelector('.td-wikilist-button-plugins')"));
+
+	// More folders, chosen in the settings
+	const S = "$:/TiddlyDesktop/Settings", night = path.join(LIBRARY, "chosen"), settings = code => win("backstage://" + S).webContents.executeJavaScript(code), folders = () => settings("[...document.querySelectorAll('.td-folder')].map(e => e.innerText.replace(/\\s+/g, ' ')).join('|')");
+	await press("[...document.querySelectorAll('.td-toolbar button')].find(b => b.textContent.trim() === 'Settings')");
+	await sees(S, "[...document.querySelectorAll('.tc-table-of-contents a')].find(a => a.textContent.trim() === 'Plugins and editions').click() || 1");
+	ok("the settings show where they come from", await until(async() => { const t = await folders(); return t.includes(path.join(LIBRARY, "given") + " Found: 2 · from TIDDLYWIKI_PLUGIN_PATH") && t.includes("Found: 1 · from TIDDLYWIKI_EDITION_PATH"); }, 5000), await folders());
+	ok("which can not be taken away there", await settings("!document.querySelector('.td-folder button')"));
+	dialog.showOpenDialog = async() => ({filePaths: [night]});
+	await settings("document.querySelectorAll('.td-file-input-wrapper input')[1].click(); 1");
+	ok("a folder can be added", await until(async() => (await folders()).includes(night + " Found: 1 remove"), 6000), await folders());
+	ok("everything that starts TiddlyWiki gets it", process.env.TIDDLYWIKI_THEME_PATH === night, process.env.TIDDLYWIKI_THEME_PATH);
+	await list("Ordner");
+	await section(1);
+	await tick("Night");
+	await until(async() => /\(1\)/.test(await foot()), 3000);
+	await apply();
+	await until(() => (info().themes || []).includes("me/night"), 15000);
+	await idle();
+	f = await open(dir);
+	ok("a folder wiki finds what is in it", await js(f, "$tw.wiki.getTiddler('$:/themes/me/night').fields.version") === "1.0.0", JSON.stringify(info()));
+	await until(async() => await settings("!!document.querySelector('.td-folder button')"));
+	await settings("document.querySelector('.td-folder button').click(); 1");
+	ok("and taken away again", await until(async() => !(await folders()).includes(night) && !process.env.TIDDLYWIKI_THEME_PATH, 6000), await folders());
+
+	// Editions
+	await page("document.body.click(); 1");
+	const create = async(n, dest) => {
+		dialog.showSaveDialog = async() => ({filePath: dest});
+		await press("document.querySelector('.td-create-wiki-dropdown') || [...document.querySelectorAll('.td-toolbar button')].find(b => /Create new wiki/.test(b.textContent))");
+		await until(() => page("!!document.querySelector('.td-edition')"), 4000);
+		ok("editions are among the templates", await page("/^start\\s+To begin with/.test(document.querySelector('.td-edition').innerText.trim())"), await page("document.querySelector('.td-edition').innerText"));
+		await press("document.querySelectorAll('.td-edition input')[" + n + "]");
+		return until(() => recordOf(dest), 15000);
+	};
+	const madeFile = await create(0, path.join(WORK, "From an edition.html")), madeFolder = await create(1, path.join(WORK, "From an edition")), has = "$tw.wiki.getTiddlerText('Hello') === 'World' && !!document.getElementById('tool-is-there')";
+	ok("one becomes a file", !!madeFile && madeFile.kind === "tw5" && await until(() => js(madeFile, has), 15000));
+	ok("or a folder", !!madeFolder && madeFolder.kind === "folder" && await until(() => js(madeFolder, has), 15000));
+	await js(madeFolder, "$tw.wiki.addTiddler({title: 'First', text: '1'}); 1");
+	ok("which can save", await until(() => fs.existsSync(path.join(WORK, "From an edition", "tiddlers", "First.tid")), 6000));
+	ok("and the edition is as it was", fs.readdirSync(path.join(LIBRARY, "editions", "start", "tiddlers")).join() === "Hello.tid");
+	for(const w of [r, f, madeFile, madeFolder]) { await close(w); }
+	ok("without a word about any of it", !asked.length, JSON.stringify(asked));
+}
+
 // ---- Links between wikis ----
 
 async function links() {
@@ -1471,7 +1624,7 @@ async function writing() {
 }
 
 const GROUPS = {
-	look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, links, writing, languages,
+	look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

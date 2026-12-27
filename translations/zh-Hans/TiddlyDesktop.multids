@@ -46,6 +46,8 @@ Advanced/EnableBackups: 启用备份
 Advanced/RevealBackups: 显示备份
 Advanced/Links: 链接
 Advanced/LinksHint: 此维基与其他维基之间的链接
+Advanced/Plugins: 插件
+Advanced/PluginsHint: 此维基的插件、布局主题和语言
 Advanced/ToFolder: 另存为文件夹…
 Advanced/ToFolderHint: 用此文件生成一个维基文件夹，其中每个条目各存为一个文件。此维基保持不变。
 Advanced/ToFile: 另存为单个文件…
@@ -57,6 +59,19 @@ Advanced/Port: 端口：
 Advanced/Credentials: 凭据：
 Advanced/Readers: 读取权限：
 Advanced/Writers: 写入权限：
+
+Plugins/Plugins: 插件
+Plugins/Themes: 布局主题
+Plugins/Languages: 语言
+Plugins/Editions: 版本范本
+Plugins/Looking: 正在查找插件…
+Plugins/Working: 正在更改维基…
+Plugins/NoneFound: 未找到任何内容。
+Plugins/Own: 这是维基内部的文件夹，只能在那里更改。
+Plugins/NeededBy: $1 需要它
+Plugins/Older: 此维基使用 TiddlyWiki $1，而这里 TiddlyWiki 自带的内容适用于 $2。请先更新维基。
+Plugins/Apply: 应用更改（$1）
+Plugins/UpdateAll: 全部更新（$1）
 
 Update/Question: 要将 TiddlyWiki 从 $1 更新到 $2 吗？
 Update/Hint: TiddlyWiki 自带的插件也会一并更新。维基的当前状态会保留在历史记录中，您可以随时恢复。
@@ -153,6 +168,15 @@ Settings/Flags: Chromium 标志
 Settings/Flags/Text: 这些标志用于控制 Chromium，即 ~TiddlyDesktop 内置的浏览器组件。
 Settings/Flags/Reference: Chromium 标志参考
 Settings/Flags/Open: 打开 Chromium 标志
+
+Settings/Folders: 插件和版本范本
+Settings/Folders/Text: 维基列表中的每个维基在''高级''下都有一个插件、布局主题和语言的列表。其中显示 ~TiddlyWiki 自带的内容，以及这些文件夹中的内容。维基文件夹只记录所用插件的名称，因此这些插件必须留在原处。
+Settings/Folders/Add: 添加文件夹…
+Settings/Folders/Found: 已找到：$1
+Settings/Folders/Nothing: 其中未找到任何内容。
+Settings/Folders/Missing: 此文件夹不存在。
+Settings/Folders/Variable: 来自 $1
+Settings/Folders/Editions: 版本范本是用来开始新维基的维基文件夹，位于“新建维基”下的模板中。
 
 Settings/Keys: 搜索与便笺
 Settings/Keys/Text: 只要 ~TiddlyDesktop 正在运行，这些快捷键在任何程序中都有效。搜索会查找列表中所有维基的条目，无论维基是否已打开。新便笺会放入维基列表的收集箱。
@@ -374,6 +398,7 @@ App/Make/NoPictures/other: 有 $1 个条目显示的文件未能一并带入。
 App/Make/Files/other: 包含 $1 个文件的“files”文件夹现位于新维基旁边，新维基会从中读取图片。
 App/Make/NoFiles/other: 有 $1 个文件未复制，因为 $2 中已有同名文件。
 App/Make/NoFolder: $1 中没有维基
+App/Make/NoPlugin: 没有插件 $1
 App/Make/Stopped: TiddlyWiki 在启动时停止运行
 
 App/Phone/AccessTitle: 访问您的文件

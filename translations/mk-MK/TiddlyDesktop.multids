@@ -46,6 +46,8 @@ Advanced/EnableBackups: прави резервни копии
 Advanced/RevealBackups: прикажи ги резервните копии
 Advanced/Links: линкови
 Advanced/LinksHint: Линкови меѓу ова вики и други
+Advanced/Plugins: плагени
+Advanced/PluginsHint: Плагени, теми и јазици за ова вики
 Advanced/ToFolder: направи папка од него…
 Advanced/ToFolderHint: Од овој фајл прави вики-папка во која секој запис е посебен фајл. Ова вики останува какво што е.
 Advanced/ToFile: направи еден фајл од него…
@@ -57,6 +59,19 @@ Advanced/Port: Порта:
 Advanced/Credentials: Најавни податоци:
 Advanced/Readers: Читање:
 Advanced/Writers: Менување:
+
+Plugins/Plugins: Плагени
+Plugins/Themes: Теми
+Plugins/Languages: Јазици
+Plugins/Editions: Изданија
+Plugins/Looking: Се бараат плагени …
+Plugins/Working: Викито се менува …
+Plugins/NoneFound: Ништо не е најдено.
+Plugins/Own: Ова е папка во самото вики и може да се смени само таму.
+Plugins/NeededBy: Му треба на $1
+Plugins/Older: Ова вики има TiddlyWiki $1, а тоа што овде доаѓа со TiddlyWiki е направено за $2. Прво ажурирајте го викито.
+Plugins/Apply: Примени ги промените ($1)
+Plugins/UpdateAll: Ажурирај сѐ ($1)
 
 Update/Question: Да се ажурира TiddlyWiki од $1 на $2?
 Update/Hint: Се ажурираат и плагените што доаѓаат со TiddlyWiki. Викито какво што е сега останува во својата историја, па можете да се вратите во секое време.
@@ -156,6 +171,15 @@ Settings/Flags: Прекинувачи на Chromium
 Settings/Flags/Text: Овие прекинувачи управуваат со Chromium, прелистувачот во ~TiddlyDesktop.
 Settings/Flags/Reference: Преглед на прекинувачите на Chromium
 Settings/Flags/Open: Отвори ги прекинувачите на Chromium
+
+Settings/Folders: Плагени и изданија
+Settings/Folders/Text: Секое вики во листата има под ''напредно'' листа со плагени, теми и јазици. Таа го покажува тоа што доаѓа со ~TiddlyWiki и тоа што е во овие папки. Папката на вики ги содржи само имињата на плагените што ги користи, па затоа тие треба да останат таму каде што се.
+Settings/Folders/Add: Додај папка…
+Settings/Folders/Found: Најдени: $1
+Settings/Folders/Nothing: Ништо не е најдено во неа.
+Settings/Folders/Missing: Оваа папка не постои.
+Settings/Folders/Variable: од $1
+Settings/Folders/Editions: Изданијата се папки со вики за почеток. Тие се меѓу шаблоните под „Креирај ново вики“.
 
 Settings/Keys: Пребарување и белешки
 Settings/Keys/Text: Овие кратенки работат во секоја програма додека работи ~TiddlyDesktop. Пребарувањето ги опфаќа записите во сите викија од листата, отворени или не. Новата белешка оди во сандачето на листата со викија.
@@ -382,6 +406,7 @@ App/Make/Files/other: Папката „files“ со $1 фајлови сега
 App/Make/NoFiles/one: $1 фајл не е копиран, бидејќи во $2 веќе има друг со исто име.
 App/Make/NoFiles/other: $1 фајлови не се копирани, бидејќи во $2 веќе има други со исти имиња.
 App/Make/NoFolder: Нема вики во $1
+App/Make/NoPlugin: Нема плаген $1
 App/Make/Stopped: TiddlyWiki престана да работи при стартувањето
 
 App/Phone/AccessTitle: Пристап до вашите фајлови

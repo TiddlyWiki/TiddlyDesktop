@@ -46,6 +46,8 @@ Advanced/EnableBackups: activa copias de securitate
 Advanced/RevealBackups: monstra copias de securitate
 Advanced/Links: ligamines
 Advanced/LinksHint: Ligamines inter iste wiki e alteres
+Advanced/Plugins: extensiones
+Advanced/PluginsHint: Extensiones, themas e linguas pro iste wiki
 Advanced/ToFolder: face un dossier de isto…
 Advanced/ToFolderHint: Face de iste file un dossier wiki, ubi cata nota es un file separate. Iste wiki remane como illo es.
 Advanced/ToFile: face un sol file de isto…
@@ -57,6 +59,19 @@ Advanced/Port: Porto:
 Advanced/Credentials: Credentiales:
 Advanced/Readers: Lectores:
 Advanced/Writers: Scriptores:
+
+Plugins/Plugins: Extensiones
+Plugins/Themes: Themas
+Plugins/Languages: Linguas
+Plugins/Editions: Editiones
+Plugins/Looking: Recerca de extensiones …
+Plugins/Working: Modification del wiki …
+Plugins/NoneFound: Nihil ha essite trovate.
+Plugins/Own: Isto es un dossier intra le wiki mesme, e pote esser modificate solmente ibi.
+Plugins/NeededBy: Necessari pro $1
+Plugins/Older: Iste wiki ha TiddlyWiki $1, e lo que veni hic con TiddlyWiki es facite pro $2. Actualisa primo le wiki.
+Plugins/Apply: Applica le modificationes ($1)
+Plugins/UpdateAll: Actualisa toto ($1)
 
 Update/Question: Actualisar TiddlyWiki de $1 a $2?
 Update/Hint: Le extensiones que veni con TiddlyWiki es etiam actualisate. Le wiki como illo es ora remane in su chronologia, dunque tu pote retornar a omne momento.
@@ -154,6 +169,15 @@ Settings/Flags: Parametros de Chromium
 Settings/Flags/Text: Iste parametros controla Chromium, le navigator intra ~TiddlyDesktop.
 Settings/Flags/Reference: Lista del parametros de Chromium
 Settings/Flags/Open: Aperi le parametros de Chromium
+
+Settings/Folders: Extensiones e editiones
+Settings/Folders/Text: Cata wiki ha in le lista, sub ''avantiate'', un lista de extensiones, themas e linguas. Illo monstra lo que veni con ~TiddlyWiki e lo que es in iste dossiers. Un dossier de wiki solmente nomina le extensiones que illo usa, dunque illos debe remaner ubi illos es.
+Settings/Folders/Add: Adde un dossier…
+Settings/Folders/Found: Trovate: $1
+Settings/Folders/Nothing: Nihil ha essite trovate in illo.
+Settings/Folders/Missing: Iste dossier non existe.
+Settings/Folders/Variable: de $1
+Settings/Folders/Editions: Le editiones es dossiers de wiki pro comenciar. Illos es inter le modellos sub “Crea nove wiki”.
 
 Settings/Keys: Cerca e annotationes
 Settings/Keys/Text: Iste claves functiona in omne programma durante que ~TiddlyDesktop es active. Le cerca percurre le notas de omne wikis in le lista, aperte o non. Un nove annotation va al cassa de entrata del lista de wikis.
@@ -379,6 +403,7 @@ App/Make/Files/other: Le dossier “files” con $1 files es ora juxta le nove w
 App/Make/NoFiles/one: $1 file non esseva copiate, proque il ha jam un altere con le mesme nomine in $2.
 App/Make/NoFiles/other: $1 files non esseva copiate, proque il ha jam alteres con le mesme nomines in $2.
 App/Make/NoFolder: Il non ha un wiki in $1
+App/Make/NoPlugin: Il non ha un extension $1
 App/Make/Stopped: TiddlyWiki ha cessate de functionar durante le lanceamento
 
 App/Phone/AccessTitle: Accesso a tu files

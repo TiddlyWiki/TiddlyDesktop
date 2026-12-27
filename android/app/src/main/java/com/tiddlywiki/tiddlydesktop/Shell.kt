@@ -255,7 +255,7 @@ object Shell {
             "link-found" -> args.getJSONObject(1).let { looking.remove(it.getInt("n"))?.invoke(it.getJSONArray("hits")) }
             "clone" -> clone(from, first!!, args.getString(2))
             "create" -> create(from, first!!, args.getString(2))
-            "settings" -> { Options.remember(args.getJSONObject(1).optJSONObject("quicksilver")); later { quietly { Brain.call("state", mapOf("section" to "settings", "value" to args.getJSONObject(1))) } } }
+            "settings" -> { Options.remember(args.getJSONObject(1).optJSONObject("quicksilver")); inLine { Brain.call("state", mapOf("section" to "settings", "value" to args.getJSONObject(1))) } }
             // The backstage wiki has started, or speaks another language now
             "language" -> args.getJSONObject(1).let { speech -> later { Speech.use(speech); NoteWidget.refresh(app); quietly { Brain.call("language", text = speech.toString()) } } }
             // The colour of our pages, for the space around them and before they are there
@@ -306,6 +306,8 @@ object Shell {
             "decide" -> return decide(opened(from, args.getString(0)), args.getJSONObject(1))
             "update" -> return update(args.getString(0))
             "convert" -> return convert(from, args.getString(0), args.getString(1))
+            "change-plugins" -> changePlugins(args.getString(0), args.getJSONArray(1), args.getJSONArray(2))
+            "edition" -> return fromEdition(from, args.getString(0), args.getString(1) == "folder", args.getString(2))
             "copy-link" -> copyLink(args.getString(0), args.getString(1))
             "history-back" -> {
                 val page = opened(from, args.getString(0))
@@ -348,12 +350,28 @@ object Shell {
         return made
     }
 
+    /** Puts plugins, themes and languages into a wiki, and takes others out, by their titles. */
+    private fun changePlugins(url: String, add: JSONArray, remove: JSONArray) {
+        val path = url.substringAfter("://")
+        saved(windows[path])
+        val page = windows[path]
+        Brain.call("change-plugins", (page?.wiki ?: Wiki(path, url, if (url.startsWith("wikifolder:")) "folder" else "tw5", false)).names + mapOf("add" to add, "remove" to remove))
+        page?.wiki?.socket = null
+        if (page != null) main { page.reload() }
+    }
+
     /** A file becomes a folder, or the other way round. The wiki stays as it is, this makes another one. */
     private fun convert(from: Page, url: String, dest: String): String {
         val path = url.substringAfter("://")
         saved(windows[path])
         clear(dest)
-        val made = Brain.call("convert", mapOf("path" to path, "dest" to dest, "folder" to url.startsWith("wikifolder:"))) as JSONObject
+        return made(from, Brain.call("convert", mapOf("path" to path, "dest" to dest, "folder" to url.startsWith("wikifolder:"))) as JSONObject)
+    }
+    private fun fromEdition(from: Page, edition: String, folder: Boolean, dest: String): String {
+        clear(dest)
+        return made(from, Brain.call("edition", mapOf("edition" to edition, "folder" to folder, "dest" to dest)) as JSONObject)
+    }
+    private fun made(from: Page, made: JSONObject): String {
         main {
             open(from.screen, made.getString("path"))
             if (made.optString("note").isNotEmpty()) handler.postDelayed({ tellUser(say("Wiki/NewReady"), made.getString("note")) }, 1200)

@@ -3,7 +3,7 @@ Work that takes a moment runs in a thread of its own, so that no window has to w
 them, and searching. The thread goes when nobody has asked for anything in a while, and its memory with it.
 */
 "use strict";
-const {Worker, isMainThread, parentPort} = require("worker_threads"), fs = require("fs"), path = require("path"), crypto = require("crypto"), texts = require("./texts");
+const {Worker, isMainThread, parentPort, SHARE_ENV} = require("worker_threads"), fs = require("fs"), path = require("path"), crypto = require("crypto"), texts = require("./texts");
 const IDLE = 60000;
 
 // Where the versions of a wiki are kept, below the folder with the user's data
@@ -26,7 +26,8 @@ if(isMainThread) {
 	};
 	const ask = (task, options) => new Promise((resolve, reject) => {
 		if(!worker) {
-			const w = worker = new Worker(__filename), gone = e => {
+			// The folders with plugins are in the environment, see library.js, and may change
+			const w = worker = new Worker(__filename, {env: SHARE_ENV}), gone = e => {
 				if(worker !== w) { return; }
 				worker = null;
 				for(const id of [...waiting.keys()]) { finish(id, "The helper has stopped: " + (e.message || e)); }
@@ -43,7 +44,7 @@ if(isMainThread) {
 	const settled = async() => { while(waiting.size) { await new Promise(done => setTimeout(done, 20)); } };
 	module.exports = {ask, settled, historyOf};
 } else {
-	const {History} = require("./history"), {search, links} = require("./search"), {versionOf, older} = require("./files"), rebuild = require("./rebuild"), {writeWiki} = require("./save");
+	const {History} = require("./history"), {search, links} = require("./search"), {versionOf, older} = require("./files"), rebuild = require("./rebuild"), library = require("./library"), {writeWiki} = require("./save");
 	let open = null; // the history that was used last
 	const history = folder => {
 		// A folder wiki's own process may have added to it
@@ -60,6 +61,13 @@ if(isMainThread) {
 		update: options => rebuild.update(options),
 		"to-folder": options => rebuild.toFolder(options),
 		"to-file": options => rebuild.toFile(Object.assign({write: writeWiki}, options)),
+		// Plugins, themes, languages and editions, see library.js
+		plugins: options => library.forWiki(options),
+		"plugins-in-file": options => library.inFile(options),
+		"plugins-in-folder": options => library.inFolder(options),
+		editions: () => library.editions(),
+		"folder-from": options => library.folderFrom(options),
+		look: ({folders}) => folders.map(f => Object.assign(f, library.look(f.kind, f.path))),
 		// Keep the file as it is now
 		keep({folder, file}) {
 			const h = history(folder), added = h.add(fs.readFileSync(file, "utf8"), Math.round(fs.statSync(file).mtimeMs));

@@ -46,6 +46,8 @@ Advanced/EnableBackups: बैकअप चालू करें
 Advanced/RevealBackups: बैकअप दिखाएं
 Advanced/Links: लिंक
 Advanced/LinksHint: इस विकि और दूसरे विकियों के बीच के लिंक
+Advanced/Plugins: प्लगइन
+Advanced/PluginsHint: इस विकि के लिए प्लगइन, थीम और भाषाएं
 Advanced/ToFolder: इससे फ़ोल्डर बनाएं…
 Advanced/ToFolderHint: इस फ़ाइल से एक विकि फ़ोल्डर बनाता है, जिसमें हर tiddler की अपनी अलग फ़ाइल होती है। यह विकि जैसा है वैसा ही रहता है।
 Advanced/ToFile: इससे एक ही फ़ाइल बनाएं…
@@ -57,6 +59,19 @@ Advanced/Port: पोर्ट:
 Advanced/Credentials: क्रेडेंशियल:
 Advanced/Readers: पढ़ने वाले:
 Advanced/Writers: लिखने वाले:
+
+Plugins/Plugins: प्लगइन
+Plugins/Themes: थीम
+Plugins/Languages: भाषाएं
+Plugins/Editions: संस्करण
+Plugins/Looking: प्लगइन खोजे जा रहे हैं …
+Plugins/Working: विकि बदला जा रहा है …
+Plugins/NoneFound: कुछ नहीं मिला।
+Plugins/Own: यह विकि के अंदर का एक फ़ोल्डर है और इसे सिर्फ़ वहीं बदला जा सकता है।
+Plugins/NeededBy: $1 को इसकी ज़रूरत है
+Plugins/Older: इस विकि में TiddlyWiki $1 है, और यहां TiddlyWiki के साथ आने वाली चीज़ें $2 के लिए बनी हैं। पहले विकि को अपडेट करें।
+Plugins/Apply: बदलाव लागू करें ($1)
+Plugins/UpdateAll: सभी अपडेट करें ($1)
 
 Update/Question: क्या TiddlyWiki को $1 से $2 पर अपडेट करना है?
 Update/Hint: TiddlyWiki के साथ आने वाले प्लगइन भी अपडेट हो जाते हैं। विकि अभी जैसा है, वैसा उसके इतिहास में बना रहता है, इसलिए आप कभी भी वापस जा सकते हैं।
@@ -154,6 +169,15 @@ Settings/Flags: Chromium फ़्लैग
 Settings/Flags/Text: इन फ़्लैग से Chromium को कंट्रोल किया जाता है, जो ~TiddlyDesktop के अंदर का ब्राउज़र है।
 Settings/Flags/Reference: Chromium फ़्लैग की सूची
 Settings/Flags/Open: Chromium फ़्लैग खोलें
+
+Settings/Folders: प्लगइन और संस्करण
+Settings/Folders/Text: सूची में हर विकि के ''उन्नत'' के नीचे प्लगइन, थीम और भाषाओं की एक सूची होती है। उसमें वह दिखता है जो ~TiddlyWiki के साथ आता है और जो इन फ़ोल्डरों में है। विकि फ़ोल्डर में सिर्फ़ उन प्लगइन के नाम होते हैं जिनका वह इस्तेमाल करता है, इसलिए उन्हें वहीं रहना चाहिए जहां वे हैं।
+Settings/Folders/Add: फ़ोल्डर जोड़ें…
+Settings/Folders/Found: मिले: $1
+Settings/Folders/Nothing: इसमें कुछ नहीं मिला।
+Settings/Folders/Missing: यह फ़ोल्डर मौजूद नहीं है।
+Settings/Folders/Variable: $1 से
+Settings/Folders/Editions: संस्करण शुरुआत करने के लिए बने विकि फ़ोल्डर हैं। वे “नया विकि बनाएं” के टेंप्लेट में हैं।
 
 Settings/Keys: खोज और नोट
 Settings/Keys/Text: जब तक ~TiddlyDesktop चल रहा है, ये शॉर्टकट हर प्रोग्राम में काम करते हैं। खोज, सूची के सभी विकियों के tiddlers में होती है, चाहे वे खुले हों या नहीं। नया नोट विकि सूची के इनबॉक्स में जाता है।
@@ -379,6 +403,7 @@ App/Make/Files/other: $1 फ़ाइलों वाला “files” फ़�
 App/Make/NoFiles/one: $1 फ़ाइल कॉपी नहीं हुई, क्योंकि $2 में उसी नाम की एक और फ़ाइल पहले से है।
 App/Make/NoFiles/other: $1 फ़ाइलें कॉपी नहीं हुईं, क्योंकि $2 में उन्हीं नामों की दूसरी फ़ाइलें पहले से हैं।
 App/Make/NoFolder: $1 में कोई विकि नहीं है
+App/Make/NoPlugin: $1 नाम का कोई प्लगइन नहीं है
 App/Make/Stopped: TiddlyWiki शुरू होते समय बंद हो गया
 
 App/Phone/AccessTitle: आपकी फ़ाइलों का ऐक्सेस

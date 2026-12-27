@@ -46,6 +46,8 @@ Advanced/EnableBackups: فعال کردن پشتیبان‌گیری
 Advanced/RevealBackups: نمایش نسخه‌های پشتیبان
 Advanced/Links: پیوندها
 Advanced/LinksHint: پیوندهای بین این ویکی و ویکی‌های دیگر
+Advanced/Plugins: افزونه‌ها
+Advanced/PluginsHint: افزونه‌ها، قالب‌ها و زبان‌ها برای این ویکی
 Advanced/ToFolder: ساختن پوشه از آن…
 Advanced/ToFolderHint: از این فایل یک پوشه‌ی ویکی می‌سازد که در آن هر تیدلر یک فایل جداگانه است. خود این ویکی تغییری نمی‌کند.
 Advanced/ToFile: ساختن یک فایل واحد از آن…
@@ -57,6 +59,19 @@ Advanced/Port: پورت:
 Advanced/Credentials: اطلاعات ورود:
 Advanced/Readers: اجازه‌ی خواندن:
 Advanced/Writers: اجازه‌ی نوشتن:
+
+Plugins/Plugins: افزونه‌ها
+Plugins/Themes: قالب‌ها
+Plugins/Languages: زبان‌ها
+Plugins/Editions: ویرایش‌ها
+Plugins/Looking: در حال جستجوی افزونه‌ها…
+Plugins/Working: در حال تغییر ویکی…
+Plugins/NoneFound: چیزی پیدا نشد.
+Plugins/Own: این پوشه‌ای درون خود ویکی است و فقط همان‌جا می‌توان آن را تغییر داد.
+Plugins/NeededBy: مورد نیاز $1
+Plugins/Older: این ویکی TiddlyWiki $1 دارد، ولی آنچه اینجا همراه TiddlyWiki است برای $2 ساخته شده است. نخست ویکی را به‌روزرسانی کنید.
+Plugins/Apply: اعمال تغییرات ($1)
+Plugins/UpdateAll: به‌روزرسانی همه ($1)
 
 Update/Question: از TiddlyWiki $1 به TiddlyWiki $2 به‌روزرسانی شود؟
 Update/Hint: افزونه‌هایی که همراه TiddlyWiki هستند نیز به‌روزرسانی می‌شوند. ویکی به همین شکلی که اکنون هست در تاریخچه‌اش می‌ماند، پس هر زمان که بخواهید می‌توانید به آن برگردید.
@@ -154,6 +169,15 @@ Settings/Flags: گزینه‌های Chromium
 Settings/Flags/Text: این گزینه‌ها برای کنترل Chromium هستند، مرورگری که درون ~TiddlyDesktop کار می‌کند.
 Settings/Flags/Reference: فهرست گزینه‌های Chromium
 Settings/Flags/Open: باز کردن گزینه‌های Chromium
+
+Settings/Folders: افزونه‌ها و ویرایش‌ها
+Settings/Folders/Text: هر ویکی در فهرست، زیر ''پیشرفته''، فهرستی از افزونه‌ها، قالب‌ها و زبان‌ها دارد. این فهرست آنچه را که همراه ~TiddlyWiki است و آنچه را که در این پوشه‌هاست نشان می‌دهد. پوشه‌ی ویکی فقط نام افزونه‌هایی را که به کار می‌برد می‌آورد، پس آن‌ها باید همان‌جا که هستند بمانند.
+Settings/Folders/Add: افزودن پوشه…
+Settings/Folders/Found: پیداشده: $1
+Settings/Folders/Nothing: چیزی در آن پیدا نشد.
+Settings/Folders/Missing: این پوشه وجود ندارد.
+Settings/Folders/Variable: از $1
+Settings/Folders/Editions: ویرایش‌ها پوشه‌های ویکی برای شروع هستند. آن‌ها در میان الگوها زیر «ساختن ویکی جدید» هستند.
 
 Settings/Keys: جستجو و یادداشت‌ها
 Settings/Keys/Text: این میانبرها تا وقتی ~TiddlyDesktop در حال اجراست در همه‌ی برنامه‌ها کار می‌کنند. جستجو تیدلرهای همه‌ی ویکی‌های فهرست را می‌گردد، چه باز باشند چه نباشند. یادداشت جدید به صندوق ورودی فهرست ویکی‌ها می‌رود.
@@ -379,6 +403,7 @@ App/Make/Files/other: پوشه‌ی «files» با $1 فایل اکنون کنا
 App/Make/NoFiles/one: $1 فایل کپی نشد، چون فایل دیگری با همین نام در $2 هست.
 App/Make/NoFiles/other: $1 فایل کپی نشد، چون فایل‌های دیگری با همین نام‌ها در $2 هست.
 App/Make/NoFolder: هیچ ویکی‌ای در $1 نیست
+App/Make/NoPlugin: افزونه‌ی $1 وجود ندارد
 App/Make/Stopped: کار TiddlyWiki هنگام راه‌اندازی متوقف شد
 
 App/Phone/AccessTitle: دسترسی به فایل‌های شما

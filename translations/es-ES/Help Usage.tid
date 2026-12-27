@@ -30,6 +30,7 @@ El campo de búsqueda que hay encima de la lista busca en los títulos de tus wi
 
 * ''hacer copias de seguridad'' y ''ver copias de seguridad'' son para las copias que se hacen de un archivo cada vez que se guarda
 * ''enlaces'' muestra qué wikis tienen enlaces a este, y al revés
+* ''complementos'' para poner complementos, temas e idiomas en el wiki, actualizarlos y volver a quitarlos. Un número indica cuántos se pueden actualizar
 * ''copiar como carpeta'' y ''copiar como archivo único'' crean otro wiki del otro tipo
 
 También se puede acceder a las carpetas wiki por HTTP desde cualquier navegador, siempre que el wiki esté abierto en ~TiddlyDesktop:

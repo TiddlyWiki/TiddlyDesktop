@@ -46,6 +46,8 @@ Advanced/EnableBackups: activer les sauvegardes
 Advanced/RevealBackups: afficher les sauvegardes
 Advanced/Links: liens
 Advanced/LinksHint: Liens entre ce wiki et d’autres
+Advanced/Plugins: plugins
+Advanced/PluginsHint: Plugins, thèmes et langues pour ce wiki
 Advanced/ToFolder: en faire un dossier…
 Advanced/ToFolderHint: Crée à partir de ce fichier un dossier wiki où chaque tiddler est un fichier à part. Ce wiki reste tel quel.
 Advanced/ToFile: en faire un fichier unique…
@@ -57,6 +59,19 @@ Advanced/Port: Port :
 Advanced/Credentials: Identifiants :
 Advanced/Readers: Accès en lecture :
 Advanced/Writers: Accès en écriture :
+
+Plugins/Plugins: Plugins
+Plugins/Themes: Thèmes
+Plugins/Languages: Langues
+Plugins/Editions: Éditions
+Plugins/Looking: Recherche des plugins…
+Plugins/Working: Modification du wiki…
+Plugins/NoneFound: Rien n’a été trouvé.
+Plugins/Own: C’est un dossier à l’intérieur du wiki, il ne peut être modifié que là.
+Plugins/NeededBy: Nécessaire pour $1
+Plugins/Older: Ce wiki utilise TiddlyWiki $1, et ce qui est fourni ici avec TiddlyWiki est fait pour $2. Mettez d’abord le wiki à jour.
+Plugins/Apply: Appliquer les modifications ($1)
+Plugins/UpdateAll: Tout mettre à jour ($1)
 
 Update/Question: Mettre à jour TiddlyWiki de la version $1 à la version $2 ?
 Update/Hint: Les plugins fournis avec TiddlyWiki sont mis à jour eux aussi. Le wiki tel qu’il est maintenant reste dans son historique, vous pouvez donc revenir en arrière à tout moment.
@@ -155,6 +170,15 @@ Settings/Flags: Options de Chromium
 Settings/Flags/Text: Ces options permettent de régler Chromium, le navigateur intégré à ~TiddlyDesktop.
 Settings/Flags/Reference: Liste des options de Chromium
 Settings/Flags/Open: Ouvrir les options de Chromium
+
+Settings/Folders: Plugins et éditions
+Settings/Folders/Text: Dans la liste des wikis, chaque wiki a sous ''avancé'' une liste de plugins, de thèmes et de langues. Elle montre ce qui est fourni avec ~TiddlyWiki et ce qui se trouve dans ces dossiers. Un dossier wiki ne fait que nommer les plugins qu’il utilise, ils doivent donc rester où ils sont.
+Settings/Folders/Add: Ajouter un dossier…
+Settings/Folders/Found: Trouvés : $1
+Settings/Folders/Nothing: Rien n’y a été trouvé.
+Settings/Folders/Missing: Ce dossier n’existe pas.
+Settings/Folders/Variable: de $1
+Settings/Folders/Editions: Les éditions sont des dossiers wiki pour commencer. Elles sont parmi les modèles sous « Créer un nouveau wiki ».
 
 Settings/Keys: Recherche et notes
 Settings/Keys/Text: Ces raccourcis fonctionnent dans tous les programmes tant que ~TiddlyDesktop est ouvert. La recherche parcourt les tiddlers de tous les wikis de la liste, ouverts ou non. Une nouvelle note arrive dans la boîte de réception de la liste des wikis.
@@ -381,6 +405,7 @@ App/Make/Files/other: Le dossier « files », avec $1 fichiers, se trouve main
 App/Make/NoFiles/one: $1 fichier n’a pas été copié, car il y en a déjà un autre du même nom dans $2.
 App/Make/NoFiles/other: $1 fichiers n’ont pas été copiés, car il y en a déjà d’autres du même nom dans $2.
 App/Make/NoFolder: Il n’y a pas de wiki dans $1
+App/Make/NoPlugin: Il n’y a pas de plugin $1
 App/Make/Stopped: TiddlyWiki s’est arrêté au démarrage
 
 App/Phone/AccessTitle: Accès à vos fichiers

@@ -40,6 +40,6 @@ TiddlyWiki is a commit of its `master` at the moment, 5.5.0-prerelease. When 5.5
 | `src/care.js` | What an open wiki gets besides its window: save guard, versions, its picture, sleep, what it has not saved |
 | `src/view.js` | Finding text in a wiki, and its size |
 | `../plugins/tiddlydesktop/` | The landing page itself: the original plugin. `scripts/prepare.js` copies it into `resources/` |
-| `../plugins/quicksilver/` | Its look, and what is new in it: search in all wikis, history, inbox, two versions side by side, updating, links |
-| `src/brain/` | Saving, merging, versions, unsaved changes, search, links, updating, file to folder and back, small app state, folder-wiki servers. Plain Node, shared with [Android](../android/README.md) |
+| `../plugins/quicksilver/` | Its look, and what is new in it: search in all wikis, history, inbox, two versions side by side, updating, plugins, links |
+| `src/brain/` | Saving, merging, versions, unsaved changes, search, links, updating, plugins, file to folder and back, small app state, folder-wiki servers. Plain Node, shared with [Android](../android/README.md) |
 | `src/shim/` | The save hooks each wiki gets |

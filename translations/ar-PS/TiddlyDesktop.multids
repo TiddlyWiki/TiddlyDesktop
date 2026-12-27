@@ -46,6 +46,8 @@ Advanced/EnableBackups: تفعيل النسخ الاحتياطي
 Advanced/RevealBackups: عرض النسخ الاحتياطية
 Advanced/Links: الروابط
 Advanced/LinksHint: الروابط بين هذا الويكي وغيره
+Advanced/Plugins: البرامج المساعدة
+Advanced/PluginsHint: البرامج المساعدة والثيمات واللغات لهذا الويكي
 Advanced/ToFolder: إنشاء مجلد منه…
 Advanced/ToFolderHint: ينشئ من هذا الملف مجلد ويكي يكون فيه كل تدلر ملفًا مستقلًا. ويبقى هذا الويكي كما هو.
 Advanced/ToFile: إنشاء ملف واحد منه…
@@ -57,6 +59,19 @@ Advanced/Port: المنفذ:
 Advanced/Credentials: بيانات الدخول:
 Advanced/Readers: إذن القراءة:
 Advanced/Writers: إذن الكتابة:
+
+Plugins/Plugins: البرامج المساعدة
+Plugins/Themes: الثيمات
+Plugins/Languages: اللغات
+Plugins/Editions: الإصدارات الجاهزة
+Plugins/Looking: جارٍ البحث عن البرامج المساعدة…
+Plugins/Working: جارٍ تعديل الويكي…
+Plugins/NoneFound: لم يُعثر على شيء.
+Plugins/Own: هذا مجلد داخل الويكي نفسه، ولا يمكن تعديله إلا هناك.
+Plugins/NeededBy: يحتاج إليه: $1
+Plugins/Older: يستخدم هذا الويكي TiddlyWiki $1، أما ما يأتي هنا مع TiddlyWiki فمُعدّ للإصدار $2. حدِّث الويكي أولًا.
+Plugins/Apply: تطبيق التغييرات ($1)
+Plugins/UpdateAll: تحديث الكل ($1)
 
 Update/Question: هل تريد التحديث من TiddlyWiki $1 إلى TiddlyWiki $2؟
 Update/Hint: تُحدَّث أيضًا البرامج المساعدة المرفقة مع TiddlyWiki. ويبقى الويكي بحالته الحالية في سجله، فيمكنك الرجوع إليها في أي وقت.
@@ -168,6 +183,15 @@ Settings/Flags: خيارات Chromium
 Settings/Flags/Text: تتحكم هذه الخيارات في Chromium، وهو المتصفح الذي يعمل داخل ~TiddlyDesktop.
 Settings/Flags/Reference: قائمة خيارات Chromium
 Settings/Flags/Open: فتح خيارات Chromium
+
+Settings/Folders: البرامج المساعدة والإصدارات الجاهزة
+Settings/Folders/Text: لكل ويكي في القائمة، تحت ''متقدم''، قائمة بالبرامج المساعدة والثيمات واللغات. تعرض هذه القائمة ما يأتي مع ~TiddlyWiki وما يوجد في هذه المجلدات. مجلد الويكي يذكر فقط أسماء البرامج المساعدة التي يستخدمها، لذلك يجب أن تبقى في مكانها.
+Settings/Folders/Add: إضافة مجلد…
+Settings/Folders/Found: عُثر على: $1
+Settings/Folders/Nothing: لم يُعثر فيه على شيء.
+Settings/Folders/Missing: هذا المجلد غير موجود.
+Settings/Folders/Variable: من $1
+Settings/Folders/Editions: الإصدارات الجاهزة هي مجلدات ويكي للبدء منها، وتجدها ضمن القوالب تحت «إنشاء ويكي جديد».
 
 Settings/Keys: البحث والملاحظات
 Settings/Keys/Text: تعمل هذه الاختصارات في كل البرامج ما دام ~TiddlyDesktop قيد التشغيل. يشمل البحث تدلرز كل الويكيات في القائمة، سواء كانت مفتوحة أم لا. وتذهب الملاحظة الجديدة إلى صندوق الوارد في قائمة الويكيات.
@@ -414,6 +438,7 @@ App/Make/NoFiles/few: لم تُنسخ $1 ملفات، لأن في $2 ملفات 
 App/Make/NoFiles/many: لم يُنسخ $1 ملفًا، لأن في $2 ملفات أخرى بالأسماء نفسها.
 App/Make/NoFiles/other: لم يُنسخ $1 ملف، لأن في $2 ملفات أخرى بالأسماء نفسها.
 App/Make/NoFolder: لا يوجد ويكي في $1
+App/Make/NoPlugin: لا يوجد برنامج مساعد باسم $1
 App/Make/Stopped: توقف TiddlyWiki أثناء بدء التشغيل
 
 App/Phone/AccessTitle: الوصول إلى ملفاتك

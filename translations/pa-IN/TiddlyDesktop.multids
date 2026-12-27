@@ -46,6 +46,8 @@ Advanced/EnableBackups: ਬੈਕਅੱਪ ਚਾਲੂ ਕਰੋ
 Advanced/RevealBackups: ਬੈਕਅੱਪ ਦਿਖਾਓ
 Advanced/Links: ਲਿੰਕ
 Advanced/LinksHint: ਇਸ ਵਿਕੀ ਅਤੇ ਹੋਰ ਵਿਕੀਆਂ ਵਿਚਕਾਰ ਲਿੰਕ
+Advanced/Plugins: ਪਲੱਗਇਨ
+Advanced/PluginsHint: ਇਸ ਵਿਕੀ ਲਈ ਪਲੱਗਇਨ, ਥੀਮ ਅਤੇ ਭਾਸ਼ਾਵਾਂ
 Advanced/ToFolder: ਇਸ ਤੋਂ ਫੋਲਡਰ ਬਣਾਓ…
 Advanced/ToFolderHint: ਇਸ ਫ਼ਾਈਲ ਤੋਂ ਇੱਕ ਵਿਕੀ ਫੋਲਡਰ ਬਣਾਉਂਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਹਰ tiddler ਦੀ ਆਪਣੀ ਵੱਖਰੀ ਫ਼ਾਈਲ ਹੁੰਦੀ ਹੈ। ਇਹ ਵਿਕੀ ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਹੀ ਰਹਿੰਦੀ ਹੈ।
 Advanced/ToFile: ਇਸ ਤੋਂ ਇੱਕੋ ਫ਼ਾਈਲ ਬਣਾਓ…
@@ -57,6 +59,19 @@ Advanced/Port: ਪੋਰਟ:
 Advanced/Credentials: ਕ੍ਰੀਡੈਂਸ਼ੀਅਲ:
 Advanced/Readers: ਪੜ੍ਹਨ ਵਾਲੇ:
 Advanced/Writers: ਲਿਖਣ ਵਾਲੇ:
+
+Plugins/Plugins: ਪਲੱਗਇਨ
+Plugins/Themes: ਥੀਮ
+Plugins/Languages: ਭਾਸ਼ਾਵਾਂ
+Plugins/Editions: ਸੰਸਕਰਣ
+Plugins/Looking: ਪਲੱਗਇਨ ਲੱਭੇ ਜਾ ਰਹੇ ਹਨ …
+Plugins/Working: ਵਿਕੀ ਬਦਲੀ ਜਾ ਰਹੀ ਹੈ …
+Plugins/NoneFound: ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ।
+Plugins/Own: ਇਹ ਵਿਕੀ ਦੇ ਅੰਦਰ ਦਾ ਇੱਕ ਫੋਲਡਰ ਹੈ ਅਤੇ ਸਿਰਫ਼ ਉੱਥੇ ਹੀ ਬਦਲਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+Plugins/NeededBy: $1 ਨੂੰ ਇਸਦੀ ਲੋੜ ਹੈ
+Plugins/Older: ਇਸ ਵਿਕੀ ਵਿੱਚ TiddlyWiki $1 ਹੈ, ਅਤੇ ਇੱਥੇ TiddlyWiki ਦੇ ਨਾਲ ਆਉਣ ਵਾਲੀਆਂ ਚੀਜ਼ਾਂ $2 ਲਈ ਬਣੀਆਂ ਹਨ। ਪਹਿਲਾਂ ਵਿਕੀ ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ।
+Plugins/Apply: ਬਦਲਾਅ ਲਾਗੂ ਕਰੋ ($1)
+Plugins/UpdateAll: ਸਭ ਅੱਪਡੇਟ ਕਰੋ ($1)
 
 Update/Question: ਕੀ TiddlyWiki ਨੂੰ $1 ਤੋਂ $2 ’ਤੇ ਅੱਪਡੇਟ ਕਰਨਾ ਹੈ?
 Update/Hint: TiddlyWiki ਦੇ ਨਾਲ ਆਉਣ ਵਾਲੇ ਪਲੱਗਇਨ ਵੀ ਅੱਪਡੇਟ ਹੋ ਜਾਂਦੇ ਹਨ। ਵਿਕੀ ਹੁਣ ਜਿਵੇਂ ਹੈ, ਉਵੇਂ ਹੀ ਉਸਦੇ ਇਤਿਹਾਸ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਕਦੇ ਵੀ ਵਾਪਸ ਜਾ ਸਕਦੇ ਹੋ।
@@ -154,6 +169,15 @@ Settings/Flags: Chromium ਫਲੈਗ
 Settings/Flags/Text: ਇਹਨਾਂ ਫਲੈਗਾਂ ਨਾਲ Chromium ਨੂੰ ਕੰਟਰੋਲ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਜੋ ~TiddlyDesktop ਦੇ ਅੰਦਰਲਾ ਬ੍ਰਾਊਜ਼ਰ ਹੈ।
 Settings/Flags/Reference: Chromium ਫਲੈਗਾਂ ਦੀ ਸੂਚੀ
 Settings/Flags/Open: Chromium ਫਲੈਗ ਖੋਲ੍ਹੋ
+
+Settings/Folders: ਪਲੱਗਇਨ ਅਤੇ ਸੰਸਕਰਣ
+Settings/Folders/Text: ਸੂਚੀ ਵਿੱਚ ਹਰ ਵਿਕੀ ਦੇ ''ਉੱਨਤ'' ਹੇਠਾਂ ਪਲੱਗਇਨ, ਥੀਮ ਅਤੇ ਭਾਸ਼ਾਵਾਂ ਦੀ ਇੱਕ ਸੂਚੀ ਹੁੰਦੀ ਹੈ। ਉਸ ਵਿੱਚ ਉਹ ਦਿਸਦਾ ਹੈ ਜੋ ~TiddlyWiki ਦੇ ਨਾਲ ਆਉਂਦਾ ਹੈ ਅਤੇ ਜੋ ਇਨ੍ਹਾਂ ਫੋਲਡਰਾਂ ਵਿੱਚ ਹੈ। ਵਿਕੀ ਫੋਲਡਰ ਵਿੱਚ ਸਿਰਫ਼ ਉਨ੍ਹਾਂ ਪਲੱਗਇਨਾਂ ਦੇ ਨਾਮ ਹੁੰਦੇ ਹਨ ਜੋ ਉਹ ਵਰਤਦੀ ਹੈ, ਇਸ ਲਈ ਉਨ੍ਹਾਂ ਨੂੰ ਉੱਥੇ ਹੀ ਰਹਿਣਾ ਚਾਹੀਦਾ ਹੈ ਜਿੱਥੇ ਉਹ ਹਨ।
+Settings/Folders/Add: ਫੋਲਡਰ ਜੋੜੋ…
+Settings/Folders/Found: ਮਿਲੇ: $1
+Settings/Folders/Nothing: ਇਸ ਵਿੱਚ ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ।
+Settings/Folders/Missing: ਇਹ ਫੋਲਡਰ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।
+Settings/Folders/Variable: $1 ਤੋਂ
+Settings/Folders/Editions: ਸੰਸਕਰਣ ਸ਼ੁਰੂਆਤ ਕਰਨ ਲਈ ਵਿਕੀ ਫੋਲਡਰ ਹਨ। ਉਹ “ਨਵੀਂ ਵਿਕੀ ਬਣਾਓ” ਦੇ ਟੈਮਪਲੇਟਾਂ ਵਿੱਚ ਹਨ।
 
 Settings/Keys: ਖੋਜ ਅਤੇ ਨੋਟ
 Settings/Keys/Text: ਜਦੋਂ ਤੱਕ ~TiddlyDesktop ਚੱਲ ਰਿਹਾ ਹੈ, ਇਹ ਸ਼ਾਰਟਕੱਟ ਹਰ ਪ੍ਰੋਗਰਾਮ ਵਿੱਚ ਕੰਮ ਕਰਦੇ ਹਨ। ਖੋਜ ਸੂਚੀ ਦੀਆਂ ਸਾਰੀਆਂ ਵਿਕੀਆਂ ਦੇ tiddlers ਵਿੱਚ ਹੁੰਦੀ ਹੈ, ਭਾਵੇਂ ਉਹ ਖੁੱਲ੍ਹੀਆਂ ਹੋਣ ਜਾਂ ਨਾ। ਨਵਾਂ ਨੋਟ ਵਿਕੀ ਸੂਚੀ ਦੇ ਇਨਬਾਕਸ ਵਿੱਚ ਜਾਂਦਾ ਹੈ।
@@ -379,6 +403,7 @@ App/Make/Files/other: $1 ਫ਼ਾਈਲਾਂ ਵਾਲਾ “files” ਫੋ�
 App/Make/NoFiles/one: $1 ਫ਼ਾਈਲ ਕਾਪੀ ਨਹੀਂ ਹੋਈ, ਕਿਉਂਕਿ $2 ਵਿੱਚ ਉਸੇ ਨਾਮ ਦੀ ਇੱਕ ਹੋਰ ਫ਼ਾਈਲ ਪਹਿਲਾਂ ਤੋਂ ਹੈ।
 App/Make/NoFiles/other: $1 ਫ਼ਾਈਲਾਂ ਕਾਪੀ ਨਹੀਂ ਹੋਈਆਂ, ਕਿਉਂਕਿ $2 ਵਿੱਚ ਉਹਨਾਂ ਹੀ ਨਾਵਾਂ ਦੀਆਂ ਹੋਰ ਫ਼ਾਈਲਾਂ ਪਹਿਲਾਂ ਤੋਂ ਹਨ।
 App/Make/NoFolder: $1 ਵਿੱਚ ਕੋਈ ਵਿਕੀ ਨਹੀਂ ਹੈ
+App/Make/NoPlugin: $1 ਨਾਮ ਦਾ ਕੋਈ ਪਲੱਗਇਨ ਨਹੀਂ ਹੈ
 App/Make/Stopped: TiddlyWiki ਸ਼ੁਰੂ ਹੋਣ ਵੇਲੇ ਬੰਦ ਹੋ ਗਿਆ
 
 App/Phone/AccessTitle: ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਤੱਕ ਪਹੁੰਚ

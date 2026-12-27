@@ -6,7 +6,7 @@ const {app, BrowserWindow, Menu, Tray, clipboard, dialog, globalShortcut, ipcMai
 	crypto = require("crypto"), fs = require("fs"), path = require("path"), {pathToFileURL, fileURLToPath} = require("url"),
 	{format, written} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
 	{FolderServer, stopAll} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"), askPage = require("./ask-page"),
-	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {split} = require("./brain/links"), createView = require("./view"), texts = require("./brain/texts"), {say} = texts;
+	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {split} = require("./brain/links"), library = require("./brain/library"), createView = require("./view"), texts = require("./brain/texts"), {say} = texts;
 
 const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"),
 	ICON = path.join(__dirname, "icon.png"), BACKSTAGE_PAGE = pathToFileURL(path.join(__dirname, "backstage", "backstage.html")).href, BACKSTAGE = "backstage", LIST = "backstage://WikiListWindow",
@@ -478,6 +478,7 @@ const actions = {
 	create: (kind, target) => createWiki(target, kind),
 	settings(settings) {
 		state.set("settings", settings);
+		if(library.use({picked: settings.library})) { tell("library"); }
 		hotkeys();
 	},
 	// The backstage wiki has started, or speaks another language now
@@ -533,6 +534,27 @@ const windowAnswers = {
 		const wiki = wikiAt(url), open = windows.get(path.resolve(wiki.path)), folder = /^wikifolder:/.test(url);
 		await saved(open);
 		const made = await (folder ? ask("to-file", {folder: wiki.path, dest: target, boot: TW_BOOT}) : ask("to-folder", {file: wiki.path, dest: target, boot: TW_BOOT}));
+		openWiki(made.path);
+		if(made.note) { dialog.showMessageBox({type: "info", message: say("Wiki/NewReady"), detail: made.note}); }
+		return made.path;
+	},
+	// Put plugins, themes and languages into a wiki, and take others out, by their titles
+	"change-plugins": async(url, add, remove) => {
+		const target = path.resolve(wikiAt(url).path), open = windows.get(target), {kind} = files.inspect(target) || {};
+		await saved(open);
+		if(kind === "folder") { await ask("plugins-in-folder", {folder: target, boot: TW_BOOT, add, remove}); } else {
+			await care.keeper.plugins(open || {id: idOf(target), path: target, url, kind}, {boot: TW_BOOT, add, remove});
+		}
+		if(open && open.asleep) { await care.wake(open); } else if(open) {
+			// It has read its plugins when it started
+			if(open.server) { await open.server.stop(); }
+			open.win.webContents.reload();
+		}
+		return null;
+	},
+	// A new wiki from an edition. kind: "file" or "folder".
+	edition: async(edition, kind, target) => {
+		const made = await (kind === "folder" ? ask("folder-from", {edition, dest: target}) : ask("to-file", {folder: edition, dest: target, boot: TW_BOOT}));
 		openWiki(made.path);
 		if(made.note) { dialog.showMessageBox({type: "info", message: say("Wiki/NewReady"), detail: made.note}); }
 		return made.path;
@@ -724,7 +746,8 @@ async function leave() {
 function start(options) {
 	({state, trace, createList, own} = options);
 	const data = app.getPath("userData");
-	answers = require("./brain/answers")(data);
+	library.use({picked: state.data.settings.library});
+	answers = require("./brain/answers")(data, TW_BOOT);
 	// Before anything is said: the language of the last time, or of the system at the very first start
 	texts.use(state.data.language || require("./brain/languages").speech(options.first));
 	care = require("./care")({state, data, tell, byContents});

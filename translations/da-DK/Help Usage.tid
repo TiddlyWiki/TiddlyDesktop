@@ -30,6 +30,7 @@ Søgefeltet over listen søger efter titlerne på dine wikier og efter tiddlere 
 
 * ''lav sikkerhedskopier'' og ''vis sikkerhedskopier'' til de sikkerhedskopier, der laves af en fil, hver gang den gemmes
 * ''links'' viser, hvilke wikier der har links til denne, og omvendt
+* ''udvidelser'' for at lægge udvidelser, temaer og sprog i wikien, opdatere dem og fjerne dem igen. Et tal siger, hvor mange der kan opdateres
 * ''lav en mappe ud af den'' og ''lav en enkelt fil ud af den'' laver endnu en wiki, af den anden slags
 
 Wikimapper kan også åbnes over HTTP fra enhver browser, så længe wikien er åben i ~TiddlyDesktop:

@@ -30,6 +30,7 @@ Sökfältet ovanför listan söker efter dina wikiers rubriker och efter tiddler
 
 * ''gör säkerhetskopior'' och ''visa säkerhetskopior'' för säkerhetskopiorna som görs av en fil varje gång den sparas
 * ''länkar'' visar vilka wikier som har länkar till denna, och tvärtom
+* ''insticksprogram'' för att lägga insticksprogram, teman och språk i wikin, uppdatera dem och ta bort dem igen. En siffra säger hur många som kan uppdateras
 * ''gör en mapp av den'' och ''gör en enda fil av den'' gör en wiki till, av det andra slaget
 
 Wikimappar kan också öppnas över HTTP från vilken webbläsare som helst, så länge wikin är öppen i ~TiddlyDesktop:

@@ -83,6 +83,7 @@ title: WikiListRow
 <$text text={{$:/language/TiddlyDesktop/Advanced/Links}}/>
 </$button>
 </div>
+{{||$:/Quicksilver/ui/plugins}}
 {{||$:/Quicksilver/ui/convert}}
 <$list filter="[all[current]prefix[wikifolder://]]">
 <div class="td-wiki-toolbar-item">

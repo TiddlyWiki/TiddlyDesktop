@@ -46,6 +46,8 @@ Advanced/EnableBackups: ustvarjaj varnostne kopije
 Advanced/RevealBackups: pokaži varnostne kopije
 Advanced/Links: povezave
 Advanced/LinksHint: Povezave med tem wikijem in drugimi
+Advanced/Plugins: vtičniki
+Advanced/PluginsHint: Vtičniki, teme in jeziki za ta wiki
 Advanced/ToFolder: naredi iz njega mapo…
 Advanced/ToFolderHint: Iz te datoteke naredi wiki mapo, v kateri je vsak tiddler svoja datoteka. Ta wiki ostane tak, kot je.
 Advanced/ToFile: naredi iz njega eno datoteko…
@@ -57,6 +59,19 @@ Advanced/Port: Vrata:
 Advanced/Credentials: Poverilnice:
 Advanced/Readers: Branje:
 Advanced/Writers: Pisanje:
+
+Plugins/Plugins: Vtičniki
+Plugins/Themes: Teme
+Plugins/Languages: Jeziki
+Plugins/Editions: Izdaje
+Plugins/Looking: Iskanje vtičnikov …
+Plugins/Working: Spreminjanje wikija …
+Plugins/NoneFound: Nič ni bilo najdeno.
+Plugins/Own: To je mapa v samem wikiju in jo je mogoče spremeniti samo tam.
+Plugins/NeededBy: Potrebuje ga: $1
+Plugins/Older: Ta wiki ima TiddlyWiki $1, to, kar je tukaj priloženo TiddlyWikiju, pa je narejeno za $2. Najprej posodobite wiki.
+Plugins/Apply: Uveljavi spremembe ($1)
+Plugins/UpdateAll: Posodobi vse ($1)
 
 Update/Question: Želite posodobiti TiddlyWiki z različice $1 na $2?
 Update/Hint: Posodobijo se tudi vtičniki, ki so priloženi TiddlyWikiju. Wiki, kakršen je zdaj, ostane v svoji zgodovini, zato se lahko kadar koli vrnete.
@@ -162,6 +177,15 @@ Settings/Flags: Zastavice Chromiuma
 Settings/Flags/Text: S temi zastavicami se upravlja Chromium, brskalnik v ~TiddlyDesktopu.
 Settings/Flags/Reference: Seznam zastavic Chromiuma
 Settings/Flags/Open: Odpri zastavice Chromiuma
+
+Settings/Folders: Vtičniki in izdaje
+Settings/Folders/Text: Vsak wiki ima na seznamu pod ''napredno'' seznam vtičnikov, tem in jezikov. Prikazuje, kaj je priloženo programu ~TiddlyWiki in kaj je v teh mapah. Mapa wikija navaja samo imena vtičnikov, ki jih uporablja, zato morajo ostati tam, kjer so.
+Settings/Folders/Add: Dodaj mapo…
+Settings/Folders/Found: Najdeno: $1
+Settings/Folders/Nothing: V njej ni bilo nič najdeno.
+Settings/Folders/Missing: Te mape ni.
+Settings/Folders/Variable: iz $1
+Settings/Folders/Editions: Izdaje so mape wikijev za začetek. Najdete jih med predlogami pod »Ustvari nov wiki«.
 
 Settings/Keys: Iskanje in zapiski
 Settings/Keys/Text: Te bližnjice delujejo v vsakem programu, dokler je ~TiddlyDesktop zagnan. Iskanje pregleda tiddlerje vseh wikijev na seznamu, odprtih ali ne. Nov zapisek gre v nabiralnik na seznamu wikijev.
@@ -398,6 +422,7 @@ App/Make/NoFiles/two: $1 datoteki nista bili kopirani, ker sta v mapi $2 že dru
 App/Make/NoFiles/few: $1 datoteke niso bile kopirane, ker so v mapi $2 že druge z istimi imeni.
 App/Make/NoFiles/other: $1 datotek ni bilo kopiranih, ker so v mapi $2 že druge z istimi imeni.
 App/Make/NoFolder: Tukaj ni wikija: $1
+App/Make/NoPlugin: Vtičnika $1 ni
 App/Make/Stopped: TiddlyWiki se je med zagonom ustavil
 
 App/Phone/AccessTitle: Dostop do vaših datotek

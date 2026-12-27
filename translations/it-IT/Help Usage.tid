@@ -30,6 +30,7 @@ Il campo di ricerca sopra l’elenco cerca nei titoli dei tuoi wiki e nei framme
 
 * ''Attiva i backup'' e ''Mostra i backup'' per i backup creati a ogni salvataggio di un file
 * ''Link'' per vedere quali wiki hanno link a questo, e viceversa
+* ''Plugin'' per mettere plugin, temi e lingue nel wiki, aggiornarli e toglierli di nuovo. Un numero indica quanti si possono aggiornare
 * ''Copia come cartella'' e ''Copia come file singolo'' per creare un altro wiki dell’altro tipo
 
 Alle cartelle wiki si può accedere anche via HTTP da qualsiasi browser, finché il wiki è aperto in ~TiddlyDesktop:

@@ -30,6 +30,7 @@ The search field above the list looks for the titles of your wikis, and for tidd
 
 * ''enable backups'' and ''reveal backups'' for the backups that are made of a file each time it is saved
 * ''links'' to see which wikis have links to this one, and the other way round
+* ''plugins'' to put plugins, themes and languages into the wiki, to update them, and to take them out again. A number says how many can be updated
 * ''make a folder of it'' and ''make a single file of it'' to make another wiki of the other kind
 
 Wiki folders can also be accessed over HTTP from any browser, as long as the wiki is open in ~TiddlyDesktop:

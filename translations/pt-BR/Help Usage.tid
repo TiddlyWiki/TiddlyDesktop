@@ -30,6 +30,7 @@ O campo de pesquisa acima da lista procura nos títulos das suas wikis e nos tid
 
 * ''fazer backups'' e ''ver backups'' são para os backups feitos toda vez que um arquivo é salvo
 * ''links'' mostra quais wikis têm links para esta, e vice-versa
+* ''extensões'' para colocar extensões, temas e idiomas na wiki, atualizá-los e removê-los. Um número diz quantos podem ser atualizados
 * ''copiar como pasta'' e ''copiar como arquivo único'' criam outra wiki do outro tipo
 
 Também dá para acessar pastas wiki por HTTP em qualquer navegador, desde que a wiki esteja aberta no ~TiddlyDesktop:

@@ -30,6 +30,7 @@ Le champ de recherche au-dessus de la liste cherche dans les titres de vos wikis
 
 * ''activer les sauvegardes'' et ''afficher les sauvegardes'' pour les sauvegardes faites à chaque enregistrement d’un fichier
 * ''liens'' pour voir quels wikis ont des liens vers celui-ci, et inversement
+* ''plugins'' pour mettre des plugins, des thèmes et des langues dans le wiki, les mettre à jour et les retirer. Un nombre indique combien peuvent être mis à jour
 * ''en faire un dossier'' et ''en faire un fichier unique'' pour créer un autre wiki de l’autre type
 
 Vous pouvez aussi accéder aux dossiers wiki par HTTP depuis n’importe quel navigateur, tant que le wiki est ouvert dans ~TiddlyDesktop :

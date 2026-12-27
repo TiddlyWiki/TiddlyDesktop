@@ -46,6 +46,8 @@ Advanced/EnableBackups: делать резервные копии
 Advanced/RevealBackups: показать резервные копии
 Advanced/Links: ссылки
 Advanced/LinksHint: Ссылки между этой вики и другими
+Advanced/Plugins: плагины
+Advanced/PluginsHint: Плагины, темы и языки для этой вики
 Advanced/ToFolder: сделать из неё папку…
 Advanced/ToFolderHint: Создаёт из этого файла вики-папку, в которой каждая заметка хранится в отдельном файле. Эта вики останется без изменений.
 Advanced/ToFile: сделать из неё один файл…
@@ -57,6 +59,19 @@ Advanced/Port: Порт:
 Advanced/Credentials: Учётные данные:
 Advanced/Readers: Чтение:
 Advanced/Writers: Запись:
+
+Plugins/Plugins: Плагины
+Plugins/Themes: Темы
+Plugins/Languages: Языки
+Plugins/Editions: Редакции
+Plugins/Looking: Поиск плагинов …
+Plugins/Working: Вики изменяется …
+Plugins/NoneFound: Ничего не найдено.
+Plugins/Own: Это папка внутри самой вики, и изменить её можно только там.
+Plugins/NeededBy: Нужно для: $1
+Plugins/Older: В этой вики TiddlyWiki $1, а то, что входит здесь в TiddlyWiki, сделано для $2. Сначала обновите вики.
+Plugins/Apply: Применить изменения ($1)
+Plugins/UpdateAll: Обновить всё ($1)
 
 Update/Question: Обновить TiddlyWiki с версии $1 до $2?
 Update/Hint: Плагины, которые входят в TiddlyWiki, тоже будут обновлены. Нынешнее состояние вики останется в её истории, так что вернуться можно в любой момент.
@@ -162,6 +177,15 @@ Settings/Flags: Флаги Chromium
 Settings/Flags/Text: Эти флаги управляют Chromium — браузером, который встроен в ~TiddlyDesktop.
 Settings/Flags/Reference: Справочник по флагам Chromium
 Settings/Flags/Open: Открыть флаги Chromium
+
+Settings/Folders: Плагины и редакции
+Settings/Folders/Text: У каждой вики в списке под кнопкой ''дополнительно'' есть список плагинов, тем и языков. Он показывает то, что входит в ~TiddlyWiki, и то, что есть в этих папках. В папке вики записаны только названия плагинов, которые она использует, поэтому они должны оставаться на своём месте.
+Settings/Folders/Add: Добавить папку…
+Settings/Folders/Found: Найдено: $1
+Settings/Folders/Nothing: В ней ничего не найдено.
+Settings/Folders/Missing: Такой папки нет.
+Settings/Folders/Variable: из $1
+Settings/Folders/Editions: Редакции — это папки вики, с которых можно начать. Они находятся среди шаблонов под кнопкой «Создать новую вики».
 
 Settings/Keys: Поиск и записки
 Settings/Keys/Text: Эти сочетания клавиш действуют в любой программе, пока работает ~TiddlyDesktop. Поиск просматривает заметки всех вики из списка, открыты они или нет. Новая записка попадает во «Входящие» в списке вики.
@@ -398,6 +422,7 @@ App/Make/NoFiles/few: $1 файла не скопированы, потому ч
 App/Make/NoFiles/many: $1 файлов не скопированы, потому что в папке $2 уже есть другие с такими же именами.
 App/Make/NoFiles/other: $1 файла не скопированы, потому что в папке $2 уже есть другие с такими же именами.
 App/Make/NoFolder: Здесь нет вики: $1
+App/Make/NoPlugin: Нет плагина $1
 App/Make/Stopped: TiddlyWiki остановилась при запуске
 
 App/Phone/AccessTitle: Доступ к вашим файлам

@@ -46,6 +46,8 @@ Advanced/EnableBackups: バックアップする
 Advanced/RevealBackups: バックアップを表示
 Advanced/Links: リンク
 Advanced/LinksHint: この Wiki と他の Wiki の間のリンク
+Advanced/Plugins: プラグイン
+Advanced/PluginsHint: この Wiki のプラグイン、テーマ、言語
 Advanced/ToFolder: フォルダー形式で保存…
 Advanced/ToFolderHint: このファイルをもとに、Tiddler が 1 つずつ別のファイルになる Wiki フォルダーを作ります。この Wiki はそのまま残ります。
 Advanced/ToFile: 単一ファイル形式で保存…
@@ -57,6 +59,19 @@ Advanced/Port: ポート:
 Advanced/Credentials: 認証情報:
 Advanced/Readers: 閲覧できる人:
 Advanced/Writers: 編集できる人:
+
+Plugins/Plugins: プラグイン
+Plugins/Themes: テーマ
+Plugins/Languages: 言語
+Plugins/Editions: エディション
+Plugins/Looking: プラグインを探しています…
+Plugins/Working: Wiki を変更しています…
+Plugins/NoneFound: 何も見つかりませんでした。
+Plugins/Own: これは Wiki の中にあるフォルダーなので、そこでしか変更できません。
+Plugins/NeededBy: $1 に必要です
+Plugins/Older: この Wiki は TiddlyWiki $1 ですが、ここにある TiddlyWiki 付属のものは $2 用です。先に Wiki を更新してください。
+Plugins/Apply: 変更を適用（$1）
+Plugins/UpdateAll: すべて更新（$1）
 
 Update/Question: TiddlyWiki を $1 から $2 に更新しますか？
 Update/Hint: TiddlyWiki に付属のプラグインも更新されます。Wiki の現在の状態は履歴に残るので、いつでも元に戻せます。
@@ -153,6 +168,15 @@ Settings/Flags: Chromium フラグ
 Settings/Flags/Text: これらのフラグは、~TiddlyDesktop に組み込まれているブラウザー Chromium を制御します。
 Settings/Flags/Reference: Chromium フラグの一覧
 Settings/Flags/Open: Chromium フラグを開く
+
+Settings/Folders: プラグインとエディション
+Settings/Folders/Text: Wiki 一覧の各 Wiki には、''詳細''の中にプラグイン、テーマ、言語の一覧があります。そこには ~TiddlyWiki に付属のものと、次のフォルダーにあるものが表示されます。Wiki フォルダーには使用するプラグインの名前しか書かれないため、プラグインは今の場所に置いたままにしてください。
+Settings/Folders/Add: フォルダーを追加…
+Settings/Folders/Found: 見つかった数: $1
+Settings/Folders/Nothing: 中には何も見つかりませんでした。
+Settings/Folders/Missing: このフォルダーはありません。
+Settings/Folders/Variable: $1 から
+Settings/Folders/Editions: エディションは、新しい Wiki の元になる Wiki フォルダーです。「新しい Wiki を作成」のテンプレートに表示されます。
 
 Settings/Keys: 検索とメモ
 Settings/Keys/Text: これらのショートカットキーは、~TiddlyDesktop の実行中、どのプログラムでも使えます。検索では、開いているかどうかにかかわらず、一覧にあるすべての Wiki の Tiddler を探します。新しいメモは Wiki 一覧のインボックスに入ります。
@@ -374,6 +398,7 @@ App/Make/NoPictures/other: $1 個の Tiddler に、一緒に移せなかった�
 App/Make/Files/other: $1 個のファイルが入った「files」フォルダーが、新しい Wiki と同じ場所にあります。新しい Wiki はそこにある画像を表示します。
 App/Make/NoFiles/other: $2 に同じ名前のファイルがすでにあるため、$1 個のファイルはコピーされませんでした。
 App/Make/NoFolder: $1 に Wiki はありません
+App/Make/NoPlugin: プラグイン $1 はありません
 App/Make/Stopped: TiddlyWiki が起動中に停止しました
 
 App/Phone/AccessTitle: ファイルへのアクセス

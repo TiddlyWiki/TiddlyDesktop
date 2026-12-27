@@ -201,7 +201,8 @@ All of them are built. What turned out different from the plan is said here.
     (`--disable-renderer-backgrounding`) gains nothing: compared by turns, two times on both kinds of Mac. The tenth run was the first in which all tests passed on all six machines.
 
 *Create new wiki* begins with an empty wiki file and an empty wiki folder, both made from the TiddlyWiki that comes with the
-program, so they need no network. The templates and the clones of the original follow below, unchanged.
+program, so they need no network. The templates and the clones of the original follow below. Editions from
+the user's own folders are among the templates, see *Plugins* under *Later additions*.
 
 Traps found on the way:
 
@@ -250,6 +251,15 @@ All of these are on the desktop and on Android.
    plugin made while running, so nothing but the choice itself gets into the user's folder. The texts of the program are kept for the
    next start, which speaks before TiddlyWiki runs. The first picture of the wiki list is made for each language when the program is built.
    Arabic, Persian and Hebrew go from right to left. How to translate: `translations/README.md`.
+8. **Plugins, themes, languages and editions** (`brain/library.js`). *Plugins*, under *advanced* in the wiki list, shows everything that can be put
+   into a wiki: what comes with TiddlyWiki, and what is in the folders that `TIDDLYWIKI_PLUGIN_PATH`, `TIDDLYWIKI_THEME_PATH` and
+   `TIDDLYWIKI_LANGUAGE_PATH` name. `TIDDLYWIKI_EDITION_PATH` adds templates for new wikis. The settings can add more folders to each of the
+   four, because a phone has no environment variables, and programs started from a desktop often do not get those of the shell. All of it
+   ends up in these variables again, so folder wikis find the same things.
+   A plugin brings along what it depends on. A number on the button and in the list says how many can be updated. A file gets the plugin itself,
+   checked tiddler by tiddler like an update, and the state before is in the history. A folder wiki names it in `tiddlywiki.info`, which keeps the user's indentation.
+   A plugin that a folder wiki has as a tiddler is renewed there, and one that is written in its folder `plugins` is not touched.
+   What belongs to TiddlyWiki is made for the version of the program. In a wiki with an older TiddlyWiki it is brought up to date together with that.
 
 **The panel on Android** has no button of its own, because a wiki should have the whole screen. It comes when a wiki is pulled down at
 its top, or with Ctrl+F on a keyboard. A message says so once.
@@ -272,6 +282,9 @@ Traps found on the way:
 - On Android a link that opens a new window is first asked about in that window, not in the wiki with the link.
 - A language that is filled in can still be an empty plugin. If that looks like one that is not filled in, it is filled in forever.
 - Language plugins bring a title and subtitle for the wiki, "My TiddlyWiki" in their language. The backstage wiki needs its own.
+- TiddlyWiki takes the first plugin of a name that it finds, and never sees another one further down its folders. So a file can get the newest of
+  them, and a folder wiki only the first.
+- Below a folder that somebody chooses there may be a whole disk. The search for plugins goes three folders deep, and leaves out `node_modules`.
 - A header of a request to Node may have 16 KB. The texts of a language are longer and go in the body.
 
 ## Android
@@ -318,7 +331,8 @@ landing page is the original plugin, booted by the backstage wiki, exactly as on
 - **Notes** are written to a file of their own first, because the backstage may not be running, and are deleted once they
   are in the backstage wiki and on the disk.
 - **Packed plugins.** TiddlyWiki is thousands of small files, slow to unpack on a phone. The build gives every plugin the
-  one-file form that TiddlyWiki's own loader accepts, and loads each both ways to make sure they are the same.
+  one-file form that TiddlyWiki's own loader accepts, and loads each both ways to make sure they are the same. Beside them is a list of
+  their names and versions, `library.json`, because to read them all only to list them would take seconds.
 
 On the test emulators the window is there after 0.2 s, the picture of the wiki list after 0.45 to 0.8 s, and TiddlyWiki
 has taken over after 1.7 to 2.4 s. The first start, which unpacks, takes 2 to 3 s. Not measured on a real phone yet.
@@ -328,7 +342,7 @@ has taken over after 1.7 to 2.4 s. The first start, which unpacks, takes 2 to 3 
 1. Desktop skeleton: the original landing page and backstage, the three wiki types, the save engine, golden-wiki tests. **Done, on Linux.**
 2. Android on the same brain. **Done, on emulators with Android 10 and 16.** To do: real phones, 32-bit ARM.
 3. Ghost frame, save guard, time machine, search, quick capture, hibernation. **Done.**
-   Then drafts, find, size, update, file and folder, links between wikis. **Done.**
+   Then drafts, find, size, update, file and folder, links between wikis, plugins. **Done.**
 4. Windows and macOS builds, including the legacy Mac build.
 5. Languages. **Done: all that TiddlyWiki has.** The translations are made by machine. Except for the German one, native speakers still have to check them.
-6. Port from the preview what is still wanted: plugin chooser, collaboration.
+6. Port from the preview what is still wanted: collaboration.

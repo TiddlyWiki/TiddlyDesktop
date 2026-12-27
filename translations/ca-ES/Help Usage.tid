@@ -30,6 +30,7 @@ El camp de cerca que hi ha damunt de la llista cerca als títols dels vostres wi
 
 * ''activa les còpies de seguretat'' i ''mostra les còpies de seguretat'' per a les còpies que es fan d’un fitxer cada vegada que es desa
 * ''enllaços'' per veure quins wikis tenen enllaços a aquest, i a l’inrevés
+* ''connectors'' per afegir connectors, temes i idiomes al wiki, actualitzar-los i treure’ls. Un número diu quants se’n poden actualitzar
 * ''fes-ne una carpeta'' i ''fes-ne un sol fitxer'' per crear un altre wiki de l’altre tipus
 
 També es pot accedir a les carpetes wiki per HTTP des de qualsevol navegador, mentre el wiki estigui obert a ~TiddlyDesktop:

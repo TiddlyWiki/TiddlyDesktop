@@ -39,7 +39,7 @@ It installs beside the preview app and beside the old one: its id is `com.tiddly
 
 `node test/run.js <device> [group…]` clears the app's data and works in `Documents/TiddlyDesktop test`, which it
 empties. Groups: `list`, `old`, `current`, `classic`, `folder`, `choose`, `attachments`, `system`, `quick`, `guard`,
-`history`, `find`, `unsaved`, `view`, `renew`, `links`, `pick`, `writing`, `whole` and `wholewriting` (the whole screen), `look`, `picture`, `crash`,
+`history`, `find`, `unsaved`, `view`, `renew`, `plugins`, `links`, `pick`, `writing`, `whole` and `wholewriting` (the whole screen), `look`, `picture`, `crash`,
 `folders`, `languages`, `printing`, `external` (attachments, all of it only after `./gradlew installDebugAndroidTest`), and `video`, which
 needs the internet. It expects a debug build and a phone set to English.
 

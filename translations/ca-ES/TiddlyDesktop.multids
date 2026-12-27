@@ -46,6 +46,8 @@ Advanced/EnableBackups: activa les còpies de seguretat
 Advanced/RevealBackups: mostra les còpies de seguretat
 Advanced/Links: enllaços
 Advanced/LinksHint: Enllaços entre aquest wiki i els altres
+Advanced/Plugins: connectors
+Advanced/PluginsHint: Connectors, temes i idiomes per a aquest wiki
 Advanced/ToFolder: fes-ne una carpeta…
 Advanced/ToFolderHint: Crea a partir d’aquest fitxer una carpeta wiki on cada tiddler és un fitxer a part. Aquest wiki es queda com està.
 Advanced/ToFile: fes-ne un sol fitxer…
@@ -57,6 +59,19 @@ Advanced/Port: Port:
 Advanced/Credentials: Credencials:
 Advanced/Readers: Accés de lectura:
 Advanced/Writers: Accés d’escriptura:
+
+Plugins/Plugins: Connectors
+Plugins/Themes: Temes
+Plugins/Languages: Idiomes
+Plugins/Editions: Edicions
+Plugins/Looking: S’estan cercant connectors…
+Plugins/Working: S’està modificant el wiki…
+Plugins/NoneFound: No s’ha trobat res.
+Plugins/Own: És una carpeta dins del wiki mateix i només es pot modificar allà.
+Plugins/NeededBy: El necessiten: $1
+Plugins/Older: Aquest wiki té TiddlyWiki $1, i el que ve aquí amb TiddlyWiki està fet per a $2. Actualitzeu primer el wiki.
+Plugins/Apply: Aplica els canvis ($1)
+Plugins/UpdateAll: Actualitza-ho tot ($1)
 
 Update/Question: Voleu actualitzar TiddlyWiki de la versió $1 a la versió $2?
 Update/Hint: També s’actualitzen els connectors que venen amb TiddlyWiki. El wiki tal com és ara es queda a l’historial, de manera que podeu tornar enrere en qualsevol moment.
@@ -154,6 +169,15 @@ Settings/Flags: Opcions de Chromium
 Settings/Flags/Text: Aquestes opcions serveixen per controlar Chromium, el navegador que hi ha dins de ~TiddlyDesktop.
 Settings/Flags/Reference: Llista d’opcions de Chromium
 Settings/Flags/Open: Obre les opcions de Chromium
+
+Settings/Folders: Connectors i edicions
+Settings/Folders/Text: Cada wiki té una llista de connectors, temes i idiomes a ''avançat'', a la llista de wikis. Mostra el que ve amb ~TiddlyWiki i el que hi ha en aquestes carpetes. Una carpeta de wiki només anomena els connectors que fa servir, i per això s’han de quedar on són.
+Settings/Folders/Add: Afegeix una carpeta…
+Settings/Folders/Found: Trobats: $1
+Settings/Folders/Nothing: No s’hi ha trobat res.
+Settings/Folders/Missing: Aquesta carpeta no existeix.
+Settings/Folders/Variable: de $1
+Settings/Folders/Editions: Les edicions són carpetes de wiki per començar. Són entre les plantilles de «Crea un wiki nou».
 
 Settings/Keys: Cerca i notes
 Settings/Keys/Text: Aquestes dreceres funcionen a tots els programes mentre ~TiddlyDesktop està en marxa. La cerca recorre els tiddlers de tots els wikis de la llista, oberts o no. Una nota nova va a la safata d’entrada de la llista de wikis.
@@ -379,6 +403,7 @@ App/Make/Files/other: La carpeta «files» amb $1 fitxers és ara al costat del 
 App/Make/NoFiles/one: $1 fitxer no s’ha copiat, perquè a $2 ja n’hi ha un altre amb el mateix nom.
 App/Make/NoFiles/other: $1 fitxers no s’han copiat, perquè a $2 ja n’hi ha d’altres amb el mateix nom.
 App/Make/NoFolder: No hi ha cap wiki a $1
+App/Make/NoPlugin: No hi ha cap connector $1
 App/Make/Stopped: TiddlyWiki s’ha aturat mentre s’iniciava
 
 App/Phone/AccessTitle: Accés als vostres fitxers

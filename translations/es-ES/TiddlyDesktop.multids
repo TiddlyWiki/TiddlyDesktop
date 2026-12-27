@@ -46,6 +46,8 @@ Advanced/EnableBackups: hacer copias de seguridad
 Advanced/RevealBackups: ver copias de seguridad
 Advanced/Links: enlaces
 Advanced/LinksHint: Enlaces entre este wiki y otros
+Advanced/Plugins: complementos
+Advanced/PluginsHint: Complementos, temas e idiomas para este wiki
 Advanced/ToFolder: copiar como carpeta…
 Advanced/ToFolderHint: Crea a partir de este archivo una carpeta wiki en la que cada tiddler es un archivo aparte. Este wiki se queda como está.
 Advanced/ToFile: copiar como archivo único…
@@ -57,6 +59,19 @@ Advanced/Port: Puerto:
 Advanced/Credentials: Credenciales:
 Advanced/Readers: Pueden leer:
 Advanced/Writers: Pueden escribir:
+
+Plugins/Plugins: Complementos
+Plugins/Themes: Temas
+Plugins/Languages: Idiomas
+Plugins/Editions: Ediciones
+Plugins/Looking: Buscando complementos …
+Plugins/Working: Modificando el wiki …
+Plugins/NoneFound: No se ha encontrado nada.
+Plugins/Own: Es una carpeta dentro del propio wiki y solo se puede cambiar allí.
+Plugins/NeededBy: Lo necesitan: $1
+Plugins/Older: Este wiki tiene TiddlyWiki $1, y lo que viene aquí con TiddlyWiki está hecho para $2. Actualiza primero el wiki.
+Plugins/Apply: Aplicar cambios ($1)
+Plugins/UpdateAll: Actualizar todo ($1)
 
 Update/Question: ¿Actualizar TiddlyWiki de la versión $1 a la $2?
 Update/Hint: También se actualizan los complementos que vienen con TiddlyWiki. El wiki tal como está ahora se conserva en su historial, así que puedes volver atrás cuando quieras.
@@ -154,6 +169,15 @@ Settings/Flags: Opciones de Chromium
 Settings/Flags/Text: Estas opciones controlan Chromium, el navegador que ~TiddlyDesktop lleva dentro.
 Settings/Flags/Reference: Lista de opciones de Chromium
 Settings/Flags/Open: Abrir las opciones de Chromium
+
+Settings/Folders: Complementos y ediciones
+Settings/Folders/Text: Cada wiki tiene en la lista, en ''avanzado'', una lista de complementos, temas e idiomas. Muestra lo que viene con ~TiddlyWiki y lo que hay en estas carpetas. Una carpeta de wiki solo nombra los complementos que usa, así que tienen que quedarse donde están.
+Settings/Folders/Add: Añadir una carpeta…
+Settings/Folders/Found: Encontrados: $1
+Settings/Folders/Nothing: No se ha encontrado nada en ella.
+Settings/Folders/Missing: Esta carpeta no existe.
+Settings/Folders/Variable: de $1
+Settings/Folders/Editions: Las ediciones son carpetas de wiki para empezar. Están entre las plantillas de «Crear nuevo wiki».
 
 Settings/Keys: Búsqueda y notas
 Settings/Keys/Text: Estos atajos de teclado funcionan en cualquier programa mientras ~TiddlyDesktop esté en marcha. La búsqueda recorre los tiddlers de todos los wikis de la lista, estén abiertos o no. Las notas nuevas van a la bandeja de entrada de la lista de wikis.
@@ -379,6 +403,7 @@ App/Make/Files/other: La carpeta «files», con $1 archivos, está ahora al lado
 App/Make/NoFiles/one: No se ha copiado $1 archivo, porque ya hay otro con el mismo nombre en $2.
 App/Make/NoFiles/other: No se han copiado $1 archivos, porque ya hay otros con los mismos nombres en $2.
 App/Make/NoFolder: No hay ningún wiki en $1
+App/Make/NoPlugin: No hay ningún complemento $1
 App/Make/Stopped: TiddlyWiki se ha detenido durante el arranque
 
 App/Phone/AccessTitle: Acceso a tus archivos

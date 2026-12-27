@@ -1,18 +1,23 @@
 /*
 What the backstage wiki can ask that has nothing to do with windows. The same on the desktop and on Android.
-Wikis are named by their address in the wiki list.
+Wikis are named by their address in the wiki list. boot: where TiddlyWiki's boot.js is.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {parse} = require("./address"), {ask, historyOf} = require("./helper"), {target, addressOf} = require("./links"), {versionOf} = require("./files"), {written, compose, nameOf} = require("./address"), {say} = require("./texts");
+const fs = require("fs"), path = require("path"), {parse} = require("./address"), {ask, historyOf} = require("./helper"), {target, addressOf} = require("./links"), {versionOf} = require("./files"), library = require("./library"), {written, compose, nameOf} = require("./address"), {say} = require("./texts");
 const isFolder = p => { try { return fs.statSync(p).isDirectory(); } catch(e) { return false; } };
 const wikiAt = url => { const a = parse(url, isFolder); return a && a.pathname ? {path: path.resolve(a.pathname), kind: a.type, url} : null; };
 
-module.exports = data => {
+module.exports = (data, boot) => {
 	const folder = url => { const w = wikiAt(url); if(!w) { throw new Error(say("Copy/NoWikiAt", url)); } return historyOf(data, w.path); };
 	return {
 		search: (query, urls) => ask("search", {query, wikis: urls.map(wikiAt).filter(Boolean)}),
 		// Which TiddlyWiki is in each of these: [{kind, version, old} | null], where old means before that of the app
 		versions: (urls, app) => ask("versions", {app, files: urls.map(url => (wikiAt(url) || {path: ""}).path)}),
+		// What can be put into this wiki, and what is in it, see library.js
+		plugins: url => { const w = wikiAt(url); return ask("plugins", {path: w.path, folder: w.kind === "folder", boot}); },
+		editions: () => library.folders().some(f => f.kind === "editions") ? ask("editions", {}) : [],
+		// The folders for them, apart from TiddlyWiki's own: [{kind, path, variable, there, found}]
+		folders: () => { const folders = library.folders(); return folders.length ? ask("look", {folders}) : []; },
 		// The links between these wikis, and where a link in one of them leads to
 		links: urls => ask("links", {wikis: urls.map(wikiAt).filter(Boolean)}),
 		"link-target": (link, from, urls) => target(link, from, urls),

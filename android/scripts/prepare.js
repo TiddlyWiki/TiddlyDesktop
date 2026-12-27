@@ -47,6 +47,9 @@ for(const name of ["core", "core-server"]) { pack(path.join(tw, name), path.join
 for(const name of ["plugins", "themes", "languages"]) { packAll(path.join(tw, name), path.join(home, name)); }
 fs.cpSync(path.join(tw, "boot"), path.join(home, "boot"), {recursive: true});
 for(const name of ["package.json", "tiddlywiki.js", "license"]) { if(fs.existsSync(path.join(tw, name))) { fs.copyFileSync(path.join(tw, name), path.join(home, name)); } }
+// What is in each plugin.info apart from the tiddlers, so that nobody has to read all of them to know which plugins there are, see library.js
+const infos = folder => Object.fromEntries(fs.readdirSync(folder, {recursive: true}).filter(f => path.basename(f) === "plugin.info").sort().map(f => { const {tiddlers, ...info} = JSON.parse(read(folder, f)); return [path.dirname(f).split(path.sep).join("/"), info]; }));
+fs.writeFileSync(path.join(home, "library.json"), JSON.stringify(Object.fromEntries(["plugins", "themes", "languages"].map(kind => [kind, infos(path.join(home, kind))]))));
 packAll(path.join(resources, "plugins"), path.join(tree, "resources", "plugins"));
 fs.cpSync(path.join(resources, "languages"), path.join(tree, "resources", "languages"), {recursive: true});
 fs.copyFileSync(path.join(resources, "empty.html"), path.join(tree, "resources", "empty.html"));

@@ -46,8 +46,8 @@ function translations() {
 	const marks = (text, few) => ((few ? text.replace(/\$1 ?/g, "") : text).match(/\$\d|<<[\w-]+>>|`[^`]*`|\{\{[^}]*\}\}|^!+|^\*+|```/gm) || []).sort().join(" ");
 	const plurals = keys.filter(key => key.endsWith("/other")).map(key => key.slice(0, -6)), label = text => text.replace(/\s*[…:：]$/, "").toLowerCase();
 	// Texts that tell the user to press something have to call it by its name
-	const named = {"Merge/WholeHint": ["Merge/KeepBoth", "Merge/KeepMine"], "Links/HintComputer": ["App/Page/Link"], "Links/HintPhone": ["App/Phone/LinkToWiki", "App/Page/CopyLink"], "Settings/Keys/PhoneNote": ["App/Phone/NewNote"],
-		"Help/Usage/Text": ["Toolbar/AddWiki", "Toolbar/AddWikiFile", "Toolbar/AddWikiFolder", "Toolbar/CreateWiki", "Row/Open", "Row/Reveal", "Row/History", "Row/Remove", "Row/Advanced", "Advanced/EnableBackups", "Advanced/RevealBackups", "Advanced/Links", "Advanced/ToFolder", "Advanced/ToFile", "Advanced/Host", "Advanced/Port", "Advanced/Credentials", "Advanced/Readers", "Advanced/Writers"]};
+	const named = {"Merge/WholeHint": ["Merge/KeepBoth", "Merge/KeepMine"], "Links/HintComputer": ["App/Page/Link"], "Links/HintPhone": ["App/Phone/LinkToWiki", "App/Page/CopyLink"], "Settings/Keys/PhoneNote": ["App/Phone/NewNote"], "Settings/Folders/Text": ["Row/Advanced"], "Settings/Folders/Editions": ["Toolbar/CreateWiki"],
+		"Help/Usage/Text": ["Toolbar/AddWiki", "Toolbar/AddWikiFile", "Toolbar/AddWikiFolder", "Toolbar/CreateWiki", "Row/Open", "Row/Reveal", "Row/History", "Row/Remove", "Row/Advanced", "Advanced/EnableBackups", "Advanced/RevealBackups", "Advanced/Links", "Advanced/Plugins", "Advanced/ToFolder", "Advanced/ToFile", "Advanced/Host", "Advanced/Port", "Advanced/Credentials", "Advanced/Readers", "Advanced/Writers"]};
 	for(const name of fs.readdirSync(path.join(root, "translations")).filter(f => fs.statSync(path.join(root, "translations", f)).isDirectory())) {
 		// Some have only what is different from the language they build on
 		const texts = Object.assign({}, list().find(f => f.name === name).dependents ? Object.assign({}, name.startsWith("en") ? english : {}, speech(name).texts) : own(name)), base = key => english[key] === undefined ? english[key.replace(/[^/]*$/, "other")] : english[key];
@@ -203,7 +203,7 @@ function versions() {
 	assert.deepEqual(fixture("classic-2.4.1"), {kind: "classic", version: "2.4.1"});
 	assert.deepEqual(fixture("classic-2.10.2"), {kind: "classic", version: "2.10.2"});
 	assert.equal(fixture("missing"), null);
-	for(const [a, b, old] of [["5.4.1", "5.5.0-prerelease", true], ["5.5.0-prerelease", "5.5.0", true], ["5.5.0", "5.5.0-prerelease", false], ["5.5.0-prerelease", "5.5.0-prerelease", false], ["5.10.0", "5.9.9", false], ["5.1.9", "5.1.10", true]]) { assert.equal(files.older(a, b), old, a + " " + b); }
+	for(const [a, b, old] of [["5.4.1", "5.5.0-prerelease", true], ["5.5.0-prerelease", "5.5.0", true], ["5.5.0", "5.5.0-prerelease", false], ["5.5.0-prerelease", "5.5.0-prerelease", false], ["5.10.0", "5.9.9", false], ["5.1.9", "5.1.10", true], ["1.2", "1.3", true], ["1.2", "1.2.0", false], ["1.2", "1.2.1", true]]) { assert.equal(files.older(a, b), old, a + " " + b); }
 }
 
 // The server of a folder wiki dies or hangs. What it has accepted reaches the disk all the same, and nobody waits for ever.
@@ -447,6 +447,95 @@ assert.throws(() => create(path.join(dir, "new.html"), "folder"), /already exist
 assert.equal(create(bare, "folder"), bare);
 assert.equal(files.inspect(bare).kind, "folder");
 const reset = () => fs.writeFileSync(file, "old"), left = () => fs.readdirSync(dir).filter(n => n.endsWith(".tdsave"));
+// Plugins, themes and languages: what is there, what is in a wiki, and putting some in and taking others out
+async function plugins() {
+	const library = require("../src/brain/library"), boot = require.resolve("tiddlywiki/boot/boot.js"), now = require("tiddlywiki/package.json").version, place = path.join(dir, "library"), at = (...p) => path.join(place, ...p);
+	const put = (file, text) => { fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file, typeof text === "string" ? text : JSON.stringify(text)); }, names = Object.keys(process.env).filter(n => /^TIDDLYWIKI_/.test(n)), before = Object.fromEntries(names.map(n => [n, process.env[n]]));
+	const info = (name, version, more) => Object.assign({title: "$:/plugins/me/" + name, name, description: "About " + name, version}, more);
+	put(at("given", "me", "tool", "plugin.info"), info("tool", "1.3", {dependents: ["$:/plugins/me/base", "$:/plugins/me/nowhere"]}));
+	put(at("given", "me", "tool", "a.tid"), "title: $:/plugins/me/tool/a\n\n</script> new & ü");
+	put(at("given", "me", "base", "plugin.info"), info("base", "0.1.0"));
+	put(at("given", "me", "part", "plugin.info"), info("part", "0.1.0", {"parent-plugin": "$:/plugins/me/tool"}));
+	put(at("given", "me", "broken", "plugin.info"), "{");
+	put(at("given", "node_modules", "me", "no", "plugin.info"), info("no", "1"));
+	// The same plugin twice: the newer one is what a file gets. A folder wiki can only name the first.
+	put(at("chosen", "me", "base", "plugin.info"), info("base", "0.2.0"));
+	put(at("themes", "me", "dark", "plugin.info"), {title: "$:/themes/me/dark", name: "Dark", "plugin-type": "theme", version: "1.0.0", dependents: []});
+	put(at("languages", "xx-XX", "plugin.info"), {title: "$:/languages/xx-XX", name: "xx-XX", description: "Xish", "plugin-type": "language"});
+	put(at("editions", "start", "tiddlywiki.info"), "{\n  \"description\": \"To begin with\",\n  \"plugins\": [\"me/tool\"],\n  \"includeWikis\": [\"../other\"]\n}\n");
+	put(at("editions", "start", "tiddlers", "Hello.tid"), "title: Hello\n\nWorld");
+	put(at("editions", "start", ".git", "x"), "x");
+	try {
+		for(const n of names) { delete process.env[n]; }
+		process.env.TIDDLYWIKI_PLUGIN_PATH = at("given");
+		process.env.TIDDLYWIKI_EDITION_PATH = at("editions");
+		assert.equal(library.use({}), false, "nothing is chosen yet");
+		assert.equal(library.use({picked: {plugins: [at("chosen"), "relative", 5, at("given")], themes: [at("themes")], languages: at("languages")}}), true);
+		assert.equal(library.use({picked: {plugins: [at("chosen")], themes: [at("themes")], languages: [at("languages")]}}), false, "the same again");
+		assert.equal(process.env.TIDDLYWIKI_PLUGIN_PATH, [at("given"), at("chosen")].join(path.delimiter), "what was given comes first");
+		assert.deepEqual(library.folders().map(f => [f.kind, path.basename(f.path), f.variable]), [["plugins", "given", "TIDDLYWIKI_PLUGIN_PATH"], ["plugins", "chosen", ""], ["themes", "themes", ""], ["languages", "languages", ""], ["editions", "editions", "TIDDLYWIKI_EDITION_PATH"]]);
+		assert.deepEqual([library.look("plugins", at("given")), library.look("plugins", at("nothing")), library.look("editions", at("editions"))], [{there: true, found: 4}, {there: false, found: 0}, {there: true, found: 1}]);
+		assert.deepEqual(library.editions(), [{name: "start", path: at("editions", "start"), text: "To begin with"}]);
+
+		// Files, with the TiddlyWiki of every time
+		const wanted = ["$:/plugins/me/part", "$:/plugins/tiddlywiki/markdown", "$:/themes/me/dark", "$:/languages/de-DE", "$:/languages/xx-XX"], file = at("wiki.html"), item = (list, title) => list.items.find(i => i.title === title);
+		const olds = ["5.1.0", "5.1.11", "5.1.17", "5.1.22", "5.1.23", "5.2.7", "5.3.6"].map(v => [v, path.join(__dirname, "fixtures", "tw5-" + v + ".html")]);
+		for(const [version, from] of [...olds, [now, path.join(__dirname, "..", "resources", "empty.html")]]) {
+			const start = read(fs.readFileSync(from, "utf8")), all = new Map(start.tiddlers).set("Mine", {title: "Mine", text: "</script> <b>& ü"}).set("$:/plugins/me/base", {title: "$:/plugins/me/base", type: "application/json", "plugin-type": "plugin", version: "0.1", text: "{\"tiddlers\":{}}"});
+			fs.writeFileSync(file, start.build(all));
+			const list = await library.forWiki({path: file, folder: false, boot}), base = item(list, "$:/plugins/me/base");
+			assert.equal(list.version, version);
+			assert.equal(list.older, version !== now, version);
+			assert.deepEqual([base.there, base.version, base.newer, base.fixed], ["0.1", "0.2.0", true, false], version);
+			assert.ok(list.items.length > 90 && !item(list, "$:/plugins/tiddlywiki/tiddlyweb") && !item(list, "$:/plugins/tiddlywiki/quicksilver") && !item(list, "$:/plugins/me/no"), version);
+			assert.deepEqual(["$:/languages/de-DE", "$:/languages/xx-XX", "$:/themes/me/dark"].map(t => item(list, t)).map(i => [i.section, i.there, i.core]), [["languages", "", true], ["languages", "", false], ["themes", "", false]]);
+			assert.deepEqual(["$:/languages/xx-XX", "$:/themes/me/dark"].map(t => item(list, t).label), ["Xish", "Dark"]);
+			assert.deepEqual(item(list, "$:/plugins/me/tool").needs, ["$:/plugins/me/base"], "only what is there");
+			assert.equal(list.updates, list.items.filter(i => i.newer).length);
+
+			fs.writeFileSync(file, (await library.inFile({file, boot, add: wanted.concat("$:/plugins/me/base")})).text);
+			const made = read(fs.readFileSync(file, "utf8")).tiddlers, again = await library.forWiki({path: file, folder: false, boot});
+			for(const title of wanted.concat("$:/plugins/me/tool")) { assert.equal(item(again, title).there, item(again, title).version, version + ": " + title); }
+			assert.equal(made.get("$:/plugins/me/base").version, "0.2.0", version + ": the older one is replaced");
+			assert.equal(JSON.parse(made.get("$:/plugins/me/tool").text).tiddlers["$:/plugins/me/tool/a"].text, "</script> new & ü");
+			for(const [title, fields] of all) { if(title !== "$:/plugins/me/base") { assert.deepEqual(made.get(title), fields, version + ": " + title); } }
+			fs.writeFileSync(file, (await library.inFile({file, boot, remove: wanted.concat("$:/plugins/me/tool", "$:/plugins/me/base", "$:/core", "Mine")})).text);
+			assert.equal(fs.readFileSync(file, "utf8"), start.build(new Map([...all].filter(([title]) => title !== "$:/plugins/me/base"))), version + ": without them it is what it was, to the byte. Neither the core nor a note can be taken out.");
+		}
+		await assert.rejects(library.inFile({file, boot, add: ["$:/plugins/me/none"]}), /me\/none/);
+		await assert.rejects(library.forWiki({path: path.join(__dirname, "fixtures", "classic-2.10.2.html"), folder: false, boot}));
+
+		// A folder wiki, with a plugin of its own in a tiddler, and one that is being written in it
+		const folder = at("wiki"), infoFile = path.join(folder, "tiddlywiki.info"), INFO = "{\n    \"description\": \"Mine\",\n    \"plugins\": [\n        \"tiddlywiki/tiddlyweb\"\n    ],\n    \"mine\": {\n        \"a\": 1\n    }\n}\n";
+		put(infoFile, INFO);
+		put(path.join(folder, "tiddlers", "note.tid"), "title: Note\n\nText");
+		put(path.join(folder, "tiddlers", "tool.json"), {title: "$:/plugins/me/tool", type: "application/json", "plugin-type": "plugin", version: "1.2.9", text: "{\"tiddlers\":{}}"});
+		put(path.join(folder, "plugins", "part", "plugin.info"), info("part", "0.0.1"));
+		const first = await library.forWiki({path: folder, folder: true, boot}), tool = item(first, "$:/plugins/me/tool"), part = item(first, "$:/plugins/me/part");
+		assert.deepEqual([tool.there, tool.newer, tool.fixed, part.there, part.newer, part.fixed], ["1.2.9", true, false, "0.0.1", false, true]);
+		assert.equal(item(first, "$:/plugins/me/base").version, "0.1.0", "the first is the one that can be named");
+		assert.ok(!item(first, "$:/plugins/tiddlywiki/tiddlyweb") && item(first, "$:/plugins/tiddlywiki/filesystem"), "what it can not save without is only offered where it is missing");
+		await library.inFolder({folder, boot, add: ["$:/plugins/me/tool", "$:/themes/me/dark", "$:/languages/de-DE"]});
+		assert.equal(fs.readFileSync(infoFile, "utf8"), JSON.stringify({description: "Mine", plugins: ["tiddlywiki/tiddlyweb", "me/base"], mine: {a: 1}, themes: ["me/dark"], languages: ["de-DE"]}, null, 4) + "\n", "as the user has written it");
+		const second = await library.forWiki({path: folder, folder: true, boot});
+		assert.deepEqual(["$:/plugins/me/tool", "$:/plugins/me/base", "$:/themes/me/dark", "$:/languages/de-DE"].map(t => item(second, t).there), ["1.3", "0.1.0", "1.0.0", now]);
+		await library.inFolder({folder, boot, remove: ["$:/plugins/me/tool", "$:/plugins/me/part", "$:/plugins/me/base", "$:/themes/me/dark", "$:/languages/de-DE", "Note"]});
+		assert.deepEqual(JSON.parse(fs.readFileSync(infoFile, "utf8")), {description: "Mine", plugins: ["tiddlywiki/tiddlyweb"], mine: {a: 1}, themes: [], languages: []});
+		assert.deepEqual([fs.readdirSync(path.join(folder, "tiddlers")), fs.existsSync(path.join(folder, "plugins", "part", "plugin.info"))], [["note.tid"], true], "the tiddler is gone, and nothing else");
+		await assert.rejects(library.inFolder({folder: at("given"), boot}), /given/);
+
+		// An edition becomes a folder that can save
+		const dest = at("made");
+		assert.equal((await library.folderFrom({edition: at("editions", "start"), dest})).path, dest);
+		assert.equal(fs.readFileSync(path.join(dest, "tiddlywiki.info"), "utf8"), JSON.stringify({description: "To begin with", plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem", "me/tool"]}, null, 2) + "\n");
+		assert.deepEqual([fs.readdirSync(dest).sort(), fs.existsSync(at("editions", "start", ".git")), fs.existsSync(dest + ".making")], [["tiddlers", "tiddlywiki.info"], true, false]);
+		assert.throws(() => library.folderFrom({edition: at("editions", "start"), dest}), "a folder with something in it is not touched");
+	} finally {
+		library.use({picked: {}});
+		for(const n of ["PLUGIN", "THEME", "LANGUAGE", "EDITION"].map(k => "TIDDLYWIKI_" + k + "_PATH")) { if(n in before) { process.env[n] = before[n]; } else { delete process.env[n]; } }
+	}
+}
+
 (async() => {
 try {
 	// The old wikis that some of these read. On a new computer they are not there yet.
@@ -513,6 +602,7 @@ try {
 	links();
 	versions();
 	await rebuilding();
+	await plugins();
 	await servers();
 	console.log("unit tests passed");
 } finally {

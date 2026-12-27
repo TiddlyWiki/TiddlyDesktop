@@ -49,6 +49,16 @@ tags: toolbar
 				<$macrocall $name="browse-button" param={{!!source}}/>
 			</div>
 		</$list>
+		<$list filter="[prefix[$:/temp/Quicksilver/edition/]sort[title]]">
+			<div class="td-edition">
+				<$text text={{!!name}}/>
+				<div class="tc-muted"><$text text={{!!text}}/></div>
+				<div class="td-edition-buttons">
+					<div class="td-file-input-wrapper"><$button class="tc-btn-invisible td-button">{{$:/core/images/file}}<$text text={{$:/language/TiddlyDesktop/Toolbar/CreateWikiFile}}/></$button><$browse message="quicksilver-edition-file" param={{!!path}} accept=".html" nwsaveas={{$:/language/TiddlyDesktop/Toolbar/MyWiki}}/></div>
+					<div class="td-file-input-wrapper"><$button class="tc-btn-invisible td-button">{{$:/core/images/folder}}<$text text={{$:/language/TiddlyDesktop/Toolbar/CreateWikiFolder}}/></$button><$browse message="quicksilver-edition-folder" param={{!!path}} nwsaveas={{$:/language/TiddlyDesktop/Toolbar/MyWiki}}/></div>
+				</div>
+			</div>
+		</$list>
 		<h2 class="tc-dropdown-item">
 			<$text text={{$:/language/TiddlyDesktop/Toolbar/CloneExisting}}/>
 		</h2>

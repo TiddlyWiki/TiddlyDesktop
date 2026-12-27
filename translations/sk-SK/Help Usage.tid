@@ -30,6 +30,7 @@ Vyhľadávacie pole nad zoznamom prehľadáva názvy vašich wiki aj tiddlery vo
 
 * ''zálohovať'' a ''zobraziť zálohy'' sa týkajú záloh, ktoré vznikajú pri každom uložení súboru
 * ''odkazy'' ukáže, ktoré wiki majú odkazy na túto, a naopak
+* ''pluginy'' pridá do wiki pluginy, témy a jazyky, aktualizuje ich a zase ich odoberie. Číslo hovorí, koľko ich možno aktualizovať
 * ''urobiť z nej priečinok'' a ''urobiť z nej jeden súbor'' vytvoria ďalšiu wiki v tej druhej podobe
 
 K priečinkom wiki sa dá pristupovať aj cez HTTP z ľubovoľného prehliadača, kým je wiki otvorená v ~TiddlyDesktop:

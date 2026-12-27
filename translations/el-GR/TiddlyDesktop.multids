@@ -46,6 +46,8 @@ Advanced/EnableBackups: δημιουργία αντιγράφων ασφαλεί
 Advanced/RevealBackups: εμφάνιση αντιγράφων ασφαλείας
 Advanced/Links: σύνδεσμοι
 Advanced/LinksHint: Σύνδεσμοι μεταξύ αυτού του wiki και άλλων
+Advanced/Plugins: πρόσθετα
+Advanced/PluginsHint: Πρόσθετα, θέματα και γλώσσες για αυτό το wiki
 Advanced/ToFolder: δημιουργία φακέλου από αυτό…
 Advanced/ToFolderHint: Φτιάχνει από αυτό το αρχείο έναν φάκελο wiki, όπου κάθε tiddler είναι ξεχωριστό αρχείο. Αυτό το wiki μένει όπως είναι.
 Advanced/ToFile: δημιουργία ενιαίου αρχείου από αυτό…
@@ -57,6 +59,19 @@ Advanced/Port: Θύρα:
 Advanced/Credentials: Διαπιστευτήρια:
 Advanced/Readers: Αναγνώστες:
 Advanced/Writers: Συντάκτες:
+
+Plugins/Plugins: Πρόσθετα
+Plugins/Themes: Θέματα
+Plugins/Languages: Γλώσσες
+Plugins/Editions: Εκδόσεις
+Plugins/Looking: Αναζήτηση προσθέτων …
+Plugins/Working: Το wiki αλλάζει …
+Plugins/NoneFound: Δεν βρέθηκε τίποτα.
+Plugins/Own: Αυτός είναι ένας φάκελος μέσα στο ίδιο το wiki και αλλάζει μόνο εκεί.
+Plugins/NeededBy: Το χρειάζονται: $1
+Plugins/Older: Αυτό το wiki έχει το TiddlyWiki $1, ενώ όσα συνοδεύουν εδώ το TiddlyWiki είναι φτιαγμένα για το $2. Ενημέρωσε πρώτα το wiki.
+Plugins/Apply: Εφαρμογή αλλαγών ($1)
+Plugins/UpdateAll: Ενημέρωση όλων ($1)
 
 Update/Question: Να ενημερωθεί το TiddlyWiki από την έκδοση $1 στην $2;
 Update/Hint: Ενημερώνονται και τα πρόσθετα που συνοδεύουν το TiddlyWiki. Το wiki, όπως είναι τώρα, μένει στο ιστορικό του, οπότε μπορείς να επιστρέψεις σε αυτό όποτε θέλεις.
@@ -154,6 +169,15 @@ Settings/Flags: Διακόπτες του Chromium
 Settings/Flags/Text: Με αυτούς τους διακόπτες ρυθμίζεται το Chromium, το πρόγραμμα περιήγησης μέσα στο ~TiddlyDesktop.
 Settings/Flags/Reference: Κατάλογος διακοπτών του Chromium
 Settings/Flags/Open: Άνοιγμα διακοπτών του Chromium
+
+Settings/Folders: Πρόσθετα και εκδόσεις
+Settings/Folders/Text: Κάθε wiki έχει στη λίστα, κάτω από το ''προηγμένα'', έναν κατάλογο με πρόσθετα, θέματα και γλώσσες. Δείχνει όσα συνοδεύουν το ~TiddlyWiki και όσα υπάρχουν σε αυτούς τους φακέλους. Ένας φάκελος wiki αναφέρει μόνο τα ονόματα των προσθέτων που χρησιμοποιεί, γι’ αυτό πρέπει να μείνουν εκεί που είναι.
+Settings/Folders/Add: Προσθήκη φακέλου…
+Settings/Folders/Found: Βρέθηκαν: $1
+Settings/Folders/Nothing: Δεν βρέθηκε τίποτα μέσα του.
+Settings/Folders/Missing: Αυτός ο φάκελος δεν υπάρχει.
+Settings/Folders/Variable: από $1
+Settings/Folders/Editions: Οι εκδόσεις είναι φάκελοι wiki για να ξεκινήσεις. Βρίσκονται στα πρότυπα κάτω από το «Δημιουργία νέου wiki».
 
 Settings/Keys: Αναζήτηση και σημειώσεις
 Settings/Keys/Text: Αυτές οι συντομεύσεις λειτουργούν σε κάθε πρόγραμμα όσο εκτελείται το ~TiddlyDesktop. Η αναζήτηση ψάχνει στα tiddler όλων των wiki της λίστας, ανοιχτών και μη. Μια νέα σημείωση πηγαίνει στα εισερχόμενα της λίστας των wiki.
@@ -379,6 +403,7 @@ App/Make/Files/other: Ο φάκελος «files» με $1 αρχεία βρίσ�
 App/Make/NoFiles/one: $1 αρχείο δεν αντιγράφηκε, επειδή υπάρχει ήδη άλλο με το ίδιο όνομα στον φάκελο $2.
 App/Make/NoFiles/other: $1 αρχεία δεν αντιγράφηκαν, επειδή υπάρχουν ήδη άλλα με το ίδιο όνομα στον φάκελο $2.
 App/Make/NoFolder: Δεν υπάρχει wiki στο $1
+App/Make/NoPlugin: Δεν υπάρχει πρόσθετο $1
 App/Make/Stopped: Το TiddlyWiki σταμάτησε κατά την εκκίνηση
 
 App/Phone/AccessTitle: Πρόσβαση στα αρχεία σου
