@@ -47,7 +47,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # An Intel Mac, because GitHub often has none with an Apple processor to spare. It builds for both
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     permissions:
@@ -83,14 +84,14 @@ jobs:
           npm run dist -- --mac dmg --arm64 --x64 --publish never -c.extraMetadata.version="$VERSION"
           npm run dist -- --mac dmg --x64 --publish never -c.extraMetadata.version="$VERSION" -c.electronVersion=32.3.3 -c.directories.output=older \
             -c.artifactName='TiddlyDesktop-Quicksilver-${version}-older-mac-${arch}.${ext}'
-          name="TiddlyDesktop Quicksilver"
-          node test/packaged.js "dist/mac-arm64/$name.app/Contents/MacOS/$name"
-          # These machines have Apple processors, and run programs for Intel only with Rosetta
-          if arch -x86_64 /usr/bin/true; then
-            for folder in dist older; do node test/packaged.js "$folder/mac/$name.app/Contents/MacOS/$name"; done
-          else
-            echo "::warning::The packages for Intel Macs have been built, but not started"
-          fi
+          # Starts what this machine can run: an Intel Mac nothing for Apple processors, one of those the rest only with Rosetta
+          try() {
+            if arch "-$1" /usr/bin/true; then node test/packaged.js "$2/TiddlyDesktop Quicksilver.app/Contents/MacOS/TiddlyDesktop Quicksilver"
+            else echo "::warning::$2 has been built, but not started"; fi
+          }
+          try arm64 dist/mac-arm64
+          try x86_64 dist/mac
+          try x86_64 older/mac
       - name: Into the draft
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |

@@ -16,11 +16,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        # The second is the build for older Macs
-        electron: [current, "32.3.3"]
-        exclude:
-          - {os: windows-latest, electron: "32.3.3"}
+        include:
+          - {os: ubuntu-latest, electron: current}
+          - {os: windows-latest, electron: current}
+          - {os: macos-latest, electron: current}
+          # The build for older Macs, which is only for Intel
+          - {os: ubuntu-latest, electron: "32.3.3"}
+          - {os: macos-15-intel, electron: "32.3.3"}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     defaults:
