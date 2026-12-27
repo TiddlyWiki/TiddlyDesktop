@@ -1291,6 +1291,156 @@ const groups = {
 		await plays("folder wiki", wiki);
 		phone.back();
 		await gone(dir);
+	},
+
+	// The sync with a computer. That is brain/devices.js in this process, which an emulator finds at 10.0.2.2. More of it is tested in app/test.
+	async sync() {
+		const {program, textsIn} = require("../../app/test/devices"), root = fs.mkdtempSync("/tmp/td-sync-"), desk = program(root, "Desk", ["10.0.2.2"]), SETTINGS = /title:.*Settings|openTiddler=.*Settings/;
+		const texts = file => { const local = path.join(root, "copy.html"); fs.writeFileSync(local, phone.read(file)); return textsIn(local); }, state = title => back("$tw.wiki.getTiddlerText('$:/temp/Quicksilver/" + title + "')"), field = (title, name) => back("($tw.wiki.getTiddler('$:/temp/Quicksilver/" + title + "')||{fields:{}}).fields[" + JSON.stringify(name) + "]");
+		const inWindow = (title, code) => back("(w=>w&&(d=>" + code + ")(w.doc))($tw.desktop.windowList.windows.get(" + JSON.stringify(title) + "))"), settings = code => inWindow("$:/TiddlyDesktop/Settings", code), DECIDE = "$:/Quicksilver/Decide";
+		const button = text => "[...d.querySelectorAll('button')].find(b=>b.textContent.trim()===" + JSON.stringify(text) + ")", press = (title, what) => until(() => inWindow(title, "(b=>b?(b.click(),true):false)(" + what + ")"), 6000), shows = (title, text) => until(() => inWindow(title, "d.body.textContent.includes(" + JSON.stringify(text) + ")"), 8000);
+		const row = name => "[...document.querySelectorAll('.td-wikilist-item')].find(r=>r.textContent.includes(" + JSON.stringify(name) + "))", inRow = (name, what) => until(() => page("(b=>b?(b.click(),true):false)((r=>r&&r.querySelector('" + what + "'))(" + row(name) + "))"), 5000);
+		const notes = HOME + "/Notes.html", local = path.join(root, "notes.html"), start = require("../../app/src/brain/tiddlers").read(fs.readFileSync(EMPTY, "utf8")), lines = Array.from({length: 200}, (_, i) => "Line " + i).join("\n\n");
+		fs.writeFileSync(local, start.build(new Map(start.tiddlers).set("Mine", {title: "Mine", text: TEXT}).set("Long", {title: "Long", text: lines}).set("$:/DefaultTiddlers", {title: "$:/DefaultTiddlers", text: "Mine"})));
+		// First the change, then the save, as a person does it. TiddlyWiki counts a change a moment after it has been made.
+		const write = async(page, code) => {
+			await phone.js(page, code + ";1");
+			await until(() => phone.js(page, "$tw.saverHandler.isDirty()"), 4000);
+			await phone.js(page, "$tw.rootWidget.dispatchEvent({type:'tm-save-wiki'});1");
+			return until(() => phone.js(page, "!$tw.saverHandler.isDirty()"), 6000);
+		};
+		try {
+			phone.fresh();
+			phone.sh("pm grant " + APP + " android.permission.CAMERA");
+			phone.push(local, notes);
+			phone.start();
+			await live();
+			ok("wikis from the computer go to a folder of their own among the documents", await until(async() => await field("sync", "folder") === "/storage/emulated/0/Documents/TiddlyDesktop", 6000), await field("sync", "folder"));
+			ok("the phone has a name", !/^(?:localhost|Android)?$/.test(await field("sync", "name")), await field("sync", "name"));
+			await back("$tw.wiki.addTiddler({title:'$:/config/Quicksilver/SyncFolder',text:" + JSON.stringify(HOME + "/Synced") + "});$tw.wiki.addTiddler({title:'$:/config/Quicksilver/DeviceName',text:'Pocket'});1");
+
+			// The camera sees a picture of the code
+			const code = await desk.ask("invite"), {picture} = desk.devices.now().pairing;
+			await back("$tw.rootWidget.dispatchEvent({type:'quicksilver-sync-settings'});1");
+			ok("a phone is never in the middle", await shows("$:/TiddlyDesktop/Settings", "Connect to a computer…") && !await settings("!!" + button("Add a device…")));
+			await press("$:/TiddlyDesktop/Settings", button("Connect to a computer…"));
+			const scan = await until(async() => (await phone.pages()).find(p => p.url.includes("scan.tiddlydesktop.internal")), 10000);
+			ok("which turns the camera on", !!scan);
+			await until(() => phone.js(scan, "typeof reader==='object'"), 8000);
+			// Not every emulator has a camera
+			await phone.js(scan, "(async()=>{const i=new Image(),c=document.createElement('canvas');i.src='data:image/svg+xml,'+encodeURIComponent(" + JSON.stringify(picture) + ");await i.decode();c.width=720;c.height=1280;const x=c.getContext('2d'),draw=()=>{x.fillStyle='#ccc';x.fillRect(0,0,720,1280);x.drawImage(i,130,410,460,460);};draw();setInterval(draw,100);" +
+				"const stream=c.captureStream(15);navigator.mediaDevices.getUserMedia=async()=>stream;begin();})()");
+			ok("it reads the code", await until(() => desk.devices.now().pairing && desk.devices.now().pairing.step === "digits", 15000), JSON.stringify(desk.devices.now().pairing) + await field("sync-pairing", "why"));
+			ok("both show the same digits", await shows("$:/TiddlyDesktop/Settings", (desk.devices.now().pairing || {digits: "none"}).digits) && desk.devices.now().pairing.name === "Pocket");
+			await desk.ask("allow", true);
+			ok("connected", await until(async() => (desk.devices.now().devices[0] || {}).here && await field("sync", "role") === "device", 8000) && await shows("$:/TiddlyDesktop/Settings", "This device syncs with “Desk”."));
+			ok("a code works only once", !desk.devices.now().pairing && code.length > 50);
+			phone.back();
+
+			// A wiki goes to the computer
+			let wiki = await open(notes, "tw5");
+			phone.back();
+			await gone(notes);
+			await until(() => page("!!" + row("Notes")), 6000);
+			await inRow("Notes", ".td-wikilist-button-advanced");
+			await inRow("Notes", ".td-wikilist-button-sync");
+			await until(() => page("(b=>b?(b.click(),true):false)(document.querySelector('.td-sync input[type=checkbox]'))"), 5000);
+			const there = path.join(desk.docs, "Synced", "Notes.html");
+			ok("a wiki goes to the computer", await until(() => fs.existsSync(there) && textsIn(there).Mine === TEXT, 10000));
+			ok("the list says so", await until(() => page("/synced with Desk/.test(" + row("Notes") + ".innerText)"), 5000));
+
+			// It is open here, and somebody writes there
+			wiki = await open(notes, "tw5");
+			await write(wiki, "$tw.wiki.addTiddler({title:'$:/StoryList',list:'Long'});$tw.wiki.addTiddler({title:'Here',text:'from the phone'})");
+			ok("what is saved here is there", await until(() => textsIn(there).Here === "from the phone", 10000));
+			await until(() => phone.js(wiki, "document.querySelectorAll('.tc-tiddler-frame').length===1"), 4000);
+			await phone.js(wiki, "document.activeElement&&document.activeElement.blur();window.scrollTo(0,1500);window.same=true;1");
+			desk.save(there, {There: "from the desk"});
+			ok("what is saved there is in the open wiki", await until(() => phone.js(wiki, "$tw.wiki.getTiddlerText('There')==='from the desk'"), 15000));
+			ok("which has been loaded again", !await phone.js(wiki, "window.same"));
+			ok("and shows the same place", await until(() => phone.js(wiki, "Math.abs(window.scrollY-1500)<5&&document.querySelector('.tc-title').innerText.trim()==='Long'"), 5000), await phone.js(wiki, "window.scrollY+' '+$tw.wiki.getTiddlerList('$:/StoryList')"));
+			await sleep(700);
+			ok("without a question", !phone.see(/^(?:Load again|Later)$/i));
+
+			// While somebody writes
+			await phone.js(wiki, "$tw.wiki.addTiddler({title:'Unsaved',text:'still here'});window.same=true;1");
+			await until(() => phone.js(wiki, "$tw.saverHandler.isDirty()"), 4000);
+			desk.save(there, {There: "from the desk, again"});
+			await until(() => texts(notes).There === "from the desk, again", 10000);
+			await sleep(3000);
+			ok("a page with unsaved changes stays as it is", await phone.js(wiki, "window.same===true&&$tw.wiki.getTiddlerText('Unsaved')==='still here'"));
+			await phone.js(wiki, "$tw.rootWidget.dispatchEvent({type:'tm-save-wiki'});1");
+			ok("saved, both are in the file", await until(() => { const t = texts(notes); return t.Unsaved === "still here" && t.There === "from the desk, again"; }, 8000));
+			ok("in the window", await until(() => phone.js(wiki, "$tw.wiki.getTiddlerText('Unsaved')==='still here'&&$tw.wiki.getTiddlerText('There')==='from the desk, again'"), 15000));
+			ok("and on the computer", await until(() => textsIn(there).Unsaved === "still here", 8000));
+			ok("still without a question", !phone.see(/^(?:Load again|Later)$/i));
+			phone.back();
+			await gone(notes);
+
+			// Android has ended the helper process
+			phone.endNode();
+			await until(() => !desk.devices.now().devices[0].here, 6000);
+			await open(notes, "tw5");
+			ok("connected again after Android has ended the helper process", await until(() => desk.devices.now().devices[0].here, 10000));
+			desk.save(there, {There: "after that"});
+			ok("and synced", await until(() => texts(notes).There === "after that", 10000));
+			phone.back();
+			await gone(notes);
+
+			// Nobody looks at the app
+			phone.sh("input keyevent HOME");
+			await sleep(5000);
+			ok("connected for a moment after the app has been left", desk.devices.now().devices[0].here);
+			ok("but not for long", await until(() => !desk.devices.now().devices[0].here, 25000));
+			await sleep(1500);
+			ok("nor does it come back by itself", !desk.devices.now().devices[0].here);
+			desk.save(there, {Here: "desk", Mine: "desk"});
+			phone.start();
+			ok("everything is synced when it is opened", await until(() => texts(notes).Mine === "desk", 12000));
+
+			// The same tiddler on both sides, while there is no connection
+			await desk.devices.close();
+			desk.save(there, {Here: "desk, later"});
+			wiki = await open(notes, "tw5");
+			await write(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'Here',text:'phone, later'},$tw.wiki.getModificationFields()))");
+			await until(() => texts(notes).Here === "phone, later", 8000);
+			phone.back();
+			await gone(notes);
+			desk.open();
+			ok("what was changed on both waits for a decision", await until(() => page("/1 tiddler to decide/.test(" + row("Notes") + ".innerText)"), 15000));
+			await inRow("Notes", ".td-sync-decide");
+			ok("which a window asks for", await shows(DECIDE, "phone, later") && await shows(DECIDE, "desk, later") && await until(() => /PartActivity/.test(phone.focus()), 5000), phone.focus());
+			await inWindow(DECIDE, "(d.querySelectorAll('.td-side input')[1].click(),1)");
+			await until(() => inWindow(DECIDE, "d.querySelectorAll('.td-side')[1].classList.contains('td-selected')"), 3000);
+			await press(DECIDE, button("Use what I have chosen"));
+			ok("then both have it", await until(() => texts(notes).Here === "desk, later" && textsIn(there).Here === "desk, later", 10000));
+			ok("and the window goes", await until(async() => /MainActivity/.test(phone.focus()), 5000), phone.focus());
+
+			// One from the computer
+			const recipes = desk.add("Recipes.html", [{title: "Soup", text: "water"}], "Recipes");
+			await desk.ask("link", "wikifile://" + recipes, desk.devices.now().devices[0].id);
+			ok("a wiki from the computer comes into the list", await until(() => page("/synced with Desk/.test((" + row("Recipes") + "||{innerText:''}).innerText)"), 10000) && texts(HOME + "/Synced/Recipes.html").Soup === "water");
+			await back("$tw.rootWidget.dispatchEvent({type:'quicksilver-sync-settings'});1");
+			await press("$:/TiddlyDesktop/Settings", button("Disconnect"));
+			ok("disconnected on both sides", await until(async() => !desk.devices.now().role && !await field("sync", "role"), 6000));
+			ok("both keep their files", phone.exists(HOME + "/Synced/Recipes.html") && fs.existsSync(there));
+			phone.back();
+
+			// Without access to files there is nothing to sync
+			phone.fresh(false);
+			phone.start();
+			await live();
+			const again = await desk.ask("invite");
+			back("$tw.desktop.ask('sync-join'," + JSON.stringify(again) + ",'').catch(e=>{window.refused=e.message;});1");
+			if(+phone.sh("getprop ro.build.version.sdk") >= 30) {
+				await phone.tap(/^Not now$/i);
+				ok("the app asks for access to files first", await until(() => back("/access to your files/.test(window.refused)"), 5000));
+			}
+			ok("and nothing is connected before", desk.devices.now().pairing.step === "code");
+		} finally {
+			await desk.devices.close();
+			fs.rmSync(root, {recursive: true, force: true});
+		}
 	}
 };
 (async() => {

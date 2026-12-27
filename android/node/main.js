@@ -2,12 +2,13 @@
 The brain of the Android app: a small Node process with the same code for saving, copying and serving wikis
 as on the desktop. The Kotlin side asks it over a socket in the app's private folder; no port is opened.
 
-Environment: TD_DATA the user's data, TD_SOCKET where to listen, TD_LANGUAGES what the user prefers, such as "de-AT,en". Leaves when its standard input closes, which
+Environment: TD_DATA the user's data, TD_SOCKET where to listen, TD_LANGUAGES what the user prefers, such as "de-AT,en", TD_NAME what the phone is called, TD_DOCUMENTS the folder for
+documents. Leaves when its standard input closes, which
 is when the app has gone, and only after the last write.
 */
 "use strict";
 const http = require("http"), fs = require("fs"), path = require("path");
-const app = __dirname, boot = path.join(app, "tiddlywiki", "boot", "boot.js"), empty = path.join(app, "resources", "empty.html"), {TD_DATA: data, TD_SOCKET: socket, TD_LANGUAGES: wished = "en"} = process.env;
+const app = __dirname, boot = path.join(app, "tiddlywiki", "boot", "boot.js"), empty = path.join(app, "resources", "empty.html"), {TD_DATA: data, TD_SOCKET: socket, TD_LANGUAGES: wished = "en", TD_NAME: called = "Android", TD_DOCUMENTS: documents = data} = process.env;
 const {State} = require("./brain/state"), saving = require("./brain/save"), {settled, ask} = require("./brain/helper"), files = require("./brain/files"), wikis = require("./brain/wikis"), {FolderServer, stopAll} = require("./brain/folder-server"),
 	languages = require("./brain/languages"), texts = require("./brain/texts"), library = require("./brain/library"), {say} = texts;
 
@@ -27,8 +28,17 @@ async function serve(window, folder, network, onProblem) {
 }
 
 // Wikis that are open, by their window: {id, path, url, kind, guard}
-const open = new Map(), answers = require("./brain/answers")(data, boot), keeper = require("./brain/keeper")({data, settings: () => state.data.settings, tell});
+const open = new Map(), answers = require("./brain/answers")(data, boot), keeper = require("./brain/keeper")({data, settings: () => state.data.settings, tell, saved: file => { if(devices) { devices.saved(file); } }, arrived: file => tell("arrived", file)});
 const wikiIn = window => { if(!open.has(window)) { throw new Error(say("Phone/Closed")); } return open.get(window); };
+/*
+Sync with a computer. A phone is always one of the devices around it. It is connected while the app can be seen, and the app says when that is.
+Loaded once the wiki list has said which wikis there are.
+*/
+let devices = null, seen = true;
+function syncing() {
+	const options = () => state.data.settings.quicksilver;
+	return devices = devices || require("./brain/devices")({data, keeper, tell, platform: "android", name: () => options().DeviceName || called, folder: () => options().SyncFolder || path.join(documents, "TiddlyDesktop")});
+}
 // Copies that were left behind when Android ended the app
 fs.rmSync(path.join(data, "open"), {recursive: true, force: true});
 
@@ -87,8 +97,21 @@ const calls = {
 	// A file becomes a folder, or the other way round
 	convert: ({path: target, dest, folder}) => folder ? ask("to-file", {folder: target, dest, boot}) : ask("to-folder", {file: target, dest, boot}),
 	answer({name, args}) {
-		if(!Object.hasOwn(answers, name)) { throw new Error("Nobody knows how to answer " + name); }
-		return answers[name](...args);
+		const known = Object.hasOwn(answers, name) ? answers[name] : devices && Object.hasOwn(devices.answers, name) && devices.answers[name];
+		if(!known) { throw new Error("Nobody knows how to answer " + name); }
+		return known(...args);
+	},
+	// The wikis in the list, each time it has changed
+	wikis({list}) {
+		const first = !devices;
+		syncing().wikis(list);
+		if(first && seen) { devices.start(); }
+	},
+	// Can the app be seen?
+	seen({yes}) {
+		if(seen === yes) { return; }
+		seen = yes;
+		if(devices) { if(yes) { devices.start(); } else { devices.pause(); } }
 	},
 	create: ({path: target, kind}) => wikis.create(target, kind, empty),
 	// `text` is what the app has found at a web address, nothing if it could not be reached
@@ -146,7 +169,7 @@ http.createServer(async(request, response) => {
 process.stdin.resume();
 process.stdin.on("end", async() => {
 	state.flush();
-	await stopAll();
+	await Promise.all([stopAll(), devices && Promise.race([devices.close(), new Promise(done => setTimeout(done, 3000))])]);
 	await Promise.all([settled(), keeper.drafts.settled()]);
 	process.exit(0);
 });

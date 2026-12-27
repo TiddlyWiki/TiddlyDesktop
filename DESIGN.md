@@ -264,7 +264,7 @@ All of these are on the desktop and on Android.
 9. **Spelling.** The settings have a switch for it, which works at once in all windows. On Android it is Android that checks, and has the switch. Chromium
    fetches the dictionary for the system's language from Google when the first window opens, so even who turns it off has got one by then.
 
-Planned: a sync between computer and phone without a cloud, see [`SYNC.md`](SYNC.md).
+A sync between computer and phone without a cloud: [`SYNC.md`](SYNC.md) says how it works, and how far it has been built.
 
 **The panel on Android** has no button of its own, because a wiki should have the whole screen. It comes when a wiki is pulled down at
 its top, or with Ctrl+F on a keyboard. A message says so once.

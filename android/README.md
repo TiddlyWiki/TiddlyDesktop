@@ -27,6 +27,7 @@ It installs beside the preview app and beside the old one: its id is `com.tiddly
 | `…/Brain.kt`, `Http.kt` | Starts Node and talks to it over a socket in the app's private folder |
 | `…/Paths.kt`, `Chooser.kt`, `Downloads.kt` | Android's file pickers, real paths for picked files (`File.path`), exports |
 | `…/Printing.kt` | Android's screen for printing, for the wikis and their windows |
+| `…/Scan.kt`, `page/scan.html` | Reads the code of a computer to sync with, see [`../SYNC.md`](../SYNC.md) |
 | `…/Speech.kt` | What the app says itself, in the language of the backstage wiki |
 | `…/Notes.kt`, `Pictures.kt` | Notes from the share menu and the widget, and the picture a wiki shows while it starts |
 | `node/main.js` | The Node side, around the desktop version's `app/src/brain` |
@@ -40,7 +41,7 @@ It installs beside the preview app and beside the old one: its id is `com.tiddly
 `node test/run.js <device> [group…]` clears the app's data and works in `Documents/TiddlyDesktop test`, which it
 empties. Groups: `list`, `old`, `current`, `classic`, `folder`, `choose`, `attachments`, `system`, `quick`, `guard`,
 `history`, `find`, `unsaved`, `view`, `renew`, `plugins`, `links`, `pick`, `writing`, `whole` and `wholewriting` (the whole screen), `look`, `picture`, `crash`,
-`folders`, `languages`, `printing`, `external` (attachments, all of it only after `./gradlew installDebugAndroidTest`), and `video`, which
+`folders`, `languages`, `printing`, `sync` (with a computer that runs in the test itself, which only an emulator finds), `external` (attachments, all of it only after `./gradlew installDebugAndroidTest`), and `video`, which
 needs the internet. It expects a debug build and a phone set to English.
 
 The Android 10 emulator image without Google Play carries WebView 74, which can not draw text properly there, not

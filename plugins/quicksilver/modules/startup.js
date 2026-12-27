@@ -383,13 +383,18 @@ exports.startup = function() {
 		put({title: SYNC + "-copied", text: "yes"});
 		setTimeout(() => wiki.deleteTiddler(SYNC + "-copied"), 1500);
 	});
-	on("sync-join", async(param, {address}) => {
+	const scan = async() => { const code = await desktop.ask("scan-code"); if(code) { put({title: CODE, text: code}); await join(wiki.getTiddlerText(SYNC + "-address", "")); } };
+	// On a phone, the camera is the quickest way. Whoever comes back without a code finds the others.
+	on("sync-joining", async() => { put({title: SYNC + "-joining", text: "yes"}); if(desktop.platform === "android") { await scan(); } });
+	on("sync-scan", scan);
+	on("sync-join", (param, {address}) => join(address));
+	const join = async address => {
 		const code = wiki.getTiddlerText(CODE, "");
 		if(!code.trim()) { return; }
 		await desktop.ask("sync-join", code, (address || "").trim());
 		if(address) { put({title: "$:/config/Quicksilver/SyncAddress", text: address.trim()}); }
 		for(const name of ["-code", "-joining", "-address"]) { wiki.deleteTiddler(SYNC + name); }
-	});
+	};
 	$tw.rootWidget.addEventListener("quicksilver-sync-folder", ({files}) => {
 		if(files && files[0]) { put({title: "$:/config/Quicksilver/SyncFolder", text: files[0].path}); setTimeout(() => desktop.ask("sync-now").then(showSync, e => logger.log(e.message)), 300); }
 		return false;

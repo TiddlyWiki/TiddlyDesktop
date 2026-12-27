@@ -8,6 +8,17 @@ module.exports = {
 	// Does the page have changes that are not saved?
 	dirty: () => window.$tw && window.$tw.saverHandler ? window.$tw.saverHandler.isDirty() : !!(window.store && window.store.isDirty && window.store.isDirty()),
 
+	// Is somebody in the middle of something that would be gone if the page was loaded again? `sound`: something on this device can be heard, and nobody
+	// knows whether it comes from here. `marked`: a text that is selected counts as well. TiddlyWiki puts the cursor into its search field when it
+	// starts, so a field only counts when there is something in it.
+	busy(sound, marked) {
+		const a = document.activeElement, written = e => e.tagName === "TEXTAREA" || (e.tagName === "INPUT" && !/^(?:checkbox|radio|range|color|button|submit|file)$/.test(e.type)) ? !!e.value : e.isContentEditable ? !!e.textContent.trim() : e.tagName === "IFRAME";
+		return !!document.querySelector(".tc-tiddler-edit-frame, .editor") || !!document.fullscreenElement || (!!marked && !window.getSelection().isCollapsed) || (!!sound && !!document.querySelector("audio, video, iframe, object, embed")) ||
+			(!!a && written(a));
+	},
+
+	secret: () => !!(window.$tw && window.$tw.crypto && window.$tw.crypto.hasPassword && window.$tw.crypto.hasPassword()),
+
 	save() {
 		if(window.$tw && window.$tw.rootWidget) { window.$tw.rootWidget.dispatchEvent({type: "tm-save-wiki"}); } else if(window.saveChanges) { window.saveChanges(); }
 	},

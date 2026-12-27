@@ -25,6 +25,10 @@ object Brain {
     private var run: Run? = null
     lateinit var data: File
     var onEvent: (String, Any?) -> Unit = { _, _ -> }
+    /** Node has started, the first time or once more. */
+    var onReady: () -> Unit = {}
+    /** Is it running? Whoever only has to tell it something need not start it for that. */
+    val awake get() = synchronized(this) { run?.alive() == true }
 
     fun prepare(context: Context) {
         this.context = context
@@ -39,14 +43,16 @@ object Brain {
         val socket = File(context.cacheDir, "brain-" + java.lang.Long.toHexString(System.nanoTime()))
         context.cacheDir.listFiles { f -> f.name.startsWith("brain-") }?.forEach { it.delete() }
         val builder = ProcessBuilder(File(info.nativeLibraryDir, "libnode.so").path, File(app, "main.js").path).directory(app).redirectErrorStream(true)
-        builder.environment().putAll(mapOf("TD_DATA" to data.path, "TD_SOCKET" to socket.path, "HOME" to data.path, "TMPDIR" to context.cacheDir.path, "OPENSSL_CONF" to "/dev/null", "TD_LANGUAGES" to Speech.wished))
+        builder.environment().putAll(mapOf("TD_DATA" to data.path, "TD_SOCKET" to socket.path, "HOME" to data.path, "TMPDIR" to context.cacheDir.path, "OPENSSL_CONF" to "/dev/null", "TD_LANGUAGES" to Speech.wished,
+            "TD_NAME" to (android.provider.Settings.Global.getString(context.contentResolver, "device_name") ?: android.os.Build.MODEL ?: "Android"),
+            "TD_DOCUMENTS" to android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOCUMENTS).path))
         val started = Run(builder.start(), socket.path)
         Thread({
             try {
                 started.process.inputStream.bufferedReader().forEachLine { line ->
                     if (!line.startsWith("@")) { Log.i("TiddlyDesktop", line); return@forEachLine }
                     val event = JSONArray(line.substring(1))
-                    if (event.getString(0) == "ready") { Trace.mark("node " + event.optString(1)); started.ready.countDown() } else onEvent(event.getString(0), event.opt(1))
+                    if (event.getString(0) == "ready") { Trace.mark("node " + event.optString(1)); started.ready.countDown(); onReady() } else onEvent(event.getString(0), event.opt(1))
                 }
             } catch (e: IOException) { /* it has gone */ }
             Log.i("TiddlyDesktop", "Node has ended")

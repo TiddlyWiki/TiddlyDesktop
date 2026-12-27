@@ -9,8 +9,8 @@ const core = {title: "$:/core", type: "application/json", version: "5.4.0", text
 const textsIn = file => Object.fromEntries([...read(fs.readFileSync(file, "utf8")).tiddlers.values()].filter(t => t.title !== "$:/core").map(t => [t.title, t.text]));
 const kept = async(d, file) => (await ask("list", {folder: historyOf(d.data, file)})).length;
 
-// One program with its own data. Its wiki list does what the backstage wiki does.
-function program(root, name) {
+// One program with its own data. Its wiki list does what the backstage wiki does. at: where the others find it.
+function program(root, name, at = [host]) {
 	const data = path.join(root, name), docs = path.join(data, "docs"), list = new Map(), told = [], arrived = [];
 	fs.mkdirSync(docs, {recursive: true});
 	const d = {name, data, docs, list, told, arrived, state: null};
@@ -22,7 +22,7 @@ function program(root, name) {
 	};
 	d.keeper = createKeeper({data, tell, settings: () => ({noBackups: [], backupPath: "", quicksilver: {}}), saved: p => d.devices.saved(p), arrived: p => arrived.push(p)});
 	d.open = () => {
-		d.devices = createDevices({data, keeper: d.keeper, tell, name: () => name, folder: () => path.join(docs, "Synced"), platform: "test", hosts: () => [host], times: {look: 200, again: [30, 60, 100], refused: 100, connect: 1000}});
+		d.devices = createDevices({data, keeper: d.keeper, tell, name: () => name, folder: () => path.join(docs, "Synced"), platform: "test", hosts: () => at, times: {look: 200, again: [30, 60, 100], refused: 100, connect: 1000}});
 		d.ask = (what, ...args) => d.devices.answers["sync-" + what](...args);
 		d.devices.wikis([...list].map(([url, title]) => ({url, title})));
 		d.devices.start();
@@ -119,6 +119,13 @@ module.exports = async() => {
 		// Something else has written to the file
 		fs.writeFileSync(notes, wikiWith([core, {title: "A", text: "from elsewhere"}, {title: "C", text: "from the phone"}]));
 		await same([notes, notesThere], {A: "from elsewhere", C: "from the phone"});
+		// Also right after both have been compared, on either side, before anybody has looked at the files again
+		for(const [i, file] of [notesThere, notes, notesThere, notes].entries()) {
+			fs.writeFileSync(file, wikiWith([core, {title: "A", text: "from elsewhere " + i}, {title: "C", text: "from the phone"}]));
+			await same([notes, notesThere], {A: "from elsewhere " + i, C: "from the phone"});
+		}
+		fs.writeFileSync(notes, wikiWith([core, {title: "A", text: "from elsewhere"}, {title: "C", text: "from the phone"}]));
+		await same([notes, notesThere], {A: "from elsewhere", C: "from the phone"});
 
 		// ---- Changed on both sides while there was no connection ----
 		await until(() => !pc.links()[0].working, "quiet");
@@ -198,6 +205,18 @@ module.exports = async() => {
 		pc.open();
 		await same([notes, notesThere, own], Object.assign(everything, {F: "while the computer was off"}));
 
+		// Nobody looks at the phone, and it sleeps
+		phone.devices.pause();
+		const isHere = () => pc.devices.now().devices.find(d => d.id === phoneId).here;
+		await until(() => !isHere(), "the phone has gone");
+		phone.save(notesThere, {G: "just before it was put away"});
+		pc.save(notes, {H: "while it was away"});
+		await sleep(400);
+		assert(!isHere());
+		assert.equal(textsIn(notes).G, undefined);
+		phone.devices.start();
+		await same([notes, notesThere, own], Object.assign(everything, {G: "just before it was put away", H: "while it was away"}));
+
 		// A device may only ask for what is meant for it, and only what there is to ask
 		{
 			const store = tablet.devices.store.hub, theirs = pc.links().find(l => l.device === phoneId).n;
@@ -253,7 +272,7 @@ module.exports.storm = async(ms, seed = 1) => {
 				d.save(files.get(d), {[title]: text});
 				if(text === null) { delete wanted[title]; } else { wanted[title] = text; }
 				count.saves++;
-			} else if(what < 11) { const far = others[random(2)]; far.devices.pause(); far.ask("now"); count.broken++; } else if(d !== pc || !random(3)) { await d.devices.close(); d.open(); count.restarts++; }
+			} else if(what < 11) { const far = others[random(2)]; far.devices.pause(); far.devices.start(); count.broken++; } else if(d !== pc || !random(3)) { await d.devices.close(); d.open(); count.restarts++; }
 			await sleep(random(40));
 		}
 		await until(() => all.every(d => { try { assert.deepEqual(textsIn(files.get(d)), Object.assign({start: "x"}, wanted)); return true; } catch(e) { return false; } }), "all have everything", 20000).catch(e => { for(const d of all) { console.error(d.name, JSON.stringify(textsIn(files.get(d))), JSON.stringify(d.links())); } console.error("wanted", JSON.stringify(wanted)); throw e; });

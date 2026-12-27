@@ -93,6 +93,9 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
     /** Whether there is something to see and to work with. */
     @Volatile var live = false
     @Volatile var saves = 0
+    /** Where the page was before a sync had it loaded again, until it is there again. */
+    @Volatile var back: JSONObject? = null
+    var refreshing = false
     /** The user has just chosen between two versions, so the page is loaded again without another question. */
     @Volatile var decided = false
     /** The user has already said that what is in this page may go. */
@@ -215,7 +218,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
                 }
             }
             "desktop-ask" -> if (own) Shell.ask(this, args.getInt(0), args.getString(1), JSONArray((2 until args.length()).map { args.get(it) }))
-            "wiki-live" -> if (role == "wiki" && !leaving) { live = true; Shell.main { (place as? WikiActivity)?.live() } }
+            "wiki-live" -> if (role == "wiki" && !leaving) { live = true; back?.let { Shell.returned(this, it) } ?: Shell.main { (place as? WikiActivity)?.live() } }
             // What is not saved, or nothing. The page does not wait for it to be written.
             "wiki-draft" -> if (atFile && !lost) { val draft = text(0); Shell.draft(this, draft) }
             "wiki-watched" -> if (atFile) Shell.offer(this)

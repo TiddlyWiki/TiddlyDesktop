@@ -36,7 +36,7 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 	looks like when it starts. How it looks when it is closed is something else, as TiddlyWiki starts with its default tiddlers.
 	Never of an encrypted wiki. Its picture would show what the password protects.
 	*/
-	const secret = async record => (record.guard && record.guard.encrypted) || askPage(record.win.webContents, "!!(window.$tw && $tw.crypto && $tw.crypto.hasPassword && $tw.crypto.hasPassword())");
+	const secret = async record => (record.guard && record.guard.encrypted) || inPage(record, "secret");
 	async function takePicture(record) {
 		const file = pictureOf(record);
 		try {
@@ -118,7 +118,6 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 	the middle of something. If it has unsaved changes, both are brought together when it is saved, and it is loaded after that.
 	*/
 	const behind = new Set();
-	const BUSY = "(a => !!document.querySelector('.tc-tiddler-edit-frame, .editor') || !!document.fullscreenElement || (!!a && (/^(?:INPUT|TEXTAREA|SELECT|IFRAME)$/.test(a.tagName) || a.isContentEditable) && (document.hasFocus() || !!a.value)))(document.activeElement)";
 	function arrived(record) {
 		behind.add(record);
 		refresh(record).catch(() => { /* the window has been closed meanwhile */ });
@@ -130,7 +129,7 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 		if(record.refreshing || !calm()) { return; }
 		record.refreshing = true;
 		try {
-			if(await inPage(record, "dirty") || await askPage(contents, BUSY)) { return; }
+			if(await inPage(record, "dirty") || await inPage(record, "busy")) { return; }
 			// It would ask for its password again, so it is for the user to say when. See `look`.
 			if(await secret(record)) { return behind.delete(record); }
 			const place = await inPage(record, "place"), image = ImageView && win.isVisible() && !win.isMinimized() ? await contents.capturePage().catch(() => null) : null;

@@ -39,11 +39,14 @@ tags: $:/TiddlyDesktop/Settings
 <$list filter="[{$:/temp/Quicksilver/platform}match[computer]]" variable="ignore">
 <div class="td-sync-choice"><<add-button>><span class="tc-muted"><<say AddHint>></span></div>
 </$list>
-<div class="td-sync-choice"><$button class="td-button"><$action-setfield $tiddler="$:/temp/Quicksilver/sync-joining" text="yes"/><<say Join>></$button><span class="tc-muted"><<say JoinHint>></span></div>
+<div class="td-sync-choice"><$button message="quicksilver-sync-joining" class="td-button"><<say Join>></$button><span class="tc-muted"><<say JoinHint>></span></div>
 </div>
 <$list filter="[{$:/temp/Quicksilver/sync-joining}match[yes]]" variable="ignore">
 <div class="td-sync-join">
-<$keyboard key="enter" actions=<<join-actions>>><$edit-text tiddler="$:/temp/Quicksilver/sync-code" tag="input" type="text" default="" focus="yes" class="td-sync-paste" placeholder={{$:/language/TiddlyDesktop/Settings/Devices/Paste}}/></$keyboard>
+<$list filter="[{$:/temp/Quicksilver/platform}match[phone]]" variable="ignore" emptyMessage="""<$keyboard key="enter" actions=<<join-actions>>><$edit-text tiddler="$:/temp/Quicksilver/sync-code" tag="input" type="text" default="" focus="yes" class="td-sync-paste" placeholder={{$:/language/TiddlyDesktop/Settings/Devices/Paste}}/></$keyboard>""">
+<p><$button message="quicksilver-sync-scan" class="td-button td-primary"><<say ScanCode>></$button></p>
+<$edit-text tiddler="$:/temp/Quicksilver/sync-code" tag="input" type="text" default="" class="td-sync-paste" placeholder={{$:/language/TiddlyDesktop/Settings/Devices/PasteInstead}}/>
+</$list>
 <$button class="td-button td-primary" actions=<<join-actions>>><<say Connect>></$button>
 <<address>>
 </div>

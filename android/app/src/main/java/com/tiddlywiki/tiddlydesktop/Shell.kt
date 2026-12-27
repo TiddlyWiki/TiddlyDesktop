@@ -57,9 +57,12 @@ object Shell {
         Speech.prepare(app)
         Brain.prepare(app)
         Brain.onEvent = { event, value ->
-            if (event == "network-problem") main { (value as JSONObject).let { tellUser(say("Phone/NotReachable", it.getString("title")), it.getString("message")) } }
+            if (event == "arrived") main { windows[value as String]?.let { arrived(it) } }
+            else if (event == "network-problem") main { (value as JSONObject).let { tellUser(say("Phone/NotReachable", it.getString("title")), it.getString("message")) } }
             else tell(event, value)
         }
+        // One that Android has ended meanwhile, and that is there again, knows nothing of this any more
+        Brain.onReady = { inLine { wikis?.let { Brain.call("wikis", mapOf("list" to it)) }; Brain.call("seen", mapOf("yes" to seen)) } }
         // The wiki list needs both sooner or later, so start with it before anybody asks
         later { try { backstageSocket() } catch (e: Exception) { android.util.Log.e("TiddlyDesktop", "Node", e) } }
     }
@@ -76,6 +79,8 @@ object Shell {
         else inLine { Brain.call("closed", mapOf("window" to wiki.window, "id" to wiki.id, "lost" to lost)) }
     /** The page of a file wiki is being loaded: from now on, the save guard looks after the file. */
     fun loaded(page: Page, wiki: Wiki) {
+        // Whatever a sync has brought, this page will have it
+        behind.remove(page)
         val lost = page.lost || page.discard
         page.lost = false
         page.brought = false
@@ -178,11 +183,100 @@ object Shell {
         screens.remove(screen)
         screens.add(screen)
         shelter()
+        seen(true)
     }
     fun stopped(screen: Screen) {
         screens.remove(screen)
         if (front === screen) front = null
         shelter()
+        // What has just been saved shall still get to the computer, and many are back in a moment
+        if (screens.isEmpty()) handler.postDelayed({ if (screens.isEmpty()) seen(false) }, 20000)
+    }
+
+    // ---- Sync with a computer, see devices.js ----
+
+    /** The wikis in the list, as the backstage wiki has said it the last time. */
+    @Volatile private var wikis: JSONArray? = null
+    @Volatile private var seen = true
+    /** Can the app be seen? Only then does it keep a connection. */
+    private fun seen(yes: Boolean) {
+        if (seen == yes) return
+        seen = yes
+        inLine { if (yes || Brain.awake) Brain.call("seen", mapOf("yes" to yes)) }
+    }
+
+    /**
+     * Pages whose file a sync has written to. They are loaded again at the same place as soon as nobody is in the middle of something. If there
+     * is something unsaved, both are brought together when it is saved, and the page is loaded after that. As on the desktop, see care.js.
+     */
+    private val behind = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<Page, Boolean>())
+    private var watching = false
+    private fun arrived(page: Page) {
+        behind.add(page)
+        refresh(page)
+        if (!watching) { watching = true; handler.postDelayed(::again, 2000) }
+    }
+    private fun again() {
+        behind.toList().forEach { if (windows[it.wiki!!.path] === it) refresh(it) else behind.remove(it) }
+        watching = behind.isNotEmpty()
+        if (watching) handler.postDelayed(::again, 2000)
+    }
+    private fun calm(page: Page): Boolean {
+        val screen = page.place as? WikiActivity ?: return false
+        return page.live && !page.leaving && page.back == null && page.printed == null && !screen.wide && screen.panel?.shown != true && (screen !== front || android.os.SystemClock.uptimeMillis() - screen.used > 2500) && family.values.none { it.opener === page }
+    }
+    private fun refresh(page: Page) {
+        if (page.refreshing || !calm(page)) return
+        page.refreshing = true
+        later {
+            var goes = false
+            try {
+                val sound = (app.getSystemService(android.content.Context.AUDIO_SERVICE) as android.media.AudioManager).isMusicActive
+                if (page.task("dirty") != false || page.task("busy", sound, true) != false) return@later
+                // It would ask for its password again, so it is for the user to say when. See `look`.
+                if (page.task("secret") != false) { behind.remove(page); return@later }
+                val place = page.task("place") as? JSONObject ?: return@later
+                val done = CountDownLatch(1)
+                main { (page.place as? WikiActivity)?.let { if (it === front) it.cover(page) { done.countDown() } else done.countDown() } ?: done.countDown() }
+                done.await(2, java.util.concurrent.TimeUnit.SECONDS)
+                goes = page.task("dirty") == false
+                main {
+                    page.refreshing = false
+                    if (!goes || !calm(page)) return@main (page.place as? WikiActivity)?.uncover() ?: Unit
+                    page.back = place
+                    // With only another part after the # the page would not be loaded again
+                    val story = if (place.has("story")) "#:" + Uri.encode(place.getString("story"), "!'()*~") else "#"
+                    page.run("try{history.replaceState(null,''," + JSONObject.quote(story) + ")}catch(e){}") { page.reload() }
+                }
+            } finally { if (!goes) main { page.refreshing = false } }
+        }
+    }
+    /** The page is there again. Back to the place where it was, and then the picture in front of it can go. */
+    fun returned(page: Page, place: JSONObject) = later {
+        page.task("back", place)
+        for (i in 0 until 20) { if ((page.task("place") as? JSONObject)?.optDouble("y").let { it == null || Math.abs(it - place.optDouble("y")) < 2 }) break; Thread.sleep(50) }
+        main { page.back = null; (page.place as? WikiActivity)?.uncover() }
+    }
+
+    /** The code that a computer shows, or null. Not for the main thread. */
+    private fun scan(from: Page): String? {
+        val done = CountDownLatch(1)
+        var code: String? = null
+        main {
+            val screen = from.screen ?: return@main done.countDown()
+            screen.ask(Intent(screen, ScanActivity::class.java)) { _, data -> code = data?.getStringExtra("code"); done.countDown() }
+        }
+        done.await()
+        return code
+    }
+    /** Without access to files there is nothing to sync. Asks for it if need be. Not for the main thread. */
+    private fun reachable(from: Page) {
+        val done = CountDownLatch(1)
+        var yes = Paths.allowed(app)
+        if (yes) return
+        main { from.screen?.let { Paths.whenAllowed(it, denied = { done.countDown() }) { yes = true; done.countDown() } } ?: done.countDown() }
+        done.await()
+        if (!yes) throw Brain.Problem(say("Phone/NoAccess"))
     }
     /** Keeps the backstage behind a screen that can be seen, unless it is being shown itself. */
     private fun shelter() {
@@ -250,6 +344,7 @@ object Shell {
             "open-item" -> reveal(from, Brain.data)
             "external" -> if (Page.elsewhere(first!!)) external(from, first)
             "internal-page" -> tellUser(null, say("NoPage", first ?: ""))
+            "wikis" -> { wikis = args.getJSONArray(1); inLine { Brain.call("wikis", mapOf("list" to wikis)) } }
             // A link to a wiki that is not in the list
             "no-wiki" -> tellUser(say("Wiki/NotInList", args.getJSONObject(1).getString("name")), say("Phone/NotInListHint"))
             "link-found" -> args.getJSONObject(1).let { looking.remove(it.getInt("n"))?.invoke(it.getJSONArray("hits")) }
@@ -323,6 +418,8 @@ object Shell {
                 return target
             }
             "notes-taken" -> Notes.taken(args.getJSONArray(0))
+            "scan-code" -> return scan(from)
+            "sync-join", "sync-link" -> { reachable(from); return Brain.call("answer", mapOf("name" to name, "args" to args)) }
             else -> return Brain.call("answer", mapOf("name" to name, "args" to args))
         }
         return null
@@ -432,6 +529,8 @@ object Shell {
 
     /** Both sides are in the file now, but the page shows only its own. */
     fun bringIn(page: Page, titles: JSONArray) = main {
+        // After a sync that is nothing to ask about
+        if (!page.decided && page in behind) return@main arrived(page)
         if (page.decided) { page.decided = false; again(page); return@main }
         val names = (0 until minOf(8, titles.length())).joinToString("\n") { titles.getString(it) } + if (titles.length() > 8) "\n…" else ""
         page.screen?.dialog(say("Changed/Outside", page.wiki!!.title), say("Changed/BroughtIn") + "\n\n" + names + "\n\n" + say("Changed/WhenLoaded"), "Changed/LoadAgain", "Later") { if (it) page.reload() }
@@ -440,7 +539,7 @@ object Shell {
     /** The user comes back to a wiki: has something else changed its file meanwhile? */
     fun look(page: Page) {
         val wiki = page.wiki ?: return
-        if (wiki.kind == "folder" || !page.live) return
+        if (wiki.kind == "folder" || !page.live || page in behind) return
         later {
             quietly {
                 // With unsaved changes, both sides are brought together when the wiki is saved. Ask for these first: a save

@@ -49,23 +49,29 @@ object Pictures {
         return BitmapFactory.decodeFile(picture.path)
     }
 
+    /** What can be seen of the page at this moment, or null. */
+    fun now(screen: WikiActivity, page: Page, then: (Bitmap?) -> Unit) {
+        if (Build.VERSION.SDK_INT < 26 || page.view.width == 0) return then(null)
+        val at = IntArray(2).also { page.view.getLocationInWindow(it) }
+        val bitmap = Bitmap.createBitmap(page.view.width, page.view.height, Bitmap.Config.ARGB_8888)
+        try {
+            PixelCopy.request(screen.window, Rect(at[0], at[1], at[0] + bitmap.width, at[1] + bitmap.height), bitmap, { result -> then(bitmap.takeIf { result == PixelCopy.SUCCESS }) }, Handler(Looper.getMainLooper()))
+        } catch (e: IllegalArgumentException) { then(null) /* the window has just gone */ }
+    }
+
     fun take(screen: WikiActivity, page: Page) {
         val wiki = page.wiki ?: return
         if (Build.VERSION.SDK_INT < 26 || !Options.pictures || page.view.width == 0) return
         page.run("!!(document.querySelector('.tc-password-wrapper form')||(window.\$tw&&\$tw.crypto&&\$tw.crypto.hasPassword&&\$tw.crypto.hasPassword()))") { secret ->
             if (secret != "false") return@run forget(wiki)
-            val at = IntArray(2).also { page.view.getLocationInWindow(it) }
-            val bitmap = Bitmap.createBitmap(page.view.width, page.view.height, Bitmap.Config.ARGB_8888)
-            try {
-                PixelCopy.request(screen.window, Rect(at[0], at[1], at[0] + bitmap.width, at[1] + bitmap.height), bitmap, { result ->
-                    if (result == PixelCopy.SUCCESS) Shell.later {
-                        folder.mkdirs()
-                        val fresh = File(folder, wiki.id + ".new")
-                        fresh.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 85, it) }
-                        fresh.renameTo(file(wiki.path))
-                    }
-                }, Handler(Looper.getMainLooper()))
-            } catch (e: IllegalArgumentException) { /* the window has just gone */ }
+            now(screen, page) { bitmap ->
+                if (bitmap != null) Shell.later {
+                    folder.mkdirs()
+                    val fresh = File(folder, wiki.id + ".new")
+                    fresh.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 85, it) }
+                    fresh.renameTo(file(wiki.path))
+                }
+            }
         }
     }
 

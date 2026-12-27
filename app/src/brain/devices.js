@@ -213,6 +213,8 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 	One meeting after the other for each wiki, as one may change what the next is about. Several wishes for the same are one.
 	*/
 	const lines = new Map(), wished = new Set(), working = new Set(), stamps = new Map();
+	// How the file is right before it is read. Whatever something else writes from then on is noticed the next time that somebody looks.
+	const mark = link => { try { stamps.set(link.n, stampOf(link.path)); } catch(e) { /* it is missing, and whoever reads it says so */ } };
 	function inTurn(target, action) {
 		const next = (lines.get(target) || Promise.resolve()).then(action);
 		const quiet = next.catch(() => {}).then(() => { if(lines.get(target) === quiet) { lines.delete(target); } });
@@ -247,6 +249,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		};
 		working.add(link.n);
 		changed();
+		mark(link);
 		let result = null;
 		try {
 			result = await meet({here: keeper.copyOf(link), there, memory, decided, save: () => { still(); write(memoryOf(link.n), memory); }});
@@ -295,12 +298,14 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 
 	// ---- Another device ----
 
-	let hub = null, reaching = null, timer = null, tries = 0, refused = false;
+	let hub = null, reaching = null, timer = null, tries = 0, refused = false, paused = false;
 	const mine = n => { const link = store.links.find(l => l.n === n); if(!link) { throw told(say("Sync/NoLink")); } return link; };
 	const forHub = {
 		links: list => take(list).then(() => null),
 		async list(n, known) {
-			const link = mine(n), found = await keeper.copyOf(link).list();
+			const link = mine(n);
+			mark(link);
+			const found = await keeper.copyOf(link).list();
 			// The program was ended right after a change has been written, and has not said so any more
 			if(link.noted) { if(link.noted.sum === found.sum) { link.seen = link.noted.n; } delete link.noted; save(); }
 			return known === found.sum ? {same: true, seen: link.seen || 0} : Object.assign({}, found, {seen: link.seen || 0});
@@ -322,7 +327,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 
 	function connectSoon(at = T.again[Math.min(tries, T.again.length - 1)]) {
 		clearTimeout(timer);
-		if(!store.hub || ended) { return; }
+		if(!store.hub || ended || paused) { return; }
 		timer = setTimeout(connect, at);
 		timer.unref();
 	}
@@ -337,7 +342,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		throw last || new Error(say("Sync/NotReached"));
 	}
 	function connect() {
-		if(reaching || hub || !store.hub || ended) { return reaching; }
+		if(reaching || hub || !store.hub || ended || paused) { return reaching; }
 		clearTimeout(timer);
 		return reaching = (async() => {
 			const to = store.hub, key = Buffer.from(to.key, "base64");
@@ -347,7 +352,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 					const host = await wire.call({port: to.port, key});
 					found = await reach([host], to.port, to.id, key);
 				}
-				if(store.hub !== to || ended) { return found.socket.destroy(); }
+				if(store.hub !== to || ended || paused) { return found.socket.destroy(); }
 				const far = new Line(found.socket, {limit: L.large, limits: L, answers: forHub, onClose: () => { if(hub === far) { hub = null; if(store.hub) { store.hub.time = Date.now(); if(!ended) { save(); } } } changed(); connectSoon(); }});
 				const {name: called, hosts: others, links} = await far.ask("hello", {protocol: PROTOCOL, name: name(), platform, links: store.links.map(l => l.n), wikis: free().map(about)});
 				Object.assign(to, {good: found.at, name: line(called) || to.name, hosts: Array.isArray(others) ? others.map(h => line(h)).slice(0, 5) : to.hosts, time: Date.now(), why: ""});
@@ -540,6 +545,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 	}
 	// Something else may write to the files, too: another program, or another sync
 	const looking = setInterval(() => {
+		if(paused) { return; }
 		for(const link of store.links) {
 			let stamp = "";
 			try { stamp = stampOf(link.path); } catch(e) { continue; }
@@ -562,9 +568,9 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 			changed();
 		},
 		saved(target) { for(const link of linksAt(target)) { trigger(link); } },
-		start() { if(store.devices.length) { listen(); } if(store.hub) { connect(); } changed(); },
-		// The program may be going to sleep, as on a phone, or ends
-		pause() { clearTimeout(timer); if(hub) { hub.close(); } clearTimeout(timer); },
+		start() { paused = false; tries = 0; if(store.devices.length) { listen(); } if(store.hub) { connect(); } changed(); },
+		// Nobody looks at the app any more, and a phone wants to sleep. Until the next start() nothing connects.
+		pause() { paused = true; clearTimeout(timer); if(hub) { hub.close(); } },
 		async close() {
 			ended = true;
 			clearInterval(looking);

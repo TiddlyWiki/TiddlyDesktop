@@ -213,7 +213,9 @@ Settings/Devices/Scan: Scan the code with TiddlyDesktop on your phone: “Settin
 Settings/Devices/OneTime: The code is good for one device and five minutes.
 Settings/Devices/CopyCode: Copy the code
 Settings/Devices/Copied: Copied
+Settings/Devices/ScanCode: Scan the code…
 Settings/Devices/Paste: Paste the code here
+Settings/Devices/PasteInstead: Or paste the code here
 Settings/Devices/Connect: Connect
 Settings/Devices/Connecting: Connecting …
 Settings/Devices/Compare: “$1” wants to sync with this computer. Does it show this number, too?
@@ -545,3 +547,5 @@ App/Sync/Broken: The connection has been lost. Try it again with a new code.
 App/Sync/Refused: The computer has not allowed it.
 App/Sync/NoCode: This is not a code from TiddlyDesktop.
 App/Sync/CodeUsed: This code has been used already or is too old. Make a new one.
+App/Sync/ScanHint: On the computer, choose “Settings”, “Devices”, “Add a device”, and hold the camera over the code.
+App/Sync/NoCamera: TiddlyDesktop cannot use the camera. On the computer, copy the code instead, send it to this device, and paste it.

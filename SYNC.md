@@ -1,6 +1,6 @@
 # Sync between computer and phone
 
-The design, and how far it has been built. Between computers it works, for wikis in one file. The phone, wiki folders and attachments are
+The design, and how far it has been built. Between computers and with a phone it works, for wikis in one file. Wiki folders and attachments are
 still missing, see "Order of work".
 
 | | |
@@ -8,7 +8,8 @@ still missing, see "Order of work".
 | `app/src/brain/sync.js` | the engine: compares, merges, remembers. Knows nothing of networks |
 | `app/src/brain/wire.js` | the encrypted connection, the code, the four digits, finding a computer again |
 | `app/src/brain/devices.js` | who syncs what with whom, and when |
-| `app/src/care.js` | an open wiki shows what a sync has brought |
+| `app/src/care.js`, and `Shell.kt` on the phone | an open wiki shows what a sync has brought |
+| `Scan.kt`, `page/scan.html` on the phone | the camera reads the code. What decodes it is part of TiddlyWiki's QR code plugin |
 | `plugins/quicksilver` | *Devices* in the settings, *sync* in the wiki list, the window to decide in |
 
 ## What it is like
@@ -132,8 +133,9 @@ can also be typed, for example that of a VPN: that is how it works from elsewher
   118,000 needless questions in 30,000 runs. When the model was made to break a rule on purpose, it noticed.
 - **The connection:** between Electron 45 and 32 (older Macs) in both directions, and from the app's own Node on Android 16 and Android 10 to the computer.
   The wrong key was refused everywhere, an unknown name as well. 20 MB there and back took the two emulated phones about 3 s.
-- **QR codes:** TiddlyWiki has a plugin that makes and reads them. It comes with the program already. Whether it reads them in the browser engine of an old
-  Android has to be seen. The code to copy is the way out.
+- **QR codes:** TiddlyWiki has a plugin that makes and reads them. It comes with the program already, and works in the browser engine of an old Android, too. By
+  itself it missed about every tenth code in a picture that stands still. Shown each picture in another size and at another angle, it read 300 of 300 random
+  codes, small, turned and blurred ones among them, with the fourth picture at the latest. Without a camera, the code can be copied.
 
 Not tried: a real network with a real phone, and what the firewalls of Windows and the Mac say.
 
@@ -142,7 +144,7 @@ Not tried: a real network with a real phone, and what the firewalls of Windows a
 1. *Done:* the engine without a network: merging in parts, the base, the numbers. The model above has become a test with the real code.
 2. *Done:* the connection: pairing, the list of requests, limits, and tests with somebody who does not keep to the rules.
 3. *Done:* computer to computer, with *Devices* in the settings and *sync* in the wiki list.
-4. The phone.
+4. *Done:* the phone.
 5. Wiki folders and attachments.
 6. All languages, and a review of the security by itself, before it goes into a test build.
 

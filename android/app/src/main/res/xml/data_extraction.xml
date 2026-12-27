@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From Android 12 on. The keys of the sync belong to this device, and another one gets its own. -->
+<data-extraction-rules>
+    <cloud-backup><exclude domain="file" path="sync" /></cloud-backup>
+    <device-transfer><exclude domain="file" path="sync" /></device-transfer>
+</data-extraction-rules>

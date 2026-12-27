@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Up to Android 11. The keys of the sync belong to this device, and another one gets its own. -->
+<full-backup-content>
+    <exclude domain="file" path="sync" />
+</full-backup-content>

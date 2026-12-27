@@ -4,7 +4,7 @@ Gradle runs this before every build. Puts together what the app carries besides 
   jniLibs/<abi>/   Node, see node-runtime.js
   assets/node.zip  TiddlyWiki, the TiddlyDesktop plugin, the brain shared with the desktop version, node/main.js
   assets/page.js   what runs first in every page: page/host.js around the desktop version's own page scripts
-  assets/*.html    the page of the wiki list, and its pictures for the very first start
+  assets/*.html    the page of the wiki list, and its pictures for the very first start, and the one that reads the code of a computer
   assets/texts/    what the app itself says, in each language
   res/values-…     the few things that Android has to know beforehand, such as the name of a button on the home screen
 
@@ -67,6 +67,10 @@ fs.writeFileSync(path.join(assets, "page.js"), page.replace(/<\/script/gi, "<\\/
 const list = read(src, "backstage", "wiki-list.html"), WIDTH = "<meta charset=\"utf-8\">";
 assert(list.includes(WIDTH) && list.includes("<script src=\"wiki-list.js\"></script>"));
 fs.writeFileSync(path.join(assets, "wiki-list.html"), list.replace("<script src=\"wiki-list.js\"></script>\n", "").replace(WIDTH, WIDTH + "\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"));
+const reader = path.join(tw, "plugins", "tiddlywiki", "qrcode", "files", "html5-qrcode");
+fs.copyFileSync(path.join(here, "page", "scan.html"), path.join(assets, "scan.html"));
+fs.copyFileSync(path.join(reader, "html5-qrcode.min.js"), path.join(assets, "html5-qrcode.min.js"));
+fs.copyFileSync(path.join(reader, "LICENSE"), path.join(assets, "html5-qrcode.LICENSE.txt"));
 for(const name of fs.readdirSync(resources).filter(f => f.startsWith("first-start"))) { fs.copyFileSync(path.join(resources, name), path.join(assets, name)); }
 
 /*

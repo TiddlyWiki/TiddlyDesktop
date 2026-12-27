@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan</title>
+<style>
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+video { position: absolute; width: 100%; height: 100%; object-fit: cover; visibility: hidden; /* Android would show a large sign for "play" */ }
+#frame { position: absolute; inset: 0; margin: auto; width: min(76vw, 60vh); height: min(76vw, 60vh); border: 3px solid #ffe91d; border-radius: 24px; box-sizing: border-box; box-shadow: 0 0 0 200vmax rgba(0, 0, 0, .45); }
+#view { display: none; }
+</style>
+</head>
+<body>
+<video muted playsinline></video>
+<div id="frame"></div>
+<div id="view"></div>
+<script src="html5-qrcode.min.js"></script>
+<script>
+/*
+See Scan.kt. What reads the code is what TiddlyWiki has in its QR code plugin. That alone misses about every tenth code as long as the
+picture stands still, and it only gets the picture as large as it is on the screen. So here each picture of the camera is shown to it a bit
+differently: [part of the picture, turned by, size].
+*/
+/* global Html5Qrcode, Html5QrcodeSupportedFormats, Found */
+"use strict";
+const VIEWS = [[1, 0, 640], [1, 5, 560], [.7, -4, 600], [1, -7, 720], [.5, 3, 480], [.85, 9, 500], [1, 2, 420], [.7, -10, 520]];
+const {qrcode: reader} = new Html5Qrcode("view", {formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE], verbose: false}), video = document.querySelector("video"), sheet = document.createElement("canvas"), pen = sheet.getContext("2d", {willReadFrequently: true});
+let round = 0;
+
+async function look() {
+	const [part, turn, size] = VIEWS[round++ % VIEWS.length], {videoWidth: w, videoHeight: h} = video, side = Math.min(w, h) * part;
+	if(!side) { return; }
+	sheet.width = sheet.height = size;
+	pen.fillStyle = "#fff";
+	pen.translate(size / 2, size / 2);
+	pen.rotate(turn * Math.PI / 180);
+	pen.drawImage(video, (w - side) / 2, (h - side) / 2, side, side, -size / 2, -size / 2, size, size);
+	try { Found.code((await reader.decodeAsync(sheet)).text); } catch(e) { /* nothing to be read in this one */ }
+}
+async function begin() {
+	try {
+		video.srcObject = await navigator.mediaDevices.getUserMedia({audio: false, video: {facingMode: "environment", width: {ideal: 1280}, height: {ideal: 720}}});
+		await video.play();
+		video.style.visibility = "visible";
+	} catch(e) {
+		console.error(String(e));
+		return Found.failed();
+	}
+	for(;;) { await look(); await new Promise(done => setTimeout(done, 60)); }
+}
+begin();
+</script>
+</body>
+</html>

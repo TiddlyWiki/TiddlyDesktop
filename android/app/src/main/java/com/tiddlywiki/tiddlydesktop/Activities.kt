@@ -127,7 +127,23 @@ class WikiActivity : Screen() {
     }
     private fun reopen() { again = false; Shell.open(null, path, intent.getStringExtra("listed")) }
 
-    private fun uncover() { picture?.let { root.removeView(it) }; picture = null }
+    /** When somebody has touched it the last time, or has pressed a key. */
+    var used = 0L
+        private set
+    override fun onUserInteraction() { super.onUserInteraction(); used = android.os.SystemClock.uptimeMillis() }
+
+    /** A picture of the page in front of it, while it is loaded again. */
+    fun cover(page: Page, then: () -> Unit) = Pictures.now(this, page) { bitmap ->
+        if (bitmap != null && !isFinishing) {
+            uncover()
+            picture = android.widget.ImageView(this).also { it.setImageBitmap(bitmap); root.addView(it, android.widget.FrameLayout.LayoutParams(-1, -1)) }
+            // Should the page never come back, it is better to see that
+            picture.let { mine -> root.postDelayed({ if (picture === mine) uncover() }, 15000) }
+        }
+        then()
+    }
+
+    fun uncover() { picture?.let { root.removeView(it) }; picture = null }
     /** The wiki is there. A moment later is the time for the picture that the next start shows. */
     fun live() {
         Trace.mark("wiki live")
