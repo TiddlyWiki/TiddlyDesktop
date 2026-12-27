@@ -7,8 +7,8 @@ are three versions to compare. The copy is always what the page has last known, 
 that has not been loaded again still does not have the other side's changes, so its next save is merged again.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), crypto = require("crypto"), {save, backup, resolveTarget, writeWiki} = require("./save"), {merge} = require("./merge"), {isEncrypted} = require("./tiddlers"), {tidy} = require("./files");
-const sumOf = data => crypto.createHash("sha1").update(data).digest("hex"), stampOf = file => { const s = fs.statSync(file); return s.mtimeMs + " " + s.size + " " + s.ino; };
+const fs = require("fs"), path = require("path"), crypto = require("crypto"), {save, backup, resolveTarget, writeWiki} = require("./save"), {merge} = require("./merge"), {isEncrypted} = require("./tiddlers"), {tidy, stampOf} = require("./files");
+const sumOf = data => crypto.createHash("sha1").update(data).digest("hex");
 
 class Guard {
 	// copy: where to keep what the page has started from

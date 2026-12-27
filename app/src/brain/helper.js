@@ -12,10 +12,10 @@ const historyOf = (data, target) => path.join(data, "history", crypto.createHash
 if(isMainThread) {
 	let worker = null, counter = 0, timer = null;
 	const waiting = new Map();
-	const finish = (id, error, result) => {
+	const finish = (id, error, result, changed) => {
 		const w = waiting.get(id);
 		waiting.delete(id);
-		if(w) { if(error) { w.reject(new Error(error)); } else { w.resolve(result); } }
+		if(w) { if(error) { w.reject(Object.assign(new Error(error), changed ? {changed} : {})); } else { w.resolve(result); } }
 		clearTimeout(timer);
 		if(!waiting.size) {
 			// Only pending work keeps the program from ending
@@ -32,7 +32,7 @@ if(isMainThread) {
 				worker = null;
 				for(const id of [...waiting.keys()]) { finish(id, "The helper has stopped: " + (e.message || e)); }
 			};
-			w.on("message", ({id, error, result}) => finish(id, error, result));
+			w.on("message", ({id, error, result, changed}) => finish(id, error, result, changed));
 			w.on("error", gone);
 			w.on("exit", gone);
 		}
@@ -53,7 +53,26 @@ if(isMainThread) {
 		if(!open || open.folder !== folder || open.stamp !== stamp) { open = Object.assign(new History(folder), {stamp}); }
 		return open;
 	};
+	// The file that was read last for a sync, as one meeting asks several times about the same
+	let reading = null;
+	const current = (file, sum) => {
+		const {survey, Changed} = require("./sync"), {stampOf} = require("./files"), stamp = stampOf(file);
+		if(!reading || reading.file !== file || reading.stamp !== stamp) {
+			const bytes = fs.readFileSync(file), text = bytes.toString("utf8");
+			// Very old wikis may be written in another way. What we would write is not what was in there.
+			if(!Buffer.from(text).equals(bytes)) { throw new Error(texts.say("Sync/NotUnicode")); }
+			if(stampOf(file) !== stamp) { throw new Changed(); }
+			reading = {file, stamp, text, survey: survey(text)};
+		}
+		if(sum && reading.survey.sum !== sum) { throw new Changed(); }
+		return reading;
+	};
 	const tasks = {
+		// See sync.js for these four
+		"sync-list": ({file}) => current(file).survey,
+		"sync-get": ({file, sum, titles}) => require("./sync").pick(current(file, sum).text, titles),
+		"sync-whole": ({file, sum}) => current(file, sum).text,
+		"sync-make": ({file, sum, change}) => { const {text, stamp} = current(file, sum), {make, sumOf} = require("./sync"), made = make(text, change); return {text: made, stamp, sum: sumOf(made)}; },
 		search: ({query, wikis, limit}) => search(query, wikis, limit),
 		links: ({wikis}) => links(wikis),
 		versions: ({files, app}) => files.map(versionOf).map(v => v && Object.assign(v, {old: v.kind === "tw5" && older(v.version, app)})),
@@ -84,6 +103,6 @@ if(isMainThread) {
 	// One after the other, also those that have to wait for something
 	let last = Promise.resolve();
 	parentPort.on("message", ({id, task, options, speech}) => {
-		last = last.then(async() => { texts.use(speech); parentPort.postMessage({id, result: await tasks[task](options)}); }).catch(e => { parentPort.postMessage({id, error: e.message || String(e)}); });
+		last = last.then(async() => { texts.use(speech); parentPort.postMessage({id, result: await tasks[task](options)}); }).catch(e => { parentPort.postMessage({id, error: e.message || String(e), changed: !!e.changed}); });
 	});
 }

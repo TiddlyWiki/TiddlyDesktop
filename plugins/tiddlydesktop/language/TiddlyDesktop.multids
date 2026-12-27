@@ -460,3 +460,19 @@ App/Phone/SearchWikis: Search your other wikis
 App/Phone/LinkCopied: Link copied
 App/Phone/PullHint: Pull a wiki down at its top to find text in it, or to change its size
 App/Phone/NoHelper: TiddlyDesktop's helper process does not start on this device.
+
+App/Sync/NotUnicode: This wiki is not written in UTF-8, so it cannot be synced. Open it and save it once.
+App/Sync/NotAWiki: What the other device has sent is not a TiddlyWiki.
+App/Sync/PortTaken: Another program uses port $1.
+App/Sync/NoLink: This wiki is not synced any more.
+App/Sync/OtherVersion: The two devices have different versions of TiddlyDesktop that do not understand each other. Bring both up to date.
+App/Sync/Away: “$1” cannot be reached at the moment.
+App/Sync/Missing: The file of this wiki is not there.
+App/Sync/NotReached: The computer cannot be reached. Both devices have to be in the same network, and a firewall may be in the way.
+App/Sync/IsDevice: This device syncs with “$1” already. Add other devices there.
+App/Sync/IsMiddle: Other devices sync with this computer already. Remove them first.
+App/Sync/TooLate: The code was not used within five minutes.
+App/Sync/Broken: The connection has been lost. Try it again with a new code.
+App/Sync/Refused: The computer has not allowed it.
+App/Sync/NoCode: This is not a code from TiddlyDesktop.
+App/Sync/CodeUsed: This code has been used already or is too old. Make a new one.

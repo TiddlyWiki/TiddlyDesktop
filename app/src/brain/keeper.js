@@ -2,12 +2,13 @@
 Saving with everything around it, the same on the desktop and on Android: the save guard, the versions, what is not
 saved yet, and what the backstage wiki has to know. A wiki here is {id, path, url, kind}, and gets its guard when its page is loaded.
 
-settings() returns the settings, tell(event, value) reaches the backstage wiki.
+settings() returns the settings, tell(event, value) reaches the backstage wiki. saved(path) is called when a page has saved its wiki, or something here
+has changed it, and arrived(path) when a sync has.
 */
 "use strict";
-const path = require("path"), fs = require("fs"), saving = require("./save"), {Guard} = require("./guard"), {ask, historyOf} = require("./helper"), {say} = require("./texts");
+const path = require("path"), saving = require("./save"), {Guard} = require("./guard"), {ask, historyOf} = require("./helper"), {stampOf} = require("./files"), {say} = require("./texts");
 
-module.exports = ({data, settings, tell}) => {
+module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}}) => {
 	const drafts = require("./drafts")(path.join(data, "drafts"));
 	const wanted = wiki => !settings().noBackups.includes(wiki.url), folder = wiki => historyOf(data, wiki.path);
 
@@ -41,6 +42,7 @@ module.exports = ({data, settings, tell}) => {
 			keep(wiki);
 			drafts.keep(wiki.id, null);
 			tell("wiki-saved", wiki.url);
+			saved(wiki.path);
 		} else if(guard && guard.conflict) {
 			// Whatever is chosen, both sides can be found again
 			keep(wiki);
@@ -55,18 +57,20 @@ module.exports = ({data, settings, tell}) => {
 		if(wiki.kind === "folder") { throw new Error(say("Save/OneAtATime")); }
 		await replace(wiki, await ask("text", {folder: folder(wiki), n}));
 	}
-	async function replace(wiki, text) {
+	// before(): called when nothing can come in between any more
+	async function replace(wiki, text, before = () => {}) {
 		await keep(wiki, wiki.path, true);
+		before();
 		saving.backup(wiki.path, settings().backupPath);
 		saving.writeWiki(wiki.path, text);
+		saved(wiki.path);
 		await keep(wiki, wiki.path, true);
 	}
 
 	// Something in the helper makes a new text for the file. It has to be saved and not be changed meanwhile.
 	async function remake(wiki, task, options) {
-		const stamp = () => { const s = fs.statSync(wiki.path); return s.mtimeMs + " " + s.size; }, before = stamp(), {text, ...made} = await ask(task, Object.assign({file: wiki.path}, options));
-		if(stamp() !== before) { throw new Error(say("Save/SameMoment")); }
-		await replace(wiki, text);
+		const stamp = stampOf(wiki.path), {text, ...made} = await ask(task, Object.assign({file: wiki.path}, options));
+		await replace(wiki, text, () => { if(stampOf(wiki.path) !== stamp) { throw new Error(say("Save/SameMoment")); } });
 		tell("wiki-saved", wiki.url);
 		return made;
 	}
@@ -75,5 +79,30 @@ module.exports = ({data, settings, tell}) => {
 	// Put plugins into it, and take others out. options: {boot, add, remove}, with their titles, see library.js.
 	const plugins = (wiki, options) => remake(wiki, "plugins-in-file", options);
 
-	return {keep, loaded, save, goBack, update, plugins, drafts};
+	/*
+	The file of a wiki as sync.js wants it. note(change, sum) is called right before a change is written, with the sum of the file after it.
+	Pages that show the wiki do not know of it. The guard brings both together when they save, and arrived() may load them again.
+	*/
+	function copyOf(wiki, note = () => {}) {
+		const {path: file} = wiki;
+		return {
+			list: () => ask("sync-list", {file}),
+			get: (sum, titles) => ask("sync-get", {file, sum, titles}),
+			whole: sum => ask("sync-whole", {file, sum}),
+			async apply(sum, change) {
+				// Whatever comes, this one can be found again
+				await keep(wiki, file, true);
+				const {text, stamp, sum: fresh} = await ask("sync-make", {file, sum, change});
+				if(stampOf(file) !== stamp) { throw Object.assign(new Error(say("Save/SameMoment")), {changed: true}); }
+				note(change, fresh);
+				saving.writeWiki(file, text);
+				keep(wiki, file, true);
+				tell("wiki-saved", wiki.url);
+				arrived(file);
+				return {sum: fresh};
+			}
+		};
+	}
+
+	return {keep, loaded, save, goBack, update, plugins, drafts, copyOf};
 };

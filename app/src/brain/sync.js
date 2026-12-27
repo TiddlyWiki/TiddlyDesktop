@@ -40,6 +40,8 @@ function survey(text) {
 	return {sum, secret: false, kind: /\bid=["']?shadowArea\b/.test(wiki.frame) ? "classic" : "tw5", engine: engineOf(wiki),
 		list: [...wiki.tiddlers.values()].filter(goesAlong).map(fields => [fields.title, tiddlerSum(fields)])};
 }
+// The memory for two files that are one and the same, as one has just been made from the other. `found` is what list() has said about it.
+const agreed = ({sum, secret, engine, list}) => secret ? {here: sum, there: sum} : {base: list, engine: engine.id, here: sum, there: sum};
 function pick(text, titles) {
 	const {tiddlers} = read(text);
 	return titles.map(title => tiddlers.get(title));
@@ -190,4 +192,4 @@ async function whole({here, there, memory, save, choose, total, mine, theirs}) {
 	done(mine.sum, sum);
 }
 
-module.exports = {meet, survey, pick, make, sumOf, tiddlerSum, goesAlong, Changed};
+module.exports = {meet, survey, agreed, pick, make, sumOf, tiddlerSum, goesAlong, Changed};

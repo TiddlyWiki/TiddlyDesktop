@@ -12,14 +12,15 @@ const TLS = {minVersion: "TLSv1.2", maxVersion: "TLSv1.2", ciphers: "ECDHE-PSK-C
 Milliseconds and bytes.
 quiet: how long the other side may say nothing at all. It says something every `ping`
 shake: how long it may take to show that it has the key
+answer: how long an answer may take. Making a new file from a large wiki on an old phone takes a while
 small: how long a message may be until it is known who is there; large: from then on. A whole wiki has to fit into one message
 */
-const LIMITS = {quiet: 45000, ping: 12000, shake: 10000, small: 20000, large: 400e6, guests: 30};
+const LIMITS = {quiet: 45000, ping: 12000, shake: 10000, answer: 120000, small: 20000, large: 400e6, guests: 30};
 
 class Line {
 	// answers: {name: async(...args) => answer}, what the other side can ask. onClose is called once.
 	constructor(socket, {answers = {}, onClose = () => {}, limit = LIMITS.small, limits = LIMITS} = {}) {
-		Object.assign(this, {socket, answers, limit, onClose, waiting: new Map(), counter: 0, chunks: [], length: 0, need: 5, head: null, open: true, writing: Promise.resolve(), reading: Promise.resolve(), heard: Date.now(), said: Date.now()});
+		Object.assign(this, {socket, answers, limit, limits, onClose, waiting: new Map(), counter: 0, chunks: [], length: 0, need: 5, head: null, open: true, writing: Promise.resolve(), reading: Promise.resolve(), heard: Date.now(), said: Date.now()});
 		socket.setNoDelay(true);
 		socket.on("data", chunk => this.take(chunk));
 		socket.on("error", () => { /* close follows */ });
@@ -39,7 +40,8 @@ class Line {
 		if(!this.open) { return Promise.reject(gone()); }
 		const id = ++this.counter;
 		return new Promise((resolve, reject) => {
-			this.waiting.set(id, {resolve, reject});
+			const timer = setTimeout(() => this.close(), this.limits.answer);
+			this.waiting.set(id, {resolve: r => { clearTimeout(timer); resolve(r); }, reject: e => { clearTimeout(timer); reject(e); }});
 			this.write({id, ask, args}).catch(reject);
 		});
 	}

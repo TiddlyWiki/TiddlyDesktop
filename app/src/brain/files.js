@@ -53,6 +53,9 @@ function older(a, b) {
 // Something a wiki would want to show from elsewhere: pictures, sound, video, PDF. Never documents or settings.
 const isMedia = file => /^(?:image|audio|video|font)\/|pdf$/.test(MIME[path.extname(file).slice(1).toLowerCase()] || "");
 
+// Changes whenever somebody writes to the file
+const stampOf = file => { const s = fs.statSync(file); return s.mtimeMs + " " + s.size + " " + s.ino; };
+
 const contains = (root, file) => file === root || file.startsWith(root.endsWith(path.sep) ? root : root + path.sep);
 
 // The absolute path for a request below `root`, or null if it would leave it
@@ -96,4 +99,4 @@ function tidy(file) {
 	try { fs.rmSync(file, {recursive: true, force: true}); } catch(e) { /* until the next time */ }
 }
 
-module.exports = {inspect, versionOf, older, isMedia, contains, inside, serveFile, fileUrl, tidy};
+module.exports = {inspect, versionOf, older, isMedia, contains, inside, serveFile, fileUrl, tidy, stampOf};
