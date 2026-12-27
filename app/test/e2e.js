@@ -435,6 +435,8 @@ async function wikilist() {
 		const c = win(LIST).webContents, tagsOf = u => back("($tw.wiki.getTiddler('$:/TiddlyDesktop/Config/wiki-tags/' + " + JSON.stringify(u) + ") || {fields: {}}).fields.tags || []"), field = "(" + row(url) + ").querySelector('.tc-edit-add-tag')",
 			at = what => page("(b => [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)])((" + what + ").getBoundingClientRect())"),
 			press = async what => {
+				// TiddlyWiki makes the buttons anew after each letter. If that happens while one of them is held down, the click is lost.
+				await until(() => back("!$tw.wiki.eventsTriggered"), 5000);
 				await until(() => page("!document.getAnimations().length"), 1500);
 				let [x, y] = await at(what);
 				c.sendInputEvent({type: "mouseMove", x, y});
