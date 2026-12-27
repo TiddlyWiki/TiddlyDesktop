@@ -24,8 +24,12 @@ module.exports = async() => {
 		if(good(file, sum)) { return; }
 		const response = await fetch(url);
 		if(!response.ok) { throw new Error(url + ": " + response.status); }
-		fs.writeFileSync(file, Buffer.from(await response.arrayBuffer()));
-		if(!good(file, sum)) { throw new Error(url + " is not the file the tests were written for"); }
+		// Others may run tests at the same time, and must never see half a file
+		const fresh = file + "." + process.pid;
+		fs.writeFileSync(fresh, Buffer.from(await response.arrayBuffer()));
+		const right = good(fresh, sum);
+		if(right) { fs.renameSync(fresh, file); } else { fs.unlinkSync(fresh); }
+		if(!right) { throw new Error(url + " is not the file the tests were written for"); }
 	}));
 	return dir;
 };

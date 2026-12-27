@@ -34,9 +34,9 @@ async function group(name, electron, fixtures, index) {
 }
 
 (async() => {
-	// Beside the others, as it needs only one processor
-	const unit = new Promise(done => execFile(process.execPath, [path.join(__dirname, "unit.js")], (e, out, err) => done({failed: !!e, text: out + err})));
 	const electron = process.env.TD_ELECTRON || require("electron"), fixtures = await require("./fixtures")();
+	// Beside the others, as it needs only one processor. It needs the same old wikis, so they have to be there.
+	const unit = new Promise(done => execFile(process.execPath, [path.join(__dirname, "unit.js")], (e, out, err) => done({failed: !!e, text: out + err})));
 	const wanted = ALL.filter(g => !only.length || only.includes(g)), results = wanted.map(g => [g, null]);
 	let next = 0;
 	const work = async() => { while(next < wanted.length) { const i = next++; results[i][1] = await group(wanted[i], electron, fixtures, i); } };

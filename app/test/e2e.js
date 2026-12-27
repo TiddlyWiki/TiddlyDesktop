@@ -1349,7 +1349,7 @@ async function plugins() {
 	ok("with what it needs", !!read(fs.readFileSync(file, "utf8")).tiddlers.get("$:/plugins/me/base"));
 	ok("the open wiki has it at once", await until(() => js(r, "(document.getElementById('tool-is-there') || {}).textContent"), 15000) === "1.3" && await textIn(r, "Mine") === TEXT && await textIn(r, "Not saved") === "x");
 	await idle();
-	ok("and nothing is left to update", await until(async() => await badge("Neu") === "", 5000) && await foot() === "", await foot());
+	ok("and nothing is left to update", await until(async() => await badge("Neu") === "" && await foot() === "", 5000), await foot());
 
 	await tick("CodeMirror Close Brackets");
 	ok("choosing one chooses what it needs", await until(async() => await ticked("CodeMirror Close Brackets") && await page("[...document.querySelectorAll('.td-plugin')].filter(p => p.querySelector('input').checked && p.innerText.startsWith('CodeMirror')).length >= 2"), 4000));
