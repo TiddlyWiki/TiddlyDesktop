@@ -1,6 +1,6 @@
 // Several devices that sync, brain/devices.js, with real files and real connections
 "use strict";
-const assert = require("assert"), fs = require("fs"), os = require("os"), path = require("path"), wire = require("../src/brain/wire"), createDevices = require("../src/brain/devices"), createKeeper = require("../src/brain/keeper"), {read, toJson} = require("../src/brain/tiddlers"), {ask, historyOf} = require("../src/brain/helper");
+const assert = require("assert"), fs = require("fs"), os = require("os"), path = require("path"), wire = require("../src/brain/wire"), createDevices = require("../src/brain/devices"), createKeeper = require("../src/brain/keeper"), {read, toJson} = require("../src/brain/tiddlers"), {ask, historyOf} = require("../src/brain/helper"), {sumOf} = require("../src/brain/sync");
 const sleep = ms => new Promise(done => setTimeout(done, ms)), host = "127.0.0.1", PATIENCE = +process.env.TD_PATIENCE || 1;
 async function until(f, what, ms = 8000 * PATIENCE) { for(const end = Date.now() + ms; Date.now() < end;) { const r = await f(); if(r) { return r; } await sleep(15); } throw new assert.AssertionError({message: "Waited in vain: " + what}); }
 
@@ -22,7 +22,7 @@ function program(root, name, at = [host]) {
 	};
 	d.keeper = createKeeper({data, tell, settings: () => ({noBackups: [], backupPath: "", quicksilver: {}}), saved: p => d.devices.saved(p), arrived: p => arrived.push(p)});
 	d.open = () => {
-		d.devices = createDevices({data, keeper: d.keeper, tell, name: () => name, folder: () => path.join(docs, "Synced"), platform: "test", hosts: () => at, times: {look: 200, again: [30, 60, 100], refused: 100, connect: 1000}});
+		d.devices = createDevices({data, keeper: d.keeper, tell, name: () => name, folder: () => path.join(docs, "Synced"), platform: "test", hosts: () => at, times: {look: 200, fresh: 1500 * PATIENCE, again: [30, 60, 100], refused: 100, connect: 1000}});
 		d.ask = (what, ...args) => d.devices.answers["sync-" + what](...args);
 		d.devices.wikis([...list].map(([url, title]) => ({url, title})));
 		d.devices.start();
@@ -40,7 +40,10 @@ function program(root, name, at = [host]) {
 	return d;
 }
 let clock = 0;
+// Where a wiki goes that comes from another device
+const arrivesAt = (d, name) => path.join(d.docs, "Synced", name, name + ".html");
 
+let pairs = 0;
 async function pair(middle, other) {
 	const code = await middle.ask("invite");
 	assert.match(middle.devices.now().pairing.picture, /^<svg /);
@@ -51,7 +54,14 @@ async function pair(middle, other) {
 	assert.equal(a.digits, b.digits);
 	assert.equal(a.name, other.name);
 	await joining;
-	await middle.ask("allow", true);
+	// Both have to say yes, and it does not matter who is first
+	const [first, second] = ++pairs % 2 ? [middle, other] : [other, middle], saying = first.ask("allow", true);
+	await until(() => /^(?:there|agreed)$/.test(first.devices.now().pairing.step), "it waits for the other one");
+	await sleep(60);
+	assert(!middle.devices.now().devices.some(d => d.name === other.name) && !other.devices.now().hub, "one yes is not enough");
+	assert(!fs.existsSync(path.join(other.data, "sync", "devices.json")) || !JSON.parse(fs.readFileSync(path.join(other.data, "sync", "devices.json"), "utf8")).hub);
+	await second.ask("allow", true);
+	await saying;
 	await until(() => other.devices.now().hub && other.devices.now().hub.here && !middle.devices.now().pairing, "the first connection");
 	await until(() => !other.devices.now().pairing, "it is over on both sides");
 	return middle.devices.now().devices.find(d => d.name === other.name).id;
@@ -74,8 +84,20 @@ module.exports = async() => {
 			await until(() => pc.devices.now().pairing.step === "digits", "digits");
 			await pc.ask("allow", false);
 			await until(() => phone.devices.now().pairing.step === "failed", "refused");
-			assert.match(phone.devices.now().pairing.why, /not allowed/);
+			assert.match(phone.devices.now().pairing.why, /computer has not allowed/);
 			assert.equal(phone.devices.now().hub, null);
+			// Not allowed on the other side, before and after the computer has said yes
+			for(const early of [true, false]) {
+				await phone.ask("join", await pc.ask("invite"));
+				await until(() => pc.devices.now().pairing.step === "digits", "digits");
+				const saying = early ? null : pc.ask("allow", true);
+				if(saying) { await sleep(50); }
+				await phone.ask("allow", false);
+				await until(() => pc.devices.now().pairing.step === "failed", "refused there");
+				await saying;
+				assert.match(pc.devices.now().pairing.why, /other device has not allowed/);
+				assert.deepEqual([pc.devices.now().devices, phone.devices.now().hub, phone.devices.now().pairing], [[], null, null]);
+			}
 			// The code has been used, and nobody listens any more
 			await phone.ask("join", code);
 			assert.equal(phone.devices.now().pairing.step, "failed");
@@ -102,7 +124,7 @@ module.exports = async() => {
 		// ---- From the computer to the phone ----
 		const notes = pc.add("Notes.html", [{title: "A", text: "1"}, {title: "B", text: "1"}], "My notes");
 		assert.deepEqual(await pc.ask("link", "wikifile://" + notes, phoneId), []);
-		const notesThere = path.join(phone.docs, "Synced", "Notes.html");
+		const notesThere = arrivesAt(phone, "Notes");
 		await until(() => fs.existsSync(notesThere), "the wiki arrives");
 		await same([notes, notesThere], {A: "1", B: "1"});
 		assert.equal(phone.list.get("wikifile://" + notesThere), "My notes");
@@ -159,6 +181,31 @@ module.exports = async() => {
 		assert.deepEqual([found.name, found.title], ["notes.html", ""]);
 		assert.equal(pc.links().length, 1);
 		await pc.ask("link", "wikifile://" + notes, tabletId, found.ref);
+		// Nothing of it goes there or comes from there before somebody has said yes on the tablet
+		await until(() => tablet.links().length === 1 && tablet.links()[0].asked, "the tablet asks");
+		assert(pc.links()[1].waits && !pc.links()[1].asked);
+		pc.save(notes, {A: "phone, later"});
+		tablet.report();
+		await sleep(300);
+		assert.deepEqual(textsIn(own), {A: "phone, later", T: "tablet"});
+		assert(!("T" in textsIn(notes)));
+		{
+			// Not even if the computer does not keep to that
+			const far = [...pc.devices.guests.values()].find(g => g.device.id === tabletId).line, {n} = tablet.links()[0];
+			for(const args of [["list", n, ""], ["whole", n, ""], ["get", n, "x", ["T"]], ["apply", n, "x", {n: 1}], ["status", n, {}]]) { await assert.rejects(far.ask(...args), /not synced/, args[0]); }
+		}
+		// No, and later yes
+		assert.equal(pc.devices.store.devices.find(d => d.id === tabletId).wikis.length, 0, "a wiki that has a link is not offered");
+		await tablet.ask("stop", tablet.links()[0].n);
+		await until(() => pc.devices.store.devices.find(d => d.id === tabletId).wikis.length === 1, "the computer knows that it is free again");
+		await until(() => pc.links().length === 1, "the computer knows that it is not allowed");
+		await pc.ask("link", "wikifile://" + notes, tabletId, found.ref);
+		await until(() => tablet.links().length === 1 && tablet.links()[0].asked, "the tablet asks again");
+		// The number comes from the other side. A yes counts only for the wiki that the question was about.
+		await tablet.ask("agree", tablet.links()[0].n, true, "wikifile:///another.html");
+		await tablet.ask("agree", tablet.links()[0].n, true);
+		assert(tablet.links()[0].asked);
+		await tablet.ask("agree", tablet.links()[0].n, true, "wikifile://" + own);
 		const everything = {A: "phone, later", C: "from the phone", D: "pc", E: "phone", T: "tablet"};
 		await same([notes, notesThere, own], everything);
 		// From one device to the other, through the one in the middle
@@ -168,7 +215,7 @@ module.exports = async() => {
 		// ---- From the phone to the computer ----
 		const recipes = phone.add("Recipes.html", [{title: "Soup", text: "water"}], "Recipes");
 		assert.deepEqual(await phone.ask("link", "wikifile://" + recipes, "hub"), []);
-		const recipesThere = path.join(pc.docs, "Synced", "Recipes.html");
+		const recipesThere = arrivesAt(pc, "Recipes");
 		await same([recipes, recipesThere], {Soup: "water"});
 		pc.save(recipesThere, {Soup: "water and salt"});
 		await same([recipes, recipesThere], {Soup: "water and salt"});
@@ -177,19 +224,41 @@ module.exports = async() => {
 		assert.equal(offer.name, "Recipes.html");
 		assert.equal(tablet.links().length, 1);
 		await tablet.ask("link", "wikifile://" + mine, "hub", "new");
-		await until(() => fs.existsSync(path.join(pc.docs, "Synced", "Recipes 2.html")), "a new one beside it");
+		await until(() => fs.existsSync(arrivesAt(pc, "Recipes 2")), "a new one beside it");
 		await until(() => tablet.links()[1].time, "it is synced");
 		// Stopped there: both keep their files
 		await tablet.ask("stop", tablet.links()[1].n);
 		await until(() => pc.links().length === 3, "stopped on both sides");
-		pc.save(path.join(pc.docs, "Synced", "Recipes 2.html"), {Cake: "eggs"});
+		pc.save(arrivesAt(pc, "Recipes 2"), {Cake: "eggs"});
 		await sleep(150);
 		assert.deepEqual(textsIn(mine), {Cake: "flour"});
+		// Or it is the same one. Then somebody has to say yes on the computer.
+		const wish = async() => { await tablet.ask("link", "wikifile://" + mine, "hub", offer.ref); await until(() => pc.links().some(l => l.asked), "the computer asks"); return pc.links().find(l => l.asked); };
+		const first = await wish();
+		assert(tablet.links()[1].waits && first.url === "wikifile://" + recipesThere && first.name === "tablet");
+		tablet.save(mine, {Cake: "milk"});
+		await sleep(150);
+		assert.deepEqual([textsIn(mine), textsIn(recipesThere)], [{Cake: "milk"}, {Soup: "water and salt"}]);
+		await pc.ask("stop", first.n);
+		await until(() => tablet.links().length === 1, "the tablet knows that it is not allowed");
+		await pc.ask("agree", (await wish()).n, "yes", first.url);
+		await same([mine, recipes, recipesThere], {Cake: "milk", Soup: "water and salt"});
+		await tablet.ask("stop", tablet.links()[1].n);
+		await until(() => pc.links().length === 3, "stopped");
 		// Taken off the list
 		pc.list.delete("wikifile://" + recipesThere);
 		pc.report();
 		await until(() => phone.links().length === 1, "it is not synced any more");
 		assert(fs.existsSync(recipes) && fs.existsSync(recipesThere));
+
+		// ---- No other device makes another kind of wiki out of one ----
+		{
+			const classic = wikiWith([core]).replace("<div id=\"storeArea\"", "<div id=\"shadowArea\"></div><div id=\"storeArea\""), before = fs.readFileSync(notesThere, "utf8"), l = pc.links().find(l => l.device === phoneId), far = [...pc.devices.guests.values()].find(g => g.device.id === phoneId).line;
+			const {sum} = await far.ask("list", l.n, "");
+			for(const change of [{n: 999, text: classic}, {n: 999, frame: classic}]) { await assert.rejects(far.ask("apply", l.n, sum, change), /another kind of wiki/); }
+			await assert.rejects(far.ask("apply", l.n, sum, {n: 999, text: "<html>no wiki</html>"}), /not a TiddlyWiki/);
+			assert.equal(fs.readFileSync(notesThere, "utf8"), before);
+		}
 
 		// ---- Things that go wrong ----
 		fs.renameSync(own, own + ".away");
@@ -229,7 +298,20 @@ module.exports = async() => {
 			for(const what of ["whole", "rows", "stop", "ready", "saved"]) { for(const n of [theirs, 999, "1", null, "../../x"]) { await assert.rejects(line.ask(what, n), /not synced|failed/, what + " " + n); } }
 			await assert.rejects(line.ask("give", {name: "x.html", title: ""}, "no wiki"), /not a TiddlyWiki/);
 			await line.ask("give", {name: "../../../evil.hta", title: ""}, wikiWith([core]));
-			assert(fs.existsSync(path.join(pc.docs, "Synced", "evil.html")));
+			assert(fs.existsSync(arrivesAt(pc, "evil")));
+			// A wiki that is there: its name is not enough to get it, and what it gets is no more than a question here
+			const others = [...pc.list.keys()].find(url => url.endsWith("Recipes 2.html"));
+			for(const ref of [sumOf(others), others, "", null, {}]) { await assert.rejects(line.ask("join", ref), /not synced/); }
+			const [offered] = await line.ask("offer", {name: "Recipes 2.html", title: ""}), asked = await line.ask("join", offered.ref);
+			for(const what of ["whole", "rows", "ready", "saved"]) { await assert.rejects(line.ask(what, asked), /not synced/, what); }
+			await assert.rejects(line.ask("decide", asked, []), /not synced/);
+			assert(pc.links().find(l => l.n === asked).asked);
+			await line.ask("stop", asked);
+			// Not a hundred questions a day
+			let times = 0;
+			await assert.rejects((async() => { for(; times < 200; times++) { await line.ask("stop", await line.ask("join", offered.ref)); } })(), /too much for one day/);
+			assert(times <= 100);
+			await assert.rejects((async() => { for(let i = 0; i < 600; i++) { await line.ask("offer", {name: "a", title: ""}); } })(), /too much for one day/);
 			assert.equal(pc.links().filter(l => l.device === phoneId).length, 1);
 			line.close();
 			const before = fs.readFileSync(notes, "utf8");
@@ -240,7 +322,16 @@ module.exports = async() => {
 		}
 
 		// ---- The end ----
-		await pc.ask("forget", tabletId);
+		{
+			// Whoever has been removed gets nothing any more, even if it does not hang up
+			const far = tablet.devices.hub, {n} = tablet.links()[0];
+			far.answers = {forgotten: () => new Promise(() => {})};
+			await pc.ask("forget", tabletId);
+			for(const args of [["whole", n], ["wikis", []], ["give", {name: "late.html", title: ""}, wikiWith([core])]]) { await assert.rejects(far.ask(...args), e => e.gone || /not synced/.test(e.message)); }
+			await until(() => !far.open, "it is cut off", 1000);
+			assert(!fs.existsSync(arrivesAt(pc, "late")));
+			await tablet.ask("leave");
+		}
 		await until(() => tablet.devices.now().role === "", "the tablet knows");
 		await phone.ask("leave");
 		await until(() => pc.devices.now().role === "" && !pc.devices.now().port, "nobody listens any more");
@@ -248,6 +339,70 @@ module.exports = async() => {
 		assert.deepEqual(textsIn(notes), everything);
 		// Its key is worth nothing now
 		assert(!/"key"/.test(fs.readFileSync(path.join(pc.data, "sync", "devices.json"), "utf8")));
+
+		// ---- Everything at the worst moment ----
+		{
+			const saved = d => JSON.parse(fs.readFileSync(path.join(d.data, "sync", "devices.json"), "utf8"));
+			// The line breaks while the last yes is on its way: the phone does not go on believing in a computer that does not know it
+			await phone.ask("join", await pc.ask("invite"));
+			await until(() => pc.devices.now().pairing.step === "digits" && phone.devices.now().pairing.step === "compare", "the digits");
+			const saying = pc.ask("allow", true);
+			await until(() => pc.devices.now().pairing.step === "there", "it waits for the phone");
+			await sleep(60);
+			phone.ask("allow", true);
+			pc.ask("cancel");
+			await saying;
+			await until(() => phone.devices.now().hub, "the phone knows the computer");
+			assert.deepEqual(pc.devices.now().devices, []);
+			await until(() => !phone.devices.now().hub, "but not for long");
+			assert.match(phone.devices.now().pairing.why, /connection has been lost/);
+			await phone.ask("cancel");
+
+			let id = await pair(pc, phone);
+			// Stopped while a change is on its way
+			assert.equal((await pc.ask("link", "wikifile://" + notes, id)).length, 1);
+			await pc.ask("link", "wikifile://" + notes, id, "new");
+			await until(() => phone.links().length === 1 && phone.links()[0].time && !pc.links()[0].working, "it is synced");
+			const {n, url} = phone.links()[0], copy = url.slice("wikifile://".length), far = phone.devices.hub, {get} = far.answers;
+			let asked = 0;
+			far.answers = Object.assign({}, far.answers, {get: async(...args) => { const found = await get(...args); asked++; await pc.ask("stop", n); return found; }});
+			phone.save(copy, {Late: "too late"});
+			await until(() => asked, "the computer asks for it");
+			await until(() => !phone.links().length, "the phone knows that it is over");
+			await sleep(200);
+			assert(!("Late" in textsIn(notes)), "nothing is written any more");
+			// Too many new ones: the computer says why, and they are not sent again and again
+			let sent = 0;
+			const line = [...pc.devices.guests.values()][0].line, {whole} = line.answers;
+			line.answers = Object.assign({}, line.answers, {whole: (...args) => { sent++; return whole(...args); }});
+			phone.devices.store.hub.today = {day: Math.floor(Date.now() / 86400000), make: 300};
+			await pc.ask("link", "wikifile://" + arrivesAt(pc, "evil"), id, "new");
+			await until(() => /too much for one day/.test((pc.links()[0] || {}).why), "the computer says why");
+			assert.deepEqual([sent, phone.links().length], [0, 0]);
+			delete phone.devices.store.hub.today;
+			await pc.ask("stop", pc.links()[0].n);
+			// Disconnected while a wiki is on its way from the phone, by either side: no link that nobody can stop any more
+			const during = (d, what, action) => { const {copyOf} = d.keeper; let once = true; d.keeper.copyOf = (...args) => { const c = copyOf(...args), f = c[what]; return Object.assign(c, {[what]: async(...a) => { const r = await f(...a); if(once) { once = false; await action(); } return r; }}); }; return () => { d.keeper.copyOf = copyOf; }; };
+			const one = phone.add("One.html", [{title: "One", text: "1"}]), other = phone.add("Other.html", [{title: "Other", text: "1"}]);
+			let back = during(pc, "list", () => pc.ask("forget", id));
+			await assert.rejects(phone.ask("link", "wikifile://" + one, "hub"), e => e.gone || /not synced/.test(e.message));
+			back();
+			await until(() => !phone.devices.now().role && !pc.devices.now().role, "both are on their own");
+			assert.deepEqual([saved(pc).links, saved(phone).links, pc.links(), phone.links()], [[], [], [], []]);
+			id = await pair(pc, phone);
+			back = during(phone, "whole", () => phone.ask("leave"));
+			await assert.rejects(phone.ask("link", "wikifile://" + other, "hub"), /not synced|cannot be reached/);
+			back();
+			await until(() => !pc.devices.now().role, "both are on their own");
+			assert.deepEqual([saved(pc).links, saved(phone).links], [[], []]);
+			// If there is one nevertheless, it does no harm
+			await pc.devices.close();
+			fs.writeFileSync(path.join(pc.data, "sync", "devices.json"), JSON.stringify(Object.assign(saved(pc), {links: [{n: 5, url: "wikifile://" + notes, path: notes}, {n: 6, device: "gone", url: "wikifile://" + notes, path: notes}]})));
+			pc.open();
+			assert.deepEqual(pc.links(), []);
+			await pair(pc, phone);
+			await phone.ask("leave");
+		}
 	} finally {
 		await Promise.all(all.map(d => d.devices.close()));
 		await sleep(50);
@@ -264,7 +419,7 @@ module.exports.storm = async(ms, seed = 1) => {
 	const random = n => { seed = (seed * 48271) % 2147483647; return seed % n; };
 	try {
 		const wiki = pc.add("Notes.html", [{title: "start", text: "x"}]), files = new Map([[pc, wiki]]);
-		for(const d of others) { await pc.ask("link", "wikifile://" + wiki, await pair(pc, d)); const file = path.join(d.docs, "Synced", "Notes.html"); await until(() => d.links().length === 1 && fs.existsSync(file), "it arrives"); files.set(d, file); }
+		for(const d of others) { await pc.ask("link", "wikifile://" + wiki, await pair(pc, d)); const file = arrivesAt(d, "Notes"); await until(() => d.links().length === 1 && fs.existsSync(file), "it arrives"); files.set(d, file); }
 		for(const end = Date.now() + ms; Date.now() < end;) {
 			const d = all[random(3)], what = random(12);
 			if(what < 8) {
@@ -286,5 +441,5 @@ module.exports.storm = async(ms, seed = 1) => {
 		fs.rmSync(root, {recursive: true, force: true, maxRetries: 5});
 	}
 };
-Object.assign(module.exports, {program, textsIn, wikiWith});
+Object.assign(module.exports, {program, textsIn, wikiWith, arrivesAt});
 if(require.main === module && process.argv[2] === "storm") { module.exports.storm(+process.argv[3], +process.argv[4]).then(c => { console.log(JSON.stringify(c)); process.exit(0); }, e => { console.error(e); process.exit(1); }); } else if(require.main === module) { module.exports().then(() => { console.log("devices passed"); process.exit(0); }, e => { console.error(e); process.exit(1); }); }

@@ -16,7 +16,7 @@ still missing, see "Order of work".
 
 1. On the computer: *Settings*, *Devices*, *Add a device*. A QR code appears.
 2. On the phone: *Settings*, *Devices*, *Connect to a computer*. The computer shows the name of the phone and a number of four digits, the phone
-   shows the same number. *Allow* on the computer, and the two know each other for good.
+   shows the same number. A yes on both, and they know each other for good.
 3. In the wiki list of the computer, under *advanced*: *sync*, and a tick for the phone. The wiki appears in the list of the phone.
 4. From then on nobody has to do anything. Whenever both programs run in the same network, what was written on one is on the other
    a few seconds after it has been saved. The entry in the list says when the two were last the same.
@@ -81,9 +81,24 @@ A sync opens a port, which TiddlyDesktop has avoided so far. So:
 - **Without the key, there is no conversation.** The connection is TLS 1.2 with a key that both sides have (`ECDHE-PSK-CHACHA20-POLY1305`), with new
   keys for each connection. Somebody with the wrong key is refused before the first byte of ours. There are no certificates that could be wrong or expire.
 - **The QR code is worth nothing afterwards.** It has a key for one pairing and five minutes. Over that connection both make a new one of 256 bits,
-  which is never shown. The four digits come from the connection itself, so somebody who has photographed the screen is noticed.
+  which is never shown. The four digits come from the connection itself, so somebody who has photographed the screen is noticed. For that, somebody has
+  to compare them on **both** sides: neither trusts the other before there has been a yes on both.
 - **A device gets only what is ticked for it.** It asks for wikis by a number that the computer has given them, never by a path. There is no request for
-  anything else, and sizes and times are limited.
+  anything else.
+- **A wiki that is there already needs a yes on the device where it is.** A phone may be stolen, and a computer may be taken over. So whoever wants to
+  sync with a wiki that the other side has already can only ask: the question is in the row of that wiki, and until somebody has answered it nothing
+  goes over the connection, in either direction. Each side learns the names of wikis that may be the same one, but not where they are.
+- **A new wiki comes without a question, but into a folder of its own** (`Documents/TiddlyDesktop/Notes/Notes.html`), never beside others: a wiki may
+  read what is in its folder. It can neither overwrite anything nor get another place by its name. Three hundred in a day at most.
+- **No other device makes another kind of wiki out of one.** The page of a TiddlyWiki Classic may write files beside it, and that of TiddlyWiki 5 may
+  not. So what arrives has to be of the same kind, and no page of TiddlyWiki 5 can save itself as a Classic wiki. With or without sync, Classic writes
+  over nothing but its own files any more: itself, what is named after it, `empty.html`, and pages beside it that are no wikis.
+- **What another device says is text.** Names and messages are one line without control characters, and are shown as they are: the backstage wiki, which
+  may do everything, never reads them as wikitext.
+- **Nobody can fill the memory or block the port.** Only the messages that have a wiki in them may be large (200 MB), others 2 MB, and what is packed
+  may not unpack to more than a hundred times its size, nor consist of millions of tiny values. Of those who connect without showing the key, the oldest have to go first.
+- **A device that has been removed** gets nothing from that moment on, and its connection ends, whether it agrees or not. What was on its way when
+  somebody has removed it, or has stopped the sync of a wiki, is not written any more.
 - **Keys** are in a file that only the user can read. Android's backup to Google leaves them out: today the app allows that backup for everything, so
   this has to be written down there.
 - **What it does not protect from:** a wiki can contain programs, in plugins. Whoever can write into your wiki can do what a wiki can do. So only pair
@@ -146,7 +161,7 @@ Not tried: a real network with a real phone, and what the firewalls of Windows a
 3. *Done:* computer to computer, with *Devices* in the settings and *sync* in the wiki list.
 4. *Done:* the phone.
 5. Wiki folders and attachments.
-6. All languages, and a review of the security by itself, before it goes into a test build.
+6. All languages. A review of the security by itself was done before the first test build, and what it found is fixed: see *Safety*.
 
 After step 3 and step 4 there is something to try.
 

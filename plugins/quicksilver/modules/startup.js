@@ -25,8 +25,15 @@ exports.startup = function() {
 	const put = fields => wiki.addTiddler(new $tw.Tiddler(fields)), titleOf = url => wiki.getTiddlerText(CONFIG + "title/" + url) || url.replace(/^.*[\\/]/, "");
 	const clear = prefix => { for(const title of wiki.allTitles().filter(t => t.startsWith(TEMP + prefix))) { wiki.deleteTiddler(title); } };
 	const logger = new $tw.utils.Logger("TiddlyDesktop");
+	// What went wrong, for the user. TiddlyWiki's own alerts show wikitext, and this wiki may do everything a program may, while some of these messages have
+	// names and words in them that come from a wiki or from another device. So these are nothing but text.
+	const alarm = text => {
+		const same = wiki.getTiddlersWithTag("$:/tags/Alert").map(t => wiki.getTiddler(t).fields).find(f => f.text === text && f.type === "text/plain");
+		put(Object.assign({}, same || {title: wiki.generateNewTitle("$:/temp/alerts/alert", {prefix: ""}), text, type: "text/plain", tags: ["$:/tags/Alert"], component: "TiddlyDesktop"}, {modified: new Date()}, same ? {count: (+same.count || 1) + 1} : {}));
+		logger.log(text);
+	};
 	const on = (message, action) => $tw.rootWidget.addEventListener("quicksilver-" + message, event => {
-		Promise.resolve(action(event.param, event.paramObject || {})).catch(e => logger.alert(e.message));
+		Promise.resolve(action(event.param, event.paramObject || {})).catch(e => alarm(e.message));
 		return false;
 	});
 	const when = time => {
@@ -49,7 +56,7 @@ exports.startup = function() {
 	// Once the place for a new wiki has been chosen, the menu has done its work
 	for(const kind of ["file", "folder"]) {
 		$tw.rootWidget.addEventListener("quicksilver-edition-" + kind, ({param, files}) => {
-			if(files && files[0]) { desktop.ask("edition", param, kind, files[0].path).catch(e => logger.alert(e.message)); }
+			if(files && files[0]) { desktop.ask("edition", param, kind, files[0].path).catch(e => alarm(e.message)); }
 			return false;
 		});
 	}
@@ -90,7 +97,7 @@ exports.startup = function() {
 	});
 	$tw.rootWidget.addEventListener("quicksilver-convert", ({param, files}) => {
 		if(!files || !files[0]) { return false; }
-		const alerts = e => logger.alert(e.message);
+		const alerts = e => alarm(e.message);
 		put({title: TEMP + "convert/" + param, text: "working"});
 		desktop.ask("convert", param, files[0].path).catch(alerts).then(() => wiki.deleteTiddler(TEMP + "convert/" + param));
 		return false;
@@ -200,7 +207,7 @@ exports.startup = function() {
 	desktop.on("link", async({link, from}) => {
 		const {url, title, name} = await desktop.ask("link-target", link, from, wiki.getTiddlersWithTag("wikilist"));
 		if(!url) { return desktop.send("no-wiki", {name, title}); }
-		if(title) { await desktop.ask("open-at", url, title).catch(e => logger.alert(e.message)); } else { desktop.send("open", url.replace(/^wiki(?:file|folder):\/\//, ""), url); }
+		if(title) { await desktop.ask("open-at", url, title).catch(e => alarm(e.message)); } else { desktop.send("open", url.replace(/^wiki(?:file|folder):\/\//, ""), url); }
 	});
 	async function showLinks(url, tiddler) {
 		const all = await desktop.ask("links", wiki.getTiddlersWithTag("wikilist"));
@@ -212,7 +219,7 @@ exports.startup = function() {
 		desktop.windowList.openTiddler("$:/Quicksilver/Links");
 	}
 	on("links", url => showLinks(url));
-	desktop.on("links", ({url, title}) => showLinks(url, title).catch(e => logger.alert(e.message)));
+	desktop.on("links", ({url, title}) => showLinks(url, title).catch(e => alarm(e.message)));
 	on("open-link", (param, {wiki: url, tiddler}) => tiddler ? desktop.ask("open-at", url, tiddler) : desktop.send("open", url.replace(/^wiki(?:file|folder):\/\//, ""), url));
 	on("copy-link", async(param, {wiki: url, tiddler}) => {
 		await desktop.ask("copy-link", url, tiddler || "");
@@ -339,7 +346,7 @@ exports.startup = function() {
 	function showSync(state) {
 		shared = state;
 		const {role, hub, pairing} = state, away = time => time ? say("Settings/Devices/LastSeen", when(time)) : say("Sync/Away"), here = (is, time) => is ? say("Settings/Devices/Connected") : away(time);
-		const text = (l, time) => l.working ? fill("Working", l.name) : l.why ? fill("Failed", l.name) : !l.ready ? fill("Waiting", l.name) : l.time ? fill("Synced", l.name) + (time ? " · " + when(l.time) : "") : fill("NotYet", l.name);
+		const text = (l, time) => l.asked ? fill("Asks", l.name) : l.waits ? fill("WaitsFor", l.name) : l.working ? fill("Working", l.name) : l.why ? fill("Failed", l.name) : !l.ready ? fill("Waiting", l.name) : l.time ? fill("Synced", l.name) + (time ? " · " + when(l.time) : "") : fill("NotYet", l.name);
 		keepSame(SYNC, [
 			{title: SYNC, role, name: state.name, port: String(state.port), problem: state.problem, folder: state.folder, hub: hub ? hub.name : "", "hub-state": !hub || hub.here ? "" : hub.refused ? "refused" : "away", "hub-text": hub ? here(hub.here, hub.time) : ""},
 			...(pairing ? [{title: SYNC + "-pairing", step: pairing.step, digits: pairing.digits, name: pairing.name, why: pairing.why}] : []),
@@ -347,7 +354,7 @@ exports.startup = function() {
 			...state.devices.map(d => { const count = state.links.filter(l => l.device === d.id).length; return {title: SYNC + "-device/" + d.id, id: d.id, name: d.name, state: d.here ? "" : say("Sync/Away"), text: here(d.here, d.time) + " · " + say("Settings/Devices/Count", count)}; }),
 			// For the list of wikis, the computer in the middle is a device like any other
 			...(hub ? [{title: SYNC + "-device/hub", id: "hub", name: hub.name, state: hub.here ? "" : say("Sync/Away"), text: here(hub.here, hub.time)}] : []),
-			...state.links.map(l => ({title: SYNC + "-link/" + l.n, n: String(l.n), wiki: l.url, device: l.device || "hub", name: l.name || "", text: text(l, true), short: text(l), why: l.why, waiting: String(l.waiting), state: l.why ? "failed" : l.working ? "working" : l.here ? "here" : "away",
+			...state.links.map(l => ({title: SYNC + "-link/" + l.n, n: String(l.n), wiki: l.url, device: l.device || "hub", name: l.name || "", text: text(l, true), short: text(l), why: l.why, waiting: String(l.waiting), asked: yes(l.asked), state: l.why ? "failed" : l.working ? "working" : l.here ? "here" : "away",
 				decide: l.waiting ? l.whole ? say("Sync/DecideWhole") : say("Sync/Decide", l.waiting) : ""})),
 			// These are written by the windows
 			...["-same", "-address", "-code", "-joining", "-copied"].flatMap(name => wiki.allTitles().filter(t => t === SYNC + name || t.startsWith(SYNC + name + "/")).map(fieldsOf))
@@ -408,6 +415,7 @@ exports.startup = function() {
 	});
 	on("sync-link-cancel", () => clear("sync-same"));
 	on("sync-stop", n => desktop.ask("sync-stop", n));
+	on("sync-agree", (n, {wiki: url}) => desktop.ask("sync-agree", n, "yes", url));
 
 	// Tiddlers that were changed on both sides, and wikis that nobody can look into
 	let deciding = false;

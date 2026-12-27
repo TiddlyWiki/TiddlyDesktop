@@ -7,7 +7,7 @@ are three versions to compare. The copy is always what the page has last known, 
 that has not been loaded again still does not have the other side's changes, so its next save is merged again.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), crypto = require("crypto"), {save, backup, resolveTarget, writeWiki} = require("./save"), {merge} = require("./merge"), {isEncrypted} = require("./tiddlers"), {tidy, stampOf} = require("./files");
+const fs = require("fs"), path = require("path"), crypto = require("crypto"), {save, backup, resolveTarget, writeWiki, isDisguised} = require("./save"), {merge} = require("./merge"), {isEncrypted} = require("./tiddlers"), {tidy, stampOf} = require("./files");
 const sumOf = data => crypto.createHash("sha1").update(data).digest("hex");
 
 class Guard {
@@ -51,7 +51,7 @@ class Guard {
 		this.taken = [];
 		this.kept = null;
 		try {
-			if(!text || resolveTarget(this.file, claimed, this.kind) !== this.file || !fs.existsSync(this.file)) { return this.write(options, text, text); }
+			if(!text || isDisguised(text, this.kind) || resolveTarget(this.file, claimed, this.kind) !== this.file || !fs.existsSync(this.file)) { return this.write(options, text, text); }
 			const outside = this.changed();
 			if(!outside && !this.stale) { return this.write(options, text, text); }
 			const theirs = fs.readFileSync(this.file, "utf8");

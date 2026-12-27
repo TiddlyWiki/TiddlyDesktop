@@ -176,6 +176,11 @@ Sync/Synced: synced with $1
 Sync/Working: syncing with $1 …
 Sync/Waiting: goes to $1 as soon as it can be reached
 Sync/NotYet: not synced with $1 yet
+Sync/WaitsFor: has to be allowed on $1
+Sync/Asks: “$1” wants to keep this wiki the same there, too.
+Sync/AsksHint: It then gets everything in this wiki, and can change it.
+Sync/Agree: Allow
+Sync/Refuse: Do not allow
 Sync/Failed: not synced with $1
 Sync/Away: not connected
 Sync/Decide/one: $1 tiddler to decide
@@ -219,10 +224,12 @@ Settings/Devices/PasteInstead: Or paste the code here
 Settings/Devices/Connect: Connect
 Settings/Devices/Connecting: Connecting …
 Settings/Devices/Compare: “$1” wants to sync with this computer. Does it show this number, too?
+Settings/Devices/CompareThere: Does the computer show this number, too?
 Settings/Devices/Yes: Yes, allow it
+Settings/Devices/Same: Yes, it does
 Settings/Devices/No: No
 Settings/Devices/Own: Only allow devices of your own. A wiki can contain programs, so whoever can write into your wiki can do everything a wiki can do.
-Settings/Devices/AllowThere: Does the computer show this number, too? Then allow it there.
+Settings/Devices/AllowThere: Now confirm it on the other device, too.
 Settings/Devices/Connected: connected
 Settings/Devices/LastSeen: last connected: $1
 Settings/Devices/Count/one: $1 wiki
@@ -535,6 +542,8 @@ App/Phone/NoHelper: TiddlyDesktop's helper process does not start on this device
 App/Sync/NotUnicode: This wiki is not written in UTF-8, so it cannot be synced. Open it and save it once.
 App/Sync/NotAWiki: What the other device has sent is not a TiddlyWiki.
 App/Sync/PortTaken: Another program uses port $1.
+App/Sync/OtherKind: The other device has sent another kind of wiki than this one. Nothing has been changed.
+App/Sync/TooMany: That is too much for one day. The other device may add $1.
 App/Sync/NoLink: This wiki is not synced any more.
 App/Sync/OtherVersion: The two devices have different versions of TiddlyDesktop that do not understand each other. Bring both up to date.
 App/Sync/Away: “$1” cannot be reached at the moment.
@@ -545,6 +554,7 @@ App/Sync/IsMiddle: Other devices sync with this computer already. Remove them fi
 App/Sync/TooLate: The code was not used within five minutes.
 App/Sync/Broken: The connection has been lost. Try it again with a new code.
 App/Sync/Refused: The computer has not allowed it.
+App/Sync/RefusedThere: The other device has not allowed it.
 App/Sync/NoCode: This is not a code from TiddlyDesktop.
 App/Sync/CodeUsed: This code has been used already or is too old. Make a new one.
 App/Sync/ScanHint: On the computer, choose “Settings”, “Devices”, “Add a device”, and hold the camera over the code.

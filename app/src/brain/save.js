@@ -3,7 +3,7 @@ The save engine. Every byte that reaches a single-file wiki goes through writeWi
 Plain Node with no GUI code, so Android can share it.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {say} = require("./texts");
+const fs = require("fs"), path = require("path"), {say} = require("./texts"), {isWiki, kindIn} = require("./files");
 
 const pause = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
@@ -55,19 +55,28 @@ Returns null to refuse.
 
 A TW5 window owns exactly one file. Classic writes up to four in one save (wiki, backup, empty
 template, RSS feed), so it may also write beside its wiki, or anywhere if the file is named after
-the wiki, because its backup folder option may point outside. Never redirect a refused path onto the
-wiki: that would overwrite the wiki with its own backup.
+the wiki, because its backup folder option may point outside. The page may have come from somebody
+else, so it cannot write over what is there already, apart from
+- what is named after the wiki, beside it or in a folder below
+- the empty template, and pages that are no wikis, right beside it
+Outside, it only makes new pages: a wiki may be called "settings", and settings.xml is something else.
+Never redirect a refused path onto the wiki: that would overwrite the wiki with its own backup.
 */
 function resolveTarget(own, claimed, kind) {
 	own = path.resolve(own);
 	if(!claimed || kind !== "classic") { return own; }
 	claimed = path.resolve(claimed);
 	if(claimed === own) { return own; }
-	const name = path.basename(claimed), stem = path.basename(own, path.extname(own)) + ".",
-		beside = claimed.startsWith(path.dirname(own) + path.sep),
+	const name = path.basename(claimed), stem = path.basename(own, path.extname(own)) + ".", isPage = /\.html?$/i.test(name),
+		beside = claimed.startsWith(path.dirname(own) + path.sep), right = path.dirname(claimed) === path.dirname(own),
 		namedAfter = name !== path.basename(own) && name.startsWith(stem);
-	return (beside || namedAfter) && /\.(?:html?|xml)$/i.test(name) ? claimed : null;
+	if(!(beside || namedAfter) || !(isPage || /\.xml$/i.test(name))) { return null; }
+	return (beside && namedAfter) || (isThere(claimed) ? right && isPage && (name === "empty.html" || !isOther(claimed)) : isPage || right) ? claimed : null;
 }
+const isThere = file => { try { fs.lstatSync(file); return true; } catch(e) { return e.code !== "ENOENT"; } };
+const isOther = file => { try { return isWiki(fs.readFileSync(file, "latin1")); } catch(e) { return true; } };
+// A page of TiddlyWiki 5 that made a Classic wiki out of itself could do what is said above the next time
+const isDisguised = (text, kind) => kind !== "classic" && kindIn(text) === "classic";
 
 // Same place, naming and setting ($:/TiddlyDesktop/BackupPath) as ever, so old and new backups sit together
 const backupFolder = (file, pattern) => path.resolve(path.dirname(file),
@@ -95,7 +104,7 @@ function backup(file, pattern) {
 function save({own, claimed, text, kind, backups, backupPath}) {
 	try {
 		const target = resolveTarget(own, claimed, kind);
-		if(!target) { return say("Save/NotThere", claimed); }
+		if(!target || isDisguised(text, kind)) { return say("Save/NotThere", claimed || own); }
 		// Classic makes its own backups
 		if(backups && kind !== "classic") { backup(target, backupPath); }
 		writeWiki(target, text);
@@ -105,4 +114,4 @@ function save({own, claimed, text, kind, backups, backupPath}) {
 	}
 }
 
-module.exports = {save, writeWiki, resolveTarget, backup, backupFolder};
+module.exports = {save, writeWiki, resolveTarget, isDisguised, backup, backupFolder};

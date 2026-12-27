@@ -1295,7 +1295,7 @@ const groups = {
 
 	// The sync with a computer. That is brain/devices.js in this process, which an emulator finds at 10.0.2.2. More of it is tested in app/test.
 	async sync() {
-		const {program, textsIn} = require("../../app/test/devices"), root = fs.mkdtempSync("/tmp/td-sync-"), desk = program(root, "Desk", ["10.0.2.2"]), SETTINGS = /title:.*Settings|openTiddler=.*Settings/;
+		const {program, textsIn, arrivesAt} = require("../../app/test/devices"), root = fs.mkdtempSync("/tmp/td-sync-"), desk = program(root, "Desk", ["10.0.2.2"]), SETTINGS = /title:.*Settings|openTiddler=.*Settings/;
 		const texts = file => { const local = path.join(root, "copy.html"); fs.writeFileSync(local, phone.read(file)); return textsIn(local); }, state = title => back("$tw.wiki.getTiddlerText('$:/temp/Quicksilver/" + title + "')"), field = (title, name) => back("($tw.wiki.getTiddler('$:/temp/Quicksilver/" + title + "')||{fields:{}}).fields[" + JSON.stringify(name) + "]");
 		const inWindow = (title, code) => back("(w=>w&&(d=>" + code + ")(w.doc))($tw.desktop.windowList.windows.get(" + JSON.stringify(title) + "))"), settings = code => inWindow("$:/TiddlyDesktop/Settings", code), DECIDE = "$:/Quicksilver/Decide";
 		const button = text => "[...d.querySelectorAll('button')].find(b=>b.textContent.trim()===" + JSON.stringify(text) + ")", press = (title, what) => until(() => inWindow(title, "(b=>b?(b.click(),true):false)(" + what + ")"), 6000), shows = (title, text) => until(() => inWindow(title, "d.body.textContent.includes(" + JSON.stringify(text) + ")"), 8000);
@@ -1332,7 +1332,11 @@ const groups = {
 				"const stream=c.captureStream(15);navigator.mediaDevices.getUserMedia=async()=>stream;begin();})()");
 			ok("it reads the code", await until(() => desk.devices.now().pairing && desk.devices.now().pairing.step === "digits", 15000), JSON.stringify(desk.devices.now().pairing) + await field("sync-pairing", "why"));
 			ok("both show the same digits", await shows("$:/TiddlyDesktop/Settings", (desk.devices.now().pairing || {digits: "none"}).digits) && desk.devices.now().pairing.name === "Pocket");
-			await desk.ask("allow", true);
+			const allowed = desk.ask("allow", true);
+			await sleep(400);
+			ok("not before somebody has compared them on the phone, too", !desk.devices.now().devices.length && await shows("$:/TiddlyDesktop/Settings", "Does the computer show this number, too?"));
+			await press("$:/TiddlyDesktop/Settings", button("Yes, it does"));
+			await allowed;
 			ok("connected", await until(async() => (desk.devices.now().devices[0] || {}).here && await field("sync", "role") === "device", 8000) && await shows("$:/TiddlyDesktop/Settings", "This device syncs with “Desk”."));
 			ok("a code works only once", !desk.devices.now().pairing && code.length > 50);
 			phone.back();
@@ -1345,7 +1349,7 @@ const groups = {
 			await inRow("Notes", ".td-wikilist-button-advanced");
 			await inRow("Notes", ".td-wikilist-button-sync");
 			await until(() => page("(b=>b?(b.click(),true):false)(document.querySelector('.td-sync input[type=checkbox]'))"), 5000);
-			const there = path.join(desk.docs, "Synced", "Notes.html");
+			const there = arrivesAt(desk, "Notes");
 			ok("a wiki goes to the computer", await until(() => fs.existsSync(there) && textsIn(there).Mine === TEXT, 10000));
 			ok("the list says so", await until(() => page("/synced with Desk/.test(" + row("Notes") + ".innerText)"), 5000));
 
@@ -1419,11 +1423,20 @@ const groups = {
 			// One from the computer
 			const recipes = desk.add("Recipes.html", [{title: "Soup", text: "water"}], "Recipes");
 			await desk.ask("link", "wikifile://" + recipes, desk.devices.now().devices[0].id);
-			ok("a wiki from the computer comes into the list", await until(() => page("/synced with Desk/.test((" + row("Recipes") + "||{innerText:''}).innerText)"), 10000) && texts(HOME + "/Synced/Recipes.html").Soup === "water");
+			ok("a wiki from the computer comes into the list", await until(() => page("/synced with Desk/.test((" + row("Recipes") + "||{innerText:''}).innerText)"), 10000) && texts(HOME + "/Synced/Recipes/Recipes.html").Soup === "water");
+			// The computer wants to have one that is here already
+			await desk.ask("stop", desk.links().find(l => l.url.endsWith("Recipes.html")).n);
+			await until(() => page("!/synced with/.test(" + row("Recipes") + ".innerText)"), 6000);
+			desk.save(recipes, {Bread: "flour"});
+			const id = desk.devices.now().devices[0].id, found = await until(async() => (desk.devices.store.devices[0].wikis || []).find(w => w.name === "Recipes.html"), 6000);
+			await desk.ask("link", "wikifile://" + recipes, id, found.ref);
+			ok("a wiki that is on the phone already needs a yes there", await until(() => page("/“Desk” wants to keep this wiki the same there, too/.test(" + row("Recipes") + ".innerText)"), 8000) && !texts(HOME + "/Synced/Recipes/Recipes.html").Bread);
+			await until(() => page("(b=>b?(b.click(),true):false)([..." + row("Recipes") + ".querySelectorAll('.td-sync-asks button')].find(b=>b.innerText.trim()==='Allow'))"), 4000);
+			ok("then both are brought together", await until(() => texts(HOME + "/Synced/Recipes/Recipes.html").Bread === "flour", 10000));
 			await back("$tw.rootWidget.dispatchEvent({type:'quicksilver-sync-settings'});1");
 			await press("$:/TiddlyDesktop/Settings", button("Disconnect"));
 			ok("disconnected on both sides", await until(async() => !desk.devices.now().role && !await field("sync", "role"), 6000));
-			ok("both keep their files", phone.exists(HOME + "/Synced/Recipes.html") && fs.existsSync(there));
+			ok("both keep their files", phone.exists(HOME + "/Synced/Recipes/Recipes.html") && fs.existsSync(there));
 			phone.back();
 
 			// Without access to files there is nothing to sync

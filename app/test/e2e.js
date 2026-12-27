@@ -1640,7 +1640,7 @@ The sync, in the windows and with a wiki that is open. The other device is anoth
 data, that talks to the program over a real connection. What can go wrong between the two is tested in devices.js.
 */
 async function sync() {
-	const {program, textsIn} = require("./devices"), DECIDE = "$:/Quicksilver/Decide", SETTINGS = "$:/TiddlyDesktop/Settings", state = () => shell.devices.now(), row = name => rowOf(name);
+	const {program, textsIn, arrivesAt} = require("./devices"), DECIDE = "$:/Quicksilver/Decide", SETTINGS = "$:/TiddlyDesktop/Settings", state = () => shell.devices.now(), row = name => rowOf(name);
 	const press = (name, code) => until(() => win(name).webContents.executeJavaScript("(e => { if(!e) { return false; } e.click(); return true; })(" + code + ")"), 6000), shown = name => win("backstage://" + name).webContents.executeJavaScript("document.body.innerText");
 	const send = (type, param) => back("$tw.rootWidget.dispatchEvent({type: 'quicksilver-" + type + "', param: " + JSON.stringify(param || "") + "}); 1"), IN_SETTINGS = "backstage://" + SETTINGS, button = text => "[...document.querySelectorAll('button')].find(b => b.innerText.trim() === " + JSON.stringify(text) + ")";
 	await until(() => shell.ready);
@@ -1661,6 +1661,8 @@ async function sync() {
 		ok("both show the same digits", await until(async() => (await shown(SETTINGS)).includes(phone.devices.now().pairing.digits) && /“Phone” wants to sync/.test(await shown(SETTINGS)), 5000));
 		ok("nothing is allowed yet", !state().devices.length && !phone.devices.now().hub);
 		await press(IN_SETTINGS, button("Yes, allow it"));
+		ok("one yes is not enough", await until(async() => /Now confirm it on the other device/.test(await shown(SETTINGS)), 4000) && !state().devices.length && !phone.devices.now().hub);
+		await phone.ask("allow", true);
 		ok("now they know each other", await until(async() => phone.devices.now().hub && phone.devices.now().hub.here && /Phone\s+connected · 0 wikis/.test(await shown(SETTINGS)), 6000), await shown(SETTINGS));
 		ok("this one by the name in its settings", phone.devices.now().hub.name === "Desk");
 
@@ -1672,7 +1674,7 @@ async function sync() {
 			return press(LIST, row("Notes") + ".querySelector('.td-wikilist-button-sync')");
 		};
 		await devices();
-		const tick = "document.querySelector('.td-sync input[type=checkbox]')", there = path.join(phone.docs, "Synced", "Notes.html");
+		const tick = "document.querySelector('.td-sync input[type=checkbox]')", there = arrivesAt(phone, "Notes");
 		phone.add("notes.html", [{title: "X", text: "x"}]);
 		await until(() => (shell.devices.store.devices[0].wikis || []).length === 1);
 		await press(LIST, tick);
@@ -1744,7 +1746,20 @@ async function sync() {
 		// One that comes from the phone
 		const recipes = phone.add("Recipes.html", [{title: "Soup", text: "water"}], "Recipes");
 		await phone.ask("link", "wikifile://" + recipes, "hub");
-		ok("a wiki from the phone comes into the list", await until(() => page("!!" + row("Recipes") + " && /synced with Phone/.test(" + row("Recipes") + ".innerText)"), 8000) && texts(path.join(WORK, "Synced", "Recipes.html")).Soup === "water");
+		ok("a wiki from the phone comes into the list", await until(() => page("!!" + row("Recipes") + " && /synced with Phone/.test(" + row("Recipes") + ".innerText)"), 8000) && texts(path.join(WORK, "Synced", "Recipes", "Recipes.html")).Soup === "water");
+		// The phone wants to have one that is here already
+		await phone.ask("stop", phone.links().find(l => l.url.endsWith("Recipes.html")).n);
+		await until(() => state().links.length === 1, 4000);
+		phone.save(recipes, {Bread: "flour"});
+		const wish = async() => { const [found] = await phone.ask("link", "wikifile://" + recipes, "hub"); return phone.ask("link", "wikifile://" + recipes, "hub", found.ref); };
+		await wish();
+		const asks = "(" + row("Recipes") + ".querySelector('.td-sync-asks') || {innerText: ''})", answer = text => "[..." + row("Recipes") + ".querySelectorAll('.td-sync-asks button')].find(b => b.innerText.trim() === " + JSON.stringify(text) + ")";
+		ok("a wiki that is here already needs a yes", await until(() => page("/“Phone” wants to keep this wiki the same there, too/.test(" + asks + ".innerText)"), 5000) && !texts(path.join(WORK, "Synced", "Recipes", "Recipes.html")).Bread, await page(row("Recipes") + ".innerText"));
+		await press(LIST, answer("Do not allow"));
+		ok("without it, nothing happens", await until(() => phone.links().length === 1 && state().links.length === 1, 5000) && await until(() => page("!" + asks + ".innerText"), 3000) && !texts(path.join(WORK, "Synced", "Recipes", "Recipes.html")).Bread);
+		await wish();
+		await press(LIST, answer("Allow"));
+		ok("with it, both are brought together", await until(() => texts(path.join(WORK, "Synced", "Recipes", "Recipes.html")).Bread === "flour", 8000) && await until(() => page("/synced with Phone/.test(" + row("Recipes") + ".innerText) && !" + asks + ".innerText"), 5000));
 		await close(r);
 		r = null;
 		phone.save(there, {There: "while it was closed"});
@@ -1765,17 +1780,29 @@ async function sync() {
 		await until(() => win(IN_SETTINGS).webContents.executeJavaScript("!!document.querySelector('.td-sync-paste')"));
 		await back("$tw.wiki.addTiddler({title: '$:/temp/Quicksilver/sync-code', text: " + JSON.stringify(code) + "}); $tw.wiki.addTiddler({title: '$:/temp/Quicksilver/sync-address', text: '127.0.0.1'}); 1");
 		await press(IN_SETTINGS, button("Connect"));
-		ok("with a code that was pasted", await until(async() => { const {pairing} = phone.devices.now(); return pairing && pairing.step === "digits" && (await shown(SETTINGS)).includes(pairing.digits); }, 6000), await shown(SETTINGS));
-		await phone.ask("allow", true);
+		ok("with a code that was pasted", await until(async() => { const {pairing} = phone.devices.now(); return pairing && pairing.step === "digits" && (await shown(SETTINGS)).includes(pairing.digits); }, 6000) && /Does the computer show this number, too/.test(await shown(SETTINGS)), await shown(SETTINGS));
+		const allowed = phone.ask("allow", true);
+		await sleep(300);
+		ok("not before somebody has compared it here", !state().hub);
+		await press(IN_SETTINGS, button("Yes, it does"));
+		await allowed;
 		ok("it syncs with the other computer", await until(async() => state().hub && state().hub.here && /This device syncs with “Phone”/.test(await shown(SETTINGS)), 6000), await shown(SETTINGS));
 		await devices();
 		await press(LIST, tick);
-		ok("a wiki goes there", await until(() => fs.existsSync(path.join(phone.docs, "Synced", "Notes 2.html")) || page("/Is it the same wiki/.test(document.querySelector('.td-sync').innerText)"), 6000));
+		ok("a wiki goes there", await until(() => fs.existsSync(arrivesAt(phone, "Notes 2")) || page("/Is it the same wiki/.test(document.querySelector('.td-sync').innerText)"), 6000));
 		await press(LIST, "[...document.querySelectorAll('.td-sync button')].find(b => /make a new one/.test(b.innerText))");
-		const beside = path.join(phone.docs, "Synced", "Notes 2.html");
+		const beside = arrivesAt(phone, "Notes 2");
 		ok("beside the one that is there", await until(() => textsIn(beside).Mine === "phone", 6000));
 		phone.save(beside, {Here: "from the other computer"});
 		ok("and back", await until(() => texts(file).Here === "from the other computer", 8000));
+		// What the other device says went wrong is text, and nothing that this wiki, which may do everything, does
+		const wikitext = "<$text text='made'/> <b>bold</b> [[Mine]] {{$:/SiteTitle}} <script>window.bad = 1;</script>";
+		for(const g of phone.devices.guests.values()) { g.line.answers = Object.assign({}, g.line.answers, {offer: () => { throw Object.assign(new Error(), {told: wikitext}); }}); }
+		await send("sync-link", state().links.length ? "wikifile://" + path.join(WORK, "Synced", "Recipes", "Recipes.html") : "");
+		const alarm = "document.querySelector('.tc-alert-body')";
+		ok("a message from another device is nothing but text", await until(() => page("!!" + alarm), 5000) && await page(alarm + ".textContent.trim()") === wikitext && await page("!" + alarm + ".querySelector('b, a, script') && !window.bad"), await page(alarm + " && " + alarm + ".innerHTML"));
+		await send("sync-link", "wikifile://" + path.join(WORK, "Synced", "Recipes", "Recipes.html"));
+		ok("the same one again is counted", await until(() => page("document.querySelectorAll('.tc-alert').length === 1 && /2/.test((document.querySelector('.tc-alert-highlight') || {innerText: ''}).innerText)"), 4000), await page("[...document.querySelectorAll('.tc-alert')].map(a => a.innerText).join()"));
 		await press(IN_SETTINGS, button("Disconnect"));
 		ok("disconnected on both sides", await until(() => !state().role && !phone.devices.now().role, 5000));
 	} finally { await phone.devices.close(); }

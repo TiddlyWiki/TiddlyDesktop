@@ -24,6 +24,12 @@ tags: $:/TiddlyDesktop/Settings
 <p class="tc-muted"><<say Own>></p>
 </$list>
 <$list filter="[<step>match[compare]]" variable="ignore">
+<p><<say CompareThere>></p>
+<div class="td-sync-digits"><$text text={{$:/temp/Quicksilver/sync-pairing!!digits}}/></div>
+<div class="td-row"><$button message="quicksilver-sync-allow" param="yes" class="td-button td-primary"><<say Same>></$button><$button message="quicksilver-sync-allow" param="no" class="td-button"><<say No>></$button></div>
+<p class="tc-muted"><<say Own>></p>
+</$list>
+<$list filter="[<step>match[agreed]] [<step>match[there]]" variable="ignore">
 <p><<say AllowThere>></p>
 <div class="td-sync-digits"><$text text={{$:/temp/Quicksilver/sync-pairing!!digits}}/></div>
 <div class="td-row"><$button message="quicksilver-sync-cancel" class="td-button"><$text text={{$:/language/TiddlyDesktop/Common/Cancel}}/></$button></div>

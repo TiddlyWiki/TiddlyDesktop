@@ -32,8 +32,12 @@ public class Cloud extends DocumentsProvider {
     @Override public Cursor queryDocument(String id, String[] wanted) { return rows(id.equals("one")); }
     @Override public Cursor queryChildDocuments(String parent, String[] wanted, String order) { return rows(true); }
     @Override public ParcelFileDescriptor openDocument(String id, String mode, CancellationSignal stop) throws FileNotFoundException {
-        File file = new File(getContext().getCacheDir(), "one");
-        try (FileOutputStream out = new FileOutputStream(file)) { out.write(PICTURE); } catch (IOException e) { throw new FileNotFoundException(e.toString()); }
-        return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
+        // One for each, as the page and the app may read it at the same time. It is gone when it is closed.
+        File file = null;
+        try {
+            file = File.createTempFile("one", null, getContext().getCacheDir());
+            try (FileOutputStream out = new FileOutputStream(file)) { out.write(PICTURE); }
+            return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
+        } catch (IOException e) { throw new FileNotFoundException(e.toString()); } finally { if (file != null) file.delete(); }
     }
 }

@@ -581,6 +581,31 @@ try {
 	assert.equal(resolveTarget(own, at("..", "w.html"), "classic"), null);
 	assert.equal(resolveTarget(own, at("..", "evil.html"), "classic"), null);
 	assert.equal(resolveTarget(own, at("run.sh"), "classic"), null);
+	{
+		// What is there already and is another wiki stays as it is. What Classic writes itself does not.
+		const folder = path.join(dir, "beside"), wiki = "<html><div id=\"storeArea\"></div></html>", mine = path.join(folder, "w.html");
+		fs.mkdirSync(path.join(folder, "sub"), {recursive: true});
+		for(const name of ["other.html", "sub/w.html", "w.html", "w.xml", "empty.html", "w.2026.html", "sub/w.old.html", "sub/empty.html"]) { fs.writeFileSync(path.join(folder, name), wiki); }
+		for(const name of ["feed.xml", "page.html", "sub/page.html"]) { fs.writeFileSync(path.join(folder, name), "<rss/>"); }
+		const may = name => resolveTarget(mine, path.join(folder, name), "classic") === path.join(folder, name);
+		assert.deepEqual(["w.html", "w.xml", "empty.html", "w.2026.html", "sub/w.old.html", "page.html", "new.html", "new.xml", "sub/new.html"].filter(name => !may(name)), []);
+		assert.deepEqual(["other.html", "sub/w.html", "sub", "feed.xml", "sub/new.xml", "sub/page.html", "sub/empty.html"].filter(may), []);
+		// Outside of its folder, only new pages that are named after it
+		fs.mkdirSync(path.join(dir, "away"));
+		for(const name of ["w.old.html", "w.xml"]) { fs.writeFileSync(path.join(dir, "away", name), "x"); }
+		assert.deepEqual(["w.old.html", "w.xml", "w.new.xml", "w.new.html", "new.html"].map(name => resolveTarget(mine, path.join(dir, "away", name), "classic") !== null), [false, false, false, true, false]);
+		// No page of TiddlyWiki 5 makes a Classic wiki out of itself
+		const before = fs.readFileSync(mine, "utf8"), disguised = "<html><div id=\"shadowArea\"></div><div id=\"storeArea\"></div></html>", {Guard} = require("../src/brain/guard");
+		assert.match(save({own: mine, claimed: null, text: disguised, kind: "tw5", backups: false}), /may not write/);
+		const guard = new Guard(mine, "tw5", path.join(folder, "open"));
+		assert.match(guard.save(null, disguised, {backups: false}), /may not write/);
+		guard.close();
+		assert.equal(fs.readFileSync(mine, "utf8"), before);
+		assert.equal(save({own: mine, claimed: null, text: disguised, kind: "classic", backups: false}), true);
+		// Which kind: only what is really in the page counts, not what somebody has written
+		assert.deepEqual([wiki, "<div id=shadowArea>", "<div title='x' id=\"shadowArea\">", "id=\"shadowArea\"", "&lt;div id=\"shadowArea\"&gt;<div id=\"storeArea\">"].map(files.kindIn), ["tw5", "classic", "classic", "tw5", "tw5"]);
+		assert.deepEqual([wiki, "<div id=\"encryptedStoreArea\">", "<script class=\"tiddlywiki-tiddler-store\">", "id=\"storeArea\"", ""].map(files.isWiki), [true, true, true, false, false]);
+	}
 	assert.equal(files.inside(dir, "/../../etc/passwd"), null);
 	assert.equal(files.inside(dir, "/%2e%2e/%2e%2e/etc/passwd"), null);
 	assert.equal(files.inside(dir, "/a%20b.png"), at("a b.png"));

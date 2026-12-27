@@ -26,7 +26,7 @@ function inspect(target) {
 	if(stat.isDirectory()) { return fs.existsSync(path.join(target, "tiddlywiki.info")) ? {kind: "folder", twice: false} : null; }
 	if(!/\.(?:html?|hta)$/i.test(target)) { return null; }
 	const text = fs.readFileSync(target, "latin1");
-	return /\bid=["']?shadowArea\b/.test(text) ? {kind: "classic", twice: false} : {kind: "tw5", twice: !text.includes("customSaver"), encrypted: isEncrypted(text)};
+	return kindIn(text) === "classic" ? {kind: "classic", twice: false} : {kind: "tw5", twice: !text.includes("customSaver"), encrypted: isEncrypted(text)};
 }
 
 /*
@@ -99,4 +99,7 @@ function tidy(file) {
 	try { fs.rmSync(file, {recursive: true, force: true}); } catch(e) { /* until the next time */ }
 }
 
-module.exports = {inspect, versionOf, older, isMedia, contains, inside, serveFile, fileUrl, tidy, stampOf};
+// Is a text a wiki at all, and which kind? What somebody has written in a tiddler does not count, there a "<" is never written as such.
+const isWiki = text => /<[^<>]*\bid=["']?(?:shadowArea|storeArea|encryptedStoreArea)\b|<[^<>]*\bclass=["']?tiddlywiki-tiddler-store\b/.test(text), kindIn = text => text.includes("shadowArea") && /<[^<>]*\bid=["']?shadowArea\b/.test(text) ? "classic" : "tw5";
+
+module.exports = {inspect, isWiki, kindIn, versionOf, older, isMedia, contains, inside, serveFile, fileUrl, tidy, stampOf};

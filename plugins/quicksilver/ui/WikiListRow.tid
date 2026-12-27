@@ -67,6 +67,7 @@ title: WikiListRow
 </div>
 </div>
 {{||$:/Quicksilver/ui/update}}
+{{||$:/Quicksilver/ui/sync-question}}
 <$reveal type="nomatch" state="""$:/TiddlyDesktop/Config/advanced/$(currentTiddler)$""" text="">
 <div class="td-wiki-advanced tc-popup-handle">
 <$list filter="[all[current]prefix[wikifile://]]">
