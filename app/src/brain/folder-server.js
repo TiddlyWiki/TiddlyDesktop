@@ -3,10 +3,17 @@ Starts, talks to and stops the server process of a folder wiki.
 */
 "use strict";
 const fs = require("fs"), os = require("os"), path = require("path"), http = require("http"), crypto = require("crypto"),
-	{spawn} = require("child_process"), {Readable} = require("stream"), {ask, historyOf} = require("./helper"), {say} = require("./texts");
+	{spawn} = require("child_process"), {Readable} = require("stream"), {ask, historyOf} = require("./helper"), foreign = require("./foreign"), {say} = require("./texts");
 
 const HOP = new Set(["connection", "keep-alive", "transfer-encoding", "host", "origin", "referer", "accept-encoding", "content-length"]);
 const running = new Set();
+/*
+A sync works with wikis that no window shows, too, see folders.js. It then has a server of its own. Two for the same folder would not know of each other, and one would
+write over what the other has written. So the one of a window always comes first.
+windows: the servers of windows, from the moment in which they are about to start; behind: folder -> the server of a sync
+*/
+const windows = new Set(), behind = new Map(), hearing = new Set(), keyOf = folder => path.resolve(folder);
+const over = () => Object.assign(new Error("This server is not the one for its wiki any more"), {changed: true});
 /*
 Milliseconds. Without these, a server that hangs would keep its wiki from ever saving again, and the program from ending.
 alive: from its start to the first line of folder-child.js, which does not depend on the wiki
@@ -15,8 +22,9 @@ silent: how long it may then say nothing at all, while it opens its socket or so
 stop: it stops waiting for its last writes by itself after 15 s, and then keeps a version of the wiki
 early: the same for one that is not ready yet, so nothing has been given to it
 again: how long what it has accepted is remembered here, because it writes a moment later
+idle: how long one that no window needs stays after it has been asked something
 */
-const LIMITS = {alive: 20000, ready: 180000, silent: 60000, stop: 45000, early: 5000, again: 10000};
+const LIMITS = {alive: 20000, ready: 180000, silent: 60000, stop: 45000, early: 5000, again: 10000, idle: 20000};
 // Counts only the time in which this program runs. A phone, or a computer that sleeps, stops all its programs at once, so nobody is late then.
 function after(ms, what) {
 	const step = Math.min(ms, 1000), timer = setInterval(() => { if((ms -= step) <= 0) { clearInterval(timer); what(); } }, step);
@@ -49,19 +57,22 @@ class FolderServer {
 	keep: whether to keep versions
 	languages: for the backstage wiki on a phone, what the user prefers, such as "de-AT,en". See speak.js.
 	limits: others than LIMITS, for the tests
+	alone: no window shows this wiki
 	*/
-	constructor(folder, {bootPath, data, network = null, onNetworkError = () => {}, keep = true, languages = "", limits = {}}) {
-		Object.assign(this, {folder, bootPath, data, network, onNetworkError, languages, history: keep ? historyOf(data, folder) : null, log: "", up: false, heard: 0, limits: Object.assign({}, LIMITS, limits), written: new Map()});
+	constructor(folder, {bootPath, data, network = null, onNetworkError = () => {}, keep = true, languages = "", limits = {}, alone = false}) {
+		Object.assign(this, {alone, given: false, asked: new Map(), counter: 0, folder, bootPath, data, network, onNetworkError, languages, history: keep ? historyOf(data, folder) : null, log: "", up: false, heard: 0, limits: Object.assign({}, LIMITS, limits), written: new Map()});
 	}
 
 	// Resolves once the server accepts requests. Safe to call again: restarts a server that has died.
 	start() {
+		if(this.given) { return Promise.reject(over()); }
 		if(!this.ready) {
-			// The same wiki may have been closed a moment ago. Its last edits have to be on the disk before we read it.
-			this.ready = Promise.all([...running].filter(s => s !== this && s.folder === this.folder && s.stopping).map(s => s.exited)).then(() => this.launch())
+			if(!this.alone) { windows.add(this); }
+			// The same wiki may have been closed a moment ago, or a sync may be at it. The last edits have to be on the disk before we read it.
+			this.ready = Promise.all([...running].filter(s => s !== this && s.folder === this.folder && s.stopping).map(s => s.exited).concat(this.alone ? [] : release(this.folder))).then(() => { if(this.given) { throw over(); } return this.launch(); })
 				// One that hangs is an accident of the computer, not of the wiki
 				.catch(e => { if(!this.hung || this.stopping) { throw e; } return this.launch(); }).then(() => this.repeat());
-			this.ready.catch(() => { this.ready = null; });
+			this.ready.catch(() => { this.ready = null; windows.delete(this); });
 		}
 		return this.ready;
 	}
@@ -74,7 +85,12 @@ class FolderServer {
 		// A folder wiki can contain server-side code. It may read, but write only to its own folder.
 		// Older Node versions, as in the build for older Macs, know the switch by its first name.
 		if(this.history) { fs.mkdirSync(this.history, {recursive: true}); }
-		const args = [flags.has("--permission") ? "--permission" : "--experimental-permission", "--allow-fs-read=*"].concat(
+		// Another device can write into it, and so put programs into it. Then it can read no more than it needs.
+		const closed = foreign.isForeign(this.data, this.folder), cache = cacheFile(this.data, this.bootPath);
+		if(closed && [].concat(infoIn(this.folder).includeWikis || []).length) { throw new Error(say("Sync/Includes")); }
+		const args = [flags.has("--permission") ? "--permission" : "--experimental-permission"].concat(
+			closed ? foreign.together([this.folder, this.dir, this.history, path.dirname(cache), ...foreign.programs(this.bootPath)]).map(d => "--allow-fs-read=" + path.join(d, "*")) : "--allow-fs-read=*",
+			closed && this.network && this.network.credentials ? "--allow-fs-read=" + path.resolve(this.folder, this.network.credentials) : []).concat(
 			// Only the "folder/*" form, and no duplicates: Node 20 crashes when one entry contains another
 			[...new Set([this.folder, fs.realpathSync(this.folder), fs.realpathSync(this.dir)].concat(this.history || []))].map(d => "--allow-fs-write=" + path.join(d, "*")),
 			flags.has("--allow-net") ? ["--allow-net"] : [],
@@ -82,7 +98,7 @@ class FolderServer {
 			this.network ? Object.entries(this.network).filter(([, v]) => v).map(([k, v]) => k + "=" + v) : []);
 		this.log = "";
 		const child = this.child = spawn(process.execPath, args, {
-			env: asNode({TD_SOCKET: this.socket, TD_HISTORY: this.history || "", TD_SPEAK: this.languages, TD_CACHE: cacheFile(this.data, this.bootPath)}),
+			env: Object.assign(closed ? foreign.environment() : Object.assign({}, process.env), {ELECTRON_RUN_AS_NODE: "1", TD_SOCKET: this.socket, TD_HISTORY: this.history || "", TD_SPEAK: this.languages, TD_CACHE: cache, TD_CLOSED: closed ? "yes" : ""}),
 			stdio: ["ignore", "pipe", "pipe", "ipc"], windowsHide: true
 		});
 		running.add(this);
@@ -98,6 +114,8 @@ class FolderServer {
 		this.exited = new Promise(resolve => child.once("exit", (code, signal) => {
 			// It is started again when it is needed, so without this nobody would ever learn why
 			if(!this.stopping) { console.error("The server of " + this.folder + " has ended (" + (signal || code) + ") " + this.log.trim()); }
+			// Nor what it has written
+			if(code !== 0) { setImmediate(edited, this.folder); }
 			clearInterval(timer);
 			this.ready = null;
 			// It may not have written the last of what it had accepted
@@ -105,6 +123,9 @@ class FolderServer {
 			this.died = Date.now();
 			this.up = false;
 			running.delete(this);
+			windows.delete(this);
+			for(const {reject} of this.asked.values()) { reject(over()); }
+			this.asked.clear();
 			fs.rm(this.dir, {recursive: true, force: true}, () => {});
 			// Whoever starts this wiki again waits for this, so nobody else is at its versions
 			(this.history ? ask("thin", {folder: this.history}) : Promise.resolve()).catch(() => {}).then(() => resolve(code));
@@ -116,6 +137,12 @@ class FolderServer {
 				if(m.started) { within(this.limits.silent, "listening"); }
 				if(m.ready) { clearInterval(timer); this.up = true; resolve(); setTimeout(() => makeCache(this.data, this.bootPath), 5000).unref(); }
 				if(m.networkError) { this.onNetworkError(m.networkError); }
+				if(m.edited) { edited(this.folder); }
+				if(m.answers && this.asked.has(m.answers)) {
+					const {resolve: done, reject: failed} = this.asked.get(m.answers);
+					this.asked.delete(m.answers);
+					if(m.error === undefined) { done(m.result); } else { failed(m.changed ? Object.assign(new Error(m.error), {changed: true}) : m.key ? Object.assign(new Error(say(m.key)), {told: say(m.key)}) : new Error(m.error)); }
+				}
 			});
 			child.on("error", reject);
 			this.exited.then(() => reject(new Error(this.log.trim() || say("Make/Stopped"))));
@@ -148,7 +175,10 @@ class FolderServer {
 		if(empty) { res.resume(); }
 		return new Response(empty ? null : Readable.toWeb(res), {status: res.statusCode, headers: out});
 	}
-	async pass({method, path, headers, body}) {
+	pass({method, path, headers, body}) {
+		return this.patiently(() => new Promise((resolve, reject) => { http.request({socketPath: this.socket, path, method, headers}, resolve).on("error", reject).end(body || undefined); }));
+	}
+	async patiently(what) {
 		// One that is only slow says so as soon as it gets round to it. One that hangs would hold up everything its page wants to save.
 		const {child} = this;
 		let {heard} = this, missed = 0;
@@ -158,8 +188,32 @@ class FolderServer {
 			if(child.connected) { child.send("there?", () => { /* it may have died already */ }); }
 		}, this.limits.silent / 6);
 		try {
-			return await new Promise((resolve, reject) => { http.request({socketPath: this.socket, path, method, headers}, resolve).on("error", reject).end(body || undefined); });
+			return await what();
 		} finally { clearInterval(timer); }
+	}
+
+	// What a sync asks it, see folder-sync.js
+	async call(what, ...args) {
+		this.calling = (this.calling || 0) + 1;
+		clearTimeout(this.idle);
+		try {
+			await this.start();
+			if(this.given || this.stopping) { throw over(); }
+			const id = ++this.counter, {child} = this;
+			return await this.patiently(() => new Promise((resolve, reject) => {
+				this.asked.set(id, {resolve, reject});
+				child.send({asks: id, what, args}, e => { if(e) { this.asked.delete(id); reject(over()); } });
+			}));
+		} finally {
+			// Several meetings may follow each other
+			if(!--this.calling && this.alone && !this.given) { this.idle = setTimeout(() => release(this.folder), this.limits.idle); this.idle.unref(); }
+		}
+	}
+	// Somebody else is going to work with this folder
+	leave() {
+		this.given = true;
+		clearTimeout(this.idle);
+		return Promise.resolve(this.ready).catch(() => {}).then(() => this.stop()).then(() => {});
 	}
 
 	/*
@@ -187,4 +241,28 @@ class FolderServer {
 	}
 }
 
-module.exports = {FolderServer, running, stopAll: () => Promise.all([...running].map(s => s.stop()))};
+// What is in its tiddlywiki.info, as far as that can be read
+function infoIn(folder) {
+	try { const info = JSON.parse(fs.readFileSync(path.join(folder, "tiddlywiki.info"), "utf8")); return info && typeof info === "object" ? info : {}; } catch(e) { return {}; }
+}
+const edited = folder => { for(const f of hearing) { f(folder); } };
+// Resolves when no sync has a server for this folder any more. Before anything else than TiddlyWiki changes its files, and before a window opens it.
+function release(folder) {
+	const server = behind.get(keyOf(folder));
+	behind.delete(keyOf(folder));
+	return server ? server.leave() : Promise.resolve();
+}
+const ofWindow = folder => [...windows].find(s => keyOf(s.folder) === keyOf(folder) && !s.stopping);
+// The one to ask about this wiki: that of its window, or one that is started for it. options: as for a FolderServer
+function serverFor(folder, options) {
+	const found = ofWindow(folder) || behind.get(keyOf(folder));
+	if(found) { return found; }
+	const made = new FolderServer(folder, Object.assign({}, options, {alone: true}));
+	behind.set(keyOf(folder), made);
+	return made;
+}
+
+module.exports = {FolderServer, running, infoIn, release, serverFor, isOpen: folder => !!ofWindow(folder), isUp: folder => !!(ofWindow(folder) || behind.get(keyOf(folder))),
+	// f(folder) is called a moment after something has changed in a wiki, and has been written
+	onEdit(f) { hearing.add(f); return () => hearing.delete(f); }, edited,
+	stopAll: () => Promise.all([...[...behind.keys()].map(release), ...[...running].map(s => s.stop())])};

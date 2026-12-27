@@ -9,7 +9,9 @@ const electron = require("electron"), {dialog, nativeImage, ipcMain} = electron,
 const {ImageView} = electron;
 
 module.exports = ({state, data, tell, byContents, saved}) => {
-	const keeper = createKeeper({data, settings: () => state.data.settings, tell, saved, arrived: file => { for(const record of byContents.values()) { if(record.path === file) { arrived(record); } } }}), option = (name, fallback) => state.data.settings.quicksilver[name] || fallback, pictureOf = record => path.join(data, "pictures", record.id + ".jpg");
+	const keeper = createKeeper({data, settings: () => state.data.settings, tell, saved, boot: require.resolve("tiddlywiki/boot/boot.js"),
+		arrived: (file, how) => { for(const record of recordsAt(file)) { arrived(record, how); } }, pictures: (file, places) => { for(const record of recordsAt(file)) { if(record.isLive) { inPage(record, "pictures", places).catch(() => { /* the window has been closed meanwhile */ }); } } }}),
+		recordsAt = file => [...byContents.values()].filter(record => path.resolve(record.path) === path.resolve(file)), option = (name, fallback) => state.data.settings.quicksilver[name] || fallback, pictureOf = record => path.join(data, "pictures", record.id + ".jpg");
 	const source = "({" + Object.entries(tasks).map(([name, f]) => (/^\w+\(/.test(f) ? "" : name + ": ") + f).join(",\n") + "})",
 		inPage = (record, name, ...args) => askPage(record.win.webContents, source + "." + name + "(" + args.map(a => JSON.stringify(a)).join(",") + ")");
 
@@ -118,7 +120,10 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 	the middle of something. If it has unsaved changes, both are brought together when it is saved, and it is loaded after that.
 	*/
 	const behind = new Set();
-	function arrived(record) {
+	// how: for a wiki folder, whose page gets most things from its server without being loaded again, see folder-sync.js
+	function arrived(record, how) {
+		if(how && !how.again) { if(record.isLive) { inPage(record, "pull").catch(() => { /* the window has been closed meanwhile */ }); } return; }
+		if(how && how.restart) { record.restart = true; }
 		behind.add(record);
 		refresh(record).catch(() => { /* the window has been closed meanwhile */ });
 	}
@@ -139,6 +144,8 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 			record.waking = true;
 			record.awake = new Promise(done => { record.woken = done; });
 			if(image && !image.isEmpty()) { cover(record, image); }
+			// It has read its plugins when it started. The next request starts it again.
+			if(record.restart && record.server) { record.restart = false; await record.server.stop(); }
 			// With only another part after the # the page would not be loaded again
 			await askPage(contents, "try { history.replaceState(null, '', " + JSON.stringify(place.story === undefined ? "#" : "#:" + encodeURIComponent(place.story)) + "); } catch(e) {}").catch(() => {});
 			contents.reload();

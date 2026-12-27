@@ -8,10 +8,11 @@ title: $:/Quicksilver/ui/sync
 \define one-device()
 <$let link={{{ [prefix[$:/temp/Quicksilver/sync-link/]field:wiki<url>field:device{!!id}] }}}>
 <div class="td-plugin">
-<$checkbox filter="[<link>!match[]] :else[{$:/temp/Quicksilver/sync-same!!device}match{!!id}then{$:/temp/Quicksilver/sync-same!!wiki}match<url>]" checkactions="""<$action-sendmessage $message="quicksilver-sync-link" $param=<<url>> device={{!!id}}/>""" uncheckactions="""<$list filter="[<link>!match[]]" variable="ignore" emptyMessage="<<forget-question>>"><$action-sendmessage $message="quicksilver-sync-stop" $param={{{ [<link>get[n]] }}}/></$list>""">
+<$checkbox filter="[<link>!match[]] :else[{$:/temp/Quicksilver/sync-same!!device}match{!!id}then{$:/temp/Quicksilver/sync-same!!wiki}match<url>] :else[{$:/temp/Quicksilver/sync-asking!!device}match{!!id}then{$:/temp/Quicksilver/sync-asking!!wiki}match<url>]" checkactions="""<$action-sendmessage $message="quicksilver-sync-link" $param=<<url>> device={{!!id}}/>""" uncheckactions="""<$list filter="[<link>!match[]]" variable="ignore" emptyMessage="<<forget-question>>"><$action-sendmessage $message="quicksilver-sync-stop" $param={{{ [<link>get[n]] }}}/></$list>""">
 <$text text={{!!name}}/>
 <span class="tc-muted td-plugin-text"><$text text={{{ [<link>get[text]] :else[{!!state}] }}}/></span>
 <$list filter="[<link>get[why]!match[]]" variable="why"><span class="td-plugin-text td-plugin-needed"><$text text=<<why>>/></span></$list>
+<$list filter="[<link>get[files]!match[]]" variable="files"><span class="tc-muted td-plugin-text td-sync-files"><$text text=<<files>>/></span></$list>
 </$checkbox>
 </div>
 </$let>
@@ -27,7 +28,7 @@ title: $:/Quicksilver/ui/sync
 </div>
 \end
 <$let url=<<currentTiddler>> open={{{ [all[current]addprefix[$:/state/popup/sync/]] }}} waiting={{{ [prefix[$:/temp/Quicksilver/sync-link/]field:wiki<currentTiddler>get[waiting]sum[]] }}}>
-<$list filter="[<url>prefix[wikifile://]]" variable="ignore">
+<$list filter="[<url>prefix[wikifile://]] [<url>prefix[wikifolder://]]" variable="ignore">
 <div class="td-wiki-toolbar-item">
 <$button popup=<<open>> tooltip={{$:/language/TiddlyDesktop/Sync/ButtonHint}} class="tc-btn-invisible td-button td-wikilist-button-sync"><<say Button>><$list filter="[<waiting>!match[0]!match[]]" variable="ignore"><span class="td-count"><$text text=<<waiting>>/></span></$list></$button>
 </div>

@@ -70,12 +70,19 @@ if(isMainThread) {
 	};
 	// Classic wikis may write files beside them, and TiddlyWiki 5 may not. No other device can make one out of the other.
 	const sameKind = (before, after) => { const {kindIn, isWiki} = require("./files"); if(!isWiki(after) || kindIn(before) !== kindIn(after)) { throw Object.assign(new Error(texts.say("Sync/OtherKind")), {told: true}); } };
+	const tiddlersIn = text => { const wiki = require("./tiddlers").read(text); return wiki ? [...wiki.tiddlers.values()] : []; }, urisIn = text => text.includes("_canonical_uri") ? require("./attachments").namedIn(tiddlersIn(text)) : [];
 	const tasks = {
 		// See sync.js for these four
 		"sync-list": ({file}) => current(file).survey,
 		"sync-get": ({file, sum, titles}) => require("./sync").pick(current(file, sum).text, titles),
 		"sync-whole": ({file, sum}) => current(file, sum).text,
-		"sync-make": ({file, sum, change}) => { const {text, stamp} = current(file, sum), {make, sumOf} = require("./sync"), made = make(text, change); sameKind(text, made); return {text: made, stamp, sum: sumOf(made)}; },
+		"sync-make": ({file, sum, change}) => {
+			const {text, stamp} = current(file, sum), {make, sumOf} = require("./sync"), {newlyNamed} = require("./attachments"), made = make(text, change);
+			sameKind(text, made);
+			return {text: made, stamp, sum: sumOf(made), named: newlyNamed(change.text ? tiddlersIn(change.text) : change.set || [], () => urisIn(text))};
+		},
+		// The addresses of files that tiddlers name, see attachments.js
+		"sync-uris": ({file}) => urisIn(current(file).text),
 		search: ({query, wikis, limit}) => search(query, wikis, limit),
 		links: ({wikis}) => links(wikis),
 		versions: ({files, app}) => files.map(versionOf).map(v => v && Object.assign(v, {old: v.kind === "tw5" && older(v.version, app)})),

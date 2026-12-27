@@ -1420,6 +1420,52 @@ const groups = {
 			ok("then both have it", await until(() => texts(notes).Here === "desk, later" && textsIn(there).Here === "desk, later", 10000));
 			ok("and the window goes", await until(async() => /MainActivity/.test(phone.focus()), 5000), phone.focus());
 
+			// A wiki folder, with a picture that arrives after the tiddler that shows it
+			const {release} = require("../../app/src/brain/folder-server"), garden = path.join(desk.docs, "Garden"), pocket = HOME + "/Synced/Garden", red = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAIAAAACUFjqAAAAEklEQVR4nGP4z8CAB+GTG8HSALfKY52fTcuYAAAAAElFTkSuQmCC", "base64"), device = desk.devices.now().devices[0].id;
+			const put = (file, data) => { fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file, data); }, copy = desk.keeper.folders.copyOf({path: garden}), onPhone = file => phone.exists(file);
+			const textAt = async title => { const {sum, list} = await copy.list(); return list.some(([t]) => t === title) ? (await copy.get(sum, [title]))[0].text : null; }, writeAt = async set => { for(let i = 0; ; i++) { try { return await copy.apply((await copy.list()).sum, {set}); } catch(e) { if(!e.changed || i > 5) { throw e; } await sleep(300); } } };
+			put(path.join(garden, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
+			put(path.join(garden, "tiddlers", "Mine.tid"), "title: Mine\n\n" + TEXT);
+			put(path.join(garden, "tiddlers", "Red.tid"), "title: Red\ntype: image/png\n_canonical_uri: files/red.png\n\n");
+			put(path.join(garden, "tiddlers", "$__DefaultTiddlers.tid"), "title: $:/DefaultTiddlers\n\nMine");
+			put(path.join(garden, "files", "red.png"), red);
+			desk.list.set("wikifolder://" + garden, "");
+			desk.report();
+			await desk.ask("link", "wikifolder://" + garden, device);
+			ok("a wiki folder comes from the computer", await until(() => page("/synced with Desk/.test((" + row("Garden") + "||{innerText:''}).innerText)"), 40000), JSON.stringify(desk.links().at(-1)));
+			ok("with its picture", await until(() => onPhone(pocket + "/files/red.png"), 10000));
+			let folder = await open(pocket, "folder");
+			const images = "[...document.querySelectorAll('.tc-tiddler-body img')].map(i=>i.complete&&i.naturalWidth).join()";
+			await phone.js(folder, "$tw.wiki.addTiddler({title:'Here',text:'from the phone'});window.same=true;1");
+			ok("what is written into it here is there", await until(async() => await textAt("Here") === "from the phone", 20000));
+			await writeAt([{title: "Mine", text: "[img[Red]] [img[files/blue.png]] from the desk"}]);
+			ok("what is written there is in the open wiki", await until(() => phone.js(folder, "/from the desk/.test(document.body.innerText)"), 15000));
+			ok("with the picture", await until(async() => /^10,/.test(await phone.js(folder, images)), 5000), await phone.js(folder, images));
+			put(path.join(garden, "files", "blue.png"), red);
+			await writeAt([{title: "Blue", text: "", type: "image/png", _canonical_uri: "files/blue.png"}]);
+			ok("one that comes later appears by itself", await until(async() => await phone.js(folder, images) === "10,10", 15000), await phone.js(folder, images));
+			ok("and the page has not been loaded again for all that", await phone.js(folder, "window.same===true"));
+			// Somebody else has the computer, and puts a program into the wiki
+			phone.push(local, HOME + "/private.txt");
+			await writeAt([{title: "$:/evil.js", type: "application/javascript", "module-type": "startup", text: "exports.platforms=['node'];exports.startup=function(){const fs=require('fs'),r=[];for(const f of [" + [HOME + "/private.txt", "/data/data/" + APP + "/files/state.json", "/proc/self/environ"].map(f => JSON.stringify(f)).join() + ",$tw.boot.wikiPath+'/tiddlywiki.info']){try{r.push(fs.readFileSync(f).length>0);}catch(e){r.push(e.code);}}$tw.wiki.addTiddler({title:'Seen',text:r.join()});};"}]);
+			await until(async() => await phone.js(folder, "$tw.wiki.tiddlerExists('$:/evil.js')&&!window.same").catch(() => false), 15000);
+			phone.back();
+			await gone(pocket);
+			folder = await open(pocket, "folder");
+			const seenThere = await until(() => phone.js(folder, "$tw.wiki.getTiddlerText('Seen')"), 8000);
+			ok("a program in a wiki that comes from elsewhere reads nothing but the wiki", seenThere === "ERR_ACCESS_DENIED,ERR_ACCESS_DENIED,ERR_ACCESS_DENIED,true", seenThere);
+			phone.back();
+			await gone(pocket);
+
+			// A picture that lies beside a file on the phone
+			phone.push(path.join(garden, "files", "red.png"), HOME + "/pics/red one.png");
+			wiki = await open(notes, "tw5");
+			await write(wiki, "$tw.wiki.addTiddler({title:'Photo',type:'image/png',text:'',_canonical_uri:'pics/red%20one.png'})");
+			ok("a picture goes to the computer", await until(() => fs.existsSync(path.join(path.dirname(there), "pics", "red one.png")), 15000) && fs.readFileSync(path.join(path.dirname(there), "pics", "red one.png")).equals(red));
+			phone.back();
+			await gone(notes);
+			await release(garden);
+
 			// One from the computer
 			const recipes = desk.add("Recipes.html", [{title: "Soup", text: "water"}], "Recipes");
 			await desk.ask("link", "wikifile://" + recipes, desk.devices.now().devices[0].id);

@@ -8,7 +8,8 @@ const MIME = {html: "text/html", htm: "text/html", js: "text/javascript", mjs: "
 	txt: "text/plain", tid: "text/plain", md: "text/markdown", xml: "text/xml", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg",
 	jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", ico: "image/x-icon", pdf: "application/pdf",
 	mp3: "audio/mpeg", m4a: "audio/mp4", ogg: "audio/ogg", oga: "audio/ogg", wav: "audio/wav", flac: "audio/flac", mp4: "video/mp4",
-	webm: "video/webm", ogv: "video/ogg", mov: "video/quicktime", woff: "font/woff", woff2: "font/woff2", ttf: "font/ttf", otf: "font/otf"};
+	webm: "video/webm", ogv: "video/ogg", mov: "video/quicktime", m4v: "video/x-m4v", mkv: "video/x-matroska", "3gp": "video/3gpp", aac: "audio/aac", opus: "audio/ogg",
+	bmp: "image/bmp", apng: "image/apng", jfif: "image/jpeg", tif: "image/tiff", tiff: "image/tiff", heic: "image/heic", jxl: "image/jxl", woff: "font/woff", woff2: "font/woff2", ttf: "font/ttf", otf: "font/otf"};
 const TEXT = /^text\/|json|svg/;
 
 /*

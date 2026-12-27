@@ -1,13 +1,16 @@
 # Sync between computer and phone
 
-The design, and how far it has been built. Between computers and with a phone it works, for wikis in one file. Wiki folders and attachments are
-still missing, see "Order of work".
+The design, and how far it has been built. Between computers and with a phone it works, for wikis in one file, wiki folders, and the pictures and
+other files that belong to them. What is missing are the translations, see "Order of work".
 
 | | |
 |---|---|
 | `app/src/brain/sync.js` | the engine: compares, merges, remembers. Knows nothing of networks |
 | `app/src/brain/wire.js` | the encrypted connection, the code, the four digits, finding a computer again |
 | `app/src/brain/devices.js` | who syncs what with whom, and when |
+| `app/src/brain/folders.js`, `folder-sync.js` | wiki folders: the first asks TiddlyWiki's server for the folder, the second answers inside it |
+| `app/src/brain/attachments.js` | the files that a wiki names |
+| `app/src/brain/foreign.js` | what a wiki folder may do that another device can write into |
 | `app/src/care.js`, and `Shell.kt` on the phone | an open wiki shows what a sync has brought |
 | `Scan.kt`, `page/scan.html` on the phone | the camera reads the code. What decodes it is part of TiddlyWiki's QR code plugin |
 | `plugins/quicksilver` | *Devices* in the settings, *sync* in the wiki list, the window to decide in |
@@ -101,6 +104,14 @@ A sync opens a port, which TiddlyDesktop has avoided so far. So:
   somebody has removed it, or has stopped the sync of a wiki, is not written any more.
 - **Keys** are in a file that only the user can read. Android's backup to Google leaves them out: today the app allows that backup for everything, so
   this has to be written down there.
+- **A wiki folder that another device can write into is locked in.** A wiki folder may contain programs that run in the server, outside of any browser. As long as only you
+  write into it, its server may read everything, as with TiddlyWiki itself. From the moment another device may write into it, the server may read only this wiki, its older versions,
+  TiddlyDesktop itself, and the folders with plugins that you have chosen. It can start no other programs, make no links to other places, and does not get the environment variables of
+  the program, where passwords may be. This stays so after the sync has been stopped, because what has come is still in there. It has three gaps: such a program can still use the
+  network, a folder that you move or copy to another place counts as one of your own again, and it is TiddlyDesktop that locks it in: whoever starts the folder with the command
+  `tiddlywiki` runs what is in it without any of this.
+- **A device gets only files that were named here.** Otherwise a stolen phone could write a tiddler that names `tax.pdf`, which is beside the wiki, and would get it. So a place that
+  another device was the first to name is remembered, and what is there is given to nobody, unless the file itself came by the sync. This, too, is forgotten when the wiki is moved.
 - **What it does not protect from:** a wiki can contain programs, in plugins. Whoever can write into your wiki can do what a wiki can do. So only pair
   devices of your own. The dialog says so.
 
@@ -109,14 +120,37 @@ A sync opens a port, which TiddlyDesktop has avoided so far. So:
 | | |
 |---|---|
 | TiddlyWiki 5 and Classic files | as described |
-| Wiki folders | through TiddlyWiki's own server for that folder, which writes the files itself. It is started for the sync if the wiki is not open |
+| Wiki folders | through TiddlyWiki's own server for that folder, see below |
 | Encrypted wikis | the program can not look inside. If one side has changed, the whole file goes over. If both have, the user chooses one or keeps both |
 | A file here, a folder there | not in the first version |
 
-**Pictures and other attachments** beside the wiki, those that a tiddler names in `_canonical_uri`, go along when the other side does not have them. None is
-ever deleted on the other side. Those outside the wiki's folder, such as photos in the camera's folder, stay where they are, and the program says so.
+### Wiki folders
 
-**A wiki that is open** shows what has come as soon as nothing is unsaved, no editor is open and nobody is typing: it is loaded again at the same place, as after
+Only TiddlyWiki's own server for a folder reads and writes the files in it. That is the server of the window, if the wiki is open. Otherwise one is started
+for the sync, without a window. It ends 20 seconds after it was needed last, and gives way when somebody opens the wiki: there are never two for one folder.
+As long as no file has changed, none is needed to know what is in there.
+
+- **What goes along:** the tiddlers, a plugin that is in the folder `plugins` of the wiki, and the names of the plugins, themes and languages in
+  `tiddlywiki.info`. The name of a plugin helps only where that plugin is installed as well.
+- **What stays:** everything else in `tiddlywiki.info`, such as what it builds, and plugins that are named by a path.
+- **Where a tiddler is in the folder** is decided on each device by TiddlyWiki, as if it had been written there.
+- **Not possible** are folders that include other wikis, and those without the plugins `tiddlyweb` and `filesystem`, because their server can not save.
+  The list says so.
+
+An open wiki folder gets what has come without being loaded again, as from TiddlyWiki's own server. Only for what TiddlyWiki reads at the start, such as
+plugins, it is loaded again, under the same conditions as a file.
+
+### Pictures and other attachments
+
+Pictures, sound, films and PDF files that a tiddler names in `_canonical_uri` go along when the other side does not have them. For a file, they have to be in the
+folder of the wiki or below it. For a wiki folder they have to be in its folder `files`, as TiddlyWiki gives out no others. The wiki comes first and the files after it,
+in pieces of 1 MB. If the connection breaks, it goes on where it was. In an open wiki they appear by themselves.
+
+- **Nothing is ever deleted or written over.** If both have another picture of the same name, both keep their own.
+- **Others stay where they are,** such as photos in the camera's folder. The list says how many.
+- **Limits:** 4 GB for one file, 20,000 files a day from each device, and 300 MB stay free on the disk.
+
+**A wiki that is open** shows what has come as soon as nothing is unsaved, no editor is open and nobody is typing: a file is loaded again at the same place, as after
 its sleep, and without a question. If it has unsaved changes, both are brought together when it is saved. A wiki with a password asks first, as it would need the password again.
 
 ## When
@@ -130,7 +164,9 @@ can also be typed, for example that of a VPN: that is how it works from elsewher
 ## What the systems say to it
 
 - **Windows** asks once whether the program may be reached in private networks. Whoever says no can not sync, and the settings explain it.
-- **Linux:** some have a firewall that needs a rule. The settings name the port.
+- **Linux:** some have a firewall that needs a rule. Only the computer in the middle needs one, for the port that is named under *Devices* in the settings: TCP for the sync, and UDP
+  with the same number to be found again after its address has changed. The number is chosen once and stays. With `ufw`, for port 26000 and a home network 192.168.1.x, for both:
+  `sudo ufw allow from 192.168.1.0/24 to any port 26000`. Nothing has to be opened on the phone or in the router.
 - **Mac:** waiting for connections needs no permission. Making one does, and so does hearing a call into the network. So a Mac in the middle works without
   a question as long as its address stays the same. Apple's note says that programs without a signature may be recognised badly there.
   ([TN3179](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy))
@@ -143,6 +179,11 @@ can also be typed, for example that of a VPN: that is how it works from elsewher
 - **The engine:** one computer, three devices, random edits, deletions and decisions, 18,000 runs with 520,000 meetings, of which 130,000 broke off at some point.
   No edit was lost, and nobody was asked without a reason. Six faults put into it on purpose were all noticed.
 - **Three programs with real connections** that wrote for 25 seconds, six times at once: 5,000 saves, 1,900 broken connections, 500 new starts. Nothing was lost, and nobody was asked.
+- **Wiki folders on three programs** in the same way, with windows that open and close: 20 seconds, six times at once, 800 edits, 53 pictures, 205 broken connections, 44 new starts. Before
+  that, two of five such runs ended with an edit that was not passed on until the next one: it had been written in the last moment before the server ended. That is fixed.
+- **A program in a wiki folder** that another device has put there could not read a file beside the wiki: with Electron 45 and 32, in the packed program, in the Windows version
+  under Wine, and on Android 16 and 10. The tests also let it try to read the keys of the sync, to start a program and to make a link out of the folder, and on Android to read the
+  list of wikis.
 - **The rules, as a model** before that: one computer, three devices, random edits, deletions and decisions, 90,000 runs with 3.4 million meetings, of which 1.8 million broke off at some
   point. No edit was lost, nobody was asked without a reason, and all were the same at the end. Without the number of the last answer, there were
   118,000 needless questions in 30,000 runs. When the model was made to break a rule on purpose, it noticed.
@@ -160,7 +201,7 @@ Not tried: a real network with a real phone, and what the firewalls of Windows a
 2. *Done:* the connection: pairing, the list of requests, limits, and tests with somebody who does not keep to the rules.
 3. *Done:* computer to computer, with *Devices* in the settings and *sync* in the wiki list.
 4. *Done:* the phone.
-5. Wiki folders and attachments.
+5. *Done:* wiki folders and attachments. Both devices need this version for it: an older one is told to be brought up to date.
 6. All languages. A review of the security by itself was done before the first test build, and what it found is fixed: see *Safety*.
 
 After step 3 and step 4 there is something to try.

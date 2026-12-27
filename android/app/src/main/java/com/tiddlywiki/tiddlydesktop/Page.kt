@@ -96,6 +96,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
     /** Where the page was before a sync had it loaded again, until it is there again. */
     @Volatile var back: JSONObject? = null
     var refreshing = false
+    /** A sync has changed which plugins the wiki folder takes, and its server reads them when it starts. */
+    @Volatile var restart = false
     /** The user has just chosen between two versions, so the page is loaded again without another question. */
     @Volatile var decided = false
     /** The user has already said that what is in this page may go. */

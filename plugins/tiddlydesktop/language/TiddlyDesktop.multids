@@ -182,6 +182,10 @@ Sync/AsksHint: It then gets everything in this wiki, and can change it.
 Sync/Agree: Allow
 Sync/Refuse: Do not allow
 Sync/Failed: not synced with $1
+Sync/Fetching/one: $1 picture or other attachment is still on its way
+Sync/Fetching/other: $1 pictures and other attachments are still on their way
+Sync/Stay/one: $1 attachment stays on the device it is on: it is not in the folder of this wiki, or neither a picture nor sound, a video or a PDF.
+Sync/Stay/other: $1 attachments stay on the device they are on: they are not in the folder of this wiki, or neither pictures nor sound, videos or PDFs.
 Sync/Away: not connected
 Sync/Decide/one: $1 tiddler to decide
 Sync/Decide/other: $1 tiddlers to decide
@@ -548,7 +552,12 @@ App/Sync/NoLink: This wiki is not synced any more.
 App/Sync/OtherVersion: The two devices have different versions of TiddlyDesktop that do not understand each other. Bring both up to date.
 App/Sync/Away: “$1” cannot be reached at the moment.
 App/Sync/WrongThere: Something went wrong on “$1”. Try it again.
-App/Sync/Missing: The file of this wiki is not there.
+App/Sync/Missing: This wiki is not there.
+App/Sync/Includes: This wiki folder includes other wikis (“includeWikis” in its tiddlywiki.info). Such a wiki cannot be synced.
+App/Sync/NoServer: This wiki folder cannot be synced, as it does not save by itself. It needs the plugins “tiddlywiki/tiddlyweb” and “tiddlywiki/filesystem” in its tiddlywiki.info.
+App/Sync/NotWritten: What has come could not be written into the wiki folder. Is the disk full, or the folder protected?
+App/Sync/NoRoom: There is not enough room on this device for all attachments.
+App/Sync/TooLarge: “$1” is too large to be synced.
 App/Sync/NotReached: The computer cannot be reached. Both devices have to be in the same network, and a firewall may be in the way.
 App/Sync/IsDevice: This device syncs with “$1” already. Add other devices there.
 App/Sync/IsMiddle: Other devices sync with this computer already. Remove them first.

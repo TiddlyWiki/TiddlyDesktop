@@ -5,7 +5,7 @@ The desktop shell: wiki windows, the windows of the backstage wiki, menus, dialo
 const {app, BrowserWindow, Menu, Tray, clipboard, dialog, globalShortcut, ipcMain, nativeImage, nativeTheme, net, session, shell: os} = require("electron"),
 	crypto = require("crypto"), fs = require("fs"), path = require("path"), {hostname} = require("os"), {pathToFileURL, fileURLToPath} = require("url"),
 	{format, written} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
-	{FolderServer, stopAll} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"), askPage = require("./ask-page"),
+	{FolderServer, stopAll, release, edited} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"), askPage = require("./ask-page"),
 	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {split} = require("./brain/links"), library = require("./brain/library"), createView = require("./view"), texts = require("./brain/texts"), {say} = texts;
 
 const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"),
@@ -367,7 +367,7 @@ let ready = false, finished = false, restarting = false, drained = () => {};
 const isOwn = contents => [...family.values()].some(r => r.win.webContents === contents);
 
 function tell(event, value) {
-	if(ready) { family.get(BACKSTAGE).win.webContents.send("desktop", event, value); } else { queue.push([event, value]); }
+	if(ready && family.has(BACKSTAGE)) { family.get(BACKSTAGE).win.webContents.send("desktop", event, value); } else { queue.push([event, value]); }
 }
 
 function adopt(win, name) {
@@ -553,7 +553,7 @@ const windowAnswers = {
 	"change-plugins": async(url, add, remove) => {
 		const target = path.resolve(wikiAt(url).path), open = windows.get(target), {kind} = files.inspect(target) || {};
 		await saved(open);
-		if(kind === "folder") { await ask("plugins-in-folder", {folder: target, boot: TW_BOOT, add, remove}); } else {
+		if(kind === "folder") { await release(target); await ask("plugins-in-folder", {folder: target, boot: TW_BOOT, add, remove}); edited(target); } else {
 			await care.keeper.plugins(open || {id: idOf(target), path: target, url, kind}, {boot: TW_BOOT, add, remove});
 		}
 		if(open && open.asleep) { await care.wake(open); } else if(open) {

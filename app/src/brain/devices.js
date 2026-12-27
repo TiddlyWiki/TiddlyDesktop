@@ -10,19 +10,24 @@ A link is one wiki that is kept the same with one device. Its number is what bot
 
 Nobody trusts the other side more than it has to, as one of the devices may be stolen or taken over. Whoever is asked for a wiki that is there already asks its own
 user first: until then the link is `asked` here and `waits` there, and nothing goes over it. A new wiki comes without a question, but only into a folder of its own.
+
+A wiki is a file or a folder, and is the same on both sides. The files that it names, such as pictures, are fetched by whoever does not have them, see "Files that a wiki names".
 */
 "use strict";
-const fs = require("fs"), path = require("path"), crypto = require("crypto"), wire = require("./wire"), {meet, agreed, survey, sumOf} = require("./sync"), {format} = require("./address"), {writeWiki} = require("./save"), {stampOf, tidy, isWiki, kindIn} = require("./files"), {say} = require("./texts");
-const {Line, LIMITS, plain: line} = wire, PROTOCOL = 1, NOWHERE = {role: "", port: 0, counter: 0, devices: [], hub: null, links: []};
-// How often in a day: new wikis from one device, its wishes for one that is there already, and its questions for those of the same name
-const MOST = {make: 300, join: 100, offer: 500};
-// look: how often to see whether something else has written to a file, code: how long a code is good for, again: the pauses between two tries to connect
+const fs = require("fs"), path = require("path"), crypto = require("crypto"), wire = require("./wire"), {meet, agreed, survey, sumOf} = require("./sync"), {format} = require("./address"), {writeWiki} = require("./save"), {stampOf, tidy, isWiki, kindIn} = require("./files"), attachments = require("./attachments"), {readBundle, surveyBundle} = require("./folder-sync"), {onEdit} = require("./folder-server"), {read: readTiddlers} = require("./tiddlers"), {say} = require("./texts");
+const {Line, LIMITS, plain: line} = wire, PROTOCOL = 2, NOWHERE = {role: "", port: 0, counter: 0, devices: [], hub: null, links: []};
+// How often in a day: new wikis from one device, its wishes for one that is there already, its questions for those of the same name, and the files it brings
+const MOST = {make: 300, join: 100, offer: 500, files: 20000};
+// Bytes. piece: how much of a file goes over at once, so that a film does not keep what has just been written from getting through; largest: of one file; free: what has to stay free on the disk
+const FILES = {piece: 1 << 20, largest: 4e9, free: 300e6, names: 500};
+// look: how often to see whether something else has written to a file, folders: the same for wiki folders, code: how long a code is good for, again: the pauses between two tries to connect
 // fresh: how long the first connection after a pairing may take. If there is none, the computer does not know this device.
-const TIMES = {look: 15000, fresh: 60000, code: 300000, again: [1000, 2000, 5000, 10000, 20000, 30000, 60000], refused: 300000, connect: 2500};
+const TIMES = {look: 15000, folders: 60000, fresh: 60000, code: 300000, again: [1000, 2000, 5000, 10000, 20000, 30000, 60000], refused: 300000, connect: 2500};
 
 const told = message => Object.assign(new Error(message), {told: message}), random = n => crypto.randomBytes(n);
 const isStrings = o => !!o && typeof o === "object" && !Array.isArray(o) && Object.values(o).every(v => typeof v === "string");
 const tiddlersOf = list => { if(!Array.isArray(list) || !list.every(f => isStrings(f) && f.title)) { throw new Error("These are no tiddlers"); } return list; };
+const isFolder = url => url.startsWith("wikifolder://"), kindOf = url => isFolder(url) ? "folder" : "file";
 const text = value => { if(typeof value !== "string" || !value) { throw new Error("This is no text"); } return value; };
 
 // The name for a file that somebody else has given a name to, which may be anything
@@ -79,12 +84,13 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		devices: store.devices.map(d => ({id: d.id, name: d.name, platform: d.platform, time: d.time || 0, here: guests.has(d.id)})),
 		hub: store.hub && {name: store.hub.name, time: store.hub.time || 0, here: !!hub, typed: store.hub.typed || "", refused},
 		links: store.links.map(l => ({n: l.n, url: l.url, device: l.device || "", name: ((isMiddle() ? deviceOf(l) : store.hub) || {}).name || "", here: isMiddle() ? guests.has(l.device) : !!hub, ready: !!(l.ready || !isMiddle()), time: l.time || 0, waiting: l.waiting || 0,
-			whole: !!l.whole, why: l.why || "", working: working.has(l.n), asked: !!l.asked, waits: !!l.waits || (isMiddle() && !l.ready && !l.asked && !!l.same)}))
+			whole: !!l.whole, why: l.why || "", working: working.has(l.n), fetching: fetching.get(l.n) || 0, stay: l.stay || 0, lacks: l.lacks || "", asked: !!l.asked, waits: !!l.waits || (isMiddle() && !l.ready && !l.asked && !!l.same)}))
 	});
 	const deviceOf = link => store.devices.find(d => d.id === link.device);
 
 	function drop(link) {
 		store.links = store.links.filter(l => l !== link);
+		fetching.delete(link.n);
 		tidy(memoryOf(link.n));
 		stamps.delete(link.n);
 		for(const guest of guests.values()) { guest.lists.delete(link.n); }
@@ -92,18 +98,23 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 
 	// ---- Wikis that come from another device ----
 
-	function make(wanted, content, title) {
-		if(!isWiki(text(content))) { throw told(say("Sync/NotAWiki")); }
+	async function make(wanted, content, title, kind = "file") {
+		if(!isRight(text(content), kind)) { throw told(say("Sync/NotAWiki")); }
 		const {name: stem, ext} = path.parse(fileName(wanted)), where = folder();
 		fs.mkdirSync(where, {recursive: true});
 		for(let n = 1; ; n++) {
 			// A wiki may read what is in its folder, and has its pictures there. So each gets one of its own.
 			const called = stem + (n > 1 ? " " + n : ""), own = path.join(where, called), target = path.join(own, called + ext);
 			try { fs.mkdirSync(own); } catch(e) { if(e.code === "EEXIST") { continue; } throw e; }
-			try { writeWiki(target, content); } catch(e) { tidy(own); throw e; }
-			return enlist(target, title, kindIn(content));
+			// Whatever it names, somebody else has named
+			const at = kind === "folder" ? own : target, {places} = attachments.sort(attachments.namedIn(tiddlersIn(content, kind)), kind);
+			try { note(at, places); if(kind === "folder") { await keeper.folders.make(own, content, title || called); } else { writeWiki(target, content); } } catch(e) { tidy(own); throw e; }
+			return enlist(at, title, kind === "folder" ? kind : kindIn(content));
 		}
 	}
+	const isRight = (content, kind) => kind === "folder" ? !!readBundle(content) : isWiki(content) && !readBundle(content);
+	const tiddlersIn = (content, kind) => { if(kind === "folder") { return readBundle(content).tiddlers; } const wiki = content.includes("_canonical_uri") && readTiddlers(content); return wiki ? [...wiki.tiddlers.values()] : []; };
+	const surveyAny = (content, kind) => kind === "folder" ? surveyBundle(readBundle(content)) : survey(content);
 	// from: the device in the store that wants something, or the computer in the middle. Nobody can fill the disk, or ask until somebody says yes by mistake.
 	function may(from, what) {
 		const day = Math.floor(Date.now() / 86400000);
@@ -112,17 +123,17 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 	}
 	function count(from, what) { may(from, what); from.today[what] = (from.today[what] || 0) + 1; }
 	function enlist(target, title, kind) {
-		const url = format("file", target);
+		const url = format(kind === "folder" ? kind : "file", target);
 		tell("wiki-opened", {url, kind});
 		if(title) { tell("wiki-title", {url, kind, title: line(title, 200)}); }
 		return {url, path: target};
 	}
 	// A wiki of the same name may well be the same wiki, but only the user knows
 	const stemOf = s => s.toLowerCase().replace(/\.html?$/, ""), nameIn = url => url.split(/[\\/]/).pop();
-	const alike = (list, {name, title}) => list.filter(w => stemOf(w.name) === stemOf(name) || (title && w.title === title));
-	const about = ({url, title}) => ({ref: refOf(url), name: nameIn(url), title: title || ""});
-	const aboutAll = list => Array.isArray(list) ? list.slice(0, 2000).filter(isStrings).map(w => ({ref: line(w.ref, 30), name: line(w.name, 200), title: line(w.title, 200)})) : [];
-	const pathOf = url => path.resolve(url.replace(/^wikifile:\/\//, ""));
+	const alike = (list, {name, title, kind = "file"}) => list.filter(w => (w.kind || "file") === kind && (stemOf(w.name) === stemOf(name) || (title && w.title === title)));
+	const about = ({url, title}) => ({ref: refOf(url), name: nameIn(url), title: title || "", kind: kindOf(url)});
+	const aboutAll = list => Array.isArray(list) ? list.slice(0, 2000).filter(isStrings).map(w => ({ref: line(w.ref, 30), name: line(w.name, 200), title: line(w.title, 200), kind: w.kind === "folder" ? "folder" : "file"})) : [];
+	const pathOf = url => path.resolve(url.replace(/^wiki(?:file|folder):\/\//, ""));
 	// known(found): called with what list() says about the text
 	const wholeOf = async(link, known = () => {}) => { const copy = keeper.copyOf(link), found = await copy.list(), content = await copy.whole(found.sum); known(found); return content; };
 
@@ -171,7 +182,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		if(!device) { return socket.destroy(); }
 		// It has lost the connection before we have noticed
 		if(old) { old.line.close(); }
-		const guest = {lists: new Map(), device, ready: false};
+		const guest = {lists: new Map(), looked: new Set(), device, ready: false};
 		guest.line = new Line(socket, {limit: L.large, limits: L, answers: forGuest(guest), onClose: () => { if(guests.get(who) === guest) { guests.delete(who); device.time = Date.now(); if(!ended) { save(); } changed(); } }});
 		guests.set(who, guest);
 		changed();
@@ -205,17 +216,17 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 			saved(n) { wish(linkOf(n)); return null; },
 			// It wants to have one of its wikis here as well. First, is there one that may be the same? Then it goes to that one, or a new one is made.
 			// How often it may ask is limited, as it learns something about the names here.
-			offer: wiki => { count(device, "offer"); return alike(free().map(w => Object.assign(about(w))), {name: line(wiki.name, 200), title: line(wiki.title, 200)}).slice(0, 20); },
+			offer: wiki => { count(device, "offer"); return alike(free().map(w => Object.assign(about(w))), {name: line(wiki.name, 200), title: line(wiki.title, 200), kind: wiki.kind === "folder" ? "folder" : "file"}).slice(0, 20); },
 			// Somebody has to say yes to that here
 			join(ref) { const wiki = free().find(w => refOf(w.url) === ref); if(!wiki) { throw told(say("Sync/NoLink")); } count(device, "join"); return link({url: wiki.url, path: pathOf(wiki.url)}, {ready: false, asked: true}); },
 			async give(wiki, content) {
 				count(device, "make");
-				const made = make(line(wiki.name, 200), content, line(wiki.title, 200)), found = await keeper.copyOf(made).list().catch(() => null);
+				const kind = wiki.kind === "folder" ? "folder" : "file", made = await make(line(wiki.name, 200), content, line(wiki.title, 200), kind), sent = surveyAny(content, kind), found = await keeper.copyOf(made).list().catch(() => null);
 				// It may have been removed meanwhile. The wiki stays, but nothing is synced.
 				known();
 				const n = link(made, {ready: true});
 				// From now on it is known what both have had, even if somebody writes something before they meet for the first time
-				write(memoryOf(n), agreed(found && found.sum === sumOf(content) ? found : survey(content)));
+				write(memoryOf(n), agreed(found && found.sum === sent.sum ? found : sent));
 				return n;
 			},
 			// For the file it is going to make
@@ -223,12 +234,13 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 			stop(n) { drop(linkOf(n, true)); save(); changed(); return null; },
 			rows: n => turned(rowsOf(linkOf(n))),
 			decide: (n, choices) => decideHere(linkOf(n), turnedChoices(choices)),
+			...lending(linkOf),
 			forget() { setImmediate(() => forget(device)); return null; }
 		};
 		// Nothing for one that has just been removed, even if it is still on the line
 		return Object.fromEntries(Object.entries(all).map(([what, f]) => [what, async(...args) => { known(); const answer = await f(...args); known(); return answer; }]));
 	}
-	const linksFor = device => store.links.filter(l => l.device === device.id).map(l => { const {name, title} = about(wikis.find(w => w.url === l.url) || l); return {n: l.n, name, title, ready: !!l.ready, same: l.same || "", asked: !!l.asked}; });
+	const linksFor = device => store.links.filter(l => l.device === device.id).map(l => { const {name, title, kind} = about(wikis.find(w => w.url === l.url) || l); return {n: l.n, name, title, kind, ready: !!l.ready, same: l.same || "", asked: !!l.asked}; });
 	const tellLinks = device => { const guest = guests.get(device.id); if(guest && guest.ready) { guest.line.ask("links", linksFor(device)).catch(() => { /* it hears of them the next time */ }); } };
 	function forget(device) {
 		const guest = guests.get(device.id);
@@ -246,7 +258,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 	*/
 	const lines = new Map(), wished = new Set(), working = new Set(), stamps = new Map();
 	// How the file is right before it is read. Whatever something else writes from then on is noticed the next time that somebody looks.
-	const mark = link => { try { stamps.set(link.n, stampOf(link.path)); } catch(e) { /* it is missing, and whoever reads it says so */ } };
+	const mark = link => { if(isFolder(link.url)) { return; } try { stamps.set(link.n, stampOf(link.path)); } catch(e) { /* it is missing, and whoever reads it says so */ } };
 	// from: the name of the other side
 	const wordsFor = (e, from) => e.changed ? say("Save/SameMoment") : e.gone ? say("Sync/Away", from) : e.code === "ENOENT" ? say("Sync/Missing") : e.there && e.message === "failed" ? say("Sync/WrongThere", from) : e.message;
 	function inTurn(target, action) {
@@ -286,10 +298,12 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		mark(link);
 		let result = null;
 		try {
-			result = await meet({here: keeper.copyOf(link, still), there, memory, decided, save: () => { still(); write(memoryOf(link.n), memory); }});
+			result = await meet({here: keeper.copyOf(link, (change, sum, named) => { still(); note(link.path, named); }), there, memory, decided, save: () => { still(); write(memoryOf(link.n), memory); }});
 			Object.assign(link, {time: Date.now(), waiting: result.waiting.length, whole: result.waiting.some(w => w.whole), why: ""});
 			// What has come from this one is news for the others
 			if(result.taken.length || result.engine === "taken") { linksAt(link.path).filter(l => l !== link).forEach(wish); }
+			// Both have the same tiddlers now. Each looks for the files that it does not have.
+			if(result.taken.length || result.given.length || !guest.looked.has(link.n)) { guest.looked.add(link.n); fetchFor(link); far.ask("look", link.n).catch(() => { /* it has gone */ }); }
 		} catch(e) {
 			known.delete(link.n);
 			if(e.gone || !has(link) || ended) { return null; }
@@ -307,6 +321,131 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		return result;
 	}
 
+	// ---- Files that a wiki names ----
+
+	/*
+	What a tiddler names in _canonical_uri goes to whoever does not have it, see attachments.js. Both sides fetch for themselves, only what their own wiki names, and never
+	write over anything.
+
+	A device could name a file in the wiki only to get it, such as a PDF that happens to lie beside the wiki. So this computer remembers which places another device has named:
+	{place: 0}, or 1 as soon as the file there has come from a device itself. What is at a place with a 0 is given to nobody. This is kept for good, as the tiddlers stay, too.
+	*/
+	const hashOf = value => sumOf(value).replace(/[^\w]/g, "-"), notes = target => path.join(own, "files-" + hashOf(path.resolve(target)) + ".json"), fetching = new Map(), busy = new Map();
+	const noted = target => { try { return new Map(JSON.parse(fs.readFileSync(notes(target), "utf8"))); } catch(e) { if(e.code === "ENOENT") { return new Map(); } throw e; } };
+	function note(target, places = [], come = 0) {
+		if(!places.length) { return; }
+		const all = noted(target);
+		for(const place of places) { if(come || !all.has(place)) { all.set(place, come); } }
+		write(notes(target), [...all]);
+	}
+	const namedBy = async link => attachments.sort(await keeper.urisOf(link), kindOf(link.url)), rootOf = link => attachments.rootOf(link.path, kindOf(link.url));
+
+	// What the other side can ask. linkOf: the link for a number, if it may ask about that
+	function lending(linkOf) {
+		const lent = new Map(), at = (n, place, stamp) => { linkOf(n); const file = lent.get(n + " " + place); if(!file || file.stamp !== stamp) { throw new Error("This has not been offered"); } return file; };
+		return {
+			// Tiddlers have come, or files that other devices have brought
+			look(n) { fetchFor(linkOf(n)); return null; },
+			// Which of these can it have? [[size, stamp] or null…]
+			async files(n, places) {
+				const link = linkOf(n), wanted = Array.isArray(places) ? places.slice(0, FILES.names).map(String) : [], named = new Set((await namedBy(link)).places), others = noted(link.path), found = [];
+				for(const place of wanted) {
+					const file = named.has(place) && others.get(place) !== 0 ? await attachments.find(rootOf(link), place) : null;
+					if(file) { lent.set(n + " " + place, file); }
+					found.push(file ? [file.size, file.stamp] : null);
+				}
+				return found;
+			},
+			// A piece of one of them
+			async file(n, place, stamp, from) {
+				const {file, size} = at(n, place, stamp), bytes = Buffer.alloc(Math.max(0, Math.min(FILES.piece, size - from))), handle = await fs.promises.open(file, "r");
+				try {
+					if(stampOf(file) !== stamp || !Number.isSafeInteger(from) || from < 0) { throw Object.assign(new Error("It is another one now"), {changed: true}); }
+					const {bytesRead} = await handle.read(bytes, 0, bytes.length, from);
+					return bytes.toString("base64", 0, bytesRead);
+				} finally { await handle.close(); }
+			},
+			"file-sum": async(n, place, stamp) => hashFile(at(n, place, stamp).file)
+		};
+	}
+	const hashFile = async file => { const sum = crypto.createHash("sha256"); for await (const piece of fs.createReadStream(file, {highWaterMark: 1 << 20})) { sum.update(piece); } return sum.digest("hex"); };
+
+	const farOf = link => { const guest = guests.get(link.device); return isMiddle() ? guest && guest.ready ? guest.line : null : hub; };
+	// Several wishes for the same are one
+	async function fetchFor(link) {
+		if(busy.has(link.n)) { busy.set(link.n, true); return; }
+		const come = [];
+		try {
+			do {
+				busy.set(link.n, false);
+				const far = farOf(link);
+				// If the connection breaks and is there again, somebody will wish for the same again
+				if(far) { await fetchNow(link, far, come).catch(e => { if(!e.gone && has(link)) { console.error("Sync: " + e.message); } }); }
+			} while(busy.get(link.n) && has(link) && !ended);
+		} finally {
+			busy.delete(link.n);
+			fetching.delete(link.n);
+			if(come.length) {
+				keeper.pictures(link.path, come);
+				// Now others can have them, too
+				if(isMiddle()) { for(const l of linksAt(link.path)) { const guest = guests.get(l.device); if(l !== link && l.ready && guest && guest.ready) { guest.line.ask("look", l.n).catch(() => { /* it has gone */ }); } } }
+			}
+			if(!ended && has(link)) { save(); }
+			changed();
+		}
+	}
+	async function fetchNow(link, far, come) {
+		const root = rootOf(link), {places, stay} = await namedBy(link), wanted = [];
+		for(const place of places) { if(await attachments.isMissing(root, place)) { wanted.push(place); } }
+		Object.assign(link, {stay, lacks: ""});
+		for(let i = 0; i < wanted.length && has(link); i += FILES.names) {
+			const some = wanted.slice(i, i + FILES.names), found = await far.ask("files", link.n, some);
+			if(!Array.isArray(found)) { throw new Error("These are no files"); }
+			for(let k = 0; k < some.length && has(link); k++) {
+				const [size, stamp] = Array.isArray(found[k]) ? found[k] : [];
+				if(!Number.isSafeInteger(size) || size < 0 || typeof stamp !== "string") { continue; }
+				fetching.set(link.n, wanted.length - i - k);
+				changed();
+				try { if(await fetchOne(link, far, deviceOf(link) || store.hub, root, some[k], size, stamp)) { come.push(some[k]); } } catch(e) {
+					if(e.gone || !far.open) { throw e; }
+					// One that does not work does not keep the others from coming
+					if(e.told) { link.lacks = e.told; }
+					console.error("Sync: " + some[k] + ": " + e.message);
+				}
+			}
+		}
+	}
+	async function fetchOne(link, far, from, root, place, size, stamp) {
+		if(size > FILES.largest) { throw told(say("Sync/TooLarge", place)); }
+		may(from, "files");
+		const room = await fs.promises.statfs(root);
+		if(room.bavail * room.bsize < size + FILES.free) { throw told(say("Sync/NoRoom")); }
+		// What has arrived of it is kept until the next time, if the phone is put away in the middle of a film
+		const parts = path.join(own, "parts"), part = path.join(parts, hashOf(link.path + " " + place + " " + size + " " + stamp));
+		fs.mkdirSync(parts, {recursive: true, mode: 0o700});
+		const handle = await fs.promises.open(part, "a", 0o600);
+		let at = 0;
+		try {
+			at = (await handle.stat()).size;
+			while(at < size) {
+				const piece = Buffer.from(text(await far.ask("file", link.n, place, stamp, at)), "base64");
+				if(!piece.length || piece.length > FILES.piece || at + piece.length > size) { throw new Error("This is no piece of it"); }
+				if(!has(link)) { tidy(part); return false; }
+				await handle.write(piece);
+				at += piece.length;
+			}
+			await handle.sync();
+		} catch(e) { if(e.changed) { tidy(part); } throw e; } finally { await handle.close(); }
+		if(at !== size || (size > FILES.piece && await hashFile(part) !== await far.ask("file-sum", link.n, place, stamp))) { tidy(part); throw new Error("It has been damaged on the way"); }
+		if(!has(link)) { tidy(part); return false; }
+		count(from, "files");
+		if(!await attachments.put(root, place, part)) { tidy(part); return false; }
+		note(link.path, [place], 1);
+		return true;
+	}
+	// What has never been finished
+	try { for(const name of fs.readdirSync(path.join(own, "parts"))) { const part = path.join(own, "parts", name); if(Date.now() - fs.statSync(part).mtimeMs > 7 * 86400000) { tidy(part); } } } catch(e) { /* there are none */ }
+
 	// ---- What somebody has to decide ----
 
 	// From the side of the computer in the middle. `id` says which two versions are shown, as they may change while somebody is still reading.
@@ -323,7 +462,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 			if(choice === "both" && title === "") {
 				const {name: stem} = path.parse(link.path), content = await guest.line.ask("whole", link.n, "").catch(e => { throw told(wordsFor(e, guest.device.name)); });
 				if(!has(link)) { throw told(say("Sync/NoLink")); }
-				beside = make(stem + " (" + guest.device.name + ")", content, "").path;
+				beside = (await make(stem + " (" + guest.device.name + ")", content, "")).path;
 			}
 			decided.set(title, choice === "theirs" ? "theirs" : "mine");
 		}
@@ -351,14 +490,15 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		whole: (n, sum) => sum ? keeper.copyOf(granted(n)).whole(sum) : wholeOf(granted(n)),
 		async apply(n, sum, {n: number, set = [], remove = [], frame = null, text: instead = null}) {
 			const link = granted(n), change = {n: number, set: tiddlersOf(set), remove: remove.map(String), frame: frame && text(frame), text: instead && text(instead)};
-			if((change.frame && !isWiki(change.frame)) || (change.text && !isWiki(change.text))) { throw told(say("Sync/NotAWiki")); }
-			const made = await keeper.copyOf(link, (c, fresh) => { if(!has(link)) { throw told(say("Sync/NoLink")); } link.noted = {n: number, sum: fresh}; save(); }).apply(sum, change);
+			if((isFolder(link.url) && (change.frame || change.text)) || (change.frame && !isWiki(change.frame)) || (change.text && !isWiki(change.text))) { throw told(say("Sync/NotAWiki")); }
+			const made = await keeper.copyOf(link, (c, fresh, named) => { if(!has(link)) { throw told(say("Sync/NoLink")); } note(link.path, named); link.noted = {n: number, sum: fresh}; save(); }).apply(sum, change);
 			link.seen = number;
 			delete link.noted;
 			save();
 			return made;
 		},
 		status(n, {time, waiting, whole, why}) { Object.assign(granted(n), {time: +time || 0, waiting: +waiting || 0, whole: !!whole, why: line(why, 300)}); save(); changed(); return null; },
+		...lending(n => granted(n)),
 		forgotten() { leaveHub(); return null; }
 	};
 
@@ -435,7 +575,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		save();
 		changed();
 	}
-	async function takeOne({n, name: called, title, ready, same, asked}) {
+	async function takeOne({n, name: called, title, kind, ready, same, asked}) {
 		if(!Number.isInteger(n) || !hub) { return; }
 		const known = store.links.find(l => l.n === n), wiki = !known && same && free().find(w => refOf(w.url) === same);
 		// Somebody has to say yes, there or here
@@ -448,7 +588,10 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 			const content = await hub.ask("whole", n);
 			if(store.hub !== from) { return; }
 			count(from, "make");
-			store.links.push(Object.assign({n}, make(called, content, title)));
+			const made = await make(called, content, title, kind === "folder" ? kind : "file");
+			// Disconnected while it was being written. The wiki stays, but nothing is synced.
+			if(store.hub !== from) { return; }
+			store.links.push(Object.assign({n}, made));
 		}
 		save();
 		changed();
@@ -587,6 +730,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		*/
 		async "sync-link"(url, id, same = "") {
 			const wiki = wikiOf(url), info = about(wiki);
+			if(isFolder(url)) { await keeper.folders.open(pathOf(url)); }
 			if(isMiddle()) {
 				const device = store.devices.find(d => d.id === id);
 				if(!device || store.links.some(l => l.url === url && l.device === id)) { return []; }
@@ -619,6 +763,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 			const link = linkOf(n);
 			if(!link.asked || link.url !== url) { return null; }
 			if(yes !== true && yes !== "yes") { return answers["sync-stop"](n); }
+			if(isFolder(url)) { await keeper.folders.open(link.path); if(!has(link)) { return null; } }
 			delete link.asked;
 			if(isMiddle()) { link.ready = true; }
 			save();
@@ -654,9 +799,18 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		if(hub && !link.asked && !link.waits) { hub.ask("saved", link.n).catch(() => { /* all wikis are compared when the connection is there again */ }); }
 	}
 	// Something else may write to the files, too: another program, or another sync
+	let round = 0;
 	const looking = setInterval(() => {
 		if(paused) { return; }
+		const folders = ++round % Math.max(1, Math.round(T.folders / T.look)) === 0;
 		for(const link of store.links) {
+			// As long as its server runs, it says itself what has changed
+			if(isFolder(link.url)) {
+				if(link.why) { trigger(link); } else if(folders && !keeper.folders.isUp(link.path)) {
+					keeper.folders.stampOf(link.path).then(stamp => { const before = stamps.get(link.n); if(!has(link)) { return; } stamps.set(link.n, stamp); if(before && before !== stamp) { trigger(link); } }, () => { /* it is missing */ });
+				}
+				continue;
+			}
 			let stamp = "";
 			try { stamp = stampOf(link.path); } catch(e) { continue; }
 			const before = stamps.get(link.n);
@@ -666,12 +820,13 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		if(isMiddle() && !server) { listen(); }
 	}, T.look);
 	looking.unref();
+	const deaf = onEdit(target => { for(const link of store.links) { if(path.resolve(target) === link.path) { trigger(link); } } });
 
 	return {
 		answers, now,
 		// The wikis in the list: [{url, title}]. One that has been taken off the list is not synced any more.
 		wikis(list) {
-			const fresh = list.filter(w => w.url.startsWith("wikifile://")), there = new Set(fresh.map(w => w.url)), gone = wikis.filter(w => !there.has(w.url)).map(w => w.url);
+			const fresh = list.filter(w => /^wiki(?:file|folder):\/\//.test(w.url)), there = new Set(fresh.map(w => w.url)), gone = wikis.filter(w => !there.has(w.url)).map(w => w.url);
 			wikis = fresh;
 			for(const link of store.links.filter(l => gone.includes(l.url))) { answers["sync-stop"](link.n); }
 			changed();
@@ -679,9 +834,10 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		saved(target) { for(const link of linksAt(target)) { trigger(link); } },
 		start() { paused = false; tries = 0; if(store.devices.length) { listen(); } if(store.hub) { connect(); } changed(); },
 		// Nobody looks at the app any more, and a phone wants to sleep. Until the next start() nothing connects.
-		pause() { paused = true; clearTimeout(timer); if(hub) { hub.close(); } },
+		pause() { paused = true; clearTimeout(timer); if(hub) { hub.close(); } for(const link of store.links) { if(isFolder(link.url)) { keeper.folders.release(link.path); } } },
 		async close() {
 			ended = true;
+			deaf();
 			clearInterval(looking);
 			clearTimeout(timer);
 			if(pairing && pairing.line) { pairing.line.close(); }

@@ -57,7 +57,11 @@ object Shell {
         Speech.prepare(app)
         Brain.prepare(app)
         Brain.onEvent = { event, value ->
-            if (event == "arrived") main { windows[value as String]?.let { arrived(it) } }
+            if (event == "arrived") (value as JSONObject).let { how -> main { windows[how.getString("path")]?.let { page ->
+                // A folder wiki gets most things from its server without being loaded again
+                if (how.getBoolean("pull")) later { if (page.live) page.task("pull") } else { if (how.getBoolean("restart")) page.restart = true; arrived(page) }
+            } } }
+            else if (event == "pictures") (value as JSONObject).let { what -> main { windows[what.getString("path")]?.let { page -> later { if (page.live) page.task("pictures", what.getJSONArray("places")) } } } }
             else if (event == "network-problem") main { (value as JSONObject).let { tellUser(say("Phone/NotReachable", it.getString("title")), it.getString("message")) } }
             else tell(event, value)
         }
@@ -240,6 +244,7 @@ object Shell {
                 main { (page.place as? WikiActivity)?.let { if (it === front) it.cover(page) { done.countDown() } else done.countDown() } ?: done.countDown() }
                 done.await(2, java.util.concurrent.TimeUnit.SECONDS)
                 goes = page.task("dirty") == false
+                if (goes && page.restart) { page.restart = false; quietly { Brain.call("restart-folder", mapOf("window" to page.wiki!!.window)) } }
                 main {
                     page.refreshing = false
                     if (!goes || !calm(page)) return@main (page.place as? WikiActivity)?.uncover() ?: Unit

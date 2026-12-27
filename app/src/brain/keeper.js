@@ -3,12 +3,13 @@ Saving with everything around it, the same on the desktop and on Android: the sa
 saved yet, and what the backstage wiki has to know. A wiki here is {id, path, url, kind}, and gets its guard when its page is loaded.
 
 settings() returns the settings, tell(event, value) reaches the backstage wiki. saved(path) is called when a page has saved its wiki, or something here
-has changed it, and arrived(path) when a sync has.
+has changed it, and arrived(path, how) when a sync has. how: for a wiki folder, {again, restart} as in folder-sync.js. pictures(path, places) is called when
+a sync has brought files that the wiki names. boot: where TiddlyWiki's boot.js is.
 */
 "use strict";
 const path = require("path"), saving = require("./save"), {Guard} = require("./guard"), {ask, historyOf} = require("./helper"), {stampOf} = require("./files"), {say} = require("./texts");
 
-module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}}) => {
+module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, pictures = () => {}, boot = require.resolve("tiddlywiki/boot/boot.js")}) => {
 	const drafts = require("./drafts")(path.join(data, "drafts"));
 	const wanted = wiki => !settings().noBackups.includes(wiki.url), folder = wiki => historyOf(data, wiki.path);
 
@@ -80,10 +81,13 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}}) 
 	const plugins = (wiki, options) => remake(wiki, "plugins-in-file", options);
 
 	/*
-	The file of a wiki as sync.js wants it. note(change, sum) is called right before a change is written, with the sum of the file after it.
+	A wiki as sync.js wants it. note(change, sum, named) is called right before a change is written, with the sum of the wiki after it, and the places of files that it has
+	not named before, see attachments.js. For a file:
 	Pages that show the wiki do not know of it. The guard brings both together when they save, and arrived() may load them again.
 	*/
+	const isFolder = wiki => /^wikifolder:/.test(wiki.url), folders = require("./folders")({data, boot, arrived});
 	function copyOf(wiki, note = () => {}) {
+		if(isFolder(wiki)) { return folders.copyOf(wiki, note); }
 		const {path: file} = wiki;
 		return {
 			list: () => ask("sync-list", {file}),
@@ -92,9 +96,9 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}}) 
 			async apply(sum, change) {
 				// Whatever comes, this one can be found again
 				await keep(wiki, file, true);
-				const {text, stamp, sum: fresh} = await ask("sync-make", {file, sum, change});
+				const {text, stamp, sum: fresh, named} = await ask("sync-make", {file, sum, change});
 				if(stampOf(file) !== stamp) { throw Object.assign(new Error(say("Save/SameMoment")), {changed: true}); }
-				note(change, fresh);
+				note(change, fresh, named);
 				saving.writeWiki(file, text);
 				keep(wiki, file, true);
 				tell("wiki-saved", wiki.url);
@@ -104,5 +108,7 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}}) 
 		};
 	}
 
-	return {keep, loaded, save, goBack, update, plugins, drafts, copyOf};
+	const urisOf = wiki => isFolder(wiki) ? folders.uris(wiki.path) : ask("sync-uris", {file: wiki.path});
+
+	return {keep, loaded, save, goBack, update, plugins, drafts, copyOf, urisOf, folders, pictures};
 };

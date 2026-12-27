@@ -9,7 +9,7 @@ is when the app has gone, and only after the last write.
 "use strict";
 const http = require("http"), fs = require("fs"), path = require("path");
 const app = __dirname, boot = path.join(app, "tiddlywiki", "boot", "boot.js"), empty = path.join(app, "resources", "empty.html"), {TD_DATA: data, TD_SOCKET: socket, TD_LANGUAGES: wished = "en", TD_NAME: called = "Android", TD_DOCUMENTS: documents = data} = process.env;
-const {State} = require("./brain/state"), saving = require("./brain/save"), {settled, ask} = require("./brain/helper"), files = require("./brain/files"), wikis = require("./brain/wikis"), {FolderServer, stopAll} = require("./brain/folder-server"),
+const {State} = require("./brain/state"), saving = require("./brain/save"), {settled, ask} = require("./brain/helper"), files = require("./brain/files"), wikis = require("./brain/wikis"), {FolderServer, stopAll, release, edited} = require("./brain/folder-server"),
 	languages = require("./brain/languages"), texts = require("./brain/texts"), library = require("./brain/library"), {say} = texts;
 
 const state = new State(path.join(data, "state.json")), servers = new Map(); // window, or "backstage" -> FolderServer
@@ -28,7 +28,7 @@ async function serve(window, folder, network, onProblem) {
 }
 
 // Wikis that are open, by their window: {id, path, url, kind, guard}
-const open = new Map(), answers = require("./brain/answers")(data, boot), keeper = require("./brain/keeper")({data, settings: () => state.data.settings, tell, saved: file => { if(devices) { devices.saved(file); } }, arrived: file => tell("arrived", file)});
+const open = new Map(), answers = require("./brain/answers")(data, boot), keeper = require("./brain/keeper")({data, settings: () => state.data.settings, tell, saved: file => { if(devices) { devices.saved(file); } }, boot, arrived: (file, how) => tell("arrived", {path: file, pull: !!how && !how.again, restart: !!how && how.restart}), pictures: (file, places) => tell("pictures", {path: file, places})});
 const wikiIn = window => { if(!open.has(window)) { throw new Error(say("Phone/Closed")); } return open.get(window); };
 /*
 Sync with a computer. A phone is always one of the devices around it. It is connected while the app can be seen, and the app says when that is.
@@ -88,9 +88,11 @@ const calls = {
 	async "change-plugins"({window, id, path: target, url, add, remove}) {
 		const {kind} = files.inspect(target) || {};
 		if(kind !== "folder") { await keeper.plugins(open.get(window) || {id, path: target, url, kind}, {boot, add, remove}); return; }
+		await release(target);
 		await ask("plugins-in-folder", {folder: target, boot, add, remove});
 		// It has read its plugins when it started
 		await calls["stop-folder"]({window});
+		edited(target);
 	},
 	// A new wiki from an edition
 	edition: ({edition, dest, folder}) => folder ? ask("folder-from", {edition, dest}) : ask("to-file", {folder: edition, dest, boot}),
@@ -124,6 +126,8 @@ const calls = {
 		try { network = wikis.networkOf(folder, state.data.settings.network[url]); } catch(e) { problem(e.message); }
 		return serve(window, folder, network, problem);
 	},
+	// The next request starts it again
+	"restart-folder": ({window}) => { const server = servers.get(window); return server && server.stop().then(() => null); },
 	async "stop-folder"({window}) {
 		const server = servers.get(window);
 		servers.delete(window);

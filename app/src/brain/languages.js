@@ -4,8 +4,8 @@ collected from /translations. See speak.js for how the backstage wiki uses them.
 */
 "use strict";
 const fs = require("fs"), path = require("path"), {ENGLISH} = require("./speak");
-// On a phone, the brain is one folder further up
-const FOLDER = [path.join(__dirname, "..", "..", "resources"), path.join(__dirname, "..", "resources")].map(p => path.join(p, "languages")).find(p => fs.existsSync(p));
+// On a phone, the brain is one folder further up. A server that may read only some folders, see foreign.js, gets an error for the place that it is not in.
+const FOLDER = [path.join(__dirname, "..", "..", "resources"), path.join(__dirname, "..", "resources")].map(p => path.join(p, "languages")).find(p => { try { return fs.existsSync(p); } catch(e) { return false; } });
 
 const read = name => { try { return JSON.parse(fs.readFileSync(path.join(FOLDER, name + ".json"), "utf8")); } catch(e) { return null; } };
 let all = null;

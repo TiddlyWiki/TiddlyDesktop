@@ -6,7 +6,7 @@ it can only use what is in there and what it is given.
 "use strict";
 module.exports = {
 	// Does the page have changes that are not saved?
-	dirty: () => window.$tw && window.$tw.saverHandler ? window.$tw.saverHandler.isDirty() : !!(window.store && window.store.isDirty && window.store.isDirty()),
+	dirty: () => window.$tw && window.$tw.saverHandler ? window.$tw.saverHandler.isDirty() || !!(window.$tw.syncer && window.$tw.syncer.isDirty()) : !!(window.store && window.store.isDirty && window.store.isDirty()),
 
 	// Is somebody in the middle of something that would be gone if the page was loaded again? `sound`: something on this device can be heard, and nobody
 	// knows whether it comes from here. `marked`: a text that is selected counts as well. TiddlyWiki puts the cursor into its search field when it
@@ -15,6 +15,21 @@ module.exports = {
 		const a = document.activeElement, written = e => e.tagName === "TEXTAREA" || (e.tagName === "INPUT" && !/^(?:checkbox|radio|range|color|button|submit|file)$/.test(e.type)) ? !!e.value : e.isContentEditable ? !!e.textContent.trim() : e.tagName === "IFRAME";
 		return !!document.querySelector(".tc-tiddler-edit-frame, .editor") || !!document.fullscreenElement || (!!marked && !window.getSelection().isCollapsed) || (!!sound && !!document.querySelector("audio, video, iframe, object, embed")) ||
 			(!!a && written(a));
+	},
+
+	// A sync has changed something in a wiki folder. TiddlyWiki asks its server for that once a minute, and this is the moment.
+	pull() { if(window.$tw && window.$tw.syncer) { window.$tw.syncer.syncFromServer(); } },
+
+	// These files that the wiki names were not there when the page was loaded, and are now. `places` are seen from the wiki.
+	pictures(places) {
+		const wanted = new Set(places), decoded = s => { try { return decodeURIComponent(s); } catch(e) { return s; } }, base = decoded(new URL(".", document.baseURI).href);
+		for(const e of document.querySelectorAll("img, video, audio, source, embed, iframe, object")) {
+			const name = e.tagName === "OBJECT" ? "data" : "src", value = e.getAttribute(name), at = value && !/^(?:data|blob):/.test(value) ? decoded(new URL(value, document.baseURI).href.replace(/[?#].*$/, "")) : "";
+			if(!at.startsWith(base) || !wanted.has(at.slice(base.length)) || (e.tagName === "IMG" && e.naturalWidth)) { continue; }
+			e.setAttribute(name, value);
+			const player = e.tagName === "SOURCE" ? e.parentElement : e;
+			if(player.load && player.error !== undefined && !player.currentTime) { player.load(); }
+		}
 	},
 
 	secret: () => !!(window.$tw && window.$tw.crypto && window.$tw.crypto.hasPassword && window.$tw.crypto.hasPassword()),

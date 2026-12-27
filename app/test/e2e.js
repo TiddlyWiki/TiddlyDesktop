@@ -1808,8 +1808,108 @@ async function sync() {
 	} finally { await phone.devices.close(); }
 }
 
+/*
+Wiki folders and pictures in the sync, with real windows. That everything gets to the other side, and that nothing else does, is tested in folders.js.
+*/
+async function syncFolders() {
+	const {program, pair} = {program: require("./devices").program, pair: require("./devices").tools.pair}, {release, edited} = require("../src/brain/folder-server"), state = () => shell.devices.now(), press = code => until(() => page("(e => { if(!e) { return false; } e.click(); return true; })(" + code + ")"), 6000);
+	const picture = colour => electron.nativeImage.createFromBitmap(Buffer.from(Array.from({length: 40 * 30}, () => colour).flat()), {width: 40, height: 30}).toPNG(), put = (file, data) => { fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file, data); };
+	await until(() => shell.ready && shell.devices);
+	await back("$tw.wiki.addTiddler({title: '$:/config/Quicksilver/SyncFolder', text: " + JSON.stringify(path.join(WORK, "Synced")) + "}); 1");
+	const phone = program(WORK, "Phone"), desk = {name: undefined, data: DATA, devices: shell.devices, ask: (what, ...args) => shell.devices.answers["sync-" + what](...args)};
+	desk.name = state().name;
+	// What is in the wiki on the phone, and what somebody writes there
+	const there = path.join(phone.docs, "Synced", "Garden"), copy = () => phone.keeper.folders.copyOf({path: there}), textThere = async title => { const {sum, list} = await copy().list(); return list.some(([t]) => t === title) ? (await copy().get(sum, [title]))[0].text : null; };
+	const writeThere = async(set, remove = []) => { for(let i = 0; ; i++) { try { return await copy().apply((await copy().list()).sum, {set, remove}); } catch(e) { if(!e.changed || i > 5) { throw e; } await sleep(200); } } };
+	try {
+		await pair(desk, phone);
+		const folder = path.join(WORK, "Garden"), plugins = ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"];
+		put(path.join(folder, "tiddlywiki.info"), JSON.stringify({plugins, themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
+		put(path.join(folder, "tiddlers", "Mine.tid"), "title: Mine\n\n" + TEXT);
+		put(path.join(folder, "tiddlers", "$__DefaultTiddlers.tid"), "title: $:/DefaultTiddlers\n\nMine");
+		let r = await open(folder);
+		await until(() => js(r, "!!document.querySelector('[data-tiddler-title=\"Mine\"]')"));
+		await press(rowOf("Garden") + ".querySelector('.td-wikilist-button-advanced')");
+		await press(rowOf("Garden") + ".querySelector('.td-wikilist-button-sync')");
+		await press("document.querySelector('.td-sync input[type=checkbox]')");
+		ok("a wiki folder goes to the phone while it is open", await until(async() => phone.links().some(l => l.time) && await textThere("Mine") === TEXT, 20000), JSON.stringify([state().links, phone.links()]));
+		ok("the list of wikis says so", await until(() => page("/synced with Phone/.test(" + rowOf("Garden") + ".innerText)"), 5000), await page(rowOf("Garden") + ".innerText"));
+		await page("document.body.click(); 1");
+
+		await add(r, "Here", "from the desk");
+		ok("what is written here is there a moment later", await until(async() => await textThere("Here") === "from the desk", 10000));
+		await js(r, "window.sameAsBefore = true; 1");
+		await writeThere([{title: "There", text: "from the phone"}, {title: "Mine", text: "changed on the phone"}]);
+		ok("what is written there is in the open window", await until(async() => await textIn(r, "There") === "from the phone" && await js(r, "/changed on the phone/.test(document.body.innerText)"), 10000));
+		ok("which has not been loaded again for that", await js(r, "window.sameAsBefore === true"));
+
+		// A picture that arrives after the tiddler that shows it
+		put(path.join(there, "files", "red.png"), picture([0, 0, 255, 255]));
+		const slow = phone.devices.hub.answers.file;
+		phone.devices.hub.answers.file = async(...args) => { await sleep(3000); return slow(...args); };
+		await writeThere([{title: "Red", text: "", type: "image/png", _canonical_uri: "files/red.png"}, {title: "Mine", text: "look: [img[Red]] and [img[files/red.png]]"}]);
+		const images = "[...document.querySelectorAll('.tc-tiddler-body img')].map(i => i.complete && i.naturalWidth)";
+		ok("a tiddler with a picture is there before the picture", await until(async() => String(await js(r, images)) === "0,0", 8000), String(await js(r, images)));
+		ok("the list says that one is on its way", await until(() => state().links[0].fetching === 1, 4000));
+		ok("the picture appears in the open page by itself", await until(async() => String(await js(r, images)) === "40,40", 9000), String(await js(r, images)) + fs.existsSync(path.join(folder, "files", "red.png")));
+		ok("also without loading it again", await js(r, "window.sameAsBefore === true"));
+
+		// What TiddlyWiki only sees when the page is loaded
+		await js(r, "document.activeElement.blur(); 1");
+		await writeThere([{title: "$:/SiteTitle", text: "Our garden"}]);
+		ok("a setting of the wiki needs the page to be loaded again", await until(async() => await textIn(r, "$:/SiteTitle") === "Our garden" && await js(r, "window.sameAsBefore !== true"), 15000));
+		await until(() => r.isLive && !r.cover);
+		// As the button for plugins does it
+		await release(there);
+		await require("../src/brain/helper").ask("plugins-in-folder", {folder: there, boot: require.resolve("tiddlywiki/boot/boot.js"), add: ["$:/plugins/tiddlywiki/markdown"], remove: []});
+		edited(there);
+		ok("a plugin that was added on the phone is in the open wiki", await until(async() => await js(r, "!!$tw.wiki.getTiddler('$:/plugins/tiddlywiki/markdown')"), 20000), fs.readFileSync(path.join(folder, "tiddlywiki.info"), "utf8"));
+		await until(() => r.isLive && !r.cover);
+		await add(r, "After", "still works");
+		ok("and what is written after that goes along", await until(async() => await textThere("After") === "still works", 15000));
+
+		await close(r);
+		await writeThere([{title: "There", text: "while it was closed"}]);
+		await until(() => /while it was closed/.test(fs.readFileSync(path.join(folder, "tiddlers", "There.tid"), "utf8")), 15000);
+		r = await open(folder);
+		ok("a folder that is closed is synced as well, and opens in the middle of it", await until(async() => await textIn(r, "There") === "while it was closed", 8000));
+		await close(r);
+
+		// Pictures beside a file
+		const file = path.join(WORK, "Album.html"), start = read(fs.readFileSync(EMPTY, "utf8"));
+		put(path.join(WORK, "pictures", "one.png"), picture([255, 0, 0, 255]));
+		fs.writeFileSync(file, start.build(new Map(start.tiddlers).set("One", {title: "One", text: "", type: "image/png", _canonical_uri: "pictures/one.png"}).set("Far", {title: "Far", text: "", type: "image/png", _canonical_uri: "../elsewhere.png"}).set("Show", {title: "Show", text: "[img[One]] [img[pictures/two.png]]"}).set("$:/DefaultTiddlers", {title: "$:/DefaultTiddlers", text: "Show"})));
+		r = await open(file);
+		await until(async() => String(await js(r, images)) === "40,0");
+		await desk.ask("link", "wikifile://" + file, state().devices[0].id);
+		const album = path.join(phone.docs, "Synced", "Album");
+		ok("a picture beside a file goes along", await until(() => fs.existsSync(path.join(album, "pictures", "one.png")), 10000) && fs.readFileSync(path.join(album, "pictures", "one.png")).equals(fs.readFileSync(path.join(WORK, "pictures", "one.png"))));
+		await press(rowOf("Album") + ".querySelector('.td-wikilist-button-advanced')");
+		await press(rowOf("Album") + ".querySelector('.td-wikilist-button-sync')");
+		ok("the list says what stays", await until(() => page("/1 attachment stays on the device it is on/.test(document.querySelector('.td-sync').innerText)"), 5000), await page("(document.querySelector('.td-sync') || {}).innerText"));
+		put(path.join(album, "pictures", "two.png"), picture([0, 255, 0, 255]));
+		const text = path.join(album, "Album.html"), wiki = read(fs.readFileSync(text, "utf8"));
+		phone.keeper.save({id: "x", path: text, url: "wikifile://" + text, kind: "tw5"}, text, wiki.build(new Map(wiki.tiddlers).set("Two", {title: "Two", text: "", type: "image/png", _canonical_uri: "pictures/two.png"})));
+		ok("one from the phone appears in the open file", await until(async() => r.isLive && String(await js(r, images)) === "40,40", 15000), String(await js(r, images)));
+		await close(r);
+
+		// One that does not work
+		const family = path.join(WORK, "Family"), tick = "document.querySelector('.td-sync input[type=checkbox]')";
+		put(path.join(family, "tiddlywiki.info"), JSON.stringify({plugins, includeWikis: ["../Garden"]}));
+		await back("$tw.wiki.addTiddler({title: " + JSON.stringify("wikifolder://" + family) + ", tags: 'wikilist wikifolder', text: ''}); 1");
+		await page("document.body.click(); 1");
+		await until(() => page("!document.querySelector('.td-sync') && !!" + rowOf("Family")), 4000);
+		await press(rowOf("Family") + ".querySelector('.td-wikilist-button-advanced')");
+		await press(rowOf("Family") + ".querySelector('.td-wikilist-button-sync')");
+		await press(tick);
+		ok("a folder that includes others says why it can not be synced", await until(() => page("/includes other wikis/.test((document.querySelector('.tc-alert-body') || {}).innerText)"), 6000) && !state().links.some(l => l.url.endsWith("Family")));
+		ok("and there is no tick that stays", await until(() => page("!!" + tick + " && !" + tick + ".checked"), 3000));
+		await release(folder);
+	} finally { await phone.devices.close(); await release(there); }
+}
+
 const GROUPS = {
-	sync, look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

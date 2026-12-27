@@ -638,6 +638,7 @@ try {
 	await require("./wire")();
 	await require("./devices")();
 	await require("./devices").storm(3000, 7);
+	await require("./folders")();
 	await servers();
 	console.log("unit tests passed");
 } finally {

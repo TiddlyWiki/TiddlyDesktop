@@ -11,18 +11,18 @@ const kept = async(d, file) => (await ask("list", {folder: historyOf(d.data, fil
 
 // One program with its own data. Its wiki list does what the backstage wiki does. at: where the others find it.
 function program(root, name, at = [host]) {
-	const data = path.join(root, name), docs = path.join(data, "docs"), list = new Map(), told = [], arrived = [];
+	const data = path.join(root, name), docs = path.join(data, "docs"), list = new Map(), told = [], arrived = [], pictures = [];
 	fs.mkdirSync(docs, {recursive: true});
-	const d = {name, data, docs, list, told, arrived, state: null};
+	const d = {name, data, docs, list, told, arrived, pictures, state: null};
 	const tell = (event, value) => {
 		told.push([event, value]);
 		if(event === "sync") { d.state = value; }
 		if(event === "wiki-opened") { list.set(value.url, ""); setImmediate(() => d.report()); }
 		if(event === "wiki-title") { list.set(value.url, value.title); setImmediate(() => d.report()); }
 	};
-	d.keeper = createKeeper({data, tell, settings: () => ({noBackups: [], backupPath: "", quicksilver: {}}), saved: p => d.devices.saved(p), arrived: p => arrived.push(p)});
+	d.keeper = createKeeper({data, tell, settings: () => ({noBackups: [], backupPath: "", quicksilver: {}}), saved: p => d.devices.saved(p), arrived: (p, how) => arrived.push(how ? [p, how] : p), pictures: (p, places) => pictures.push(...places)});
 	d.open = () => {
-		d.devices = createDevices({data, keeper: d.keeper, tell, name: () => name, folder: () => path.join(docs, "Synced"), platform: "test", hosts: () => at, times: {look: 200, fresh: 1500 * PATIENCE, again: [30, 60, 100], refused: 100, connect: 1000}});
+		d.devices = createDevices({data, keeper: d.keeper, tell, name: () => name, folder: () => path.join(docs, "Synced"), platform: "test", hosts: () => at, times: {look: 200, folders: 400, fresh: 1500 * PATIENCE, again: [30, 60, 100], refused: 100, connect: 1000}});
 		d.ask = (what, ...args) => d.devices.answers["sync-" + what](...args);
 		d.devices.wikis([...list].map(([url, title]) => ({url, title})));
 		d.devices.start();
@@ -67,6 +67,7 @@ async function pair(middle, other) {
 	return middle.devices.now().devices.find(d => d.name === other.name).id;
 }
 
+const tools = {sleep, host, PATIENCE, until, core, program, pair, wikiWith, textsIn};
 module.exports = async() => {
 	const root = fs.mkdtempSync(path.join(os.tmpdir(), "td-devices-")), [pc, phone, tablet] = ["pc", "phone", "tablet"].map(name => program(root, name)), all = [pc, phone, tablet];
 	const same = (files, wanted) => until(() => files.every(f => { try { assert.deepEqual(textsIn(f), wanted); return true; } catch(e) { return false; } }), "the same in " + files.join(", ") + ": " + JSON.stringify(wanted)).catch(e => { console.error(files.map(f => JSON.stringify(textsIn(f)))); for(const d of all) { console.error(d.name, JSON.stringify(d.links())); } throw e; });
@@ -313,7 +314,7 @@ module.exports = async() => {
 			const socket = await wire.connect({host, port: store.port, name: store.id, key: Buffer.from(store.key, "base64")}), line = new wire.Line(socket, {limit: 1e8, answers: {links: () => null, list: () => ({sum: 5}), status: () => null}});
 			const links = [pc.links().find(l => l.device === tabletId).n];
 			await assert.rejects(line.ask("hello", {protocol: 99, links}), /different versions/);
-			await line.ask("hello", {protocol: 1, name: "x\n\u202ey".repeat(99), links, wikis: [{ref: 1}, {ref: "a", name: "b", title: "c"}, null]});
+			await line.ask("hello", {protocol: 2, name: "x\n\u202ey".repeat(99), links, wikis: [{ref: 1}, {ref: "a", name: "b", title: "c"}, null]});
 			assert(pc.devices.now().devices.every(d => !/[\n\u202e]/.test(d.name) && d.name.length <= 60));
 			for(const what of ["whole", "rows", "stop", "ready", "saved"]) { for(const n of [theirs, 999, "1", null, "../../x"]) { await assert.rejects(line.ask(what, n), /not synced|failed/, what + " " + n); } }
 			await assert.rejects(line.ask("give", {name: "x.html", title: ""}, "no wiki"), /not a TiddlyWiki/);
@@ -461,5 +462,5 @@ module.exports.storm = async(ms, seed = 1) => {
 		fs.rmSync(root, {recursive: true, force: true, maxRetries: 5});
 	}
 };
-Object.assign(module.exports, {program, textsIn, wikiWith, arrivesAt});
+Object.assign(module.exports, {program, textsIn, wikiWith, arrivesAt, tools});
 if(require.main === module && process.argv[2] === "storm") { module.exports.storm(+process.argv[3], +process.argv[4]).then(c => { console.log(JSON.stringify(c)); process.exit(0); }, e => { console.error(e); process.exit(1); }); } else if(require.main === module) { module.exports().then(() => { console.log("devices passed"); process.exit(0); }, e => { console.error(e); process.exit(1); }); }

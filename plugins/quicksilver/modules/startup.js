@@ -354,10 +354,10 @@ exports.startup = function() {
 			...state.devices.map(d => { const count = state.links.filter(l => l.device === d.id).length; return {title: SYNC + "-device/" + d.id, id: d.id, name: d.name, state: d.here ? "" : say("Sync/Away"), text: here(d.here, d.time) + " · " + say("Settings/Devices/Count", count)}; }),
 			// For the list of wikis, the computer in the middle is a device like any other
 			...(hub ? [{title: SYNC + "-device/hub", id: "hub", name: hub.name, state: hub.here ? "" : say("Sync/Away"), text: here(hub.here, hub.time)}] : []),
-			...state.links.map(l => ({title: SYNC + "-link/" + l.n, n: String(l.n), wiki: l.url, device: l.device || "hub", name: l.name || "", text: text(l, true), short: text(l), why: l.why, waiting: String(l.waiting), asked: yes(l.asked), state: l.why ? "failed" : l.working ? "working" : l.here ? "here" : "away",
+			...state.links.map(l => ({title: SYNC + "-link/" + l.n, n: String(l.n), wiki: l.url, device: l.device || "hub", name: l.name || "", text: text(l, true), short: text(l), why: l.why, files: l.fetching ? say("Sync/Fetching", l.fetching) : l.lacks || (l.stay ? say("Sync/Stay", l.stay) : ""), waiting: String(l.waiting), asked: yes(l.asked), state: l.why ? "failed" : l.working ? "working" : l.here ? "here" : "away",
 				decide: l.waiting ? l.whole ? say("Sync/DecideWhole") : say("Sync/Decide", l.waiting) : ""})),
 			// These are written by the windows
-			...["-same", "-address", "-code", "-joining", "-copied"].flatMap(name => wiki.allTitles().filter(t => t === SYNC + name || t.startsWith(SYNC + name + "/")).map(fieldsOf))
+			...["-same", "-asking", "-address", "-code", "-joining", "-copied"].flatMap(name => wiki.allTitles().filter(t => t === SYNC + name || t.startsWith(SYNC + name + "/")).map(fieldsOf))
 		]);
 		// The other side may have changed something while somebody is still thinking about it
 		const open = wiki.getTiddler(DECIDE) && fieldsOf(DECIDE), link = open && !open.text && state.links.find(l => String(l.n) === open.n);
@@ -408,7 +408,10 @@ exports.startup = function() {
 	});
 	on("sync-link", async(url, {device, ref}) => {
 		clear("sync-same");
-		const found = await desktop.ask("sync-link", url, device, ref || "");
+		// The browser has set the tick, and TiddlyWiki takes it away only if it knows of it. If it works, there is a link before this goes.
+		put({title: SYNC + "-asking", wiki: url, device});
+		let found;
+		try { found = await desktop.ask("sync-link", url, device, ref || ""); } finally { setTimeout(() => clear("sync-asking"), 300); }
 		if(!found.length) { return; }
 		put({title: SYNC + "-same", wiki: url, device, name: fieldsOf(SYNC + "-device/" + device).name});
 		found.forEach((w, i) => put({title: SYNC + "-same/" + String(i).padStart(3, "0"), device, ref: w.ref, text: w.title && w.title !== w.name ? w.title + " (" + w.name + ")" : w.name}));
