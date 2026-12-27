@@ -604,6 +604,7 @@ try {
 	await rebuilding();
 	await plugins();
 	await require("./sync")();
+	await require("./wire")();
 	await servers();
 	console.log("unit tests passed");
 } finally {
