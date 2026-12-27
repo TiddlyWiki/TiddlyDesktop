@@ -588,7 +588,11 @@ function elsewhere(file, change) {
 const set = (tiddlers, title, text) => tiddlers.set(title, Object.assign({}, tiddlers.get(title), {text}));
 const texts = file => Object.fromEntries([...read(fs.readFileSync(file, "utf8")).tiddlers].map(([t, f]) => [t, f.text]));
 const add = (r, title, text) => js(r, ((t, x) => r.kind === "classic" ? "store.saveTiddler(" + t + ", " + t + ", " + x + ", 'me', new Date(), [], {}); store.setDirty(true); 1" : "$tw.wiki.addTiddler(new $tw.Tiddler({title: " + t + ", text: " + x + ", modified: new Date()})); 1")(JSON.stringify(title), JSON.stringify(text)));
-const saveNow = r => js(r, r.kind === "classic" ? "config.options.chkSaveBackups = false; window.alert = m => { window.said = (window.said || '') + m; }; saveChanges(); 1" : "$tw.rootWidget.dispatchEvent({type: 'tm-save-wiki'}); 1");
+// TiddlyWiki counts a change a moment after it was made. If it has been saved by then, faster than anybody can, it still counts as not saved.
+const saveNow = async r => {
+	if(r.kind !== "classic") { await until(() => js(r, "!$tw.wiki.getSizeOfTiddlerEventQueue()")); }
+	return js(r, r.kind === "classic" ? "config.options.chkSaveBackups = false; window.alert = m => { window.said = (window.said || '') + m; }; saveChanges(); 1" : "$tw.rootWidget.dispatchEvent({type: 'tm-save-wiki'}); 1");
+};
 const textIn = (r, title) => js(r, r.kind === "classic" ? "(store.fetchTiddler(" + JSON.stringify(title) + ") || {}).text" : "$tw.wiki.getTiddlerText(" + JSON.stringify(title) + ")");
 const sees = (name, code, ms = 5000) => until(() => win("backstage://" + name).webContents.executeJavaScript(code), ms);
 
@@ -1184,7 +1188,10 @@ async function writing() {
 	const bar = r => shell.view.bars.get(r.win), inBar = (r, code) => askPage(bar(r).view.webContents, code);
 	const start = async r => { r.win.moveTop(); item.click(item, r.win); await until(() => inBar(r, "document.body.className === 'link' && document.activeElement.id === 'query'")); };
 	const type = (r, text) => inBar(r, "Object.assign(document.getElementById('query'), {value: " + JSON.stringify(text) + "}).dispatchEvent(new Event('input')); 1");
-	const rows = r => inBar(r, "[...document.querySelectorAll('#hits li')].map(li => li.querySelector('b').textContent).join('~')"), key = (r, name) => inBar(r, "document.getElementById('query').dispatchEvent(new KeyboardEvent('keydown', {key: '" + name + "', bubbles: true, cancelable: true})); 1");
+	const rows = r => inBar(r, "[...document.querySelectorAll('#hits li')].map(li => li.querySelector('b').textContent).join('~')");
+	// This may close the bar, and then it can be gone before it has answered
+	const act = (r, code) => { const b = bar(r); return inBar(r, code).catch(e => { if(bar(r) === b) { throw e; } }); };
+	const key = (r, name) => act(r, "document.getElementById('query').dispatchEvent(new KeyboardEvent('keydown', {key: '" + name + "', bubbles: true, cancelable: true})); 1");
 	const edit = async(title, from, to) => {
 		await js(n, "$tw.wiki.addTiddler({title: '$:/StoryList', list: [" + JSON.stringify(title) + "]}); 1");
 		await until(() => js(n, "document.querySelectorAll('.tc-title').length === 1"));
@@ -1237,7 +1244,7 @@ async function writing() {
 	await start(n);
 	await type(n, "twin");
 	await until(async() => await rows(n) === "A: twin");
-	await inBar(n, "(li => { li.click(); li.click(); })(document.querySelector('#hits li')); 1");
+	await act(n, "(li => { li.click(); li.click(); })(document.querySelector('#hits li')); 1");
 	await gone(n);
 	const far = /^\[ext\[A: twin\|(file:.*#A%3A%20twin)\]\]$/.exec(await text());
 	ok("another wiki of the same name gets its whole address, once for a double click", !!far && far[1].includes("/other/Notes.html"), await text());
