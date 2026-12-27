@@ -49,7 +49,8 @@ const provided = {
 	electron: {
 		contextBridge: {exposeInMainWorld: (name, api) => { window[name] = Object.freeze(api); }},
 		webFrame: {executeJavaScript: code => (0, eval)(code)},
-		webUtils: {getPathForFile: file => call("path-of", file.name, file.size) || ""},
+		// The last one: is TiddlyWiki about to refer to the file, instead of taking it in?
+		webUtils: {getPathForFile: file => call("path-of", file.name, file.size, !!(window.$tw && window.$tw.wiki && window.$tw.wiki.getTiddlerText && window.$tw.wiki.getTiddlerText("$:/config/ExternalAttachments/Enable") === "yes")) || ""},
 		ipcRenderer: {
 			on: (channel, listener) => { listeners[channel] = listener; },
 			send: (channel, ...args) => { call(channel, ...args); },
@@ -102,11 +103,26 @@ function carryBodies() {
 }
 
 // Android tells the app that a page wants another window, but not which one, so say it beforehand
+const known = new WeakSet();
+let windows = 0;
 window.open = function(url, name) {
-	call("window-name", String(name || ""));
+	const number = ++windows;
+	call("window-name", String(name || ""), number);
 	// The app can not answer for a new window's first address, so it loads this one itself a moment later
-	return role === "list" && name === "backstage" ? nativeOpen("", name) : nativeOpen.apply(window, arguments);
+	const opened = role === "list" && name === "backstage" ? nativeOpen("", name) : nativeOpen.apply(window, arguments);
+	// TiddlyWiki prints the window in which its button is. A window that is open already comes back here a second time.
+	try {
+		if(opened && !known.has(opened)) {
+			known.add(opened);
+			const close = opened.close;
+			opened.print = () => { call("print", number); };
+			// Android does not notice when a window is closed before it is on the screen
+			opened.close = () => { call("close-window", number); close.call(opened); };
+		}
+	} catch(e) { /* a page from elsewhere */ }
+	return opened;
 };
+window.print = () => { call("print", 0); };
 
 if(role === "list") { document.addEventListener("DOMContentLoaded", () => load("wiki-list")); }
 
@@ -137,8 +153,44 @@ function allowPinch() {
 	look();
 }
 
+/*
+The whole screen for the whole page, as TiddlyWiki's button asks for it. Android would draw the page in a second view for that, one that
+knows nothing of our panel, of our menu for a selected text or of the place where a link has to go. So the page stays where it
+is, and the app takes the bars away around it. A single element, such as a video, still gets Android's own.
+*/
+function wholeScreen() {
+	const element = window.Element.prototype, doc = window.Document.prototype, own = {request: element.requestFullscreen, exit: doc.exitFullscreen, which: Object.getOwnPropertyDescriptor(doc, "fullscreenElement").get},
+		alone = () => own.which.call(document), told = [];
+	let wanted = null, whole = null;
+	const say = (name, where) => { for(const prefix of ["", "webkit"]) { (where.isConnected ? where : document).dispatchEvent(new window.Event(prefix + name, {bubbles: true, composed: true})); } },
+		ask = yes => new Promise(done => { told.push(done); call("whole-screen", yes); });
+	listeners["whole-screen"] = (event, yes) => {
+		const before = whole;
+		whole = yes ? wanted : null;
+		if(whole !== before) { say("fullscreenchange", whole || before); }
+		for(const done of told.splice(0)) { done(); }
+	};
+	const request = function() {
+		if(this !== document.documentElement && this !== document.body || alone()) { return own.request.apply(this, arguments); }
+		// As everywhere, only when somebody has tapped or typed something
+		if(navigator.userActivation && !navigator.userActivation.isActive) { say("fullscreenerror", this); return Promise.reject(new TypeError("Permissions check failed")); }
+		wanted = this;
+		return ask(true);
+	}, exit = function() { return this !== document || alone() || !whole ? own.exit.apply(this, arguments) : ask(false); },
+	// The old names give no promise
+	silent = f => function() { const promise = f.apply(this, arguments); if(promise) { promise.catch(() => {}); } }, which = function() { return own.which.call(this) || (this === document ? whole : null); };
+	const method = (on, name, value) => Object.defineProperty(on, name, {value, writable: true, enumerable: true, configurable: true}), getter = (name, get) => Object.defineProperty(doc, name, {get, set() {}, enumerable: true, configurable: true});
+	method(element, "requestFullscreen", request);
+	method(doc, "exitFullscreen", exit);
+	for(const name of ["webkitRequestFullscreen", "webkitRequestFullScreen"]) { method(element, name, silent(request)); }
+	for(const name of ["webkitExitFullscreen", "webkitCancelFullScreen"]) { method(doc, name, silent(exit)); }
+	for(const name of ["fullscreenElement", "webkitFullscreenElement", "webkitCurrentFullScreenElement"]) { getter(name, which); }
+	for(const name of ["fullscreen", "webkitIsFullScreen"]) { getter(name, function() { return !!which.call(this); }); }
+}
+
 if(role === "wiki") {
 	allowPinch();
+	wholeScreen();
 	if(config.kind === "folder") { carryBodies(); }
 	load("preload");
 	// Desktop browsers report a page's icon by themselves

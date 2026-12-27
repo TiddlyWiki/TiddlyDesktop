@@ -85,6 +85,10 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
     /** The screen that speaks for this page. The backstage is never seen itself, so for it that is the one in front. */
     val screen get() = if (role == "backstage") Shell.front ?: place else place
     var opener: Page? = null
+    /** Which of its opener's windows this is */
+    var number = 0
+    /** While Android's screen for printing is open: what comes after it, see Printing */
+    var printed: (() -> Unit)? = null
     var leaving = false
     /** Whether there is something to see and to work with. */
     @Volatile var live = false
@@ -103,6 +107,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
     private val bodies = ConcurrentHashMap<String, ByteArray>()
     private val counter = AtomicInteger()
     @Volatile private var nextName = ""
+    @Volatile private var nextNumber = 0
     /** Why the wiki has not been saved, when a page of ours is already asking the user about it. */
     @Volatile private var asked: String? = null
 
@@ -142,6 +147,12 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
     }
     fun answered(id: Int, reply: Any?) = run("__td.answer(" + literal(token) + "," + id + "," + literal(reply) + ")")
     fun reload() { live = false; view.reload() }
+    /** With or without the clock and the navigation bar. The page itself stays as it is, and is told. */
+    fun wholeScreen(yes: Boolean) {
+        val screen = place ?: return tell("whole-screen", false)
+        screen.wide = yes
+        tell("whole-screen", yes)
+    }
     private fun literal(value: Any?) = when (value) {
         null -> "null"
         is Map<*, *> -> JSONObject(value).toString()
@@ -213,8 +224,13 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             "wiki-not-saved" -> return say("Wiki/NotSaved")
             "is-folder" -> return own && File(args.getString(0)).isDirectory
             "trace" -> Trace.mark(args.getString(0))
-            "window-name" -> nextName = args.getString(0)
-            "path-of" -> return Chooser.pathOf(args.getString(0), args.getLong(1))
+            // The page asks for the whole screen, or has had enough of it
+            "whole-screen" -> if (role == "wiki") Shell.main { wholeScreen(args.getBoolean(0)) }
+            "window-name" -> { nextName = args.getString(0); nextNumber = args.getInt(1) }
+            // 0 is the page itself, everything else one of the windows it has opened
+            "close-window" -> args.getInt(0).let { n -> Shell.main { Shell.windowOf(this, n)?.let { child -> Printing.afterwards(child) { Shell.closing(child) } } } }
+            "print" -> args.getInt(0).let { n -> Shell.main { (if (n == 0) this else Shell.windowOf(this, n))?.let { Printing.start(it) } } }
+            "path-of" -> return Chooser.pathOf(args.getString(0), args.getLong(1), if (atFile && args.optBoolean(2)) wiki else null)
             "colour" -> args.getInt(0).let { Shell.main { if (view.alpha == 1f) screen?.colour(it) } }
             "wiki-path" -> return wiki?.path
             "wiki-given" -> if (wiki != null && wiki.kind != "folder") text(0)?.let { file ->
@@ -342,7 +358,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             return true
         }
 
-        override fun onPageStarted(view: WebView, url: String, icon: Bitmap?) { discard = false; if (leaving && url == "about:blank") { leaving = false; onLeft() } }
+        override fun onPageStarted(view: WebView, url: String, icon: Bitmap?) { discard = false; if (role == "wiki") place?.wide = false; if (leaving && url == "about:blank") { leaving = false; onLeft() } }
 
         override fun onPageFinished(view: WebView, url: String) {
             if (role == "wiki" && url != "about:blank") Trace.mark("wiki loaded")
@@ -372,13 +388,15 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             nextName = ""
             val child = Page(if (role == "list" && name == "backstage") "backstage" else "part", wiki, name)
             child.opener = this@Page
+            child.number = nextNumber
+            nextNumber = 0
             Shell.adopt(this@Page, child)
             (message.obj as WebView.WebViewTransport).webView = child.view
             message.sendToTarget()
             if (child.role == "backstage") Shell.main { child.view.loadUrl(BACKSTAGE + "backstage.html") }
             return true
         }
-        override fun onCloseWindow(window: WebView) { (screen as? PartActivity)?.finish() }
+        override fun onCloseWindow(window: WebView) = Printing.afterwards(this@Page) { Shell.closing(this@Page) }
 
         override fun onShowFileChooser(view: WebView, answer: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
             Chooser.files(this@Page, params) { answer.onReceiveValue(it) }
@@ -416,9 +434,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
 
         override fun onPermissionRequest(request: PermissionRequest) = Shell.main { Chooser.permission(this@Page, request) }
 
-        private var full: View? = null
-        override fun onShowCustomView(view: View, callback: CustomViewCallback) { full = view; screen?.root?.addView(view) }
-        override fun onHideCustomView() { full?.let { screen?.root?.removeView(it) }; full = null }
+        override fun onShowCustomView(view: View, callback: CustomViewCallback) { place?.showAlone(view) { callback.onCustomViewHidden() } ?: callback.onCustomViewHidden() }
+        override fun onHideCustomView() { place?.hideAlone() }
 
         override fun onConsoleMessage(message: ConsoleMessage): Boolean {
             if (message.messageLevel() == ConsoleMessage.MessageLevel.ERROR) Log.w("TiddlyDesktop", "$role: ${message.message()} (${message.sourceId().take(80)}:${message.lineNumber()})")

@@ -10,6 +10,8 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.DocumentsContract
+import android.provider.MediaStore
+import android.provider.OpenableColumns
 import android.provider.Settings
 import android.system.Os
 import java.io.File
@@ -41,9 +43,37 @@ object Paths {
             context.contentResolver.openFileDescriptor(uri, "r")?.use { fd ->
                 val real = Os.readlink("/proc/self/fd/" + fd.fd).replace(Regex("^/(?:data/media|mnt/user/\\d+/emulated|mnt/pass_through/\\d+/emulated)/"), "/storage/emulated/")
                 val file = File(real)
-                real.takeIf { real.startsWith("/storage/") && file.isFile && file.length() == fd.statSize }
+                real.takeIf { real.startsWith("/storage/") && !real.contains("/.transforms/") && file.isFile && file.length() == fd.statSize }
             }
-        } catch (e: Exception) { null }
+        } catch (e: Exception) { null } ?: listed(context, uri)
+    }
+
+    /**
+     * What Android's own list of all files says. It opens another file than the real one when it leaves out something, such as
+     * the place where a photo was taken.
+     */
+    private fun listed(context: Context, uri: Uri): String? = try {
+        val name = if (DocumentsContract.isDocumentUri(context, uri)) DocumentsContract.getDocumentId(uri) else uri.lastPathSegment ?: ""
+        val known = uri.authority == MediaStore.AUTHORITY || uri.authority == "com.android.providers.media.documents" || (uri.authority == "com.android.providers.downloads.documents" && name.startsWith("msf:"))
+        name.substringAfter(":").toLongOrNull()?.takeIf { known }?.let { id ->
+            @Suppress("DEPRECATION")
+            context.contentResolver.query(MediaStore.Files.getContentUri("external"), arrayOf(MediaStore.MediaColumns.DATA), "_id=?", arrayOf(id.toString()), null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+        }?.takeIf { File(it).canRead() }
+    } catch (e: Exception) { null }
+
+    /** The name that whoever offers the file gives it, and its size, or -1. */
+    fun described(context: Context, uri: Uri): Pair<String, Long> {
+        var name = uri.lastPathSegment?.substringAfterLast("/") ?: "file"
+        var size = -1L
+        try {
+            context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use {
+                // Some answer with other columns than those they are asked for
+                val names = it.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                val sizes = it.getColumnIndex(OpenableColumns.SIZE)
+                if (it.moveToFirst()) { if (names >= 0) it.getString(names)?.let { given -> name = given }; if (sizes >= 0 && !it.isNull(sizes)) size = it.getLong(sizes) }
+            }
+        } catch (e: Exception) { /* it does not say */ }
+        return name to size
     }
 
     /** The address under which Android's own file manager shows a folder. */
@@ -72,6 +102,9 @@ object Paths {
             }
         }
     }
+
+    /** Up to Android 10 the list of places leaves out the phone's own storage unless it is asked for. */
+    fun everywhere(intent: Intent): Intent = intent.putExtra("android.provider.extra.SHOW_ADVANCED", true).putExtra("android.content.extra.SHOW_ADVANCED", true)
 
     fun chosen(result: Int, data: Intent?): List<Uri> {
         if (result != Activity.RESULT_OK || data == null) return emptyList()

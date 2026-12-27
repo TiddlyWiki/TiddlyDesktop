@@ -296,6 +296,18 @@ landing page is the original plugin, booted by the backstage wiki, exactly as on
   The bridge asks for a key that only the page itself knows, because Android offers it to embedded pages too.
 - **Files.** `File.path` is the real path of a picked file. That needs access to all files, which the app asks for when a
   wiki is first opened. The Play Store wants a justification for it.
+- **External attachments.** A file that is picked is referred to where it is, a photo in `../../DCIM/Camera/` for example, and the wiki may
+  show it without a question. A file that has no path, because it is in a cloud or in another app, gets a copy in a folder `files`
+  beside the wiki, but only when the plugin is switched on. Android may open a changed copy of a photo to hide where it was taken.
+  Then its own list of all files says which one it really is. As on the desktop, folder wikis do not need the plugin: there every
+  picture is a file already.
+- **Fullscreen.** Android would draw the page in a second view, where a pull does not bring the panel, the menu for a selected text has no
+  link to another wiki, and a link finds no place to go. So for the whole page the app hides the clock and the navigation bar
+  itself, and tells the page what a browser would. Only the CSS selector `:fullscreen` does not match then. Single elements, such as
+  a video, get Android's own. Back ends both.
+- **Printing.** `print()` does nothing in a WebView, so the app opens Android's screen for it, which makes PDF files as well. This works for
+  the windows of a wiki, too, even for one that is closed right after `print()`. The margin is
+  a centimetre, unless the wiki has an `@page` rule of its own.
 - **Saving** is the desktop version's: written beside the wiki, flushed, then renamed, so a wiki is never half written.
 - **Every wiki is a card of its own** among the recent apps. Leaving one with unsaved changes asks. A folder wiki finishes
   saving instead.

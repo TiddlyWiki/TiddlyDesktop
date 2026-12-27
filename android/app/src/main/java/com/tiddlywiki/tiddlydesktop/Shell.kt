@@ -158,13 +158,20 @@ object Shell {
     fun unneeded(child: Page) {
         val key = family.entries.find { it.value === child }?.key ?: return
         if (!key.startsWith("part-")) return
-        // Not on the screen yet, see `adopt`. It is still busy with the link, so it goes a moment later.
-        if (child.place == null) { family.remove(key); handler.post { child.view.destroy() }; return }
+        if (child.place == null) return dropped(child)
         child.run("document.body?document.body.childNodes.length:0") { count ->
             if (count == null || count == "null" || count == "0") (child.place as? PartActivity)?.finish() ?: closed(key)
         }
     }
+    /** The page has closed its window itself. */
+    fun closing(child: Page) { (child.place as? PartActivity)?.finish() ?: dropped(child) }
+    /** Not on the screen yet, see `adopt`. It is still busy with what has ended it, so it goes a moment later. */
+    private fun dropped(child: Page) {
+        val key = family.entries.find { it.value === child }?.key ?: return
+        if (key.startsWith("part-") && child.place == null) { family.remove(key); handler.post { child.view.destroy() } }
+    }
     fun part(name: String) = family[name]
+    fun windowOf(opener: Page, number: Int) = family.values.find { it.opener === opener && it.number == number }
     fun closed(name: String) { if (name.startsWith("part-")) family.remove(name)?.view?.destroy() }
 
     fun started(screen: Screen) {

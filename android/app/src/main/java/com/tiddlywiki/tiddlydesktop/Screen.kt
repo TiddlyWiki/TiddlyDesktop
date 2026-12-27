@@ -31,7 +31,44 @@ abstract class Screen : Activity() {
             } else insets
         }
         setContentView(root)
-        if (Build.VERSION.SDK_INT >= 33) onBackInvokedDispatcher.registerOnBackInvokedCallback(0) { back() }
+        if (Build.VERSION.SDK_INT >= 33) onBackInvokedDispatcher.registerOnBackInvokedCallback(0) { goBack() }
+    }
+
+    /** The whole screen for the page, without the clock and the navigation bar. These come back for a moment when somebody swipes in from the edge. */
+    var wide = false
+        set(value) { if (field != value) { field = value; bars() } }
+    /** What a page shows without the rest of it, such as a video, and what tells the page that this is over. */
+    private var alone: Pair<View, () -> Unit>? = null
+    private var look = 0
+    private var ground = 0
+
+    fun showAlone(view: View, end: () -> Unit) {
+        hideAlone()
+        alone = view to end
+        root.setBackgroundColor(Color.BLACK)
+        root.addView(view, FrameLayout.LayoutParams(-1, -1))
+        view.requestFocus()
+        bars()
+    }
+    fun hideAlone() {
+        root.removeView((alone ?: return).first)
+        alone = null
+        root.setBackgroundColor(ground)
+        bars()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun bars() {
+        val hidden = wide || alone != null
+        if (Build.VERSION.SDK_INT >= 30) window.insetsController?.let {
+            it.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            if (hidden) it.hide(WindowInsets.Type.systemBars()) else it.show(WindowInsets.Type.systemBars())
+        } else window.decorView.systemUiVisibility = look or if (hidden) View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY else 0
+    }
+    // A keyboard or a dialog may have brought the bars back
+    override fun onWindowFocusChanged(has: Boolean) {
+        super.onWindowFocusChanged(has)
+        if (has && (wide || alone != null)) bars()
     }
 
     val night get() = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
@@ -39,7 +76,8 @@ abstract class Screen : Activity() {
     fun light(colour: Int) = Color.red(colour) * 299 + Color.green(colour) * 587 + Color.blue(colour) * 114 > 150000
     /** The colour of the page behind the clock and the navigation bar. */
     fun colour(colour: Int) {
-        root.setBackgroundColor(colour)
+        ground = colour
+        if (alone == null) root.setBackgroundColor(colour)
         val light = light(colour)
         @Suppress("DEPRECATION")
         if (Build.VERSION.SDK_INT < 35) { window.statusBarColor = if (light && Build.VERSION.SDK_INT < 26) Color.DKGRAY else colour; if (Build.VERSION.SDK_INT >= 26) window.navigationBarColor = colour }
@@ -48,7 +86,8 @@ abstract class Screen : Activity() {
             window.insetsController?.setSystemBarsAppearance(if (light) both else 0, both)
         } else if (Build.VERSION.SDK_INT >= 26) {
             @Suppress("DEPRECATION")
-            window.decorView.systemUiVisibility = if (light) View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0
+            look = if (light) View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0
+            bars()
         }
     }
 
@@ -96,7 +135,8 @@ abstract class Screen : Activity() {
     }
 
     abstract fun back()
-    @Deprecated("Before Android 13") override fun onBackPressed() { back() }
+    private fun goBack() { alone?.second?.invoke() ?: back() }
+    @Deprecated("Before Android 13") override fun onBackPressed() { goBack() }
 
     override fun onStart() {
         super.onStart()

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- An app of its own that behaves like a cloud: it offers a file which has no path. Only for test/run.js. -->
+        <provider android:name="com.tiddlywiki.tiddlydesktop.Cloud" android:authorities="com.tiddlywiki.tiddlydesktop.cloud" android:exported="true" android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter><action android:name="android.content.action.DOCUMENTS_PROVIDER" /></intent-filter>
+        </provider>
+    </application>
+</manifest>

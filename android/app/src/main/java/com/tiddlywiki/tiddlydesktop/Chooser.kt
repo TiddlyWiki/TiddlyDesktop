@@ -18,15 +18,42 @@ import java.io.File
 
 /** Everything that asks the user to choose something. */
 object Chooser {
-    private class Picked(val name: String, val size: Long, val path: String)
+    /** source: where the content of a file without a path comes from */
+    private class Picked(val name: String, val size: Long, @Volatile var path: String?, val source: Uri? = null)
     private val recent = ArrayList<Picked>()
 
-    /** File.path: which of the files that were picked last is this? Any thread. */
-    fun pathOf(name: String, size: Long): String? = synchronized(recent) { recent.lastOrNull { it.name == name && it.size == size }?.path }
+    /**
+     * File.path: which of the files that were picked last is this? Any thread but the main one. beside: the wiki wants to refer to
+     * the file instead of taking it in. If it has no path, because it is in the cloud or in another app, a copy goes next to the wiki.
+     */
+    fun pathOf(name: String, size: Long, beside: Wiki?): String? {
+        val file = synchronized(recent) { recent.lastOrNull { it.name == name && (it.size == size || it.size < 0) } } ?: return null
+        if (file.path == null && file.source != null && beside != null) synchronized(file) { if (file.path == null) file.path = copy(file.source, name, File(File(beside.path).parentFile, "files")) }
+        return file.path
+    }
+    private fun copy(from: Uri, name: String, folder: File): String? {
+        val part = File(folder, ".td-" + System.nanoTime())
+        return try {
+            folder.mkdirs()
+            Shell.app.contentResolver.openInputStream(from)!!.use { input -> part.outputStream().use { input.copyTo(it) } }
+            val clean = name.replace(Regex("[/\\\\:*?\"<>|\\p{Cntrl}]"), "_")
+            val dot = clean.lastIndexOf('.').let { if (it > 0) it else clean.length }
+            // The same picture a second time is no second file
+            val to = generateSequence(1) { it + 1 }.map { File(folder, if (it == 1) clean else clean.substring(0, dot) + " " + it + clean.substring(dot)) }.first { !it.exists() || same(it, part) }
+            if (to.exists()) part.delete() else if (!part.renameTo(to)) throw java.io.IOException("rename")
+            to.path
+        } catch (e: Exception) { android.util.Log.w("TiddlyDesktop", "copy", e); part.delete(); null }
+    }
+    private fun same(a: File, b: File): Boolean {
+        if (a.length() != b.length()) return false
+        a.inputStream().buffered().use { x -> b.inputStream().buffered().use { y -> while (true) { val n = x.read(); if (n != y.read()) return false; if (n < 0) return true } } }
+    }
     fun picked(path: String) = synchronized(recent) { recent.any { it.path == path } }
-    private fun remember(path: String) = synchronized(recent) {
-        val file = File(path)
-        recent.add(Picked(file.name, file.length(), path))
+    private fun remember(uri: Uri, path: String?) = synchronized(recent) {
+        // The page gets to know the file by the name that its app gives it, which need not be the one it has
+        val (name, size) = Paths.described(Shell.app, uri)
+        recent.add(Picked(name, if (path != null) File(path).length() else size, path, uri))
+        if (path != null && File(path).name != name) recent.add(Picked(File(path).name, File(path).length(), path))
         while (recent.size > 500) recent.removeAt(0)
     }
 
@@ -41,10 +68,10 @@ object Chooser {
                 .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, params.mode == WebChromeClient.FileChooserParams.MODE_OPEN_MULTIPLE)
             if (types.size > 1 && "*/*" !in types) intent.putExtra(Intent.EXTRA_MIME_TYPES, types.toTypedArray())
             try {
-                screen.ask(intent) { result, data ->
+                screen.ask(Paths.everywhere(intent)) { result, data ->
                     val chosen = Paths.chosen(result, data)
                     val paths = chosen.map { Paths.of(screen, it) }
-                    paths.filterNotNull().forEach { remember(it) }
+                    chosen.forEachIndexed { i, uri -> remember(uri, paths[i]) }
                     if (own && null in paths) Shell.tellUser(null, say("Phone/NoPath"))
                     answer(chosen.filterIndexed { i, _ -> !own || paths[i] != null }.toTypedArray().takeIf { it.isNotEmpty() })
                 }
@@ -60,7 +87,7 @@ object Chooser {
         Paths.whenAllowed(screen, denied = { answer(null) }) {
             val start = Paths.documentUri(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS))
             val intent = if (saveAs != null && html) Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("text/html").putExtra(Intent.EXTRA_TITLE, "$saveAs.html") else Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
-            screen.ask(intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, start)) { result, data ->
+            screen.ask(Paths.everywhere(intent).putExtra(DocumentsContract.EXTRA_INITIAL_URI, start)) { result, data ->
                 val uri = Paths.chosen(result, data).firstOrNull() ?: return@ask answer(null)
                 val path = Paths.of(screen, uri)
                 if (path == null) { Shell.tellUser(null, say("Phone/NoPath")); return@ask answer(null) }

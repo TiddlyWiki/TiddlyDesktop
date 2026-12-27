@@ -201,6 +201,7 @@ class WikiActivity : Screen() {
     override fun back() {
         val page = page ?: return finishAndRemoveTask()
         if (panel?.shown == true) return panel!!.close()
+        if (wide) return page.wholeScreen(false)
         if (page.view.canGoBack()) page.view.goBack() else leave()
     }
 
