@@ -573,6 +573,8 @@ App/Phone/SearchWikis: Išči po svojih drugih wikijih
 App/Phone/LinkCopied: Povezava je kopirana
 App/Phone/PullHint: Wiki na vrhu povlecite navzdol, če želite v njem poiskati besedilo ali spremeniti velikost
 App/Phone/NoHelper: Pomožni proces TiddlyDesktopa se v tej napravi ne zažene.
+App/Phone/Location: Ali sme wiki »$1« videti, kje ste?
+App/Phone/NoLocation: Android programu TiddlyDesktop ne pove, kje ste. V nastavitvah Androida vklopite lokacijo in jo dovolite za to aplikacijo.
 
 App/Sync/NotUnicode: Ta wiki ni zapisan v UTF-8, zato ga ni mogoče sinhronizirati. Odprite ga in ga enkrat shranite.
 App/Sync/NotAWiki: To, kar je poslala druga naprava, ni TiddlyWiki.

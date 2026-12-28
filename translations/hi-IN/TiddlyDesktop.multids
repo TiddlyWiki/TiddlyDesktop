@@ -546,6 +546,8 @@ App/Phone/SearchWikis: अपने दूसरे विकियों मे
 App/Phone/LinkCopied: लिंक कॉपी हो गया
 App/Phone/PullHint: विकि में टेक्स्ट ढूंढने या उसका साइज़ बदलने के लिए उसे ऊपर से नीचे की ओर खींचें
 App/Phone/NoHelper: TiddlyDesktop की सहायक प्रोसेस इस डिवाइस पर शुरू नहीं होती।
+App/Phone/Location: क्या “$1” को यह देखने की अनुमति देनी है कि आप कहां हैं?
+App/Phone/NoLocation: Android, TiddlyDesktop को यह नहीं बता रहा है कि आप कहां हैं। Android की सेटिंग में जगह की जानकारी चालू करें और इस ऐप्लिकेशन को उसकी अनुमति दें।
 
 App/Sync/NotUnicode: यह विकि UTF-8 में नहीं लिखा है, इसलिए इसे सिंक नहीं किया जा सकता। इसे खोलें और एक बार सेव करें।
 App/Sync/NotAWiki: दूसरे डिवाइस ने जो भेजा है, वह TiddlyWiki नहीं है।

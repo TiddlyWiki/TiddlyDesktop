@@ -272,6 +272,7 @@ The app is the same TiddlyDesktop, with the same wiki list and the same code for
 - **While writing,** hold your finger on the text to link to another wiki.
 - **Fullscreen** covers the whole screen, also the bar with the clock.
 - **Attachments:** a photo is referred to where it is. A file from a cloud, which has no path, gets a copy in the folder `files` beside the wiki.
+- **Where you are:** TiddlyWiki's *Geospatial* plugin can ask the phone for the location. TiddlyDesktop asks you first, for each wiki, and forgets the answer when the wiki is closed. Android asks as well, the first time.
 - **Android may end an app at any time.** What was not saved is offered when the wiki is opened again.
 
 It needs a processor with 64 bits. The code is in [`../android`](../android/README.md).
@@ -322,6 +323,7 @@ Once another device can write into a wiki folder, its server is locked in: it ca
 - **Android on 32-bit devices** is not supported.
 - **Wiki folders that include other wikis** can not be synced, and neither can a file on one device with a folder on another.
 - **Plugins that need Node.js in the window of a wiki** do not work there.
+- **The location on a computer:** only the Android app can give it to a wiki. Chromium would ask Google for it, and Google would want a key and a list of the wireless networks around.
 - **Several people in one wiki at the same time**, as in the preview 0.0.23, is not built.
 
 If something goes wrong, please say which system and version you have (*Settings* shows it), which TiddlyWiki is in the wiki, and what you did.

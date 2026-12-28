@@ -546,6 +546,8 @@ App/Phone/SearchWikis: جستجو در ویکی‌های دیگر شما
 App/Phone/LinkCopied: پیوند کپی شد
 App/Phone/PullHint: برای پیدا کردن متن در ویکی یا تغییر اندازه‌ی آن، ویکی را از بالا به پایین بکشید
 App/Phone/NoHelper: فرایند کمکی TiddlyDesktop در این دستگاه راه‌اندازی نمی‌شود.
+App/Phone/Location: ویکی «$1» اجازه دارد ببیند شما کجا هستید؟
+App/Phone/NoLocation: Android به TiddlyDesktop نمی‌گوید شما کجا هستید. در تنظیمات Android، مکان را روشن کنید و آن را برای این برنامه مجاز کنید.
 
 App/Sync/NotUnicode: این ویکی با UTF-8 نوشته نشده است، برای همین نمی‌توان آن را همگام کرد. آن را باز کنید و یک بار ذخیره کنید.
 App/Sync/NotAWiki: آنچه دستگاه دیگر فرستاده است TiddlyWiki نیست.

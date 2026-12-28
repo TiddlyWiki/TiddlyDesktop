@@ -10,6 +10,7 @@ import android.util.Base64
 import android.util.Log
 import android.view.View
 import android.webkit.ConsoleMessage
+import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
 import android.webkit.JsPromptResult
 import android.webkit.JsResult
@@ -52,6 +53,10 @@ class Wiki(val path: String, val url: String, val kind: String, twice: Boolean) 
     /** What the helper process needs to know about a wiki. */
     val names get() = mapOf("window" to window, "id" to id, "path" to path, "url" to url, "kind" to kind)
     val asking = HashMap<String, java.util.concurrent.CountDownLatch>()
+    /** The user has said that it may see where the device is. */
+    var located = false
+    /** Who waits for that answer. */
+    val locating = ArrayList<(Boolean) -> Unit>()
 }
 
 /**
@@ -430,6 +435,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
         }
 
         override fun onPermissionRequest(request: PermissionRequest) = Shell.main { Chooser.permission(this@Page, request) }
+        override fun onGeolocationPermissionsShowPrompt(origin: String, callback: GeolocationPermissions.Callback) = Chooser.location(this@Page, origin) { callback.invoke(origin, it, false) }
 
         override fun onShowCustomView(view: View, callback: CustomViewCallback) { place?.showAlone(view) { callback.onCustomViewHidden() } ?: callback.onCustomViewHidden() }
         override fun onHideCustomView() { place?.hideAlone() }

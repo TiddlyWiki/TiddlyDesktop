@@ -1222,6 +1222,73 @@ const groups = {
 			ok("in the server as well", (await back("fetch('/recipes/default/tiddlers/%24%3A%2Flanguage',{headers:{'x-requested-with':'TiddlyWiki'}}).then(r=>r.text())")).includes("de-DE"));
 		} finally { if(own) { phone.sh("cmd locale set-app-locales " + APP + " --locales ''; true"); } }
 	},
+	// Where the phone is, asked for with the message of TiddlyWiki's plugin for maps. Only an emulator can be told where it is.
+	async location() {
+		const local = /^localhost:(\d+)$/.exec(serial), told = local ? "emulator-" + (local[1] - 1) : serial;
+		if(!told.startsWith("emulator-")) { return console.log("  NOTE this is no emulator, so it can not be told where it is"); }
+		phone.fresh();
+		const PLUGIN = "$:/plugins/tiddlywiki/geospatial", {TiddlyWiki} = require("../../app/node_modules/tiddlywiki"), $tw = TiddlyWiki(), {read} = require("../../app/src/brain/tiddlers"), tmp = "/tmp/td-location-" + process.pid,
+			dir = HOME + "/Orte ü", first = dir + "/Reise.html", second = dir + "/Garten.html", folder = dir + "/Karte", mode = phone.sh("settings get secure location_mode").trim(),
+			turn = value => phone.sh("settings put secure location_mode " + value), stand = (latitude, longitude) => new Phone(told).adb("emu", "geo", "fix", String(longitude), String(latitude));
+		$tw.boot.argv = ["+plugins/tiddlywiki/geospatial"];
+		$tw.boot.boot();
+		const w = read(fs.readFileSync(EMPTY, "utf8")), called = name => new Map(w.tiddlers).set(PLUGIN, $tw.wiki.getTiddler(PLUGIN).getFieldStrings()).set("$:/SiteTitle", {title: "$:/SiteTitle", text: name});
+		for(const [text, to] of [[w.build(called("Reise")), first], [w.build(called("Garten")), second], ["title: $:/SiteTitle\n\nKarte", folder + "/tiddlers/title.tid"], ['{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem","tiddlywiki/geospatial"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}', folder + "/tiddlywiki.info"]]) {
+			fs.writeFileSync(tmp, text); phone.push(tmp, to); fs.unlinkSync(tmp);
+		}
+		const ask = wiki => phone.js(wiki, "$tw.wiki.deleteTiddler('$:/temp/here');$tw.rootWidget.dispatchEvent({type:'tm-request-geolocation',widget:$tw.rootWidget,paramObject:{actionsSuccess:'<$action-setfield $tiddler=\"$:/temp/here\" text={{{ [<latitude>] [<longitude>] +[join[ ]] }}}/>',actionsError:'<$action-setfield $tiddler=\"$:/temp/here\" text={{{ [[no: ]addsuffix<error>] }}}/>'}});1"),
+			answer = wiki => phone.js(wiki, "$tw.wiki.getTiddlerText('$:/temp/here','')"), said = (wiki, ms) => until(() => answer(wiki), ms),
+			// Just after it has moved, a phone may still know the place before
+			learns = (wiki, latitude, longitude) => until(async() => {
+				const [a, b] = String(await said(wiki, 15000)).split(" ").map(Number);
+				if(Math.abs(a - latitude) < .001 && Math.abs(b - longitude) < .001) { return true; }
+				await sleep(500);
+				await ask(wiki);
+			}, 40000),
+			question = name => until(() => phone.see(new RegExp("^Let “" + name + "[^”]*” see where you are\\?$")), 8000), noQuestion = async() => { await sleep(1500); return !phone.see(/see where you are/); };
+		try {
+			turn(3); stand(48.2082, 16.3738);
+			phone.start(); await live();
+			let wiki = await open(first, "tw5");
+			await ask(wiki);
+			ok("the app asks for the wiki", !!await question("Reise"), phone.screen().map(i => i.text).filter(Boolean).join("|"));
+			ok("and the wiki waits", await answer(wiki) === "");
+			await phone.tap(/^Don.t allow$/i);
+			ok("no is no", /^no: .*denied/i.test(await said(wiki)), await answer(wiki));
+			await ask(wiki);
+			ok("it may ask again", !!await question("Reise"));
+			await phone.tap(/^Allow$/i);
+			ok("then Android asks", !!await until(() => phone.see(/^(?:Allow only while|While) using the app$/i), 8000), phone.screen().map(i => i.text).filter(Boolean).join("|"));
+			await phone.tap(/^(?:Allow only while|While) using the app$/i);
+			ok("the wiki learns where the phone is", await learns(wiki, 48.2082, 16.3738), await answer(wiki));
+			stand(-33.8568, 151.2153);
+			await ask(wiki);
+			ok("nobody is asked twice", await noQuestion());
+			ok("and it is where the phone is now", await learns(wiki, -33.8568, 151.2153), await answer(wiki));
+			turn(0);
+			await ask(wiki);
+			ok("if the location is switched off, the wiki hears so and does not wait for ever", /^no: /.test(await said(wiki)), await answer(wiki));
+			turn(3);
+			phone.back();
+			ok("it closes", await gone(first));
+			wiki = await open(second, "tw5");
+			await ask(wiki);
+			ok("another wiki has to ask for itself, although both are files", !!await question("Garten"));
+			await phone.tap(/^Allow$/i);
+			ok("Android has said yes already", await learns(wiki, -33.8568, 151.2153), await answer(wiki));
+			phone.back(); await gone(second);
+			wiki = await open(first, "tw5");
+			await ask(wiki);
+			ok("a yes is for as long as the wiki is open", !!await question("Reise"));
+			await phone.tap(/^Don.t allow$/i);
+			phone.back(); await gone(first);
+			wiki = await open(folder, "folder");
+			await ask(wiki);
+			ok("a wiki folder asks, too", !!await question("Karte"));
+			await phone.tap(/^Allow$/i);
+			ok("and learns it", await learns(wiki, -33.8568, 151.2153), await answer(wiki));
+		} finally { turn(mode === "null" ? 3 : mode); }
+	},
 	// Folder wikis through Android's own screens
 	async folders() {
 		const sdk = phone.fresh(), dir = "/storage/emulated/0/Documents/Aa ü";

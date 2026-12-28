@@ -537,6 +537,8 @@ App/Phone/SearchWikis: 다른 위키 검색
 App/Phone/LinkCopied: 링크 복사됨
 App/Phone/PullHint: 위키를 맨 위에서 아래로 당기면 텍스트를 찾거나 크기를 바꿀 수 있습니다
 App/Phone/NoHelper: 이 기기에서 TiddlyDesktop의 도우미 프로세스가 시작되지 않습니다.
+App/Phone/Location: “$1” 위키가 현재 위치를 볼 수 있도록 허용할까요?
+App/Phone/NoLocation: Android에서 TiddlyDesktop에 현재 위치를 알려 주지 않습니다. Android 설정에서 위치를 켜고 이 앱에 허용하세요.
 
 App/Sync/NotUnicode: 이 위키는 UTF-8로 작성되지 않아 동기화할 수 없습니다. 위키를 열고 한 번 저장하세요.
 App/Sync/NotAWiki: 상대 기기에서 보낸 것은 TiddlyWiki가 아닙니다.

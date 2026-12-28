@@ -546,6 +546,8 @@ App/Phone/SearchWikis: ਆਪਣੀਆਂ ਹੋਰ ਵਿਕੀਆਂ ਵਿੱ
 App/Phone/LinkCopied: ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ
 App/Phone/PullHint: ਵਿਕੀ ਵਿੱਚ ਲਿਖਤ ਲੱਭਣ ਜਾਂ ਉਸਦਾ ਆਕਾਰ ਬਦਲਣ ਲਈ ਉਸਨੂੰ ਉੱਪਰੋਂ ਹੇਠਾਂ ਵੱਲ ਖਿੱਚੋ
 App/Phone/NoHelper: TiddlyDesktop ਦੀ ਸਹਾਇਕ ਪ੍ਰਕਿਰਿਆ ਇਸ ਡੀਵਾਈਸ ’ਤੇ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦੀ।
+App/Phone/Location: ਕੀ “$1” ਨੂੰ ਇਹ ਦੇਖਣ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣੀ ਹੈ ਕਿ ਤੁਸੀਂ ਕਿੱਥੇ ਹੋ?
+App/Phone/NoLocation: Android, TiddlyDesktop ਨੂੰ ਇਹ ਨਹੀਂ ਦੱਸ ਰਿਹਾ ਕਿ ਤੁਸੀਂ ਕਿੱਥੇ ਹੋ। Android ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਟਿਕਾਣਾ ਚਾਲੂ ਕਰੋ ਅਤੇ ਇਸ ਐਪ ਨੂੰ ਉਸਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।
 
 App/Sync/NotUnicode: ਇਹ ਵਿਕੀ UTF-8 ਵਿੱਚ ਨਹੀਂ ਲਿਖੀ ਹੋਈ, ਇਸ ਲਈ ਇਸਨੂੰ ਸਿੰਕ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਇਸਨੂੰ ਖੋਲ੍ਹੋ ਅਤੇ ਇੱਕ ਵਾਰ ਸੰਭਾਲੋ।
 App/Sync/NotAWiki: ਦੂਜੇ ਡੀਵਾਈਸ ਨੇ ਜੋ ਭੇਜਿਆ ਹੈ, ਉਹ TiddlyWiki ਨਹੀਂ ਹੈ।

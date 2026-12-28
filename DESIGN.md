@@ -339,6 +339,10 @@ landing page is the original plugin, booted by the backstage wiki, exactly as on
 - **Printing.** `print()` does nothing in a WebView, so the app opens Android's screen for it, which makes PDF files as well. This works for
   the windows of a wiki, too, even for one that is closed right after `print()`. The margin is
   a centimetre, unless the wiki has an `@page` rule of its own.
+- **Location.** For the message `tm-request-geolocation` of TiddlyWiki's Geospatial plugin (issue 346). The browser remembers such a yes for an
+  address, and all wikis that are files have the same one, `file:///`. So it is told to remember nothing: the app keeps the answer itself, for each
+  wiki and only while that is open. What a wiki embeds gets nothing. If the phone's location is switched off, the wiki gets an error at once, as
+  the browser itself would let it wait for ever.
 - **Saving** is the desktop version's: written beside the wiki, flushed, then renamed, so a wiki is never half written.
 - **Every wiki is a card of its own** among the recent apps. Leaving one with unsaved changes asks. A folder wiki finishes
   saving instead.

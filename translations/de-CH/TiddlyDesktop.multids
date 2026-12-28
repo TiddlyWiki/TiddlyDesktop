@@ -36,6 +36,7 @@ App/Make/Files/one: Der Ordner «files» mit $1 Datei liegt jetzt neben dem neue
 App/Make/Files/other: Der Ordner «files» mit $1 Dateien liegt jetzt neben dem neuen Wiki, das seine Bilder von dort zeigt.
 App/Phone/NotReachable: «$1» ist für andere Geräte nicht erreichbar
 App/Phone/NotSaved: «$1» konnte nicht gespeichert werden.
+App/Phone/Location: Darf «$1» sehen, wo du bist?
 App/Phone/NoteLarge: Dieses Bild ist zu gross für eine Notiz.
 App/Phone/Close: Schliessen
 App/Phone/Size: Textgrösse. Antippen für die ursprüngliche Grösse.

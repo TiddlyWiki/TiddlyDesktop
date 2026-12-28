@@ -132,9 +132,9 @@ abstract class Screen : Activity() {
         try { startActivityForResult(intent, counter) } catch (e: Exception) { results.remove(counter); throw e }
     }
 
-    fun askPermission(name: String, then: () -> Unit) {
+    fun askPermission(vararg names: String, then: () -> Unit) {
         results.put(++counter) { _, _ -> then() }
-        requestPermissions(arrayOf(name), counter)
+        requestPermissions(arrayOf(*names), counter)
     }
 
     override fun onActivityResult(request: Int, result: Int, data: Intent?) { answered(request, result, data) }

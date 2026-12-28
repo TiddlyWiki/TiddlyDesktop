@@ -548,6 +548,8 @@ App/Phone/SearchWikis: Rechercher dans vos autres wikis
 App/Phone/LinkCopied: Lien copié
 App/Phone/PullHint: Tirez un wiki vers le bas depuis son bord supérieur pour y rechercher du texte ou changer sa taille
 App/Phone/NoHelper: Le processus auxiliaire de TiddlyDesktop ne démarre pas sur cet appareil.
+App/Phone/Location: Autoriser « $1 » à voir où vous êtes ?
+App/Phone/NoLocation: Android n’indique pas à TiddlyDesktop où vous êtes. Dans les paramètres d’Android, activez la localisation et autorisez-la pour cette application.
 
 App/Sync/NotUnicode: Ce wiki n’est pas écrit en UTF-8 et ne peut donc pas être synchronisé. Ouvrez-le et enregistrez-le une fois.
 App/Sync/NotAWiki: Ce que l’autre appareil a envoyé n’est pas un TiddlyWiki.

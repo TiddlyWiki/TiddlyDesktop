@@ -5,15 +5,19 @@ import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
+import android.location.LocationManager
 import android.net.Uri
+import android.os.Build
 import android.os.Environment
 import android.provider.DocumentsContract
+import android.provider.Settings
 import android.view.inputmethod.EditorInfo
 import android.webkit.MimeTypeMap
 import android.webkit.PermissionRequest
 import android.webkit.WebChromeClient
 import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.Toast
 import java.io.File
 
 /** Everything that asks the user to choose something. */
@@ -123,4 +127,26 @@ object Chooser {
             next(0)
         }
     }
+
+    /**
+     * A wiki wants to know where the device is. The browser would remember the answer for an address, and to it all wikis that are files
+     * have the same one. So the wiki keeps a yes itself, for as long as it is open. What it embeds gets nothing.
+     */
+    fun location(page: Page, origin: String, answer: (Boolean) -> Unit) {
+        val wiki = page.wiki
+        val screen = page.screen
+        if (wiki == null || screen == null || (if (wiki.kind == "folder") origin.trimEnd('/') != wiki.address.trimEnd('/') else !origin.startsWith("file:"))) return answer(false)
+        wiki.locating.add(answer)
+        if (wiki.locating.size > 1) return // is being asked already
+        fun done(yes: Boolean) { val all = wiki.locating.toList(); wiki.locating.clear(); all.forEach { it(yes) } }
+        fun allowed() = LOCATION.any { screen.checkSelfPermission(it) == 0 }
+        // Without this the wiki would wait for ever, as the browser only says no when the user does
+        fun known() = allowed() && if (Build.VERSION.SDK_INT < 28) Settings.Secure.getInt(screen.contentResolver, Settings.Secure.LOCATION_MODE, 0) != 0 else screen.getSystemService(LocationManager::class.java).isLocationEnabled
+        fun last() { val yes = known(); if (!yes) Toast.makeText(screen, say("Phone/NoLocation"), Toast.LENGTH_LONG).show(); done(yes) }
+        fun ask() { if (allowed()) last() else screen.askPermission(*LOCATION) { last() } }
+        if (wiki.located) return ask()
+        screen.dialog(say("Phone/Location", wiki.title), null, "Allow", "DontAllow") { yes -> if (yes) { wiki.located = true; ask() } else done(false) }
+    }
+    // Both at once, or Android does not let people choose between them
+    private val LOCATION = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
 }

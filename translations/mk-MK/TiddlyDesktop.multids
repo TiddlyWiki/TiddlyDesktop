@@ -549,6 +549,8 @@ App/Phone/SearchWikis: Пребарувај ги другите ваши вик�
 App/Phone/LinkCopied: Линкот е копиран
 App/Phone/PullHint: Повлечете го викито надолу од врвот за да најдете текст во него или да ја смените големината
 App/Phone/NoHelper: Помошниот процес на TiddlyDesktop не се стартува на овој уред.
+App/Phone/Location: Дали викито „$1“ смее да гледа каде сте?
+App/Phone/NoLocation: Android не му кажува на TiddlyDesktop каде сте. Во поставките на Android вклучете ја локацијата и дозволете ја за оваа апликација.
 
 App/Sync/NotUnicode: Ова вики не е запишано во UTF-8, па не може да се синхронизира. Отворете го и зачувајте го еднаш.
 App/Sync/NotAWiki: Тоа што го испрати другиот уред не е TiddlyWiki.

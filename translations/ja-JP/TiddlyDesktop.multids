@@ -537,6 +537,8 @@ App/Phone/SearchWikis: 他の Wiki を検索
 App/Phone/LinkCopied: リンクをコピーしました
 App/Phone/PullHint: Wiki の上端を下に引くと、テキストの検索や文字の大きさの変更ができます
 App/Phone/NoHelper: TiddlyDesktop の補助プロセスがこのデバイスで起動しません。
+App/Phone/Location: 「$1」に現在地の取得を許可しますか？
+App/Phone/NoLocation: Android が TiddlyDesktop に現在地を知らせていません。Android の設定で位置情報をオンにし、このアプリに許可してください。
 
 App/Sync/NotUnicode: この Wiki は UTF-8 で書かれていないため、同期できません。一度開いて保存してください。
 App/Sync/NotAWiki: もう一方のデバイスから届いたものは TiddlyWiki ではありません。

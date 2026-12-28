@@ -561,6 +561,8 @@ App/Phone/SearchWikis: חיפוש בוויקים האחרים שלך
 App/Phone/LinkCopied: הקישור הועתק
 App/Phone/PullHint: מושכים ויקי מלמעלה למטה כדי לחפש בו טקסט או לשנות את הגודל שלו
 App/Phone/NoHelper: תהליך העזר של TiddlyDesktop לא עולה במכשיר הזה.
+App/Phone/Location: לאפשר לוויקי ״$1״ לראות איפה המכשיר נמצא?
+App/Phone/NoLocation: מערכת Android לא מוסרת ל־TiddlyDesktop איפה המכשיר נמצא. בהגדרות של Android אפשר להפעיל את המיקום ולאשר אותו לאפליקציה הזאת.
 
 App/Sync/NotUnicode: הוויקי הזה לא כתוב ב־UTF-8, ולכן אי אפשר לסנכרן אותו. צריך לפתוח אותו ולשמור אותו פעם אחת.
 App/Sync/NotAWiki: מה שהמכשיר האחר שלח הוא לא TiddlyWiki.

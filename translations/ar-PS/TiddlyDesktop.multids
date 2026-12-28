@@ -597,6 +597,8 @@ App/Phone/SearchWikis: البحث في الويكيات الأخرى
 App/Phone/LinkCopied: تم نسخ الرابط
 App/Phone/PullHint: اسحب الويكي من أعلاه إلى الأسفل للبحث عن نص فيه أو لتغيير حجمه
 App/Phone/NoHelper: لا تبدأ العملية المساعدة الخاصة ببرنامج TiddlyDesktop على هذا الجهاز.
+App/Phone/Location: هل تسمح للويكي «$1» بمعرفة مكانك؟
+App/Phone/NoLocation: لا يخبر Android تطبيق TiddlyDesktop بمكانك. فعّل الموقع الجغرافي في إعدادات Android واسمح لهذا التطبيق باستخدامه.
 
 App/Sync/NotUnicode: هذا الويكي غير مكتوب بترميز UTF-8، لذلك لا يمكن مزامنته. افتحه واحفظه مرة واحدة.
 App/Sync/NotAWiki: ما أرسله الجهاز الآخر ليس TiddlyWiki.

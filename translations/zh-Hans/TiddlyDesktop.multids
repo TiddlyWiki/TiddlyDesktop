@@ -537,6 +537,8 @@ App/Phone/SearchWikis: 搜索您的其他维基
 App/Phone/LinkCopied: 链接已复制
 App/Phone/PullHint: 在维基顶部向下拉，可以查找文字或调整大小
 App/Phone/NoHelper: TiddlyDesktop 的辅助进程无法在此设备上启动。
+App/Phone/Location: 允许“$1”查看您的位置吗？
+App/Phone/NoLocation: Android 没有向 TiddlyDesktop 提供您的位置。请在 Android 设置中打开位置信息，并允许此应用使用。
 
 App/Sync/NotUnicode: 此维基未采用 UTF-8 编码，因此无法同步。请打开它并保存一次。
 App/Sync/NotAWiki: 另一台设备发送的内容不是 TiddlyWiki。
