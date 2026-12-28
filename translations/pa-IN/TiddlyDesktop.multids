@@ -49,6 +49,7 @@ Row/UpdateHint: ਇਸ ਵਿਕੀ ਨੂੰ TiddlyDesktop ਦੇ TiddlyWiki �
 
 Advanced/EnableBackups: ਬੈਕਅੱਪ ਚਾਲੂ ਕਰੋ
 Advanced/RevealBackups: ਬੈਕਅੱਪ ਦਿਖਾਓ
+Advanced/AtStart: ਸ਼ੁਰੂ ਹੋਣ ’ਤੇ ਖੋਲ੍ਹੋ
 Advanced/Links: ਲਿੰਕ
 Advanced/LinksHint: ਇਸ ਵਿਕੀ ਅਤੇ ਹੋਰ ਵਿਕੀਆਂ ਵਿਚਕਾਰ ਲਿੰਕ
 Advanced/Plugins: ਪਲੱਗਇਨ
@@ -209,6 +210,9 @@ Settings/Missing: ਇਹ tiddler ਮੌਜੂਦ ਨਹੀਂ ਹੈ।
 Settings/ResetToDefault: ਪੂਰਵ-ਨਿਰਧਾਰਤ ’ਤੇ ਰੀਸੈੱਟ ਕਰੋ
 
 Settings/Backups: ਬੈਕਅੱਪ
+Settings/Backups/Keep: ਹਰ ਵਿਕੀ ਦੇ ਕਿੰਨੇ ਬੈਕਅੱਪ ਰੱਖਣੇ ਹਨ
+Settings/Backups/Pause: ਦੋ ਬੈਕਅੱਪਾਂ ਵਿਚਕਾਰ ਘੱਟੋ-ਘੱਟ ਕਿੰਨੇ ਮਿੰਟ
+Settings/Backups/Limits: ਖਾਲੀ ਖੇਤਰ ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਕੋਈ ਹੱਦ ਨਹੀਂ। ਜੇ ਬੈਕਅੱਪ ਉਸ ਤੋਂ ਵੱਧ ਹਨ ਜਿੰਨੇ ਤੁਸੀਂ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਅਗਲਾ ਬੈਕਅੱਪ ਬਣਨ ’ਤੇ ਸਭ ਤੋਂ ਪੁਰਾਣੇ ਮਿਟਾ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ। ਇੱਕੋ ਨਾਂ ਵਾਲੀਆਂ ਵਿਕੀਆਂ ਜਿਨ੍ਹਾਂ ਦੇ ਬੈਕਅੱਪ ਦਾ ਫੋਲਡਰ ਇੱਕੋ ਹੈ, ਇਹ ਗਿਣਤੀ ਵੀ ਸਾਂਝੀ ਕਰਦੀਆਂ ਹਨ।
 Settings/Backups/Classic: (ਧਿਆਨ ਦਿਓ ਕਿ ~TiddlyWiki Classic ਦੀਆਂ ਵਿਕੀਆਂ ਦੇ ਬੈਕਅੱਪ ਦਾ ਪ੍ਰਬੰਧ ਉਸੇ ਵਿਕੀ ਦੇ ਅੰਦਰ ਹੁੰਦਾ ਹੈ – ~AdvancedOptions ਵਿੱਚ "txtBackupFolder" ਦੇਖੋ।)
 
 Settings/Devices: ਡੀਵਾਈਸ
@@ -320,9 +324,16 @@ Settings/UserConfig/Open: ਵਰਤੋਂਕਾਰ ਸੰਰੂਪਣ ਫੋਲ�
 
 Settings/WikiListTitle: ਵਿਕੀ ਸੂਚੀ ਦੀ ਵਿੰਡੋ ਦਾ ਸਿਰਲੇਖ
 
+Settings/Start: ਸ਼ੁਰੂਆਤ ਅਤੇ ਸਿਸਟਮ ਟ੍ਰੇ
+Settings/Start/List: ਸ਼ੁਰੂ ਹੋਣ ’ਤੇ ਵਿਕੀਆਂ ਖੁੱਲ੍ਹਣ, ਤਾਂ ਵੀ ਵਿਕੀ ਸੂਚੀ ਦਿਖਾਓ
+Settings/Start/Hint: ਇਹ ਵਿਕੀਆਂ ਤੁਸੀਂ ਵਿਕੀ ਸੂਚੀ ਵਿੱਚ ਚੁਣਦੇ ਹੋ: “ਉੱਨਤ” ਹੇਠਾਂ “ਸ਼ੁਰੂ ਹੋਣ ’ਤੇ ਖੋਲ੍ਹੋ”।
+Settings/Start/Tray: ਸਿਸਟਮ ਟ੍ਰੇ ਵਿੱਚ, ਜਾਂ Mac ਦੀ ਮੀਨੂ ਪੱਟੀ ਵਿੱਚ, ਆਈਕਾਨ ਦਿਖਾਓ
+
 Settings/Writing: ਲਿਖਣਾ
 Settings/Writing/Spelling: ਸ਼ਬਦ-ਜੋੜ ਜਾਂਚੋ
 Settings/Writing/SpellingHint: ਸਾਰੀਆਂ ਵਿਕੀਆਂ ਵਿੱਚ ਉਹਨਾਂ ਸ਼ਬਦਾਂ ਹੇਠਾਂ ਲਕੀਰ ਦਿਸਦੀ ਹੈ ਜਿਨ੍ਹਾਂ ਦੇ ਸ਼ਬਦ-ਜੋੜ ਗਲਤ ਹੋ ਸਕਦੇ ਹਨ। ਸੁਝਾਅ ਦੇਖਣ ਲਈ ਅਜਿਹੇ ਸ਼ਬਦ ’ਤੇ ਸੱਜਾ-ਕਲਿੱਕ ਕਰੋ।
+Settings/Writing/Languages: ਇਹਨਾਂ ਭਾਸ਼ਾਵਾਂ ਦੇ ਸ਼ਬਦ-ਜੋੜ ਜਾਂਚੇ ਜਾਂਦੇ ਹਨ। ~TiddlyDesktop ਵਿਚਲਾ ਬ੍ਰਾਊਜ਼ਰ ਹਰ ਇੱਕ ਲਈ Google ਤੋਂ ਸ਼ਬਦਕੋਸ਼ ਲਿਆਉਂਦਾ ਹੈ।
+Settings/Writing/Add: ਭਾਸ਼ਾ ਜੋੜੋ…
 Settings/Writing/Phone: ਫ਼ੋਨ ’ਤੇ ਸ਼ਬਦ-ਜੋੜਾਂ ਦੀ ਜਾਂਚ Android ਕਰਦਾ ਹੈ। ਤੁਸੀਂ ਇਸਨੂੰ Android ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।
 
 Help/Window: TiddlyDesktop ਦੀ ਮਦਦ

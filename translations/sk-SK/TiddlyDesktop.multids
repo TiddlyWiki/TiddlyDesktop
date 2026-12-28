@@ -49,6 +49,7 @@ Row/UpdateHint: Aktualizovať túto wiki na verziu TiddlyWiki, ktorú má Tiddly
 
 Advanced/EnableBackups: zálohovať
 Advanced/RevealBackups: zobraziť zálohy
+Advanced/AtStart: otvoriť pri spustení
 Advanced/Links: odkazy
 Advanced/LinksHint: Odkazy medzi touto wiki a ostatnými
 Advanced/Plugins: pluginy
@@ -216,6 +217,9 @@ Settings/Missing: Tento tiddler chýba.
 Settings/ResetToDefault: Obnoviť predvolené
 
 Settings/Backups: Zálohy
+Settings/Backups/Keep: Koľko záloh každej wiki sa má ponechať
+Settings/Backups/Pause: Najmenej minút medzi dvoma zálohami
+Settings/Backups/Limits: Prázdne pole znamená, že nie je žiadne obmedzenie. Ak je záloh viac, než chcete ponechať, najstaršie sa vymažú pri vytvorení ďalšej. Wiki s rovnakým názvom, ktoré majú spoločný priečinok na zálohy, zdieľajú aj tento počet.
 Settings/Backups/Classic: (Zálohy wiki s ~TiddlyWiki Classic sa nastavujú priamo v danej wiki, pozrite "txtBackupFolder" v ~AdvancedOptions).
 
 Settings/Devices: Zariadenia
@@ -328,9 +332,16 @@ Settings/UserConfig/Open: Otvoriť priečinok s konfiguráciou
 
 Settings/WikiListTitle: Názov okna so zoznamom wiki
 
+Settings/Start: Spustenie a oblasť oznámení
+Settings/Start/List: Zobraziť aj zoznam wiki, keď sa pri spustení otvárajú wiki
+Settings/Start/Hint: Ktoré to sú, vyberiete v zozname wiki: „otvoriť pri spustení“ v časti „pokročilé“.
+Settings/Start/Tray: Zobraziť ikonu v oblasti oznámení, na Macu v paneli s ponukami
+
 Settings/Writing: Písanie
 Settings/Writing/Spelling: Kontrolovať pravopis
 Settings/Writing/SpellingHint: Slová, ktoré môžu byť napísané chybne, sa podčiarkujú, a to vo všetkých wiki. Kliknutím pravým tlačidlom myši na slovo zobrazíte návrhy.
+Settings/Writing/Languages: V týchto jazykoch sa kontroluje pravopis. Prehliadač v ~TiddlyDesktop si pre každý z nich stiahne slovník od Googlu.
+Settings/Writing/Add: Pridať jazyk…
 Settings/Writing/Phone: V telefóne kontroluje pravopis Android. Vypnúť to môžete v jeho nastaveniach.
 
 Help/Window: Pomocník pre TiddlyDesktop

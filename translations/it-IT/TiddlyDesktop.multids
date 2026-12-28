@@ -49,6 +49,7 @@ Row/UpdateHint: Aggiorna questo wiki al TiddlyWiki di TiddlyDesktop
 
 Advanced/EnableBackups: Attiva i backup
 Advanced/RevealBackups: Mostra i backup
+Advanced/AtStart: Apri all’avvio
 Advanced/Links: Link
 Advanced/LinksHint: Link tra questo wiki e gli altri
 Advanced/Plugins: Plugin
@@ -210,6 +211,9 @@ Settings/Missing: Frammento mancante.
 Settings/ResetToDefault: Ripristina il valore predefinito
 
 Settings/Backups: Backup
+Settings/Backups/Keep: Quanti backup di ogni wiki conservare
+Settings/Backups/Pause: Minuti tra due backup, almeno
+Settings/Backups/Limits: Un campo vuoto significa nessun limite. Se i backup sono più di quanti ne vuoi conservare, i più vecchi vengono eliminati quando si crea il successivo. I wiki con lo stesso nome che condividono una cartella per i backup condividono anche questo numero.
 Settings/Backups/Classic: (I backup dei wiki ~TiddlyWiki Classic si impostano nel wiki stesso, vedi “txtBackupFolder” in ~AdvancedOptions.)
 
 Settings/Devices: Dispositivi
@@ -321,9 +325,16 @@ Settings/UserConfig/Open: Apri la cartella di configurazione
 
 Settings/WikiListTitle: Titolo della finestra con l’elenco dei wiki
 
+Settings/Start: Avvio e area di notifica
+Settings/Start/List: Mostra anche l’elenco dei wiki quando all’avvio si aprono dei wiki
+Settings/Start/Hint: Scegli questi wiki nell’elenco dei wiki: “Apri all’avvio”, sotto “Avanzate”.
+Settings/Start/Tray: Mostra un’icona nell’area di notifica, o nella barra dei menu di un Mac
+
 Settings/Writing: Scrittura
 Settings/Writing/Spelling: Controlla l’ortografia
 Settings/Writing/SpellingHint: Le parole che potrebbero essere scritte male vengono sottolineate, in tutti i wiki. Fai clic con il tasto destro su una di esse per vedere i suggerimenti.
+Settings/Writing/Languages: Viene controllata l’ortografia di queste lingue. Il browser di ~TiddlyDesktop scarica da Google un dizionario per ciascuna.
+Settings/Writing/Add: Aggiungi una lingua…
 Settings/Writing/Phone: Su un telefono è Android a controllare l’ortografia. Puoi disattivare il controllo nelle sue impostazioni.
 
 Help/Window: Aiuto di TiddlyDesktop

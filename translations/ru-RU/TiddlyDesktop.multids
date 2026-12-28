@@ -49,6 +49,7 @@ Row/UpdateHint: Обновить эту вики до версии TiddlyWiki и
 
 Advanced/EnableBackups: делать резервные копии
 Advanced/RevealBackups: показать резервные копии
+Advanced/AtStart: открывать при запуске
 Advanced/Links: ссылки
 Advanced/LinksHint: Ссылки между этой вики и другими
 Advanced/Plugins: плагины
@@ -223,6 +224,9 @@ Settings/Missing: Этой заметки нет.
 Settings/ResetToDefault: Вернуть значение по умолчанию
 
 Settings/Backups: Резервные копии
+Settings/Backups/Keep: Сколько резервных копий каждой вики хранить
+Settings/Backups/Pause: Не менее стольких минут между двумя резервными копиями
+Settings/Backups/Limits: Пустое поле означает, что ограничения нет. Если резервных копий больше, чем вы хотите хранить, самые старые удаляются при создании следующей. У вики с одинаковым именем и общей папкой для резервных копий это число тоже общее.
 Settings/Backups/Classic: (Резервные копии для вики ~TiddlyWiki Classic настраиваются в самой вики, см. "txtBackupFolder" в ~AdvancedOptions.)
 
 Settings/Devices: Устройства
@@ -336,9 +340,16 @@ Settings/UserConfig/Open: Открыть папку конфигурации
 
 Settings/WikiListTitle: Заголовок окна со списком вики
 
+Settings/Start: Запуск и область уведомлений
+Settings/Start/List: Показывать список вики и тогда, когда при запуске открываются вики
+Settings/Start/Hint: Эти вики выбираются в списке вики: «открывать при запуске» в разделе «дополнительно».
+Settings/Start/Tray: Показывать значок в области уведомлений, а на Mac — в строке меню
+
 Settings/Writing: Набор текста
 Settings/Writing/Spelling: Проверять орфографию
 Settings/Writing/SpellingHint: Слова, в которых могут быть ошибки, подчёркиваются во всех вики. Щёлкните такое слово правой кнопкой мыши, чтобы увидеть варианты.
+Settings/Writing/Languages: Проверяется правописание на этих языках. Браузер внутри ~TiddlyDesktop загружает для каждого из них словарь из Google.
+Settings/Writing/Add: Добавить язык…
 Settings/Writing/Phone: На телефоне орфографию проверяет Android. Отключить это можно в его настройках.
 
 Help/Window: Справка TiddlyDesktop

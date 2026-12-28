@@ -49,6 +49,7 @@ Row/UpdateHint: इस विकि को TiddlyDesktop के TiddlyWiki प�
 
 Advanced/EnableBackups: बैकअप चालू करें
 Advanced/RevealBackups: बैकअप दिखाएं
+Advanced/AtStart: शुरू होने पर खोलें
 Advanced/Links: लिंक
 Advanced/LinksHint: इस विकि और दूसरे विकियों के बीच के लिंक
 Advanced/Plugins: प्लगइन
@@ -209,6 +210,9 @@ Settings/Missing: यह tiddler मौजूद नहीं है।
 Settings/ResetToDefault: डिफ़ॉल्ट पर रीसेट करें
 
 Settings/Backups: बैकअप
+Settings/Backups/Keep: हर विकि के कितने बैकअप रखने हैं
+Settings/Backups/Pause: दो बैकअप के बीच कम से कम कितने मिनट
+Settings/Backups/Limits: खाली फ़ील्ड का मतलब है कि कोई सीमा नहीं है। अगर बैकअप उतने से ज़्यादा हैं जितने आप रखना चाहते हैं, तो अगला बैकअप बनने पर सबसे पुराने हटा दिए जाते हैं। एक ही नाम वाले विकि, जिनके बैकअप का फ़ोल्डर एक ही है, यह संख्या भी साझा करते हैं।
 Settings/Backups/Classic: (ध्यान दें कि ~TiddlyWiki Classic के विकियों के बैकअप उसी विकि के अंदर मैनेज होते हैं – ~AdvancedOptions में "txtBackupFolder" देखें।)
 
 Settings/Devices: डिवाइस
@@ -320,9 +324,16 @@ Settings/UserConfig/Open: उपयोगकर्ता कॉन्फ़ि�
 
 Settings/WikiListTitle: विकि सूची की विंडो का शीर्षक
 
+Settings/Start: शुरुआत और सिस्टम ट्रे
+Settings/Start/List: शुरू होने पर विकि खुलें, तब भी विकि सूची दिखाएँ
+Settings/Start/Hint: ये विकि आप विकि सूची में चुनते हैं: “उन्नत” के अंदर “शुरू होने पर खोलें”।
+Settings/Start/Tray: सिस्टम ट्रे में, या Mac के मेन्यू बार में, आइकन दिखाएँ
+
 Settings/Writing: लिखना
 Settings/Writing/Spelling: वर्तनी जाँचें
 Settings/Writing/SpellingHint: सभी विकियों में उन शब्दों के नीचे रेखा दिखती है जिनकी वर्तनी ग़लत हो सकती है। सुझाव देखने के लिए ऐसे शब्द पर राइट क्लिक करें।
+Settings/Writing/Languages: इन भाषाओं की वर्तनी जाँची जाती है। ~TiddlyDesktop के अंदर का ब्राउज़र इनमें से हर एक के लिए Google से शब्दकोश लाता है।
+Settings/Writing/Add: भाषा जोड़ें…
 Settings/Writing/Phone: फ़ोन पर वर्तनी की जाँच Android करता है। आप इसे Android की सेटिंग में बंद कर सकते हैं।
 
 Help/Window: TiddlyDesktop की सहायता

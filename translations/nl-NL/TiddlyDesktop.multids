@@ -49,6 +49,7 @@ Row/UpdateHint: Deze wiki bijwerken naar de TiddlyWiki van TiddlyDesktop
 
 Advanced/EnableBackups: back-ups maken
 Advanced/RevealBackups: back-ups tonen
+Advanced/AtStart: openen bij het starten
 Advanced/Links: links
 Advanced/LinksHint: Links tussen deze wiki en andere
 Advanced/Plugins: plugins
@@ -209,6 +210,9 @@ Settings/Missing: Deze tiddler ontbreekt.
 Settings/ResetToDefault: Standaardwaarde herstellen
 
 Settings/Backups: Back-ups
+Settings/Backups/Keep: Hoeveel back-ups van elke wiki bewaard blijven
+Settings/Backups/Pause: Minuten tussen twee back-ups, minstens
+Settings/Backups/Limits: Een leeg veld betekent dat er geen grens is. Zijn er meer back-ups dan je wilt bewaren, dan worden de oudste verwijderd zodra de volgende wordt gemaakt. Wiki's met dezelfde naam die een map voor hun back-ups delen, delen ook dit aantal.
 Settings/Backups/Classic: (Back-ups van ~TiddlyWiki Classic-wiki's worden in de wiki zelf ingesteld, zie "txtBackupFolder" in ~AdvancedOptions.)
 
 Settings/Devices: Apparaten
@@ -320,9 +324,16 @@ Settings/UserConfig/Open: Configuratiemap openen
 
 Settings/WikiListTitle: Titel van het venster met de wikilijst
 
+Settings/Start: Starten en systeemvak
+Settings/Start/List: De wikilijst ook tonen als er bij het starten wiki's worden geopend
+Settings/Start/Hint: Welke wiki's dat zijn, kies je in de wikilijst: “openen bij het starten”, onder “geavanceerd”.
+Settings/Start/Tray: Een pictogram in het systeemvak tonen, op een Mac in de menubalk
+
 Settings/Writing: Schrijven
 Settings/Writing/Spelling: Spelling controleren
 Settings/Writing/SpellingHint: Woorden die misschien verkeerd gespeld zijn, worden onderstreept, in alle wiki's. Klik met de rechtermuisknop op zo'n woord om suggesties te zien.
+Settings/Writing/Languages: De spelling van deze talen wordt gecontroleerd. De browser in ~TiddlyDesktop haalt voor elke taal een woordenboek op bij Google.
+Settings/Writing/Add: Taal toevoegen…
 Settings/Writing/Phone: Op een telefoon controleert Android de spelling. Je kunt dat uitzetten in de instellingen van Android.
 
 Help/Window: Help voor TiddlyDesktop

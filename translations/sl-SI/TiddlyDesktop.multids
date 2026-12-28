@@ -49,6 +49,7 @@ Row/UpdateHint: Posodobi ta wiki na različico TiddlyWikija, ki jo ima TiddlyDes
 
 Advanced/EnableBackups: ustvarjaj varnostne kopije
 Advanced/RevealBackups: pokaži varnostne kopije
+Advanced/AtStart: odpri ob zagonu
 Advanced/Links: povezave
 Advanced/LinksHint: Povezave med tem wikijem in drugimi
 Advanced/Plugins: vtičniki
@@ -223,6 +224,9 @@ Settings/Missing: Ta tiddler manjka.
 Settings/ResetToDefault: Ponastavi na privzeto
 
 Settings/Backups: Varnostne kopije
+Settings/Backups/Keep: Koliko varnostnih kopij vsakega wikija naj ostane
+Settings/Backups/Pause: Najmanj minut med dvema varnostnima kopijama
+Settings/Backups/Limits: Prazno polje pomeni, da ni omejitve. Če je varnostnih kopij več, kot jih želite obdržati, se najstarejše izbrišejo, ko nastane naslednja. Wikiji z istim imenom, ki imajo skupno mapo za varnostne kopije, si delijo tudi to število.
 Settings/Backups/Classic: (Varnostne kopije wikijev ~TiddlyWiki Classic se nastavijo v samem wikiju, glejte "txtBackupFolder" v ~AdvancedOptions.)
 
 Settings/Devices: Naprave
@@ -336,9 +340,16 @@ Settings/UserConfig/Open: Odpri konfiguracijsko mapo
 
 Settings/WikiListTitle: Naslov okna s seznamom wikijev
 
+Settings/Start: Zagon in področje za obvestila
+Settings/Start/List: Pokaži tudi seznam wikijev, kadar se ob zagonu odprejo wikiji
+Settings/Start/Hint: Te wikije izberete na seznamu wikijev: »odpri ob zagonu« pod »napredno«.
+Settings/Start/Tray: Pokaži ikono v področju za obvestila, na Macu pa v menijski vrstici
+
 Settings/Writing: Pisanje
 Settings/Writing/Spelling: Preverjaj črkovanje
 Settings/Writing/SpellingHint: Besede, ki so morda napačno zapisane, so podčrtane, in sicer v vseh wikijih. Z desnim gumbom miške kliknite tako besedo, da vidite predloge.
+Settings/Writing/Languages: Preverja se črkovanje v teh jezikih. Brskalnik v programu ~TiddlyDesktop za vsakega od njih prenese slovar od Googla.
+Settings/Writing/Add: Dodaj jezik…
 Settings/Writing/Phone: V telefonu črkovanje preverja Android. To lahko izklopite v njegovih nastavitvah.
 
 Help/Window: Pomoč za TiddlyDesktop

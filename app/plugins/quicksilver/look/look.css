@@ -12,7 +12,7 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window h3 { font-size: calc(var(--size) * 1); }
 .td-backstage-tiddler-window hr { border: 0; border-top: 1px solid var(--line); }
 
-.td-backstage-tiddler-window :is(input:not([type]), input[type=text], input[type=search], textarea, select) {
+.td-backstage-tiddler-window :is(input:not([type]), input[type=text], input[type=search], input[type=number], textarea, select) {
 	box-sizing: border-box; max-width: 100%; padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 8px;
 	background: var(--field); color: var(--ink); font: inherit; box-shadow: none; outline: none;
 }
@@ -207,6 +207,8 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-folder { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; max-width: 620px; margin: 0 0 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .td-backstage-tiddler-window .td-folder .tc-muted { grid-row: 2; font-size: calc(var(--size) * 0.867); }
 .td-backstage-tiddler-window .td-folder button { grid-column: 2; grid-row: 1 / 3; }
+.td-backstage-tiddler-window .td-folder.td-line { min-height: 34px; }
+.td-backstage-tiddler-window .td-folder.td-line button { grid-row: 1; }
 
 /* Sync */
 .td-backstage-tiddler-window .td-wiki-where .td-sync-state { flex: none; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
@@ -418,6 +420,10 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-setting label { max-width: 100%; }
 .td-backstage-tiddler-window .td-setting label > span { display: inline-block; min-width: 90px; }
 .td-backstage-tiddler-window .td-setting input { width: 270px; max-width: 100%; box-sizing: border-box; }
+.td-backstage-tiddler-window .td-number label { display: flex; flex: 0 1 620px; justify-content: space-between; align-items: center; gap: 12px; }
+.td-backstage-tiddler-window .td-number input { flex: none; width: 90px; }
+/* A path is not written the other way round */
+[dir=rtl] .td-backstage-tiddler-window input.td-path { direction: ltr; text-align: right; }
 @media (max-width: 680px) {
 	.td-backstage-tiddler-window .td-history { display: block; }
 	.td-backstage-tiddler-window .td-history-versions { position: static; height: auto; max-height: 45vh; border-inline-end: 0; border-bottom: 1px solid var(--line); }

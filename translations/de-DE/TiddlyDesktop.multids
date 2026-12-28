@@ -49,6 +49,7 @@ Row/UpdateHint: Dieses Wiki auf das TiddlyWiki von TiddlyDesktop bringen
 
 Advanced/EnableBackups: Sicherungen anlegen
 Advanced/RevealBackups: Sicherungen anzeigen
+Advanced/AtStart: beim Start öffnen
 Advanced/Links: Links
 Advanced/LinksHint: Links zwischen diesem Wiki und anderen
 Advanced/Plugins: Plugins
@@ -210,6 +211,9 @@ Settings/Missing: Dieser Tiddler fehlt.
 Settings/ResetToDefault: Auf Standard zurücksetzen
 
 Settings/Backups: Sicherungen
+Settings/Backups/Keep: Wie viele Sicherungen von jedem Wiki bleiben
+Settings/Backups/Pause: Minuten zwischen zwei Sicherungen, mindestens
+Settings/Backups/Limits: Ein leeres Feld heißt: keine Grenze. Gibt es mehr Sicherungen, als bleiben sollen, werden mit der nächsten die ältesten gelöscht. Wikis mit demselben Namen, die sich einen Ordner für ihre Sicherungen teilen, teilen sich auch diese Zahl.
 Settings/Backups/Classic: (Die Sicherungen von ~TiddlyWiki-Classic-Wikis werden im Wiki selbst eingestellt, siehe "txtBackupFolder" in ~AdvancedOptions.)
 
 Settings/Devices: Geräte
@@ -321,9 +325,16 @@ Settings/UserConfig/Open: Konfigurationsordner öffnen
 
 Settings/WikiListTitle: Titel des Fensters mit der Wiki-Liste
 
+Settings/Start: Start und Infobereich
+Settings/Start/List: Die Wiki-Liste auch dann zeigen, wenn beim Start Wikis geöffnet werden
+Settings/Start/Hint: Welche das sind, wählst du in der Wiki-Liste: „beim Start öffnen“, unter „erweitert“.
+Settings/Start/Tray: Ein Symbol im Infobereich der Taskleiste zeigen, beim Mac in der Menüleiste
+
 Settings/Writing: Schreiben
 Settings/Writing/Spelling: Rechtschreibung prüfen
 Settings/Writing/SpellingHint: Wörter, die falsch geschrieben sein könnten, werden unterstrichen, und zwar in allen Wikis. Ein Klick mit der rechten Maustaste auf so ein Wort zeigt Vorschläge.
+Settings/Writing/Languages: Diese Sprachen werden geprüft. Der Browser in ~TiddlyDesktop holt für jede ein Wörterbuch von Google.
+Settings/Writing/Add: Sprache hinzufügen…
 Settings/Writing/Phone: Auf dem Handy prüft Android die Rechtschreibung. Du kannst das in den Einstellungen von Android abschalten.
 
 Help/Window: TiddlyDesktop-Hilfe

@@ -53,6 +53,7 @@ Row/UpdateHint: Bring this wiki up to date with the TiddlyWiki of TiddlyDesktop
 
 Advanced/EnableBackups: enable backups
 Advanced/RevealBackups: reveal backups
+Advanced/AtStart: open at the start
 Advanced/Links: links
 Advanced/LinksHint: Links between this wiki and others
 Advanced/Plugins: plugins
@@ -215,6 +216,9 @@ Settings/Missing: Missing tiddler.
 Settings/ResetToDefault: Reset to default
 
 Settings/Backups: Backups
+Settings/Backups/Keep: How many backups of each wiki to keep
+Settings/Backups/Pause: Minutes between two backups, at least
+Settings/Backups/Limits: An empty field means no limit. If there are more backups than you want to keep, the oldest are deleted with the next one. Wikis with the same name that share a folder for their backups also share this number.
 Settings/Backups/Classic: (Note that backups for ~TiddlyWiki Classic wikis are managed within the TWC wiki - see "txtBackupFolder" in ~AdvancedOptions).
 
 Settings/Devices: Devices
@@ -327,9 +331,16 @@ Settings/UserConfig/Open: Open user config folder
 
 Settings/WikiListTitle: Wiki List Window Title
 
+Settings/Start: Start and tray
+Settings/Start/List: Show the wiki list as well when wikis open at the start
+Settings/Start/Hint: You choose these wikis in the wiki list: “open at the start”, under “advanced”.
+Settings/Start/Tray: Show an icon in the tray, or in the menu bar of a Mac
+
 Settings/Writing: Writing
 Settings/Writing/Spelling: Check spelling
 Settings/Writing/SpellingHint: Words that may be misspelled are underlined, in all wikis. Right-click one to see suggestions.
+Settings/Writing/Languages: These languages are checked. The browser in ~TiddlyDesktop fetches a dictionary for each of them from Google.
+Settings/Writing/Add: Add a language…
 Settings/Writing/Phone: On a phone, Android checks the spelling. You can turn this off in its settings.
 
 Help/Window: TiddlyDesktop Help

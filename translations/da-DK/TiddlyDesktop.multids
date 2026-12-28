@@ -49,6 +49,7 @@ Row/UpdateHint: Opdater denne wiki til den TiddlyWiki, der følger med TiddlyDes
 
 Advanced/EnableBackups: lav sikkerhedskopier
 Advanced/RevealBackups: vis sikkerhedskopier
+Advanced/AtStart: åbn ved start
 Advanced/Links: links
 Advanced/LinksHint: Links mellem denne wiki og andre
 Advanced/Plugins: udvidelser
@@ -209,6 +210,9 @@ Settings/Missing: Denne tiddler mangler.
 Settings/ResetToDefault: Nulstil til standard
 
 Settings/Backups: Sikkerhedskopier
+Settings/Backups/Keep: Hvor mange sikkerhedskopier af hver wiki der beholdes
+Settings/Backups/Pause: Mindste antal minutter mellem to sikkerhedskopier
+Settings/Backups/Limits: Et tomt felt betyder, at der ingen grænse er. Er der flere sikkerhedskopier, end du vil beholde, slettes de ældste, når den næste laves. Wikier med samme navn, der deler en mappe til deres sikkerhedskopier, deler også dette antal.
 Settings/Backups/Classic: (Sikkerhedskopier af ~TiddlyWiki Classic-wikier indstilles i selve wikien, se "txtBackupFolder" i ~AdvancedOptions.)
 
 Settings/Devices: Enheder
@@ -320,9 +324,16 @@ Settings/UserConfig/Open: Åbn konfigurationsmappen
 
 Settings/WikiListTitle: Titel på vinduet med wikilisten
 
+Settings/Start: Start og meddelelsesområde
+Settings/Start/List: Vis også wikilisten, når wikier åbnes ved start
+Settings/Start/Hint: Du vælger disse wikier i wikilisten: »åbn ved start« under »avanceret«.
+Settings/Start/Tray: Vis et ikon i meddelelsesområdet, på en Mac i menulinjen
+
 Settings/Writing: Skrivning
 Settings/Writing/Spelling: Kontrollér stavning
 Settings/Writing/SpellingHint: Ord, der kan være stavet forkert, bliver understreget i alle wikier. Højreklik på et af dem for at se forslag.
+Settings/Writing/Languages: Stavningen kontrolleres på disse sprog. Browseren i ~TiddlyDesktop henter en ordbog til hvert af dem fra Google.
+Settings/Writing/Add: Tilføj et sprog…
 Settings/Writing/Phone: På en telefon er det Android, der kontrollerer stavningen. Du kan slå det fra i Androids indstillinger.
 
 Help/Window: Hjælp til TiddlyDesktop

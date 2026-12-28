@@ -263,6 +263,31 @@ exports.startup = function() {
 		});
 	}
 
+	// ---- The start, and the languages of the spelling, on a computer ----
+
+	if(desktop.platform !== "android") {
+		put({title: "$:/TiddlyDesktop/Settings/Start", tags: ["$:/TiddlyDesktop/Settings"], caption: "{{$:/language/TiddlyDesktop/Settings/Start}}", text: "{{||$:/Quicksilver/ui/start-settings}}", bundled: "yes"});
+		const WORDS = TEMP + "spelling", CHOSEN = "$:/config/Quicksilver/SpellingLanguages", TAG = /^\$:\/languages\/([a-zA-Z-]+)$/;
+		// Each language with its name in ours. The settings need them, and nobody else.
+		const showSpelling = async() => {
+			const {all, now} = await desktop.ask("spelling"), own = wiki.getTiddlerText(CHOSEN, "").split(" ").filter(l => all.includes(l)), chosen = own.length ? own : now;
+			let names = {of: code => code};
+			try { names = new Intl.DisplayNames([(TAG.exec(wiki.getTiddlerText("$:/language", "")) || ["", "en-GB"])[1], "en-GB"], {type: "language"}); } catch(e) { /* a language this browser does not know */ }
+			for(const code of all) { put({title: WORDS + "/" + code, code, name: names.of(code), chosen: chosen.includes(code) ? "yes" : "no"}); }
+			put({title: WORDS, text: all.length ? "yes" : "no"});
+			return chosen;
+		};
+		const change = async how => {
+			wiki.deleteTiddler(WORDS + "-new");
+			const chosen = how(await showSpelling());
+			if(chosen.length) { wiki.setText(CHOSEN, "text", undefined, chosen.join(" ")); }
+		};
+		on("spelling-add", async code => { if(code) { await change(chosen => [...new Set(chosen.concat(code))]); } });
+		on("spelling-remove", code => change(chosen => chosen.filter(l => l !== code)));
+		const TAB = "$:/temp/setings/toc/selectedTiddler", isShown = () => wiki.getTiddlerText(TAB) === "$:/TiddlyDesktop/Settings/Writing";
+		wiki.addEventListener("change", changes => { if((changes[TAB] || changes[CHOSEN] || changes["$:/language"]) && isShown()) { showSpelling().catch(e => logger.log(e.message)); } });
+	}
+
 	// ---- Links between wikis ----
 
 	const LINKS = TEMP + "links";

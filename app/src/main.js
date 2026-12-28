@@ -61,9 +61,11 @@ if(!app.requestSingleInstanceLock()) {
 		state = new State(path.join(data(), "state.json"));
 		// Nothing has been remembered yet, so this is the first start
 		if(!state.data.language) { first = require("./brain/languages").pick(languages().split(",")); }
-		if(!early.length) { list = createList(); }
+		// What the user wants to have at every start, unless this one is for something else
+		const atStart = early.length ? [] : state.data.settings.atStart.filter(wiki => fs.existsSync(wiki.path));
+		if(!early.length && !(atStart.length && state.data.settings.quicksilver.ListAtStart === "no")) { list = createList(); }
 		setImmediate(() => {
-			shell = require("./shell").start({state, trace, createList, list, own: OWN, targets: early.splice(0), first});
+			shell = require("./shell").start({state, trace, createList, list, own: OWN, targets: early.splice(0), atStart, first});
 			trace("shell");
 			for(const name of switches(process.argv)) { shell.everywhere[name](); }
 		});

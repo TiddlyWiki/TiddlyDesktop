@@ -236,6 +236,129 @@ const groups = {
 			await gone(file);
 		}
 	},
+	// What people have reported for the earlier TiddlyDesktop: names, documents, the options of Classic, folders in a folder, too many backups
+	async reports() {
+		phone.fresh(); phone.start(); await live();
+		const tmp = "/tmp/td-reports-" + process.pid, put = (text, to) => { fs.writeFileSync(tmp, text); phone.push(tmp, to); fs.unlinkSync(tmp); }, front = () => phone.sh("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'"), dir = HOME + "/Berichte ü";
+		// TiddlyWiki counts a change a moment after it was made
+		const write = async(wiki, text) => { await phone.js(wiki, "$tw.wiki.addTiddler({title:'Neu',text:'" + text + "'});1"); await until(() => phone.js(wiki, "!$tw.wiki.getSizeOfTiddlerEventQueue()")); await phone.js(wiki, "$tw.rootWidget.dispatchEvent({type:'tm-save-wiki'});1"); };
+		for(const [name, from, kind] of [["fünf.tw", EMPTY, "tw5"], ["alt.hta", path.join(FIX, "classic-2.6.5.html"), "classic"]]) {
+			const file = dir + "/" + name;
+			phone.push(from, file);
+			const wiki = await open(file, kind);
+			if(kind === "tw5") { await write(wiki, "gespeichert"); } else { await phone.js(wiki, "store.saveTiddler('Neu','Neu','gespeichert','me',new Date(),[],{});store.setDirty(true);saveChanges();1"); }
+			ok(name + " opens and is saved", await until(() => /gespeichert/.test(phone.read(file))));
+			phone.back();
+			await gone(file);
+		}
+		// The options of Classic. All wikis of the phone share one storage, so another one must not get them.
+		const one = dir + "/eins.html", two = dir + "/zwei.html", options = wiki => phone.js(wiki, "config.options.txtUserName+' '+config.options.chkAutoSave");
+		for(const file of [one, two]) { phone.push(path.join(FIX, "classic-2.6.5.html"), file); }
+		let wiki = await open(one, "classic");
+		const usual = await options(wiki);
+		await phone.js(wiki, "config.options.txtUserName='Änne';config.options.chkAutoSave=!config.options.chkAutoSave;saveOptionCookie('txtUserName');saveOptionCookie('chkAutoSave');1");
+		const changed = await options(wiki);
+		phone.back();
+		await gone(one);
+		wiki = await open(one, "classic");
+		ok("Classic keeps its options", changed !== usual && await options(wiki) === changed, usual + " | " + changed + " | " + await options(wiki));
+		phone.back();
+		await gone(one);
+		wiki = await open(two, "classic");
+		ok("each wiki has its own", await options(wiki) === usual, await options(wiki));
+		phone.back();
+		await gone(two);
+
+		// Links to files
+		const links = dir + "/links.html", knows = type => /\//.test(phone.sh("cmd package query-activities --brief -a android.intent.action.VIEW -d content://x/y -t " + type + " | grep / || true"));
+		phone.push(EMPTY, links);
+		put("Ein Text aus dem Wiki", dir + "/res/Notiz ü.tex");
+		put("Ein Text im Fenster", dir + "/res/Kurz.txt");
+		// One that is whole: an app that can not read it closes by itself
+		const PDF = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n";
+		put(PDF, dir + "/res/中文 ü.pdf");
+		put("#!/bin/sh\n", dir + "/res/run.sh");
+		wiki = await open(links, "tw5");
+		await phone.js(wiki, "$tw.wiki.addTiddler({title:'L',text:'[ext[a|res/Notiz ü.tex]] [ext[b|res/中文 ü.pdf]] [ext[c|res/run.sh]] [ext[d|res]] [ext[e|res/Kurz.txt]]'});$tw.wiki.addTiddler({title:'$:/StoryList',list:['L']});1");
+		await until(() => phone.js(wiki, "document.querySelectorAll('.tc-tiddlylink-external').length===5"));
+		const follow = async n => {
+			await phone.js(wiki, "document.querySelectorAll('.tc-tiddlylink-external')[" + n + "].click();1");
+			await until(() => !front().includes(APP), 6000);
+			await sleep(1200);
+			return front();
+		}, home = async() => {
+			// The file manager goes up through all folders. One step too many would close the wiki, so each has its time.
+			for(let i = 0; i < 9 && !front().includes(APP); i++) { phone.back(); await until(() => front().includes(APP), 1800); }
+		};
+		// Two apps for a text: Android asks which one
+		let at = await follow(0);
+		if(/ResolverActivity|ChooserActivity|intentresolver/i.test(at)) {
+			// The one that was used before stands above the others
+			if(!phone.see(/^Open with HTML Viewer$/)) { await phone.tap(/^HTML Viewer$/); await sleep(800); }
+			if(!/HTMLViewer/.test(front())) { await phone.tap(/^just once$/i); }
+		}
+		ok("a link to a text opens it in another app, which can read it", !!await until(() => phone.see(/Ein Text aus dem Wiki/), 8000), front() + phone.screen().map(i => i.text).filter(Boolean).join("|").slice(0, 200));
+		await home();
+		ok("and behind it is the wiki, not an empty window", await until(() => front().includes("WikiActivity"), 5000), front());
+		at = await follow(1);
+		const pdf = knows("application/pdf");
+		ok(pdf ? "a PDF opens in the app for it" : "without an app for PDFs, the folder is shown", pdf ? !/documentsui/.test(at) && !at.includes(APP) : /documentsui/.test(at), at);
+		if(process.env.PICTURES) { phone.picture(process.env.PICTURES + "/pdf.png"); }
+		await home();
+		at = await follow(2);
+		ok("a program is only shown in its folder", /documentsui/.test(at) && !!await until(() => phone.see(/run\.sh/), 5000), at);
+		await home();
+		at = await follow(3);
+		ok("a folder is shown", /documentsui/.test(at) && !!await until(() => phone.see(/Notiz/), 5000), at);
+		await home();
+		await phone.js(wiki, "document.querySelectorAll('.tc-tiddlylink-external')[4].click();1");
+		ok("a text that a page can show is shown in a window of the wiki", !!await until(() => phone.see(/Ein Text im Fenster/), 8000) && front().includes(APP), front());
+		phone.back();
+		ok("which closes with one step back", await until(() => front().includes("WikiActivity"), 5000), front());
+		let refused = "";
+		try { refused = phone.sh("content read --uri 'content://" + APP + ".documents" + encodeURI(links) + "' 2>&1 | head -c 300"); } catch(e) { refused = String(e.stderr || e.message); }
+		ok("nobody can read a file that has not been given to them", /Permission Denial|SecurityException|not exported/i.test(refused), refused);
+
+		// Backups
+		await back("$tw.wiki.addTiddler({title:'$:/config/Quicksilver/BackupsKept',text:'2'});1");
+		await sleep(1200);
+		for(let i = 0; i < 4; i++) {
+			await write(wiki, "Stand " + i);
+			await until(() => phone.read(links).includes("Stand " + i));
+			await sleep(300);
+		}
+		const backups = () => phone.sh("ls " + Phone.q(links + "_backup") + " | wc -l").trim();
+		ok("no more backups than wanted", await until(() => backups() === "2", 4000), backups());
+		phone.back();
+		await gone(links);
+
+		// A wiki folder with folders in it
+		const folder = HOME + "/Ordner mit Ordnern", saved = name => { try { return phone.read(folder + "/tiddlers/" + name); } catch(e) { return ""; } };
+		put('{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}', folder + "/tiddlywiki.info");
+		put("title: Home\n\nold", folder + "/tiddlers/meta/Home.tid");
+		put(JSON.stringify([{title: "One", text: "old"}, {title: "Two", text: "old"}]), folder + "/tiddlers/meta/two.json");
+		wiki = await open(folder, "folder");
+		await phone.js(wiki, "for(const t of ['Home','One'])$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler(t),{text:'neu'},$tw.wiki.getModificationFields()));1");
+		ok("what is changed stays in its folder", await until(() => /neu/.test(saved("meta/Home.tid")), 10000) && !phone.exists(folder + "/tiddlers/Home.tid"), phone.sh("find " + Phone.q(folder)));
+		ok("and one tiddler of several in a file does not take the others with it", await until(() => /neu/.test(saved("One.tid")) && !phone.exists(folder + "/tiddlers/meta/two.json"), 8000) && /old/.test(saved("Two.tid")), phone.sh("find " + Phone.q(folder)));
+		put(PDF, folder + "/files/a b.pdf");
+		await phone.js(wiki, "{const a=document.createElement('a');a.href='files/a%20b.pdf';a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();1}");
+		ok("its documents open the same way", await until(() => !front().includes(APP), 6000), front());
+		await home();
+		ok("with nothing left behind", await until(() => front().includes("WikiActivity"), 5000), front());
+		phone.back();
+		await gone(folder);
+
+		// What a phone has no use for
+		await back("$tw.desktop.windowList.openTiddler('$:/TiddlyDesktop/Settings');1");
+		const S = "$tw.desktop.windowList.windows.get('$:/TiddlyDesktop/Settings').container";
+		ok("the settings have the limits, but no tray", await until(() => back("/Backups/.test(" + S + ".innerText)"), 6000) && !await back("/Start and tray/.test(" + S + ".innerText)"));
+		await back("$tw.wiki.addTiddler({title:'$:/temp/setings/toc/selectedTiddler',text:'$:/TiddlyDesktop/Settings/Backups'});1");
+		ok("which can be changed there", await until(() => back(S + ".querySelector('input[type=number]').value==='2'"), 5000));
+		ok("and are not outside the screen", await back("(b => { const d = b.ownerDocument, i = b.querySelector('input[type=number]').getBoundingClientRect(); return i.width > 30 && i.right <= d.documentElement.clientWidth && d.scrollingElement.scrollWidth <= d.documentElement.clientWidth + 1; })(" + S + ")"),
+			await back("JSON.stringify([" + S + ".ownerDocument.documentElement.clientWidth, " + S + ".ownerDocument.scrollingElement.scrollWidth, " + S + ".querySelector('input[type=number]').getBoundingClientRect().right])"));
+		if(process.env.PICTURES) { await sleep(800); phone.picture(process.env.PICTURES + "/backups.png"); }
+	},
 	async folder() {
 		phone.fresh(); phone.start(); await live();
 		const dir = HOME + "/Ordner ü";

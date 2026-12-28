@@ -120,17 +120,34 @@ const isDisguised = (text, kind) => kind !== "classic" && kindIn(text) === "clas
 const backupFolder = (file, pattern) => path.resolve(path.dirname(file),
 	(pattern || "./$filename$_backup/").replace(/\$filename\$/gi, () => path.basename(file)).replace(/\$filepath\$/gi, () => file));
 
-function backup(file, pattern) {
+/*
+limits, both only if the user has set them: {keep: how many of them stay, pause: how many minutes have to be between two}. Returns where the copy is, or null if there is none.
+Only what has the name of such a copy is ever taken away.
+*/
+function backup(file, pattern, limits = {}) {
 	let stat;
 	try { stat = fs.statSync(file); } catch(e) { return null; }
 	const folder = backupFolder(file, pattern), ext = path.extname(file), base = path.basename(file, ext),
-		stamp = stat.mtime.toISOString().replace(/\D/g, "");
+		stamp = stat.mtime.toISOString().replace(/\D/g, ""), keep = parseInt(limits.keep, 10), pause = parseFloat(limits.pause);
+	// The oldest comes first
+	const all = () => fs.readdirSync(folder).filter(name => name.startsWith(base + ".") && name.endsWith(ext) && /^\d{17}(?: \d+)?$/.test(name.slice(base.length + 1, name.length - ext.length)))
+		.sort((a, b) => a.localeCompare(b, "en", {numeric: true}));
 	fs.mkdirSync(folder, {recursive: true});
+	if(pause > 0) {
+		const last = all().pop(), since = last ? Date.now() - fs.statSync(path.join(folder, last)).mtimeMs : Infinity;
+		if(since >= 0 && since < pause * 60000) { return null; }
+	}
 	for(let n = 0; ; n++) {
 		const target = path.join(folder, base + "." + stamp + (n ? " " + n : "") + ext);
 		try {
 			// FICLONE: instant and free of extra space on file systems that can share blocks
 			fs.copyFileSync(file, target, fs.constants.COPYFILE_EXCL | fs.constants.COPYFILE_FICLONE);
+			// Neither of these is a reason not to save. On Windows a copy is as old as what it was made from, and that says nothing about when there was a backup.
+			try {
+				if(pause > 0) { fs.utimesSync(target, new Date(), new Date()); }
+				const others = keep > 0 ? all().filter(name => name !== path.basename(target)) : [];
+				for(const old of others.slice(0, Math.max(0, others.length + 1 - keep))) { fs.unlinkSync(path.join(folder, old)); }
+			} catch(e) { console.error("An old backup could not be removed: " + e.message); }
 			return target;
 		} catch(e) {
 			if(e.code !== "EEXIST") { throw e; }
@@ -139,14 +156,14 @@ function backup(file, pattern) {
 }
 
 // Returns true, or a message saying why the wiki was not saved
-function save({own, claimed, text, kind, backups, backupPath}) {
+function save({own, claimed, text, kind, backups, backupPath, limits}) {
 	try {
 		const target = resolveTarget(own, claimed, kind);
 		if(!target || isDisguised(text, kind)) { return say("Save/NotThere", claimed || own); }
 		const why = refusal(target);
 		if(why) { return why; }
 		// Classic makes its own backups
-		if(backups && kind !== "classic") { backup(target, backupPath); }
+		if(backups && kind !== "classic") { backup(target, backupPath, limits); }
 		writeWiki(target, text);
 		return true;
 	} catch(e) {

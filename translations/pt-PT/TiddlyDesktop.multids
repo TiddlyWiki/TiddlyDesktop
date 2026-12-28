@@ -49,6 +49,7 @@ Row/UpdateHint: Atualizar esta wiki para a versão da TiddlyWiki que vem com o T
 
 Advanced/EnableBackups: fazer cópias de segurança
 Advanced/RevealBackups: ver cópias de segurança
+Advanced/AtStart: abrir ao iniciar
 Advanced/Links: ligações
 Advanced/LinksHint: Ligações entre esta wiki e outras
 Advanced/Plugins: extensões
@@ -209,6 +210,9 @@ Settings/Missing: Falta este tiddler.
 Settings/ResetToDefault: Repor predefinição
 
 Settings/Backups: Cópias de segurança
+Settings/Backups/Keep: Quantas cópias de segurança de cada wiki manter
+Settings/Backups/Pause: Minutos entre duas cópias de segurança, no mínimo
+Settings/Backups/Limits: Um campo vazio significa que não há limite. Se houver mais cópias de segurança do que quer manter, as mais antigas são eliminadas quando a seguinte é feita. As wikis com o mesmo nome que partilham uma pasta para as cópias de segurança também partilham este número.
 Settings/Backups/Classic: (As cópias de segurança das wikis com ~TiddlyWiki Classic são geridas na própria wiki – veja "txtBackupFolder" em ~AdvancedOptions).
 
 Settings/Devices: Dispositivos
@@ -320,9 +324,16 @@ Settings/UserConfig/Open: Abrir a pasta de configuração
 
 Settings/WikiListTitle: Título da janela com a lista de wikis
 
+Settings/Start: Início e área de notificação
+Settings/Start/List: Mostrar também a lista de wikis quando se abrem wikis ao iniciar
+Settings/Start/Hint: Escolhe estas wikis na lista de wikis: «abrir ao iniciar», em «avançado».
+Settings/Start/Tray: Mostrar um ícone na área de notificação ou, num Mac, na barra de menus
+
 Settings/Writing: Escrita
 Settings/Writing/Spelling: Verificar a ortografia
 Settings/Writing/SpellingHint: As palavras que podem estar mal escritas são sublinhadas, em todas as wikis. Clique com o botão direito do rato numa delas para ver sugestões.
+Settings/Writing/Languages: A ortografia destes idiomas é verificada. O navegador do ~TiddlyDesktop obtém da Google um dicionário para cada um.
+Settings/Writing/Add: Adicionar um idioma…
 Settings/Writing/Phone: Num telemóvel, é o Android que verifica a ortografia. Pode desativar isso nas definições do Android.
 
 Help/Window: Ajuda do TiddlyDesktop

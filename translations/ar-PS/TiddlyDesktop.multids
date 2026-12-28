@@ -49,6 +49,7 @@ Row/UpdateHint: تحديث هذا الويكي إلى إصدار TiddlyWiki ال
 
 Advanced/EnableBackups: تفعيل النسخ الاحتياطي
 Advanced/RevealBackups: عرض النسخ الاحتياطية
+Advanced/AtStart: فتح عند بدء التشغيل
 Advanced/Links: الروابط
 Advanced/LinksHint: الروابط بين هذا الويكي وغيره
 Advanced/Plugins: البرامج المساعدة
@@ -235,6 +236,9 @@ Settings/Missing: هذا التدلر مفقود.
 Settings/ResetToDefault: استعادة الإعداد الافتراضي
 
 Settings/Backups: النسخ الاحتياطية
+Settings/Backups/Keep: عدد النسخ الاحتياطية التي يُحتفظ بها لكل ويكي
+Settings/Backups/Pause: أقل عدد من الدقائق بين نسختين احتياطيتين
+Settings/Backups/Limits: الحقل الفارغ يعني عدم وجود حد. إذا زاد عدد النسخ الاحتياطية على ما تريد الاحتفاظ به، يُحذف أقدمها عند إنشاء النسخة التالية. والويكيات التي لها الاسم نفسه وتشترك في مجلد واحد لنسخها الاحتياطية تشترك في هذا العدد أيضًا.
 Settings/Backups/Classic: (تُضبط النسخ الاحتياطية لويكيات ~TiddlyWiki Classic داخل الويكي نفسه، راجع «txtBackupFolder» في ~AdvancedOptions.)
 
 Settings/Devices: الأجهزة
@@ -350,9 +354,16 @@ Settings/UserConfig/Open: فتح مجلد إعدادات المستخدم
 
 Settings/WikiListTitle: عنوان نافذة قائمة الويكيات
 
+Settings/Start: بدء التشغيل وعلبة النظام
+Settings/Start/List: إظهار قائمة الويكيات أيضًا عندما تُفتح ويكيات عند بدء التشغيل
+Settings/Start/Hint: تختار هذه الويكيات في قائمة الويكيات: «فتح عند بدء التشغيل»، ضمن «متقدم».
+Settings/Start/Tray: إظهار أيقونة في علبة النظام، أو في شريط القوائم على جهاز ماك
+
 Settings/Writing: الكتابة
 Settings/Writing/Spelling: التدقيق الإملائي
 Settings/Writing/SpellingHint: يوضع خط تحت الكلمات التي قد تكون مكتوبة خطأً، في كل الويكيات. انقر بزر الفأرة الأيمن على إحداها لرؤية الاقتراحات.
+Settings/Writing/Languages: يُدقَّق الإملاء في هذه اللغات. يجلب المتصفح الموجود في ~TiddlyDesktop قاموسًا لكل منها من Google.
+Settings/Writing/Add: إضافة لغة…
 Settings/Writing/Phone: على الهاتف، يتولى Android التدقيق الإملائي، ويمكنك إيقافه من إعداداته.
 
 Help/Window: مساعدة TiddlyDesktop

@@ -49,6 +49,7 @@ Row/UpdateHint: به‌روزرسانی این ویکی به نسخه‌ی Tiddl
 
 Advanced/EnableBackups: فعال کردن پشتیبان‌گیری
 Advanced/RevealBackups: نمایش نسخه‌های پشتیبان
+Advanced/AtStart: باز شدن هنگام شروع
 Advanced/Links: پیوندها
 Advanced/LinksHint: پیوندهای بین این ویکی و ویکی‌های دیگر
 Advanced/Plugins: افزونه‌ها
@@ -209,6 +210,9 @@ Settings/Missing: این تیدلر وجود ندارد.
 Settings/ResetToDefault: برگرداندن به پیش‌فرض
 
 Settings/Backups: نسخه‌های پشتیبان
+Settings/Backups/Keep: چند نسخه‌ی پشتیبان از هر ویکی نگه داشته شود
+Settings/Backups/Pause: کمترین فاصله میان دو نسخه‌ی پشتیبان به دقیقه
+Settings/Backups/Limits: خانه‌ی خالی یعنی بدون محدودیت. اگر نسخه‌های پشتیبان بیشتر از تعدادی باشند که می‌خواهید نگه دارید، قدیمی‌ترین‌ها هنگام ساختن نسخه‌ی بعدی پاک می‌شوند. ویکی‌های هم‌نامی که پوشه‌ی مشترکی برای نسخه‌های پشتیبان دارند، در این تعداد هم شریک‌اند.
 Settings/Backups/Classic: (نسخه‌های پشتیبان ویکی‌های ~TiddlyWiki Classic در خود آن ویکی تنظیم می‌شوند؛ «txtBackupFolder» را در ~AdvancedOptions ببینید.)
 
 Settings/Devices: دستگاه‌ها
@@ -320,9 +324,16 @@ Settings/UserConfig/Open: باز کردن پوشه‌ی پیکربندی کار�
 
 Settings/WikiListTitle: عنوان پنجره‌ی فهرست ویکی‌ها
 
+Settings/Start: شروع و ناحیه‌ی اعلان
+Settings/Start/List: نمایش فهرست ویکی‌ها حتی وقتی هنگام شروع ویکی‌هایی باز می‌شوند
+Settings/Start/Hint: این ویکی‌ها را در فهرست ویکی‌ها انتخاب می‌کنید: «باز شدن هنگام شروع»، زیر «پیشرفته».
+Settings/Start/Tray: نمایش نماد در ناحیه‌ی اعلان، یا در نوار منوی مک
+
 Settings/Writing: نوشتن
 Settings/Writing/Spelling: بررسی املا
 Settings/Writing/SpellingHint: زیر واژه‌هایی که شاید اشتباه نوشته شده باشند خط کشیده می‌شود، در همه‌ی ویکی‌ها. برای دیدن پیشنهادها روی واژه راست‌کلیک کنید.
+Settings/Writing/Languages: املای این زبان‌ها بررسی می‌شود. مرورگر درون ~TiddlyDesktop برای هر کدام یک واژه‌نامه از Google می‌گیرد.
+Settings/Writing/Add: افزودن زبان…
 Settings/Writing/Phone: در گوشی، Android املا را بررسی می‌کند. می‌توانید آن را در تنظیمات Android خاموش کنید.
 
 Help/Window: راهنمای TiddlyDesktop

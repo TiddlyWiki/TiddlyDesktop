@@ -49,6 +49,7 @@ Row/UpdateHint: Uppdatera denna wiki till den TiddlyWiki som följer med TiddlyD
 
 Advanced/EnableBackups: gör säkerhetskopior
 Advanced/RevealBackups: visa säkerhetskopior
+Advanced/AtStart: öppna vid start
 Advanced/Links: länkar
 Advanced/LinksHint: Länkar mellan denna wiki och andra
 Advanced/Plugins: insticksprogram
@@ -209,6 +210,9 @@ Settings/Missing: Denna tiddler saknas.
 Settings/ResetToDefault: Återställ till standard
 
 Settings/Backups: Säkerhetskopior
+Settings/Backups/Keep: Hur många säkerhetskopior av varje wiki som ska behållas
+Settings/Backups/Pause: Minst antal minuter mellan två säkerhetskopior
+Settings/Backups/Limits: Ett tomt fält betyder att det inte finns någon gräns. Finns det fler säkerhetskopior än du vill behålla raderas de äldsta när nästa görs. Wikier med samma namn som delar en mapp för sina säkerhetskopior delar också på detta antal.
 Settings/Backups/Classic: (Säkerhetskopior av ~TiddlyWiki Classic-wikier ställs in i själva wikin, se "txtBackupFolder" i ~AdvancedOptions.)
 
 Settings/Devices: Enheter
@@ -320,9 +324,16 @@ Settings/UserConfig/Open: Öppna konfigurationsmappen
 
 Settings/WikiListTitle: Rubrik på fönstret med wikilistan
 
+Settings/Start: Start och meddelandefält
+Settings/Start/List: Visa även wikilistan när wikier öppnas vid start
+Settings/Start/Hint: Du väljer dessa wikier i wikilistan: ”öppna vid start”, under ”avancerat”.
+Settings/Start/Tray: Visa en ikon i meddelandefältet, på en Mac i menyraden
+
 Settings/Writing: Skrivande
 Settings/Writing/Spelling: Kontrollera stavningen
 Settings/Writing/SpellingHint: Ord som kan vara felstavade stryks under, i alla wikier. Högerklicka på ett av dem för att se förslag.
+Settings/Writing/Languages: Stavningen kontrolleras på dessa språk. Webbläsaren i ~TiddlyDesktop hämtar en ordlista för vart och ett av dem från Google.
+Settings/Writing/Add: Lägg till ett språk…
 Settings/Writing/Phone: På en telefon är det Android som kontrollerar stavningen. Du kan stänga av det i Androids inställningar.
 
 Help/Window: Hjälp för TiddlyDesktop

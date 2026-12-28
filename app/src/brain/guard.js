@@ -46,8 +46,8 @@ class Guard {
 	Returns true, or a message saying why the wiki was not saved. After that, `taken` has the titles that came from the
 	other side, `kept` the copy of the file as the other side had left it, and `conflict` what the user has to decide before the wiki can be saved: {rows, whole}
 	*/
-	save(claimed, text, {backups, backupPath}) {
-		const options = {own: this.file, claimed, kind: this.kind, backups, backupPath};
+	save(claimed, text, {backups, backupPath, limits}) {
+		const options = {own: this.file, claimed, kind: this.kind, backups, backupPath, limits};
 		this.taken = [];
 		this.kept = null;
 		try {

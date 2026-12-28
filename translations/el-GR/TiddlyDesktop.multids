@@ -49,6 +49,7 @@ Row/UpdateHint: Ενημέρωση αυτού του wiki στο TiddlyWiki πο
 
 Advanced/EnableBackups: δημιουργία αντιγράφων ασφαλείας
 Advanced/RevealBackups: εμφάνιση αντιγράφων ασφαλείας
+Advanced/AtStart: άνοιγμα κατά την εκκίνηση
 Advanced/Links: σύνδεσμοι
 Advanced/LinksHint: Σύνδεσμοι μεταξύ αυτού του wiki και άλλων
 Advanced/Plugins: πρόσθετα
@@ -209,6 +210,9 @@ Settings/Missing: Αυτό το tiddler λείπει.
 Settings/ResetToDefault: Επαναφορά προεπιλογής
 
 Settings/Backups: Αντίγραφα ασφαλείας
+Settings/Backups/Keep: Πόσα αντίγραφα ασφαλείας κάθε wiki να διατηρούνται
+Settings/Backups/Pause: Λεπτά ανάμεσα σε δύο αντίγραφα ασφαλείας, τουλάχιστον
+Settings/Backups/Limits: Ένα κενό πεδίο σημαίνει ότι δεν υπάρχει όριο. Αν τα αντίγραφα ασφαλείας είναι περισσότερα από όσα θέλεις να κρατήσεις, τα παλαιότερα διαγράφονται όταν δημιουργείται το επόμενο. Τα wiki με το ίδιο όνομα που μοιράζονται έναν φάκελο για τα αντίγραφά τους μοιράζονται και αυτόν τον αριθμό.
 Settings/Backups/Classic: (Τα αντίγραφα ασφαλείας των wiki με ~TiddlyWiki Classic ρυθμίζονται μέσα στο ίδιο το wiki, δες «txtBackupFolder» στις ~AdvancedOptions.)
 
 Settings/Devices: Συσκευές
@@ -320,9 +324,16 @@ Settings/UserConfig/Open: Άνοιγμα φακέλου ρυθμίσεων χρ�
 
 Settings/WikiListTitle: Τίτλος του παραθύρου με τη λίστα των wiki
 
+Settings/Start: Εκκίνηση και περιοχή ειδοποιήσεων
+Settings/Start/List: Να εμφανίζεται και η λίστα των wiki όταν ανοίγουν wiki κατά την εκκίνηση
+Settings/Start/Hint: Επιλέγεις αυτά τα wiki στη λίστα των wiki: «άνοιγμα κατά την εκκίνηση», στα «προηγμένα».
+Settings/Start/Tray: Εμφάνιση εικονιδίου στην περιοχή ειδοποιήσεων, ή στη γραμμή μενού σε Mac
+
 Settings/Writing: Γράψιμο
 Settings/Writing/Spelling: Έλεγχος ορθογραφίας
 Settings/Writing/SpellingHint: Οι λέξεις που μπορεί να είναι γραμμένες λάθος υπογραμμίζονται, σε όλα τα wiki. Κάνε δεξί κλικ σε μία για να δεις προτάσεις.
+Settings/Writing/Languages: Ελέγχεται η ορθογραφία αυτών των γλωσσών. Ο browser μέσα στο ~TiddlyDesktop κατεβάζει ένα λεξικό για καθεμία από την Google.
+Settings/Writing/Add: Προσθήκη γλώσσας…
 Settings/Writing/Phone: Στο κινητό, την ορθογραφία την ελέγχει το Android. Μπορείς να το απενεργοποιήσεις στις ρυθμίσεις του.
 
 Help/Window: Βοήθεια του TiddlyDesktop

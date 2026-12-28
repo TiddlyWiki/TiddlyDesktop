@@ -15,6 +15,8 @@ contextBridge.exposeInMainWorld("tiddlydesktop", {
 	watched: () => ipcRenderer.send("wiki-watched"),
 	// The address of its favicon, or "" if it has none, see page-tasks.js
 	icon: address => ipcRenderer.send("wiki-icon", String(address)),
+	// The same as a small PNG, for the window. Not on a phone or a Mac, where windows have no icon.
+	picture: /^(?:win32|linux)$/.test(process.platform) ? address => ipcRenderer.send("wiki-picture", String(address)) : null,
 	path: kind === "classic" ? ipcRenderer.sendSync("wiki-path") : null,
 	// Only a file the user has dropped or picked has a path. The main process notes that the wiki may show it.
 	filePath: file => {

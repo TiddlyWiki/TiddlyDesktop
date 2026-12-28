@@ -11,6 +11,8 @@ const path = require("path"), saving = require("./save"), {Guard} = require("./g
 
 module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, pictures = () => {}, boot = require.resolve("tiddlywiki/boot/boot.js")}) => {
 	const drafts = require("./drafts")(path.join(data, "drafts"));
+	// How many backups the user wants to keep, and how often there is a new one
+	const limits = () => ({keep: settings().quicksilver.BackupsKept, pause: settings().quicksilver.BackupsPause});
 	const wanted = wiki => !settings().noBackups.includes(wiki.url), folder = wiki => historyOf(data, wiki.path);
 
 	// text: what has just been written into it. Somebody else may write into the file before the helper gets round to reading it.
@@ -33,7 +35,7 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, p
 
 	// Returns true, or a message saying why the wiki was not saved. After that, wiki.taken has the titles of what came from elsewhere.
 	function save(wiki, claimed, text) {
-		const {guard} = wiki, options = {backups: wanted(wiki), backupPath: settings().backupPath};
+		const {guard} = wiki, options = {backups: wanted(wiki), backupPath: settings().backupPath, limits: limits()};
 		const result = guard ? guard.save(claimed, text, options) : saving.save(Object.assign({own: wiki.path, claimed, text, kind: wiki.kind}, options));
 		wiki.taken = [];
 		if(result === true) {
@@ -65,7 +67,7 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, p
 		if(why) { throw new Error(why); }
 		await keep(wiki, wiki.path, true);
 		before();
-		saving.backup(wiki.path, settings().backupPath);
+		saving.backup(wiki.path, settings().backupPath, {keep: limits().keep});
 		saving.writeWiki(wiki.path, text);
 		saved(wiki.path);
 		await keep(wiki, wiki.path, true, text);

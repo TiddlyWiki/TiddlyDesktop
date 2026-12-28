@@ -43,6 +43,39 @@ function issues() {
 	if(posix) { fs.symlinkSync(path.join(place, "b.sh"), path.join(place, "d.pdf")); assert(!files.isDocument(path.join(place, "d.pdf")), "it is what a link leads to that counts"); }
 }
 
+// How many backups there are, and how often
+function limits() {
+	const {backup} = require("../src/brain/save"), place = path.join(dir, "limits"), wiki = path.join(place, "a.b ü.html"), folder = wiki + "_backup", kept = () => fs.readdirSync(folder).sort();
+	fs.mkdirSync(place);
+	const at = n => { fs.writeFileSync(wiki, "version " + n); fs.utimesSync(wiki, 1700000000 + n, 1700000000 + n); };
+	// All of them stay, unless there is a limit
+	for(let n = 0; n < 5; n++) { at(n); backup(wiki); }
+	assert.equal(kept().length, 5);
+	for(const limits of [undefined, {}, {keep: "", pause: ""}, {keep: "0", pause: "0"}, {keep: "x", pause: "-3"}]) { at(5); assert(backup(wiki, "", limits)); }
+	assert.equal(kept().length, 10, "no limit takes anything away");
+	// The same moment twice gets a number, and ten comes after nine
+	for(const strange of ["a.b ü.html", "a.20240101000000000.html", "a.b ü.20240101000000000.txt", "a.b ü.2024.html", "a.b ü.20240101000000000 mine.html", "notes.txt"]) { fs.writeFileSync(path.join(folder, strange), "not ours"); }
+	at(6);
+	backup(wiki, "", {keep: "3"});
+	const ours = kept().filter(n => fs.readFileSync(path.join(folder, n), "utf8") !== "not ours");
+	assert.deepEqual(ours.map(n => fs.readFileSync(path.join(folder, n), "utf8")).sort(), ["version 5", "version 5", "version 6"], String(ours));
+	assert.equal(kept().length, 9, "nothing but backups of this wiki is taken away");
+	// A wiki that is older than all backups, as somebody has put an old one back
+	at(-9);
+	assert.equal(fs.readFileSync(backup(wiki, "", {keep: "1"}), "utf8"), "version -9", "the backup that has just been made stays");
+	assert.equal(kept().length, 7);
+	// Only so often
+	const aged = () => { const last = path.join(folder, kept().filter(n => /^a\.b ü\.\d{17}\.html$/.test(n)).pop()), then = Date.now() / 1000 - 601; fs.utimesSync(last, then, then); };
+	at(7);
+	aged();
+	assert(backup(wiki, "", {pause: "10"}));
+	Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5); // not within the same millisecond
+	at(8);
+	assert.equal(backup(wiki, "", {pause: "10"}), null);
+	aged();
+	assert(backup(wiki, "", {pause: "10"}));
+}
+
 // The texts of TiddlyDesktop: every one that is asked for is there, and every translation has the same things in it as the English one
 function translations() {
 	const {pick, own, list, speech} = require("../src/brain/languages"), {speaker, OURS} = require("../src/brain/speak"), root = path.join(__dirname, "..", ".."), english = own("en-GB"), keys = Object.keys(english);
@@ -732,6 +765,7 @@ try {
 	assert.ok(files.isMedia("/x/a.PNG") && files.isMedia("/x/a.pdf") && !files.isMedia("/etc/passwd") && !files.isMedia("/x/a.html") && !files.isMedia("/x/.env"));
 	await translations();
 	issues();
+	limits();
 	saveGuard();
 	timeMachine();
 	await drafts();

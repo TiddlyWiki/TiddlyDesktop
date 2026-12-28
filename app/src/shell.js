@@ -40,7 +40,7 @@ function openWiki(target, listed) {
 		return null;
 	}
 	const {kind} = found, id = idOf(target), url = listed || format(kind, target), ses = session.fromPartition("persist:wiki-" + id),
-		record = {path: target, url, kind, id, twice: found.twice, encrypted: found.encrypted, title: path.basename(target), server: null, saves: 0, remove: false, kept() {}, asking: new Map()};
+		record = {path: target, url, kind, id, twice: found.twice, encrypted: found.encrypted, title: path.basename(target), server: null, saves: 0, remove: false, kept() {}, asking: new Map(), icon: null, parts: new Set()};
 	spelling(ses);
 	const win = record.win = new BrowserWindow(Object.assign({width: 1100, height: 800}, state.data.bounds[url], {
 		title: record.title, show: true, autoHideMenuBar: true, minWidth: 320, minHeight: 240, backgroundColor: nativeTheme.shouldUseDarkColors ? "#16181d" : "#ffffff",
@@ -114,7 +114,12 @@ function introduce(ses) {
 }
 
 // Whether words that may be wrong are underlined. Chromium fetches its dictionary with the first window all the same.
-const spelling = ses => ses.setSpellCheckerEnabled(state.data.settings.quicksilver.Spelling !== "no");
+function spelling(ses) {
+	const {Spelling, SpellingLanguages = ""} = state.data.settings.quicksilver, known = ses.availableSpellCheckerLanguages, wanted = SpellingLanguages.split(" ").filter(l => known.includes(l));
+	ses.setSpellCheckerEnabled(Spelling !== "no");
+	// Until somebody chooses, it is the language of the system. A Mac finds out by itself, and knows none here.
+	if(wanted.length) { ses.setSpellCheckerLanguages(wanted); }
+}
 
 // Give a wiki its address, and answer for it
 function serve(ses, record) {
@@ -181,20 +186,31 @@ async function mayShow(record, file) {
 	return wikis.mayShow(state, record.path, file) === "yes";
 }
 
+// The favicon of a wiki is the icon of its windows. A Mac has none on its windows.
+function wear(record, image) {
+	const {width, height} = image && !image.isEmpty() ? image.getSize() : {width: 0};
+	record.icon = !width ? null : Math.max(width, height) > 256 ? image.resize(width > height ? {width: 256} : {height: 256}) : image;
+	if(process.platform !== "darwin") { for(const win of [record.win, ...record.parts]) { if(!win.isDestroyed()) { win.setIcon(record.icon || ICON); } } }
+}
+
 // Links, pop-up windows, closing, and the context menu
 function guard(contents, record) {
 	const own = url => record.address.split("#")[0] === url.split("#")[0] || (record.kind === "folder" && url.startsWith(record.address));
 	contents.setWindowOpenHandler(({url}) => {
 		// TiddlyWiki's "open in new window" writes into an empty window
 		if(!url || url === "about:blank") {
-			return {action: "allow", overrideBrowserWindowOptions: {autoHideMenuBar: true, icon: ICON, webPreferences: Object.assign({}, SANDBOX, {preload: undefined})}};
+			return {action: "allow", overrideBrowserWindowOptions: {autoHideMenuBar: true, icon: record.icon || ICON, webPreferences: Object.assign({}, SANDBOX, {preload: undefined})}};
 		}
 		if(url.startsWith("blob:")) { return {action: "allow", overrideBrowserWindowOptions: {autoHideMenuBar: true, webPreferences: Object.assign({}, SANDBOX, {preload: undefined})}}; }
 		openLink(url, record);
 		return {action: "deny"};
 	});
 	view.attach(contents, record.url);
-	contents.on("did-create-window", child => guard(child.webContents, record));
+	contents.on("did-create-window", child => {
+		guard(child.webContents, record);
+		record.parts.add(child);
+		child.once("closed", () => record.parts.delete(child));
+	});
 	contents.on("will-navigate", event => {
 		if(!own(event.url)) { event.preventDefault(); openLink(event.url, record); }
 	});
@@ -476,6 +492,7 @@ const actions = {
 		if(library.use({picked: settings.library})) { tell("library"); }
 		[session.defaultSession, ...[...windows.values()].map(r => r.win.webContents.session)].forEach(spelling);
 		hotkeys();
+		showTray();
 	},
 	// The backstage wiki has started, or speaks another language now
 	language(speech) {
@@ -573,6 +590,8 @@ const windowAnswers = {
 		const {tiddlers, more} = await ask("earlier", {folder, boot: TW_BOOT});
 		return {tiddlers, again: earlier.add(data, more)};
 	},
+	// The languages whose spelling can be checked, and those that are
+	spelling: async() => ({all: session.defaultSession.availableSpellCheckerLanguages, now: session.defaultSession.getSpellCheckerLanguages()}),
 	"copy-text": text => { clipboard.writeText(String(text)); return null; },
 	"copy-link": async(url, title) => { clipboard.writeText(answers["link-text"](url, title)); return null; },
 	"history-back": async(url, n) => {
@@ -659,7 +678,14 @@ function listen() {
 		const r = mine(event);
 		if(r && r.kind !== "folder" && (text === null || typeof text === "string")) { care.draft(r, text); }
 	});
-	ipcMain.on("wiki-icon", (event, address) => { const r = mine(event); if(r) { tell("wiki-favicon", Object.assign({url: r.url}, iconAt(state, r, address))); } });
+	ipcMain.on("wiki-icon", (event, address) => {
+		const r = mine(event), found = r && iconAt(state, r, address);
+		if(!r) { return; }
+		tell("wiki-favicon", Object.assign({url: r.url}, found));
+		wear(r, found && /^image\/(?:png|jpeg)$/.test(found.type) ? nativeImage.createFromBuffer(Buffer.from(found.text, "base64")) : null);
+	});
+	// The same as a PNG, if it is something else
+	ipcMain.on("wiki-picture", (event, address) => { const r = mine(event); if(r && typeof address === "string" && address.length < 1000000 && /^data:image\/png;base64,/.test(address)) { wear(r, nativeImage.createFromDataURL(address)); } });
 	ipcMain.on("wiki-watched", event => { const r = mine(event); if(r) { care.offer(r).catch(e => console.error("What was not saved could not be looked at: " + e.message)); } });
 	ipcMain.on("wiki-path", event => { const r = byContents.get(event.sender.id); event.returnValue = r ? r.path : null; });
 	// The user has dropped or picked this file in the wiki, so the wiki may show it from now on
@@ -741,6 +767,15 @@ function createTray() {
 	} catch(e) { console.error("No tray icon: " + e.message); }
 	trace("tray");
 }
+// There, or not, as the user wants it. Not before the start is over: nobody waits for it.
+let started = false;
+function showTray() {
+	const wanted = state.data.settings.quicksilver.Tray !== "no";
+	if(!started || wanted === !!tray) { return; }
+	if(wanted) { return createTray(); }
+	tray.icon.destroy();
+	tray = null;
+}
 
 // ---- Start and finish ----
 
@@ -803,6 +838,7 @@ function start(options) {
 	});
 	if(options.list) { adopt(options.list, LIST); }
 	openPaths(options.targets);
+	for(const wiki of options.atStart) { openWiki(wiki.path, wiki.url); }
 	if(!options.list) {
 		const [first] = windows.values();
 		if(!first) {
@@ -814,7 +850,7 @@ function start(options) {
 		}
 	}
 	// Nobody waits for the tray icon, so it comes after the window
-	setTimeout(createTray, 400);
+	setTimeout(() => { started = true; showTray(); }, 400);
 	setTimeout(hotkeys, 1000);
 	return {openPaths, showWikiList, everywhere};
 }

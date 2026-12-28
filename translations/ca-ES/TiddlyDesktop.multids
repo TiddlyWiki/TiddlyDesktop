@@ -49,6 +49,7 @@ Row/UpdateHint: Actualitza aquest wiki al TiddlyWiki de TiddlyDesktop
 
 Advanced/EnableBackups: activa les còpies de seguretat
 Advanced/RevealBackups: mostra les còpies de seguretat
+Advanced/AtStart: obre en iniciar
 Advanced/Links: enllaços
 Advanced/LinksHint: Enllaços entre aquest wiki i els altres
 Advanced/Plugins: connectors
@@ -209,6 +210,9 @@ Settings/Missing: Falta el tiddler.
 Settings/ResetToDefault: Restableix el valor per omissió
 
 Settings/Backups: Còpies de seguretat
+Settings/Backups/Keep: Quantes còpies de seguretat de cada wiki es conserven
+Settings/Backups/Pause: Minuts entre dues còpies de seguretat, com a mínim
+Settings/Backups/Limits: Un camp buit vol dir que no hi ha límit. Si hi ha més còpies de seguretat de les que voleu conservar, les més antigues se suprimeixen quan se’n fa la següent. Els wikis amb el mateix nom que comparteixen una carpeta per a les còpies de seguretat també comparteixen aquest nombre.
 Settings/Backups/Classic: (Les còpies de seguretat dels wikis de ~TiddlyWiki Classic es configuren al wiki mateix, vegeu «txtBackupFolder» a ~AdvancedOptions.)
 
 Settings/Devices: Dispositius
@@ -320,9 +324,16 @@ Settings/UserConfig/Open: Obre la carpeta de configuració
 
 Settings/WikiListTitle: Títol de la finestra de la llista de wikis
 
+Settings/Start: Inici i àrea de notificació
+Settings/Start/List: Mostra també la llista de wikis quan s’obren wikis en iniciar
+Settings/Start/Hint: Trieu aquests wikis a la llista de wikis: «obre en iniciar», a «avançat».
+Settings/Start/Tray: Mostra una icona a l’àrea de notificació, o a la barra de menús en un Mac
+
 Settings/Writing: Escriptura
 Settings/Writing/Spelling: Comprova l’ortografia
 Settings/Writing/SpellingHint: Les paraules que poden estar mal escrites se subratllen, en tots els wikis. Feu clic amb el botó dret en una per veure’n els suggeriments.
+Settings/Writing/Languages: Es comprova l’ortografia d’aquestes llengües. El navegador de ~TiddlyDesktop obté de Google un diccionari per a cadascuna.
+Settings/Writing/Add: Afegeix una llengua…
 Settings/Writing/Phone: En un telèfon, és l’Android qui comprova l’ortografia. Ho podeu desactivar a la seva configuració.
 
 Help/Window: Ajuda de TiddlyDesktop

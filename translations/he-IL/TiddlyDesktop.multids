@@ -49,6 +49,7 @@ Row/UpdateHint: עדכון הוויקי הזה לגרסת TiddlyWiki שמגיע�
 
 Advanced/EnableBackups: הפעלת גיבויים
 Advanced/RevealBackups: הצגת הגיבויים
+Advanced/AtStart: פתיחה עם ההפעלה
 Advanced/Links: קישורים
 Advanced/LinksHint: קישורים בין הוויקי הזה לוויקים אחרים
 Advanced/Plugins: פלאגינים
@@ -217,6 +218,9 @@ Settings/Missing: הטידלר הזה חסר.
 Settings/ResetToDefault: איפוס לברירת המחדל
 
 Settings/Backups: גיבויים
+Settings/Backups/Keep: כמה גיבויים של כל ויקי לשמור
+Settings/Backups/Pause: מספר הדקות המזערי בין שני גיבויים
+Settings/Backups/Limits: שדה ריק פירושו שאין הגבלה. אם יש יותר גיבויים ממה שברצונך לשמור, הישנים ביותר נמחקים כשנוצר הגיבוי הבא. ויקים בעלי אותו שם שחולקים תיקייה לגיבויים חולקים גם את המספר הזה.
 Settings/Backups/Classic: (הגיבויים של ויקים מסוג ~TiddlyWiki Classic מוגדרים בתוך הוויקי עצמו, ראו ״txtBackupFolder״ ב־~AdvancedOptions.)
 
 Settings/Devices: מכשירים
@@ -329,9 +333,16 @@ Settings/UserConfig/Open: פתיחת תיקיית התצורה
 
 Settings/WikiListTitle: כותרת החלון של רשימת הוויקים
 
+Settings/Start: הפעלה ומגש המערכת
+Settings/Start/List: להציג גם את רשימת הוויקים כשוויקים נפתחים עם ההפעלה
+Settings/Start/Hint: בוחרים את הוויקים האלה ברשימת הוויקים: ״פתיחה עם ההפעלה״, תחת ״מתקדם״.
+Settings/Start/Tray: להציג סמל במגש המערכת, או בשורת התפריטים ב־Mac
+
 Settings/Writing: כתיבה
 Settings/Writing/Spelling: בדיקת איות
 Settings/Writing/SpellingHint: מילים שאולי כתובות בשגיאה מסומנות בקו מתחתיהן, בכל הוויקים. לחיצה ימנית על מילה כזאת מציגה הצעות.
+Settings/Writing/Languages: האיות נבדק בשפות האלה. הדפדפן שבתוך ~TiddlyDesktop מביא מ־Google מילון לכל אחת מהן.
+Settings/Writing/Add: הוספת שפה…
 Settings/Writing/Phone: בטלפון, Android בודק את האיות. אפשר לכבות את זה בהגדרות של Android.
 
 Help/Window: העזרה של TiddlyDesktop

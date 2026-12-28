@@ -49,6 +49,7 @@ Row/UpdateHint: Atualizar esta wiki para a versão do TiddlyWiki que vem com o T
 
 Advanced/EnableBackups: fazer backups
 Advanced/RevealBackups: ver backups
+Advanced/AtStart: abrir ao iniciar
 Advanced/Links: links
 Advanced/LinksHint: Links entre esta wiki e outras
 Advanced/Plugins: extensões
@@ -209,6 +210,9 @@ Settings/Missing: Este tiddler não existe.
 Settings/ResetToDefault: Restaurar padrão
 
 Settings/Backups: Backups
+Settings/Backups/Keep: Quantos backups de cada wiki manter
+Settings/Backups/Pause: Minutos entre dois backups, no mínimo
+Settings/Backups/Limits: Um campo vazio significa que não há limite. Se houver mais backups do que você quer manter, os mais antigos são excluídos quando o próximo é feito. As wikis com o mesmo nome que compartilham uma pasta para os backups também compartilham esse número.
 Settings/Backups/Classic: (Os backups das wikis do ~TiddlyWiki Classic são gerenciados na própria wiki – veja "txtBackupFolder" em ~AdvancedOptions).
 
 Settings/Devices: Dispositivos
@@ -320,9 +324,16 @@ Settings/UserConfig/Open: Abrir a pasta de configuração
 
 Settings/WikiListTitle: Título da janela da lista de wikis
 
+Settings/Start: Início e bandeja do sistema
+Settings/Start/List: Mostrar também a lista de wikis quando wikis são abertas ao iniciar
+Settings/Start/Hint: Você escolhe essas wikis na lista de wikis: “abrir ao iniciar”, em “avançado”.
+Settings/Start/Tray: Mostrar um ícone na bandeja do sistema ou, em um Mac, na barra de menus
+
 Settings/Writing: Escrita
 Settings/Writing/Spelling: Verificar a ortografia
 Settings/Writing/SpellingHint: As palavras que podem estar escritas de forma errada são sublinhadas, em todas as wikis. Clique com o botão direito em uma delas para ver sugestões.
+Settings/Writing/Languages: A ortografia destes idiomas é verificada. O navegador do ~TiddlyDesktop obtém do Google um dicionário para cada um.
+Settings/Writing/Add: Adicionar um idioma…
 Settings/Writing/Phone: Em um celular, é o Android que verifica a ortografia. Você pode desativar isso nas configurações dele.
 
 Help/Window: Ajuda do TiddlyDesktop

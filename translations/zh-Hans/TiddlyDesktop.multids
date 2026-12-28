@@ -49,6 +49,7 @@ Row/UpdateHint: 将此维基更新到 TiddlyDesktop 自带的 TiddlyWiki 版本
 
 Advanced/EnableBackups: 启用备份
 Advanced/RevealBackups: 显示备份
+Advanced/AtStart: 启动时打开
 Advanced/Links: 链接
 Advanced/LinksHint: 此维基与其他维基之间的链接
 Advanced/Plugins: 插件
@@ -205,6 +206,9 @@ Settings/Missing: 缺少此条目。
 Settings/ResetToDefault: 恢复默认值
 
 Settings/Backups: 备份
+Settings/Backups/Keep: 每个维基保留的备份数量
+Settings/Backups/Pause: 两次备份之间至少间隔的分钟数
+Settings/Backups/Limits: 留空表示没有限制。如果备份多于您想保留的数量，创建下一个备份时会删除最旧的备份。名称相同并共用一个备份文件夹的维基也共用这个数量。
 Settings/Backups/Classic: （注意：~TiddlyWiki 经典版维基的备份在该维基内部管理，请参阅 ~AdvancedOptions 中的“txtBackupFolder”。）
 
 Settings/Devices: 设备
@@ -315,9 +319,16 @@ Settings/UserConfig/Open: 打开用户配置文件夹
 
 Settings/WikiListTitle: 维基列表窗口的标题
 
+Settings/Start: 启动和系统托盘
+Settings/Start/List: 启动时打开维基的情况下，也显示维基列表
+Settings/Start/Hint: 您可以在维基列表中选择这些维基：“高级”下的“启动时打开”。
+Settings/Start/Tray: 在系统托盘中显示图标，在 Mac 上则显示在菜单栏中
+
 Settings/Writing: 书写
 Settings/Writing/Spelling: 检查拼写
 Settings/Writing/SpellingHint: 在所有维基中，可能拼写错误的单词会带有下划线。右键点击这样的单词即可查看建议。
+Settings/Writing/Languages: 将检查这些语言的拼写。~TiddlyDesktop 中的浏览器会从 Google 获取每种语言的词典。
+Settings/Writing/Add: 添加语言…
 Settings/Writing/Phone: 在手机上，拼写由 Android 检查。您可以在 Android 的设置中将其关闭。
 
 Help/Window: TiddlyDesktop 帮助

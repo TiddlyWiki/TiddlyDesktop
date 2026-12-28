@@ -56,6 +56,12 @@ module.exports = {
 			image.src = address;
 		});
 		let last = null;
+		// The list shows every kind of picture, a window only some
+		const tell = address => {
+			const mine = last;
+			host.icon(address);
+			if(host.picture && /^data:/.test(address) && !/^data:image\/(?:png|jpeg)[;,]/.test(address)) { drawn(address).then(picture => { if(last === mine) { host.picture(picture); } }, () => { /* no picture after all */ }); }
+		};
 		const report = () => {
 			// Not with find(), for which some versions of Classic have something else
 			const links = all(), link = links.filter(l => /^data:image\//.test(l.href))[0] || links[0], {fields: {text, _canonical_uri: uri}} = (five && $tw.wiki.getTiddler(TITLE)) || {fields: {}}, address = link && link.getAttribute("href") ? link.href : "";
@@ -63,10 +69,10 @@ module.exports = {
 			const none = !address || (five && link.getAttribute("href") === NONE);
 			if((none && (uri ? uri !== NONE : text)) || last === (none ? "" : address)) { return; }
 			const now = last = none ? "" : address;
-			if(!now || (KNOWN.test(now) && now.length < 400000)) { return host.icon(now); }
+			if(!now || (KNOWN.test(now) && now.length < 400000)) { return tell(now); }
 			// Even loading one from outside the folder of the wiki could make the app ask the user, or tell a server something. The app knows whether it may be shown.
 			if(!now.startsWith("data:") && !now.startsWith(new URL(".", document.baseURI).href)) { return host.icon(now); }
-			drawn(now).catch(() => now.startsWith("data:") ? "" : now).then(address => { if(last === now) { host.icon(address); } });
+			drawn(now).catch(() => now.startsWith("data:") ? "" : now).then(address => { if(last === now) { tell(address); } });
 		};
 		// When the tiddler is deleted, TiddlyWiki leaves its picture in the page
 		if(five) { $tw.wiki.addEventListener("change", changes => { if(changes[TITLE] && !$tw.wiki.getTiddler(TITLE)) { for(const link of all()) { link.setAttribute("href", NONE); } } }); }

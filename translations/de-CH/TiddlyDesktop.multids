@@ -8,6 +8,8 @@ Merge/WholeHint: «Beide behalten» legt deine Version in eine neue Datei neben 
 Settings/Folders/Editions: Editionen sind Wiki-Ordner für den Anfang. Sie sind Vorlagen unter «Neues Wiki erstellen».
 Settings/Keys/PhoneNote: Neue Notizen kommen in den Eingang der Wiki-Liste. Teile Text oder ein Bild aus einer beliebigen App mit ~TiddlyDesktop, lege das Widget «Neue Notiz» auf deinen Startbildschirm, oder halte das Symbol von ~TiddlyDesktop einen Moment gedrückt.
 Settings/Look/OldBrowser: Der Browser dieses Geräts ist zu alt für das neue Aussehen, deshalb siehst du das der früheren Versionen. Eine Aktualisierung von «Android System WebView» oder Chrome im Play Store ändert das.
+Settings/Start/Hint: Welche das sind, wählst du in der Wiki-Liste: «beim Start öffnen», unter «erweitert».
+Settings/Backups/Limits: Ein leeres Feld heisst: keine Grenze. Gibt es mehr Sicherungen, als bleiben sollen, werden mit der nächsten die ältesten gelöscht. Wikis mit demselben Namen, die sich einen Ordner für ihre Sicherungen teilen, teilen sich auch diese Zahl.
 App/Menu/CloseWindow: Fenster schliessen
 App/Menu/ActualSize: Originalgrösse
 App/Menu/ZoomIn: Vergrössern

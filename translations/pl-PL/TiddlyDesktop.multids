@@ -49,6 +49,7 @@ Row/UpdateHint: Zaktualizuj tę wiki do wersji TiddlyWiki, którą ma TiddlyDesk
 
 Advanced/EnableBackups: twórz kopie zapasowe
 Advanced/RevealBackups: pokaż kopie zapasowe
+Advanced/AtStart: otwieraj przy starcie
 Advanced/Links: linki
 Advanced/LinksHint: Linki między tą wiki a innymi
 Advanced/Plugins: wtyczki
@@ -222,6 +223,9 @@ Settings/Missing: Brakuje tego tiddlera.
 Settings/ResetToDefault: Przywróć domyślne
 
 Settings/Backups: Kopie zapasowe
+Settings/Backups/Keep: Ile kopii zapasowych każdej wiki zachować
+Settings/Backups/Pause: Co najmniej tyle minut między dwiema kopiami zapasowymi
+Settings/Backups/Limits: Puste pole oznacza brak ograniczenia. Jeśli kopii zapasowych jest więcej, niż chcesz zachować, najstarsze są usuwane przy tworzeniu następnej. Wiki o tej samej nazwie, które mają wspólny folder na kopie zapasowe, mają też wspólną tę liczbę.
 Settings/Backups/Classic: (Kopie zapasowe wiki z ~TiddlyWiki Classic ustawia się w samej wiki, zobacz "txtBackupFolder" w ~AdvancedOptions).
 
 Settings/Devices: Urządzenia
@@ -335,9 +339,16 @@ Settings/UserConfig/Open: Otwórz folder konfiguracji
 
 Settings/WikiListTitle: Tytuł okna z listą wiki
 
+Settings/Start: Start i zasobnik systemowy
+Settings/Start/List: Pokazuj także listę wiki, gdy przy starcie otwierają się wiki
+Settings/Start/Hint: Wybierasz je na liście wiki: „otwieraj przy starcie”, w części „zaawansowane”.
+Settings/Start/Tray: Pokazuj ikonę w zasobniku systemowym, a na Macu na pasku menu
+
 Settings/Writing: Pisanie
 Settings/Writing/Spelling: Sprawdzaj pisownię
 Settings/Writing/SpellingHint: Słowa, które mogą być napisane błędnie, są podkreślane we wszystkich wiki. Kliknij takie słowo prawym przyciskiem myszy, aby zobaczyć sugestie.
+Settings/Writing/Languages: Sprawdzana jest pisownia w tych językach. Przeglądarka w ~TiddlyDesktop pobiera dla każdego z nich słownik od Google.
+Settings/Writing/Add: Dodaj język…
 Settings/Writing/Phone: Na telefonie pisownię sprawdza Android. Możesz to wyłączyć w jego ustawieniach.
 
 Help/Window: Pomoc TiddlyDesktop

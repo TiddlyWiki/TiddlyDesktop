@@ -15,8 +15,6 @@ tags: $:/TiddlyDesktop/Settings
 <<key SearchKey Search>>
 <<key NoteKey Note>>
 
-<$checkbox tiddler="$:/config/Quicksilver/Background" field="text" checked="yes" unchecked="no" default="no"> <$text text={{$:/language/TiddlyDesktop/Settings/Keys/Background}}/></$checkbox>
-
 {{$:/language/TiddlyDesktop/Settings/Keys/Linux}}
 
 </$list>

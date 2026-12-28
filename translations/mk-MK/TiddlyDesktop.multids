@@ -49,6 +49,7 @@ Row/UpdateHint: Ажурирај го ова вики на верзијата н
 
 Advanced/EnableBackups: прави резервни копии
 Advanced/RevealBackups: прикажи ги резервните копии
+Advanced/AtStart: отвори при стартување
 Advanced/Links: линкови
 Advanced/LinksHint: Линкови меѓу ова вики и други
 Advanced/Plugins: плагени
@@ -211,6 +212,9 @@ Settings/Missing: Овој запис недостасува.
 Settings/ResetToDefault: Врати на стандардно
 
 Settings/Backups: Резервни копии
+Settings/Backups/Keep: Колку резервни копии од секое вики да се чуваат
+Settings/Backups/Pause: Најмалку минути меѓу две резервни копии
+Settings/Backups/Limits: Празно поле значи дека нема ограничување. Ако има повеќе резервни копии отколку што сакате да чувате, најстарите се бришат кога се прави следната. Викијата со исто име што делат папка за резервните копии го делат и овој број.
 Settings/Backups/Classic: (Резервните копии на викијата со ~TiddlyWiki Classic се поставуваат во самото вики, видете "txtBackupFolder" во ~AdvancedOptions.)
 
 Settings/Devices: Уреди
@@ -322,9 +326,16 @@ Settings/UserConfig/Open: Отвори ја папката со конфигур
 
 Settings/WikiListTitle: Наслов на прозорецот со листата со викија
 
+Settings/Start: Стартување и област за известувања
+Settings/Start/List: Прикажи ја и листата со викија кога при стартување се отвораат викија
+Settings/Start/Hint: Овие викија ги избирате во листата со викија: „отвори при стартување“, под „напредно“.
+Settings/Start/Tray: Прикажи икона во областа за известувања, или во лентата со менија на Mac
+
 Settings/Writing: Пишување
 Settings/Writing/Spelling: Проверувај правопис
 Settings/Writing/SpellingHint: Зборовите што можеби се погрешно напишани се подвлекуваат, во сите викија. Кликнете со десното копче на некој од нив за да видите предлози.
+Settings/Writing/Languages: Се проверува правописот на овие јазици. Прелистувачот во ~TiddlyDesktop презема речник од Google за секој од нив.
+Settings/Writing/Add: Додај јазик…
 Settings/Writing/Phone: На телефон, правописот го проверува Android. Тоа можете да го исклучите во неговите поставки.
 
 Help/Window: Помош за TiddlyDesktop

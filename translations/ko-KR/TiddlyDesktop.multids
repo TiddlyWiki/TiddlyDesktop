@@ -49,6 +49,7 @@ Row/UpdateHint: 이 위키를 TiddlyDesktop에 포함된 TiddlyWiki 버전으로
 
 Advanced/EnableBackups: 백업 사용
 Advanced/RevealBackups: 백업 보기
+Advanced/AtStart: 시작할 때 열기
 Advanced/Links: 링크
 Advanced/LinksHint: 이 위키와 다른 위키 사이의 링크
 Advanced/Plugins: 플러그인
@@ -205,6 +206,9 @@ Settings/Missing: 티들러가 없습니다.
 Settings/ResetToDefault: 기본값으로 재설정
 
 Settings/Backups: 백업
+Settings/Backups/Keep: 위키마다 보관할 백업 수
+Settings/Backups/Pause: 두 백업 사이의 최소 간격(분)
+Settings/Backups/Limits: 빈칸은 제한이 없다는 뜻입니다. 보관하려는 수보다 백업이 많으면 다음 백업을 만들 때 가장 오래된 것부터 삭제됩니다. 이름이 같고 백업 폴더도 함께 쓰는 위키는 이 수도 함께 씁니다.
 Settings/Backups/Classic: (~TiddlyWiki 클래식 위키의 백업은 해당 위키 안에서 관리합니다. ~AdvancedOptions의 “txtBackupFolder”를 참고하세요.)
 
 Settings/Devices: 기기
@@ -315,9 +319,16 @@ Settings/UserConfig/Open: 사용자 설정 폴더 열기
 
 Settings/WikiListTitle: 위키 목록 창의 제목
 
+Settings/Start: 시작 및 시스템 트레이
+Settings/Start/List: 시작할 때 위키가 열려도 위키 목록을 함께 표시
+Settings/Start/Hint: 어떤 위키를 열지는 위키 목록의 “고급”에 있는 “시작할 때 열기”에서 선택합니다.
+Settings/Start/Tray: 시스템 트레이에, Mac에서는 메뉴 막대에 아이콘 표시
+
 Settings/Writing: 글쓰기
 Settings/Writing/Spelling: 맞춤법 검사
 Settings/Writing/SpellingHint: 모든 위키에서 맞춤법이 틀렸을 수 있는 단어에 밑줄을 표시합니다. 그런 단어를 마우스 오른쪽 버튼으로 클릭하면 추천 단어가 나옵니다.
+Settings/Writing/Languages: 이 언어들의 맞춤법을 검사합니다. ~TiddlyDesktop 안의 브라우저가 언어마다 Google에서 사전을 가져옵니다.
+Settings/Writing/Add: 언어 추가…
 Settings/Writing/Phone: 휴대전화에서는 Android가 맞춤법을 검사합니다. Android 설정에서 끌 수 있습니다.
 
 Help/Window: TiddlyDesktop 도움말

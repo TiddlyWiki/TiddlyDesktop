@@ -36,6 +36,20 @@ if(group === "lifecycle") {
 	fs.copyFileSync(EMPTY, seeded);
 	process.argv.push(seeded);
 }
+// Two wikis that open at the start, and one that is not there any more
+const DAILY = ["Täglich", "Auch", "Weg"].map(name => path.join(WORK, name + ".html"));
+if(group === "start" || group === "start-alone") {
+	fs.mkdirSync(TIDDLERS, {recursive: true});
+	DAILY.forEach((file, i) => {
+		const url = require("../src/brain/address").format("file", file);
+		if(i < 2) { fs.copyFileSync(EMPTY, file); }
+		fs.writeFileSync(path.join(TIDDLERS, i + ".tid"), "title: " + url + "\ntags: wikilist wikifile\n\n");
+		fs.writeFileSync(path.join(TIDDLERS, i + "s.tid"), "title: $:/TiddlyDesktop/Config/open-at-start/" + url + "\n\nyes");
+	});
+	if(group === "start-alone") { fs.writeFileSync(path.join(TIDDLERS, "l.tid"), "title: $:/config/Quicksilver/ListAtStart\n\nno"); }
+	// As the last run has left it
+	fs.writeFileSync(path.join(DATA, "state.json"), JSON.stringify({settings: {atStart: DAILY.map(file => ({path: file, url: require("../src/brain/address").format("file", file)})), quicksilver: {ListAtStart: group === "start-alone" ? "no" : "yes"}}}));
+}
 // What an earlier TiddlyDesktop 0.0.22 has left behind: its files, as it writes them. With a folder of its own for the data, it had it in "Default".
 const OLD = path.join(DATA, "Default", "user-config-tiddlywiki"), oldWikis = ["Tagebuch ü #1", "zwei 100%", "bild"].map(name => "wikifile://" + path.join(WORK, name + ".html")), oldFolder = "wikifolder://" + path.join(WORK, "Notizen ü");
 function writeEarlier(folder, tiddlers, info = {}) {
@@ -2252,8 +2266,129 @@ async function subfolders() {
 	}
 }
 
+// Printing, the smallest window, backups, the languages of the spelling, the tray and the icons of windows
+async function choices() {
+	await until(() => shell.ready);
+	const file = path.join(WORK, "Choices.html"), SETTINGS = "backstage://$:/TiddlyDesktop/Settings", settings = code => win(SETTINGS).webContents.executeJavaScript(code), chosen = () => shell.state.data.settings.quicksilver;
+	fs.copyFileSync(EMPTY, file);
+	let r = await open(file);
+	const item = Menu.getApplicationMenu().items.flatMap(m => m.submenu ? m.submenu.items : []).find(i => i.label === "Print…"), printed = [];
+	r.win.webContents.print = () => { printed.push("wiki"); };
+	item.click(undefined, r.win);
+	ok("a wiki can be printed", printed.length === 1 && item.accelerator === "CmdOrCtrl+P");
+	r.win.setSize(10, 10);
+	await sleep(200);
+	const [w, h] = r.win.getSize();
+	ok("a window stays large enough to be found", r.win.getMinimumSize().join() === "320,240" && w >= 320 && h >= 240, w + " " + h);
+
+	const tab = async name => { await settings("[...document.querySelectorAll('a')].find(a => a.textContent.trim() === " + JSON.stringify(name) + ").click(); 1"); };
+	await back("$tw.desktop.windowList.openTiddler('$:/TiddlyDesktop/Settings'); 1");
+	await until(() => win(SETTINGS).isVisible());
+	const type = (label, value) => settings("(i => { i.focus(); i.value = " + JSON.stringify(value) + "; i.dispatchEvent(new Event('input', {bubbles: true})); return 1; })([...document.querySelectorAll('label')].find(l => l.textContent.trim() === " + JSON.stringify(label) + ").querySelector('input'))");
+	const press = label => settings("[...document.querySelectorAll('label')].find(l => l.textContent.trim() === " + JSON.stringify(label) + ").querySelector('input').click(); 1"), labels = () => settings("[...document.querySelectorAll('.tc-tabbed-table-of-contents-content label')].map(l => l.textContent.trim()).join('|')");
+
+	// Backups
+	const backups = () => { try { return fs.readdirSync(file + "_backup").length; } catch(e) { return 0; } }, save = async n => { const was = r.saves; await add(r, "Neu", "text " + n); await saveNow(r); return until(() => r.saves > was, 5000); };
+	for(let n = 0; n < 4; n++) { await save(n); }
+	ok("without a limit there is a backup for each time", backups() === 4, String(backups()));
+	await tab("Backups");
+	await until(() => labels());
+	await type("How many backups of each wiki to keep", "2");
+	await until(() => chosen().BackupsKept === "2", 3000);
+	await save(5);
+	ok("with a limit the oldest go", await until(() => backups() === 2, 2000), backups() + " " + JSON.stringify(chosen()));
+	await type("How many backups of each wiki to keep", "");
+	await type("Minutes between two backups, at least", "5");
+	await until(() => chosen().BackupsPause === "5" && !chosen().BackupsKept, 3000);
+	await save(6);
+	const now = backups();
+	await save(7);
+	ok("and not more often than wanted", backups() === now && now <= 3, now + " " + backups());
+
+	// The languages of the spelling
+	const checked = () => [electron.session.defaultSession, r.win.webContents.session].map(ses => ses.getSpellCheckerLanguages().join("+")).join(), ENGLISH = checked().split(",")[0];
+	await tab("Writing");
+	if(electron.session.defaultSession.availableSpellCheckerLanguages.length) {
+		const rows = () => settings("[...document.querySelectorAll('.td-folder')].map(e => e.innerText.replace(/\\s+/g, ' ').trim()).join('|')"), pick = code => settings("(s => { s.value = " + JSON.stringify(code) + "; s.dispatchEvent(new Event('change', {bubbles: true})); return s.value; })(document.querySelector('.td-setting select'))");
+		ok("the language that is checked is shown", await until(async() => /^\S.*English.*$/.test(await rows()), 4000) && !(await rows()).includes("|"), await rows().catch(e => e.message));
+		ok("others are offered with their names", await until(() => settings("[...document.querySelectorAll('.td-setting option')].some(o => o.value === 'fr' && o.textContent === 'French')"), 3000));
+		await pick("fr");
+		ok("a second one is checked as well, in open wikis too", await until(() => checked() === ENGLISH + "+fr," + ENGLISH + "+fr", 4000), checked());
+		ok("and is on the list", await until(async() => /French remove/.test(await rows()) && /English.* remove/.test(await rows()), 3000), await rows());
+		await settings("[...document.querySelectorAll('.td-folder')].find(e => /English/.test(e.textContent)).querySelector('button').click(); 1");
+		ok("one can be removed", await until(() => checked() === "fr,fr", 4000), checked());
+		ok("but not the last", await until(async() => await rows() === "French", 3000), await rows());
+	} else {
+		await until(() => labels());
+		ok("where the system finds the language by itself, there is nothing to choose", !await settings("!!document.querySelector('.td-setting select')"));
+	}
+
+	// The tray
+	await tab("Start and tray");
+	const TRAY = "Show an icon in the tray, or in the menu bar of a Mac", STAY = "Keep TiddlyDesktop running in the tray when its last window is closed";
+	ok("the tray has its settings", await until(async() => (await labels()).includes(TRAY + "|" + STAY), 3000), await labels());
+	ok("and an icon", await until(() => shell.tray, 3000));
+	const icon = shell.tray.icon;
+	await press(TRAY);
+	ok("which can be hidden", await until(() => !shell.tray && icon.isDestroyed(), 3000));
+	ok("then nothing can stay there", await until(async() => !(await labels()).includes(STAY), 3000), await labels());
+	await press(TRAY);
+	ok("and shown again", await until(() => shell.tray && !shell.tray.icon.isDestroyed(), 3000));
+	win(SETTINGS).close();
+
+	// The icon of a window
+	if(process.platform !== "darwin") {
+		const ICON = "$:/favicon.ico", RED = electron.nativeImage.createFromBitmap(Buffer.concat(Array(256).fill(Buffer.from([0, 0, 255, 255]))), {width: 16, height: 16}).toPNG().toString("base64");
+		const wears = () => r.icon ? r.icon.getSize().width + " " + [...r.icon.toBitmap().subarray(-4)].join() : "ours", give = fields => js(r, "$tw.wiki.addTiddler(new $tw.Tiddler(" + JSON.stringify(Object.assign({title: ICON}, fields)) + ")); 1");
+		ok("a window has our icon", wears() === "ours", wears());
+		await give({type: "image/png", text: RED});
+		ok("or the favicon of its wiki", await until(() => wears() === "16 0,0,255,255", 5000), wears());
+		await give({type: "image/svg+xml", text: "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><rect width='40' height='40' fill='#0f0'/></svg>"});
+		ok("a drawing as well", await until(() => / 0,255,0,255$/.test(wears()), 5000), wears());
+		const set = [], n = BrowserWindow.getAllWindows().length;
+		await r.win.webContents.executeJavaScript("$tw.rootWidget.dispatchEvent({type: 'tm-open-window', param: 'GettingStarted'}); 1", true);
+		const part = await until(() => BrowserWindow.getAllWindows().length > n && [...r.parts][0], 4000);
+		part.setIcon = image => set.push(image);
+		await js(r, "$tw.wiki.deleteTiddler('" + ICON + "'); 1");
+		ok("without one it has ours again, and so have its other windows", await until(() => wears() === "ours" && typeof set[0] === "string", 5000), wears() + " " + set.length);
+		part.destroy();
+		ok("which are forgotten when they are closed", await until(() => !r.parts.size, 2000));
+	}
+	r.win.destroy();
+
+	// Open at the start
+	const url = r.url, wish = () => shell.state.data.settings.atStart.map(a => a.url + " " + a.path).join(), box = rowOf("Choices.html") + ".querySelector('.td-wiki-advanced')";
+	await until(() => page("!!" + rowOf("Choices.html")));
+	await page(rowOf("Choices.html") + ".querySelector('.td-wikilist-button-advanced').click(); 1");
+	await until(() => page("!!" + box));
+	const start = "[..." + box + ".querySelectorAll('label')].find(l => l.textContent.trim() === 'open at the start').querySelector('input')";
+	ok("no wiki opens at the start by itself", wish() === "" && await page("!" + start + ".checked"));
+	await page(start + ".click(); 1");
+	ok("one can be chosen to", await until(() => wish() === url + " " + file, 3000), wish());
+	await until(() => onDisk("open-at-start"), 4000);
+	await page(rowOf("Choices.html") + ".querySelector('.td-wikilist-button-remove').click(); 1");
+	const entry = "$tw.wiki.tiddlerExists(" + JSON.stringify("$:/TiddlyDesktop/Config/open-at-start/" + url) + ")";
+	ok("and no longer when it is taken off the list", await until(async() => wish() === "" && !await back(entry), 4000), wish());
+}
+
+async function start() {
+	const [daily, also, gone] = DAILY;
+	ok("the chosen wikis open at the start", await until(() => recordOf(daily) && recordOf(also), 4000));
+	ok("one that is gone is left out without a word", !recordOf(gone) && !asked.length, JSON.stringify(asked));
+	if(group === "start") { ok("the wiki list as well", shell.family.has(LIST) && await until(() => win(LIST).isVisible(), 4000)); } else { ok("but not the wiki list", !shell.family.has(LIST)); }
+	ok("they work", await until(() => js(recordOf(daily), READY.tw5), 10000) && await until(() => js(recordOf(also), READY.tw5), 10000));
+	ok("the backstage is there", await until(() => shell.ready, 15000));
+	await sleep(500);
+	ok("everything is remembered for the next start", shell.state.data.settings.atStart.length === 3, JSON.stringify(shell.state.data.settings.atStart));
+	if(group === "start-alone") {
+		app.emit("second-instance", {}, [process.execPath], WORK);
+		ok("starting it again brings the wiki list", await until(() => shell.family.has(LIST) && win(LIST).isVisible(), 5000));
+	}
+	ok("and no wiki has two windows", shell.windows.size === 2);
+}
+
 const GROUPS = {
-	reports, options, subfolders, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	reports, options, subfolders, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }
