@@ -78,6 +78,16 @@ A wiki folder needs a `tiddlywiki.info` with the plugins `tiddlywiki/tiddlyweb` 
 - A tiddler in a folder below `tiddlers` stays there when you change it. TiddlyWiki does that only with `retain-original-tiddler-path` in `tiddlywiki.info`. If that is there, it counts, and so do the filters in `$:/config/FileSystemPaths`.
 - If a file has several tiddlers in it and you change or delete one of them, the others get files of their own. TiddlyWiki 5.5.0-prerelease deletes the file, and with it the others.
 
+**Wiki folders with parts from other folders.** A wiki folder can include other wikis (`includeWikis` in its `tiddlywiki.info`), or name files in other folders (`tiddlywiki.files`). TiddlyWiki saves a change to where the tiddler comes from.
+When you open such a wiki, the program shows you these folders and asks whether the wiki may save there, too:
+
+- **If you allow it,** changes are saved there. You are asked again only when another folder is added.
+- **If you do not,** what you change is kept in the wiki itself, and what you delete comes back the next time. You are asked again when you open the wiki again.
+- **A few wikis have no place of their own for changes,** because their `tiddlywiki.files` names only other folders. They can only be opened if you allow it.
+
+Files in other folders that have several tiddlers in them are treated with care, as other wikis may use them as well. In a `.json`, only the tiddler that you have changed or deleted is replaced. Others, such as `.multids`, stay as they are: what you change is kept in the wiki itself, even
+if it may save there.
+
 The TiddlyWiki that comes with the program, for new wikis and for wiki folders, is 5.5.0-prerelease at the moment. It becomes 5.5.0 as soon as that is released.
 
 ## The wiki list
@@ -312,26 +322,21 @@ This is in it:
 | `history` | the earlier versions of your wikis |
 | `drafts` | what has not been saved yet |
 | `sync` | the devices, their keys, and what they last had in common |
-| `state.json` | the places of the windows, sizes, and which folders a wiki may show |
+| `state.json` | the places of the windows, sizes, and in which other folders a wiki may show files (`granted`) or save (`outside`) |
 | `open`, `pictures`, `compiled`, `wiki-list.ghost.html` | only for speed and for comparing. The program makes them again |
 
 Everything else in it is Chromium's. To begin anew, end the program and delete the folder. Your wikis are not in it, but the history is.
 
 ## Security and privacy
 
-**What a wiki may do.** A wiki is a web page and may contain programs. So each one runs in a sandbox of its own, without Node.js. (The one exception is the AppImage on a Linux that allows no sandboxes, see [Install it](#install-it).) It can write only its own file (and Classic its backups beside it). It
+**What a wiki may do.** A wiki is a web page and may contain programs. So each one runs in a sandbox of its own, without Node.js. (The one exception is the AppImage on a Linux that allows no sandboxes, see [Install it](#install-it).) It can write only its own file (and Classic its backups beside it), and a wiki folder only what is in it. It
 can read what is in its own folder, also other wikis there, and what you have dropped into it or allowed. A wiki from somebody you do not know belongs in a folder of its own.
 
-**Wiki folders with parts from elsewhere.** A wiki folder can include other wikis (`includeWikis` in its `tiddlywiki.info`), or name files in other folders (`tiddlywiki.files`), and TiddlyWiki saves a change to where the tiddler comes from. The first time you open
-such a wiki, the program shows you these folders and asks whether the wiki may save there, too. If you allow it, it is not asked again, unless another folder is added. If you do not, what you change is kept in the wiki itself, and what you delete comes back the next time. You are asked again when you open the wiki again.
-Three things are different from TiddlyWiki alone:
-
-- When a `.json` file from elsewhere has several tiddlers in it, only the one you have changed or deleted is replaced in it. TiddlyWiki would delete the file, with all the others in it.
-- Other files with several tiddlers, such as `.multids`, are not changed. What you change in them is kept in the wiki itself, also if you have allowed it to save there.
-- A wiki can never save in the folder where TiddlyDesktop keeps its own data.
+**Other folders.** If a wiki folder takes a part of itself from other folders, you are asked before it may save there, see [Which wikis it can open](#which-wikis-it-can-open). The question shows where these folders really are, also behind a link with a harmless name.
+The folder in which TiddlyDesktop keeps its own data is never among them.
 
 **The backstage wiki may do everything** that a program may, so only put plugins into it that you trust. The same holds for wiki folders: plugins in them can have parts that run on Node.js, as with TiddlyWiki itself.
-Once another device can write into a wiki folder, its server is locked in: it can read only this wiki and what belongs to TiddlyWiki, and can start no other programs.
+Once another device can write into a wiki folder, its server is locked in: it can read only this wiki and what belongs to TiddlyWiki, save only in this wiki, and start no other programs.
 
 **Ports.** Wiki folders run without a port, so nothing on your network or in your browser can reach them. The program opens one only when you turn on the sync, or give a wiki folder a port.
 
@@ -348,6 +353,7 @@ Once another device can write into a wiki folder, its server is locked in: it ca
 - **No updates by itself,** and no message that there is a new version.
 - **Android on 32-bit devices** is not supported.
 - **Wiki folders that include other wikis** can not be synced, and neither can a file on one device with a folder on another.
+- **Taking back a permission.** There is no setting for the folders in which a wiki may show files or save. On a computer, end the program and delete the entry of the wiki in `state.json`, see [Where it keeps its data](#where-it-keeps-its-data). Then you are asked again.
 - **Plugins that need Node.js in the window of a wiki** do not work there.
 - **The location on a computer:** only the Android app can give it to a wiki. Chromium would ask Google for it, and Google would want a key and a list of the wireless networks around.
 - **Several people in one wiki at the same time**, as in the preview 0.0.23, is not built.
@@ -404,6 +410,7 @@ npm run dist            # installers for this system
 | `src/care.js` | What an open wiki gets besides its window: save guard, versions, its picture, sleep, what it has not saved |
 | `src/view.js` | Finding text in a wiki, its size, and links while writing |
 | `src/brain/` | Everything that needs no window. Plain Node.js, shared with [Android](../android/README.md). Each file says at its top what it is for |
+| `src/pick.js`, `src/no-sandbox.js` | For Linux: the folder in which a dialog for files begins, and what to do when the system allows no sandbox |
 | `src/shim/` | The save functions that each wiki gets |
 | `scripts/prepare.js` | Makes `resources/`: the plugins, the languages, the empty wiki. Runs by itself when it is needed |
 | `test/` | `unit.js` and its parts for the brain, `e2e.js` for the whole program |
@@ -414,7 +421,7 @@ npm run dist            # installers for this system
 
 ### Tests
 
-`npm test` starts the real program and works in it as a person would: more than 600 checks. The first time, it fetches old versions of TiddlyWiki and compares their checksums.
+`npm test` starts the real program and works in it as a person would: more than 750 checks. The first time, it fetches old versions of TiddlyWiki and compares their checksums.
 
 - `npm test <group>…` runs only some of them. `test/run.js` has the names.
 - `TD_PATIENCE=3` waits three times as long before something counts as failed, for slow machines.
