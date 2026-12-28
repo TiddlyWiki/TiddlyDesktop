@@ -2121,8 +2121,45 @@ async function icons() {
 	await close(r);
 }
 
+// A wiki folder with folders in it
+async function subfolders() {
+	for(const keep of [undefined, false]) {
+		const dir = path.join(WORK, "Folders " + keep), at = (...p) => path.join(dir, "tiddlers", ...p), put = (name, text) => fs.writeFileSync(at("meta", name), text), all = () => fs.readdirSync(at(), {recursive: true}).filter(f => !f.includes("$__")).map(f => f.replace(/\\/g, "/")).sort().join("|");
+		fs.mkdirSync(at("meta"), {recursive: true});
+		fs.writeFileSync(path.join(dir, "tiddlywiki.info"), JSON.stringify(Object.assign({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}, keep === undefined ? {} : {config: {"retain-original-tiddler-path": keep}})));
+		put("Home.tid", "title: Home\n\nold");
+		put("note.md", "old");
+		put("note.md.meta", "title: Note\ntype: text/markdown\n");
+		put("two.json", JSON.stringify([{title: "One", text: "old"}, {title: "Two", text: "old"}]));
+		fs.writeFileSync(at("Top.tid"), "title: Top\n\nold");
+		const r = await open(dir), edit = title => js(r, "$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler('" + title + "'), {title: '" + title + "', text: 'new'}, $tw.wiki.getModificationFields())); 1"), has = (...p) => { try { return /new/.test(fs.readFileSync(at(...p), "utf8")); } catch(e) { return false; } };
+		for(const title of ["Home", "Note", "Top", "Fresh"]) { await edit(title); }
+		if(keep === undefined) {
+			ok("what is changed stays in its folder", await until(() => has("meta", "Home.tid") && has("meta", "note.md") && has("Top.tid") && has("Fresh.tid"), 8000), all());
+			await until(() => js(r, "!$tw.syncer.isDirty()"), 5000);
+			ok("and nowhere else", all() === "Fresh.tid|Top.tid|meta|meta/Home.tid|meta/note.md|meta/note.md.meta|meta/two.json", all());
+			await edit("One");
+			ok("a tiddler that shares its file gets one of its own, and the others are not lost", await until(() => has("One.tid") && !fs.existsSync(at("meta", "two.json")), 8000) && /old$/.test(fs.readFileSync(at("Two.tid"), "utf8")), all());
+			await js(r, "$tw.wiki.deleteTiddler('Home'); 1");
+			ok("one that is deleted is gone", await until(() => !fs.existsSync(at("meta", "Home.tid")), 8000) && !fs.existsSync(at("Home.tid")), all());
+			await close(r);
+			const again = await open(dir);
+			ok("opened again, everything is there once", await js(again, "['Home','Note','Top','Fresh','One','Two'].map(t => $tw.wiki.getTiddlerText(t, '-')).join()") === "-,new,new,new,new,old");
+			await close(again);
+		} else {
+			ok("unless the wiki wants it otherwise", await until(() => has("Home.tid"), 8000) && !fs.existsSync(at("meta", "Home.tid")), all());
+			await js(r, "$tw.wiki.deleteTiddler('One'); 1");
+			ok("deleting one of several in a file leaves the others", await until(() => fs.existsSync(at("Two.tid")) && !fs.existsSync(at("meta", "two.json")), 8000) && !fs.existsSync(at("One.tid")), all());
+			await edit("Two");
+			ok("which can be changed after that", await until(() => has("Two.tid"), 8000), all());
+			await until(() => js(r, "!$tw.syncer.isDirty()"), 5000);
+			await close(r);
+		}
+	}
+}
+
 const GROUPS = {
-	icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	subfolders, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

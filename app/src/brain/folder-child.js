@@ -6,6 +6,7 @@ of the wiki, if they are wanted, TD_CLOSED says that it may read only what it ne
 wiki of a phone, which comes in all languages, and says which ones the user prefers.
 */
 "use strict";
+const path = require("path");
 // From here on it may take as long as the wiki is large, see LIMITS in folder-server.js
 process.send({alive: true});
 require("./compile-cache").install(process.env.TD_CACHE);
@@ -21,7 +22,7 @@ $tw.hooks.addHook("th-server-command-post-start", (server, nodeServer) => {
 	that there is none, and nothing is saved until the page is loaded again. There is only one place, so take it for that.
 	*/
 	nodeServer.prependListener("request", request => { request.url = request.url.replace(/^([^?]*?\/recipes\/)undefined(?=\/)/, "$1default"); });
-	if(own) { sync.begin(); process.send({started: true}); }
+	if(own) { stayInPlace(); splitUp(); sync.begin(); process.send({started: true}); }
 	nodeServer.on("listening", () => { if(own) { process.send({ready: true}); } });
 	nodeServer.on("error", e => {
 		// A port that is taken is no reason to keep the user out of their wiki
@@ -30,6 +31,43 @@ $tw.hooks.addHook("th-server-command-post-start", (server, nodeServer) => {
 		process.exit(1);
 	});
 });
+
+/*
+A tiddler in a folder below "tiddlers" stays there when it is changed. TiddlyWiki would write it to where new ones go, unless "retain-original-tiddler-path" in
+tiddlywiki.info says otherwise. That setting also makes a tiddler with all paths, which would be a change to the wiki. This is only what it does to the files.
+A wiki that says no gets what it wants, and the filters in $:/config/FileSystemPaths still come first. A file with several tiddlers can not take one of them back.
+*/
+function stayInPlace() {
+	if(((($tw.boot.wikiInfo || {}).config) || {})["retain-original-tiddler-path"] !== undefined) { return; }
+	const all = Object.values($tw.boot.files), many = new Map();
+	for(const {filepath} of all) { many.set(filepath, (many.get(filepath) || 0) + 1); }
+	for(const file of all) {
+		const place = path.relative($tw.boot.wikiTiddlersPath, file.filepath);
+		if(!file.isEditableFile && path.dirname(place) !== "." && !place.startsWith("..") && !path.isAbsolute(place) && many.get(file.filepath) === 1) { Object.assign(file, {isEditableFile: true, originalpath: place}); }
+	}
+}
+
+/*
+A file may have several tiddlers in it, such as a .json from an export. When one of them is changed or deleted, TiddlyWiki gives that one a file of its own and deletes
+the file it was in, and with it all the others, which nobody has touched. So here the others get files of their own first.
+*/
+function splitUp() {
+	const {files} = $tw.boot, remove = $tw.utils.deleteTiddlerFile, {syncer} = $tw;
+	$tw.utils.deleteTiddlerFile = (info, done) => {
+		const others = Object.keys(files).filter(title => files[title].filepath === info.filepath && $tw.wiki.tiddlerExists(title));
+		const next = () => {
+			const title = others.shift();
+			if(title === undefined) { return remove(info, done); }
+			syncer.syncadaptor.saveTiddler($tw.wiki.getTiddler(title), e => {
+				// The file stays, and TiddlyWiki tries it all again
+				if(e) { return done(e); }
+				if(syncer.tiddlerInfo[title]) { syncer.tiddlerInfo[title].adaptorInfo = files[title]; }
+				next();
+			}, {tiddlerInfo: {}});
+		};
+		next();
+	};
+}
 
 /*
 The time machine for a folder wiki. A single file is a version each time it is saved. Here every tiddler is saved for
