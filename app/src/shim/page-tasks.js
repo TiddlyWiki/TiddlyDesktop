@@ -57,7 +57,8 @@ module.exports = {
 		});
 		let last = null;
 		const report = () => {
-			const links = all(), link = links.find(l => /^data:image\//.test(l.href)) || links[0], {fields: {text, _canonical_uri: uri}} = (five && $tw.wiki.getTiddler(TITLE)) || {fields: {}}, address = link && link.getAttribute("href") ? link.href : "";
+			// Not with find(), for which some versions of Classic have something else
+			const links = all(), link = links.filter(l => /^data:image\//.test(l.href))[0] || links[0], {fields: {text, _canonical_uri: uri}} = (five && $tw.wiki.getTiddler(TITLE)) || {fields: {}}, address = link && link.getAttribute("href") ? link.href : "";
 			// Every TiddlyWiki 5 names this one, whether it is there or not. If there is a tiddler, TiddlyWiki is about to show that.
 			const none = !address || (five && link.getAttribute("href") === NONE);
 			if((none && (uri ? uri !== NONE : text)) || last === (none ? "" : address)) { return; }

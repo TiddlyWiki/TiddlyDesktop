@@ -43,7 +43,7 @@ function syncing() {
 fs.rmSync(path.join(data, "open"), {recursive: true, force: true});
 
 const calls = {
-	inspect: ({path: target}) => ({found: files.inspect(target), exists: fs.existsSync(target), folder: fs.existsSync(target) && fs.statSync(target).isDirectory()}),
+	inspect: ({path: target}) => ({found: files.inspect(target), exists: fs.existsSync(target), folder: fs.existsSync(target) && fs.statSync(target).isDirectory(), document: fs.existsSync(target) && files.isDocument(target)}),
 	// The page of a wiki is being loaded
 	loaded({window, id, path: target, url, kind, lost}) {
 		if(!open.has(window)) { open.set(window, {id, path: target, url, kind}); }

@@ -9,6 +9,40 @@ const json = texts => { const w = read(EMPTY), all = new Map(w.tiddlers); for(co
 const div = texts => read("<html><div id=\"shadowArea\">\n<div title=\"A\">\n<pre>shadow</pre>\n</div>\n</div>\n<div id=\"storeArea\">\n</div>\n<!--POST-STOREAREA--></html>").build(new Map(Object.entries(texts).map(([title, text]) => [title, {title, text}])));
 const textsOf = file => Object.fromEntries([...read(fs.readFileSync(file, "utf8")).tiddlers].filter(([t]) => !t.startsWith("$:/")).map(([t, f]) => [t, f.text]));
 
+// What people have reported for the earlier TiddlyDesktop
+function issues() {
+	const {refusal} = require("../src/brain/save"), place = path.join(dir, "issues"), wiki = path.join(place, "a.b ü.html");
+	fs.mkdirSync(place);
+	// A file that is write-protected stays as it is, and the reason has its name. For the superuser nothing is.
+	if(!process.getuid || process.getuid()) {
+		fs.writeFileSync(wiki, "version 9");
+		fs.chmodSync(wiki, 0o444);
+		const why = save({own: wiki, claimed: wiki, text: EMPTY, kind: "tw5", backups: true});
+		assert(refusal(wiki) && why === refusal(wiki) && why.includes(wiki) && /write-protected/.test(why), String(why));
+		assert.throws(() => writeWiki(wiki, EMPTY), /write-protected/);
+		assert(!fs.existsSync(wiki + "_backup"), "no backup of what is not saved");
+		assert.equal(fs.readFileSync(wiki, "utf8"), "version 9");
+		fs.chmodSync(wiki, 0o644);
+		assert.equal(save({own: wiki, claimed: wiki, text: EMPTY, kind: "tw5"}), true);
+	}
+	assert.equal(refusal(path.join(place, "new.html")), null);
+	// What a wiki may be called
+	for(const name of ["a.html", "a.HTM", "a.hta", "a.tw", "a.TWD"]) {
+		const file = path.join(place, name);
+		assert(files.isPage(file), name);
+		fs.writeFileSync(file, EMPTY);
+		assert.equal((files.inspect(file) || {}).kind, "tw5", name);
+	}
+	for(const name of ["a.txt", "a.twx", "html", "a.html.bak"]) { assert(!files.isPage(name), name); }
+	for(const name of ["story.tw", "story.twd"]) { fs.writeFileSync(path.join(place, name), ":: Start\nA story of Twine"); assert.equal(files.inspect(path.join(place, name)), null, name); }
+	// Which files a link in a wiki opens
+	for(const name of ["b.PDF", "b.docx", "b.png", "b.mp3", "b.txt", "b.odt", "b.epub"]) { fs.writeFileSync(path.join(place, name), "x"); assert(files.isDocument(path.join(place, name)), name); }
+	for(const name of ["b.sh", "b.exe", "b.bat", "b.desktop", "b.lnk", "b.url", "b.js", "b.docm", "b.jar", "b.app", "b.html", "b.pdf.exe", "b", "b.command", "b.scr", "b.ps1", "b.AppImage"]) { fs.writeFileSync(path.join(place, name), "x"); assert(!files.isDocument(path.join(place, name)), name); }
+	fs.mkdirSync(path.join(place, "c.pdf"));
+	assert(!files.isDocument(path.join(place, "c.pdf")), "a folder is not a document");
+	if(posix) { fs.symlinkSync(path.join(place, "b.sh"), path.join(place, "d.pdf")); assert(!files.isDocument(path.join(place, "d.pdf")), "it is what a link leads to that counts"); }
+}
+
 // The texts of TiddlyDesktop: every one that is asked for is there, and every translation has the same things in it as the English one
 function translations() {
 	const {pick, own, list, speech} = require("../src/brain/languages"), {speaker, OURS} = require("../src/brain/speak"), root = path.join(__dirname, "..", ".."), english = own("en-GB"), keys = Object.keys(english);
@@ -697,6 +731,7 @@ try {
 	assert.deepEqual(new State(path.join(dir, "state.json")).data.settings.noBackups, []);
 	assert.ok(files.isMedia("/x/a.PNG") && files.isMedia("/x/a.pdf") && !files.isMedia("/etc/passwd") && !files.isMedia("/x/a.html") && !files.isMedia("/x/.env"));
 	await translations();
+	issues();
 	saveGuard();
 	timeMachine();
 	await drafts();

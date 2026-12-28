@@ -9,7 +9,7 @@ const FOLDER_WIKI = {plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"],
 
 // Returns where the wiki is. Never writes over something that is already there, even if the system's dialog offered to
 function create(target, kind, empty) {
-	if(kind !== "folder" && !/\.(?:html?|hta)$/i.test(target)) { target += ".html"; }
+	if(kind !== "folder" && !files.isPage(target)) { target += ".html"; }
 	try {
 		if(kind === "folder") {
 			// An empty folder will do
@@ -54,7 +54,7 @@ async function copy(source, dest, options) {
 		}
 	}
 	if(!/tiddlywiki/i.test(text)) { throw new Error(say("Copy/NoWiki", source)); }
-	if(!/\.(?:html?|hta)$/i.test(dest)) {
+	if(!files.isPage(dest)) {
 		dest += ".html";
 		if(fs.existsSync(dest)) { throw new Error(say("Copy/Exists", dest)); }
 	}

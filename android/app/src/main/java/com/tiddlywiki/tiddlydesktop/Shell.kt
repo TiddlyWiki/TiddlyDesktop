@@ -629,9 +629,14 @@ object Shell {
         // To a tiddler in another wiki. The backstage wiki knows which wikis there are, see links.js.
         fun follow() { startBackstage(); tell("link", mapOf("link" to url, "from" to from.wiki?.url)) }
         if (from.wiki != null && url.startsWith("tiddlydesktop:", true)) return follow()
-        val file = if (url.startsWith("file:")) Uri.parse(url).path?.let { File(it) } else null
+        val file = Page.fileAt(url, from.wiki)
         if (file != null && file.exists()) {
-            work(page, null) { (Brain.call("inspect", mapOf("path" to file.path)) as JSONObject).isNull("found") }.then { other -> if (other) reveal(page, file.parentFile!!) else if (from.wiki != null && url.contains("#")) follow() else open(page.screen, file.path) }
+            work(page, null) { Brain.call("inspect", mapOf("path" to file.path)) as JSONObject }.then { found ->
+                if (!found.isNull("found")) return@then if (from.wiki != null && url.contains("#")) follow() else open(page.screen, file.path)
+                val screen = page.screen
+                if (found.getBoolean("document") && screen != null && Documents.show(screen, file)) return@then
+                reveal(page, if (file.isDirectory) file else file.parentFile!!)
+            }
             return
         }
         if (Regex("^(?:javascript|data|file|content|intent|https?):", RegexOption.IGNORE_CASE).containsMatchIn(url)) return

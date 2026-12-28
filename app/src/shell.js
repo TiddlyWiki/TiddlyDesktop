@@ -43,7 +43,7 @@ function openWiki(target, listed) {
 		record = {path: target, url, kind, id, twice: found.twice, encrypted: found.encrypted, title: path.basename(target), server: null, saves: 0, remove: false, kept() {}, asking: new Map()};
 	spelling(ses);
 	const win = record.win = new BrowserWindow(Object.assign({width: 1100, height: 800}, state.data.bounds[url], {
-		title: record.title, show: true, autoHideMenuBar: true, backgroundColor: nativeTheme.shouldUseDarkColors ? "#16181d" : "#ffffff",
+		title: record.title, show: true, autoHideMenuBar: true, minWidth: 320, minHeight: 240, backgroundColor: nativeTheme.shouldUseDarkColors ? "#16181d" : "#ffffff",
 		icon: ICON, webPreferences: Object.assign({session: ses, zoomFactor: view.factor(url), additionalArguments: ["--td-kind=" + kind]}, SANDBOX)
 	}));
 	trace("wiki window");
@@ -240,8 +240,10 @@ function openLink(url, record) {
 	} catch(e) { /* not an address we understand */ }
 	if(file && fs.existsSync(file)) {
 		if(files.inspect(file)) { return openAt(file, split(url).title); }
-		// Show rather than run: a wiki must not be able to start programs
-		return os.showItemInFolder(file);
+		// On a Mac, a program is a folder with an ending
+		const folder = fs.statSync(file).isDirectory() && !(process.platform === "darwin" && path.extname(file));
+		if(!folder && !files.isDocument(file)) { return os.showItemInFolder(file); }
+		return os.openPath(file).then(problem => { if(problem) { os.showItemInFolder(file); } });
 	}
 	dialog.showMessageBox({type: "question", message: say("Wiki/OpenLink"), detail: url.slice(0, 500), buttons: [say("Cancel"), say("Open")], defaultId: 0, cancelId: 0})
 		.then(r => { if(r.response === 1 && !file && !/^(?:javascript|data|file|http-wiki):/i.test(url)) { os.openExternal(url); } });
@@ -339,7 +341,7 @@ async function choose(options, saveAs) {
 	const r = await (saveAs ? dialog.showSaveDialog(...args) : dialog.showOpenDialog(...args));
 	return (saveAs ? [r.filePath] : r.filePaths || []).filter(Boolean);
 }
-const documents = name => path.join(app.getPath("documents"), name), HTML = [{name: "TiddlyWiki", extensions: ["html", "htm", "hta"]}];
+const documents = name => path.join(app.getPath("documents"), name), HTML = [{name: "TiddlyWiki", extensions: files.EXTENSIONS}];
 
 // ---- The backstage wiki and its windows ----
 
@@ -487,7 +489,7 @@ const actions = {
 	async "no-wiki"({name, title}) {
 		const r = await dialog.showMessageBox({type: "info", message: say("Wiki/NotInList", name), detail: say("Wiki/NotInListHint"), buttons: [say("Wiki/FindIt"), say("Cancel")], defaultId: 0, cancelId: 1});
 		if(r.response !== 0) { return; }
-		const [file] = await choose(/\.(?:html?|hta)$/i.test(name) ? {properties: ["openFile"], filters: HTML} : {properties: ["openDirectory"]});
+		const [file] = await choose(files.isPage(name) ? {properties: ["openFile"], filters: HTML} : {properties: ["openDirectory"]});
 		if(file) { openAt(file, title); }
 	},
 	"link-found"({n, hits}) {
@@ -695,6 +697,7 @@ function menu() {
 			{label: say("Menu/NewFolderWiki"), click: async() => { for(const f of await choose({title: say("Choose/NewFolderWiki"), defaultPath: documents(say("Choose/MyWiki")), buttonLabel: say("Choose/CreateFolder")}, true)) { createWiki(f, "folder"); } }},
 			{label: say("Menu/OpenFile"), accelerator: "CmdOrCtrl+O", click: async() => openPaths(await choose({properties: ["openFile", "multiSelections"], filters: HTML}))},
 			{label: say("Menu/OpenFolder"), click: async() => openPaths(await choose({properties: ["openDirectory"]}))},
+			{type: "separator"}, {label: say("Menu/Print"), accelerator: "CmdOrCtrl+P", click: focused(win => win.webContents.print())},
 			{type: "separator"}, role("close"), ...(mac ? [] : [role("quit")])
 		]},
 		{label: say("Menu/Edit"), submenu: [

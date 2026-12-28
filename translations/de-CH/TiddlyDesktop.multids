@@ -26,6 +26,7 @@ App/Close/Question: «$1» hat ungespeicherte Änderungen.
 App/Close/Hint: Wenn du es jetzt schliesst, gehen sie verloren.
 App/Close/Anyway: Ohne Speichern schliessen
 
+App/Save/Protected: Es wurde nichts gespeichert: «$1» ist schreibgeschützt. Vielleicht hat ein anderes Programm die Datei gesperrt, wie Nextcloud, solange jemand anders daran arbeitet.
 App/Unsaved/Closed: «$1» wurde geschlossen, bevor alles gespeichert war.
 App/Crashed/Twice: «$1» ist zweimal abgestürzt.
 App/Crashed/Close: Schliessen

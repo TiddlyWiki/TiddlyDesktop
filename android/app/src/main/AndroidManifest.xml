@@ -45,6 +45,8 @@
         <activity android:name=".WikiActivity" android:exported="false" android:documentLaunchMode="intoExisting" android:taskAffinity="" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection" />
         <activity android:name=".ScanActivity" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection" />
+        <!-- Lends the documents that wikis link to, one by one, to the app that shows them -->
+        <provider android:name=".Documents" android:authorities="${applicationId}.documents" android:exported="false" android:grantUriPermissions="true" />
         <activity android:name=".OpenActivity" android:exported="true" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

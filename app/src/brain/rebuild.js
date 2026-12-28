@@ -6,7 +6,7 @@ TiddlyWiki itself does the work, with its own rules for what an update replaces.
 plugins do not: a file from anywhere must not get to run in here.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {read, isEncrypted} = require("./tiddlers"), {isMedia, contains, older} = require("./files"), {fileURLToPath} = require("url"), {say} = require("./texts");
+const fs = require("fs"), path = require("path"), {read, isEncrypted} = require("./tiddlers"), {isMedia, isPage, contains, older} = require("./files"), {fileURLToPath} = require("url"), {say} = require("./texts");
 
 // What belongs to TiddlyWiki and comes from the app
 const CORE = new Set(["$:/core", "$:/core-server", "$:/boot/boot.css", "$:/boot/boot.js", "$:/boot/bootprefix.js", "$:/library/sjcl.js", "$:/temp/info-plugin", "$:/isEncrypted", "$:/status/RequireReloadDueToPluginChange"]),
@@ -176,7 +176,7 @@ function load($tw, folder) {
 
 // A folder becomes a single file. Returns {path, note}.
 async function toFile({folder, dest, boot, write}) {
-	if(!/\.(?:html?|hta)$/i.test(dest)) { dest += ".html"; }
+	if(!isPage(dest)) { dest += ".html"; }
 	if(fs.existsSync(dest) && fs.statSync(dest).size) { throw new Error(say("Copy/Exists", dest)); }
 	const $tw = await fresh(boot), notes = [];
 	load($tw, folder);

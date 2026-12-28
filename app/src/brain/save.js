@@ -35,12 +35,23 @@ function overwrite(target, text, spare) {
 }
 
 /*
+Why this file may not be written, or null. Some programs lock a file by making it read-only, as Nextcloud does while somebody else has it. A rename does not
+ask for that: it needs only the folder. So we have to ask, or the lock would be broken without a word.
+*/
+function refusal(file) {
+	try { fs.accessSync(file, fs.constants.W_OK); } catch(e) { return ["EACCES", "EPERM", "EROFS"].includes(e.code) ? say("Save/Protected", file) : null; }
+	return null;
+}
+
+/*
 Write via a temp file and an atomic rename, so the file is only ever the old wiki or the new one.
 The real path is resolved first: renaming over a symlink would replace the link, not the wiki.
 A file with a second name, a hard link, would lose that with a rename, so the text goes into the file itself.
 */
 function writeWiki(file, text) {
 	if(typeof text !== "string" || !text) { throw new Error(say("Save/Empty")); }
+	const why = refusal(file);
+	if(why) { throw new Error(why); }
 	let target = file, mode = null, linked = false;
 	try { target = fs.realpathSync(file); } catch(e) { /* a new file has no real path yet */ }
 	fs.mkdirSync(path.dirname(target), {recursive: true});
@@ -132,6 +143,8 @@ function save({own, claimed, text, kind, backups, backupPath}) {
 	try {
 		const target = resolveTarget(own, claimed, kind);
 		if(!target || isDisguised(text, kind)) { return say("Save/NotThere", claimed || own); }
+		const why = refusal(target);
+		if(why) { return why; }
 		// Classic makes its own backups
 		if(backups && kind !== "classic") { backup(target, backupPath); }
 		writeWiki(target, text);
@@ -141,4 +154,4 @@ function save({own, claimed, text, kind, backups, backupPath}) {
 	}
 }
 
-module.exports = {save, writeWiki, resolveTarget, isDisguised, backup, backupFolder};
+module.exports = {save, refusal, writeWiki, resolveTarget, isDisguised, backup, backupFolder};

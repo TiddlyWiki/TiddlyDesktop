@@ -58,7 +58,7 @@ function target(link, from, urls) {
 }
 
 // The addresses in a text that may lead to another wiki
-const ANY = /tiddlydesktop:[^\s|\]<>"'`)]+|(?:file:\/\/)?[^\s|[\]<>"'`(){}=]+\.(?:html?|hta)#[^\s|\]<>"'`)]+/gi;
-const inText = text => /tiddlydesktop:|\.(?:html?|hta)#/i.test(text) ? [...new Set(text.match(ANY) || [])] : [];
+const ANY = /tiddlydesktop:[^\s|\]<>"'`)]+|(?:file:\/\/)?[^\s|[\]<>"'`(){}=]+\.(?:html?|hta|twd?)#[^\s|\]<>"'`)]+/gi;
+const inText = text => /tiddlydesktop:|\.(?:html?|hta|twd?)#/i.test(text) ? [...new Set(text.match(ANY) || [])] : [];
 
 module.exports = {split, find, addressOf, target, inText};

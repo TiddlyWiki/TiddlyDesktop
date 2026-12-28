@@ -16,7 +16,7 @@ dialog.showMessageBoxSync = (win, o) => { asked.push(["close", o.message]); retu
 dialog.showMessageBox = async(...a) => { asked.push(["box", a[a.length - 1].message]); return {response: answers.box || 0}; };
 electron.shell.openExternal = async url => { opened.push(url); };
 electron.shell.showItemInFolder = file => { opened.push("show:" + file); };
-electron.shell.openPath = async file => { opened.push("open:" + file); };
+electron.shell.openPath = async file => { opened.push("open:" + file); return answers.unknown || ""; };
 
 const DATA = path.join(WORK, "data"), TIDDLERS = path.join(DATA, "user-config-tiddlywiki", "tiddlers"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"), seeded = path.join(WORK, "seeded.html"),
 	NASTY = "<img src=x onerror=\"window.pwned=1\">";
@@ -2115,10 +2115,104 @@ async function icons() {
 	r = await open(old);
 	ok("Classic shows its favicon", await is(r, RED), await shown(r));
 	await close(r);
+	const older = path.join(WORK, "Older.html");
+	fs.writeFileSync(older, fs.readFileSync(path.join(FIX, "classic-2.6.5.html"), "utf8").replace(/<head>/i, () => "<head>\n<link rel=\"icon\" href=\"nowhere.ico\" />\n<link rel=\"shortcut icon\" href=\"data:image/png;base64," + RED.toString("base64") + "\" />"));
+	r = await open(older);
+	ok("also one that has two", await is(r, RED), await shown(r));
+	await close(r);
 	fs.writeFileSync(old, plain);
 	r = await open(old);
 	ok("and none when it has none any more", await none(r), await shown(r));
 	await close(r);
+}
+
+// What people have reported for the earlier TiddlyDesktop: names, documents and write-protected files
+async function reports() {
+	await until(() => shell.ready);
+	const OLD_ONE = path.join(FIX, "classic-2.6.5.html"), res = path.join(WORK, "res ü");
+	for(const [name, from] of [["Five.hta", EMPTY], ["Old.hta", OLD_ONE], ["Five.tw", EMPTY], ["Old.twd", OLD_ONE]]) {
+		const file = path.join(WORK, name);
+		fs.copyFileSync(from, file);
+		const r = await open(file);
+		await add(r, "Neu", TEXT);
+		await saveNow(r);
+		ok(name + ": opens and is saved", await until(() => texts(file).Neu === TEXT, 6000));
+		await close(r);
+	}
+	const story = path.join(WORK, "story.tw"), before = asked.length;
+	fs.writeFileSync(story, ":: Start\nA story of Twine");
+	shell.openPaths([story]);
+	ok("a .tw file of another program is refused", await until(() => asked.length > before, 3000) && !recordOf(story));
+
+	// Links to files
+	const names = ["中文 ü.pdf", "a#b.txt", "run.sh", "start.desktop", "folder"], file = path.join(WORK, "Links.html");
+	fs.mkdirSync(path.join(res, "folder"), {recursive: true});
+	for(const name of names.slice(0, 4)) { fs.writeFileSync(path.join(res, name), "x"); }
+	fs.copyFileSync(EMPTY, file);
+	const r = await open(file), click = async name => {
+		opened.length = 0;
+		await r.win.webContents.executeJavaScript("[...document.querySelectorAll('.tc-tiddlylink-external')].find(a => a.textContent === " + JSON.stringify(name) + ").click(); 1", true);
+		await until(() => opened.length, 3000);
+		await sleep(100);
+		return opened.join().split(WORK + path.sep).join("").replace(/\\/g, "/");
+	};
+	await js(r, "$tw.wiki.addTiddler({title: 'L', text: " + JSON.stringify(names.map(n => "[ext[" + n + "|res ü/" + n.replace("#", "%23") + "]]").join(" ")) + "}); $tw.wiki.addTiddler({title: '$:/StoryList', list: ['L']}); 1");
+	await until(() => js(r, "document.querySelectorAll('.tc-tiddlylink-external').length === " + names.length));
+	for(const [name, how] of [[names[0], "open"], [names[1], "open"], [names[2], "show"], [names[3], "show"], [names[4], "open"]]) {
+		const did = await click(name);
+		ok("a link to " + name + (how === "open" ? " opens it" : " only shows it"), did === how + ":res ü/" + name, did);
+	}
+	answers.unknown = "No application knows this file";
+	const did = await click(names[0]);
+	ok("without a program for it, it is shown", did === "open:res ü/" + names[0] + ",show:res ü/" + names[0], did);
+	answers.unknown = "";
+	r.win.destroy();
+
+	// Write-protected files. For the superuser there are none.
+	if(!process.getuid || process.getuid()) {
+		for(const [name, from] of [["Locked", EMPTY], ["Locked old", fixture("5.1.0")], ["Locked classic", OLD_ONE]]) {
+			const file = path.join(WORK, name + ".html");
+			fs.copyFileSync(from, file);
+			const r = await open(file), was = fs.readFileSync(file, "utf8");
+			await js(r, "window.alert = m => { window.said = (window.said || '') + m; }; 1");
+			fs.chmodSync(file, 0o444);
+			await add(r, "Neu", "locked");
+			await saveNow(r);
+			const told = await until(() => js(r, "/write-protected/.test(document.body.innerText + (window.said || ''))"), 5000);
+			ok(name + ": a write-protected file stays as it is, and the user is told", told && fs.readFileSync(file, "utf8") === was && r.saves === 0, JSON.stringify({told, same: fs.readFileSync(file, "utf8") === was}));
+			ok(name + ": the change counts as not saved", await until(() => shell.care.inPage(r, "dirty"), 3000));
+			ok(name + ": and there is no backup of it", !fs.existsSync(file + "_backup"));
+			fs.chmodSync(file, 0o644);
+			await add(r, "Neu", "free again");
+			await saveNow(r);
+			ok(name + ": it is saved once it may be written", await until(() => texts(file).Neu === "free again", 5000));
+			await close(r);
+		}
+	}
+
+}
+
+// The options of Classic
+async function options() {
+	for(const version of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) {
+		const file = path.join(WORK, "options " + version + ".html"), other = path.join(WORK, "other " + version + ".html"), now = r => js(r, "config.options.txtUserName + ' ' + config.options.chkAutoSave");
+		for(const f of [file, other]) { fs.copyFileSync(path.join(FIX, "classic-" + version + ".html"), f); }
+		let r = await open(file);
+		const usual = await now(r);
+		await js(r, "config.options.txtUserName = 'Änne & Bö'; config.options.chkAutoSave = !config.options.chkAutoSave; saveOptionCookie('txtUserName'); saveOptionCookie('chkAutoSave'); document.cookie = 'passing=1'; 1");
+		const changed = await now(r);
+		await close(r);
+		r = await open(file);
+		ok(version + ": the options are kept", changed !== usual && await now(r) === changed, usual + " | " + changed + " | " + await now(r));
+		ok(version + ": but not what is only for this once", !/passing/.test(await js(r, "document.cookie")));
+		const jar = await js(r, "document.cookie = 'mine=a=b; Max-Age=600'; document.cookie");
+		await js(r, "document.cookie = 'mine=; expires=Thu, 01-Jan-1970 00:00:01 UTC; path=/;'; 1");
+		ok(version + ": one can be taken away", /(?:^|; )mine=a=b(?:;|$)/.test(jar) && !/mine/.test(await js(r, "document.cookie")) && /chkAutoSave/.test(await js(r, "document.cookie")), jar);
+		await close(r);
+		r = await open(other);
+		ok(version + ": another wiki has its own", await now(r) === usual, await now(r));
+		await close(r);
+	}
 }
 
 // A wiki folder with folders in it
@@ -2159,7 +2253,7 @@ async function subfolders() {
 }
 
 const GROUPS = {
-	subfolders, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	reports, options, subfolders, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

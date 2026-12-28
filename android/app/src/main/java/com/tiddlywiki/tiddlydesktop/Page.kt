@@ -72,12 +72,25 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
         private val script by lazy { Shell.app.assets.open("page.js").use { it.readBytes().toString(Charsets.UTF_8) }.split("__CONFIG__") }
         private val ELSEWHERE = Regex("^(?:https?|mailto|tel):", RegexOption.IGNORE_CASE)
         fun elsewhere(url: String) = ELSEWHERE.containsMatchIn(url)
-        /** Does this look like the address of a wiki? A link in a new window shows any other file there. Quick enough for the main thread. */
+        private val SHOWN = Regex("^(?:image/(?:png|jpeg|gif|webp|bmp|svg\\+xml|x-icon|avif)|text/(?:plain|html|css|xml|javascript)|audio/.+|video/.+|application/(?:json|xml|xhtml\\+xml|javascript))$")
+        /** The file that an address leads to: a real one, or one in a wiki folder, which has it at an address of its own. */
+        fun fileAt(url: String, wiki: Wiki?): File? {
+            val path = Uri.parse(url).path ?: return null
+            if (url.startsWith("file:")) return File(path)
+            if (wiki?.kind != "folder" || !url.startsWith(wiki.address) || !path.startsWith("/files/")) return null
+            return File(wiki.path, path).takeIf { it.canonicalFile.startsWith(File(wiki.path).canonicalFile) }
+        }
+        /** A file that a page can not show, such as a PDF. In a new window there would be nothing at all. */
+        private fun foreign(url: String, wiki: Wiki): Boolean {
+            val file = fileAt(url, wiki) ?: return false
+            return file.exists() && (file.isDirectory || !SHOWN.matches(android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(file.extension.lowercase()) ?: ""))
+        }
+        /** Does this look like the address of a wiki? A link in a new window shows other files there, if it can. Quick enough for the main thread. */
         private fun toWiki(url: String): Boolean {
             if (url.startsWith("tiddlydesktop:", true)) return true
             val file = File(if (url.startsWith("file:")) Uri.parse(url).path ?: return false else return false)
             if (file.isDirectory) return File(file, "tiddlywiki.info").exists()
-            if (!Regex("html?|hta", RegexOption.IGNORE_CASE).matches(file.extension)) return false
+            if (!Regex("html?|hta|twd?", RegexOption.IGNORE_CASE).matches(file.extension)) return false
             return try { file.inputStream().use { input -> val bytes = ByteArray(65536); val n = input.read(bytes); n > 0 && String(bytes, 0, n, Charsets.ISO_8859_1).contains("tiddlywiki", true) } } catch (e: java.io.IOException) { false }
         }
     }
@@ -354,7 +367,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             val url = request.url.toString()
             if (!request.isForMainFrame) return !(elsewhere(url) || url.startsWith("about:") || url.startsWith("file:"))
             val own = wiki?.address ?: BACKSTAGE
-            if (url.substringBefore("#") == own.substringBefore("#") || (wiki?.kind == "folder" && url.startsWith(own)) || (role == "part" && !elsewhere(url) && !(wiki != null && toWiki(url)))) return false
+            val away = wiki != null && (toWiki(url) || foreign(url, wiki))
+            if (url.substringBefore("#") == own.substringBefore("#") || (!away && (wiki?.kind == "folder" && url.startsWith(own) || role == "part" && !elsewhere(url)))) return false
             Shell.openLink(this@Page, url)
             Shell.unneeded(this@Page)
             return true

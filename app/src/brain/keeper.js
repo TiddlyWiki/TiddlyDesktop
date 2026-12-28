@@ -61,6 +61,8 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, p
 	}
 	// before(): called when nothing can come in between any more
 	async function replace(wiki, text, before = () => {}) {
+		const why = saving.refusal(wiki.path);
+		if(why) { throw new Error(why); }
 		await keep(wiki, wiki.path, true);
 		before();
 		saving.backup(wiki.path, settings().backupPath);

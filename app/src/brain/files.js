@@ -4,7 +4,10 @@ Telling wikis apart, and serving a wiki's own folder to it.
 "use strict";
 const fs = require("fs"), path = require("path"), {Readable} = require("stream"), {pathToFileURL} = require("url"), {isEncrypted} = require("./tiddlers");
 
-const MIME = {html: "text/html", htm: "text/html", js: "text/javascript", mjs: "text/javascript", css: "text/css", json: "application/json",
+// What a wiki in a single file may be called. A link that names one ends with this, see links.js.
+const EXTENSIONS = ["html", "htm", "hta", "tw", "twd"], isPage = name => EXTENSIONS.includes(path.extname(name).slice(1).toLowerCase());
+
+const MIME = {html: "text/html", htm: "text/html", hta: "text/html", tw: "text/html", twd: "text/html", js: "text/javascript", mjs: "text/javascript", css: "text/css", json: "application/json",
 	txt: "text/plain", tid: "text/plain", md: "text/markdown", xml: "text/xml", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg",
 	jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", avif: "image/avif", ico: "image/x-icon", pdf: "application/pdf",
 	mp3: "audio/mpeg", m4a: "audio/mp4", ogg: "audio/ogg", oga: "audio/ogg", wav: "audio/wav", flac: "audio/flac", mp4: "video/mp4",
@@ -25,8 +28,10 @@ function inspect(target) {
 	let stat;
 	try { stat = fs.statSync(target); } catch(e) { return null; }
 	if(stat.isDirectory()) { return fs.existsSync(path.join(target, "tiddlywiki.info")) ? {kind: "folder", twice: false} : null; }
-	if(!/\.(?:html?|hta)$/i.test(target)) { return null; }
+	if(!isPage(target)) { return null; }
 	const text = fs.readFileSync(target, "latin1");
+	// Other programs have .tw files as well, such as Twine
+	if(/\.twd?$/i.test(target) && !isWiki(text)) { return null; }
 	return kindIn(text) === "classic" ? {kind: "classic", twice: false} : {kind: "tw5", twice: !text.includes("customSaver"), encrypted: isEncrypted(text)};
 }
 
@@ -53,6 +58,14 @@ function older(a, b) {
 
 // Something a wiki would want to show from elsewhere: pictures, sound, video, PDF. Never documents or settings.
 const isMedia = file => /^(?:image|audio|video|font)\/|pdf$/.test(MIME[path.extname(file).slice(1).toLowerCase()] || "");
+
+// A link in a wiki opens these with the program that the system has for them. Everything else is only shown in its folder: a wiki must not be able to start programs.
+const DOCUMENTS = new Set("txt md markdown csv tsv log json xml tex bib rtf odt ods odp odg doc docx xls xlsx ppt pptx pages numbers key epub mobi azw3 djvu ics vcf gpx kml geojson drawio excalidraw xopp".split(" ")),
+	isDocument = file => {
+		// What counts is what a link in the file system leads to
+		const real = fs.realpathSync(file), extension = path.extname(real).slice(1).toLowerCase();
+		return (/^(?:image|audio|video)\/|pdf$/.test(MIME[extension] || "") || DOCUMENTS.has(extension)) && fs.statSync(real).isFile();
+	};
 
 // Changes whenever somebody writes to the file
 const stampOf = file => { const s = fs.statSync(file); return s.mtimeMs + " " + s.size + " " + s.ino; };
@@ -105,4 +118,4 @@ function tidy(file) {
 // Is a text a wiki at all, and which kind? What somebody has written in a tiddler does not count, there a "<" is never written as such.
 const isWiki = text => /<[^<>]*\bid=["']?(?:shadowArea|storeArea|encryptedStoreArea)\b|<[^<>]*\bclass=["']?tiddlywiki-tiddler-store\b/.test(text), kindIn = text => text.includes("shadowArea") && /<[^<>]*\bid=["']?shadowArea\b/.test(text) ? "classic" : "tw5";
 
-module.exports = {inspect, isWiki, kindIn, versionOf, older, isMedia, typeOf, contains, inside, serveFile, fileUrl, tidy, stampOf};
+module.exports = {EXTENSIONS, isPage, inspect, isWiki, kindIn, versionOf, older, isMedia, isDocument, typeOf, contains, inside, serveFile, fileUrl, tidy, stampOf};

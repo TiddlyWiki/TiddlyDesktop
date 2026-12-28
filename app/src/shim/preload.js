@@ -105,6 +105,24 @@ function inPage(kind) {
 
 	if(kind === "classic") {
 		/*
+		Classic keeps its options, such as the name of the user, in cookies, and Chromium has none for files. So these are kept with what else the page may store, each wiki for itself.
+		A cookie without a date is gone when the page is. Not with find(), for which some versions of Classic have something else.
+		*/
+		const JAR = "tiddlydesktop-cookies " + host.path, passing = {}, read = () => { try { return JSON.parse(window.localStorage.getItem(JAR)) || {}; } catch(e) { return {}; } };
+		Object.defineProperty(document, "cookie", {configurable: true,
+			get: () => Object.entries(Object.assign(read(), passing)).map(([name, value]) => name + "=" + value).join("; "),
+			set: text => {
+				const [pair, ...more] = String(text).split(";"), at = pair.indexOf("="), name = pair.slice(0, Math.max(at, 0)).trim(), value = pair.slice(at + 1).trim(), kept = read(),
+					said = key => { const [part] = more.filter(p => p.trim().toLowerCase().startsWith(key + "=")); return part && part.slice(part.indexOf("=") + 1).trim(); }, age = said("max-age"), date = said("expires"),
+					until = age !== undefined ? Date.now() + age * 1000 : date !== undefined ? Date.parse(date) : NaN;
+				delete passing[name];
+				delete kept[name];
+				if(isNaN(until)) { passing[name] = value; } else if(until > Date.now()) { kept[name] = value; }
+				try { window.localStorage.setItem(JAR, JSON.stringify(kept)); } catch(e) { console.error("TiddlyDesktop: the options could not be kept: " + e.message); }
+			}
+		});
+
+		/*
 		Classic runs at its real file:// address, so its own "am I a local file?" logic holds.
 		2.9 and later keep a saveFile that already exists. Older versions declare their own over it, so
 		set it again once their scripts have run, which is still before <body onload> starts the wiki.
@@ -112,7 +130,8 @@ function inPage(kind) {
 		const hooks = () => {
 			window.saveFile = (file, text) => {
 				const result = save(file, text);
-				if(result !== true) { console.error("TiddlyDesktop: " + result); }
+				// Classic says that it has failed, but not why
+				if(result !== true) { console.error("TiddlyDesktop: " + result); if(window.displayMessage) { window.displayMessage(result); } }
 				return result === true;
 			};
 			window.loadFile = file => host.load(file);

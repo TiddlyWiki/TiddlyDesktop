@@ -32,7 +32,7 @@ const text = value => { if(typeof value !== "string" || !value) { throw new Erro
 
 // The name for a file that somebody else has given a name to, which may be anything
 function fileName(name) {
-	const base = line(name, 200).split(/[\\/]/).pop().replace(/[<>:"|?*]/g, " ").replace(/\.(?:html?|hta)$/i, "").replace(/^[.\s]+|[.\s]+$/g, "").slice(0, 80).trim();
+	const base = line(name, 200).split(/[\\/]/).pop().replace(/[<>:"|?*]/g, " ").replace(/\.(?:html?|hta|twd?)$/i, "").replace(/^[.\s]+|[.\s]+$/g, "").slice(0, 80).trim();
 	return (/^(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)/i.test(base) ? "_" + base : base || "Wiki") + ".html";
 }
 
