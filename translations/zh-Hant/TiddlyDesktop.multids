@@ -156,6 +156,44 @@ Merge/Kept: 兩個版本都會保留在此維基的歷史記錄中。
 Merge/Beside: 您的版本現已存成單獨的檔案：$1
 Merge/Saved: 已儲存。
 
+Sync/Button: 同步
+Sync/ButtonHint: 讓此維基在多部裝置上保持一致
+Sync/Title: 讓此維基在下列裝置上保持一致：
+Sync/NoDevice: 目前還沒有其他裝置。您可以在設定的「裝置」中加入。
+Sync/OpenSettings: 開啟設定
+Sync/IsItTheSame: 「$1」上已有同名的維基。兩者是同一個維基嗎？
+Sync/ItIs: 是，就是 $1
+Sync/MakeNew: 不是，在那裡建立新的
+Sync/Stop: 停止同步後，兩部裝置都會保留各自的檔案。
+Sync/Synced: 已與 $1 同步
+Sync/Working: 正在與 $1 同步…
+Sync/Waiting: 連線到 $1 後就會同步
+Sync/NotYet: 尚未與 $1 同步
+Sync/WaitsFor: 需要在 $1 上允許
+Sync/Asks: 「$1」想要同步此維基，讓兩邊保持一致。
+Sync/AsksHint: 該裝置將會取得此維基的全部內容，並且可以變更它。
+Sync/Agree: 允許
+Sync/Refuse: 不允許
+Sync/Failed: 未能與 $1 同步
+Sync/Fetching/other: $1 個圖片和其他附件還在傳輸中
+Sync/Stay/other: $1 個附件只會留在原本的裝置上：它們不在此維基的資料夾中，或者不是圖片、音訊、影片或 PDF。
+Sync/Away: 未連線
+Sync/Decide/other: $1 個條目待選版本
+Sync/DecideWhole: 選擇版本
+Sync/Rows: 在兩部裝置沒有連線的期間，下列條目在這裡和「$1」上都有變更。其他內容都已同步。兩部裝置要使用哪個版本？
+Sync/Whole: 在兩部裝置沒有連線的期間，此維基在這裡和「$1」上都有變更。由於維基已加密，無法合併這兩個版本。兩部裝置要使用哪個版本？
+Sync/Here: 在此裝置上
+Sync/There: 在 $1 上
+Sync/Use: 使用選取的版本
+Sync/UseHere: 此裝置上的版本
+Sync/UseThere: $1 上的版本
+Sync/UseBoth: 兩者都保留
+Sync/UseBothHint: 選擇「兩者都保留」時，會使用電腦上的版本，另一個版本則在電腦上存成單獨的檔案。
+Sync/Kept: 另一個版本會保留在此維基的歷史記錄中。
+Sync/Changed: 這段期間又有內容變更。請重新查看下列條目：
+Sync/Done: 已選定。兩部裝置現在內容一致。
+Sync/Beside: 兩部裝置現在內容一致。另一個版本已在電腦上存成單獨的檔案：$1
+
 Settings/Window: TiddlyDesktop 設定
 Settings/Version: 版本 $1
 Settings/Missing: 找不到此條目。
@@ -164,13 +202,52 @@ Settings/ResetToDefault: 重設為預設值
 Settings/Backups: 備份
 Settings/Backups/Classic: （請注意，~TiddlyWiki 經典版維基的備份是在該維基內管理，請參閱 ~AdvancedOptions 中的「txtBackupFolder」。）
 
+Settings/Devices: 裝置
+Settings/Devices/Text: 讓您的維基在多部裝置上保持一致：在一部裝置上寫的內容，儲存後幾秒就會出現在其他裝置上。內容會在您自己的網路中加密傳輸，從裝置直接傳到裝置，不經過任何伺服器。
+Settings/Devices/Add: 加入裝置…
+Settings/Devices/AddHint: 這台電腦會作為中心，其他裝置都與它同步。最好選用最常開機的電腦。
+Settings/Devices/Join: 連線到電腦…
+Settings/Devices/JoinHint: 由另一台電腦作為中心。請先在那台電腦上選擇「加入裝置」。
+Settings/Devices/Scan: 請用手機上的 TiddlyDesktop 掃描連線碼：「設定」、「裝置」、「連線到電腦」。若要連線另一台電腦，請複製連線碼，再到那台電腦上貼上。
+Settings/Devices/OneTime: 此連線碼僅供一部裝置使用，五分鐘內有效。
+Settings/Devices/CopyCode: 複製連線碼
+Settings/Devices/Copied: 已複製
+Settings/Devices/ScanCode: 掃描連線碼…
+Settings/Devices/Paste: 在此貼上連線碼
+Settings/Devices/PasteInstead: 或在此貼上連線碼
+Settings/Devices/Connect: 連線
+Settings/Devices/Connecting: 正在連線…
+Settings/Devices/Compare: 「$1」想要與這台電腦同步。它是否也顯示這個數字？
+Settings/Devices/CompareThere: 電腦上是否也顯示這個數字？
+Settings/Devices/Yes: 是，允許
+Settings/Devices/Same: 是，數字相同
+Settings/Devices/No: 否
+Settings/Devices/Own: 請只允許您自己的裝置。維基中可以包含程式，因此能夠寫入您維基的人，就能做到維基所能做的一切。
+Settings/Devices/AllowThere: 現在請在另一部裝置上也進行確認。
+Settings/Devices/Connected: 已連線
+Settings/Devices/LastSeen: 上次連線：$1
+Settings/Devices/Count/other: $1 個維基
+Settings/Devices/Hub: 此裝置與「$1」同步。
+Settings/Devices/HubAway: 目前無法連線到「$1」。TiddlyDesktop 必須在那裡執行，而且兩部裝置必須在同一個網路中。
+Settings/Devices/HubRefused: 「$1」已不再認得此裝置。請中斷連線，然後用新的連線碼重新連線。
+Settings/Devices/How: 若要同步某個維基，請在維基列表中開啟''進階''，然後選擇''同步''。
+Settings/Devices/Now: 立即同步
+Settings/Devices/Leave: 中斷連線
+Settings/Devices/Address: 電腦的位址
+Settings/Devices/AddressHint: 只有在無法自動找到電腦時才需要，例如在 VPN 中。
+Settings/Devices/Name: 此裝置的名稱
+Settings/Devices/Folder: 存放其他裝置的維基的資料夾
+Settings/Devices/Choose: 選擇其他資料夾…
+Settings/Devices/Port: 其他裝置透過連接埠 $1 連線到這台電腦（使用 TCP，尋找電腦時使用 UDP）。如果防火牆詢問，請允許在私人網路中使用。
+Settings/Devices/Phone: 在手機上，只有開啟 TiddlyDesktop 時才會同步維基。
+
 Settings/Flags: Chromium 旗標
 Settings/Flags/Text: 這些旗標用來控制 Chromium，也就是 ~TiddlyDesktop 內建的瀏覽器元件。
 Settings/Flags/Reference: Chromium 旗標參考資料
 Settings/Flags/Open: 開啟 Chromium 旗標
 
 Settings/Folders: 插件和版本範本
-Settings/Folders/Text: 維基清單中的每個維基在''進階''下都有一份插件、佈景主題和語言的清單。其中顯示 ~TiddlyWiki 隨附的內容，以及這些資料夾中的內容。維基資料夾只記錄所用插件的名稱，因此這些插件必須留在原處。
+Settings/Folders/Text: 維基列表中的每個維基在''進階''下都有一份插件、佈景主題和語言的清單。其中顯示 ~TiddlyWiki 隨附的內容，以及這些資料夾中的內容。維基資料夾只記錄所用插件的名稱，因此這些插件必須留在原處。
 Settings/Folders/Add: 新增資料夾…
 Settings/Folders/Found: 已找到：$1
 Settings/Folders/Nothing: 其中找不到任何內容。
@@ -446,3 +523,30 @@ App/Phone/SearchWikis: 搜尋您的其他維基
 App/Phone/LinkCopied: 已複製連結
 App/Phone/PullHint: 在維基頂端往下拉，可以尋找文字或調整大小
 App/Phone/NoHelper: TiddlyDesktop 的輔助程序無法在此裝置上啟動。
+
+App/Sync/NotUnicode: 此維基不是以 UTF-8 編碼，因此無法同步。請開啟它並儲存一次。
+App/Sync/NotAWiki: 另一部裝置傳來的內容不是 TiddlyWiki。
+App/Sync/PortTaken: 連接埠 $1 已由其他程式使用。
+App/Sync/OtherKind: 另一部裝置傳來的維基與此維基類型不同。未做任何變更。
+App/Sync/TooMany: 一天之內加入得太多了。另一部裝置每天最多可以加入 $1 個。
+App/Sync/NoLink: 此維基已不再同步。
+App/Sync/OtherVersion: 兩部裝置上的 TiddlyDesktop 版本不同，彼此不相容。請將兩邊都更新到最新版本。
+App/Sync/Away: 目前無法連線到「$1」。
+App/Sync/WrongThere: 「$1」上發生問題。請再試一次。
+App/Sync/Missing: 此維基不存在。
+App/Sync/Includes: 此維基資料夾引用了其他維基（其 tiddlywiki.info 中的「includeWikis」）。這樣的維基無法同步。
+App/Sync/NoServer: 此維基資料夾不會自動儲存，因此無法同步。它的 tiddlywiki.info 中需要有插件「tiddlywiki/tiddlyweb」和「tiddlywiki/filesystem」。
+App/Sync/NotWritten: 收到的內容無法寫入維基資料夾。是磁碟已滿，還是資料夾受到寫入保護？
+App/Sync/NoRoom: 此裝置的空間不足，無法存放所有附件。
+App/Sync/TooLarge: 「$1」太大，無法同步。
+App/Sync/NotReached: 無法連線到電腦。兩部裝置必須在同一個網路中，也可能是防火牆阻擋了連線。
+App/Sync/IsDevice: 此裝置已在與「$1」同步。請在那裡加入其他裝置。
+App/Sync/IsMiddle: 已有其他裝置在與這台電腦同步。請先移除它們。
+App/Sync/TooLate: 連線碼未在五分鐘內使用。
+App/Sync/Broken: 連線已中斷。請用新的連線碼再試一次。
+App/Sync/Refused: 電腦未允許連線。
+App/Sync/RefusedThere: 另一部裝置未允許連線。
+App/Sync/NoCode: 這不是 TiddlyDesktop 的連線碼。
+App/Sync/CodeUsed: 此連線碼已使用過或已過期。請產生新的連線碼。
+App/Sync/ScanHint: 請在電腦上依序選擇「設定」、「裝置」、「加入裝置」，然後將相機對準連線碼。
+App/Sync/NoCamera: TiddlyDesktop 無法使用相機。請改為在電腦上複製連線碼，傳送到此裝置後再貼上。

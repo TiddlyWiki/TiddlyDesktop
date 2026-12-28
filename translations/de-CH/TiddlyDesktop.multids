@@ -42,3 +42,25 @@ App/Phone/Size: Textgrösse. Antippen für die ursprüngliche Grösse.
 App/Phone/Larger: Grösserer Text
 App/Phone/WholeWiki: «$1» als Ganzes
 App/Phone/PullHint: Ziehe ein Wiki oben nach unten, um darin zu suchen oder seine Grösse zu ändern
+
+Sync/NoDevice: Noch ist kein anderes Gerät bekannt. In den Einstellungen kannst du unter «Geräte» eines hinzufügen.
+Sync/IsItTheSame: Auf «$1» gibt es schon ein Wiki mit diesem Namen. Ist es dasselbe Wiki?
+Sync/Asks: «$1» möchte dieses Wiki auch dort haben und beide gleich halten.
+Sync/Rows: Diese Tiddler wurden hier und auf «$1» geändert, während die beiden nicht verbunden waren. Alles andere ist schon synchronisiert. Welche Version sollen beide haben?
+Sync/Whole: Dieses Wiki wurde hier und auf «$1» geändert, während die beiden nicht verbunden waren. Es ist verschlüsselt, deshalb lassen sich die zwei Versionen nicht zusammenführen. Welche sollen beide haben?
+Sync/UseBothHint: Mit «Beide behalten» gilt die Version des Computers, und die andere bekommt auf dem Computer eine eigene Datei.
+
+Settings/Devices/JoinHint: Ein anderer Computer ist in der Mitte. Wähle dort zuerst «Gerät hinzufügen».
+Settings/Devices/Scan: Scanne den Code mit TiddlyDesktop auf deinem Handy: «Einstellungen», «Geräte», «Mit einem Computer verbinden». Für einen anderen Computer kopierst du den Code und fügst ihn dort ein.
+Settings/Devices/Compare: «$1» möchte mit diesem Computer synchronisieren. Zeigt es auch diese Zahl?
+Settings/Devices/Hub: Dieses Gerät synchronisiert mit «$1».
+Settings/Devices/HubAway: «$1» ist gerade nicht erreichbar. TiddlyDesktop muss dort laufen, und beide müssen im selben Netzwerk sein.
+Settings/Devices/HubRefused: «$1» kennt dieses Gerät nicht mehr. Trenne die Verbindung und verbinde dich mit einem neuen Code noch einmal.
+
+App/Sync/Away: «$1» ist gerade nicht erreichbar.
+App/Sync/WrongThere: Auf «$1» ist etwas schiefgegangen. Versuche es noch einmal.
+App/Sync/Includes: Dieser Wiki-Ordner bindet andere Wikis ein («includeWikis» in seiner tiddlywiki.info). So ein Wiki kann nicht synchronisiert werden.
+App/Sync/NoServer: Dieser Wiki-Ordner kann nicht synchronisiert werden, weil er nicht von selbst speichert. Er braucht die Plugins «tiddlywiki/tiddlyweb» und «tiddlywiki/filesystem» in seiner tiddlywiki.info.
+App/Sync/TooLarge: «$1» ist zu gross zum Synchronisieren.
+App/Sync/IsDevice: Dieses Gerät synchronisiert schon mit «$1». Füge andere Geräte dort hinzu.
+App/Sync/ScanHint: Wähle auf dem Computer «Einstellungen», «Geräte», «Gerät hinzufügen», und halte die Kamera über den Code.

@@ -171,6 +171,59 @@ Merge/Kept: يبقى الإصداران في سجل الويكي.
 Merge/Beside: إصدارك الآن في ملف مستقل: $1
 Merge/Saved: تم الحفظ.
 
+Sync/Button: المزامنة
+Sync/ButtonHint: إبقاء هذا الويكي متطابقًا على عدة أجهزة
+Sync/Title: إبقاء هذا الويكي متطابقًا على:
+Sync/NoDevice: لا يوجد جهاز آخر معروف بعد. يمكنك إضافة جهاز في الإعدادات، ضمن «الأجهزة».
+Sync/OpenSettings: فتح الإعدادات
+Sync/IsItTheSame: يوجد على الجهاز «$1» ويكي بهذا الاسم بالفعل. هل هو الويكي نفسه؟
+Sync/ItIs: نعم، إنه $1
+Sync/MakeNew: لا، إنشاء ويكي جديد هناك
+Sync/Stop: إذا أوقفت المزامنة، فسيحتفظ كل من الجهازين بملفاته.
+Sync/Synced: تمت مزامنته مع الجهاز $1
+Sync/Working: تجري مزامنته مع الجهاز $1…
+Sync/Waiting: سيُنقل إلى الجهاز $1 فور توفر الاتصال به
+Sync/NotYet: لم تتم مزامنته بعد مع الجهاز $1
+Sync/WaitsFor: يجب السماح به على الجهاز $1
+Sync/Asks: يريد الجهاز «$1» أن يكون هذا الويكي لديه أيضًا وأن يبقى متطابقًا على الجهازين.
+Sync/AsksHint: سيحصل عندئذٍ على كل ما في هذا الويكي، وسيمكنه تعديله.
+Sync/Agree: السماح
+Sync/Refuse: عدم السماح
+Sync/Failed: لم تتم مزامنته مع الجهاز $1
+Sync/Fetching/zero: لا توجد صور أو مرفقات أخرى قيد النقل
+Sync/Fetching/one: ما زال مرفق واحد (صورة أو غيرها) قيد النقل
+Sync/Fetching/two: ما زال مرفقان (صور أو غيرها) قيد النقل
+Sync/Fetching/few: ما زالت $1 مرفقات (صور وغيرها) قيد النقل
+Sync/Fetching/many: ما زال $1 مرفقًا (صور وغيرها) قيد النقل
+Sync/Fetching/other: ما زال $1 مرفق (صور وغيرها) قيد النقل
+Sync/Stay/zero: لا توجد مرفقات تبقى على جهاز واحد فقط.
+Sync/Stay/one: يبقى مرفق واحد على الجهاز الذي هو عليه: فهو ليس في مجلد هذا الويكي، أو ليس صورة ولا صوتًا ولا فيديو ولا ملف PDF.
+Sync/Stay/two: يبقى مرفقان على الجهاز الذي هما عليه: فهما ليسا في مجلد هذا الويكي، أو ليسا من الصور ولا الأصوات ولا الفيديوهات ولا ملفات PDF.
+Sync/Stay/few: تبقى $1 مرفقات على الجهاز الذي هي عليه: فهي ليست في مجلد هذا الويكي، أو ليست من الصور ولا الأصوات ولا الفيديوهات ولا ملفات PDF.
+Sync/Stay/many: يبقى $1 مرفقًا على الجهاز الذي هي عليه: فهي ليست في مجلد هذا الويكي، أو ليست من الصور ولا الأصوات ولا الفيديوهات ولا ملفات PDF.
+Sync/Stay/other: يبقى $1 مرفق على الجهاز الذي هي عليه: فهي ليست في مجلد هذا الويكي، أو ليست من الصور ولا الأصوات ولا الفيديوهات ولا ملفات PDF.
+Sync/Away: غير متصل
+Sync/Decide/zero: لا توجد تدلرز تنتظر اختيارك
+Sync/Decide/one: تدلر واحد ينتظر اختيارك
+Sync/Decide/two: تدلران ينتظران اختيارك
+Sync/Decide/few: $1 تدلرز تنتظر اختيارك
+Sync/Decide/many: $1 تدلرًا تنتظر اختيارك
+Sync/Decide/other: $1 تدلر تنتظر اختيارك
+Sync/DecideWhole: اختيار إصدار
+Sync/Rows: عُدِّلت هذه التدلرز هنا وعلى الجهاز «$1» حين لم يكن الجهازان متصلين. وتمت بالفعل مزامنة كل ما عداها. أي إصدار تريد أن يكون على الجهازين؟
+Sync/Whole: عُدِّل هذا الويكي هنا وعلى الجهاز «$1» حين لم يكن الجهازان متصلين. وهو مشفّر، لذلك لا يمكن دمج الإصدارين. أي إصدار تريد أن يكون على الجهازين؟
+Sync/Here: على هذا الجهاز
+Sync/There: على الجهاز $1
+Sync/Use: تطبيق اختياراتي
+Sync/UseHere: إصدار هذا الجهاز
+Sync/UseThere: إصدار الجهاز $1
+Sync/UseBoth: الاحتفاظ بكليهما
+Sync/UseBothHint: مع «الاحتفاظ بكليهما» يُستخدم إصدار الكمبيوتر، ويوضع الإصدار الآخر في ملف مستقل على الكمبيوتر.
+Sync/Kept: يبقى الإصدار الآخر في سجل الويكي.
+Sync/Changed: تغيّر شيء ما في هذه الأثناء. راجع هذه التدلرز مرة أخرى:
+Sync/Done: تم الاختيار. أصبح الويكي متطابقًا على الجهازين.
+Sync/Beside: أصبح الويكي متطابقًا على الجهازين. الإصدار الآخر على الكمبيوتر، في ملف مستقل: $1
+
 Settings/Window: إعدادات TiddlyDesktop
 Settings/Version: الإصدار $1
 Settings/Missing: هذا التدلر مفقود.
@@ -178,6 +231,50 @@ Settings/ResetToDefault: استعادة الإعداد الافتراضي
 
 Settings/Backups: النسخ الاحتياطية
 Settings/Backups/Classic: (تُضبط النسخ الاحتياطية لويكيات ~TiddlyWiki Classic داخل الويكي نفسه، راجع «txtBackupFolder» في ~AdvancedOptions.)
+
+Settings/Devices: الأجهزة
+Settings/Devices/Text: أبقِ الويكيات الخاصة بك متطابقة على عدة أجهزة: ما تكتبه على أحدها يصل إلى الأجهزة الأخرى بعد ثوانٍ قليلة من حفظه. وينتقل مشفّرًا من جهاز إلى جهاز داخل شبكتك الخاصة، دون المرور بأي خادم.
+Settings/Devices/Add: إضافة جهاز…
+Settings/Devices/AddHint: يكون هذا الكمبيوتر في الوسط، وتتم مزامنة كل الأجهزة الأخرى معه. والأفضل اختيار الكمبيوتر الذي يعمل أكثر من غيره.
+Settings/Devices/Join: الاتصال بكمبيوتر…
+Settings/Devices/JoinHint: يكون في الوسط كمبيوتر آخر. اختر عليه أولًا «إضافة جهاز».
+Settings/Devices/Scan: امسح الرمز ضوئيًا باستخدام TiddlyDesktop على هاتفك: «الإعدادات»، ثم «الأجهزة»، ثم «الاتصال بكمبيوتر». ولإضافة كمبيوتر آخر، انسخ الرمز والصقه هناك.
+Settings/Devices/OneTime: الرمز صالح لجهاز واحد ولمدة خمس دقائق.
+Settings/Devices/CopyCode: نسخ الرمز
+Settings/Devices/Copied: تم النسخ
+Settings/Devices/ScanCode: مسح الرمز ضوئيًا…
+Settings/Devices/Paste: الصق الرمز هنا
+Settings/Devices/PasteInstead: أو الصق الرمز هنا
+Settings/Devices/Connect: اتصال
+Settings/Devices/Connecting: جارٍ الاتصال…
+Settings/Devices/Compare: يريد الجهاز «$1» المزامنة مع هذا الكمبيوتر. هل يعرض هو أيضًا هذا الرقم؟
+Settings/Devices/CompareThere: هل يعرض الكمبيوتر أيضًا هذا الرقم؟
+Settings/Devices/Yes: نعم، السماح له
+Settings/Devices/Same: نعم، الرقم نفسه
+Settings/Devices/No: لا
+Settings/Devices/Own: لا تسمح إلا لأجهزتك أنت. قد يحتوي الويكي على برامج، لذلك يستطيع من يمكنه الكتابة في الويكي الخاص بك أن يفعل كل ما يستطيع الويكي فعله.
+Settings/Devices/AllowThere: أكِّد ذلك الآن على الجهاز الآخر أيضًا.
+Settings/Devices/Connected: متصل
+Settings/Devices/LastSeen: آخر اتصال: $1
+Settings/Devices/Count/zero: لا توجد ويكيات
+Settings/Devices/Count/one: ويكي واحد
+Settings/Devices/Count/two: ويكيان
+Settings/Devices/Count/few: $1 ويكيات
+Settings/Devices/Count/many: $1 ويكي
+Settings/Devices/Count/other: $1 ويكي
+Settings/Devices/Hub: تتم مزامنة هذا الجهاز مع الكمبيوتر «$1».
+Settings/Devices/HubAway: لا يمكن الوصول إلى الكمبيوتر «$1» في الوقت الحالي. يجب أن يكون TiddlyDesktop قيد التشغيل عليه، وأن يكون الجهازان على الشبكة نفسها.
+Settings/Devices/HubRefused: لم يعد الكمبيوتر «$1» يعرف هذا الجهاز. اقطع الاتصال، ثم اتصل به من جديد برمز جديد.
+Settings/Devices/How: لمزامنة ويكي، افتح ''متقدم'' في قائمة الويكيات واختر ''المزامنة''.
+Settings/Devices/Now: المزامنة الآن
+Settings/Devices/Leave: قطع الاتصال
+Settings/Devices/Address: عنوان الكمبيوتر
+Settings/Devices/AddressHint: لا يلزم إلا إذا لم يُعثر على الكمبيوتر تلقائيًا، في شبكة VPN مثلًا.
+Settings/Devices/Name: اسم هذا الجهاز
+Settings/Devices/Folder: مجلد الويكيات القادمة من أجهزة أخرى
+Settings/Devices/Choose: اختيار مجلد آخر…
+Settings/Devices/Port: تتصل الأجهزة الأخرى بهذا الكمبيوتر عبر المنفذ $1 (TCP، وكذلك UDP للعثور عليه). إذا سألك جدار حماية، فاسمح بهذا المنفذ للشبكات الخاصة.
+Settings/Devices/Phone: على الهاتف، تتم مزامنة الويكيات ما دام TiddlyDesktop مفتوحًا.
 
 Settings/Flags: خيارات Chromium
 Settings/Flags/Text: تتحكم هذه الخيارات في Chromium، وهو المتصفح الذي يعمل داخل ~TiddlyDesktop.
@@ -486,3 +583,30 @@ App/Phone/SearchWikis: البحث في الويكيات الأخرى
 App/Phone/LinkCopied: تم نسخ الرابط
 App/Phone/PullHint: اسحب الويكي من أعلاه إلى الأسفل للبحث عن نص فيه أو لتغيير حجمه
 App/Phone/NoHelper: لا تبدأ العملية المساعدة الخاصة ببرنامج TiddlyDesktop على هذا الجهاز.
+
+App/Sync/NotUnicode: هذا الويكي غير مكتوب بترميز UTF-8، لذلك لا يمكن مزامنته. افتحه واحفظه مرة واحدة.
+App/Sync/NotAWiki: ما أرسله الجهاز الآخر ليس TiddlyWiki.
+App/Sync/PortTaken: يستخدم برنامج آخر المنفذ $1.
+App/Sync/OtherKind: أرسل الجهاز الآخر ويكي من نوع مختلف عن هذا الويكي. لم يُغيَّر شيء.
+App/Sync/TooMany: هذا كثير على يوم واحد. الحد الأقصى لما يمكن للجهاز الآخر إضافته: $1.
+App/Sync/NoLink: لم يعد هذا الويكي مشمولًا بالمزامنة.
+App/Sync/OtherVersion: على الجهازين إصداران مختلفان من TiddlyDesktop لا يتوافق أحدهما مع الآخر. حدِّث كليهما.
+App/Sync/Away: لا يمكن الوصول إلى الجهاز «$1» في الوقت الحالي.
+App/Sync/WrongThere: حدث خطأ على الجهاز «$1». حاول مرة أخرى.
+App/Sync/Missing: هذا الويكي غير موجود.
+App/Sync/Includes: يتضمن مجلد الويكي هذا ويكيات أخرى («includeWikis» في ملف tiddlywiki.info الخاص به). لا يمكن مزامنة ويكي كهذا.
+App/Sync/NoServer: لا يمكن مزامنة مجلد الويكي هذا، لأنه لا يحفظ تلقائيًا. يحتاج إلى البرنامجين المساعدين «tiddlywiki/tiddlyweb» و«tiddlywiki/filesystem» في ملف tiddlywiki.info الخاص به.
+App/Sync/NotWritten: تعذّر حفظ ما وصل في مجلد الويكي. هل القرص ممتلئ، أم أن المجلد محمي؟
+App/Sync/NoRoom: لا توجد على هذا الجهاز مساحة كافية لكل المرفقات.
+App/Sync/TooLarge: الملف «$1» أكبر من أن تتم مزامنته.
+App/Sync/NotReached: تعذّر الوصول إلى الكمبيوتر. يجب أن يكون الجهازان على الشبكة نفسها، وقد يكون جدار حماية هو الذي يمنع الاتصال.
+App/Sync/IsDevice: تتم بالفعل مزامنة هذا الجهاز مع الكمبيوتر «$1». أضف الأجهزة الأخرى هناك.
+App/Sync/IsMiddle: تتم بالفعل مزامنة أجهزة أخرى مع هذا الكمبيوتر. أزلها أولًا.
+App/Sync/TooLate: لم يُستخدم الرمز خلال خمس دقائق.
+App/Sync/Broken: انقطع الاتصال. حاول مرة أخرى برمز جديد.
+App/Sync/Refused: لم يسمح الكمبيوتر بذلك.
+App/Sync/RefusedThere: لم يسمح الجهاز الآخر بذلك.
+App/Sync/NoCode: هذا ليس رمزًا من TiddlyDesktop.
+App/Sync/CodeUsed: استُخدم هذا الرمز من قبل أو أصبح قديمًا جدًا. أنشئ رمزًا جديدًا.
+App/Sync/ScanHint: على الكمبيوتر، اختر «الإعدادات»، ثم «الأجهزة»، ثم «إضافة جهاز»، ووجّه الكاميرا نحو الرمز.
+App/Sync/NoCamera: لا يستطيع TiddlyDesktop استخدام الكاميرا. بدلًا من ذلك، انسخ الرمز على الكمبيوتر وأرسله إلى هذا الجهاز ثم الصقه.

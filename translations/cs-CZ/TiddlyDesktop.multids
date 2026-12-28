@@ -161,6 +161,50 @@ Merge/Kept: Obě verze zůstávají v historii wiki.
 Merge/Beside: Vaše verze je teď v samostatném souboru: $1
 Merge/Saved: Uloženo.
 
+Sync/Button: synchronizovat
+Sync/ButtonHint: Udržovat tuto wiki stejnou ve více zařízeních
+Sync/Title: Synchronizovat tuto wiki se zařízeními:
+Sync/NoDevice: Zatím tu není žádné jiné zařízení. Přidat ho můžete v nastavení v části „Zařízení“.
+Sync/OpenSettings: Otevřít nastavení
+Sync/IsItTheSame: V zařízení „$1“ už je wiki s tímto názvem. Je to tatáž wiki?
+Sync/ItIs: Ano, je to $1
+Sync/MakeNew: Ne, vytvořit tam novou
+Sync/Stop: Když synchronizaci ukončíte, obě zařízení si své soubory ponechají.
+Sync/Synced: synchronizováno se zařízením $1
+Sync/Working: probíhá synchronizace se zařízením $1…
+Sync/Waiting: dostane se do zařízení $1, jakmile bude dostupné
+Sync/NotYet: zatím nesynchronizováno se zařízením $1
+Sync/WaitsFor: musí se povolit v zařízení $1
+Sync/Asks: Zařízení „$1“ chce mít tuto wiki také u sebe a synchronizovat ji.
+Sync/AsksHint: Dostane pak všechno, co v této wiki je, a bude to moci měnit.
+Sync/Agree: Povolit
+Sync/Refuse: Nepovolit
+Sync/Failed: nesynchronizováno se zařízením $1
+Sync/Fetching/one: $1 obrázek nebo jiná příloha je ještě na cestě
+Sync/Fetching/few: $1 obrázky a jiné přílohy jsou ještě na cestě
+Sync/Fetching/other: $1 obrázků a jiných příloh je ještě na cestě
+Sync/Stay/one: $1 příloha zůstává v zařízení, ve kterém je: není ve složce této wiki, nebo to není obrázek, zvuk, video ani PDF.
+Sync/Stay/few: $1 přílohy zůstávají v zařízení, ve kterém jsou: nejsou ve složce této wiki, nebo to nejsou obrázky, zvuky, videa ani PDF.
+Sync/Stay/other: $1 příloh zůstává v zařízení, ve kterém jsou: nejsou ve složce této wiki, nebo to nejsou obrázky, zvuky, videa ani PDF.
+Sync/Away: nepřipojeno
+Sync/Decide/one: $1 tiddler k rozhodnutí
+Sync/Decide/few: $1 tiddlery k rozhodnutí
+Sync/Decide/other: $1 tiddlerů k rozhodnutí
+Sync/DecideWhole: vybrat verzi
+Sync/Rows: Tyto tiddlery se změnily tady i v zařízení „$1“ v době, kdy zařízení nebyla ve spojení. Všechno ostatní už je synchronizované. Kterou verzi mají mít obě zařízení?
+Sync/Whole: Tato wiki se změnila tady i v zařízení „$1“ v době, kdy zařízení nebyla ve spojení. Je zašifrovaná, takže tyto dvě verze nelze sloučit. Kterou mají mít obě zařízení?
+Sync/Here: V tomto zařízení
+Sync/There: V zařízení $1
+Sync/Use: Použít můj výběr
+Sync/UseHere: Verze z tohoto zařízení
+Sync/UseThere: Verze ze zařízení $1
+Sync/UseBoth: Ponechat obě
+Sync/UseBothHint: Při volbě „Ponechat obě“ platí verze z počítače a ta druhá dostane v počítači samostatný soubor.
+Sync/Kept: Druhá verze zůstane v historii wiki.
+Sync/Changed: Mezitím se něco změnilo. Podívejte se znovu na tyto tiddlery:
+Sync/Done: Rozhodnuto. Obě zařízení teď mají totéž.
+Sync/Beside: Obě zařízení teď mají totéž. Druhá verze je v počítači v samostatném souboru: $1
+
 Settings/Window: Nastavení TiddlyDesktop
 Settings/Version: Verze $1
 Settings/Missing: Tento tiddler chybí.
@@ -168,6 +212,47 @@ Settings/ResetToDefault: Obnovit výchozí
 
 Settings/Backups: Zálohy
 Settings/Backups/Classic: (Zálohy wiki s ~TiddlyWiki Classic se nastavují přímo v dané wiki, viz "txtBackupFolder" v ~AdvancedOptions).
+
+Settings/Devices: Zařízení
+Settings/Devices/Text: Mějte své wiki stejné ve více zařízeních: co napíšete v jednom, je pár sekund po uložení i v ostatních. Přenáší se to ze zařízení do zařízení ve vaší vlastní síti, zašifrovaně a bez jakéhokoli serveru.
+Settings/Devices/Add: Přidat zařízení…
+Settings/Devices/AddHint: Tento počítač je uprostřed a všechna ostatní zařízení se synchronizují s ním. Nejlepší je ten, který běží nejčastěji.
+Settings/Devices/Join: Připojit k počítači…
+Settings/Devices/JoinHint: Uprostřed je jiný počítač. Nejdřív v něm vyberte „Přidat zařízení“.
+Settings/Devices/Scan: Naskenujte kód pomocí TiddlyDesktop v telefonu: „Nastavení“, „Zařízení“, „Připojit k počítači“. Pro jiný počítač kód zkopírujte a vložte ho tam.
+Settings/Devices/OneTime: Kód platí pro jedno zařízení a pět minut.
+Settings/Devices/CopyCode: Kopírovat kód
+Settings/Devices/Copied: Zkopírováno
+Settings/Devices/ScanCode: Naskenovat kód…
+Settings/Devices/Paste: Sem vložte kód
+Settings/Devices/PasteInstead: Nebo sem vložte kód
+Settings/Devices/Connect: Připojit
+Settings/Devices/Connecting: Připojování…
+Settings/Devices/Compare: Zařízení „$1“ se chce synchronizovat s tímto počítačem. Zobrazuje také toto číslo?
+Settings/Devices/CompareThere: Zobrazuje počítač také toto číslo?
+Settings/Devices/Yes: Ano, povolit
+Settings/Devices/Same: Ano, zobrazuje
+Settings/Devices/No: Ne
+Settings/Devices/Own: Povolujte jen svá vlastní zařízení. Wiki může obsahovat programy, takže kdo může zapisovat do vaší wiki, může dělat všechno, co může dělat wiki.
+Settings/Devices/AllowThere: Teď to potvrďte i v druhém zařízení.
+Settings/Devices/Connected: připojeno
+Settings/Devices/LastSeen: naposledy připojeno: $1
+Settings/Devices/Count/one: $1 wiki
+Settings/Devices/Count/few: $1 wiki
+Settings/Devices/Count/other: $1 wiki
+Settings/Devices/Hub: Toto zařízení se synchronizuje s počítačem „$1“.
+Settings/Devices/HubAway: Počítač „$1“ teď není dostupný. Musí na něm běžet TiddlyDesktop a obě zařízení musí být ve stejné síti.
+Settings/Devices/HubRefused: Počítač „$1“ už toto zařízení nezná. Odpojte se a připojte se znovu s novým kódem.
+Settings/Devices/How: Chcete-li wiki synchronizovat, otevřete v seznamu wiki ''pokročilé'' a vyberte ''synchronizovat''.
+Settings/Devices/Now: Synchronizovat teď
+Settings/Devices/Leave: Odpojit
+Settings/Devices/Address: Adresa počítače
+Settings/Devices/AddressHint: Je potřeba, jen když se počítač nenajde sám, například ve VPN.
+Settings/Devices/Name: Název tohoto zařízení
+Settings/Devices/Folder: Složka pro wiki z jiných zařízení
+Settings/Devices/Choose: Vybrat jinou složku…
+Settings/Devices/Port: Ostatní zařízení se k tomuto počítači připojují přes port $1 (TCP a k jeho nalezení UDP). Pokud se zeptá firewall, povolte to pro privátní sítě.
+Settings/Devices/Phone: V telefonu se wiki synchronizují, dokud je TiddlyDesktop otevřený.
 
 Settings/Flags: Přepínače Chromia
 Settings/Flags/Text: Těmito přepínači se ovládá Chromium, prohlížeč uvnitř ~TiddlyDesktop.
@@ -461,3 +546,30 @@ App/Phone/SearchWikis: Hledat ve vašich ostatních wiki
 App/Phone/LinkCopied: Odkaz zkopírován
 App/Phone/PullHint: Když wiki úplně nahoře stáhnete dolů, můžete v ní hledat text nebo změnit její velikost
 App/Phone/NoHelper: Pomocný proces TiddlyDesktop se v tomto zařízení nespustí.
+
+App/Sync/NotUnicode: Tato wiki není zapsaná v UTF-8, proto ji nelze synchronizovat. Otevřete ji a jednou ji uložte.
+App/Sync/NotAWiki: To, co druhé zařízení poslalo, není TiddlyWiki.
+App/Sync/PortTaken: Port $1 používá jiný program.
+App/Sync/OtherKind: Druhé zařízení poslalo jiný druh wiki, než je tato. Nic se nezměnilo.
+App/Sync/TooMany: To je na jeden den příliš mnoho. Druhé zařízení smí přidat nejvýš $1.
+App/Sync/NoLink: Tato wiki se už nesynchronizuje.
+App/Sync/OtherVersion: Obě zařízení mají různé verze TiddlyDesktop, které si navzájem nerozumějí. Aktualizujte obě.
+App/Sync/Away: Zařízení „$1“ teď není dostupné.
+App/Sync/WrongThere: V zařízení „$1“ se něco nepovedlo. Zkuste to znovu.
+App/Sync/Missing: Tato wiki tu není.
+App/Sync/Includes: Tato složka wiki zahrnuje jiné wiki („includeWikis“ v jejím souboru tiddlywiki.info). Takovou wiki nelze synchronizovat.
+App/Sync/NoServer: Tuto složku wiki nelze synchronizovat, protože se sama neukládá. Potřebuje pluginy „tiddlywiki/tiddlyweb“ a „tiddlywiki/filesystem“ ve svém souboru tiddlywiki.info.
+App/Sync/NotWritten: Co přišlo, se nepodařilo zapsat do složky wiki. Není disk plný nebo složka chráněná?
+App/Sync/NoRoom: V tomto zařízení není dost místa pro všechny přílohy.
+App/Sync/TooLarge: Soubor „$1“ je na synchronizaci příliš velký.
+App/Sync/NotReached: Počítač není dostupný. Obě zařízení musí být ve stejné síti a spojení může blokovat firewall.
+App/Sync/IsDevice: Toto zařízení se už synchronizuje s počítačem „$1“. Další zařízení přidejte tam.
+App/Sync/IsMiddle: S tímto počítačem se už synchronizují jiná zařízení. Nejdřív je odeberte.
+App/Sync/TooLate: Kód nebyl během pěti minut použit.
+App/Sync/Broken: Spojení se přerušilo. Zkuste to znovu s novým kódem.
+App/Sync/Refused: Počítač to nepovolil.
+App/Sync/RefusedThere: Druhé zařízení to nepovolilo.
+App/Sync/NoCode: Tohle není kód z TiddlyDesktop.
+App/Sync/CodeUsed: Tento kód už byl použit nebo je příliš starý. Vytvořte nový.
+App/Sync/ScanHint: V počítači vyberte „Nastavení“, „Zařízení“, „Přidat zařízení“ a namiřte fotoaparát na kód.
+App/Sync/NoCamera: TiddlyDesktop nemůže použít fotoaparát. Místo toho v počítači zkopírujte kód, pošlete ho do tohoto zařízení a vložte ho.

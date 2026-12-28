@@ -45,17 +45,15 @@ function translations() {
 	// A form for more than one number, such as the Russian "one" for 21, has to say which, and the others may leave it out
 	const marks = (text, few) => ((few ? text.replace(/\$1 ?/g, "") : text).match(/\$\d|<<[\w-]+>>|`[^`]*`|\{\{[^}]*\}\}|^!+|^\*+|```/gm) || []).sort().join(" ");
 	const plurals = keys.filter(key => key.endsWith("/other")).map(key => key.slice(0, -6)), label = text => text.replace(/\s*[…:：]$/, "").toLowerCase();
-	// Not translated before they are what they should be, see "Order of work" in SYNC.md. To be taken out with the last step.
-	const LATER = /^(?:App\/)?(?:Sync|Settings\/Devices)(?:\/|$)/, waiting = [];
 	// Texts that tell the user to press something have to call it by its name
 	const named = {"Merge/WholeHint": ["Merge/KeepBoth", "Merge/KeepMine"], "Links/HintComputer": ["App/Page/Link"], "Links/HintPhone": ["App/Phone/LinkToWiki", "App/Page/CopyLink"], "Settings/Keys/PhoneNote": ["App/Phone/NewNote"], "Settings/Folders/Text": ["Row/Advanced"], "Settings/Folders/Editions": ["Toolbar/CreateWiki"],
+		"Sync/NoDevice": ["Settings/Devices"], "Sync/UseBothHint": ["Sync/UseBoth"], "Settings/Devices/JoinHint": ["Settings/Devices/Add"], "Settings/Devices/Scan": ["Toolbar/Settings", "Settings/Devices", "Settings/Devices/Join"], "Settings/Devices/How": ["Row/Advanced", "Sync/Button"], "App/Sync/ScanHint": ["Toolbar/Settings", "Settings/Devices", "Settings/Devices/Add"],
 		"Help/Usage/Text": ["Toolbar/AddWiki", "Toolbar/AddWikiFile", "Toolbar/AddWikiFolder", "Toolbar/CreateWiki", "Row/Open", "Row/Reveal", "Row/History", "Row/Remove", "Row/Advanced", "Advanced/EnableBackups", "Advanced/RevealBackups", "Advanced/Links", "Advanced/Plugins", "Advanced/ToFolder", "Advanced/ToFile", "Advanced/Host", "Advanced/Port", "Advanced/Credentials", "Advanced/Readers", "Advanced/Writers"]};
 	for(const name of fs.readdirSync(path.join(root, "translations")).filter(f => fs.statSync(path.join(root, "translations", f)).isDirectory())) {
 		// Some have only what is different from the language they build on
 		const texts = Object.assign({}, list().find(f => f.name === name).dependents ? Object.assign({}, name.startsWith("en") ? english : {}, speech(name).texts) : own(name)), base = key => english[key] === undefined ? english[key.replace(/[^/]*$/, "other")] : english[key];
 		const lacks = keys.filter(key => !(key in texts) && !/\/one$/.test(key));
-		assert.equal(lacks.filter(key => !LATER.test(key)).join("\n"), "", name + " lacks these");
-		if(lacks.length) { waiting.push(name); }
+		assert.equal(lacks.join("\n"), "", name + " lacks these");
 		for(const key of Object.keys(texts)) {
 			assert(typeof base(key) === "string", name + " has a text that English has not: " + key);
 			const few = /\/(?:zero|one|two)$/.test(key);
@@ -68,7 +66,6 @@ function translations() {
 		for(const key of plurals) {
 			for(const form of Object.keys(numbers)) {
 				const text = texts[key + "/" + form];
-				if(LATER.test(key) && lacks.includes(key + "/other")) { continue; }
 				// Where the English text is the same for one and for several, the form for one may be missing
 				assert(text || numbers[form].every(n => n < 2) && !(key + "/one" in english) || form === "other", name + " lacks " + key + "/" + form + ", for " + numbers[form].slice(0, 5));
 				assert(!text || text.includes("$1") || numbers[form].length === 1, name + ": " + key + "/" + form + " needs $1, it is for " + numbers[form].slice(0, 5));
@@ -78,7 +75,6 @@ function translations() {
 		const file = path.join(root, "translations", name, "TiddlyDesktop.multids"), lines = (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "").split("\n").filter(l => /^\w[\w/]*:/.test(l)).map(l => l.split(":")[0]);
 		assert.equal(lines.filter((key, i) => lines.indexOf(key) !== i).join("\n"), "", name + " has these twice");
 	}
-	if(waiting.length) { console.log("NOTE The texts of the sync are not translated yet: " + waiting.join(", ")); }
 	// Swiss German is written without ß, and with other quotation marks
 	const german = own("de-DE"), swiss = speech("de-CH").texts;
 	for(const key of Object.keys(german)) { assert.equal(swiss[key], german[key].replace(/ß/g, "ss").replace(/„/g, "«").replace(/“/g, "»"), "de-CH: " + key); }

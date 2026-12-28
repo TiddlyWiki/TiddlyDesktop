@@ -1,7 +1,7 @@
 # Sync between computer and phone
 
 The design, and how far it has been built. Between computers and with a phone it works, for wikis in one file, wiki folders, and the pictures and
-other files that belong to them. What is missing are the translations, see "Order of work".
+other files that belong to them.
 
 | | |
 |---|---|
@@ -202,7 +202,7 @@ Not tried: a real network with a real phone, and what the firewalls of Windows a
 3. *Done:* computer to computer, with *Devices* in the settings and *sync* in the wiki list.
 4. *Done:* the phone.
 5. *Done:* wiki folders and attachments. Both devices need this version for it: an older one is told to be brought up to date.
-6. All languages. A review of the security by itself was done before the first test build, and what it found is fixed: see *Safety*.
+6. *Done:* all languages. A review of the security by itself was done before the first test build, and what it found is fixed: see *Safety*.
 
 After step 3 and step 4 there is something to try.
 

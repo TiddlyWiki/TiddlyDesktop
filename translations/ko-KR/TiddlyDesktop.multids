@@ -156,6 +156,44 @@ Merge/Kept: 두 버전 모두 위키의 버전 기록에 남습니다.
 Merge/Beside: 내 버전을 별도의 파일로 저장했습니다: $1
 Merge/Saved: 저장했습니다.
 
+Sync/Button: 동기화
+Sync/ButtonHint: 이 위키를 여러 기기에서 똑같이 유지합니다
+Sync/Title: 이 위키를 똑같이 유지할 기기:
+Sync/NoDevice: 아직 등록된 다른 기기가 없습니다. 설정의 “기기”에서 추가할 수 있습니다.
+Sync/OpenSettings: 설정 열기
+Sync/IsItTheSame: “$1” 기기에 이름이 같은 위키가 이미 있습니다. 같은 위키인가요?
+Sync/ItIs: 예, $1 위키입니다
+Sync/MakeNew: 아니요, 그 기기에 새로 만듭니다
+Sync/Stop: 동기화를 중지해도 파일은 두 기기에 그대로 남습니다.
+Sync/Synced: $1 기기와 동기화됨
+Sync/Working: $1 기기와 동기화하는 중…
+Sync/Waiting: $1 기기에 연결되면 동기화됨
+Sync/NotYet: 아직 $1 기기와 동기화되지 않음
+Sync/WaitsFor: $1 기기에서 허용해야 함
+Sync/Asks: “$1” 기기에서 이 위키를 함께 동기화하려고 합니다.
+Sync/AsksHint: 허용하면 그 기기가 이 위키의 모든 내용을 받게 되며, 위키를 변경할 수도 있습니다.
+Sync/Agree: 허용
+Sync/Refuse: 허용 안 함
+Sync/Failed: $1 기기와 동기화하지 못함
+Sync/Fetching/other: 이미지와 기타 첨부 파일 $1개를 전송하는 중
+Sync/Stay/other: 첨부 파일 $1개는 원래 있던 기기에만 남습니다. 이 위키의 폴더에 없거나, 이미지, 오디오, 동영상, PDF 중 어느 것도 아니기 때문입니다.
+Sync/Away: 연결되지 않음
+Sync/Decide/other: 버전을 선택할 티들러 $1개
+Sync/DecideWhole: 버전 선택
+Sync/Rows: 다음 티들러는 두 기기가 연결되어 있지 않은 동안 이 기기와 “$1” 기기 양쪽에서 변경되었습니다. 나머지는 이미 모두 동기화되었습니다. 두 기기에서 어느 버전을 사용할까요?
+Sync/Whole: 이 위키는 두 기기가 연결되어 있지 않은 동안 이 기기와 “$1” 기기 양쪽에서 변경되었습니다. 위키가 암호화되어 있어 두 버전을 합칠 수 없습니다. 두 기기에서 어느 버전을 사용할까요?
+Sync/Here: 이 기기
+Sync/There: $1 기기
+Sync/Use: 선택한 버전 사용
+Sync/UseHere: 이 기기의 버전
+Sync/UseThere: $1 기기의 버전
+Sync/UseBoth: 둘 다 유지
+Sync/UseBothHint: “둘 다 유지”를 선택하면 컴퓨터의 버전을 사용하고, 다른 버전은 컴퓨터에 별도의 파일로 저장합니다.
+Sync/Kept: 다른 버전은 위키의 버전 기록에 남습니다.
+Sync/Changed: 그사이에 변경된 내용이 있습니다. 다음 티들러를 다시 확인하세요:
+Sync/Done: 선택한 내용을 적용했습니다. 이제 두 기기의 내용이 같습니다.
+Sync/Beside: 이제 두 기기의 내용이 같습니다. 다른 버전은 컴퓨터에 별도의 파일로 저장했습니다: $1
+
 Settings/Window: TiddlyDesktop 설정
 Settings/Version: 버전 $1
 Settings/Missing: 티들러가 없습니다.
@@ -163,6 +201,45 @@ Settings/ResetToDefault: 기본값으로 재설정
 
 Settings/Backups: 백업
 Settings/Backups/Classic: (~TiddlyWiki 클래식 위키의 백업은 해당 위키 안에서 관리합니다. ~AdvancedOptions의 “txtBackupFolder”를 참고하세요.)
+
+Settings/Devices: 기기
+Settings/Devices/Text: 위키를 여러 기기에서 똑같이 유지하세요. 한 기기에서 쓴 내용은 저장하고 몇 초 뒤면 다른 기기에도 나타납니다. 내용은 암호화되어 내 네트워크 안에서 기기 간에 직접 전송되며, 서버를 거치지 않습니다.
+Settings/Devices/Add: 기기 추가…
+Settings/Devices/AddHint: 이 컴퓨터가 중심이 되고, 다른 기기는 모두 이 컴퓨터와 동기화합니다. 가장 자주 켜 두는 컴퓨터가 좋습니다.
+Settings/Devices/Join: 컴퓨터에 연결…
+Settings/Devices/JoinHint: 다른 컴퓨터가 중심이 됩니다. 먼저 그 컴퓨터에서 “기기 추가”를 선택하세요.
+Settings/Devices/Scan: 휴대전화의 TiddlyDesktop에서 “설정”, “기기”, “컴퓨터에 연결”을 차례로 선택하고 코드를 스캔하세요. 다른 컴퓨터를 연결하려면 코드를 복사해서 그 컴퓨터에 붙여넣으세요.
+Settings/Devices/OneTime: 이 코드는 기기 한 대에서만, 5분 동안 사용할 수 있습니다.
+Settings/Devices/CopyCode: 코드 복사
+Settings/Devices/Copied: 복사됨
+Settings/Devices/ScanCode: 코드 스캔…
+Settings/Devices/Paste: 여기에 코드 붙여넣기
+Settings/Devices/PasteInstead: 또는 여기에 코드 붙여넣기
+Settings/Devices/Connect: 연결
+Settings/Devices/Connecting: 연결하는 중…
+Settings/Devices/Compare: “$1” 기기가 이 컴퓨터와 동기화하려고 합니다. 그 기기에도 이 숫자가 표시되나요?
+Settings/Devices/CompareThere: 컴퓨터에도 이 숫자가 표시되나요?
+Settings/Devices/Yes: 예, 허용합니다
+Settings/Devices/Same: 예, 같습니다
+Settings/Devices/No: 아니요
+Settings/Devices/Own: 본인의 기기만 허용하세요. 위키에는 프로그램이 들어 있을 수 있으므로, 내 위키에 쓸 수 있는 사람은 위키가 할 수 있는 모든 일을 할 수 있습니다.
+Settings/Devices/AllowThere: 이제 상대 기기에서도 확인하세요.
+Settings/Devices/Connected: 연결됨
+Settings/Devices/LastSeen: 마지막 연결: $1
+Settings/Devices/Count/other: 위키 $1개
+Settings/Devices/Hub: 이 기기는 “$1” 기기와 동기화합니다.
+Settings/Devices/HubAway: 지금은 “$1” 기기에 연결할 수 없습니다. 그 기기에서 TiddlyDesktop이 실행 중이어야 하고, 두 기기가 같은 네트워크에 있어야 합니다.
+Settings/Devices/HubRefused: “$1” 기기에 이 기기가 더 이상 등록되어 있지 않습니다. 연결을 끊은 다음 새 코드로 다시 연결하세요.
+Settings/Devices/How: 위키를 동기화하려면 위키 목록에서 ''고급''을 열고 ''동기화''를 선택하세요.
+Settings/Devices/Now: 지금 동기화
+Settings/Devices/Leave: 연결 끊기
+Settings/Devices/Address: 컴퓨터 주소
+Settings/Devices/AddressHint: VPN을 사용할 때처럼 컴퓨터를 자동으로 찾지 못하는 경우에만 필요합니다.
+Settings/Devices/Name: 이 기기의 이름
+Settings/Devices/Folder: 다른 기기의 위키를 저장할 폴더
+Settings/Devices/Choose: 다른 폴더 선택…
+Settings/Devices/Port: 다른 기기는 포트 $1번으로 이 컴퓨터에 연결합니다 (TCP, 컴퓨터를 찾을 때는 UDP). 방화벽에서 허용할지 물으면 개인 네트워크에서 허용하세요.
+Settings/Devices/Phone: 휴대전화에서는 TiddlyDesktop이 열려 있는 동안 위키가 동기화됩니다.
 
 Settings/Flags: Chromium 플래그
 Settings/Flags/Text: 이 플래그는 ~TiddlyDesktop에 들어 있는 브라우저 구성 요소인 Chromium을 제어합니다.
@@ -446,3 +523,30 @@ App/Phone/SearchWikis: 다른 위키 검색
 App/Phone/LinkCopied: 링크 복사됨
 App/Phone/PullHint: 위키를 맨 위에서 아래로 당기면 텍스트를 찾거나 크기를 바꿀 수 있습니다
 App/Phone/NoHelper: 이 기기에서 TiddlyDesktop의 도우미 프로세스가 시작되지 않습니다.
+
+App/Sync/NotUnicode: 이 위키는 UTF-8로 작성되지 않아 동기화할 수 없습니다. 위키를 열고 한 번 저장하세요.
+App/Sync/NotAWiki: 상대 기기에서 보낸 것은 TiddlyWiki가 아닙니다.
+App/Sync/PortTaken: 다른 프로그램이 포트 $1번을 사용하고 있습니다.
+App/Sync/OtherKind: 상대 기기에서 이 위키와 종류가 다른 위키를 보냈습니다. 아무것도 변경하지 않았습니다.
+App/Sync/TooMany: 하루에 추가할 수 있는 수를 넘었습니다. 상대 기기는 하루에 $1개까지 추가할 수 있습니다.
+App/Sync/NoLink: 이 위키는 더 이상 동기화되지 않습니다.
+App/Sync/OtherVersion: 두 기기의 TiddlyDesktop 버전이 달라 서로 호환되지 않습니다. 둘 다 최신 버전으로 업데이트하세요.
+App/Sync/Away: 지금은 “$1” 기기에 연결할 수 없습니다.
+App/Sync/WrongThere: “$1” 기기에서 문제가 발생했습니다. 다시 시도하세요.
+App/Sync/Missing: 이 위키가 없습니다.
+App/Sync/Includes: 이 위키 폴더는 다른 위키를 포함합니다 (tiddlywiki.info의 “includeWikis”). 이런 위키는 동기화할 수 없습니다.
+App/Sync/NoServer: 이 위키 폴더는 자동으로 저장되지 않아 동기화할 수 없습니다. tiddlywiki.info에 “tiddlywiki/tiddlyweb” 및 “tiddlywiki/filesystem” 플러그인이 있어야 합니다.
+App/Sync/NotWritten: 받은 내용을 위키 폴더에 쓸 수 없습니다. 디스크가 가득 찼거나 폴더가 쓰기 금지되어 있지 않은지 확인하세요.
+App/Sync/NoRoom: 이 기기에 모든 첨부 파일을 저장할 공간이 부족합니다.
+App/Sync/TooLarge: “$1” 파일이 너무 커서 동기화할 수 없습니다.
+App/Sync/NotReached: 컴퓨터에 연결할 수 없습니다. 두 기기가 같은 네트워크에 있어야 하며, 방화벽이 연결을 막고 있을 수도 있습니다.
+App/Sync/IsDevice: 이 기기는 이미 “$1” 기기와 동기화하고 있습니다. 다른 기기는 그곳에서 추가하세요.
+App/Sync/IsMiddle: 다른 기기가 이미 이 컴퓨터와 동기화하고 있습니다. 먼저 그 기기를 목록에서 제거하세요.
+App/Sync/TooLate: 5분 안에 코드를 사용하지 않았습니다.
+App/Sync/Broken: 연결이 끊어졌습니다. 새 코드로 다시 시도하세요.
+App/Sync/Refused: 컴퓨터에서 연결을 허용하지 않았습니다.
+App/Sync/RefusedThere: 상대 기기에서 연결을 허용하지 않았습니다.
+App/Sync/NoCode: TiddlyDesktop의 코드가 아닙니다.
+App/Sync/CodeUsed: 이 코드는 이미 사용되었거나 너무 오래되었습니다. 새 코드를 만드세요.
+App/Sync/ScanHint: 컴퓨터에서 “설정”, “기기”, “기기 추가”를 차례로 선택한 다음 카메라로 코드를 비추세요.
+App/Sync/NoCamera: TiddlyDesktop에서 카메라를 사용할 수 없습니다. 대신 컴퓨터에서 코드를 복사해 이 기기로 보낸 다음 붙여넣으세요.

@@ -162,6 +162,50 @@ Merge/Kept: שתי הגרסאות נשארות בהיסטוריה של הווי�
 Merge/Beside: הגרסה שלך נמצאת עכשיו בקובץ נפרד: $1
 Merge/Saved: נשמר.
 
+Sync/Button: סנכרון
+Sync/ButtonHint: להשאיר את הוויקי הזה זהה בכמה מכשירים
+Sync/Title: להשאיר את הוויקי הזה זהה במכשירים:
+Sync/NoDevice: עדיין לא מוכר אף מכשיר אחר. אפשר להוסיף מכשיר בהגדרות, תחת ״מכשירים״.
+Sync/OpenSettings: פתיחת ההגדרות
+Sync/IsItTheSame: במכשיר ״$1״ כבר יש ויקי בשם הזה. האם זה אותו ויקי?
+Sync/ItIs: כן, זה $1
+Sync/MakeNew: לא, ליצור שם ויקי חדש
+Sync/Stop: אם מפסיקים את הסנכרון, הקבצים נשארים בשני המכשירים.
+Sync/Synced: מסונכרן עם המכשיר $1
+Sync/Working: מסתנכרן עם המכשיר $1…
+Sync/Waiting: יעבור למכשיר $1 ברגע שיהיה חיבור אליו
+Sync/NotYet: עדיין לא סונכרן עם המכשיר $1
+Sync/WaitsFor: צריך לאפשר את זה במכשיר $1
+Sync/Asks: המכשיר ״$1״ מבקש שהוויקי הזה יהיה גם אצלו, ושהשניים יישארו זהים.
+Sync/AsksHint: הוא יקבל את כל מה שיש בוויקי הזה, ויוכל לשנות אותו.
+Sync/Agree: לאפשר
+Sync/Refuse: לא לאפשר
+Sync/Failed: לא סונכרן עם המכשיר $1
+Sync/Fetching/one: קובץ מצורף אחד (תמונה או קובץ אחר) עדיין בדרך
+Sync/Fetching/two: שני קבצים מצורפים (תמונות או קבצים אחרים) עדיין בדרך
+Sync/Fetching/other: $1 קבצים מצורפים (תמונות וקבצים אחרים) עדיין בדרך
+Sync/Stay/one: קובץ מצורף אחד נשאר במכשיר שבו הוא נמצא: הוא לא בתיקייה של הוויקי הזה, או שהוא לא תמונה, צליל, סרטון או PDF.
+Sync/Stay/two: שני קבצים מצורפים נשארים במכשיר שבו הם נמצאים: הם לא בתיקייה של הוויקי הזה, או שהם לא תמונות, צלילים, סרטונים או קובצי PDF.
+Sync/Stay/other: $1 קבצים מצורפים נשארים במכשיר שבו הם נמצאים: הם לא בתיקייה של הוויקי הזה, או שהם לא תמונות, צלילים, סרטונים או קובצי PDF.
+Sync/Away: לא מחובר
+Sync/Decide/one: בחירת גרסה לטידלר אחד
+Sync/Decide/two: בחירת גרסה לשני טידלרים
+Sync/Decide/other: בחירת גרסה ל־$1 טידלרים
+Sync/DecideWhole: בחירת גרסה
+Sync/Rows: הטידלרים האלה השתנו כאן וגם במכשיר ״$1״ בזמן ששני המכשירים לא היו מחוברים. כל השאר כבר סונכרן. איזו גרסה צריכה להיות בשניהם?
+Sync/Whole: הוויקי הזה השתנה כאן וגם במכשיר ״$1״ בזמן ששני המכשירים לא היו מחוברים. הוא מוצפן, ולכן אי אפשר למזג את שתי הגרסאות. איזו גרסה צריכה להיות בשני המכשירים?
+Sync/Here: במכשיר הזה
+Sync/There: במכשיר $1
+Sync/Use: החלת הבחירות שלי
+Sync/UseHere: הגרסה של המכשיר הזה
+Sync/UseThere: הגרסה של המכשיר $1
+Sync/UseBoth: להשאיר את שתיהן
+Sync/UseBothHint: עם ״להשאיר את שתיהן״ הגרסה של המחשב היא הקובעת, והגרסה האחרת נשמרת בקובץ נפרד במחשב.
+Sync/Kept: הגרסה האחרת נשארת בהיסטוריה של הוויקי.
+Sync/Changed: משהו השתנה בינתיים. צריך לעבור שוב על הטידלרים האלה:
+Sync/Done: הבחירה בוצעה. עכשיו הוויקי זהה בשני המכשירים.
+Sync/Beside: עכשיו הוויקי זהה בשני המכשירים. הגרסה האחרת נמצאת במחשב, בקובץ נפרד: $1
+
 Settings/Window: ההגדרות של TiddlyDesktop
 Settings/Version: גרסה $1
 Settings/Missing: הטידלר הזה חסר.
@@ -169,6 +213,47 @@ Settings/ResetToDefault: איפוס לברירת המחדל
 
 Settings/Backups: גיבויים
 Settings/Backups/Classic: (הגיבויים של ויקים מסוג ~TiddlyWiki Classic מוגדרים בתוך הוויקי עצמו, ראו ״txtBackupFolder״ ב־~AdvancedOptions.)
+
+Settings/Devices: מכשירים
+Settings/Devices/Text: כך הוויקים שלך נשארים זהים בכמה מכשירים: מה שכותבים באחד מהם מופיע באחרים כמה שניות אחרי השמירה. הכול עובר ממכשיר למכשיר ברשת שלך, מוצפן, ולא דרך שום שרת.
+Settings/Devices/Add: הוספת מכשיר…
+Settings/Devices/AddHint: המחשב הזה נמצא במרכז, וכל המכשירים האחרים מסתנכרנים איתו. הכי כדאי לבחור במחשב שפועל רוב הזמן.
+Settings/Devices/Join: התחברות למחשב…
+Settings/Devices/JoinHint: מחשב אחר נמצא במרכז. קודם צריך לבחור בו ״הוספת מכשיר״.
+Settings/Devices/Scan: סורקים את הקוד עם TiddlyDesktop בטלפון: ״הגדרות״, ״מכשירים״, ״התחברות למחשב״. כדי לחבר מחשב אחר, מעתיקים את הקוד ומדביקים אותו שם.
+Settings/Devices/OneTime: הקוד תקף למכשיר אחד ולמשך חמש דקות.
+Settings/Devices/CopyCode: העתקת הקוד
+Settings/Devices/Copied: הועתק
+Settings/Devices/ScanCode: סריקת הקוד…
+Settings/Devices/Paste: כאן מדביקים את הקוד
+Settings/Devices/PasteInstead: או מדביקים כאן את הקוד
+Settings/Devices/Connect: התחברות
+Settings/Devices/Connecting: מתבצעת התחברות…
+Settings/Devices/Compare: המכשיר ״$1״ רוצה להסתנכרן עם המחשב הזה. האם גם הוא מציג את המספר הזה?
+Settings/Devices/CompareThere: האם גם המחשב מציג את המספר הזה?
+Settings/Devices/Yes: כן, לאפשר
+Settings/Devices/Same: כן, אותו מספר
+Settings/Devices/No: לא
+Settings/Devices/Own: יש לאפשר רק מכשירים שלך. ויקי יכול להכיל תוכנות, ולכן מי שיכול לכתוב בוויקי שלך יכול לעשות כל מה שוויקי יכול לעשות.
+Settings/Devices/AllowThere: עכשיו צריך לאשר את זה גם במכשיר האחר.
+Settings/Devices/Connected: מחובר
+Settings/Devices/LastSeen: חיבור אחרון: $1
+Settings/Devices/Count/one: ויקי אחד
+Settings/Devices/Count/two: שני ויקים
+Settings/Devices/Count/other: $1 ויקים
+Settings/Devices/Hub: המכשיר הזה מסתנכרן עם המחשב ״$1״.
+Settings/Devices/HubAway: כרגע אי אפשר להגיע למחשב ״$1״. TiddlyDesktop צריך לפעול בו, ושני המכשירים צריכים להיות באותה רשת.
+Settings/Devices/HubRefused: המחשב ״$1״ כבר לא מכיר את המכשיר הזה. צריך לנתק את החיבור ולהתחבר שוב עם קוד חדש.
+Settings/Devices/How: כדי לסנכרן ויקי, פותחים את ''מתקדם'' ברשימת הוויקים ובוחרים ''סנכרון''.
+Settings/Devices/Now: סנכרון עכשיו
+Settings/Devices/Leave: ניתוק החיבור
+Settings/Devices/Address: כתובת המחשב
+Settings/Devices/AddressHint: נחוצה רק אם המחשב לא מתגלה מעצמו, למשל ב־VPN.
+Settings/Devices/Name: שם המכשיר הזה
+Settings/Devices/Folder: תיקייה לוויקים ממכשירים אחרים
+Settings/Devices/Choose: בחירת תיקייה אחרת…
+Settings/Devices/Port: המכשירים האחרים מתחברים למחשב הזה דרך פורט $1 (TCP, וגם UDP כדי למצוא אותו). אם חומת אש שואלת, צריך לאפשר את הפורט הזה ברשתות פרטיות.
+Settings/Devices/Phone: בטלפון, הוויקים מסתנכרנים כל עוד TiddlyDesktop פתוח.
 
 Settings/Flags: אפשרויות Chromium
 Settings/Flags/Text: האפשרויות האלה שולטות ב־Chromium, הדפדפן שפועל בתוך ~TiddlyDesktop.
@@ -462,3 +547,30 @@ App/Phone/SearchWikis: חיפוש בוויקים האחרים שלך
 App/Phone/LinkCopied: הקישור הועתק
 App/Phone/PullHint: מושכים ויקי מלמעלה למטה כדי לחפש בו טקסט או לשנות את הגודל שלו
 App/Phone/NoHelper: תהליך העזר של TiddlyDesktop לא עולה במכשיר הזה.
+
+App/Sync/NotUnicode: הוויקי הזה לא כתוב ב־UTF-8, ולכן אי אפשר לסנכרן אותו. צריך לפתוח אותו ולשמור אותו פעם אחת.
+App/Sync/NotAWiki: מה שהמכשיר האחר שלח הוא לא TiddlyWiki.
+App/Sync/PortTaken: תוכנה אחרת משתמשת בפורט $1.
+App/Sync/OtherKind: המכשיר האחר שלח ויקי מסוג אחר מזה של הוויקי הזה. דבר לא השתנה.
+App/Sync/TooMany: זה יותר מדי ליום אחד. המכשיר האחר יכול להוסיף עד $1.
+App/Sync/NoLink: הוויקי הזה כבר לא מסונכרן.
+App/Sync/OtherVersion: בשני המכשירים יש גרסאות שונות של TiddlyDesktop שלא מבינות זו את זו. צריך לעדכן את שתיהן.
+App/Sync/Away: כרגע אי אפשר להגיע למכשיר ״$1״.
+App/Sync/WrongThere: משהו השתבש במכשיר ״$1״. אפשר לנסות שוב.
+App/Sync/Missing: הוויקי הזה לא קיים.
+App/Sync/Includes: תיקיית הוויקי הזאת כוללת ויקים אחרים (״includeWikis״ בקובץ tiddlywiki.info שלה). ויקי כזה אי אפשר לסנכרן.
+App/Sync/NoServer: אי אפשר לסנכרן את תיקיית הוויקי הזאת, כי היא לא שומרת מעצמה. היא צריכה את הפלאגינים ״tiddlywiki/tiddlyweb״ ו־״tiddlywiki/filesystem״ בקובץ tiddlywiki.info שלה.
+App/Sync/NotWritten: לא ניתן היה לכתוב לתיקיית הוויקי את מה שהגיע. האם הדיסק מלא, או שהתיקייה מוגנת?
+App/Sync/NoRoom: אין במכשיר הזה מספיק מקום לכל הקבצים המצורפים.
+App/Sync/TooLarge: הקובץ ״$1״ גדול מדי לסנכרון.
+App/Sync/NotReached: אי אפשר להגיע למחשב. שני המכשירים צריכים להיות באותה רשת, וייתכן שחומת אש חוסמת את החיבור.
+App/Sync/IsDevice: המכשיר הזה כבר מסתנכרן עם המחשב ״$1״. מכשירים אחרים צריך להוסיף שם.
+App/Sync/IsMiddle: מכשירים אחרים כבר מסתנכרנים עם המחשב הזה. קודם צריך להסיר אותם.
+App/Sync/TooLate: הקוד לא נוצל תוך חמש דקות.
+App/Sync/Broken: החיבור נותק. אפשר לנסות שוב עם קוד חדש.
+App/Sync/Refused: המחשב לא אישר את זה.
+App/Sync/RefusedThere: המכשיר האחר לא אישר את זה.
+App/Sync/NoCode: זה לא קוד של TiddlyDesktop.
+App/Sync/CodeUsed: הקוד הזה כבר נוצל או שהוא ישן מדי. צריך ליצור קוד חדש.
+App/Sync/ScanHint: במחשב בוחרים ״הגדרות״, ״מכשירים״, ״הוספת מכשיר״, ומחזיקים את המצלמה מול הקוד.
+App/Sync/NoCamera: אין ל־TiddlyDesktop אפשרות להשתמש במצלמה. במקום זאת אפשר להעתיק את הקוד במחשב, לשלוח אותו למכשיר הזה ולהדביק אותו.

@@ -157,6 +157,47 @@ Merge/Kept: Ambas as versões ficam no histórico da wiki.
 Merge/Beside: A sua versão está agora num ficheiro separado: $1
 Merge/Saved: Guardado.
 
+Sync/Button: sincronizar
+Sync/ButtonHint: Manter esta wiki igual em vários dispositivos
+Sync/Title: Manter esta wiki igual em:
+Sync/NoDevice: Ainda não há outros dispositivos. Pode adicionar um nas definições, em «Dispositivos».
+Sync/OpenSettings: Abrir as definições
+Sync/IsItTheSame: Em «$1» já existe uma wiki com este nome. É a mesma wiki?
+Sync/ItIs: Sim, é $1
+Sync/MakeNew: Não, criar lá uma nova
+Sync/Stop: Se parar a sincronização, cada dispositivo fica com os seus próprios ficheiros.
+Sync/Synced: sincronizada com $1
+Sync/Working: a sincronizar com $1 …
+Sync/Waiting: vai para $1 assim que houver ligação
+Sync/NotYet: ainda não sincronizada com $1
+Sync/WaitsFor: tem de ser permitida em $1
+Sync/Asks: «$1» também quer ter esta wiki e mantê-la igual em ambos os dispositivos.
+Sync/AsksHint: Esse dispositivo recebe então tudo o que está nesta wiki e pode alterá-la.
+Sync/Agree: Permitir
+Sync/Refuse: Não permitir
+Sync/Failed: não sincronizada com $1
+Sync/Fetching/one: $1 imagem ou outro anexo ainda está a caminho
+Sync/Fetching/other: $1 imagens e outros anexos ainda estão a caminho
+Sync/Stay/one: $1 anexo fica no dispositivo em que está: não se encontra na pasta desta wiki, ou não é uma imagem, um som, um vídeo nem um PDF.
+Sync/Stay/other: $1 anexos ficam no dispositivo em que estão: não se encontram na pasta desta wiki, ou não são imagens, sons, vídeos nem PDF.
+Sync/Away: sem ligação
+Sync/Decide/one: $1 tiddler por decidir
+Sync/Decide/other: $1 tiddlers por decidir
+Sync/DecideWhole: escolher uma versão
+Sync/Rows: Estes tiddlers foram alterados aqui e em «$1» enquanto não havia ligação entre os dois dispositivos. Tudo o resto já está sincronizado. Com que versão devem ficar ambos?
+Sync/Whole: Esta wiki foi alterada aqui e em «$1» enquanto não havia ligação entre os dois dispositivos. Está encriptada, por isso não é possível combinar as duas versões. Com qual delas devem ficar ambos?
+Sync/Here: Neste dispositivo
+Sync/There: Em $1
+Sync/Use: Usar o que escolhi
+Sync/UseHere: A deste dispositivo
+Sync/UseThere: A de $1
+Sync/UseBoth: Manter ambas
+Sync/UseBothHint: Com «Manter ambas», é usada a versão do computador, e a outra fica também no computador, num ficheiro separado.
+Sync/Kept: A outra versão fica no histórico da wiki.
+Sync/Changed: Entretanto, alguma coisa foi alterada. Veja estes tiddlers novamente:
+Sync/Done: Decidido. A wiki está agora igual em ambos os dispositivos.
+Sync/Beside: A wiki está agora igual em ambos os dispositivos. A outra versão está no computador, num ficheiro separado: $1
+
 Settings/Window: Definições do TiddlyDesktop
 Settings/Version: Versão $1
 Settings/Missing: Falta este tiddler.
@@ -164,6 +205,46 @@ Settings/ResetToDefault: Repor predefinição
 
 Settings/Backups: Cópias de segurança
 Settings/Backups/Classic: (As cópias de segurança das wikis com ~TiddlyWiki Classic são geridas na própria wiki – veja "txtBackupFolder" em ~AdvancedOptions).
+
+Settings/Devices: Dispositivos
+Settings/Devices/Text: Mantenha as suas wikis iguais em vários dispositivos: o que escreve num deles está nos outros poucos segundos depois de ser guardado. Passa de dispositivo para dispositivo, encriptado, na sua própria rede e sem nenhum servidor pelo meio.
+Settings/Devices/Add: Adicionar dispositivo…
+Settings/Devices/AddHint: Este computador fica no centro, e todos os outros dispositivos sincronizam com ele. O ideal é escolher o computador que está mais tempo ligado.
+Settings/Devices/Join: Ligar a um computador…
+Settings/Devices/JoinHint: Outro computador fica no centro. Escolha lá primeiro «Adicionar dispositivo».
+Settings/Devices/Scan: Leia o código com o TiddlyDesktop no seu telemóvel: «Definições», «Dispositivos», «Ligar a um computador». Para outro computador, copie o código e cole-o lá.
+Settings/Devices/OneTime: O código serve para um só dispositivo e é válido durante cinco minutos.
+Settings/Devices/CopyCode: Copiar código
+Settings/Devices/Copied: Copiado
+Settings/Devices/ScanCode: Ler código…
+Settings/Devices/Paste: Cole o código aqui
+Settings/Devices/PasteInstead: Ou cole o código aqui
+Settings/Devices/Connect: Ligar
+Settings/Devices/Connecting: A ligar …
+Settings/Devices/Compare: «$1» quer sincronizar com este computador. Este número também aparece lá?
+Settings/Devices/CompareThere: Este número também aparece no computador?
+Settings/Devices/Yes: Sim, permitir
+Settings/Devices/Same: Sim, aparece
+Settings/Devices/No: Não
+Settings/Devices/Own: Permita apenas os seus próprios dispositivos. Uma wiki pode conter programas, por isso quem puder escrever na sua wiki pode fazer tudo o que uma wiki pode fazer.
+Settings/Devices/AllowThere: Confirme agora também no outro dispositivo.
+Settings/Devices/Connected: ligado
+Settings/Devices/LastSeen: última ligação: $1
+Settings/Devices/Count/one: $1 wiki
+Settings/Devices/Count/other: $1 wikis
+Settings/Devices/Hub: Este dispositivo sincroniza com «$1».
+Settings/Devices/HubAway: De momento, não é possível aceder a «$1». O TiddlyDesktop tem de estar em execução lá, e ambos os dispositivos têm de estar na mesma rede.
+Settings/Devices/HubRefused: «$1» já não conhece este dispositivo. Termine a ligação e volte a ligar com um novo código.
+Settings/Devices/How: Para sincronizar uma wiki, abra ''avançado'' na lista de wikis e escolha ''sincronizar''.
+Settings/Devices/Now: Sincronizar agora
+Settings/Devices/Leave: Terminar ligação
+Settings/Devices/Address: Endereço do computador
+Settings/Devices/AddressHint: Só é necessário se o computador não for encontrado automaticamente, por exemplo numa VPN.
+Settings/Devices/Name: Nome deste dispositivo
+Settings/Devices/Folder: Pasta para wikis de outros dispositivos
+Settings/Devices/Choose: Escolher outra pasta…
+Settings/Devices/Port: Os outros dispositivos acedem a este computador pela porta $1 (TCP, e UDP para o encontrar). Se uma firewall perguntar, permita o acesso em redes privadas.
+Settings/Devices/Phone: Num telemóvel, as wikis são sincronizadas enquanto o TiddlyDesktop estiver aberto.
 
 Settings/Flags: Opções do Chromium
 Settings/Flags/Text: Estas opções controlam o Chromium, o navegador dentro do ~TiddlyDesktop.
@@ -451,3 +532,30 @@ App/Phone/SearchWikis: Pesquisar nas suas outras wikis
 App/Phone/LinkCopied: Ligação copiada
 App/Phone/PullHint: Puxe uma wiki para baixo a partir do topo para localizar texto nela ou alterar o tamanho
 App/Phone/NoHelper: O processo auxiliar do TiddlyDesktop não arranca neste dispositivo.
+
+App/Sync/NotUnicode: Esta wiki não está escrita em UTF-8, por isso não pode ser sincronizada. Abra-a e guarde-a uma vez.
+App/Sync/NotAWiki: O que o outro dispositivo enviou não é uma TiddlyWiki.
+App/Sync/PortTaken: Outro programa já usa a porta $1.
+App/Sync/OtherKind: O outro dispositivo enviou uma wiki de um tipo diferente desta. Nada foi alterado.
+App/Sync/TooMany: Isso é demasiado para um só dia. O outro dispositivo pode adicionar, no máximo, $1.
+App/Sync/NoLink: Esta wiki já não é sincronizada.
+App/Sync/OtherVersion: Os dois dispositivos têm versões diferentes do TiddlyDesktop, que não se entendem entre si. Atualize ambas.
+App/Sync/Away: De momento, não é possível aceder a «$1».
+App/Sync/WrongThere: Algo correu mal em «$1». Tente novamente.
+App/Sync/Missing: Esta wiki não foi encontrada.
+App/Sync/Includes: Esta pasta wiki inclui outras wikis («includeWikis» no seu tiddlywiki.info). Uma wiki assim não pode ser sincronizada.
+App/Sync/NoServer: Esta pasta wiki não pode ser sincronizada, porque não guarda automaticamente. Precisa das extensões «tiddlywiki/tiddlyweb» e «tiddlywiki/filesystem» no seu tiddlywiki.info.
+App/Sync/NotWritten: Não foi possível escrever na pasta wiki o que foi recebido. O disco está cheio ou a pasta está protegida?
+App/Sync/NoRoom: Não há espaço suficiente neste dispositivo para todos os anexos.
+App/Sync/TooLarge: «$1» é demasiado grande para ser sincronizado.
+App/Sync/NotReached: Não é possível aceder ao computador. Ambos os dispositivos têm de estar na mesma rede, e pode haver uma firewall a impedir a ligação.
+App/Sync/IsDevice: Este dispositivo já sincroniza com «$1». Adicione lá os outros dispositivos.
+App/Sync/IsMiddle: Já há outros dispositivos a sincronizar com este computador. Remova-os primeiro.
+App/Sync/TooLate: O código não foi usado no prazo de cinco minutos.
+App/Sync/Broken: A ligação perdeu-se. Tente novamente com um novo código.
+App/Sync/Refused: A ligação não foi permitida no computador.
+App/Sync/RefusedThere: A ligação não foi permitida no outro dispositivo.
+App/Sync/NoCode: Este não é um código do TiddlyDesktop.
+App/Sync/CodeUsed: Este código já foi usado ou é demasiado antigo. Crie um novo.
+App/Sync/ScanHint: No computador, escolha «Definições», «Dispositivos», «Adicionar dispositivo» e aponte a câmara para o código.
+App/Sync/NoCamera: O TiddlyDesktop não consegue usar a câmara. Em vez disso, copie o código no computador, envie-o para este dispositivo e cole-o.

@@ -157,6 +157,47 @@ Merge/Kept: Beide versies blijven in de geschiedenis van de wiki.
 Merge/Beside: Jouw versie staat nu in een eigen bestand: $1
 Merge/Saved: Opgeslagen.
 
+Sync/Button: synchroniseren
+Sync/ButtonHint: Deze wiki op meerdere apparaten gelijk houden
+Sync/Title: Deze wiki gelijk houden op:
+Sync/NoDevice: Er zijn nog geen andere apparaten. Je kunt er een toevoegen in de instellingen, onder “Apparaten”.
+Sync/OpenSettings: Instellingen openen
+Sync/IsItTheSame: Op “$1” staat al een wiki met deze naam. Is het dezelfde wiki?
+Sync/ItIs: Ja, het is $1
+Sync/MakeNew: Nee, daar een nieuwe maken
+Sync/Stop: Als je stopt met synchroniseren, houden beide apparaten hun bestanden.
+Sync/Synced: gesynchroniseerd met $1
+Sync/Working: synchroniseren met $1 …
+Sync/Waiting: gaat naar $1 zodra er verbinding is
+Sync/NotYet: nog niet gesynchroniseerd met $1
+Sync/WaitsFor: moet op $1 worden toegestaan
+Sync/Asks: “$1” wil deze wiki ook hebben en op beide apparaten gelijk houden.
+Sync/AsksHint: Dat apparaat krijgt dan alles wat in deze wiki staat en kan het wijzigen.
+Sync/Agree: Toestaan
+Sync/Refuse: Niet toestaan
+Sync/Failed: niet gesynchroniseerd met $1
+Sync/Fetching/one: $1 afbeelding of andere bijlage is nog onderweg
+Sync/Fetching/other: $1 afbeeldingen en andere bijlagen zijn nog onderweg
+Sync/Stay/one: $1 bijlage blijft op het apparaat waar die staat: de bijlage staat niet in de map van deze wiki, of is geen afbeelding, geluid, video of pdf.
+Sync/Stay/other: $1 bijlagen blijven op het apparaat waar ze staan: ze staan niet in de map van deze wiki, of het zijn geen afbeeldingen, geluiden, video's of pdf's.
+Sync/Away: niet verbonden
+Sync/Decide/one: beslissen over $1 tiddler
+Sync/Decide/other: beslissen over $1 tiddlers
+Sync/DecideWhole: een versie kiezen
+Sync/Rows: Deze tiddlers zijn hier en op “$1” gewijzigd terwijl de twee apparaten niet met elkaar verbonden waren. Al het andere is al gesynchroniseerd. Welke versie moeten beide apparaten krijgen?
+Sync/Whole: Deze wiki is hier en op “$1” gewijzigd terwijl de twee apparaten niet met elkaar verbonden waren. De wiki is versleuteld, dus de twee versies kunnen niet worden samengevoegd. Welke versie moeten beide apparaten krijgen?
+Sync/Here: Op dit apparaat
+Sync/There: Op $1
+Sync/Use: Mijn keuze gebruiken
+Sync/UseHere: De versie van dit apparaat
+Sync/UseThere: De versie van $1
+Sync/UseBoth: Beide bewaren
+Sync/UseBothHint: Met “Beide bewaren” wordt de versie van de computer gebruikt. De andere versie komt op de computer in een eigen bestand.
+Sync/Kept: De andere versie blijft in de geschiedenis van de wiki.
+Sync/Changed: Er is intussen iets gewijzigd. Bekijk deze tiddlers nog een keer:
+Sync/Done: De keuze is gemaakt. De wiki is nu op beide apparaten gelijk.
+Sync/Beside: De wiki is nu op beide apparaten gelijk. De andere versie staat op de computer in een eigen bestand: $1
+
 Settings/Window: Instellingen van TiddlyDesktop
 Settings/Version: Versie $1
 Settings/Missing: Deze tiddler ontbreekt.
@@ -164,6 +205,46 @@ Settings/ResetToDefault: Standaardwaarde herstellen
 
 Settings/Backups: Back-ups
 Settings/Backups/Classic: (Back-ups van ~TiddlyWiki Classic-wiki's worden in de wiki zelf ingesteld, zie "txtBackupFolder" in ~AdvancedOptions.)
+
+Settings/Devices: Apparaten
+Settings/Devices/Text: Houd je wiki's gelijk op meerdere apparaten: wat je op het ene schrijft, staat een paar seconden na het opslaan ook op de andere. Het gaat versleuteld van apparaat naar apparaat, in je eigen netwerk en zonder server ertussen.
+Settings/Devices/Add: Apparaat toevoegen…
+Settings/Devices/AddHint: Deze computer is het middelpunt: alle andere apparaten synchroniseren ermee. Neem het liefst de computer die het vaakst aanstaat.
+Settings/Devices/Join: Verbinden met een computer…
+Settings/Devices/JoinHint: Een andere computer is het middelpunt. Kies daar eerst “Apparaat toevoegen”.
+Settings/Devices/Scan: Scan de code met TiddlyDesktop op je telefoon: “Instellingen”, “Apparaten”, “Verbinden met een computer”. Voor een andere computer kopieer je de code en plak je hem daar.
+Settings/Devices/OneTime: De code werkt voor één apparaat en is vijf minuten geldig.
+Settings/Devices/CopyCode: Code kopiëren
+Settings/Devices/Copied: Gekopieerd
+Settings/Devices/ScanCode: Code scannen…
+Settings/Devices/Paste: Plak de code hier
+Settings/Devices/PasteInstead: Of plak de code hier
+Settings/Devices/Connect: Verbinden
+Settings/Devices/Connecting: Verbinding maken …
+Settings/Devices/Compare: “$1” wil met deze computer synchroniseren. Staat dit getal daar ook?
+Settings/Devices/CompareThere: Staat dit getal ook op de computer?
+Settings/Devices/Yes: Ja, toestaan
+Settings/Devices/Same: Ja, hetzelfde getal
+Settings/Devices/No: Nee
+Settings/Devices/Own: Sta alleen je eigen apparaten toe. Een wiki kan programma's bevatten, dus wie in je wiki kan schrijven, kan alles doen wat een wiki kan doen.
+Settings/Devices/AllowThere: Bevestig het nu ook op het andere apparaat.
+Settings/Devices/Connected: verbonden
+Settings/Devices/LastSeen: laatst verbonden: $1
+Settings/Devices/Count/one: $1 wiki
+Settings/Devices/Count/other: $1 wiki's
+Settings/Devices/Hub: Dit apparaat synchroniseert met “$1”.
+Settings/Devices/HubAway: “$1” is op dit moment niet bereikbaar. TiddlyDesktop moet daar actief zijn, en beide apparaten moeten in hetzelfde netwerk zitten.
+Settings/Devices/HubRefused: “$1” kent dit apparaat niet meer. Verbreek de verbinding en maak opnieuw verbinding met een nieuwe code.
+Settings/Devices/How: Om een wiki te synchroniseren, open je ''geavanceerd'' in de wikilijst en kies je ''synchroniseren''.
+Settings/Devices/Now: Nu synchroniseren
+Settings/Devices/Leave: Verbinding verbreken
+Settings/Devices/Address: Adres van de computer
+Settings/Devices/AddressHint: Alleen nodig als de computer niet vanzelf wordt gevonden, bijvoorbeeld in een VPN.
+Settings/Devices/Name: Naam van dit apparaat
+Settings/Devices/Folder: Map voor wiki's van andere apparaten
+Settings/Devices/Choose: Andere map kiezen…
+Settings/Devices/Port: De andere apparaten bereiken deze computer via poort $1 (TCP, en UDP om hem te vinden). Als een firewall erom vraagt, sta dit dan toe voor privénetwerken.
+Settings/Devices/Phone: Op een telefoon worden wiki's gesynchroniseerd zolang TiddlyDesktop open is.
 
 Settings/Flags: Chromium-vlaggen
 Settings/Flags/Text: Met deze vlaggen regel je hoe Chromium werkt, de browser in ~TiddlyDesktop.
@@ -451,3 +532,30 @@ App/Phone/SearchWikis: Je andere wiki's doorzoeken
 App/Phone/LinkCopied: Link gekopieerd
 App/Phone/PullHint: Trek een wiki bovenaan naar beneden om erin te zoeken of de grootte te wijzigen
 App/Phone/NoHelper: Het hulpproces van TiddlyDesktop start niet op dit apparaat.
+
+App/Sync/NotUnicode: Deze wiki is niet in UTF-8 geschreven en kan daarom niet worden gesynchroniseerd. Open de wiki en sla hem één keer op.
+App/Sync/NotAWiki: Wat het andere apparaat heeft gestuurd, is geen TiddlyWiki.
+App/Sync/PortTaken: Een ander programma gebruikt poort $1 al.
+App/Sync/OtherKind: Het andere apparaat heeft een ander soort wiki gestuurd dan deze. Er is niets gewijzigd.
+App/Sync/TooMany: Dat is te veel voor één dag. Het andere apparaat mag er hoogstens $1 toevoegen.
+App/Sync/NoLink: Deze wiki wordt niet meer gesynchroniseerd.
+App/Sync/OtherVersion: De twee apparaten hebben verschillende versies van TiddlyDesktop, die elkaar niet begrijpen. Werk ze allebei bij.
+App/Sync/Away: “$1” is op dit moment niet bereikbaar.
+App/Sync/WrongThere: Er is iets misgegaan op “$1”. Probeer het opnieuw.
+App/Sync/Missing: Deze wiki is niet gevonden.
+App/Sync/Includes: In deze wikimap zijn andere wiki's opgenomen (“includeWikis” in tiddlywiki.info). Zo'n wiki kan niet worden gesynchroniseerd.
+App/Sync/NoServer: Deze wikimap kan niet worden gesynchroniseerd, omdat hij niet vanzelf opslaat. Daarvoor moeten de plugins “tiddlywiki/tiddlyweb” en “tiddlywiki/filesystem” in tiddlywiki.info staan.
+App/Sync/NotWritten: Wat is binnengekomen, kon niet in de wikimap worden geschreven. Is de schijf vol, of is de map beveiligd?
+App/Sync/NoRoom: Er is op dit apparaat niet genoeg ruimte voor alle bijlagen.
+App/Sync/TooLarge: “$1” is te groot om te synchroniseren.
+App/Sync/NotReached: De computer is niet bereikbaar. Beide apparaten moeten in hetzelfde netwerk zitten, en misschien houdt een firewall de verbinding tegen.
+App/Sync/IsDevice: Dit apparaat synchroniseert al met “$1”. Voeg andere apparaten daar toe.
+App/Sync/IsMiddle: Er synchroniseren al andere apparaten met deze computer. Haal die eerst uit de lijst.
+App/Sync/TooLate: De code is niet binnen vijf minuten gebruikt.
+App/Sync/Broken: De verbinding is verbroken. Probeer het opnieuw met een nieuwe code.
+App/Sync/Refused: De computer heeft de verbinding niet toegestaan.
+App/Sync/RefusedThere: Het andere apparaat heeft de verbinding niet toegestaan.
+App/Sync/NoCode: Dit is geen code van TiddlyDesktop.
+App/Sync/CodeUsed: Deze code is al gebruikt of is te oud. Maak een nieuwe.
+App/Sync/ScanHint: Kies op de computer “Instellingen”, “Apparaten”, “Apparaat toevoegen” en richt de camera op de code.
+App/Sync/NoCamera: TiddlyDesktop kan de camera niet gebruiken. Kopieer in plaats daarvan de code op de computer, stuur hem naar dit apparaat en plak hem hier.

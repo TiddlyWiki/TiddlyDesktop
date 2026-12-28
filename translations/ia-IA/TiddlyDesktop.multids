@@ -157,6 +157,47 @@ Merge/Kept: Ambe versiones remane in le chronologia del wiki.
 Merge/Beside: Tu version es ora in un file separate: $1
 Merge/Saved: Salvate.
 
+Sync/Button: synchronisa
+Sync/ButtonHint: Mantene iste wiki equal in plure apparatos
+Sync/Title: Mantene iste wiki equal in:
+Sync/NoDevice: Nulle altere apparato es ancora cognoscite. Tu pote adder un in le preferentias, sub “Apparatos”.
+Sync/OpenSettings: Aperi le preferentias
+Sync/IsItTheSame: In “$1” il ha jam un wiki con iste nomine. Es illo le mesme wiki?
+Sync/ItIs: Si, illo es $1
+Sync/MakeNew: No, crea un nove ibi
+Sync/Stop: Si tu cessa le synchronisation, ambe apparatos conserva lor files.
+Sync/Synced: synchronisate con $1
+Sync/Working: synchronisation con $1 in curso …
+Sync/Waiting: essera inviate quando $1 es accessibile
+Sync/NotYet: non ancora synchronisate con $1
+Sync/WaitsFor: debe esser permittite in $1
+Sync/Asks: “$1” vole synchronisar iste wiki con iste apparato.
+Sync/AsksHint: Le altere apparato recipe alora toto lo que es in iste wiki, e pote cambiar lo.
+Sync/Agree: Permitte
+Sync/Refuse: Non permitte
+Sync/Failed: non synchronisate con $1
+Sync/Fetching/one: $1 imagine o altere annexo es ancora in via
+Sync/Fetching/other: $1 imagines e altere annexos es ancora in via
+Sync/Stay/one: $1 annexo remane in le apparato ubi illo es: illo non es in le dossier de iste wiki, o illo non es un imagine, un sono, un video o un PDF.
+Sync/Stay/other: $1 annexos remane in le apparato ubi illos es: illos non es in le dossier de iste wiki, o illos non es imagines, sonos, videos o PDFs.
+Sync/Away: non connectite
+Sync/Decide/one: $1 nota: selige le version
+Sync/Decide/other: $1 notas: selige le version
+Sync/DecideWhole: selige un version
+Sync/Rows: Iste notas esseva cambiate ci e in “$1” durante que le duo apparatos non esseva connectite. Toto le resto es jam synchronisate. Qual version vole tu conservar in ambe apparatos?
+Sync/Whole: Iste wiki esseva cambiate ci e in “$1” durante que le duo apparatos non esseva connectite. Illo es codificate, dunque le duo versiones non pote esser fusionate. Qual version vole tu conservar in ambe apparatos?
+Sync/Here: In iste apparato
+Sync/There: In $1
+Sync/Use: Applica mi selection
+Sync/UseHere: Le version de iste apparato
+Sync/UseThere: Le version de $1
+Sync/UseBoth: Conserva ambes
+Sync/UseBothHint: Con “Conserva ambes”, le version del computator es usate, e le altere recipe un file separate in le computator.
+Sync/Kept: Le altere version remane in le chronologia del wiki.
+Sync/Changed: Alique ha essite cambiate intertanto. Reguarda de novo iste notas:
+Sync/Done: Decidite. Ambe apparatos ha ora le mesme contento.
+Sync/Beside: Ambe apparatos ha ora le mesme contento. Le altere version es in le computator, in un file separate: $1
+
 Settings/Window: Preferentias de TiddlyDesktop
 Settings/Version: Version $1
 Settings/Missing: Iste nota manca.
@@ -164,6 +205,46 @@ Settings/ResetToDefault: Restaura le standard
 
 Settings/Backups: Copias de securitate
 Settings/Backups/Classic: (Le copias de securitate de wikis con ~TiddlyWiki Classic es gerite in le wiki mesme, vide "txtBackupFolder" in ~AdvancedOptions.)
+
+Settings/Devices: Apparatos
+Settings/Devices/Text: Mantene tu wikis equal in plure apparatos: lo que tu scribe in un es in le alteres alcun secundas post que illo ha essite salvate. Toto va de un apparato al altere in tu proprie rete, codificate e sin passar per un servitor.
+Settings/Devices/Add: Adde un apparato…
+Settings/Devices/AddHint: Iste computator es alora in le centro, e omne altere apparatos se synchronisa con illo. Le melior es seliger illo que es active le plus sovente.
+Settings/Devices/Join: Connecte con un computator…
+Settings/Devices/JoinHint: Un altere computator es in le centro. Selige primo “Adde un apparato” ibi.
+Settings/Devices/Scan: Scanna le codice con TiddlyDesktop in tu telephono: “Preferentias”, “Apparatos”, “Connecte con un computator”. Pro un altere computator, copia le codice e colla lo ibi.
+Settings/Devices/OneTime: Le codice vale pro un sol apparato e durante cinque minutas.
+Settings/Devices/CopyCode: Copia codice
+Settings/Devices/Copied: Copiate
+Settings/Devices/ScanCode: Scanna codice…
+Settings/Devices/Paste: Colla le codice ci
+Settings/Devices/PasteInstead: O colla le codice ci
+Settings/Devices/Connect: Connecte
+Settings/Devices/Connecting: Connexion in curso …
+Settings/Devices/Compare: “$1” vole synchronisar se con iste computator. Monstra le altere apparato etiam iste numero?
+Settings/Devices/CompareThere: Monstra le computator etiam iste numero?
+Settings/Devices/Yes: Si, permitte lo
+Settings/Devices/Same: Si, le mesme
+Settings/Devices/No: No
+Settings/Devices/Own: Permitte solmente tu proprie apparatos. Un wiki pote continer programmas, dunque quicunque pote scriber in tu wiki pote facer toto lo que un wiki pote facer.
+Settings/Devices/AllowThere: Confirma lo ora etiam in le altere apparato.
+Settings/Devices/Connected: connectite
+Settings/Devices/LastSeen: ultime connexion: $1
+Settings/Devices/Count/one: $1 wiki
+Settings/Devices/Count/other: $1 wikis
+Settings/Devices/Hub: Iste apparato se synchronisa con “$1”.
+Settings/Devices/HubAway: “$1” non es accessibile al momento. TiddlyDesktop debe esser aperte ibi, e ambe apparatos debe esser in le mesme rete.
+Settings/Devices/HubRefused: “$1” non cognosce plus iste apparato. Disconnecte, e connecte de novo con un nove codice.
+Settings/Devices/How: Pro synchronisar un wiki, aperi ''avantiate'' in le lista de wikis e selige ''synchronisa''.
+Settings/Devices/Now: Synchronisa ora
+Settings/Devices/Leave: Disconnecte
+Settings/Devices/Address: Adresse del computator
+Settings/Devices/AddressHint: Necessari solmente si illo non es trovate automaticamente, per exemplo in un VPN.
+Settings/Devices/Name: Nomine de iste apparato
+Settings/Devices/Folder: Dossier pro wikis de altere apparatos
+Settings/Devices/Choose: Selige un altere dossier…
+Settings/Devices/Port: Le altere apparatos attinge iste computator per le porto $1 (TCP, e UDP pro trovar lo). Si un firewall demanda un permission, da lo pro retes private.
+Settings/Devices/Phone: In un telephono, le wikis es synchronisate durante que TiddlyDesktop es aperte.
 
 Settings/Flags: Parametros de Chromium
 Settings/Flags/Text: Iste parametros controla Chromium, le navigator intra ~TiddlyDesktop.
@@ -451,3 +532,30 @@ App/Phone/SearchWikis: Cerca in tu altere wikis
 App/Phone/LinkCopied: Ligamine copiate
 App/Phone/PullHint: Tira un wiki a basso ab su parte superior pro trovar texto in illo, o pro cambiar su dimension
 App/Phone/NoHelper: Le processo auxiliar de TiddlyDesktop non se lancea in iste apparato.
+
+App/Sync/NotUnicode: Iste wiki non es scribite in UTF-8, dunque illo non pote esser synchronisate. Aperi lo e salva lo un vice.
+App/Sync/NotAWiki: Lo que le altere apparato ha inviate non es un TiddlyWiki.
+App/Sync/PortTaken: Un altere programma usa le porto $1.
+App/Sync/OtherKind: Le altere apparato ha inviate un wiki de un altere typo que iste. Nihil ha essite cambiate.
+App/Sync/TooMany: Isto es troppo pro un sol die. Le altere apparato pote adder $1.
+App/Sync/NoLink: Iste wiki non es plus synchronisate.
+App/Sync/OtherVersion: Le duo apparatos ha differente versiones de TiddlyDesktop, que non se comprende. Actualisa TiddlyDesktop in ambes.
+App/Sync/Away: “$1” non es accessibile al momento.
+App/Sync/WrongThere: Alique ha fallite in “$1”. Essaya de novo.
+App/Sync/Missing: Iste wiki non ha essite trovate.
+App/Sync/Includes: Iste dossier wiki include altere wikis (“includeWikis” in su file tiddlywiki.info). Un tal wiki non pote esser synchronisate.
+App/Sync/NoServer: Iste dossier wiki non pote esser synchronisate, proque illo non se salva per se mesme. Illo ha besonio del extensiones “tiddlywiki/tiddlyweb” e “tiddlywiki/filesystem” in su file tiddlywiki.info.
+App/Sync/NotWritten: Lo que ha arrivate non poteva esser scribite in le dossier wiki. Es le disco plen, o le dossier protegite?
+App/Sync/NoRoom: Il non ha satis de spatio in iste apparato pro omne annexos.
+App/Sync/TooLarge: “$1” es troppo grande pro esser synchronisate.
+App/Sync/NotReached: Le computator non poteva esser attingite. Ambe apparatos debe esser in le mesme rete, e il es possibile que un firewall bloca le connexion.
+App/Sync/IsDevice: Iste apparato se synchronisa jam con “$1”. Adde altere apparatos ibi.
+App/Sync/IsMiddle: Altere apparatos se synchronisa jam con iste computator. Remove los primo.
+App/Sync/TooLate: Le codice non ha essite usate intra cinque minutas.
+App/Sync/Broken: Le connexion ha essite perdite. Essaya de novo con un nove codice.
+App/Sync/Refused: Le computator non lo ha permittite.
+App/Sync/RefusedThere: Le altere apparato non lo ha permittite.
+App/Sync/NoCode: Isto non es un codice de TiddlyDesktop.
+App/Sync/CodeUsed: Iste codice ha jam essite usate o es troppo vetere. Crea un nove.
+App/Sync/ScanHint: In le computator, selige “Preferentias”, “Apparatos”, “Adde un apparato”, e dirige le camera al codice.
+App/Sync/NoCamera: TiddlyDesktop non pote usar le camera. In vice, copia le codice in le computator, invia lo a iste apparato, e colla lo ci.

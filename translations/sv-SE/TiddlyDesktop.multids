@@ -157,6 +157,47 @@ Merge/Kept: Båda versionerna finns kvar i wikins historik.
 Merge/Beside: Din version finns nu i en egen fil: $1
 Merge/Saved: Sparat.
 
+Sync/Button: synkronisera
+Sync/ButtonHint: Håll denna wiki likadan på flera enheter
+Sync/Title: Håll denna wiki likadan på:
+Sync/NoDevice: Det finns inga andra enheter ännu. Du kan lägga till en i inställningarna, under ”Enheter”.
+Sync/OpenSettings: Öppna inställningarna
+Sync/IsItTheSame: På ”$1” finns det redan en wiki med detta namn. Är det samma wiki?
+Sync/ItIs: Ja, det är $1
+Sync/MakeNew: Nej, skapa en ny där
+Sync/Stop: Om du avslutar synkroniseringen behåller båda enheterna sina filer.
+Sync/Synced: synkroniserad med $1
+Sync/Working: synkroniseras med $1 …
+Sync/Waiting: skickas till $1 så snart det finns en anslutning
+Sync/NotYet: ännu inte synkroniserad med $1
+Sync/WaitsFor: måste tillåtas på $1
+Sync/Asks: ”$1” vill också ha denna wiki och hålla den likadan på båda enheterna.
+Sync/AsksHint: Enheten får då allt som finns i denna wiki och kan ändra det.
+Sync/Agree: Tillåt
+Sync/Refuse: Tillåt inte
+Sync/Failed: inte synkroniserad med $1
+Sync/Fetching/one: $1 bild eller annan bilaga är fortfarande på väg
+Sync/Fetching/other: $1 bilder och andra bilagor är fortfarande på väg
+Sync/Stay/one: $1 bilaga stannar på enheten där den finns: den ligger inte i denna wikis mapp, eller så är den varken bild, ljud, video eller PDF.
+Sync/Stay/other: $1 bilagor stannar på enheten där de finns: de ligger inte i denna wikis mapp, eller så är de varken bilder, ljud, videor eller PDF-filer.
+Sync/Away: inte ansluten
+Sync/Decide/one: ta ställning till $1 tiddler
+Sync/Decide/other: ta ställning till $1 tiddlers
+Sync/DecideWhole: välj en version
+Sync/Rows: Dessa tiddlers har ändrats både här och på ”$1” medan de två enheterna inte var anslutna till varandra. Allt annat är redan synkroniserat. Vilken version ska båda enheterna ha?
+Sync/Whole: Denna wiki har ändrats både här och på ”$1” medan de två enheterna inte var anslutna till varandra. Den är krypterad, så de två versionerna går inte att slå samman. Vilken av dem ska båda enheterna ha?
+Sync/Here: På denna enhet
+Sync/There: På $1
+Sync/Use: Använd det jag har valt
+Sync/UseHere: Den från denna enhet
+Sync/UseThere: Den från $1
+Sync/UseBoth: Behåll båda
+Sync/UseBothHint: Med ”Behåll båda” används datorns version, och den andra får en egen fil på datorn.
+Sync/Kept: Den andra versionen finns kvar i wikins historik.
+Sync/Changed: Något har ändrats under tiden. Titta på dessa igen:
+Sync/Done: Valet är gjort. Wikin är nu likadan på båda enheterna.
+Sync/Beside: Wikin är nu likadan på båda enheterna. Den andra versionen finns på datorn i en egen fil: $1
+
 Settings/Window: Inställningar för TiddlyDesktop
 Settings/Version: Version $1
 Settings/Missing: Denna tiddler saknas.
@@ -165,6 +206,46 @@ Settings/ResetToDefault: Återställ till standard
 Settings/Backups: Säkerhetskopior
 Settings/Backups/Classic: (Säkerhetskopior av ~TiddlyWiki Classic-wikier ställs in i själva wikin, se "txtBackupFolder" i ~AdvancedOptions.)
 
+Settings/Devices: Enheter
+Settings/Devices/Text: Håll dina wikier likadana på flera enheter: det du skriver på en av dem finns på de andra några sekunder efter att det har sparats. Det skickas krypterat från enhet till enhet i ditt eget nätverk, utan någon server emellan.
+Settings/Devices/Add: Lägg till enhet…
+Settings/Devices/AddHint: Denna dator är i mitten, och alla andra enheter synkroniserar med den. Välj helst den dator som oftast är igång.
+Settings/Devices/Join: Anslut till en dator…
+Settings/Devices/JoinHint: En annan dator är i mitten. Välj först ”Lägg till enhet” på den.
+Settings/Devices/Scan: Skanna koden med TiddlyDesktop på din telefon: ”Inställningar”, ”Enheter”, ”Anslut till en dator”. För en annan dator kopierar du koden och klistrar in den där.
+Settings/Devices/OneTime: Koden gäller för en enda enhet och i fem minuter.
+Settings/Devices/CopyCode: Kopiera koden
+Settings/Devices/Copied: Kopierad
+Settings/Devices/ScanCode: Skanna koden…
+Settings/Devices/Paste: Klistra in koden här
+Settings/Devices/PasteInstead: Eller klistra in koden här
+Settings/Devices/Connect: Anslut
+Settings/Devices/Connecting: Ansluter …
+Settings/Devices/Compare: ”$1” vill synkronisera med denna dator. Visas detta nummer där också?
+Settings/Devices/CompareThere: Visas detta nummer på datorn också?
+Settings/Devices/Yes: Ja, tillåt
+Settings/Devices/Same: Ja, det gör det
+Settings/Devices/No: Nej
+Settings/Devices/Own: Tillåt bara dina egna enheter. En wiki kan innehålla program, så den som kan skriva i din wiki kan göra allt som en wiki kan göra.
+Settings/Devices/AllowThere: Bekräfta det nu på den andra enheten också.
+Settings/Devices/Connected: ansluten
+Settings/Devices/LastSeen: senast ansluten: $1
+Settings/Devices/Count/one: $1 wiki
+Settings/Devices/Count/other: $1 wikier
+Settings/Devices/Hub: Denna enhet synkroniserar med ”$1”.
+Settings/Devices/HubAway: ”$1” kan inte nås just nu. TiddlyDesktop måste vara igång där, och båda enheterna måste vara i samma nätverk.
+Settings/Devices/HubRefused: ”$1” känner inte längre till denna enhet. Koppla från och anslut igen med en ny kod.
+Settings/Devices/How: För att synkronisera en wiki öppnar du ''avancerat'' i wikilistan och väljer ''synkronisera''.
+Settings/Devices/Now: Synkronisera nu
+Settings/Devices/Leave: Koppla från
+Settings/Devices/Address: Datorns adress
+Settings/Devices/AddressHint: Behövs bara om datorn inte hittas av sig själv, till exempel i ett VPN.
+Settings/Devices/Name: Namn på denna enhet
+Settings/Devices/Folder: Mapp för wikier från andra enheter
+Settings/Devices/Choose: Välj en annan mapp…
+Settings/Devices/Port: De andra enheterna når denna dator på port $1 (TCP, och UDP för att hitta den). Om en brandvägg frågar, tillåt det för privata nätverk.
+Settings/Devices/Phone: På en telefon synkroniseras wikier så länge TiddlyDesktop är öppet.
+
 Settings/Flags: Chromium-flaggor
 Settings/Flags/Text: Med dessa flaggor styr du Chromium, webbläsaren i ~TiddlyDesktop.
 Settings/Flags/Reference: Lista över Chromium-flaggor
@@ -172,7 +253,7 @@ Settings/Flags/Open: Öppna Chromium-flaggor
 
 Settings/Folders: Insticksprogram och utgåvor
 Settings/Folders/Text: Varje wiki har en lista med insticksprogram, teman och språk under ''avancerat'' i wikilistan. Den visar det som följer med ~TiddlyWiki och det som finns i de här mapparna. En wikimapp innehåller bara namnen på de insticksprogram den använder, så de måste ligga kvar där de är.
-Settings/Folders/Add: Lägg till en mapp …
+Settings/Folders/Add: Lägg till en mapp…
 Settings/Folders/Found: Hittade: $1
 Settings/Folders/Nothing: Inget hittades i den.
 Settings/Folders/Missing: Den här mappen finns inte.
@@ -451,3 +532,30 @@ App/Phone/SearchWikis: Sök i dina andra wikier
 App/Phone/LinkCopied: Länk kopierad
 App/Phone/PullHint: Dra nedåt längst upp i en wiki för att söka i den eller ändra storleken
 App/Phone/NoHelper: TiddlyDesktops hjälpprocess startar inte på denna enhet.
+
+App/Sync/NotUnicode: Denna wiki är inte skriven i UTF-8, så den kan inte synkroniseras. Öppna den och spara den en gång.
+App/Sync/NotAWiki: Det som den andra enheten har skickat är ingen TiddlyWiki.
+App/Sync/PortTaken: Ett annat program använder redan port $1.
+App/Sync/OtherKind: Den andra enheten har skickat en annan sorts wiki än denna. Inget har ändrats.
+App/Sync/TooMany: Det är för mycket för en dag. Den andra enheten får lägga till högst $1.
+App/Sync/NoLink: Denna wiki synkroniseras inte längre.
+App/Sync/OtherVersion: De två enheterna har olika versioner av TiddlyDesktop som inte förstår varandra. Uppdatera båda.
+App/Sync/Away: ”$1” kan inte nås just nu.
+App/Sync/WrongThere: Något gick fel på ”$1”. Försök igen.
+App/Sync/Missing: Denna wiki hittades inte.
+App/Sync/Includes: Denna wikimapp inkluderar andra wikier (”includeWikis” i dess tiddlywiki.info). En sådan wiki kan inte synkroniseras.
+App/Sync/NoServer: Denna wikimapp kan inte synkroniseras, eftersom den inte sparar av sig själv. Den behöver insticksprogrammen ”tiddlywiki/tiddlyweb” och ”tiddlywiki/filesystem” i sin tiddlywiki.info.
+App/Sync/NotWritten: Det som har tagits emot kunde inte skrivas till wikimappen. Är disken full eller mappen skrivskyddad?
+App/Sync/NoRoom: Det finns inte tillräckligt med plats på denna enhet för alla bilagor.
+App/Sync/TooLarge: ”$1” är för stor för att synkroniseras.
+App/Sync/NotReached: Datorn kan inte nås. Båda enheterna måste vara i samma nätverk, och en brandvägg kan vara i vägen.
+App/Sync/IsDevice: Denna enhet synkroniserar redan med ”$1”. Lägg till andra enheter där.
+App/Sync/IsMiddle: Andra enheter synkroniserar redan med denna dator. Ta bort dem ur listan först.
+App/Sync/TooLate: Koden användes inte inom fem minuter.
+App/Sync/Broken: Anslutningen bröts. Försök igen med en ny kod.
+App/Sync/Refused: Anslutningen tilläts inte på datorn.
+App/Sync/RefusedThere: Anslutningen tilläts inte på den andra enheten.
+App/Sync/NoCode: Detta är ingen kod från TiddlyDesktop.
+App/Sync/CodeUsed: Denna kod har redan använts eller är för gammal. Skapa en ny.
+App/Sync/ScanHint: Välj ”Inställningar”, ”Enheter”, ”Lägg till enhet” på datorn och håll kameran över koden.
+App/Sync/NoCamera: TiddlyDesktop kan inte använda kameran. Kopiera i stället koden på datorn, skicka den till denna enhet och klistra in den här.

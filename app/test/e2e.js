@@ -349,6 +349,19 @@ async function look() {
 	await sees(settings, "{ const s = [...document.querySelectorAll('.td-setting select')].find(e => e.value.startsWith('$:/palettes/')); s.value = '$:/palettes/Vanilla'; s.dispatchEvent(new Event('change', {bubbles: true})); 1 }");
 	ok("the palette can be chosen in the settings", await until(async() => (await seen())[0] === "rgb(244, 244, 244)"), (await seen())[0]);
 	win("backstage://" + settings).close();
+	// The line below the name of a wiki has the buttons beside it. It once went on below them, when a wiki was synced with two devices.
+	const far = "wikifile:///home/somebody/Documents/Wikis/Everything about the garden/Garden.html", link = n => ({title: "$:/temp/Quicksilver/sync-link/" + n, n: String(n), wiki: far, device: "d" + n, name: "Work computer " + n, short: "synced with Work computer " + n, state: "here", waiting: n === 3 ? "2" : "0", decide: "2 tiddlers to decide", asked: "no"});
+	await set({title: far, tags: "wikilist wikifile", text: ""});
+	const outside = "((l, b) => l.children.length > 3 ? [...l.children].map(e => e.getBoundingClientRect()).filter(q => q.width && (q.right > b.right + 1 || q.left < b.left - 15)).length : 'not there')(...(l => [l, l.getBoundingClientRect()])(" + rowOf("garden") + ".querySelector('.td-wiki-where')))";
+	const list = win("backstage://WikiListWindow"), [width, height] = list.getContentSize();
+	// The real sync says once, a moment after the start, that there is none
+	await until(async() => { for(const n of [1, 2, 3]) { await set(link(n)); } await sleep(300); return await page(outside) !== "not there"; });
+	for(const wide of [1200, 980, 700, 430]) {
+		list.setContentSize(wide, height);
+		await until(() => page("Math.abs(innerWidth - " + wide + ") < 3"), 3000);
+		ok("what a wiki is synced with stays beside its buttons, at " + wide, await until(async() => await page(outside) === 0, 3000), String(await page(outside)));
+	}
+	list.setContentSize(width, height);
 }
 
 async function wikilist() {

@@ -211,6 +211,13 @@ body.td-backstage-tiddler-window {
 /* Sync */
 .td-backstage-tiddler-window .td-wiki-where .td-sync-state { flex: none; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
 .td-backstage-tiddler-window .td-wiki-where .td-sync-state::before { content: "· "; }
+/* With several devices, what does not fit goes to the next line. The dots are in the gaps, so that one at the beginning of a line is outside and cut off. */
+@media (min-width: 601px) {
+	.td-backstage-tiddler-window .td-wikilist .td-wiki-where:has(.td-sync-state, .td-sync-decide) { flex-wrap: wrap; gap: 2px 14px; overflow-x: clip; }
+	.td-backstage-tiddler-window .td-wikilist .td-wiki-where:has(.td-sync-state, .td-sync-decide) .td-wiki-url { flex: 1 1 14em; max-width: max-content; }
+	.td-backstage-tiddler-window .td-wiki-where:has(.td-sync-state, .td-sync-decide) :is(.td-wiki-version, .td-sync-state) { position: relative; max-width: 100%; margin-inline-start: -14px; padding-inline-start: 14px; }
+	.td-backstage-tiddler-window .td-wiki-where:has(.td-sync-state, .td-sync-decide) :is(.td-wiki-version, .td-sync-state)::before { content: "·"; position: absolute; inset-inline-start: 5px; }
+}
 .td-backstage-tiddler-window .td-wiki-where .td-sync-failed, .td-backstage-tiddler-window p.td-sync-failed { color: var(--danger); }
 .td-backstage-tiddler-window .td-wiki-where button.td-sync-decide { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .td-backstage-tiddler-window .tc-drop-down.td-sync p { margin: 0 0 8px; padding: 0 8px; }
@@ -240,7 +247,7 @@ body.td-backstage-tiddler-window {
 	.td-backstage-tiddler-window .td-sync-choice > span { margin-bottom: 10px; }
 	/* In the list, on a line of its own */
 	.td-backstage-tiddler-window .td-wikilist .td-wiki-where:has(.td-sync-state, .td-sync-decide) { display: grid; grid-template-columns: fit-content(100%) auto auto minmax(0, 1fr); gap: 3px 6px; }
-	.td-backstage-tiddler-window .td-wiki-where :is(.td-sync-state, button.td-sync-decide) { grid-column: 1 / -1; justify-self: start; max-width: 100%; }
+	.td-backstage-tiddler-window .td-wiki-where :is(.td-sync-state, button.td-sync-decide) { grid-column: 1 / -1; justify-self: start; max-width: 100%; margin-inline-start: 0; }
 	.td-backstage-tiddler-window .td-wiki-where .td-sync-state::before { content: none; }
 }
 

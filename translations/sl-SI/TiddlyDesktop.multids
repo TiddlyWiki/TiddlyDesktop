@@ -165,6 +165,53 @@ Merge/Kept: Obe različici ostaneta v zgodovini wikija.
 Merge/Beside: Vaša različica je zdaj v svoji datoteki: $1
 Merge/Saved: Shranjeno.
 
+Sync/Button: sinhroniziraj
+Sync/ButtonHint: Ta wiki naj bo enak v več napravah
+Sync/Title: Sinhroniziraj ta wiki z napravami:
+Sync/NoDevice: Druge naprave še ni. Dodate jo lahko v nastavitvah, v razdelku »Naprave«.
+Sync/OpenSettings: Odpri nastavitve
+Sync/IsItTheSame: V napravi »$1« že obstaja wiki s tem imenom. Ali je to isti wiki?
+Sync/ItIs: Da, to je $1
+Sync/MakeNew: Ne, tam ustvari novega
+Sync/Stop: Če sinhronizacijo ustavite, obe napravi obdržita svoje datoteke.
+Sync/Synced: sinhroniziran z napravo $1
+Sync/Working: sinhronizira se z napravo $1 …
+Sync/Waiting: pride v napravo $1, takoj ko bo dosegljiva
+Sync/NotYet: še ni sinhroniziran z napravo $1
+Sync/WaitsFor: dovoliti ga je treba v napravi $1
+Sync/Asks: Naprava »$1« želi imeti ta wiki tudi pri sebi in ga sinhronizirati.
+Sync/AsksHint: Nato dobi vse, kar je v tem wikiju, in lahko to spreminja.
+Sync/Agree: Dovoli
+Sync/Refuse: Ne dovoli
+Sync/Failed: ni sinhroniziran z napravo $1
+Sync/Fetching/one: $1 slika ali druga priloga je še na poti
+Sync/Fetching/two: $1 sliki ali drugi prilogi sta še na poti
+Sync/Fetching/few: $1 slike in druge priloge so še na poti
+Sync/Fetching/other: $1 slik in drugih prilog je še na poti
+Sync/Stay/one: $1 priloga ostane v napravi, v kateri je: ni v mapi tega wikija ali pa ne gre za sliko, zvok, videoposnetek ali PDF.
+Sync/Stay/two: $1 prilogi ostaneta v napravi, v kateri sta: nista v mapi tega wikija ali pa ne gre za slike, zvok, videoposnetke ali PDF.
+Sync/Stay/few: $1 priloge ostanejo v napravi, v kateri so: niso v mapi tega wikija ali pa ne gre za slike, zvok, videoposnetke ali PDF.
+Sync/Stay/other: $1 prilog ostane v napravi, v kateri so: niso v mapi tega wikija ali pa ne gre za slike, zvok, videoposnetke ali PDF.
+Sync/Away: ni povezave
+Sync/Decide/one: $1 tiddler čaka na odločitev
+Sync/Decide/two: $1 tiddlerja čakata na odločitev
+Sync/Decide/few: $1 tiddlerji čakajo na odločitev
+Sync/Decide/other: $1 tiddlerjev čaka na odločitev
+Sync/DecideWhole: izberi različico
+Sync/Rows: Ti tiddlerji so bili spremenjeni tukaj in v napravi »$1«, ko napravi nista bili povezani. Vse drugo je že sinhronizirano. Katero različico naj imata obe?
+Sync/Whole: Ta wiki je bil spremenjen tukaj in v napravi »$1«, ko napravi nista bili povezani. Šifriran je, zato teh dveh različic ni mogoče združiti. Katero naj imata obe?
+Sync/Here: V tej napravi
+Sync/There: V napravi $1
+Sync/Use: Uporabi mojo izbiro
+Sync/UseHere: Različica iz te naprave
+Sync/UseThere: Različica iz naprave $1
+Sync/UseBoth: Obdrži obe
+Sync/UseBothHint: Z možnostjo »Obdrži obe« velja različica iz računalnika, druga pa v računalniku dobi svojo datoteko.
+Sync/Kept: Druga različica ostane v zgodovini wikija.
+Sync/Changed: Vmes se je nekaj spremenilo. Znova si oglejte te tiddlerje:
+Sync/Done: Odločeno. Obe napravi imata zdaj enako vsebino.
+Sync/Beside: Obe napravi imata zdaj enako vsebino. Druga različica je v računalniku, v svoji datoteki: $1
+
 Settings/Window: Nastavitve TiddlyDesktopa
 Settings/Version: Različica $1
 Settings/Missing: Ta tiddler manjka.
@@ -172,6 +219,48 @@ Settings/ResetToDefault: Ponastavi na privzeto
 
 Settings/Backups: Varnostne kopije
 Settings/Backups/Classic: (Varnostne kopije wikijev ~TiddlyWiki Classic se nastavijo v samem wikiju, glejte "txtBackupFolder" v ~AdvancedOptions.)
+
+Settings/Devices: Naprave
+Settings/Devices/Text: Vaši wikiji so lahko enaki v več napravah: kar napišete v eni, je nekaj sekund po shranjevanju tudi v drugih. Vse potuje iz naprave v napravo v vašem lastnem omrežju, šifrirano in brez strežnika.
+Settings/Devices/Add: Dodaj napravo…
+Settings/Devices/AddHint: Ta računalnik je v sredini in vse druge naprave se sinhronizirajo z njim. Najboljši je tisti, ki je najpogosteje vklopljen.
+Settings/Devices/Join: Poveži z računalnikom…
+Settings/Devices/JoinHint: V sredini je drug računalnik. Najprej v njem izberite »Dodaj napravo«.
+Settings/Devices/Scan: Kodo optično preberite s TiddlyDesktopom v telefonu: »Nastavitve«, »Naprave«, »Poveži z računalnikom«. Za drug računalnik kodo kopirajte in jo prilepite tam.
+Settings/Devices/OneTime: Koda velja za eno napravo in pet minut.
+Settings/Devices/CopyCode: Kopiraj kodo
+Settings/Devices/Copied: Kopirano
+Settings/Devices/ScanCode: Optično preberi kodo…
+Settings/Devices/Paste: Prilepite kodo sem
+Settings/Devices/PasteInstead: Ali pa prilepite kodo sem
+Settings/Devices/Connect: Poveži
+Settings/Devices/Connecting: Povezovanje …
+Settings/Devices/Compare: Naprava »$1« se želi sinhronizirati s tem računalnikom. Ali tudi ona kaže to številko?
+Settings/Devices/CompareThere: Ali tudi računalnik kaže to številko?
+Settings/Devices/Yes: Da, dovoli
+Settings/Devices/Same: Da, kaže jo
+Settings/Devices/No: Ne
+Settings/Devices/Own: Dovolite samo svoje naprave. Wiki lahko vsebuje programe: kdor lahko piše v vaš wiki, lahko stori vse, kar lahko stori wiki.
+Settings/Devices/AllowThere: Zdaj to potrdite še v drugi napravi.
+Settings/Devices/Connected: povezano
+Settings/Devices/LastSeen: zadnja povezava: $1
+Settings/Devices/Count/one: $1 wiki
+Settings/Devices/Count/two: $1 wikija
+Settings/Devices/Count/few: $1 wikiji
+Settings/Devices/Count/other: $1 wikijev
+Settings/Devices/Hub: Ta naprava se sinhronizira z računalnikom »$1«.
+Settings/Devices/HubAway: Računalnik »$1« trenutno ni dosegljiv. V njem mora biti zagnan TiddlyDesktop, obe napravi pa morata biti v istem omrežju.
+Settings/Devices/HubRefused: Računalnik »$1« te naprave ne pozna več. Prekinite povezavo in se znova povežite z novo kodo.
+Settings/Devices/How: Če želite wiki sinhronizirati, na seznamu wikijev odprite ''napredno'' in izberite ''sinhroniziraj''.
+Settings/Devices/Now: Sinhroniziraj zdaj
+Settings/Devices/Leave: Prekini povezavo
+Settings/Devices/Address: Naslov računalnika
+Settings/Devices/AddressHint: Potreben je samo, če računalnik ni najden samodejno, na primer v omrežju VPN.
+Settings/Devices/Name: Ime te naprave
+Settings/Devices/Folder: Mapa za wikije iz drugih naprav
+Settings/Devices/Choose: Izberi drugo mapo…
+Settings/Devices/Port: Druge naprave se s tem računalnikom povežejo prek vrat $1 (TCP, za iskanje pa UDP). Če požarni zid vpraša, to dovolite za zasebna omrežja.
+Settings/Devices/Phone: V telefonu se wikiji sinhronizirajo, dokler je TiddlyDesktop odprt.
 
 Settings/Flags: Zastavice Chromiuma
 Settings/Flags/Text: S temi zastavicami se upravlja Chromium, brskalnik v ~TiddlyDesktopu.
@@ -470,3 +559,30 @@ App/Phone/SearchWikis: Išči po svojih drugih wikijih
 App/Phone/LinkCopied: Povezava je kopirana
 App/Phone/PullHint: Wiki na vrhu povlecite navzdol, če želite v njem poiskati besedilo ali spremeniti velikost
 App/Phone/NoHelper: Pomožni proces TiddlyDesktopa se v tej napravi ne zažene.
+
+App/Sync/NotUnicode: Ta wiki ni zapisan v UTF-8, zato ga ni mogoče sinhronizirati. Odprite ga in ga enkrat shranite.
+App/Sync/NotAWiki: To, kar je poslala druga naprava, ni TiddlyWiki.
+App/Sync/PortTaken: Vrata $1 uporablja drug program.
+App/Sync/OtherKind: Druga naprava je poslala drugačno vrsto wikija, kot je ta. Nič ni bilo spremenjeno.
+App/Sync/TooMany: To je preveč za en dan. Druga naprava lahko doda največ $1.
+App/Sync/NoLink: Ta wiki se ne sinhronizira več.
+App/Sync/OtherVersion: Napravi imata različni različici TiddlyDesktopa, ki se med seboj ne razumeta. Posodobite obe.
+App/Sync/Away: Naprava »$1« trenutno ni dosegljiva.
+App/Sync/WrongThere: V napravi »$1« je šlo nekaj narobe. Poskusite znova.
+App/Sync/Missing: Tega wikija ni.
+App/Sync/Includes: Ta wiki mapa vključuje druge wikije (»includeWikis« v njeni datoteki tiddlywiki.info). Takega wikija ni mogoče sinhronizirati.
+App/Sync/NoServer: Te wiki mape ni mogoče sinhronizirati, ker se ne shranjuje sama. V svoji datoteki tiddlywiki.info potrebuje vtičnika »tiddlywiki/tiddlyweb« in »tiddlywiki/filesystem«.
+App/Sync/NotWritten: Prejetega ni bilo mogoče zapisati v wiki mapo. Je morda disk poln ali mapa zaščitena?
+App/Sync/NoRoom: V tej napravi ni dovolj prostora za vse priloge.
+App/Sync/TooLarge: Datoteka »$1« je prevelika za sinhronizacijo.
+App/Sync/NotReached: Računalnik ni dosegljiv. Obe napravi morata biti v istem omrežju, povezavo pa morda preprečuje požarni zid.
+App/Sync/IsDevice: Ta naprava se že sinhronizira z računalnikom »$1«. Druge naprave dodajte tam.
+App/Sync/IsMiddle: S tem računalnikom se že sinhronizirajo druge naprave. Najprej jih odstranite.
+App/Sync/TooLate: Koda ni bila uporabljena v petih minutah.
+App/Sync/Broken: Povezava je bila prekinjena. Poskusite znova z novo kodo.
+App/Sync/Refused: Računalnik tega ni dovolil.
+App/Sync/RefusedThere: Druga naprava tega ni dovolila.
+App/Sync/NoCode: To ni koda iz TiddlyDesktopa.
+App/Sync/CodeUsed: Ta koda je že bila uporabljena ali je prestara. Ustvarite novo.
+App/Sync/ScanHint: V računalniku izberite »Nastavitve«, »Naprave«, »Dodaj napravo« in usmerite kamero v kodo.
+App/Sync/NoCamera: TiddlyDesktop ne more uporabiti kamere. Namesto tega v računalniku kopirajte kodo, jo pošljite v to napravo in jo prilepite.
