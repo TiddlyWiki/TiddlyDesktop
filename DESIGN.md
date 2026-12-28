@@ -135,6 +135,8 @@ Rules:
   video and PDFs elsewhere, the user is asked once per folder. Nothing else is readable.
 - A folder wiki that is closed right after an edit finishes saving instead of asking about unsaved changes.
 - Failure is always reported to the wiki, so it stays marked as unsaved.
+- A write-protected file is never written (issue 352). A rename asks only the folder, so the file has to be asked first.
+- A link in a wiki opens documents and folders. Everything else is only shown in its folder, as a wiki must not be able to start programs.
 - A full disk must never cost the old wiki: writing in place is only tried when the folder refuses a temp file, or for hard links after the
   temp file has been written. If it fails half way, the old text is put back.
 - A folder wiki's server is stopped only after it has written everything. It accepts edits a moment before
@@ -146,6 +148,10 @@ Rules:
 
 Traps already found:
 
+- TiddlyWiki's server deletes a file with several tiddlers when one of them changes or is deleted, and the others are gone from the disk. In `folder-child.js` the others
+  get files of their own first.
+- Classic keeps its options in cookies, and Chromium has none for `file:`. `preload.js` keeps them in the storage of the page.
+- Classic 2.6 has its own `Array.prototype.find`, which takes a value and not a function. What runs in the page must not use `find()`.
 - TiddlyWiki's external attachments switch themselves on only when the address starts with `file:`. A private
   origin for single-file wikis, as first built, silently disabled them.
 - In Electron 32, a call into a page that crashes, is loaded again or is closed at that moment never ends. Newer ones report

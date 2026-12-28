@@ -68,7 +68,12 @@ have the same wiki open in both programs at once.
 
 TiddlyWiki itself is not changed in any way, neither in your wikis nor in the program. So everything that TiddlyWiki 5 can do works, plugins included. Encrypted wikis work as well.
 
-A wiki folder needs a `tiddlywiki.info` with the plugins `tiddlywiki/tiddlyweb` and `tiddlywiki/filesystem`, or it can not be saved.
+A file may be called `.html`, `.htm`, `.hta`, `.tw` or `.twd`.
+
+A wiki folder needs a `tiddlywiki.info` with the plugins `tiddlywiki/tiddlyweb` and `tiddlywiki/filesystem`, or it can not be saved. Two things about its files are different from TiddlyWiki's own server:
+
+- A tiddler in a folder below `tiddlers` stays there when you change it. TiddlyWiki does that only with `retain-original-tiddler-path` in `tiddlywiki.info`. If that is there, it counts, and so do the filters in `$:/config/FileSystemPaths`.
+- If a file has several tiddlers in it and you change or delete one of them, the others get files of their own. TiddlyWiki 5.5.0-prerelease deletes the file, and with it the others.
 
 The TiddlyWiki that comes with the program, for new wikis and for wiki folders, is 5.5.0-prerelease at the moment. It becomes 5.5.0 as soon as that is released.
 
@@ -101,6 +106,7 @@ command line, or in your file manager with *Open with*.
 | | |
 |---|---|
 | *enable backups*, *reveal backups* | whether each save makes a copy, and where these are (for files) |
+| *open at the start* | opens this wiki whenever TiddlyDesktop starts (on a computer) |
 | *links* | which wikis link to this one, and to which it links |
 | *plugins* | plugins, themes and languages for this wiki. A number says how many can be updated |
 | *sync* | keeps it the same on several devices |
@@ -117,7 +123,8 @@ whole network. *Credentials* names a file with users and passwords. Without a po
 
 - **A wiki is never half written.** The new version is written beside the old one, flushed to the disk, and then takes its place. If that fails, for example because the disk is full, the old
   one is still there and the wiki says that it has not been saved. A file that has a second name (a hard link) keeps it: there the text goes into the file itself.
-- **Backups.** Each save of a TiddlyWiki 5 file first copies the old one to `<wiki>.html_backup` beside it. *Settings → Backups* can give another folder. TiddlyWiki Classic makes its own backups.
+- **Backups.** Each save of a TiddlyWiki 5 file first copies the old one to `<wiki>.html_backup` beside it. *Settings → Backups* can give another folder, and say how many to keep and how many minutes there have to be between two. Without that, all of them stay. TiddlyWiki Classic makes its own backups.
+- **A write-protected file stays as it is,** and the wiki says why it has not been saved. Nextcloud, for example, locks a file like that while somebody else is working on it.
 - **History.** Independent of that, the program keeps each saved version of a file or folder. It only stores what is new, so a hundred small changes to a large wiki take little more room than one version of it.
   You see what has changed in each, and can bring back a tiddler or the whole wiki. After 400 versions, older ones are thinned out: all of the last two days stay,
   then one an hour, and after a month one a day.
@@ -135,7 +142,7 @@ Encrypted wikis can not be searched.
 **Notes.** Ctrl+Alt+Space opens a small window from any program. On a phone, share a text or a picture with TiddlyDesktop. Notes wait in the *inbox* above the wiki list until you give each a wiki, and they stay there until
 that wiki has been saved.
 
-Both keys can be changed in the settings (on a Mac they begin with Cmd). They only work while TiddlyDesktop runs. *Settings → Search and notes* can keep it running in the tray.
+Both keys can be changed in the settings (on a Mac they begin with Cmd). They only work while TiddlyDesktop runs. *Settings → Start and tray* can keep it running in the tray.
 
 ## Links between wikis
 
@@ -200,9 +207,11 @@ What to know:
 - **Pictures, sound, videos and PDFs** beside a wiki are shown. For those in another folder, you are asked once.
 - **Videos from YouTube** and similar sites play in every window: in files, wiki folders, the wiki list and the backstage.
 - **Find** with Ctrl+F. **Size** with Ctrl and + − 0, Ctrl and the wheel, or two fingers. Each wiki keeps its own size.
-- **Spelling** is checked while you write, with suggestions on a right click. *Settings → Writing* turns it off.
-- **Printing and fullscreen** work as TiddlyWiki has them, on the phone, too.
-- **Links to the web** open in your browser.
+- **Spelling** is checked while you write, with suggestions on a right click, in as many languages as you choose in *Settings → Writing*, or not at all. On a Mac, the system finds the language by itself.
+- **Printing** with Ctrl+P or as TiddlyWiki has it, and **fullscreen**, on the phone, too.
+- **Links to the web** open in your browser. **Links to documents** such as PDFs, pictures, texts and office files open in the program that you have for them, and links to folders in the file manager. Everything else, above all programs, is only
+  shown in its folder: a wiki must not be able to start something.
+- **TiddlyWiki Classic** keeps its options, such as your name, for each wiki.
 - **Camera, microphone and the like**: a wiki gets them only after you have said yes.
 - **Sleep.** A wiki that nobody has used for 30 minutes gives its memory back, about 270 MB for a small one, and shows a picture of itself. It wakes in about 0.4 seconds, at the same place. Not with unsaved changes, an open
   editor, or a password. *Settings → Speed and memory* changes the time, or turns it off.
@@ -220,12 +229,13 @@ Hebrew go from right to left. Except for English and German, the texts were tran
 | | |
 |---|---|
 | Look | language, palette, theme, the new or the earlier look |
-| Backups | where the copies go |
-| Search and notes | the two keys, and whether the program keeps running in the tray |
+| Backups | where the copies go, and how many of them stay |
+| Search and notes | the two keys |
+| Start and tray | whether the wiki list comes up as well when wikis open at the start, the icon in the tray, and whether the program keeps running there (on a computer) |
 | Devices | the sync |
 | Plugins and editions | your own folders with plugins, themes, languages and editions |
 | Speed and memory | the picture of a wiki while it starts, and sleep |
-| Writing | spelling |
+| Writing | spelling, and its languages |
 | Templates | your own templates for new wikis |
 | Wiki List Window Title | the title of the window |
 | Earlier TiddlyDesktop | takes over its list and settings (on a computer) |
@@ -242,13 +252,16 @@ wiki list. It is the same as in the earlier TiddlyDesktop. *Help → Internals* 
 | Search in all wikis, from any program | Ctrl+Shift+Space | Cmd+Shift+Space |
 | New note, from any program | Ctrl+Alt+Space | Cmd+Alt+Space |
 | Open a wiki file | Ctrl+O | Cmd+O |
+| Print | Ctrl+P | Cmd+P |
 | Link to a tiddler in another wiki | Ctrl+K | Cmd+K |
 | Find, find next, find previous | Ctrl+F, F3, Shift+F3 | Cmd+F, Cmd+G, Shift+Cmd+G |
 | Larger, smaller, actual size | Ctrl and + − 0 | Cmd and + − 0 |
 | Load the wiki again | F5 | F5 |
 | Chromium's developer tools | F12 | F12 |
 
-The icon in the **tray** leads to the wiki list, the search, a new note, the settings and the help. On Windows and Linux the program ends with its last window, unless the settings say otherwise. On a Mac it stays in the Dock.
+The icon in the **tray** leads to the wiki list, the search, a new note, the settings and the help. *Settings → Start and tray* can hide it. On Windows and Linux the program ends with its last window, unless the settings say otherwise. On a Mac it stays in the Dock.
+
+**When it starts,** it shows the wiki list and opens the wikis that have *open at the start*. If it is started with a wiki, for example by a double click on one, only that one opens.
 
 From the **command line**, or in a shortcut:
 
@@ -271,6 +284,7 @@ The app is the same TiddlyDesktop, with the same wiki list and the same code for
 - **Notes:** share a text or a picture from any app, use the *New note* widget, or press the icon of the app for a moment.
 - **While writing,** hold your finger on the text to link to another wiki.
 - **Fullscreen** covers the whole screen, also the bar with the clock.
+- **Links to files:** texts and pictures are shown in a window of the app. A PDF or another document opens in the app that you have for it, which can read this one file and no other.
 - **Attachments:** a photo is referred to where it is. A file from a cloud, which has no path, gets a copy in the folder `files` beside the wiki.
 - **Where you are:** TiddlyWiki's *Geospatial* plugin can ask the phone for the location. TiddlyDesktop asks you first, for each wiki, and forgets the answer when the wiki is closed. Android asks as well, the first time.
 - **Android may end an app at any time.** What was not saved is offered when the wiki is opened again.
@@ -312,7 +326,7 @@ Once another device can write into a wiki folder, its server is locked in: it ca
 **What goes over the internet.** The program collects nothing and reports to nobody. It connects:
 
 - to tiddlywiki.com, when you make a wiki from one of its templates, or use the plugin library in the backstage wiki
-- to Google, for the dictionary of the spell checker. Chromium does this when the first window opens. Not on Android
+- to Google, for the dictionaries of the spell checker, one for each language. Chromium does this when the first window opens. Not on Android
 - to whatever your wikis themselves show, such as videos. The site of the video learns that it is shown in TiddlyDesktop, but nothing about the wiki
 
 ## What does not work yet
