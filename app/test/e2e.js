@@ -1958,6 +1958,11 @@ async function icons() {
 		await close(r);
 	}
 
+	// Windows does not let go of a file while somebody reads it
+	await back("{const fs = require('fs'), own = fs.rename; let left = 3; fs.rename = (from, to, done) => left-- > 0 ? done(Object.assign(new Error('busy'), {code: 'EPERM'})) : own(from, to, done); $tw.wiki.addTiddler({title: 'wikifile:///busy.html', tags: 'wikilist wikifile', text: ''}); 1}");
+	ok("what the next start shows first is written, even if that fails at first", await until(() => ghost().includes("busy.html"), 6000));
+	await back("$tw.wiki.deleteTiddler('wikifile:///busy.html'); 1");
+
 	const file = path.join(WORK, "Now.html");
 	let r = await open(file);
 	// More than fits into the list

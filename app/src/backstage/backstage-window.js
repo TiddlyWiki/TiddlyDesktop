@@ -122,7 +122,7 @@ class BackstageWindow {
 		if(this.tiddler === LIST) { this.saveGhost(); }
 	}
 	// The picture for the next start: this page once it has settled, unless it shows something passing
-	saveGhost() {
+	saveGhost(tries = 0) {
 		clearTimeout(this.timer);
 		this.timer = setTimeout(() => {
 			const search = this.container.querySelector(".td-search input"), alerts = this.container.querySelector(".tc-alerts");
@@ -132,7 +132,9 @@ class BackstageWindow {
 				file = path.join(data, "wiki-list.ghost.html");
 			if(html === this.ghost) { return; }
 			this.ghost = html;
-			fs.writeFile(file + ".new", html, error => { if(!error) { fs.rename(file + ".new", file, () => {}); } });
+			// On Windows this fails while something else, such as a virus scanner, reads the old one. Try again then, unless there is a newer one already.
+			const done = error => { if(error && this.ghost === html) { this.ghost = null; if(tries < 20) { this.saveGhost(tries + 1); } } };
+			fs.writeFile(file + ".new", html, error => { if(error) { done(error); } else { fs.rename(file + ".new", file, done); } });
 			// The colour of the page, unless the theme has a picture there
 			const colour = this.win.getComputedStyle(this.doc.body).backgroundColor;
 			if(/^rgb\(/.test(colour)) { send("background", colour); }
