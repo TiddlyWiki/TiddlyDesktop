@@ -5,7 +5,9 @@ const sleep = ms => new Promise(done => setTimeout(done, ms)), host = "127.0.0.1
 async function until(f, ms = 5000) { for(const end = Date.now() + ms; Date.now() < end;) { const r = f(); if(r) { return r; } await sleep(10); } return false; }
 
 module.exports = async() => {
-	const key = crypto.randomBytes(32), guests = [], limits = Object.assign({}, LIMITS, {shake: 400, guests: 20});
+	const key = crypto.randomBytes(32), guests = [], patience = +process.env.TD_PATIENCE || 1,
+		// A handshake has been seen to take 850 ms on a busy computer
+		shake = 1500 * patience, limits = Object.assign({}, LIMITS, {shake, guests: 20});
 	const answers = {echo: (...args) => args, give: (...args) => args[0].length, get: titles => titles.length, whole: size => crypto.randomBytes(size).toString("base64"), odd: () => { throw Object.assign(new Error(), {told: "one\n\u202etwo" + "x".repeat(400)}); }, slow: () => sleep(150).then(() => "slow"), fail: () => { throw new Error("/home/somebody/secret"); }, told: () => { throw Object.assign(new Error("x"), {told: "for you"}); }, changed: () => { throw Object.assign(new Error("x"), {changed: true}); }};
 	const server = await listen({port: 0, host, limits, keyOf: name => name === "phone" ? key : null, onGuest: (socket, name) => { const line = new Line(socket, {answers}); guests.push(line); line.name = name; }}), {port} = server;
 	const guest = async options => { const n = guests.length, socket = await connect({host, port, name: "phone", key}), line = new Line(socket, options); await until(() => guests.length > n); return [line, guests[n]]; };
@@ -31,7 +33,7 @@ module.exports = async() => {
 		await assert.rejects(bomb.ask("echo", "a".repeat(5e6)), e => e.gone, "few bytes that unpack to many");
 		assert(await until(() => !bombThere.open));
 		there.limit = line.limit = LIMITS.large;
-		const large = crypto.randomBytes(6e6).toString("base64"), started = Date.now(), patience = +process.env.TD_PATIENCE || 1;
+		const large = crypto.randomBytes(6e6).toString("base64"), started = Date.now();
 		assert.equal(await line.ask("give", large), large.length);
 		assert.equal((await line.ask("whole", 6e6)).length, 8e6);
 		assert.equal(await line.ask("give", "a".repeat(5e6)), 5e6, "a text that packs very well");
@@ -78,7 +80,7 @@ module.exports = async() => {
 			} finally { await patient.close(); }
 		}
 		const [[silent], [nonsense, said]] = await Promise.all([raw(""), raw("GET / HTTP/1.1\r\n\r\n")]);
-		assert(silent < 3000 && nonsense < 3000 && said < 20, "closed after " + silent + " and " + nonsense + " ms, " + said + " bytes");
+		assert(silent < shake + 2600 && nonsense < shake + 2600 && said < 20, "closed after " + silent + " and " + nonsense + " ms, " + said + " bytes");
 		const nonsenses = [frame(Buffer.alloc(0), {kind: 1}), frame(json({}), {packed: 9}), frame(json({}), {kind: 3}), Buffer.alloc(HEAD, 0xff), frame(Buffer.from("{{{")), frame(Buffer.from("abc"), {packed: 1}), frame(json({id: 1, answer: 1}), {id: 2}), frame(json({id: 1, ask: "echo", args: []}))];
 		for(const bytes of nonsenses) { const [l, t] = await guest(); l.socket.write(bytes); assert(await until(() => !t.open && !l.open), bytes.toString("hex")); }
 		// Things that are no question do no harm
