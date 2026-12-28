@@ -31,11 +31,11 @@ module.exports = async() => {
 		await assert.rejects(bomb.ask("echo", "a".repeat(5e6)), e => e.gone, "few bytes that unpack to many");
 		assert(await until(() => !bombThere.open));
 		there.limit = line.limit = LIMITS.large;
-		const large = crypto.randomBytes(6e6).toString("base64"), started = Date.now();
+		const large = crypto.randomBytes(6e6).toString("base64"), started = Date.now(), patience = +process.env.TD_PATIENCE || 1;
 		assert.equal(await line.ask("give", large), large.length);
 		assert.equal((await line.ask("whole", 6e6)).length, 8e6);
 		assert.equal(await line.ask("give", "a".repeat(5e6)), 5e6, "a text that packs very well");
-		assert(Date.now() - started < 5000);
+		assert(Date.now() - started < 5000 * patience, Date.now() - started + " ms");
 		// The titles of very many tiddlers, and of these the texts with a comma everywhere
 		assert.equal(await line.ask("get", Array.from({length: 60000}, (_, i) => "A title that is as long as many are " + i + ", \"[{,\\")), 60000);
 		assert.equal(await line.ask("give", ",[{\\\"".repeat(2e6)), 1e7);

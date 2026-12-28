@@ -239,6 +239,19 @@ async function servers() {
 			assert.match(on("Twice " + i), /second$/);
 			assert.equal((await ask(dying, "GET", "Gone " + i)).status, 404);
 		}
+		// It dies between making a file and writing into it. Files that are empty for another reason stay.
+		assert.equal((await ask(dying, "PUT", "Half", "all of it")).status, 204);
+		fs.writeFileSync(file("Of the user"), "");
+		fs.utimesSync(file("Of the user"), 1e9, 1e9);
+		const {exited: over} = dying;
+		dying.child.kill("SIGKILL");
+		await over;
+		fs.writeFileSync(file("Half"), "");
+		assert.equal(JSON.parse(await (await ask(dying, "GET", "Half")).text()).text, "all of it");
+		for(let n = 0; n < 200 * patience && !on("Half"); n++) { await new Promise(done => setTimeout(done, 20)); }
+		assert.match(on("Half"), /all of it$/);
+		assert.equal(fs.readdirSync(path.dirname(file("Half"))).filter(f => /^Half/.test(f)).join(), "Half.tid", "one file for one tiddler");
+		assert(fs.existsSync(file("Of the user")));
 		// A page that got no answer when it asked where to save
 		const lost = (method, what, text) => dying.handle(new Request("http://wiki/recipes/undefined/tiddlers" + what, {method, headers: {"x-requested-with": "TiddlyWiki", "content-type": "application/json"}, body: text && JSON.stringify({title: "Lost", text}), ...text ? {duplex: "half"} : {}}));
 		assert.equal((await lost("PUT", "/Lost", "found /recipes/undefined/")).status, 204);

@@ -69,7 +69,7 @@ class FolderServer {
 		if(!this.ready) {
 			if(!this.alone) { windows.add(this); }
 			// The same wiki may have been closed a moment ago, or a sync may be at it. The last edits have to be on the disk before we read it.
-			this.ready = Promise.all([...running].filter(s => s !== this && s.folder === this.folder && s.stopping).map(s => s.exited).concat(this.alone ? [] : release(this.folder))).then(() => { if(this.given) { throw over(); } return this.launch(); })
+			this.ready = Promise.all([...running].filter(s => s !== this && s.folder === this.folder && s.stopping).map(s => s.exited).concat(this.alone ? [] : release(this.folder))).then(() => { if(this.given) { throw over(); } this.clear(); return this.launch(); })
 				// One that hangs is an accident of the computer, not of the wiki
 				.catch(e => { if(!this.hung || this.stopping) { throw e; } return this.launch(); }).then(() => this.repeat());
 			this.ready.catch(() => { this.ready = null; windows.delete(this); });
@@ -214,6 +214,25 @@ class FolderServer {
 		this.given = true;
 		clearTimeout(this.idle);
 		return Promise.resolve(this.ready).catch(() => {}).then(() => this.stop()).then(() => {});
+	}
+
+	/*
+	The server before this one may have died between making a file and writing into it. TiddlyWiki would take that for a tiddler with the path as its title, and put the
+	real one, which is written again in repeat(), into another file beside it. Only empty files of those last moments: others belong to the user.
+	*/
+	clear() {
+		if(!this.died || !this.written.size) { return; }
+		const from = this.died - this.limits.again, walk = at => {
+			for(const entry of fs.readdirSync(at, {withFileTypes: true})) {
+				const file = path.join(at, entry.name);
+				if(entry.isDirectory()) { walk(file); } else if(entry.isFile() && /\.(?:tid|json|meta)$/.test(entry.name)) {
+					const {size, mtimeMs} = fs.statSync(file);
+					if(!size && mtimeMs > from && mtimeMs < this.died + 1000) { fs.unlinkSync(file); }
+				}
+			}
+		};
+		// It has to start whatever happens here
+		try { walk(path.join(this.folder, "tiddlers")); } catch(e) { console.error("The folder " + this.folder + " could not be looked through: " + e.message); }
 	}
 
 	/*
