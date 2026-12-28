@@ -38,7 +38,7 @@ There is no public release yet. Until then, you can [build it yourself](#develop
 
 - **Nothing else is needed.** Node.js and TiddlyWiki come with the program.
 - **The version for older Macs** has an older browser in it (Chromium 128) that gets no security updates any more. Take it only where the other one does not start.
-- **It does not update itself.** On a computer, the new version takes the place of the old one, and the list and settings stay. On Android, test builds have to be removed first, because each has a
+- **It does not update itself.** On a computer, the new version takes the place of the old one, and the list and settings stay. On Android, a preview has to be removed first, because each has a
   key of its own. That also deletes what the app keeps itself: the wiki list, the settings, earlier versions, and changes that were not saved. The wikis stay in their folder.
 
 ## Coming from the earlier TiddlyDesktop
@@ -63,7 +63,7 @@ have the same wiki open in both programs at once.
 | Wiki | How it is saved | Tested with |
 |---|---|---|
 | TiddlyWiki 5, single file | into the file itself | 5.1.0, 5.1.11, 5.1.17, 5.1.22, 5.1.23, 5.2.7, 5.3.6, 5.5.0-prerelease |
-| TiddlyWiki Classic, single file | into the file itself, with Classic's own functions | 2.4.1, 2.6.5, 2.10.2 |
+| TiddlyWiki Classic, single file | into the file itself, with Classic's own functions | 2.3.0, 2.4.1, 2.6.5, 2.10.2 |
 | Wiki folder | every tiddler is a file, written by TiddlyWiki's own server on Node.js | 5.5.0-prerelease |
 
 TiddlyWiki itself is not changed in any way, neither in your wikis nor in the program. So everything that TiddlyWiki 5 can do works, plugins included. Encrypted wikis work as well.
@@ -116,7 +116,7 @@ whole network. *Credentials* names a file with users and passwords. Without a po
 ## Saving, and never losing anything
 
 - **A wiki is never half written.** The new version is written beside the old one, flushed to the disk, and then takes its place. If that fails, for example because the disk is full, the old
-  one is still there and the wiki says that it has not been saved.
+  one is still there and the wiki says that it has not been saved. A file that has a second name (a hard link) keeps it: there the text goes into the file itself.
 - **Backups.** Each save of a TiddlyWiki 5 file first copies the old one to `<wiki>.html_backup` beside it. *Settings → Backups* can give another folder. TiddlyWiki Classic makes its own backups.
 - **History.** Independent of that, the program keeps each saved version of a file or folder. It only stores what is new, so a hundred small changes to a large wiki take little more room than one version of it.
   You see what has changed in each, and can bring back a tiddler or the whole wiki. After 400 versions, older ones are thinned out: all of the last two days stay,
@@ -317,7 +317,7 @@ Once another device can write into a wiki folder, its server is locked in: it ca
 ## What does not work yet
 
 - **Nothing is signed.** A Mac version without a warning needs a paid account at Apple.
-- **Not tried by people:** the version for macOS 10.15 to 12 on such an old Mac, and the sync with a real phone in a real network. Both have been tested by machine: on macOS 15, and with emulated phones.
+- **Not tried yet:** the version for macOS 10.15 to 12 on a Mac that old. It has only been started on macOS 15.
 - **No updates by itself,** and no message that there is a new version.
 - **Android on 32-bit devices** is not supported.
 - **Wiki folders that include other wikis** can not be synced, and neither can a file on one device with a folder on another.
@@ -393,12 +393,23 @@ npm run dist            # installers for this system
 - `TD_ELECTRON=<path>` tests with another Electron, such as the one for older Macs (32.3.3).
 - `node test/packaged.js <program>` starts a finished package and checks that it works.
 
-On GitHub, `.github/workflows/golden-wikis.yml` runs all of them on Linux, Windows, macOS, with the Electron for older Macs, and most of the Android tests in an emulator. A push to the branch `quicksilver` starts it.
+### Releases and tests on GitHub
 
-### Test builds
+**A release** starts with a tag, and with nothing else: `git tag v0.1.0`, then push that tag. The version is the one in the tag. It builds for all systems, starts what it has built, and puts the files with their checksums into a draft. Look at it, and publish it on its page.
 
-Push to the branch `quicksilver-build` of a fork (`git push fork quicksilver:quicksilver-build`). `.github/workflows/test-build.yml` builds for all systems and puts the files into a draft release there. Only people who can write
-to that repository see it, until somebody publishes it. `SHA256SUMS.txt` has the checksums.
+**Everything else** starts only by hand: *Actions*, *Build and package TiddlyDesktop*, *Run workflow*, choose the branch, and then what to do:
+
+| | |
+|---|---|
+| Preview release of the new app | the same as a release, but with a number of its own such as `0.1.0-preview.14`, and marked as a preview |
+| Tests of the new app | all desktop tests on Linux, Windows and macOS, also with the Electron for older Macs, and most of the Android tests in an emulator |
+| Packages of the old TiddlyDesktop | as before. They are among the artifacts of the run |
+
+Only people who can write to the repository see a draft. With *everybody may see it*, a preview is published by itself, but only when all of it has been built.
+
+From the command line: `gh workflow run ci.yml --ref quicksilver -f what="Preview release of the new app" -f public=false`.
+
+The button is that of `.github/workflows/ci.yml`, because GitHub offers only what is on the default branch. The work is in `release.yml` and `golden-wikis.yml`, which get buttons of their own once they are there, too.
 
 Nothing is signed. For the Mac, `identity` and `hardenedRuntime` in `package.json` say so, because a Mac does not start programs without any signature. With a certificate, both have to go.
 

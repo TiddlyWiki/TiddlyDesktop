@@ -192,8 +192,7 @@ can also be typed, for example that of a VPN: that is how it works from elsewher
 - **QR codes:** TiddlyWiki has a plugin that makes and reads them. It comes with the program already, and works in the browser engine of an old Android, too. By
   itself it missed about every tenth code in a picture that stands still. Shown each picture in another size and at another angle, it read 300 of 300 random
   codes, small, turned and blurred ones among them, with the fourth picture at the latest. Without a camera, the code can be copied.
-
-Not tried: a real network with a real phone, and what the firewalls of Windows and the Mac say.
+- **By people:** it works between real devices in a real network. What the firewalls of Windows and the Mac say has not been tried.
 
 ## Order of work
 
@@ -202,7 +201,7 @@ Not tried: a real network with a real phone, and what the firewalls of Windows a
 3. *Done:* computer to computer, with *Devices* in the settings and *sync* in the wiki list.
 4. *Done:* the phone.
 5. *Done:* wiki folders and attachments. Both devices need this version for it: an older one is told to be brought up to date.
-6. *Done:* all languages. A review of the security by itself was done before the first test build, and what it found is fixed: see *Safety*.
+6. *Done:* all languages. A review of the security by itself was done before the first build for others, and what it found is fixed: see *Safety*.
 
 After step 3 and step 4 there is something to try.
 

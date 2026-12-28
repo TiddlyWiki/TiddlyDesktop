@@ -1,12 +1,10 @@
 # Opens, edits, saves and reopens wikis of many versions in the real app, on every platform. No release if one of them fails.
 name: Golden wikis
 
+# Never by itself, only by hand: see ci.yml
 on:
-  push:
-    branches: [quicksilver]
-  pull_request:
-    paths: ["app/**", "android/**", "plugins/**", ".github/workflows/golden-wikis.yml"]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read

@@ -1,13 +1,45 @@
 name: Build and package TiddlyDesktop
 
 on:
+  # A tag such as v0.1.0 makes a release of the new app. Nothing else starts by itself
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
+  # By hand: "Run workflow" under Actions. GitHub shows that button only for workflows that are on the default branch, as this one is, and
+  # then takes them from the branch that is chosen there. So everything that can be started by hand on this branch is behind it.
   workflow_dispatch:
+    inputs:
+      what:
+        description: What to do
+        type: choice
+        options:
+          - Preview release of the new app
+          - Tests of the new app
+          - Packages of the old TiddlyDesktop
+      public:
+        description: "Preview release: everybody may see it. Otherwise it is a draft, only for people who can write to this repository"
+        type: boolean
+        default: false
 
 jobs:
+  # The new app, in the folder app
+  new-app:
+    if: ${{ github.event_name == 'push' || inputs.what == 'Preview release of the new app' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml
+    with:
+      public: ${{ github.event_name == 'workflow_dispatch' && inputs.public }}
+
+  tests:
+    if: ${{ inputs.what == 'Tests of the new app' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/golden-wikis.yml
+
+  # The old TiddlyDesktop. The packages are among the artifacts of the run
   build-and-package:
+    if: ${{ inputs.what == 'Packages of the old TiddlyDesktop' }}
     strategy:
       matrix:
         include:
@@ -96,25 +128,3 @@ jobs:
           path: output/tiddlydesktop-${{ matrix.platform-for-pkg }}-v${{ steps.td-version.outputs.version }}.AppImage
     outputs:
       td-version: ${{ steps.td-version.outputs.version }}
-
-  release:
-    # Run only if a tag was pushed (tag filter in workflow guarantees the only tags we'll see are ones that look like v1.2.3)
-    if: ${{ startsWith(github.ref, 'refs/tags/') }}
-    # Run only after build-and-package job completes
-    needs: build-and-package
-    # This job does *not* have a matrix so it runs only a single copy
-    runs-on: ubuntu-latest
-    steps:
-      - name: "📥 Downloading packages..."
-        uses: actions/download-artifact@v4
-        with:
-          # merge-multiple: true means that all built files will end up in the workspace directory
-          # If it was false, they would all be given their own separate directories, which is not convenient for the release step
-          merge-multiple: true
-      - name: "🚀 Creating release..."
-        uses: softprops/action-gh-release@v1
-        with:
-          draft: true
-          files: |
-            tiddlydesktop-*-v${{ needs.build-and-package.outputs.td-version }}.zip
-            tiddlydesktop-*-v${{ needs.build-and-package.outputs.td-version }}.AppImage

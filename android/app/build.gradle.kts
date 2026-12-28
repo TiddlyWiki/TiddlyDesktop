@@ -12,7 +12,8 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = 1
-        versionName = "0.1.0"
+        // One version for all systems. A release sets it before it builds
+        versionName = Regex("\"version\": *\"([^\"]+)\"").find(rootProject.projectDir.resolve("../app/package.json").readText())!!.groupValues[1]
     }
     sourceSets.getByName("main") {
         assets.directories.add(prepared.get().dir("assets").asFile.path)

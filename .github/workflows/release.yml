@@ -1,48 +1,70 @@
-# A test build in a fork, for nobody but its owner. Push to the branch quicksilver-build to get one:
-#   git push fork quicksilver:quicksilver-build
-# The files go straight into a draft release, which only people who can write to the repository can see. Never use
-# actions/upload-artifact here: in a public repository, everybody who is signed in to GitHub can download those files.
-name: Test build
+# Builds the new TiddlyDesktop for all systems and puts the files into a release. See ci.yml for what starts it:
+# - a tag such as v0.1.0 makes the release of that version
+# - by hand it makes a preview, with a number of its own
+# Both are drafts, which only people who can write to the repository can see, until somebody publishes them. A preview can also be
+# published at the end by itself, with "public", if everything has been built. Never use actions/upload-artifact here: in a public
+# repository, everybody who is signed in to GitHub can download those files.
+name: Release
 
 on:
-  push:
-    branches: [quicksilver-build]
+  workflow_dispatch:
+    inputs:
+      public:
+        description: Everybody may see it. Otherwise it is a draft, only for people who can write to this repository
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      public:
+        type: boolean
+        default: false
 
-# What a build runs must not be able to write, only the steps that make the draft and fill it
+# What a build runs must not be able to write, only the steps that make the release and fill it
 permissions:
   contents: read
 
-env:
-  TAG: quicksilver-test-${{ github.run_number }}
-  VERSION: 0.1.0-test.${{ github.run_number }}
-
 jobs:
   draft:
-    if: github.event.repository.fork
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
+    outputs:
+      tag: ${{ steps.make.outputs.tag }}
+      version: ${{ steps.make.outputs.version }}
     steps:
       - name: Make an empty draft
+        id: make
         env:
           GH_TOKEN: ${{ github.token }}
           NOTES: |
-            Test build of TiddlyDesktop Quicksilver, only visible to people who can write to this repository. **Do not publish it**, that would make the files public.
+            The new TiddlyDesktop, which was written from scratch. [What it can do](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/app/README.md), and a [short guide](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/GUIDE.md) to begin with.
 
-            It keeps its settings apart from other versions of TiddlyDesktop. Keep a copy of your wikis all the same.
+            It keeps its settings apart from other versions of TiddlyDesktop. **Keep a copy of your wikis somewhere else all the same.**
 
             None of the files is signed, so every system warns about them once:
 
-            - **Windows:** `win-x64.exe` installs it, `win-x64.zip` runs without. In the blue window: *More info*, then *Run anyway*.
+            - **Windows 10 or newer:** `win-x64.exe` installs it, `win-x64.zip` runs without. In the blue window: *More info*, then *Run anyway*.
             - **Mac, macOS 13 or newer:** `mac-arm64.dmg` for Apple processors, `mac-x64.dmg` for Intel.
             - **Mac, macOS 10.15 to 12:** `older-mac-x64.dmg`.
               After the first try to open it: *System Settings*, *Privacy & Security*, *Open Anyway*. On older ones, open it with the right mouse button.
             - **Linux:** make the `AppImage` executable and start it, or unpack the `tar.gz` and start `tiddlydesktop-quicksilver`.
-            - **Android 7 or newer:** open the `apk` on the phone and allow it to be installed. Remove the test build before it first, because each build has a key of its own.
+            - **Android 7 or newer:** open the `apk` on the phone and allow it to be installed. If an earlier build is installed already, remove that first, because each one has a key of its own. This also deletes what the app keeps itself: the wiki list, settings, earlier versions, and changes that were not saved. The wikis stay.
 
             `SHA256SUMS.txt` has the checksum of each file, to see whether a download is complete and unchanged: `sha256sum --ignore-missing -c SHA256SUMS.txt` on Linux, `shasum -a 256 <file>` on a Mac, `Get-FileHash <file>` in the PowerShell of Windows.
-        run: gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --prerelease --target "$GITHUB_SHA" --title "Quicksilver test build ${{ github.run_number }}" --notes "$NOTES" >/dev/null
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            tag="$GITHUB_REF_NAME"; version="${tag#v}"; title="TiddlyDesktop Quicksilver $version"; kind=(--verify-tag)
+          else
+            # One more than the last one here. A number of the run would not do, as each workflow counts for itself
+            last=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' | sed -n 's/^quicksilver-\(preview\|test\)-\([0-9]\{1,\}\)$/\2/p' | sort -n | tail -1)
+            n=$((${last:-0} + 1))
+            tag="quicksilver-preview-$n"; version="0.1.0-preview.$n"; title="Quicksilver preview $n"; kind=(--prerelease --target "$GITHUB_SHA")
+          fi
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft "${kind[@]}" --title "$title" --notes "$NOTES" >/dev/null
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "$title: [releases](https://github.com/$GITHUB_REPOSITORY/releases)" >> "$GITHUB_STEP_SUMMARY"
 
   desktop:
     needs: draft
@@ -53,6 +75,9 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    env:
+      TAG: ${{ needs.draft.outputs.tag }}
+      VERSION: ${{ needs.draft.outputs.version }}
     permissions:
       contents: write
     defaults:
@@ -69,22 +94,24 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y xvfb
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # Before all else, as the program shows it in its settings
+      - run: npm version --no-git-tag-version --allow-same-version "$VERSION"
       - run: npm ci
       - name: Build for Linux
         if: runner.os == 'Linux'
         run: |
-          npm run dist -- --linux --x64 --publish never -c.extraMetadata.version="$VERSION"
+          npm run dist -- --linux --x64 --publish never
           node test/packaged.js dist/linux-unpacked/tiddlydesktop-quicksilver
       - name: Build for Windows
         if: runner.os == 'Windows'
         run: |
-          npm run dist -- --win --x64 --publish never -c.extraMetadata.version="$VERSION"
+          npm run dist -- --win --x64 --publish never
           node test/packaged.js "dist/win-unpacked/TiddlyDesktop Quicksilver.exe"
       - name: Build for Macs
         if: runner.os == 'macOS'
         run: |
-          npm run dist -- --mac dmg --arm64 --x64 --publish never -c.extraMetadata.version="$VERSION"
-          npm run dist -- --mac dmg --x64 --publish never -c.extraMetadata.version="$VERSION" -c.electronVersion=32.3.3 -c.directories.output=older \
+          npm run dist -- --mac dmg --arm64 --x64 --publish never
+          npm run dist -- --mac dmg --x64 --publish never -c.electronVersion=32.3.3 -c.directories.output=older \
             -c.artifactName='TiddlyDesktop-Quicksilver-${version}-older-mac-${arch}.${ext}'
           # Starts what this machine can run: an Intel Mac nothing for Apple processors, one of those the rest only with Rosetta
           try() {
@@ -107,6 +134,9 @@ jobs:
     needs: draft
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      TAG: ${{ needs.draft.outputs.tag }}
+      VERSION: ${{ needs.draft.outputs.version }}
     permissions:
       contents: write
     steps:
@@ -116,7 +146,7 @@ jobs:
         with: {node-version: 24}
       - uses: actions/setup-java@v6
         with: {distribution: temurin, java-version: 21}
-      - run: cd app && npm ci
+      - run: cd app && npm version --no-git-tag-version --allow-same-version "$VERSION" && npm ci
       - run: cd android && ./gradlew assembleDebug
       - name: Into the draft
         env: {GH_TOKEN: "${{ github.token }}"}
@@ -132,6 +162,9 @@ jobs:
     if: ${{ !cancelled() && needs.draft.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      TAG: ${{ needs.draft.outputs.tag }}
+      VERSION: ${{ needs.draft.outputs.version }}
     permissions:
       contents: write
     steps:
@@ -143,3 +176,18 @@ jobs:
           sha256sum -- * > ../SHA256SUMS.txt
           cat ../SHA256SUMS.txt
           gh release upload "$TAG" ../SHA256SUMS.txt --clobber --repo "$GITHUB_REPOSITORY"
+
+  # Only when everything is there, so that nobody finds half a release
+  publish:
+    needs: [draft, desktop, android, checksums]
+    if: ${{ inputs.public }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Let everybody see it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.draft.outputs.tag }}
+        run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease
