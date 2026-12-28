@@ -1,3 +1,10 @@
+> [!IMPORTANT]
+> **The old TiddlyDesktop is discontinued.** Its code remains in this repository, and everything below is about it.
+>
+> **The new TiddlyDesktop is in the directory [`app`](app).** It was written from scratch, for Windows, macOS, Linux and Android, and can take over your wiki list. It is a preview at the moment.
+>
+> ### ➜ [Read about the new TiddlyDesktop](app/README.md)
+
 # TiddlyDesktop
 
 TiddlyDesktop is a special purpose web browser for working with locally stored TiddlyWikis. See http://tiddlywiki.com/ for more details of TiddlyWiki.

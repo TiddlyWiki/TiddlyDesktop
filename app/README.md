@@ -1,47 +1,416 @@
-# TiddlyDesktop Quicksilver
+# TiddlyDesktop
 
-The from-scratch desktop app. Why it is built this way: [`../DESIGN.md`](../DESIGN.md).
+A home for your [TiddlyWikis](https://tiddlywiki.com) on Windows, macOS, Linux and Android. It lists them, opens them, saves them, and looks
+after them: TiddlyWiki 5 and TiddlyWiki Classic, as single files and as wiki folders.
+
+This is the new TiddlyDesktop, written from scratch. Its working title is *Quicksilver*. The wiki list is still the one you know from the earlier
+TiddlyDesktop: a real TiddlyWiki, which you can style and change. What is underneath is new.
+
+> [!WARNING]
+> This is a preview. It is tested automatically with every change, but few people have used it so far. **Keep a copy of your wikis somewhere else.**
+
+**In a hurry?** The [short guide](../GUIDE.md) has what you need to begin.
+
+| Using it | Knowing more |
+|---|---|
+| [Install it](#install-it) | [How it looks and what it speaks](#how-it-looks-and-what-it-speaks) |
+| [Coming from the earlier TiddlyDesktop](#coming-from-the-earlier-tiddlydesktop) | [Settings](#settings) |
+| [Which wikis it can open](#which-wikis-it-can-open) | [Keys, tray and command line](#keys-tray-and-command-line) |
+| [The wiki list](#the-wiki-list) | [On Android](#on-android) |
+| [Saving, and never losing anything](#saving-and-never-losing-anything) | [Where it keeps its data](#where-it-keeps-its-data) |
+| [Search and notes](#search-and-notes) | [Security and privacy](#security-and-privacy) |
+| [Links between wikis](#links-between-wikis) | [What does not work yet](#what-does-not-work-yet) |
+| [Plugins, themes, languages and updates](#plugins-themes-languages-and-updates) | [How it is built](#how-it-is-built) |
+| [The same wikis on several devices](#the-same-wikis-on-several-devices) | [Development](#development) |
+| [Working in a wiki](#working-in-a-wiki) | [Translating](#translating) |
+
+## Install it
+
+There is no public release yet. Until then, you can [build it yourself](#development). None of the files is signed, so every system warns about them once.
+
+| System | File | At the first start |
+|---|---|---|
+| Windows 10 or newer | `win-x64.exe`, or `win-x64.zip` to run it without installing | In the blue window: *More info*, then *Run anyway* |
+| macOS 13 or newer | `mac-arm64.dmg` for Apple processors, `mac-x64.dmg` for Intel | Try to open it once, then *System Settings*, *Privacy & Security*, *Open Anyway* |
+| macOS 10.15 to 12 | `older-mac-x64.dmg` | Open it with the right mouse button |
+| Linux | `linux-x86_64.AppImage`, or `linux-x64.tar.gz` | Make the AppImage executable: `chmod +x` and its name |
+| Android 7 or newer | `android-arm64.apk` | Allow the installation, and then the access to all files |
+
+- **Nothing else is needed.** Node.js and TiddlyWiki come with the program.
+- **The version for older Macs** has an older browser in it (Chromium 128) that gets no security updates any more. Take it only where the other one does not start.
+- **It does not update itself.** On a computer, the new version takes the place of the old one, and the list and settings stay. On Android, test builds have to be removed first, because each has a
+  key of its own. That also deletes what the app keeps itself: the wiki list, the settings, earlier versions, and changes that were not saved. The wikis stay in their folder.
+
+## Coming from the earlier TiddlyDesktop
+
+Both can be installed side by side. The new one has its own list and settings, and changes nothing in those of the earlier one.
+
+If there is a list of the earlier TiddlyDesktop on the computer, the wiki list asks at the first start whether to take it over. Then you get your wikis with titles, pictures
+and tags, their order, the palette, the theme, the folder for backups, your templates and other tiddlers of the backstage wiki. If you say no, or your list is on
+another computer, *Settings → Earlier TiddlyDesktop* does it later, also from a folder that you choose.
+
+| System | Where the earlier one has its data |
+|---|---|
+| Windows | `%LOCALAPPDATA%\TiddlyDesktop\User Data\Default` |
+| macOS | `~/Library/Application Support/TiddlyDesktop/Default` (from the documentation of NW.js, not tried) |
+| Linux | `~/.config/TiddlyDesktop/Default` |
+
+What is in the new list already stays as it is. Changes to the program's own tiddlers, such as another `WikiListRow`, do not come along, as they do not fit any more. Do not
+have the same wiki open in both programs at once.
+
+## Which wikis it can open
+
+| Wiki | How it is saved | Tested with |
+|---|---|---|
+| TiddlyWiki 5, single file | into the file itself | 5.1.0, 5.1.11, 5.1.17, 5.1.22, 5.1.23, 5.2.7, 5.3.6, 5.5.0-prerelease |
+| TiddlyWiki Classic, single file | into the file itself, with Classic's own functions | 2.4.1, 2.6.5, 2.10.2 |
+| Wiki folder | every tiddler is a file, written by TiddlyWiki's own server on Node.js | 5.5.0-prerelease |
+
+TiddlyWiki itself is not changed in any way, neither in your wikis nor in the program. So everything that TiddlyWiki 5 can do works, plugins included. Encrypted wikis work as well.
+
+A wiki folder needs a `tiddlywiki.info` with the plugins `tiddlywiki/tiddlyweb` and `tiddlywiki/filesystem`, or it can not be saved.
+
+The TiddlyWiki that comes with the program, for new wikis and for wiki folders, is 5.5.0-prerelease at the moment. It becomes 5.5.0 as soon as that is released.
+
+## The wiki list
+
+**Adding wikis.** *Add wiki*, or drag files and folders into the window. A wiki that you open in any other way gets onto the list as well: with *File → Open File…*, from the
+command line, or in your file manager with *Open with*.
+
+**New wikis.** *Create new wiki* offers:
+
+- an empty wiki file, or an empty wiki folder, made from the TiddlyWiki in the program, without the internet
+- templates: the empty wiki from tiddlywiki.com, its prerelease, and your own. A template can be a file, a folder, or an address on the web
+- your own editions, see [Plugins, themes, languages and updates](#plugins-themes-languages-and-updates)
+- a copy of any wiki on the list
+
+**Every wiki has:**
+
+| | |
+|---|---|
+| its picture | the favicon of the wiki, or its initials. It changes when you change or delete the favicon |
+| the version | which TiddlyWiki is in the file, and *update* if the program has a newer one |
+| *open* | opens it in a window of its own, or brings that window to the front |
+| *reveal* | shows it in the file manager |
+| *history* | its earlier versions |
+| *remove* | takes it off the list. The wiki stays where it is |
+| tags | your own. A click on one above the list shows only the wikis that have it |
+
+**Under *advanced*:**
+
+| | |
+|---|---|
+| *enable backups*, *reveal backups* | whether each save makes a copy, and where these are (for files) |
+| *links* | which wikis link to this one, and to which it links |
+| *plugins* | plugins, themes and languages for this wiki. A number says how many can be updated |
+| *sync* | keeps it the same on several devices |
+| *make a folder of it…*, *make a single file of it…* | makes a second wiki of the other kind. The first one stays as it is |
+| Host, Port, Credentials, Readers, Writers | lets browsers on other devices use this wiki folder, see below |
+
+Drag the wikis to put them in another order. The search field finds wikis by their title and also takes a [filter](https://tiddlywiki.com/#Filters), such as `[tag[Work]]`. Below the list it shows
+what it has found in the tiddlers.
+
+**A wiki folder for other devices.** As long as a wiki folder is open, any browser can use it if you give it a *Port*. `127.0.0.1` as the *Host* is only for this computer, `0.0.0.0` for the
+whole network. *Credentials* names a file with users and passwords. Without a port, nobody else can reach a wiki folder.
+
+## Saving, and never losing anything
+
+- **A wiki is never half written.** The new version is written beside the old one, flushed to the disk, and then takes its place. If that fails, for example because the disk is full, the old
+  one is still there and the wiki says that it has not been saved.
+- **Backups.** Each save of a TiddlyWiki 5 file first copies the old one to `<wiki>.html_backup` beside it. *Settings → Backups* can give another folder. TiddlyWiki Classic makes its own backups.
+- **History.** Independent of that, the program keeps each saved version of a file or folder. It only stores what is new, so a hundred small changes to a large wiki take little more room than one version of it.
+  You see what has changed in each, and can bring back a tiddler or the whole wiki. After 400 versions, older ones are thinned out: all of the last two days stay,
+  then one an hour, and after a month one a day.
+- **What you have not saved** is on the disk about a second after you have written it, outside the wiki. After a crash or a power cut, the wiki offers it when you open it again. For an encrypted wiki, this is encrypted
+  with its password.
+- **If something else has changed the file** meanwhile, such as Dropbox, Syncthing or a second program, saving brings both together, tiddler by tiddler. It asks only about those tiddlers that were changed on both sides, and
+  shows both versions side by side. Nothing is ever written over without a question.
+- **Closing** a wiki with unsaved changes asks first. A wiki folder saves every change at once and finishes that before it closes.
+
+## Search and notes
+
+**Search** looks through the tiddlers of all wikis on the list, open or not, files, folders and Classic. A click opens the wiki at that tiddler. The key Ctrl+Shift+Space brings up the search from any program.
+Encrypted wikis can not be searched.
+
+**Notes.** Ctrl+Alt+Space opens a small window from any program. On a phone, share a text or a picture with TiddlyDesktop. Notes wait in the *inbox* above the wiki list until you give each a wiki, and they stay there until
+that wiki has been saved.
+
+Both keys can be changed in the settings (on a Mac they begin with Cmd). They only work while TiddlyDesktop runs. *Settings → Search and notes* can keep it running in the tray.
+
+## Links between wikis
+
+A link can lead to a tiddler in another wiki:
 
 ```
+[ext[Pancakes|tiddlydesktop:Cookbook.html#Pancakes]]
+```
+
+It goes by the name of the wiki, not by its folder. So it still works when both wikis have been moved, or are on another computer or a phone.
+
+You need not write this by hand:
+
+- **While writing:** right-click the text, or press Ctrl+K, and look for a tiddler in all your other wikis. What you have selected becomes the text of the link.
+- **From the other side:** right-click a tiddler, choose *Copy link to…*, and paste it into another wiki.
+
+*links*, under *advanced* in the wiki list, shows which wikis link to one.
+
+## Plugins, themes, languages and updates
+
+**Plugins.** *plugins*, under *advanced*, lists everything that can be put into this wiki, in the three parts *Plugins*, *Themes* and *Languages*. It installs, updates and removes them, and brings along what a plugin depends on. A
+single file gets the plugin itself, a wiki folder gets its name in `tiddlywiki.info`. The state before stays in the history.
+
+The list has what comes with TiddlyWiki, and what is in your own folders. They are named by the variables that TiddlyWiki uses on Node.js, or in *Settings → Plugins and editions*:
+
+| Variable | For |
+|---|---|
+| `TIDDLYWIKI_PLUGIN_PATH` | plugins |
+| `TIDDLYWIKI_THEME_PATH` | themes |
+| `TIDDLYWIKI_LANGUAGE_PATH` | languages |
+| `TIDDLYWIKI_EDITION_PATH` | editions: wiki folders to begin with. They are templates under *Create new wiki* |
+
+**A newer TiddlyWiki.** *update* brings a TiddlyWiki 5 file up to date, with the plugins that come with TiddlyWiki. The new file is compared with the old one, tiddler by tiddler, before it is written. The old one stays in the
+history, so you can go back at any time. Encrypted wikis have to be updated by hand, and Classic can not be updated.
+
+**From a file to a folder, and back.** The wiki list makes a second wiki of the other kind, compares it with the first, and leaves the first as it is. Pictures and other files that belong to it come along.
+
+## The same wikis on several devices
+
+What you write on one device is on the others a few seconds after it has been saved. It goes directly from device to device in your own network. There is no account and no cloud.
+
+1. One computer is in the middle, best the one that runs most often. There: *Settings → Devices → Add a device…*
+2. On the phone: *Settings → Devices → Connect to a computer…*, and scan the code. For another computer, copy the code and paste it there.
+3. Both show a number of four digits. Compare them, and confirm on both.
+4. In the wiki list, under *advanced*, *sync* says which devices get this wiki.
+
+What to know:
+
+- **It works tiddler by tiddler.** Changes to different tiddlers come together by themselves. If the same tiddler was changed on both sides, that one waits, and you choose, on either device.
+- **It takes** files, wiki folders, and the pictures, sounds, videos and PDFs that belong to them.
+- **Every sync can be undone,** as both sides keep the version from before in the history.
+- **A phone syncs while TiddlyDesktop is open** there.
+- **A firewall** on the computer in the middle has to let it through. *Settings → Devices* shows the number of the port, for TCP and UDP. With `ufw` on Linux, for port 26000 and a network 192.168.1.x:
+  `sudo ufw allow from 192.168.1.0/24 to any port 26000`. Windows asks once: allow it for private networks. The phone and the router need nothing.
+- **Only connect devices of your own.** A wiki can contain programs, so whoever can write into your wiki can do what a wiki can do.
+
+[`SYNC.md`](../SYNC.md) has the rules, the protection, and what has been tried.
+
+## Working in a wiki
+
+- **Attachments.** Every wiki gets the real path of a file that you drop into it or choose (`File.path`). TiddlyWiki's *External Attachments* plugin needs that to refer to a picture instead of taking it into the wiki.
+- **Pictures, sound, videos and PDFs** beside a wiki are shown. For those in another folder, you are asked once.
+- **Videos from YouTube** and similar sites play in every window: in files, wiki folders, the wiki list and the backstage.
+- **Find** with Ctrl+F. **Size** with Ctrl and + − 0, Ctrl and the wheel, or two fingers. Each wiki keeps its own size.
+- **Spelling** is checked while you write, with suggestions on a right click. *Settings → Writing* turns it off.
+- **Printing and fullscreen** work as TiddlyWiki has them, on the phone, too.
+- **Links to the web** open in your browser.
+- **Camera, microphone and the like**: a wiki gets them only after you have said yes.
+- **Sleep.** A wiki that nobody has used for 30 minutes gives its memory back, about 270 MB for a small one, and shows a picture of itself. It wakes in about 0.4 seconds, at the same place. Not with unsaved changes, an open
+  editor, or a password. *Settings → Speed and memory* changes the time, or turns it off.
+
+## How it looks and what it speaks
+
+The palette and the theme of the backstage wiki decide how the wiki list looks. *Settings → Look* chooses them, and also the language. Light and dark only change how the browser draws input fields and scrollbars, never your colours.
+Whoever prefers the look of the earlier TiddlyDesktop finds it there as well.
+
+All languages of TiddlyWiki are there. The one you choose is used for everything: the wiki list, the settings, the help, menus and messages, and the Android app. The first start takes the language of your system. Arabic, Persian and
+Hebrew go from right to left. Except for English and German, the texts were translated by a machine, and nobody has checked them yet: see [Translating](#translating).
+
+## Settings
+
+| | |
+|---|---|
+| Look | language, palette, theme, the new or the earlier look |
+| Backups | where the copies go |
+| Search and notes | the two keys, and whether the program keeps running in the tray |
+| Devices | the sync |
+| Plugins and editions | your own folders with plugins, themes, languages and editions |
+| Speed and memory | the picture of a wiki while it starts, and sleep |
+| Writing | spelling |
+| Templates | your own templates for new wikis |
+| Wiki List Window Title | the title of the window |
+| Earlier TiddlyDesktop | takes over its list and settings (on a computer) |
+| User Configuration Folder | opens the folder with the data of the program |
+| Chromium Flags | switches of the browser inside, for those who know them |
+
+**The backstage wiki.** All settings and the wiki list are tiddlers in a TiddlyWiki of its own, which you can open with *Backstage*. You can add plugins, stylesheets and tiddlers there, change every text and every part of the
+wiki list. It is the same as in the earlier TiddlyDesktop. *Help → Internals* names its tiddlers and messages.
+
+## Keys, tray and command line
+
+| | Windows, Linux | Mac |
+|---|---|---|
+| Search in all wikis, from any program | Ctrl+Shift+Space | Cmd+Shift+Space |
+| New note, from any program | Ctrl+Alt+Space | Cmd+Alt+Space |
+| Open a wiki file | Ctrl+O | Cmd+O |
+| Link to a tiddler in another wiki | Ctrl+K | Cmd+K |
+| Find, find next, find previous | Ctrl+F, F3, Shift+F3 | Cmd+F, Cmd+G, Shift+Cmd+G |
+| Larger, smaller, actual size | Ctrl and + − 0 | Cmd and + − 0 |
+| Load the wiki again | F5 | F5 |
+| Chromium's developer tools | F12 | F12 |
+
+The icon in the **tray** leads to the wiki list, the search, a new note, the settings and the help. On Windows and Linux the program ends with its last window, unless the settings say otherwise. On a Mac it stays in the Dock.
+
+From the **command line**, or in a shortcut:
+
+```
+tiddlydesktop-quicksilver "My Wiki.html" Notes     # opens these wikis, files or folders
+tiddlydesktop-quicksilver --search                 # brings up the search
+tiddlydesktop-quicksilver --note                   # opens an empty note
+tiddlydesktop-quicksilver --user-data-dir=<folder> # a separate TiddlyDesktop with its own list and settings
+```
+
+This is the name on Linux. On Windows the program is called `TiddlyDesktop Quicksilver.exe`. If it is running already, the first three go to the running program. Some Linux desktops, such as Hyprland and Sway, let no program have keys of its own. There, bind `--search` and `--note` to keys in the settings of the desktop.
+
+## On Android
+
+The app is the same TiddlyDesktop, with the same wiki list and the same code for saving, history, search, plugins and sync. It is not a copy with fewer functions. What is different on a phone:
+
+- **Your wikis are ordinary files,** wherever you keep them. Therefore the app asks for access to all files. New ones from other devices go to `Documents/TiddlyDesktop`.
+- **Every wiki is a card of its own** among the recent apps.
+- **Pull a wiki down at its top** for the panel: find, size, links to tiddlers. It has no button, so that the wiki has the whole screen.
+- **Notes:** share a text or a picture from any app, use the *New note* widget, or press the icon of the app for a moment.
+- **While writing,** hold your finger on the text to link to another wiki.
+- **Fullscreen** covers the whole screen, also the bar with the clock.
+- **Attachments:** a photo is referred to where it is. A file from a cloud, which has no path, gets a copy in the folder `files` beside the wiki.
+- **Android may end an app at any time.** What was not saved is offered when the wiki is opened again.
+
+It needs a processor with 64 bits. The code is in [`../android`](../android/README.md).
+
+## Where it keeps its data
+
+| System | Folder |
+|---|---|
+| Windows | `%APPDATA%\TiddlyDesktop-Quicksilver` |
+| macOS | `~/Library/Application Support/TiddlyDesktop-Quicksilver` |
+| Linux | `~/.config/TiddlyDesktop-Quicksilver` |
+| Android | in the private folder of the app |
+
+This is in it:
+
+| | |
+|---|---|
+| `user-config-tiddlywiki` | the backstage wiki: the wiki list and all settings, each a tiddler in a file. Worth a backup |
+| `history` | the earlier versions of your wikis |
+| `drafts` | what has not been saved yet |
+| `sync` | the devices, their keys, and what they last had in common |
+| `state.json` | the places of the windows, sizes, and which folders a wiki may show |
+| `open`, `pictures`, `compiled`, `wiki-list.ghost.html` | only for speed and for comparing. The program makes them again |
+
+Everything else in it is Chromium's. To begin anew, end the program and delete the folder. Your wikis are not in it, but the history is.
+
+## Security and privacy
+
+**What a wiki may do.** A wiki is a web page and may contain programs. So each one runs in a sandbox of its own, without Node.js. It can write only its own file (and Classic its backups beside it). It
+can read what is in its own folder, also other wikis there, and what you have dropped into it or allowed. A wiki from somebody you do not know belongs in a folder of its own.
+
+**The backstage wiki may do everything** that a program may, so only put plugins into it that you trust. The same holds for wiki folders: plugins in them can have parts that run on Node.js, as with TiddlyWiki itself.
+Once another device can write into a wiki folder, its server is locked in: it can read only this wiki and what belongs to TiddlyWiki, and can start no other programs.
+
+**Ports.** Wiki folders run without a port, so nothing on your network or in your browser can reach them. The program opens one only when you turn on the sync, or give a wiki folder a port.
+
+**What goes over the internet.** The program collects nothing and reports to nobody. It connects:
+
+- to tiddlywiki.com, when you make a wiki from one of its templates, or use the plugin library in the backstage wiki
+- to Google, for the dictionary of the spell checker. Chromium does this when the first window opens. Not on Android
+- to whatever your wikis themselves show, such as videos. The site of the video learns that it is shown in TiddlyDesktop, but nothing about the wiki
+
+## What does not work yet
+
+- **Nothing is signed.** A Mac version without a warning needs a paid account at Apple.
+- **Not tried by people:** the version for macOS 10.15 to 12 on such an old Mac, and the sync with a real phone in a real network. Both have been tested by machine: on macOS 15, and with emulated phones.
+- **No updates by itself,** and no message that there is a new version.
+- **Android on 32-bit devices** is not supported.
+- **Wiki folders that include other wikis** can not be synced, and neither can a file on one device with a folder on another.
+- **Plugins that need Node.js in the window of a wiki** do not work there.
+- **Several people in one wiki at the same time**, as in the preview 0.0.23, is not built.
+
+If something goes wrong, please say which system and version you have (*Settings* shows it), which TiddlyWiki is in the wiki, and what you did.
+
+## How it is built
+
+```
+      brain: plain Node.js, no windows, the same on the desktop and on Android
+      saving, history, merging, search, links, plugins, sync, servers of wiki folders
+                 |                                         |
+      desktop: Electron                         Android: Kotlin, WebView, Node.js
+      windows, menus, tray, dialogs             screens, share menu, widget
+                 |                                         |
+      backstage wiki: a real TiddlyWiki 5 on Node.js, which draws the wiki list
+```
+
+- **It starts at once.** The window is there before anything else is loaded, with a picture of the list as it was last time. Behind it, TiddlyWiki starts and takes over. Whatever you click or type meanwhile is passed on.
+  On a fast Linux computer, with 20 wikis on the list (`npm run bench`):
+
+  | | After |
+  |---|---|
+  | the window | 0.14 s |
+  | the wiki list as it was last time, which already opens wikis | 0.25 s |
+  | the real TiddlyWiki | 0.64 s |
+
+- **Electron** started faster in our measurements than NW.js and than the browser of a Linux system (WebKitGTK). It gives each wiki a sandbox of its own, and is the same browser on every computer. An older version of it still runs on older Macs.
+- **Single files run at their real address** (`file://`), so TiddlyWiki Classic and external attachments work as they always have.
+- **Wiki folders** run on TiddlyWiki's own, unchanged server, each in a process of its own, over a socket instead of a port.
+
+[`DESIGN.md`](../DESIGN.md) has the reasons, the measurements, and the traps we have found.
+
+## Development
+
+You need [Node.js](https://nodejs.org) 24, and `xvfb` for the tests on Linux.
+
+```
+git clone <this repository>
+cd TiddlyDesktop/app
 npm install
 npm start               # run it
-npm test                # open, edit, save and reopen real wikis of many versions (Linux needs xvfb)
-npm run bench           # time from launch to window, ghost and live wiki list
-npm run pack            # unpacked build for this platform in dist/
-npm run dist            # installers for this platform
+npm test                # open, edit, save and reopen real wikis of many versions
+npm run bench           # time from launch to window, picture and live wiki list
+npm run pack            # unpacked build for this system in dist/
+npm run dist            # installers for this system
 ```
-
-`node test/packaged.js <program>` starts a finished package and checks that it works.
-
-A test build for all systems: push to the branch `quicksilver-build` of a fork (`git push fork quicksilver:quicksilver-build`).
-`.github/workflows/test-build.yml` puts the files into a draft release there. Only people who can write to that repository see it,
-until somebody publishes it. `SHA256SUMS.txt` there has the checksums of all files. Nothing is signed. For the Mac, `identity` and `hardenedRuntime` in `package.json` say so, because
-a Mac does not start programs without any signature. With a certificate, both have to go.
-
-It keeps its data in its own folder, `TiddlyDesktop-Quicksilver`, and does not touch an installed TiddlyDesktop.
-Inside it, `user-config-tiddlywiki` is the backstage wiki with the wiki list and all settings, in the same format as
-ever. When there is the list of an earlier TiddlyDesktop on the computer, the wiki list offers to take it over, and so does the setting
-*Earlier TiddlyDesktop*. The earlier one keeps its data in `~/.config/TiddlyDesktop/Default` on Linux, in `%LOCALAPPDATA%\TiddlyDesktop\User Data\Default`
-on Windows (both seen with 0.0.22), and in `~/Library/Application Support/TiddlyDesktop/Default` on macOS (from the documentation of NW.js, not tried).
-Backups go where the setting *Backups* says, by default `<wiki>.html_backup` beside the wiki.
-
-`tiddlydesktop-quicksilver --search` and `tiddlydesktop-quicksilver --note` bring up the search and an empty note of the running program, for
-desktops where programs can not have keys of their own (Hyprland, Sway).
-
-`npm test <group>…` runs only some of the tests, and `TD_ELECTRON=<path>` runs them with another Electron, such as the
-one for older Macs (32.3.3). `TD_PATIENCE=3` waits three times as long before something counts as failed, for slow machines.
-
-TiddlyWiki is a commit of its `master` at the moment, 5.5.0-prerelease. When 5.5.0 is released, write `"tiddlywiki": "5.5.0"` in
-`package.json`, then run `npm install`, `npm test`, and the Android tests.
 
 | Path | What |
 |---|---|
 | `src/main.js` | Puts the window on the screen, then loads the rest |
 | `src/shell.js` | Windows, menus, dialogs, messages |
-| `src/backstage/` | The backstage window, the windows it renders, and the ghost of the wiki list |
+| `src/backstage/` | The backstage window, the windows it renders, and the picture of the wiki list for the start |
 | `src/care.js` | What an open wiki gets besides its window: save guard, versions, its picture, sleep, what it has not saved |
-| `src/view.js` | Finding text in a wiki, and its size |
-| `../plugins/tiddlydesktop/` | The landing page itself: the original plugin. `scripts/prepare.js` copies it into `resources/` |
-| `../plugins/quicksilver/` | Its look, and what is new in it: search in all wikis, history, inbox, two versions side by side, updating, plugins, links |
-| `src/brain/` | Saving, merging, versions, unsaved changes, search, links, updating, plugins, file to folder and back, small app state, folder-wiki servers. Plain Node, shared with [Android](../android/README.md) |
-| `src/shim/` | The save hooks each wiki gets |
+| `src/view.js` | Finding text in a wiki, its size, and links while writing |
+| `src/brain/` | Everything that needs no window. Plain Node.js, shared with [Android](../android/README.md). Each file says at its top what it is for |
+| `src/shim/` | The save functions that each wiki gets |
+| `scripts/prepare.js` | Makes `resources/`: the plugins, the languages, the empty wiki. Runs by itself when it is needed |
+| `test/` | `unit.js` and its parts for the brain, `e2e.js` for the whole program |
+| [`../plugins/tiddlydesktop/`](../plugins/tiddlydesktop) | The wiki list itself: the plugin of the earlier TiddlyDesktop, changed only so that it can be translated |
+| [`../plugins/quicksilver/`](../plugins/quicksilver) | Its look, and everything that is new in it |
+| [`../translations/`](../translations) | The texts in all languages |
+| [`../android/`](../android) | The Android app |
+
+### Tests
+
+`npm test` starts the real program and works in it as a person would: more than 600 checks. The first time, it fetches old versions of TiddlyWiki and compares their checksums.
+
+- `npm test <group>…` runs only some of them. `test/run.js` has the names.
+- `TD_PATIENCE=3` waits three times as long before something counts as failed, for slow machines.
+- `TD_ELECTRON=<path>` tests with another Electron, such as the one for older Macs (32.3.3).
+- `node test/packaged.js <program>` starts a finished package and checks that it works.
+
+On GitHub, `.github/workflows/golden-wikis.yml` runs all of them on Linux, Windows, macOS, with the Electron for older Macs, and most of the Android tests in an emulator. A push to the branch `quicksilver` starts it.
+
+### Test builds
+
+Push to the branch `quicksilver-build` of a fork (`git push fork quicksilver:quicksilver-build`). `.github/workflows/test-build.yml` builds for all systems and puts the files into a draft release there. Only people who can write
+to that repository see it, until somebody publishes it. `SHA256SUMS.txt` has the checksums.
+
+Nothing is signed. For the Mac, `identity` and `hardenedRuntime` in `package.json` say so, because a Mac does not start programs without any signature. With a certificate, both have to go.
+
+### The version of TiddlyWiki
+
+At the moment it is a commit of TiddlyWiki's `master`, 5.5.0-prerelease. When 5.5.0 is released: write `"tiddlywiki": "5.5.0"` in `package.json`, then run `npm install`, `npm test`, and the Android tests.
+
+## Translating
+
+If something sounds wrong in your language, it probably is. [`translations/README.md`](../translations/README.md) explains the files. You can also correct a text in your own TiddlyDesktop at once: open the *Backstage*,
+look for `$:/language/TiddlyDesktop/`, and change the tiddler.
+
+## License
+
+BSD 3-Clause, like TiddlyWiki.

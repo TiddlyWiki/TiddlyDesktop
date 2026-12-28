@@ -1,6 +1,6 @@
 # A short guide to TiddlyDesktop Quicksilver
 
-This is a preview. It has its own wiki list and settings, and leaves an installed TiddlyDesktop alone. The wikis themselves are your real files,
+This is a preview. Everything about it in detail is in [`app/README.md`](app/README.md). It has its own wiki list and settings, and leaves an installed TiddlyDesktop alone. The wikis themselves are your real files,
 so **keep a copy of them somewhere else** while you try it.
 
 ## Install it
