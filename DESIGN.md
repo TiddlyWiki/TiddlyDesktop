@@ -144,6 +144,8 @@ Traps already found:
   an error. `ask-page.js` does so in all of them, and everything that asks a page goes through it.
 - Electron 32 stops all asynchronous file access in windows that share a process once the first of them is
   destroyed. The backstage family is therefore only ever hidden, never closed, until the program ends.
+- If Electron 32 ends right after its windows have closed, it uses freed memory of V8 in some of the runs (about 7% of those in a test with several
+  windows), and then runs on at full load with nothing to be seen. Half a second in between avoids it: none in 146 runs. Electron 45 does not do it.
 - A file dropped on a row of the wiki list is swallowed by the droppable widget that reorders the rows, in the
   original as well. The host passes it on to the droplink widget.
 - TW5's sync adaptor only activates when the protocol starts with `http`, so a `wiki://` scheme would

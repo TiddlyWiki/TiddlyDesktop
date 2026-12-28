@@ -350,6 +350,7 @@ them together with whichever was first.
 */
 const family = new Map(); // name -> {win, shown}
 const queue = []; // messages for a backstage that has not booted yet
+const OLD_ELECTRON = parseInt(process.versions.electron, 10) < 33;
 let ready = false, finished = false, restarting = false, drained = () => {};
 
 const isOwn = contents => [...family.values()].some(r => r.win.webContents === contents);
@@ -754,6 +755,8 @@ async function leave() {
 	finished = true;
 	// Not closed: the backstage answers an attempt to unload it with a restart
 	for(const r of family.values()) { r.win.destroy(); }
+	// Electron 32, for older Macs, sometimes crashes when it ends right after its windows, and then runs on at full load with nothing to be seen
+	if(OLD_ELECTRON) { await new Promise(done => setTimeout(done, 500)); }
 	app.quit();
 }
 
@@ -771,7 +774,7 @@ function start(options) {
 	introduce(session.defaultSession);
 	spelling(session.defaultSession);
 	app.on("browser-window-created", (event, win) => win.on("closed", () => setImmediate(maybeQuit)));
-	app.on("window-all-closed", () => { if(finished) { app.quit(); } });
+	app.on("window-all-closed", () => { if(finished && !OLD_ELECTRON) { app.quit(); } });
 	app.on("activate", () => { if(!windows.size) { showWikiList(); } });
 	app.on("before-quit", event => {
 		if(finished) { return; }

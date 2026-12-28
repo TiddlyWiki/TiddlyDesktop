@@ -2042,5 +2042,7 @@ app.whenReady().then(async() => {
 	await until(() => shell.state && (shell.family.size || shell.windows.size));
 	try { await GROUPS[group](); } catch(e) { ok(group, false, e.stack); }
 	console.log("DONE");
+	// As the program itself does, see leave() in shell.js
+	if(parseInt(process.versions.electron, 10) < 33) { await sleep(500); }
 	app.exit(0);
 });
