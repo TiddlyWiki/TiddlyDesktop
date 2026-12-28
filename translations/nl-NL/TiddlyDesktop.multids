@@ -446,6 +446,9 @@ App/Wiki/NotInListHint: Zodra de wiki een keer is geopend, werken links ernaarto
 App/Wiki/FindIt: Zoeken…
 App/Wiki/Permission: Mag “$1” dit gebruiken: $2?
 App/Wiki/ShowFiles: Mag “$1” bestanden uit deze map tonen?
+App/Wiki/SaveOutside: Mag “$1” ook hier opslaan?
+App/Wiki/SaveOutsideHint: Een deel van deze wiki komt daarvandaan. Als je het niet toestaat, blijft wat je wijzigt in de wiki zelf, en is wat je verwijdert er de volgende keer weer.
+App/Wiki/NoSaveOutside: Deze wiki heeft geen eigen plaats voor je wijzigingen. Hij kan alleen worden geopend als hij hier mag opslaan: $1
 App/Wiki/OpenLink: Deze link openen met een ander programma?
 App/Wiki/NotReachable: “$1” is niet bereikbaar voor andere computers
 App/Wiki/NoFile: Dit venster heeft geen wikibestand

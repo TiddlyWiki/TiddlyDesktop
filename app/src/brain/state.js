@@ -5,7 +5,7 @@ of the settings that matter for saving. The wiki list itself lives in the backst
 "use strict";
 const fs = require("fs"), {writeWiki} = require("./save");
 
-const DEFAULTS = {bounds: {}, zoom: {}, granted: {}, folders: {}, background: "#f4f4f4", settings: {backupPath: "", noBackups: [], atStart: [], network: {}, quicksilver: {}, library: {}}};
+const DEFAULTS = {bounds: {}, zoom: {}, granted: {}, outside: {}, folders: {}, background: "#f4f4f4", settings: {backupPath: "", noBackups: [], atStart: [], network: {}, quicksilver: {}, library: {}}};
 
 class State {
 	constructor(file) {
@@ -26,6 +26,8 @@ class State {
 	setBounds(name, bounds) { this.set("bounds", Object.assign({}, this.data.bounds, {[name]: bounds})); }
 	// Files outside its folder that this wiki may show
 	grant(wiki, target) { this.set("granted", Object.assign({}, this.data.granted, {[wiki]: [...new Set((this.data.granted[wiki] || []).concat(target))]})); }
+	// Other folders in which this wiki folder may write
+	letOut(wiki, folders) { this.set("outside", Object.assign({}, this.data.outside, {[wiki]: [...new Set((this.data.outside[wiki] || []).concat(folders))]})); }
 	flush() {
 		if(!this.timer) { return; }
 		clearTimeout(this.timer);

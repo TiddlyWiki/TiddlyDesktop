@@ -3,9 +3,11 @@ Starts, talks to and stops the server process of a folder wiki.
 */
 "use strict";
 const fs = require("fs"), os = require("os"), path = require("path"), http = require("http"), crypto = require("crypto"),
-	{spawn} = require("child_process"), {Readable} = require("stream"), {ask, historyOf} = require("./helper"), foreign = require("./foreign"), {say} = require("./texts");
+	{spawn} = require("child_process"), {Readable} = require("stream"), {ask, historyOf} = require("./helper"), foreign = require("./foreign"), {contains} = require("./files"), {say} = require("./texts");
 
 const HOP = new Set(["connection", "keep-alive", "transfer-encoding", "host", "origin", "referer", "accept-encoding", "content-length"]);
+// As the system writes it: on Windows and a Mac, the same folder can be written in many ways
+const real = p => { try { return fs.realpathSync.native(p); } catch(e) { return path.resolve(p); } };
 const running = new Set();
 /*
 A sync works with wikis that no window shows, too, see folders.js. It then has a server of its own. Two for the same folder would not know of each other, and one would
@@ -58,9 +60,11 @@ class FolderServer {
 	languages: for the backstage wiki on a phone, what the user prefers, such as "de-AT,en". See speak.js.
 	limits: others than LIMITS, for the tests
 	alone: no window shows this wiki
+	outside: other folders in which it may write as well, see isAllowed(); onOutside(folders, names, needed): asks the user about more of them, and resolves with whether it
+	may. The names are how the wiki calls them. Both are to be remembered. needed: it can not be opened otherwise.
 	*/
-	constructor(folder, {bootPath, data, network = null, onNetworkError = () => {}, keep = true, languages = "", limits = {}, alone = false}) {
-		Object.assign(this, {alone, given: false, asked: new Map(), counter: 0, folder, bootPath, data, network, onNetworkError, languages, history: keep ? historyOf(data, folder) : null, log: "", up: false, heard: 0, limits: Object.assign({}, LIMITS, limits), written: new Map()});
+	constructor(folder, {bootPath, data, network = null, onNetworkError = () => {}, keep = true, languages = "", limits = {}, alone = false, outside = [], onOutside = null}) {
+		Object.assign(this, {alone, outside, onOutside, refused: false, anew: false, given: false, asked: new Map(), counter: 0, folder, bootPath, data, network, onNetworkError, languages, history: keep ? historyOf(data, folder) : null, log: "", up: false, heard: 0, limits: Object.assign({}, LIMITS, limits), written: new Map()});
 	}
 
 	// Resolves once the server accepts requests. Safe to call again: restarts a server that has died.
@@ -72,7 +76,8 @@ class FolderServer {
 			this.ready = Promise.all([...running].filter(s => s !== this && s.folder === this.folder && s.stopping).map(s => s.exited).concat(this.alone ? [] : release(this.folder))).then(() => { if(this.given) { throw over(); } this.clear(); return this.launch(); })
 				// One that hangs is an accident of the computer, not of the wiki
 				.catch(e => { if(!this.hung || this.stopping) { throw e; } return this.launch(); }).then(() => this.repeat());
-			this.ready.catch(() => { this.ready = null; windows.delete(this); });
+			const ready = this.ready;
+			ready.catch(() => { if(this.ready === ready || !this.ready) { this.ready = null; windows.delete(this); } });
 		}
 		return this.ready;
 	}
@@ -80,7 +85,7 @@ class FolderServer {
 	launch() {
 		this.stopping = this.hung = this.up = false;
 		// The directory is private to this user (0700), which is what keeps other accounts out
-		this.dir = fs.mkdtempSync(path.join(os.tmpdir(), "td-"));
+		const dir = this.dir = fs.mkdtempSync(path.join(os.tmpdir(), "td-"));
 		this.socket = process.platform === "win32" ? "\\\\.\\pipe\\td-" + crypto.randomBytes(16).toString("hex") : path.join(this.dir, "s");
 		// A folder wiki can contain server-side code. It may read, but write only to its own folder.
 		// Older Node versions, as in the build for older Macs, know the switch by its first name.
@@ -91,8 +96,8 @@ class FolderServer {
 		const args = [flags.has("--permission") ? "--permission" : "--experimental-permission"].concat(
 			closed ? foreign.together([this.folder, this.dir, this.history, path.dirname(cache), ...foreign.programs(this.bootPath)]).map(d => "--allow-fs-read=" + path.join(d, "*")) : "--allow-fs-read=*",
 			closed && this.network && this.network.credentials ? "--allow-fs-read=" + path.resolve(this.folder, this.network.credentials) : []).concat(
-			// Only the "folder/*" form, and no duplicates: Node 20 crashes when one entry contains another
-			[...new Set([this.folder, fs.realpathSync(this.folder), fs.realpathSync(this.dir)].concat(this.history || []))].map(d => "--allow-fs-write=" + path.join(d, "*")),
+			// Only the "folder/*" form. What another device has put into the wiki does not get out of it.
+			foreign.together([this.folder, this.dir, this.history, ...(closed ? [] : this.outside.filter(f => this.isAllowed(f)))]).map(d => "--allow-fs-write=" + path.join(d, "*")),
 			flags.has("--allow-net") ? ["--allow-net"] : [],
 			[path.join(__dirname, "folder-child.js"), this.bootPath, this.folder],
 			this.network ? Object.entries(this.network).filter(([, v]) => v).map(([k, v]) => k + "=" + v) : []);
@@ -117,24 +122,29 @@ class FolderServer {
 			// Nor what it has written
 			if(code !== 0) { setImmediate(edited, this.folder); }
 			clearInterval(timer);
-			this.ready = null;
+			if(!this.anew) { this.ready = null; }
 			// It may not have written the last of what it had accepted
 			if(this.stopping) { this.written.clear(); }
 			this.died = Date.now();
 			this.up = false;
 			running.delete(this);
-			windows.delete(this);
+			if(!this.anew) { windows.delete(this); }
 			for(const {reject} of this.asked.values()) { reject(over()); }
 			this.asked.clear();
-			fs.rm(this.dir, {recursive: true, force: true}, () => {});
+			fs.rm(dir, {recursive: true, force: true}, () => {});
 			// Whoever starts this wiki again waits for this, so nobody else is at its versions
 			(this.history ? ask("thin", {folder: this.history}) : Promise.resolve()).catch(() => {}).then(() => resolve(code));
 		}));
 		return new Promise((resolve, reject) => {
+			let elsewhere = null;
 			child.on("message", m => {
 				this.heard++;
 				if(m.alive) { within(this.limits.ready, "ready"); }
-				if(m.started) { within(this.limits.silent, "listening"); }
+				if(m.started) { within(this.limits.silent, "listening"); elsewhere = m.outside; }
+				if(m.ready && elsewhere && elsewhere.folders.length) {
+					clearInterval(timer);
+					return resolve(this.mayLeave(elsewhere).then(yes => { if(yes) { return this.relaunch(); } if(this.child === child && !this.stopping) { this.up = true; } }));
+				}
 				if(m.ready) { clearInterval(timer); this.up = true; resolve(); setTimeout(() => makeCache(this.data, this.bootPath), 5000).unref(); }
 				if(m.networkError) { this.onNetworkError(m.networkError); }
 				if(m.edited) { edited(this.folder); }
@@ -147,6 +157,39 @@ class FolderServer {
 			child.on("error", reject);
 			this.exited.then(() => reject(new Error(this.log.trim() || say("Make/Stopped"))));
 		});
+	}
+
+	/*
+	The wiki has tiddlers from other folders, see outside.js. Nothing has been written yet, and no page has it. Resolves with whether the server has to start again, as it may
+	write there now. If the user does not want that, it does without, unless the wiki has no place of its own for what is changed.
+	*/
+	async mayLeave({folders, needed}) {
+		// With what the program keeps for itself, a wiki could allow itself everything
+		const data = real(this.data), possible = folders.filter(f => path.dirname(real(f)) !== real(f) && !contains(data, real(f)) && !contains(real(f), data) && !this.isAllowed(f));
+		if(possible.length && this.onOutside && !this.refused) {
+			// The user sees where it really is, as a link may have any name
+			if(await this.onOutside([...new Set(possible.map(real))], possible, needed)) {
+				this.outside = [...new Set(this.outside.concat(possible, possible.map(real)))];
+				return !this.stopping && !this.given;
+			}
+			// Whoever loads the page again wants to be asked again
+			this.refused = !needed;
+		}
+		if(needed) {
+			await this.stop();
+			throw new Error(say("Wiki/NoSaveOutside", folders.join(", ")));
+		}
+		return false;
+	}
+	// Both names are in the list. A link that leads elsewhere by now is a new question.
+	isAllowed(f) { return this.outside.includes(f) && this.outside.includes(real(f)); }
+	async relaunch() {
+		this.anew = true;
+		try { await this.stop(); } finally { this.anew = false; }
+		if(this.given) { throw over(); }
+		// A sync may have come in between
+		if(!this.alone) { await release(this.folder); }
+		return this.launch();
 	}
 
 	hang(child, when) {

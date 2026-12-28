@@ -461,6 +461,9 @@ App/Wiki/NotInListHint: Gdy zostanie raz otwarta, linki do niej będą działać
 App/Wiki/FindIt: Znajdź ją…
 App/Wiki/Permission: Czy wiki „$1” może używać: $2?
 App/Wiki/ShowFiles: Czy wiki „$1” może pokazywać pliki z tego folderu?
+App/Wiki/SaveOutside: Czy wiki „$1” może zapisywać także tutaj?
+App/Wiki/SaveOutsideHint: Część tej wiki pochodzi stamtąd. Jeśli na to nie zezwolisz, zmiany pozostaną w samej wiki, a to, co usuniesz, następnym razem wróci.
+App/Wiki/NoSaveOutside: Ta wiki nie ma własnego miejsca na zmiany. Można ją otworzyć tylko wtedy, gdy może zapisywać tutaj: $1
 App/Wiki/OpenLink: Otworzyć ten link w innym programie?
 App/Wiki/NotReachable: Wiki „$1” nie jest dostępna dla innych komputerów
 App/Wiki/NoFile: To okno nie ma pliku wiki

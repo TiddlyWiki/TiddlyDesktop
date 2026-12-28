@@ -455,6 +455,9 @@ App/Wiki/NotInListHint: אחרי שהוא ייפתח פעם אחת, קישורי
 App/Wiki/FindIt: חיפוש הוויקי…
 App/Wiki/Permission: לאפשר לוויקי ״$1״ להשתמש ב־$2?
 App/Wiki/ShowFiles: לאפשר לוויקי ״$1״ להציג קבצים מהתיקייה הזאת?
+App/Wiki/SaveOutside: לאפשר לוויקי ״$1״ לשמור גם כאן?
+App/Wiki/SaveOutsideHint: חלק מהוויקי הזה מגיע משם. בלי אישור, מה שמשתנה נשמר בוויקי עצמו, ומה שנמחק חוזר בפעם הבאה.
+App/Wiki/NoSaveOutside: לוויקי הזה אין מקום משלו לשינויים. אפשר לפתוח אותו רק אם מותר לו לשמור כאן: $1
 App/Wiki/OpenLink: לפתוח את הקישור הזה בתוכנה אחרת?
 App/Wiki/NotReachable: מחשבים אחרים לא יכולים להגיע לוויקי ״$1״
 App/Wiki/NoFile: לחלון הזה אין קובץ ויקי

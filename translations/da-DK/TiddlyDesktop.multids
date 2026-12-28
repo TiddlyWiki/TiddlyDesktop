@@ -446,6 +446,9 @@ App/Wiki/NotInListHint: Når den har været åbnet én gang, virker links til de
 App/Wiki/FindIt: Find den…
 App/Wiki/Permission: Må »$1« bruge dette: $2?
 App/Wiki/ShowFiles: Må »$1« vise filer fra denne mappe?
+App/Wiki/SaveOutside: Må »$1« også gemme her?
+App/Wiki/SaveOutsideHint: En del af denne wiki kommer derfra. Hvis du ikke tillader det, bliver det, du ændrer, i selve wikien, og det, du sletter, er tilbage næste gang.
+App/Wiki/NoSaveOutside: Denne wiki har ikke sin egen plads til dine ændringer. Den kan kun åbnes, hvis den må gemme her: $1
 App/Wiki/OpenLink: Skal dette link åbnes med et andet program?
 App/Wiki/NotReachable: »$1« kan ikke nås fra andre computere
 App/Wiki/NoFile: Dette vindue har ingen wikifil

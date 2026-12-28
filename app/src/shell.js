@@ -151,7 +151,14 @@ function serve(ses, record) {
 	}
 	record.address = SCHEME + "://" + record.id + "/";
 	record.server = new FolderServer(record.path, {bootPath: TW_BOOT, data: app.getPath("userData"), network: networkOf(record),
-		onNetworkError: message => dialog.showErrorBox(say("Wiki/NotReachable", record.title), message)});
+		onNetworkError: message => dialog.showErrorBox(say("Wiki/NotReachable", record.title), message),
+		outside: state.data.outside[record.path], onOutside: async(folders, names, needed) => {
+			if(record.win.isDestroyed()) { return false; }
+			const {response} = await dialog.showMessageBox(record.win, {type: "question", message: say("Wiki/SaveOutside", record.title), detail: needed ? say("Wiki/NoSaveOutside", folders.join(", ")) : folders.join("\n") + "\n\n" + say("Wiki/SaveOutsideHint"),
+				buttons: [say("DontAllow"), say("Allow")], defaultId: 0, cancelId: 0});
+			if(response === 1) { state.letOut(record.path, names.concat(folders)); }
+			return response === 1;
+		}});
 	record.server.start().catch(() => { /* reported by the page request below */ });
 	ses.protocol.handle(SCHEME, async request => {
 		try {

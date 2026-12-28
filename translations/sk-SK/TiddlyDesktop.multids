@@ -454,6 +454,9 @@ App/Wiki/NotInListHint: Keď ju raz otvoríte, odkazy na ňu budú fungovať.
 App/Wiki/FindIt: Nájsť ju…
 App/Wiki/Permission: Môže wiki „$1“ používať: $2?
 App/Wiki/ShowFiles: Môže wiki „$1“ zobrazovať súbory z tohto priečinka?
+App/Wiki/SaveOutside: Môže wiki „$1“ ukladať aj sem?
+App/Wiki/SaveOutsideHint: Časť tejto wiki pochádza odtiaľ. Ak to nepovolíte, vaše zmeny zostanú v samotnej wiki a to, čo vymažete, sa nabudúce znova objaví.
+App/Wiki/NoSaveOutside: Táto wiki nemá na vaše zmeny vlastné miesto. Dá sa otvoriť, iba ak môže ukladať sem: $1
 App/Wiki/OpenLink: Otvoriť tento odkaz v inom programe?
 App/Wiki/NotReachable: Wiki „$1“ nie je dostupná pre iné počítače
 App/Wiki/NoFile: Toto okno nemá súbor wiki

@@ -462,6 +462,9 @@ App/Wiki/NotInListHint: Ko ga enkrat odprete, bodo povezave do njega delovale.
 App/Wiki/FindIt: Poišči ga…
 App/Wiki/Permission: Ali sme wiki »$1« uporabljati: $2?
 App/Wiki/ShowFiles: Ali sme wiki »$1« prikazovati datoteke iz te mape?
+App/Wiki/SaveOutside: Ali sme wiki »$1« shranjevati tudi sem?
+App/Wiki/SaveOutsideHint: Del tega wikija prihaja od tam. Če tega ne dovolite, ostane to, kar spremenite, v samem wikiju, to, kar izbrišete, pa se naslednjič spet pojavi.
+App/Wiki/NoSaveOutside: Ta wiki nima lastnega prostora za vaše spremembe. Odpreti ga je mogoče le, če sme shranjevati sem: $1
 App/Wiki/OpenLink: Želite to povezavo odpreti z drugim programom?
 App/Wiki/NotReachable: Wiki »$1« ni dosegljiv za druge računalnike
 App/Wiki/NoFile: To okno nima wiki datoteke

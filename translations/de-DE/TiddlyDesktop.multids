@@ -447,6 +447,9 @@ App/Wiki/NotInListHint: Sobald es einmal geöffnet wurde, funktionieren Links do
 App/Wiki/FindIt: Suchen…
 App/Wiki/Permission: Darf „$1“ das benutzen: $2?
 App/Wiki/ShowFiles: Darf „$1“ Dateien aus diesem Ordner zeigen?
+App/Wiki/SaveOutside: Darf „$1“ auch hier speichern?
+App/Wiki/SaveOutsideHint: Ein Teil dieses Wikis kommt von dort. Wenn du es nicht erlaubst, bleibt im Wiki selbst, was du änderst, und was du löschst, ist beim nächsten Mal wieder da.
+App/Wiki/NoSaveOutside: Dieses Wiki hat keinen eigenen Platz für deine Änderungen. Es kann nur geöffnet werden, wenn es hier speichern darf: $1
 App/Wiki/OpenLink: Diesen Link mit einem anderen Programm öffnen?
 App/Wiki/NotReachable: „$1“ ist für andere Computer nicht erreichbar
 App/Wiki/NoFile: Dieses Fenster hat keine Wiki-Datei

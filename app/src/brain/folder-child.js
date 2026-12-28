@@ -10,7 +10,7 @@ const path = require("path");
 // From here on it may take as long as the wiki is large, see LIMITS in folder-server.js
 process.send({alive: true});
 require("./compile-cache").install(process.env.TD_CACHE);
-const {History} = require("./history"), {toJson, inOrder} = require("./tiddlers");
+const {History} = require("./history"), {toJson, inOrder} = require("./tiddlers"), outside = require("./outside");
 const [boot, folder, ...network] = process.argv.slice(2);
 if(process.env.TD_CLOSED) { require("./foreign").lookAbove(folder); }
 const $tw = require(boot).TiddlyWiki();
@@ -22,7 +22,7 @@ $tw.hooks.addHook("th-server-command-post-start", (server, nodeServer) => {
 	that there is none, and nothing is saved until the page is loaded again. There is only one place, so take it for that.
 	*/
 	nodeServer.prependListener("request", request => { request.url = request.url.replace(/^([^?]*?\/recipes\/)undefined(?=\/)/, "$1default"); });
-	if(own) { stayInPlace(); splitUp(); sync.begin(); process.send({started: true}); }
+	if(own) { stayInPlace(); splitUp(); sync.begin(); process.send({started: true, outside: outside.find($tw, folder)}); }
 	nodeServer.on("listening", () => { if(own) { process.send({ready: true}); } });
 	nodeServer.on("error", e => {
 		// A port that is taken is no reason to keep the user out of their wiki
@@ -52,20 +52,32 @@ A file may have several tiddlers in it, such as a .json from an export. When one
 the file it was in, and with it all the others, which nobody has touched. So here the others get files of their own first.
 */
 function splitUp() {
-	const {files} = $tw.boot, {deleteTiddlerFile: remove, generateTiddlerFileInfo: infoFor} = $tw.utils, {syncer} = $tw, leaving = new Set();
+	const {files} = $tw.boot, {deleteTiddlerFile: remove, generateTiddlerFileInfo: infoFor, saveTiddlerToFile: write} = $tw.utils, {syncer} = $tw, leaving = new Set();
 	const inside = (file, but) => Object.keys(files).filter(title => title !== but && files[title].filepath === file && $tw.wiki.tiddlerExists(title));
 	/*
 	With "retain-original-tiddler-path", the new file of a tiddler that needs a .json, such as one with a space at the end of a field, has the name of the old one, and would
 	take its place with the others still in it. TiddlyWiki gives it a number when it does not know that the old one was the file of this tiddler.
 	*/
 	$tw.utils.generateTiddlerFileInfo = (tiddler, options) => {
-		const {fileInfo} = options, file = fileInfo && fileInfo.filepath, shared = file && (leaving.has(file) || inside(file, tiddler.fields.title).length);
+		const {fileInfo} = options, file = fileInfo && fileInfo.filepath;
+		if(isFar(file) && outside.isInList(file, tiddler.fields.title)) { return Object.assign({}, fileInfo, {type: "application/json", hasMetaFile: false}); }
+		// Where it comes from it may not be written, or not without the others in that file. So it gets a file in the wiki. An error would come back forever, and hold up what comes after it.
+		const stays = isFar(file) && (outside.isOutside(file) || inside(file, tiddler.fields.title).length > 0);
+		if(stays || outside.isOutside(path.join(options.directory, "x"))) { return infoFor(tiddler, Object.assign({}, options, {directory: outside.homeOf($tw, folder)}, stays ? {fileInfo: undefined} : {})); }
+		const shared = file && (leaving.has(file) || inside(file, tiddler.fields.title).length);
 		return infoFor(tiddler, shared ? Object.assign({}, options, {fileInfo: Object.assign({}, fileInfo, {filepath: undefined})}) : options);
 	};
+	const isFar = file => !!file && !outside.isIn(folder, file);
+	const inList = (info, title, fields, end) => { try { outside.putInList(info.filepath, title, fields); } catch(e) { return end(e); } end(null, info); };
+	$tw.utils.saveTiddlerToFile = (tiddler, info, end) => isFar(info.filepath) && outside.isInList(info.filepath, tiddler.fields.title) ? inList(info, tiddler.fields.title, tiddler.getFieldStrings({exclude: ["bag"]}), end) : write(tiddler, info, end);
 	$tw.utils.deleteTiddlerFile = (info, end) => {
 		const file = info.filepath, done = (...result) => { leaving.delete(file); end(...result); };
-		// Outside of the wiki, nothing can be deleted, and so nothing gets lost
-		const others = process.permission && !process.permission.has("fs.write", file) ? [] : inside(file);
+		const others = inside(file);
+		if(isFar(file)) {
+			const title = Object.keys(files).find(one => files[one] === info);
+			if(title !== undefined && outside.isInList(file, title)) { return inList(info, title, null, end); }
+			if(outside.isOutside(file) || others.length) { return end(null, info); }
+		}
 		leaving.add(file);
 		const next = () => {
 			const title = others.shift();
@@ -136,6 +148,7 @@ if(process.env.TD_SPEAK) {
 	const languages = require("./languages");
 	require("./speak").install($tw, {list: languages.list(), load: languages.loader(boot, $tw), first: languages.pick(process.env.TD_SPEAK.split(","))});
 }
+outside.watch($tw, folder);
 $tw.boot.argv = [folder, "--listen", "port=TD_SOCKET", "host="].concat(network.length ? ["--listen", ...network] : []);
 $tw.boot.boot(() => {
 	$tw.wiki.addEventListener("change", changes => { if(!edits && !process.env.TD_SPEAK && Object.keys(changes).some(title => !PASSING.test(title))) { edits = setTimeout(edited, 300); } });

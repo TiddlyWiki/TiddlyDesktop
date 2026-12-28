@@ -441,6 +441,9 @@ App/Wiki/NotInListHint: 한 번 열고 나면 이 위키로 연결되는 링크�
 App/Wiki/FindIt: 찾기…
 App/Wiki/Permission: “$1” 위키에 $2 권한을 허용할까요?
 App/Wiki/ShowFiles: “$1” 위키가 이 폴더의 파일을 표시하도록 허용할까요?
+App/Wiki/SaveOutside: “$1” 위키가 여기에도 저장하도록 허용할까요?
+App/Wiki/SaveOutsideHint: 이 위키의 일부는 그곳에서 가져옵니다. 허용하지 않으면 변경한 내용은 위키 자체에 보관되고, 삭제한 내용은 다음에 열 때 다시 나타납니다.
+App/Wiki/NoSaveOutside: 이 위키에는 변경 내용을 저장할 자체 공간이 없습니다. 다음 위치에 저장하도록 허용해야만 열 수 있습니다: $1
 App/Wiki/OpenLink: 이 링크를 다른 프로그램으로 열까요?
 App/Wiki/NotReachable: 다른 컴퓨터에서 “$1” 위키에 연결할 수 없습니다
 App/Wiki/NoFile: 이 창에는 위키 파일이 없습니다

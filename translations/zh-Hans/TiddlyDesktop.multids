@@ -441,6 +441,9 @@ App/Wiki/NotInListHint: 打开过一次之后，指向它的链接就能使用�
 App/Wiki/FindIt: 查找…
 App/Wiki/Permission: 允许“$1”使用 $2 权限吗？
 App/Wiki/ShowFiles: 允许“$1”显示此文件夹中的文件吗？
+App/Wiki/SaveOutside: 允许“$1”也保存到这里吗？
+App/Wiki/SaveOutsideHint: 此维基的一部分来自那里。如果不允许，您更改的内容会保留在维基自身中，而您删除的内容下次会再次出现。
+App/Wiki/NoSaveOutside: 此维基没有自己的位置来保存您的更改。只有允许它保存到这里，才能打开它：$1
 App/Wiki/OpenLink: 用其他程序打开此链接吗？
 App/Wiki/NotReachable: 其他电脑无法访问“$1”
 App/Wiki/NoFile: 此窗口没有对应的维基文件

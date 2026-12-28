@@ -140,6 +140,9 @@ Rules:
 - One save function: temp file, fsync, atomic rename. Keep the preview's symlink and file-mode handling. A file with hard links is written
   in place, or its other names would keep the old wiki (issue 348).
 - A window may write only its own file, plus Classic's backups beside it.
+- The server of a wiki folder may write only into that folder. For what the wiki takes from elsewhere (`includeWikis`, `tiddlywiki.files`, `default-tiddler-location`), the user is asked once. The server
+  says what it is after it has read the wiki (`outside.js`), before any page has it, and starts again with more rights if the answer is yes. The answer is kept with the real path, so a link that leads elsewhere later is a new question.
+  The folder with the program's own data is never asked about. A wiki that another device may write into gets none of this.
 - A wiki may read its own folder, and files the user has dropped or picked in it. For other pictures, sound,
   video and PDFs elsewhere, the user is asked once per folder. Nothing else is readable.
 - A folder wiki that is closed right after an edit finishes saving instead of asking about unsaved changes.
@@ -159,6 +162,11 @@ Traps already found:
 
 - TiddlyWiki's server deletes a file with several tiddlers when one of them changes or is deleted, and the others are gone from the disk. In `folder-child.js` the others
   get files of their own first. With `retain-original-tiddler-path` the new file can have the name of the old one and take its place, so it gets a number then.
+- A tiddler that TiddlyWiki's server can not write is tried again forever, and those that come after it in the order of their titles are never saved. The page has been told that all is well. So a tiddler from elsewhere that may not be
+  written there gets a file in the wiki, which is then read after the others.
+- For a changed tiddler in a file with several of them outside of the wiki, TiddlyWiki makes a file name from the whole path, with `%2F` in it, and deletes the file, and the folder if it is empty then. `folder-child.js` replaces the one tiddler in a `.json`, and
+  leaves other files alone.
+- Under Node's permission model, `fsync` is not allowed at all, so `writeWiki()` can not be used in the server of a wiki folder.
 - Classic keeps its options in cookies, and Chromium has none for `file:`. `preload.js` keeps them in the storage of the page.
 - Classic 2.6 has its own `Array.prototype.find`, which takes a value and not a function. What runs in the page must not use `find()`.
 - TiddlyWiki's external attachments switch themselves on only when the address starts with `file:`. A private

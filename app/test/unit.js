@@ -681,6 +681,124 @@ async function several() {
 	})));
 }
 
+// Tiddlers that a wiki folder takes from other folders: may it write there, and what if not?
+async function elsewhere() {
+	const {FolderServer} = require("../src/brain/folder-server"), {contains} = files, bootPath = require.resolve("tiddlywiki/boot/boot.js"), home = path.join(fs.realpathSync(dir), "elsewhere"), data = path.join(home, "data"), patience = +process.env.TD_PATIENCE || 1;
+	const until = async f => { for(let i = 0; i < 100 * patience; i++) { if(f()) { return true; } await new Promise(done => setTimeout(done, 50)); } return false; }, read = file => { try { return fs.readFileSync(file, "utf8"); } catch(e) { return ""; } };
+	const ask = (server, method, title, text) => server.handle(new Request("http://wiki/" + (method === "DELETE" ? "bags" : "recipes") + "/default/tiddlers/" + title, {method, headers: {"x-requested-with": "TiddlyWiki", "content-type": "application/json"}, body: text && JSON.stringify({title, text})}));
+	const textOf = async(server, title) => { const r = await ask(server, "GET", title); return r.ok ? JSON.parse(await r.text()).text : null; };
+	const kinds = {
+		included: (wiki, other) => ({info: {includeWikis: ["../" + path.basename(other)]}, asks: [other]}),
+		// "far" comes after "One.tid", so TiddlyWiki alone would read the old one last
+		files: (wiki, other) => ({far: {directories: [{path: other + "/tiddlers", filesRegExp: ".*\\.tid$", isTiddlerFile: true, isEditableFile: true, fields: {}}]}, asks: [path.join(other, "tiddlers")]}),
+		// TiddlyWiki reads only what this names, so it would never see a file beside it
+		only: (wiki, other) => ({near: {directories: [{path: other + "/tiddlers", filesRegExp: ".*\\.tid$", isTiddlerFile: true, isEditableFile: true, fields: {}}]}, info: {config: {"default-tiddler-location": "../" + path.basename(other) + "/tiddlers"}}, asks: [path.join(other, "tiddlers")], needed: true}),
+		// The same, but with a folder in the wiki for its own
+		both: (wiki, other) => ({near: {directories: [{path: other + "/tiddlers", filesRegExp: ".*\\.tid$", isTiddlerFile: true, isEditableFile: true, fields: {}}, {path: "own", isTiddlerFile: true, isEditableFile: true, fields: {}}]}, info: {config: {"default-tiddler-location": "tiddlers/own"}}, asks: [path.join(other, "tiddlers")], place: "own"}),
+		private: (wiki, other) => ({info: {includeWikis: ["../data/" + path.basename(other)]}, asks: null, other: path.join(data, path.basename(other))})
+	};
+	await Promise.all(Object.keys(kinds).flatMap(kind => [true, false].map(async allowed => {
+		const name = kind + " " + allowed, wiki = path.join(home, name), {info, far, near, needed, place = "", asks, other = path.join(home, "other " + name)} = kinds[kind](wiki, path.join(home, "other " + name)), own = path.join(wiki, "tiddlers", place), theirs = title => path.join(other, "tiddlers", title + ".tid"), basics = {plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: []};
+		for(const folder of [own, path.join(other, "tiddlers", "deep"), data]) { fs.mkdirSync(folder, {recursive: true}); }
+		fs.writeFileSync(path.join(wiki, "tiddlywiki.info"), JSON.stringify(Object.assign({}, basics, info)));
+		fs.writeFileSync(path.join(other, "tiddlywiki.info"), JSON.stringify(basics));
+		for(const title of ["One", "Two"]) { fs.writeFileSync(theirs(title), "title: " + title + "\n\nold"); }
+		if(near) { fs.writeFileSync(path.join(wiki, "tiddlers", "tiddlywiki.files"), JSON.stringify(near)); }
+		if(far) { fs.mkdirSync(path.join(own, "far")); fs.writeFileSync(path.join(own, "far", "tiddlywiki.files"), JSON.stringify(far)); }
+		const asked = [], start = outside => new FolderServer(wiki, {bootPath, data, keep: false, outside, onOutside: async folders => { asked.push(folders); return allowed; }}), server = start([]);
+		if(needed && !allowed) {
+			await assert.rejects(server.start(), e => e.message.includes(asks[0]));
+			await assert.rejects(server.start(), e => e.message.includes(asks[0]));
+			assert.equal(asked.length, 2, "whoever loads the page again is asked again");
+			return;
+		}
+		assert.equal((await ask(server, "PUT", "One", "new")).status, 204);
+		assert.equal((await ask(server, "DELETE", "Two")).status, 204);
+		// In the order of their titles, this one comes after the one that may be refused
+		assert.equal((await ask(server, "PUT", "Zebra", "mine")).status, 204);
+		assert.deepEqual(asked, asks ? [asks] : [], name + ": asked once, about the right folder");
+		const yes = allowed && !!asks;
+		assert(await until(() => /new$/.test(read(yes ? theirs("One") : path.join(own, "One.tid"))) && /mine$/.test(read(needed ? theirs("Zebra") : path.join(own, "Zebra.tid"))) && fs.existsSync(theirs("Two")) !== yes), name + ": " + fs.readdirSync(own) + " and " + fs.readdirSync(path.join(other, "tiddlers")));
+		assert.equal(/old$/.test(read(theirs("One"))), !yes, name);
+		const before = Date.now();
+		await server.stop();
+		assert(Date.now() - before < 5000 * patience, "nothing holds up the end");
+		assert.deepEqual(server.outside, yes ? asks : []);
+		const again = start(server.outside);
+		assert.deepEqual([await textOf(again, "One"), await textOf(again, "Two"), await textOf(again, "Zebra")], ["new", yes ? null : "old", "mine"], name + ", opened again");
+		assert.equal(asked.length, !asks ? 0 : yes ? 1 : 2);
+		await again.stop();
+		assert(!contains(data, wiki));
+	})));
+	if(!posix) { return; }
+	// The name of a link says nothing about where it leads
+	const wiki = path.join(home, "linked"), link = path.join(home, "Harmless"), places = ["first", "second"].map(name => path.join(home, name)), asked = [];
+	for(const place of [wiki, ...places]) { fs.mkdirSync(path.join(place, "tiddlers"), {recursive: true}); fs.writeFileSync(path.join(place, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: [], includeWikis: place === wiki ? ["../Harmless"] : []})); if(place !== wiki) { fs.writeFileSync(path.join(place, "tiddlers", "One.tid"), "title: One\n\nold"); } }
+	fs.symlinkSync(places[0], link);
+	const start = (outside, yes) => new FolderServer(wiki, {bootPath, data, keep: false, outside, onOutside: async(folders, names) => { asked.push([folders, names]); return yes; }}), one = place => read(path.join(place, "tiddlers", "One.tid"));
+	let server = start([], true);
+	await ask(server, "PUT", "One", "new");
+	assert(await until(() => /new$/.test(one(places[0]))), "through a link that is allowed");
+	await server.stop();
+	assert.deepEqual([asked, server.outside], [[[[places[0]], [link]]], [link, places[0]]]);
+	fs.unlinkSync(link);
+	fs.symlinkSync(places[1], link);
+	server = start(server.outside, false);
+	await ask(server, "PUT", "One", "newer");
+	assert(await until(() => /newer$/.test(one(wiki))), "the link leads elsewhere by now");
+	await server.stop();
+	assert(/old$/.test(one(places[1])) && asked.length === 2 && asked[1][0][0] === places[1]);
+	fs.unlinkSync(link);
+	fs.symlinkSync(data, link);
+	fs.mkdirSync(path.join(data, "tiddlers"), {recursive: true});
+	fs.writeFileSync(path.join(data, "tiddlywiki.info"), "{}");
+	fs.writeFileSync(path.join(data, "tiddlers", "One.tid"), "title: Theirs\n\nold");
+	server = start([], true);
+	await server.start();
+	await server.stop();
+	assert.equal(asked.length, 2, "what the program keeps for itself is never asked about");
+}
+
+// The same for files with several tiddlers in them, which other wikis may use as well: they stay, with all the others in them
+async function shared() {
+	const {FolderServer} = require("../src/brain/folder-server"), bootPath = require.resolve("tiddlywiki/boot/boot.js"), home = path.join(fs.realpathSync(dir), "shared"), data = path.join(home, "data"), patience = +process.env.TD_PATIENCE || 1;
+	const until = async f => { for(let i = 0; i < 100 * patience; i++) { if(f()) { return true; } await new Promise(done => setTimeout(done, 50)); } return false; }, basics = {plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: []}, titles = ["One", "Two", "Three"];
+	const ask = (server, method, title, text) => server.handle(new Request("http://wiki/" + (method === "DELETE" ? "bags" : "recipes") + "/default/tiddlers/" + title, {method, headers: {"x-requested-with": "TiddlyWiki", "content-type": "application/json"}, body: text && JSON.stringify({title, text})}));
+	const files = {"list.json": JSON.stringify(titles.map(title => ({title, text: "old", note: "ends with a space "})), null, 4), "list.multids": "title: \n\n" + titles.map(title => title + ": old").join("\n") + "\n", "alone.json": JSON.stringify([{title: "One", text: "old"}])};
+	const named = other => ({directories: [{path: other + "/tiddlers", isTiddlerFile: true, isEditableFile: true, fields: {}}]});
+	// "locked": the user allows it, but the file is write-protected
+	await Promise.all(Object.keys(files).flatMap(file => ["included", "named"].flatMap(how => [true, false, ...(posix && file === "list.json" ? ["locked"] : [])].map(async answer => {
+		const allowed = answer === true, name = [file, how, answer].join(" "), wiki = path.join(home, name), other = path.join(home, "other " + name), own = path.join(wiki, "tiddlers"), theirs = path.join(other, "tiddlers", file), yes = allowed && file.endsWith(".json"), all = file === "alone.json" ? ["One"] : titles;
+		for(const folder of [path.join(own, "far"), path.dirname(theirs)]) { fs.mkdirSync(folder, {recursive: true}); }
+		fs.writeFileSync(path.join(wiki, "tiddlywiki.info"), JSON.stringify(Object.assign({}, basics, how === "included" ? {includeWikis: ["../other " + name]} : {})));
+		fs.writeFileSync(path.join(other, "tiddlywiki.info"), JSON.stringify(basics));
+		fs.writeFileSync(theirs, files[file]);
+		if(answer === "locked") { fs.chmodSync(theirs, 0o444); }
+		if(how === "named") { fs.writeFileSync(path.join(own, "far", "tiddlywiki.files"), JSON.stringify(named(other))); }
+		const start = () => new FolderServer(wiki, {bootPath, data, keep: false, onOutside: async() => !!answer}), then = async want => {
+			const server = start(), got = await Promise.all(titles.map(async title => { const r = await ask(server, "GET", title); return r.ok ? JSON.parse(await r.text()).text : null; }));
+			await server.stop();
+			assert.deepEqual(got, want.map((text, i) => all.includes(titles[i]) ? text : null), name);
+		};
+		let server = start();
+		await ask(server, "PUT", "One", "new");
+		assert(await until(() => yes ? fs.readFileSync(theirs, "utf8").includes('"new"') : fs.existsSync(path.join(own, "One.tid"))), name);
+		const before = Date.now();
+		await server.stop();
+		assert(Date.now() - before < 5000 * patience, name + ": nothing holds up the end");
+		assert.equal(fs.readdirSync(own).filter(one => !/^(?:far|\$__StoryList\.tid|One\.tid)$/.test(one)).join(), "", name);
+		if(yes) { assert(!fs.existsSync(path.join(own, "One.tid")), name); } else { assert.equal(fs.readFileSync(theirs, "utf8"), files[file], name); }
+		await then(["new", "old", "old"]);
+		if(all.length === 1) { return; }
+		server = start();
+		await ask(server, "DELETE", "Two");
+		if(yes) { assert(await until(() => !fs.readFileSync(theirs, "utf8").includes('"Two"')), name); }
+		await server.stop();
+		await then(["new", yes ? null : "old", "old"]);
+		if(yes) { assert.deepEqual(JSON.parse(fs.readFileSync(theirs, "utf8"))[1], JSON.parse(files[file])[2], "nobody has touched this one"); }
+	}))));
+}
+
 // Files that somebody brings into a wiki folder, and the kinds that a field for files accepts
 async function attachments() {
 	const {take} = require("../src/brain/attachments"), {filters} = require("../src/pick"), wiki = path.join(dir, "book ü"), store = path.join(wiki, "files"), put = (name, text) => { const f = path.join(dir, "from", ...name.split("/")); fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, text); return f; };
@@ -831,6 +949,8 @@ try {
 	await require("./folders")();
 	await servers();
 	await several();
+	await elsewhere();
+	await shared();
 	console.log("unit tests passed");
 } finally {
 	fs.rmSync(dir, {recursive: true, force: true});

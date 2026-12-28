@@ -447,6 +447,9 @@ App/Wiki/NotInListHint: Une fois qu’il aura été ouvert, les liens vers ce wi
 App/Wiki/FindIt: Localiser…
 App/Wiki/Permission: Autoriser « $1 » à utiliser : $2 ?
 App/Wiki/ShowFiles: Autoriser « $1 » à afficher des fichiers de ce dossier ?
+App/Wiki/SaveOutside: Autoriser « $1 » à enregistrer ici aussi ?
+App/Wiki/SaveOutsideHint: Une partie de ce wiki vient de là. Si vous ne l’autorisez pas, ce que vous modifiez reste dans le wiki lui-même, et ce que vous supprimez revient la prochaine fois.
+App/Wiki/NoSaveOutside: Ce wiki n’a pas de place à lui pour vos modifications. Il ne peut être ouvert que s’il a le droit d’enregistrer ici : $1
 App/Wiki/OpenLink: Ouvrir ce lien avec un autre programme ?
 App/Wiki/NotReachable: « $1 » n’est pas accessible depuis d’autres ordinateurs
 App/Wiki/NoFile: Cette fenêtre n’a pas de fichier wiki

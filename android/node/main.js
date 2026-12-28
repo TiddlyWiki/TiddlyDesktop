@@ -20,9 +20,14 @@ const tell = (event, value) => process.stdout.write("@" + JSON.stringify([event,
 // The TiddlyDesktop plugin comes with the app, found the way TiddlyWiki finds any extra plugin library
 library.use({ours: path.join(app, "resources", "plugins"), picked: state.data.settings.library});
 
-async function serve(window, folder, network, onProblem) {
+// Questions to the user, by the window in which they are asked
+const questions = new Map();
+const reply = (window, yes) => { const done = questions.get(window); questions.delete(window); if(done) { done(yes); } };
+
+async function serve(window, folder, network, onProblem, onOutside) {
 	let server = servers.get(window);
-	if(!server) { servers.set(window, server = new FolderServer(folder, {bootPath: boot, data, network, onNetworkError: onProblem, keep: window !== "backstage", languages: window === "backstage" ? wished : ""})); }
+	if(!server) { servers.set(window, server = new FolderServer(folder, {bootPath: boot, data, network, onNetworkError: onProblem, keep: window !== "backstage", languages: window === "backstage" ? wished : "",
+		outside: state.data.outside[folder], onOutside})); }
 	await server.start();
 	return server.socket;
 }
@@ -124,13 +129,20 @@ const calls = {
 		let network = null;
 		const problem = message => tell("network-problem", {title, message});
 		try { network = wikis.networkOf(folder, state.data.settings.network[url]); } catch(e) { problem(e.message); }
-		return serve(window, folder, network, problem);
+		return serve(window, folder, network, problem, async(folders, names, needed) => {
+			reply(window, false);
+			const yes = await new Promise(done => { questions.set(window, done); tell("save-outside", {window, path: folder, text: needed ? say("Wiki/NoSaveOutside", folders.join(", ")) : folders.join("\n") + "\n\n" + say("Wiki/SaveOutsideHint")}); });
+			if(yes) { state.letOut(folder, names.concat(folders)); }
+			return yes;
+		});
 	},
+	"save-outside": ({window, yes}) => { reply(window, yes); },
 	// The next request starts it again
 	"restart-folder": ({window}) => { const server = servers.get(window); return server && server.stop().then(() => null); },
 	async "stop-folder"({window}) {
 		const server = servers.get(window);
 		servers.delete(window);
+		reply(window, false);
 		if(server) { await server.stop(); }
 	},
 	icon: (wiki, address) => { tell("wiki-favicon", Object.assign({url: wiki.url}, iconAt(state, wiki, address))); },

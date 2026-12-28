@@ -63,6 +63,7 @@ object Shell {
             } } }
             else if (event == "pictures") (value as JSONObject).let { what -> main { windows[what.getString("path")]?.let { page -> later { if (page.live) page.task("pictures", what.getJSONArray("places")) } } } }
             else if (event == "network-problem") main { (value as JSONObject).let { tellUser(say("Phone/NotReachable", it.getString("title")), it.getString("message")) } }
+            else if (event == "save-outside") main { saveOutside(value as JSONObject) }
             else tell(event, value)
         }
         // One that Android has ended meanwhile, and that is there again, knows nothing of this any more
@@ -595,6 +596,15 @@ object Shell {
             connection.readTimeout = 20000
             return connection.inputStream.use { it.readBytes().toString(Charsets.UTF_8) }
         } catch (e: java.io.IOException) { return "" }
+    }
+
+    /** A wiki folder has tiddlers from other folders, and its server waits to hear whether it may write there. */
+    private fun saveOutside(asked: JSONObject) {
+        val page = windows[asked.getString("path")]
+        val screen = page?.screen
+        fun answer(yes: Boolean) = later { quietly { Brain.call("save-outside", mapOf("window" to asked.getString("window"), "yes" to yes)) } }
+        if (screen == null) { answer(false); return }
+        screen.dialog(say("Wiki/SaveOutside", page.wiki!!.title), asked.getString("text"), "Allow", "DontAllow") { answer(it) }
     }
 
     /** Any thread but the main one: a page waits for a picture here. */

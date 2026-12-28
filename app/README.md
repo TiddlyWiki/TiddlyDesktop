@@ -322,6 +322,14 @@ Everything else in it is Chromium's. To begin anew, end the program and delete t
 **What a wiki may do.** A wiki is a web page and may contain programs. So each one runs in a sandbox of its own, without Node.js. (The one exception is the AppImage on a Linux that allows no sandboxes, see [Install it](#install-it).) It can write only its own file (and Classic its backups beside it). It
 can read what is in its own folder, also other wikis there, and what you have dropped into it or allowed. A wiki from somebody you do not know belongs in a folder of its own.
 
+**Wiki folders with parts from elsewhere.** A wiki folder can include other wikis (`includeWikis` in its `tiddlywiki.info`), or name files in other folders (`tiddlywiki.files`), and TiddlyWiki saves a change to where the tiddler comes from. The first time you open
+such a wiki, the program shows you these folders and asks whether the wiki may save there, too. If you allow it, it is not asked again, unless another folder is added. If you do not, what you change is kept in the wiki itself, and what you delete comes back the next time. You are asked again when you open the wiki again.
+Three things are different from TiddlyWiki alone:
+
+- When a `.json` file from elsewhere has several tiddlers in it, only the one you have changed or deleted is replaced in it. TiddlyWiki would delete the file, with all the others in it.
+- Other files with several tiddlers, such as `.multids`, are not changed. What you change in them is kept in the wiki itself, also if you have allowed it to save there.
+- A wiki can never save in the folder where TiddlyDesktop keeps its own data.
+
 **The backstage wiki may do everything** that a program may, so only put plugins into it that you trust. The same holds for wiki folders: plugins in them can have parts that run on Node.js, as with TiddlyWiki itself.
 Once another device can write into a wiki folder, its server is locked in: it can read only this wiki and what belongs to TiddlyWiki, and can start no other programs.
 

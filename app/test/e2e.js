@@ -2366,6 +2366,48 @@ async function options() {
 }
 
 // A wiki folder with folders in it
+// Tiddlers that a wiki folder takes from another one. The user is asked whether it may save there.
+async function including() {
+	for(const allow of [true, false]) {
+		const name = "Including " + allow, dir = path.join(WORK, name), other = path.join(WORK, "Included " + allow), basics = {plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]};
+		for(const place of [dir, other]) {
+			fs.mkdirSync(path.join(place, "tiddlers"), {recursive: true});
+			fs.writeFileSync(path.join(place, "tiddlywiki.info"), JSON.stringify(Object.assign({}, basics, place === dir ? {includeWikis: ["../Included " + allow]} : {})));
+		}
+		for(const title of ["Near", "Gone"]) { fs.writeFileSync(path.join(other, "tiddlers", title + ".tid"), "title: " + title + "\n\nold"); }
+		const text = (place, title) => { try { return fs.readFileSync(path.join(place, "tiddlers", title + ".tid"), "utf8"); } catch(e) { return ""; } }, edit = (r, title) => js(r, "$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler('" + title + "'), {title: '" + title + "', text: 'new'}, $tw.wiki.getModificationFields())); 1");
+		asked.length = 0;
+		answers.box = allow ? 1 : 0;
+		const r = await open(dir), questions = () => asked.filter(a => a[0] === "box").map(a => a[1]);
+		ok("the user is asked whether the wiki may save in another folder", questions().length === 1 && questions()[0].includes(name), JSON.stringify(asked));
+		await edit(r, "Near");
+		await edit(r, "Own");
+		await js(r, "$tw.wiki.deleteTiddler('Gone'); 1");
+		ok(allow ? "what is allowed is saved there" : "what is not allowed is kept in the wiki", await until(() => /new$/.test(text(allow ? other : dir, "Near")) && /new$/.test(text(dir, "Own")) && !!text(other, "Gone") === !allow, 10000), JSON.stringify([text(other, "Near"), text(dir, "Near"), text(dir, "Own")]));
+		ok(allow ? "and not in the wiki as well" : "and the other folder is as it was", allow ? !text(dir, "Near") : /old$/.test(text(other, "Near")));
+		const before = Date.now();
+		await close(r);
+		ok("closing it does not take long", Date.now() - before < 8000, Date.now() - before);
+		const again = await open(dir);
+		ok("opened again, " + (allow ? "nobody is asked again" : "the question is there again"), questions().length === (allow ? 1 : 2), JSON.stringify(asked));
+		ok("and all of it is there", await js(again, "['Near','Own','Gone'].map(t => $tw.wiki.getTiddlerText(t, '-')).join()") === "new,new," + (allow ? "-" : "old"));
+		await close(again);
+	}
+	// Leaving while the question is there: nothing hangs, and nothing is allowed
+	const dir = path.join(WORK, "Including false"), show = dialog.showMessageBox;
+	let answer = null;
+	dialog.showMessageBox = () => new Promise(done => { answer = done; });
+	shell.openPaths([dir]);
+	const r = [...shell.windows.values()].find(one => one.path === dir);
+	ok("the question waits", await until(() => !!answer, 10000));
+	r.win.close();
+	ok("the window can be closed all the same", await until(() => r.win.isDestroyed(), 10000));
+	answer({response: 0});
+	ok("and its server ends", await until(() => !r.server.child || r.server.child.exitCode !== null || r.server.child.signalCode !== null, 10000));
+	dialog.showMessageBox = show;
+	answers.box = 0;
+}
+
 async function subfolders() {
 	for(const keep of [undefined, false]) {
 		const dir = path.join(WORK, "Folders " + keep), at = (...p) => path.join(dir, "tiddlers", ...p), put = (name, text) => fs.writeFileSync(at("meta", name), text), all = () => fs.readdirSync(at(), {recursive: true}).filter(f => !f.includes("$__")).map(f => f.replace(/\\/g, "/")).sort().join("|");
@@ -2524,7 +2566,7 @@ async function start() {
 }
 
 const GROUPS = {
-	reports, options, subfolders, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	reports, options, subfolders, including, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

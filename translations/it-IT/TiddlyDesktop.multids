@@ -447,6 +447,9 @@ App/Wiki/NotInListHint: Quando sarà stato aperto una volta, i link a questo wik
 App/Wiki/FindIt: Cerca…
 App/Wiki/Permission: Consentire a “$1” di usare: $2?
 App/Wiki/ShowFiles: Consentire a “$1” di mostrare i file di questa cartella?
+App/Wiki/SaveOutside: Consentire a “$1” di salvare anche qui?
+App/Wiki/SaveOutsideHint: Una parte di questo wiki viene da lì. Se non lo consenti, ciò che modifichi resta nel wiki stesso, e ciò che elimini ricompare la volta successiva.
+App/Wiki/NoSaveOutside: Questo wiki non ha un posto proprio per le tue modifiche. Si può aprire solo se può salvare qui: $1
 App/Wiki/OpenLink: Aprire questo link con un altro programma?
 App/Wiki/NotReachable: “$1” non è raggiungibile da altri computer
 App/Wiki/NoFile: Questa finestra non ha un file wiki

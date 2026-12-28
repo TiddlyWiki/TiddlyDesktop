@@ -446,6 +446,9 @@ App/Wiki/NotInListHint: Quan s’hagi obert una vegada, els enllaços a aquest w
 App/Wiki/FindIt: Cerca…
 App/Wiki/Permission: Voleu permetre que «$1» utilitzi: $2?
 App/Wiki/ShowFiles: Voleu permetre que «$1» mostri fitxers d’aquesta carpeta?
+App/Wiki/SaveOutside: Voleu permetre que «$1» també desi aquí?
+App/Wiki/SaveOutsideHint: Una part d’aquest wiki ve d’allà. Si no ho permeteu, el que canvieu es desa al mateix wiki, i el que suprimiu torna a aparèixer la pròxima vegada.
+App/Wiki/NoSaveOutside: Aquest wiki no té cap lloc propi per als vostres canvis. Només es pot obrir si pot desar aquí: $1
 App/Wiki/OpenLink: Voleu obrir aquest enllaç amb un altre programa?
 App/Wiki/NotReachable: No es pot accedir a «$1» des d’altres ordinadors
 App/Wiki/NoFile: Aquesta finestra no té cap fitxer wiki

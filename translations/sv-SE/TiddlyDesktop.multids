@@ -446,6 +446,9 @@ App/Wiki/NotInListHint: När den har öppnats en gång fungerar länkar till den
 App/Wiki/FindIt: Hitta den…
 App/Wiki/Permission: Får ”$1” använda detta: $2?
 App/Wiki/ShowFiles: Får ”$1” visa filer från denna mapp?
+App/Wiki/SaveOutside: Får ”$1” spara även här?
+App/Wiki/SaveOutsideHint: En del av denna wiki kommer därifrån. Om du inte tillåter det stannar det du ändrar i själva wikin, och det du tar bort är tillbaka nästa gång.
+App/Wiki/NoSaveOutside: Denna wiki har ingen egen plats för dina ändringar. Den kan bara öppnas om den får spara här: $1
 App/Wiki/OpenLink: Öppna denna länk med ett annat program?
 App/Wiki/NotReachable: ”$1” kan inte nås från andra datorer
 App/Wiki/NoFile: Detta fönster har ingen wikifil

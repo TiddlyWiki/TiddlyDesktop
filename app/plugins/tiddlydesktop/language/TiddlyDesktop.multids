@@ -455,6 +455,9 @@ App/Wiki/NotInListHint: Once it has been opened, links to it work.
 App/Wiki/FindIt: Find it…
 App/Wiki/Permission: Allow “$1” to use: $2?
 App/Wiki/ShowFiles: Let “$1” show files from this folder?
+App/Wiki/SaveOutside: Let “$1” save here, too?
+App/Wiki/SaveOutsideHint: A part of this wiki comes from there. If you do not allow it, what you change is kept in the wiki itself, and what you delete comes back the next time.
+App/Wiki/NoSaveOutside: This wiki has no place of its own for your changes. It can only be opened if it may save here: $1
 App/Wiki/OpenLink: Open this link with another program?
 App/Wiki/NotReachable: “$1” is not reachable for other computers
 App/Wiki/NoFile: This window has no wiki file

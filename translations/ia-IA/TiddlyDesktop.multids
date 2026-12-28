@@ -446,6 +446,9 @@ App/Wiki/NotInListHint: Quando illo ha essite aperite un vice, le ligamines a il
 App/Wiki/FindIt: Trova lo…
 App/Wiki/Permission: Permitter a “$1” usar: $2?
 App/Wiki/ShowFiles: Permitter a “$1” monstrar files ab iste dossier?
+App/Wiki/SaveOutside: Permitter a “$1” salveguardar etiam hic?
+App/Wiki/SaveOutsideHint: Un parte de iste wiki veni de illac. Si tu non lo permitte, lo que tu cambia resta in le wiki mesme, e lo que tu dele retorna le proxime vice.
+App/Wiki/NoSaveOutside: Iste wiki non ha un proprie loco pro tu cambios. Illo pote esser aperite solmente si illo pote salveguardar hic: $1
 App/Wiki/OpenLink: Aperir iste ligamine con un altere programma?
 App/Wiki/NotReachable: “$1” non es accessibile pro altere computatores
 App/Wiki/NoFile: Iste fenestra non ha un file wiki

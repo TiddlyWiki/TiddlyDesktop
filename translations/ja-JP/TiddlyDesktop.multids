@@ -441,6 +441,9 @@ App/Wiki/NotInListHint: 一度開くと、この Wiki へのリンクが使え�
 App/Wiki/FindIt: 探す…
 App/Wiki/Permission: 「$1」に $2 の使用を許可しますか？
 App/Wiki/ShowFiles: 「$1」にこのフォルダーのファイルの表示を許可しますか？
+App/Wiki/SaveOutside: 「$1」にここへの保存も許可しますか？
+App/Wiki/SaveOutsideHint: この Wiki の一部はそこから読み込まれています。許可しない場合、変更した内容は Wiki 自体に保存され、削除したものは次に開いたときに元に戻ります。
+App/Wiki/NoSaveOutside: この Wiki には変更を保存する自身の場所がありません。次の場所への保存を許可した場合にのみ開けます: $1
 App/Wiki/OpenLink: このリンクを別のプログラムで開きますか？
 App/Wiki/NotReachable: 他のコンピューターから「$1」にアクセスできません
 App/Wiki/NoFile: このウィンドウには Wiki ファイルがありません

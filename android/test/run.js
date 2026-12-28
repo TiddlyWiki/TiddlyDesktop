@@ -1439,6 +1439,41 @@ const groups = {
 		} finally { turn(mode === "null" ? 3 : mode); }
 	},
 	// Folder wikis through Android's own screens
+	// A wiki folder that includes another one: may it save there?
+	async including() {
+		phone.fresh();
+		const put = (text, file) => { const tmp = "/tmp/td-put-" + process.pid; fs.writeFileSync(tmp, text); phone.push(tmp, file); fs.unlinkSync(tmp); }, info = more => JSON.stringify(Object.assign({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}, more));
+		const wiki = HOME + "/Mit anderem ü", other = HOME + "/Anderes", text = (dir, name) => { try { return phone.read(dir + "/tiddlers/" + name); } catch(e) { return ""; } }, all = () => phone.sh("find " + Phone.q(HOME) + " -type f");
+		put(info({includeWikis: ["../Anderes"]}), wiki + "/tiddlywiki.info");
+		put(info(), other + "/tiddlywiki.info");
+		put("title: Near\n\nold", other + "/tiddlers/Near.tid");
+		put(JSON.stringify([{title: "One", text: "old"}, {title: "Two", text: "old"}]), other + "/tiddlers/two.json");
+		phone.start();
+		await live();
+		const start = () => back("$tw.desktop.windowList.openByPathname(" + JSON.stringify(wiki) + ");1"), edit = (page, title, now) => phone.js(page, "$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler('" + title + "'),{title:'" + title + "',text:'" + now + "'},$tw.wiki.getModificationFields()));1");
+		await start();
+		ok("the app asks whether the wiki may save in the other folder", await until(() => phone.see(/^Let “Mit anderem ü” save here, too\?$/), 20000), phone.screen().map(i => i.text).filter(Boolean).join(" | "));
+		ok("and says which one it is", !!phone.see(/\/Documents\/TiddlyDesktop test\/Anderes/));
+		await phone.tap(/^Don.t allow$/i);
+		let page = await opened(wiki, "folder");
+		await edit(page, "Near", "kept");
+		await edit(page, "Zebra", "mine");
+		ok("what is not allowed is kept in the wiki", await until(() => /kept$/.test(text(wiki, "Near.tid")) && /mine$/.test(text(wiki, "Zebra.tid")), 10000) && /old$/.test(text(other, "Near.tid")), all());
+		phone.back();
+		await gone(wiki);
+		await start();
+		await phone.tap(/^Allow$/i, 20000);
+		page = await opened(wiki, "folder");
+		ok("and is there the next time", await phone.js(page, "$tw.wiki.getTiddlerText('Near')") === "kept");
+		await edit(page, "One", "new");
+		ok("what is allowed is saved in the other folder", await until(() => /"new"/.test(text(other, "two.json")), 10000) && /"Two"/.test(text(other, "two.json")) && !phone.exists(wiki + "/tiddlers/One.tid"), all());
+		phone.back();
+		await gone(wiki);
+		page = await open(wiki, "folder");
+		ok("and nobody is asked again", await phone.js(page, "$tw.wiki.getTiddlerText('One')+$tw.wiki.getTiddlerText('Two')") === "newold");
+		phone.back();
+		await gone(wiki);
+	},
 	async folders() {
 		const sdk = phone.fresh(), dir = "/storage/emulated/0/Documents/Aa ü";
 		phone.sh("rm -rf " + Phone.q(dir));
