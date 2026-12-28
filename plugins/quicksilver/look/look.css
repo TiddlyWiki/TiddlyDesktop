@@ -281,6 +281,8 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents button.tc-toc-chevron ~ .tc-toc-link { padding-inline-start: 24px; }
 [dir=rtl] .td-backstage-tiddler-window .tc-table-of-contents button.tc-toc-chevron svg { transform: scaleX(-1); }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents .tc-table-of-contents button.tc-toc-chevron svg { width: 9px; height: 9px; vertical-align: middle; }
+/* A command is written from left to right in every language, or --search becomes search-- */
+.td-backstage-tiddler-window code { direction: ltr; unicode-bidi: isolate; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content { box-sizing: border-box; width: auto; max-width: 760px; margin: 0; padding: 26px 34px 60px; border: 0; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content > :first-child { margin-top: 0; }
 /* Both begin with a space */
@@ -339,6 +341,10 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-section-title .tc-muted { font-size: calc(var(--size) * 0.867); font-weight: 400; }
 .td-backstage-tiddler-window .td-card { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
 .td-backstage-tiddler-window .td-card:empty { display: none; }
+/* The question about the list of an earlier TiddlyDesktop */
+.td-backstage-tiddler-window .td-earlier .td-card { padding: 16px 18px 18px; border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.td-backstage-tiddler-window .td-earlier :is(h2, p) { margin: 0 0 6px; }
+.td-backstage-tiddler-window .td-earlier .td-row { flex-wrap: wrap; margin-top: 14px; }
 .td-backstage-tiddler-window button.td-found { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 16px; width: 100%; padding: 10px 16px; border-radius: 13px; text-align: start; color: var(--ink); }
 .td-backstage-tiddler-window button.td-found:hover { background: var(--hover); }
 .td-backstage-tiddler-window .td-found-row { display: flex; align-items: center; }

@@ -30,6 +30,11 @@ List/Empty: 請先加入 TiddlyWiki 檔案或資料夾。點擊上方的按鈕�
 List/NoneFound: 沒有標題包含此內容的維基。
 List/Drop: 將 TiddlyWiki 檔案拖放到這裡即可加入
 
+Earlier/Question: 找到了舊版 TiddlyDesktop 的維基列表。要匯入嗎？
+Earlier/Hint: $1，包括標題、圖片和標籤，以及您的設定。舊版 TiddlyDesktop 會保留自己的列表。您也可以稍後在設定中匯入。
+Earlier/Yes: 匯入
+Earlier/No: 不用了
+
 Row/Untitled: 未命名
 Row/Open: 開啟
 Row/Reveal: 顯示位置
@@ -240,6 +245,14 @@ Settings/Devices/Folder: 存放其他裝置的維基的資料夾
 Settings/Devices/Choose: 選擇其他資料夾…
 Settings/Devices/Port: 其他裝置透過連接埠 $1 連線到這台電腦（使用 TCP，尋找電腦時使用 UDP）。如果防火牆詢問，請允許在私人網路中使用。
 Settings/Devices/Phone: 在手機上，只有開啟 TiddlyDesktop 時才會同步維基。
+
+Settings/Earlier: 舊版 TiddlyDesktop
+Settings/Earlier/Text: 可以匯入舊版 TiddlyDesktop 的維基列表，包括標題、圖片、標籤和設定。這裡已有的內容維持不變，舊版中也不會有任何變更。
+Settings/Earlier/None: 在此電腦上找不到舊版 TiddlyDesktop。
+Settings/Earlier/Choose: 選擇資料夾…
+Settings/Earlier/ChooseHint: 用於位於其他位置的列表，例如以 `--user-data-dir` 啟動的 TiddlyDesktop 的列表，或從其他電腦複製的列表。資料夾中必須有 `user-config-tiddlywiki`。
+Settings/Earlier/Added: 列表中新增：$1
+Settings/Earlier/Same: 其中沒有新的維基。
 
 Settings/Flags: Chromium 旗標
 Settings/Flags/Text: 這些旗標用來控制 Chromium，也就是 ~TiddlyDesktop 內建的瀏覽器元件。
@@ -461,6 +474,7 @@ App/Copy/Answered: $1 回應了狀態碼 $2
 App/Copy/NotReached: 無法連線到 $1。
 App/Copy/Offline: 無法連線到 tiddlywiki.com，因此新維基使用 TiddlyDesktop 隨附的 TiddlyWiki，版本 $1。
 App/Copy/NoWikiAt: 在 $1 找不到維基
+App/Copy/NoList: 此資料夾中沒有 TiddlyDesktop 的維基列表。
 App/Copy/NoCredentials: 登入憑證檔案不存在：$1
 
 App/Save/Empty: 無法儲存空的維基

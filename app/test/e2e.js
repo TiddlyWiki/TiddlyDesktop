@@ -36,6 +36,29 @@ if(group === "lifecycle") {
 	fs.copyFileSync(EMPTY, seeded);
 	process.argv.push(seeded);
 }
+// What an earlier TiddlyDesktop 0.0.22 has left behind: its files, as it writes them. With a folder of its own for the data, it had it in "Default".
+const OLD = path.join(DATA, "Default", "user-config-tiddlywiki"), oldWikis = ["Tagebuch ü #1", "zwei 100%", "bild"].map(name => "wikifile://" + path.join(WORK, name + ".html")), oldFolder = "wikifolder://" + path.join(WORK, "Notizen ü");
+function writeEarlier(folder, tiddlers, info = {}) {
+	fs.mkdirSync(path.join(folder, "tiddlers"), {recursive: true});
+	fs.writeFileSync(path.join(folder, "tiddlywiki.info"), JSON.stringify({description: "TiddlyDesktop backstage user configuration wiki", plugins: ["tiddlywiki/filesystem", "tiddlywiki/tiddlydesktop"].concat(info.plugins || []), themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"].concat(info.themes || []), includeWikis: []}, null, 4));
+	tiddlers.forEach(({text = "", ...fields}, i) => fs.writeFileSync(path.join(folder, "tiddlers", i + ".tid"), Object.entries(Object.assign({created: "20240101120000000", modified: "20240101120000000"}, fields)).map(([k, v]) => k + ": " + v + "\n").join("") + "\n" + text));
+}
+if(group === "earlier") {
+	const CONFIG = "$:/TiddlyDesktop/Config/", [diary, two, picture] = oldWikis;
+	for(const url of oldWikis) { fs.copyFileSync(EMPTY, url.slice(11)); }
+	fs.mkdirSync(oldFolder.slice(13));
+	writeEarlier(OLD, [
+		...oldWikis.map(title => ({title, tags: "wikilist wikifile"})), {title: oldFolder, tags: "wikilist wikifolder"}, {title: "wikilist", list: [picture, oldFolder, two].map(t => "[[" + t + "]]").join(" ")},
+		{title: CONFIG + "title/" + diary, text: "Mein Tagebuch"}, {title: CONFIG + "title/" + two, text: "The title from then"}, {title: CONFIG + "wiki-tags/" + diary, tags: "Privat [[Garten und Haus]]"}, {title: CONFIG + "disable-backups/" + two, text: "yes"},
+		{title: CONFIG + "favicon/" + diary, type: "", text: "favicon.ico"}, {title: CONFIG + "favicon/" + picture, type: "image/svg+xml", text: Buffer.from("<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'/>").toString("base64")},
+		{title: "$:/palette", text: "$:/palettes/SolarizedDark"}, {title: "$:/language", text: "$:/languages/de-DE"}, {title: "$:/TiddlyDesktop/BackupPath", text: "./sicher/$filename$"}, {title: "WikiListWindow", "page-title": "Meine Wikis", text: "a window from then"},
+		{title: "WikiListRow", text: "a row from then"}, {title: "$:/StoryList", list: "Weg"}, {title: "$:/state/tab", text: "gone"}, {title: "Eine Notiz", text: "Text"}, {title: "Meine Farben", tags: "$:/tags/Stylesheet", type: "text/css", text: ".td-toolbar { outline: 3px solid rgb(1, 2, 3); }"}
+	]);
+	// The second wiki is in our list already
+	fs.mkdirSync(TIDDLERS, {recursive: true});
+	fs.writeFileSync(path.join(TIDDLERS, "a.tid"), "title: " + two + "\ntags: wikilist wikifile\n\n");
+	fs.writeFileSync(path.join(TIDDLERS, "b.tid"), "title: " + CONFIG + "title/" + two + "\n\nThe title here");
+}
 // Folders with plugins and an edition, in the environment of the program
 const LIBRARY = path.join(WORK, "library ü");
 if(group === "plugins") {
@@ -594,6 +617,8 @@ async function languages() {
 	ok("and the open settings", await sees(S, "/Backups/.test(document.body.innerText) && !/Sicherungen/.test(document.body.innerText)"));
 	await choose("he-IL");
 	ok("Hebrew goes from right to left", await until(async() => await html() === "he-IL rtl"), await html());
+	await back("$tw.wiki.addTiddler({title: '$:/temp/setings/toc/selectedTiddler', text: '$:/TiddlyDesktop/Settings/Earlier'}); 1");
+	ok("but not a command in it", await sees(S, "{ const c = [...document.querySelectorAll('code')].find(c => c.textContent === '--user-data-dir'); !!c && getComputedStyle(c).direction === 'ltr' && getComputedStyle(c).unicodeBidi === 'isolate' }"));
 	// A menu begins at its own end of its button, and takes the whole width where there is no room for that
 	const usual = win(LIST).getContentSize(), menus = "document.querySelectorAll('.td-toolbar .tc-drop-down')", outside = [];
 	for(const [name, look] of [["fr-FR", "original"], ["fr-FR", "automatic"], ["he-IL", "original"], ["he-IL", "automatic"]]) {
@@ -1922,6 +1947,70 @@ async function syncFolders() {
 }
 
 // The list shows the favicon of each wiki, and nothing once the wiki has none any more
+// The list of an earlier TiddlyDesktop
+const everything = folder => fs.readdirSync(folder, {recursive: true}).sort().map(name => path.join(folder, name)).map(file => { const s = fs.statSync(file); return [file, s.mtimeMs, s.isFile() ? fs.readFileSync(file, "base64") : ""]; });
+async function earlier() {
+	await until(() => shell.ready);
+	const CONFIG = "$:/TiddlyDesktop/Config/", [diary, two, picture] = oldWikis, before = everything(OLD), card = () => page("!!document.querySelector('.td-earlier')"), text = title => back("$tw.wiki.getTiddlerText(" + JSON.stringify(title) + ") || null"), there = title => back("$tw.wiki.tiddlerExists(" + JSON.stringify(title) + ")");
+	const list = () => back("$tw.wiki.filterTiddlers('[list[wikilist]tag[wikilist]] [all[tiddlers]tag[wikilist]] +[unique[]]')"), ghost = () => fs.readFileSync(path.join(DATA, "wiki-list.ghost.html"), "utf8"), again = async() => { const old = win("backstage"); await shell.actions.restart(); await until(() => shell.ready && win("backstage") !== old); await sleep(700); };
+	const button = main => page("document.querySelector('.td-earlier .td-row button" + (main ? ".td-primary" : ":not(.td-primary)") + "').click(); 1"), SETTINGS = "backstage://$:/TiddlyDesktop/Settings", inSettings = code => win(SETTINGS).webContents.executeJavaScript(code);
+	ok("it is found, and the user is asked", await until(card, 5000));
+	ok("says how much there is, and where", await page("(t => t.includes('4 wikis, with titles') && t.includes(" + JSON.stringify(OLD) + "))(document.querySelector('.td-earlier').textContent)"));
+	ok("nothing has been taken yet", (await list()).join() === two && await text("$:/palette") !== "$:/palettes/SolarizedDark");
+	ok("the question is not in what the next start shows first", await until(() => ghost().includes("The title here"), 5000) && !ghost().includes("Take it over"));
+	await again();
+	ok("without an answer, it is asked again", await until(card, 5000));
+	await button(false);
+	ok("no: the question is gone", await until(async() => !await card(), 3000) && (await list()).join() === two && await until(() => onDisk("title: $:/config/Quicksilver/Earlier"), 5000));
+	await again();
+	ok("and it does not come back", !await card());
+
+	// Later, in the settings
+	await back("$tw.desktop.windowList.openTiddler('$:/TiddlyDesktop/Settings'); 1");
+	await until(() => inSettings("[...document.querySelectorAll('.tc-table-of-contents a')].find(a => a.textContent.trim() === 'Earlier TiddlyDesktop').click(); 1"), 4000);
+	ok("it is in the settings as well", await until(() => inSettings("(e => !!e && e.textContent.includes('4 wikis') && e.textContent.includes(" + JSON.stringify(OLD) + "))(document.querySelector('.td-folder'))"), 5000));
+	ok("the button is locked while it works", await inSettings("new Promise(done => { const button = () => document.querySelector('.td-folder button'); button().click(); const look = setInterval(() => { if(button() && button().disabled) { clearInterval(look); done(true); } }, 1); setTimeout(() => { clearInterval(look); done(false); }, 3000); })"));
+	ok("yes: the wikis are in the list", await until(async() => (await list()).length === 4, 5000), JSON.stringify(await list()));
+	ok("in their order, and with what was here already first", (await list()).join() === [picture, oldFolder, two, diary].join(), JSON.stringify(await list()));
+	ok("with titles, tags and settings", await text(CONFIG + "title/" + diary) === "Mein Tagebuch" && await back("$tw.wiki.getTiddler(" + JSON.stringify(CONFIG + "wiki-tags/" + diary) + ").fields.tags.join()") === "Privat,Garten und Haus" && await text("$:/TiddlyDesktop/BackupPath") === "./sicher/$filename$");
+	ok("the main process knows the settings", await until(() => shell.state.data.settings.backupPath === "./sicher/$filename$" && shell.state.data.settings.noBackups.includes(two), 3000));
+	ok("what is here stays as it is", await text(CONFIG + "title/" + two) === "The title here");
+	ok("with the pictures", await until(() => page("(i => !!i && i.naturalWidth === 9)(" + rowOf(path.basename(picture)) + ".querySelector('.td-wikilist-thumbnail img'))"), 3000));
+	ok("a wiki without a picture has its initials", !await there(CONFIG + "favicon/" + diary) && await page("!!" + rowOf(path.basename(diary)) + ".querySelector('.td-monogram')"));
+	ok("the palette and own styles", await text("$:/palette") === "$:/palettes/SolarizedDark" && await until(() => page("getComputedStyle(document.querySelector('.td-toolbar')).outlineColor === 'rgb(1, 2, 3)'"), 3000));
+	ok("the language, which nobody had chosen here", await until(() => page("[...document.querySelectorAll('.td-toolbar button')].some(b => b.textContent.trim() === 'Wiki hinzufügen')"), 4000));
+	ok("the title of the window", await until(() => win(LIST).getTitle() === "Meine Wikis", 3000), win(LIST).getTitle());
+	ok("but not the window itself, nor other parts of the program", await text("WikiListWindow") !== "a window from then" && !await there("WikiListRow"));
+	ok("other tiddlers, but nothing that passes", await text("Eine Notiz") === "Text" && !await there("$:/state/tab") && !(await back("$tw.wiki.getTiddlerList('$:/StoryList')")).includes("Weg"));
+	ok("says what it has done", await until(() => inSettings("document.body.textContent.includes('Neu in der Liste: 3 Wikis') || document.body.textContent.includes('New in the list: 3 wikis')"), 3000), await inSettings("document.body.innerText.slice(-400)"));
+	ok("all of it is on the disk", await until(() => onDisk("title: " + diary) && onDisk("Mein Tagebuch") && onDisk("title: " + oldFolder) && onDisk("SolarizedDark"), 5000));
+	ok("the settings are not saved as a tiddler", !onDisk("$:/TiddlyDesktop/Settings/Earlier"));
+	await inSettings("document.querySelector('.td-folder button').click(); 1");
+	ok("and free again", await until(() => inSettings("!document.querySelector('.td-folder button').disabled"), 3000));
+	ok("a second time there is nothing new", await until(() => inSettings("document.body.textContent.includes('Es waren keine neuen Wikis darin.')"), 3000) && (await list()).length === 4);
+	const opened = await open(two.slice(11));
+	ok("a wiki that has been taken over opens", opened.url === two);
+	await close(opened);
+
+	// From a folder that somebody chooses, with a plugin of its own and a program in it
+	const other = path.join(WORK, "copy ü"), wrong = path.join(WORK, "wrong"), late = "wikifile://" + path.join(WORK, "late.html"), choose = async folder => { dialog.showOpenDialog = async() => ({filePaths: [folder]}); await inSettings("document.querySelector('input[nwdirectory]').click(); 1"); };
+	fs.mkdirSync(wrong);
+	fs.writeFileSync(path.join(wrong, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/filesystem"]}));
+	await choose(wrong);
+	ok("a folder with something else in it is refused", await until(() => inSettings("document.body.textContent.includes('In diesem Ordner ist keine Wiki-Liste')"), 3000));
+	await choose(DATA + path.sep + "user-config-tiddlywiki");
+	await sleep(300);
+	ok("so is our own", await inSettings("document.body.textContent.includes('In diesem Ordner ist keine Wiki-Liste')"));
+	writeEarlier(path.join(other, "user-config-tiddlywiki"), [{title: late, tags: "wikilist wikifile"}, {title: "$:/palette", text: "$:/palettes/Blanca"}, {title: "$:/language", text: "$:/languages/fr-FR"}, {title: "$:/mine/started.js", type: "application/javascript", "module-type": "startup", text: "exports.startup = function() { $tw.mineHasStarted = true; };"}], {plugins: ["tiddlywiki/highlight"]});
+	const old = win("backstage");
+	await choose(other);
+	ok("programs and plugins start with the backstage wiki, so it starts anew", await until(() => shell.ready && win("backstage") !== old && back("!!$tw.mineHasStarted && $tw.wiki.tiddlerExists('$:/plugins/tiddlywiki/highlight')"), 8000));
+	ok("with the wiki in the list", await until(async() => (await list()).includes(late), 3000) && (await list()).length === 5);
+	ok("what has been taken over before stays", await text("$:/palette") === "$:/palettes/SolarizedDark" && await text("$:/language") === "$:/languages/de-DE");
+	ok("the earlier list is as it was", JSON.stringify(everything(OLD)) === JSON.stringify(before));
+	ok("without an error", !asked.length, JSON.stringify(asked));
+}
+
 async function icons() {
 	await until(() => shell.ready);
 	const ICON = "$:/favicon.ico", png = (colour, size = 16) => electron.nativeImage.createFromBitmap(Buffer.concat(Array(size * size).fill(Buffer.from(colour))), {width: size, height: size}).toPNG(), RED = png([0, 0, 255, 255]), BLUE = png([255, 0, 0, 255]);
@@ -2033,7 +2122,7 @@ async function icons() {
 }
 
 const GROUPS = {
-	icons, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

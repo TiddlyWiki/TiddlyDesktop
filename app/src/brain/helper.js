@@ -96,6 +96,8 @@ if(isMainThread) {
 		"plugins-in-folder": options => library.inFolder(options),
 		editions: () => library.editions(),
 		"folder-from": options => library.folderFrom(options),
+		// The list of an earlier TiddlyDesktop, see earlier.js
+		earlier: options => require("./earlier").read(options),
 		look: ({folders}) => folders.map(f => Object.assign(f, library.look(f.kind, f.path))),
 		// Keep the file as it is now, or as it was with this text at this time
 		keep({folder, file, text = fs.readFileSync(file, "utf8"), time = Math.round(fs.statSync(file).mtimeMs)}) {

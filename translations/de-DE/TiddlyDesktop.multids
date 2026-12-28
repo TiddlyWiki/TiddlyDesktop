@@ -30,6 +30,11 @@ List/Empty: Füge eine TiddlyWiki-Datei oder einen TiddlyWiki-Ordner hinzu. Klic
 List/NoneFound: Kein Wiki hat das in seinem Titel.
 List/Drop: Lass deine TiddlyWiki-Dateien hier los, um sie hinzuzufügen
 
+Earlier/Question: Deine Wiki-Liste aus dem früheren TiddlyDesktop wurde gefunden. Übernehmen?
+Earlier/Hint: $1, mit Titeln, Bildern und Tags, dazu deine Einstellungen. Das frühere TiddlyDesktop behält seine Liste. Du kannst das auch später in den Einstellungen tun.
+Earlier/Yes: Übernehmen
+Earlier/No: Nein, danke
+
 Row/Untitled: Ohne Titel
 Row/Open: öffnen
 Row/Reveal: anzeigen
@@ -246,6 +251,14 @@ Settings/Devices/Folder: Ordner für Wikis von anderen Geräten
 Settings/Devices/Choose: Anderen Ordner wählen…
 Settings/Devices/Port: Die anderen erreichen diesen Computer über Port $1 (TCP, und UDP, um ihn zu finden). Falls eine Firewall fragt, erlaube ihn für private Netzwerke.
 Settings/Devices/Phone: Auf dem Handy werden Wikis synchronisiert, solange TiddlyDesktop offen ist.
+
+Settings/Earlier: Früheres TiddlyDesktop
+Settings/Earlier/Text: Die Wiki-Liste eines früheren TiddlyDesktop kann übernommen werden, mit Titeln, Bildern, Tags und Einstellungen. Was hier schon ist, bleibt, wie es ist, und dort ändert sich nichts.
+Settings/Earlier/None: Auf diesem Computer wurde kein früheres TiddlyDesktop gefunden.
+Settings/Earlier/Choose: Ordner wählen…
+Settings/Earlier/ChooseHint: Für eine Liste an einem anderen Ort, zum Beispiel von einem TiddlyDesktop, das mit `--user-data-dir` gestartet wurde, oder eine Kopie von einem anderen Computer. In dem Ordner muss `user-config-tiddlywiki` sein.
+Settings/Earlier/Added: Neu in der Liste: $1
+Settings/Earlier/Same: Es waren keine neuen Wikis darin.
 
 Settings/Flags: Chromium-Schalter
 Settings/Flags/Text: Mit diesen Schaltern lässt sich Chromium steuern, der Browser in ~TiddlyDesktop.
@@ -468,6 +481,7 @@ App/Copy/Answered: $1 hat mit $2 geantwortet
 App/Copy/NotReached: $1 war nicht erreichbar.
 App/Copy/Offline: tiddlywiki.com war nicht erreichbar. Deshalb hat das neue Wiki das TiddlyWiki, das mit TiddlyDesktop kommt, Version $1.
 App/Copy/NoWikiAt: Unter $1 ist kein Wiki
+App/Copy/NoList: In diesem Ordner ist keine Wiki-Liste von TiddlyDesktop.
 App/Copy/NoCredentials: Die Datei mit den Zugangsdaten gibt es nicht: $1
 
 App/Save/Empty: Ein leeres Wiki wird nicht gespeichert

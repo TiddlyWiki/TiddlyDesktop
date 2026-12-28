@@ -30,6 +30,11 @@ List/Empty: Za začetek dodajte datoteko ali mapo TiddlyWiki. Kliknite enega od 
 List/NoneFound: Noben wiki nima tega v naslovu.
 List/Drop: Spustite datoteke TiddlyWiki sem, da jih dodate
 
+Earlier/Question: Najden je bil seznam wikijev iz prejšnjega TiddlyDesktopa. Ga želite prevzeti?
+Earlier/Hint: $1, z naslovi, slikami in oznakami, ter vaše nastavitve. Prejšnji TiddlyDesktop svoj seznam obdrži. To lahko storite tudi pozneje v nastavitvah.
+Earlier/Yes: Prevzemi
+Earlier/No: Ne, hvala
+
 Row/Untitled: Brez naslova
 Row/Open: odpri
 Row/Reveal: pokaži
@@ -262,6 +267,14 @@ Settings/Devices/Choose: Izberi drugo mapo…
 Settings/Devices/Port: Druge naprave se s tem računalnikom povežejo prek vrat $1 (TCP, za iskanje pa UDP). Če požarni zid vpraša, to dovolite za zasebna omrežja.
 Settings/Devices/Phone: V telefonu se wikiji sinhronizirajo, dokler je TiddlyDesktop odprt.
 
+Settings/Earlier: Prejšnji TiddlyDesktop
+Settings/Earlier/Text: Seznam wikijev iz prejšnjega TiddlyDesktopa je mogoče prevzeti z naslovi, slikami, oznakami in nastavitvami. Kar je že tukaj, ostane, kot je, in tam se nič ne spremeni.
+Settings/Earlier/None: V tem računalniku ni bil najden noben prejšnji TiddlyDesktop.
+Settings/Earlier/Choose: Izberi mapo…
+Settings/Earlier/ChooseHint: Za seznam na drugem mestu, na primer iz TiddlyDesktopa, zagnanega z `--user-data-dir`, ali za kopijo iz drugega računalnika. V mapi mora biti `user-config-tiddlywiki`.
+Settings/Earlier/Added: Novo na seznamu: $1
+Settings/Earlier/Same: V njem ni bilo novih wikijev.
+
 Settings/Flags: Zastavice Chromiuma
 Settings/Flags/Text: S temi zastavicami se upravlja Chromium, brskalnik v ~TiddlyDesktopu.
 Settings/Flags/Reference: Seznam zastavic Chromiuma
@@ -485,6 +498,7 @@ App/Copy/Answered: Odgovor z naslova $1: $2
 App/Copy/NotReached: Naslov $1 ni bil dosegljiv.
 App/Copy/Offline: Spletno mesto tiddlywiki.com ni bilo dosegljivo, zato novi wiki uporablja TiddlyWiki, ki je priložen TiddlyDesktopu, različica $1.
 App/Copy/NoWikiAt: Tukaj ni wikija: $1
+App/Copy/NoList: V tej mapi ni seznama wikijev iz TiddlyDesktopa.
 App/Copy/NoCredentials: Datoteka s poverilnicami ne obstaja: $1
 
 App/Save/Empty: Prazen wiki se ne shrani

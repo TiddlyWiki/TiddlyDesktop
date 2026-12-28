@@ -20,7 +20,9 @@ a Mac does not start programs without any signature. With a certificate, both ha
 
 It keeps its data in its own folder, `TiddlyDesktop-Quicksilver`, and does not touch an installed TiddlyDesktop.
 Inside it, `user-config-tiddlywiki` is the backstage wiki with the wiki list and all settings, in the same format as
-ever. To take over the list of an installed TiddlyDesktop, copy its folder of that name there while the app is closed.
+ever. When there is the list of an earlier TiddlyDesktop on the computer, the wiki list offers to take it over, and so does the setting
+*Earlier TiddlyDesktop*. The earlier one keeps its data in `~/.config/TiddlyDesktop/Default` on Linux, in `%LOCALAPPDATA%\TiddlyDesktop\User Data\Default`
+on Windows (both seen with 0.0.22), and in `~/Library/Application Support/TiddlyDesktop/Default` on macOS (from the documentation of NW.js, not tried).
 Backups go where the setting *Backups* says, by default `<wiki>.html_backup` beside the wiki.
 
 `tiddlydesktop-quicksilver --search` and `tiddlydesktop-quicksilver --note` bring up the search and an empty note of the running program, for

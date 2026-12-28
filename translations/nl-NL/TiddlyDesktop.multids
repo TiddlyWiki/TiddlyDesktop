@@ -30,6 +30,11 @@ List/Empty: Voeg een TiddlyWiki-bestand of -map toe om te beginnen. Klik op een 
 List/NoneFound: Geen enkele wiki heeft dit in de titel.
 List/Drop: Laat je TiddlyWiki-bestanden hier los om ze toe te voegen
 
+Earlier/Question: Je wikilijst van de eerdere TiddlyDesktop is gevonden. Overnemen?
+Earlier/Hint: $1, met titels, afbeeldingen en tags, en je instellingen. De eerdere TiddlyDesktop houdt zijn lijst. Je kunt dit ook later doen bij de instellingen.
+Earlier/Yes: Overnemen
+Earlier/No: Nee, bedankt
+
 Row/Untitled: Naamloos
 Row/Open: openen
 Row/Reveal: in map tonen
@@ -245,6 +250,14 @@ Settings/Devices/Folder: Map voor wiki's van andere apparaten
 Settings/Devices/Choose: Andere map kiezen…
 Settings/Devices/Port: De andere apparaten bereiken deze computer via poort $1 (TCP, en UDP om hem te vinden). Als een firewall erom vraagt, sta dit dan toe voor privénetwerken.
 Settings/Devices/Phone: Op een telefoon worden wiki's gesynchroniseerd zolang TiddlyDesktop open is.
+
+Settings/Earlier: Eerdere TiddlyDesktop
+Settings/Earlier/Text: De wikilijst van een eerdere TiddlyDesktop kan worden overgenomen, met titels, afbeeldingen, tags en instellingen. Wat hier al is, blijft zoals het is, en daar verandert niets.
+Settings/Earlier/None: Op deze computer is geen eerdere TiddlyDesktop gevonden.
+Settings/Earlier/Choose: Map kiezen…
+Settings/Earlier/ChooseHint: Voor een lijst op een andere plek, bijvoorbeeld van een TiddlyDesktop die met `--user-data-dir` is gestart, of een kopie van een andere computer. In de map moet `user-config-tiddlywiki` staan.
+Settings/Earlier/Added: Nieuw in de lijst: $1
+Settings/Earlier/Same: Er stonden geen nieuwe wiki's in.
 
 Settings/Flags: Chromium-vlaggen
 Settings/Flags/Text: Met deze vlaggen regel je hoe Chromium werkt, de browser in ~TiddlyDesktop.
@@ -466,6 +479,7 @@ App/Copy/Answered: $1 antwoordde met $2
 App/Copy/NotReached: $1 kon niet worden bereikt.
 App/Copy/Offline: tiddlywiki.com kon niet worden bereikt. Daarom gebruikt de nieuwe wiki de TiddlyWiki die bij TiddlyDesktop hoort, versie $1.
 App/Copy/NoWikiAt: Er is geen wiki op $1
+App/Copy/NoList: In deze map staat geen wikilijst van TiddlyDesktop.
 App/Copy/NoCredentials: Het bestand met de inloggegevens bestaat niet: $1
 
 App/Save/Empty: Een lege wiki wordt niet opgeslagen

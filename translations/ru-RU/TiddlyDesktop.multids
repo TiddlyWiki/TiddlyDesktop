@@ -30,6 +30,11 @@ List/Empty: Для начала добавьте файл или папку Tidd
 List/NoneFound: Ни в одном названии вики этого нет.
 List/Drop: Перетащите сюда файлы TiddlyWiki, чтобы добавить их
 
+Earlier/Question: Найден список вики из прежнего TiddlyDesktop. Перенести его сюда?
+Earlier/Hint: $1, с названиями, картинками и метками, а также ваши настройки. Прежний TiddlyDesktop сохранит свой список. Это можно сделать и позже в настройках.
+Earlier/Yes: Перенести
+Earlier/No: Нет, спасибо
+
 Row/Untitled: Без названия
 Row/Open: открыть
 Row/Reveal: показать
@@ -262,6 +267,14 @@ Settings/Devices/Choose: Выбрать другую папку…
 Settings/Devices/Port: Другие устройства подключаются к этому компьютеру через порт $1 (TCP, а также UDP, чтобы найти его). Если брандмауэр запросит разрешение, дайте его для частных сетей.
 Settings/Devices/Phone: На телефоне вики синхронизируются, пока открыт TiddlyDesktop.
 
+Settings/Earlier: Прежний TiddlyDesktop
+Settings/Earlier/Text: Список вики из прежнего TiddlyDesktop можно перенести сюда вместе с названиями, картинками, метками и настройками. Всё, что уже есть здесь, останется как есть, и там ничего не изменится.
+Settings/Earlier/None: На этом компьютере не найден прежний TiddlyDesktop.
+Settings/Earlier/Choose: Выбрать папку…
+Settings/Earlier/ChooseHint: Для списка в другом месте, например от TiddlyDesktop, запущенного с `--user-data-dir`, или для копии с другого компьютера. В папке должна быть `user-config-tiddlywiki`.
+Settings/Earlier/Added: Новое в списке: $1
+Settings/Earlier/Same: Новых вики в нём не было.
+
 Settings/Flags: Флаги Chromium
 Settings/Flags/Text: Эти флаги управляют Chromium — браузером, который встроен в ~TiddlyDesktop.
 Settings/Flags/Reference: Справочник по флагам Chromium
@@ -485,6 +498,7 @@ App/Copy/Answered: Ответ от $1: $2
 App/Copy/NotReached: Не удалось связаться с $1.
 App/Copy/Offline: Не удалось связаться с tiddlywiki.com, поэтому в новой вики будет TiddlyWiki из состава TiddlyDesktop, версия $1.
 App/Copy/NoWikiAt: Здесь нет вики: $1
+App/Copy/NoList: В этой папке нет списка вики TiddlyDesktop.
 App/Copy/NoCredentials: Файла с учётными данными нет: $1
 
 App/Save/Empty: Пустая вики не будет сохранена

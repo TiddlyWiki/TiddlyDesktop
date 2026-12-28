@@ -30,6 +30,11 @@ List/Empty: शुरू करने के लिए कोई TiddlyWiki फ�
 List/NoneFound: किसी भी विकि के शीर्षक में यह नहीं है।
 List/Drop: अपनी TiddlyWiki फ़ाइलें जोड़ने के लिए उन्हें यहां छोड़ें
 
+Earlier/Question: पहले वाले TiddlyDesktop की आपकी विकि सूची मिली है। क्या उसे यहां लाना है?
+Earlier/Hint: $1, शीर्षक, तस्वीरों और टैग के साथ, और आपकी सेटिंग। पहले वाले TiddlyDesktop की सूची वहां बनी रहती है। यह काम बाद में सेटिंग में भी किया जा सकता है।
+Earlier/Yes: यहां लाएं
+Earlier/No: नहीं, धन्यवाद
+
 Row/Untitled: बिना शीर्षक
 Row/Open: खोलें
 Row/Reveal: दिखाएं
@@ -245,6 +250,14 @@ Settings/Devices/Folder: दूसरे डिवाइस से आने व
 Settings/Devices/Choose: दूसरा फ़ोल्डर चुनें…
 Settings/Devices/Port: दूसरे डिवाइस पोर्ट $1 से इस कंप्यूटर तक पहुंचते हैं (TCP, और इसे ढूंढने के लिए UDP)। अगर फ़ायरवॉल पूछे, तो निजी नेटवर्क के लिए अनुमति दें।
 Settings/Devices/Phone: फ़ोन पर विकि तभी सिंक होते हैं जब TiddlyDesktop खुला हो।
+
+Settings/Earlier: पहले वाला TiddlyDesktop
+Settings/Earlier/Text: पहले वाले TiddlyDesktop की विकि सूची शीर्षक, तस्वीरों, टैग और सेटिंग के साथ यहां लाई जा सकती है। जो यहां पहले से है वह वैसा ही रहता है, और वहां कुछ नहीं बदलता।
+Settings/Earlier/None: इस कंप्यूटर पर पहले वाला कोई TiddlyDesktop नहीं मिला।
+Settings/Earlier/Choose: फ़ोल्डर चुनें…
+Settings/Earlier/ChooseHint: किसी दूसरी जगह की सूची के लिए, जैसे `--user-data-dir` के साथ शुरू किए गए TiddlyDesktop की, या किसी दूसरे कंप्यूटर से कॉपी की हुई। फ़ोल्डर में `user-config-tiddlywiki` होना चाहिए।
+Settings/Earlier/Added: सूची में नया: $1
+Settings/Earlier/Same: उसमें कोई नया विकि नहीं था।
 
 Settings/Flags: Chromium फ़्लैग
 Settings/Flags/Text: इन फ़्लैग से Chromium को कंट्रोल किया जाता है, जो ~TiddlyDesktop के अंदर का ब्राउज़र है।
@@ -466,6 +479,7 @@ App/Copy/Answered: $1 से यह जवाब मिला: $2
 App/Copy/NotReached: $1 तक नहीं पहुंचा जा सका।
 App/Copy/Offline: tiddlywiki.com तक नहीं पहुंचा जा सका, इसलिए नए विकि में वही TiddlyWiki है जो TiddlyDesktop के साथ आता है (वर्शन $1)।
 App/Copy/NoWikiAt: $1 पर कोई विकि नहीं है
+App/Copy/NoList: इस फ़ोल्डर में TiddlyDesktop की कोई विकि सूची नहीं है।
 App/Copy/NoCredentials: क्रेडेंशियल वाली फ़ाइल मौजूद नहीं है: $1
 
 App/Save/Empty: खाली विकि सेव नहीं किया जाता

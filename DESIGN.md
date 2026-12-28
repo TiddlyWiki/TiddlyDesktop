@@ -90,6 +90,12 @@ on Linux; no Mac has been tried yet.
 - **The picture of a wiki in the list** is its favicon. A script in the page (`icon` in `page-tasks.js`, the same on the phone) reports it whenever it changes,
   and says so when there is none any more: TiddlyWiki itself leaves the old one in the page when `$:/favicon.ico` is deleted. It says nothing before the
   wiki has started, so one that sleeps or asks for its password keeps its picture. A sync tells the list by itself, as the wiki need not be open.
+- **The list of an earlier TiddlyDesktop** (`earlier.js`) is looked for a moment after the first start, where NW.js puts it. The question is a part of the
+  wiki list and not a dialog, so nobody has to answer it before going on; it stays until there is an answer, and the settings can do it at any time, also from
+  a folder that somebody chooses. The old folder is only read, by TiddlyWiki itself, in the helper. What is here already stays; what comes over is everything
+  else but what passes (`$:/state/`, open tiddlers) and changed parts of the program, which would hide the new ones. Of a changed `WikiListWindow` only the title is taken, as
+  that is where the setting for it keeps it. For a wiki without a picture, the earlier one kept the text "favicon.ico" as its picture; that is left out. If a
+  plugin or a module comes over, the backstage wiki starts anew. A program started with `--user-data-dir` looks only in that folder, never at the usual place.
 - **What the plugin needs from its host**, `$tw.desktop`, is rebuilt in `src/backstage/`: `windowList`,
   `backstageWindow`, `gui`. So are three things of NW.js: `File.path`, and the browse widget's `nwsaveas` and
   `nwdirectory`. `File.path` also works inside wikis, where TiddlyWiki's external attachments depend on it.

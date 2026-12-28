@@ -30,6 +30,11 @@ List/Empty: 먼저 TiddlyWiki 파일이나 폴더를 추가하세요. 위의 버
 List/NoneFound: 제목에 이 내용이 있는 위키가 없습니다.
 List/Drop: TiddlyWiki 파일을 여기에 놓으면 추가됩니다
 
+Earlier/Question: 이전 TiddlyDesktop의 위키 목록을 찾았습니다. 가져올까요?
+Earlier/Hint: $1(제목, 그림, 태그 포함)와 설정을 가져옵니다. 이전 TiddlyDesktop의 목록은 그대로 남습니다. 나중에 설정에서 가져올 수도 있습니다.
+Earlier/Yes: 가져오기
+Earlier/No: 아니요
+
 Row/Untitled: 제목 없음
 Row/Open: 열기
 Row/Reveal: 위치 보기
@@ -240,6 +245,14 @@ Settings/Devices/Folder: 다른 기기의 위키를 저장할 폴더
 Settings/Devices/Choose: 다른 폴더 선택…
 Settings/Devices/Port: 다른 기기는 포트 $1번으로 이 컴퓨터에 연결합니다 (TCP, 컴퓨터를 찾을 때는 UDP). 방화벽에서 허용할지 물으면 개인 네트워크에서 허용하세요.
 Settings/Devices/Phone: 휴대전화에서는 TiddlyDesktop이 열려 있는 동안 위키가 동기화됩니다.
+
+Settings/Earlier: 이전 TiddlyDesktop
+Settings/Earlier/Text: 이전 TiddlyDesktop의 위키 목록을 제목, 그림, 태그, 설정과 함께 가져올 수 있습니다. 여기에 이미 있는 것은 그대로 유지되고, 이전 쪽은 아무것도 바뀌지 않습니다.
+Settings/Earlier/None: 이 컴퓨터에서 이전 TiddlyDesktop을 찾지 못했습니다.
+Settings/Earlier/Choose: 폴더 선택…
+Settings/Earlier/ChooseHint: 다른 위치에 있는 목록에 사용합니다. 예를 들어 `--user-data-dir` 옵션으로 실행한 TiddlyDesktop의 목록이나 다른 컴퓨터에서 복사한 목록입니다. 폴더 안에 `user-config-tiddlywiki` 폴더가 있어야 합니다.
+Settings/Earlier/Added: 목록에 추가됨: $1
+Settings/Earlier/Same: 새 위키가 없었습니다.
 
 Settings/Flags: Chromium 플래그
 Settings/Flags/Text: 이 플래그는 ~TiddlyDesktop에 들어 있는 브라우저 구성 요소인 Chromium을 제어합니다.
@@ -461,6 +474,7 @@ App/Copy/Answered: $1에서 상태 코드 $2 응답을 받았습니다
 App/Copy/NotReached: $1에 연결할 수 없습니다.
 App/Copy/Offline: tiddlywiki.com에 연결할 수 없어서 새 위키에는 TiddlyDesktop에 포함된 TiddlyWiki $1 버전을 사용합니다.
 App/Copy/NoWikiAt: $1에 위키가 없습니다
+App/Copy/NoList: 이 폴더에는 TiddlyDesktop의 위키 목록이 없습니다.
 App/Copy/NoCredentials: 로그인 정보 파일이 없습니다: $1
 
 App/Save/Empty: 빈 위키는 저장하지 않습니다

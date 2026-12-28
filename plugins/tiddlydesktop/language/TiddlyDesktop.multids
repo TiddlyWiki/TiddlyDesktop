@@ -34,6 +34,11 @@ List/Empty: Add a TiddlyWiki file or folder to get started. Click the buttons ab
 List/NoneFound: No wiki has this in its title.
 List/Drop: Drop your TiddlyWiki files here to add them
 
+Earlier/Question: Your wiki list from the earlier TiddlyDesktop was found. Take it over?
+Earlier/Hint: $1, with titles, pictures and tags, and your settings. The earlier TiddlyDesktop keeps its list. You can also do this later in the settings.
+Earlier/Yes: Take it over
+Earlier/No: No, thanks
+
 Row/Untitled: Untitled
 Row/Open: open
 Row/Reveal: reveal
@@ -251,6 +256,14 @@ Settings/Devices/Folder: Folder for wikis from other devices
 Settings/Devices/Choose: Choose another folder…
 Settings/Devices/Port: The others reach this computer at port $1 (TCP, and UDP to find it). If a firewall asks, allow it for private networks.
 Settings/Devices/Phone: On a phone, wikis are synced while TiddlyDesktop is open.
+
+Settings/Earlier: Earlier TiddlyDesktop
+Settings/Earlier/Text: The wiki list of an earlier TiddlyDesktop can be taken over, with titles, pictures, tags and settings. What is here already stays as it is, and nothing is changed there.
+Settings/Earlier/None: No earlier TiddlyDesktop was found on this computer.
+Settings/Earlier/Choose: Choose a folder…
+Settings/Earlier/ChooseHint: For a list in another place, for example of a TiddlyDesktop that was started with `--user-data-dir`, or a copy from another computer. The folder must have `user-config-tiddlywiki` in it.
+Settings/Earlier/Added: New in the list: $1
+Settings/Earlier/Same: There were no new wikis in it.
 
 Settings/Flags: Chromium Flags
 Settings/Flags/Text: These flags are used to control Chromium, the browser component within ~TiddlyDesktop.
@@ -475,6 +488,7 @@ App/Copy/Answered: $1 answered $2
 App/Copy/NotReached: $1 could not be reached.
 App/Copy/Offline: tiddlywiki.com could not be reached, so the new wiki uses the TiddlyWiki that comes with TiddlyDesktop, version $1.
 App/Copy/NoWikiAt: There is no wiki at $1
+App/Copy/NoList: There is no wiki list of TiddlyDesktop in this folder.
 App/Copy/NoCredentials: The file with the credentials does not exist: $1
 
 App/Save/Empty: Refusing to save an empty wiki

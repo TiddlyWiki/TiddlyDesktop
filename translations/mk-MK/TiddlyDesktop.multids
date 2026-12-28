@@ -30,6 +30,11 @@ List/Empty: За почеток, додајте фајл или папка на 
 List/NoneFound: Ова го нема во насловот на ниедно вики.
 List/Drop: Пуштете ги тука вашите фајлови на TiddlyWiki за да ги додадете
 
+Earlier/Question: Пронајдена е листата со викија од претходниот TiddlyDesktop. Да се преземе?
+Earlier/Hint: $1, со наслови, слики и ознаки, и вашите поставки. Претходниот TiddlyDesktop ја задржува својата листа. Ова може да се направи и подоцна во поставките.
+Earlier/Yes: Преземи
+Earlier/No: Не, благодарам
+
 Row/Untitled: Без наслов
 Row/Open: отвори
 Row/Reveal: прикажи
@@ -247,6 +252,14 @@ Settings/Devices/Folder: Папка за викија од други уреди
 Settings/Devices/Choose: Избери друга папка…
 Settings/Devices/Port: Другите уреди се поврзуваат со овој компјутер преку портата $1 (TCP, и UDP за да го најдат). Ако праша заштитниот ѕид, дозволете го тоа за приватни мрежи.
 Settings/Devices/Phone: На телефон, викијата се синхронизираат додека е отворен TiddlyDesktop.
+
+Settings/Earlier: Претходен TiddlyDesktop
+Settings/Earlier/Text: Листата со викија од претходен TiddlyDesktop може да се преземе, со наслови, слики, ознаки и поставки. Она што веќе е тука останува какво што е, а таму ништо не се менува.
+Settings/Earlier/None: На овој компјутер не е пронајден претходен TiddlyDesktop.
+Settings/Earlier/Choose: Избери папка…
+Settings/Earlier/ChooseHint: За листа на друго место, на пример од TiddlyDesktop што е отворен со `--user-data-dir`, или копија од друг компјутер. Во папката мора да има `user-config-tiddlywiki`.
+Settings/Earlier/Added: Ново во листата: $1
+Settings/Earlier/Same: Во неа немаше нови викија.
 
 Settings/Flags: Прекинувачи на Chromium
 Settings/Flags/Text: Овие прекинувачи управуваат со Chromium, прелистувачот во ~TiddlyDesktop.
@@ -469,6 +482,7 @@ App/Copy/Answered: $1 одговори со $2
 App/Copy/NotReached: Не можеше да се воспостави врска со $1.
 App/Copy/Offline: Не можеше да се воспостави врска со tiddlywiki.com, па новото вики го користи TiddlyWiki што доаѓа со TiddlyDesktop, верзија $1.
 App/Copy/NoWikiAt: Тука нема вики: $1
+App/Copy/NoList: Во оваа папка нема листа со викија од TiddlyDesktop.
 App/Copy/NoCredentials: Фајлот со најавните податоци не постои: $1
 
 App/Save/Empty: Празно вики не се зачувува

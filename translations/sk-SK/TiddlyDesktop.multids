@@ -30,6 +30,11 @@ List/Empty: Začnite tým, že pridáte súbor alebo priečinok TiddlyWiki. Klik
 List/NoneFound: Žiadna wiki toto nemá v názve.
 List/Drop: Pustite sem súbory TiddlyWiki a pridajú sa do zoznamu
 
+Earlier/Question: Našiel sa zoznam wiki zo staršieho TiddlyDesktopu. Prevziať ho?
+Earlier/Hint: $1, s názvami, obrázkami a štítkami, a tiež vaše nastavenia. Starší TiddlyDesktop si svoj zoznam ponechá. Môžete to urobiť aj neskôr v nastaveniach.
+Earlier/Yes: Prevziať
+Earlier/No: Nie, ďakujem
+
 Row/Untitled: Bez názvu
 Row/Open: otvoriť
 Row/Reveal: zobraziť
@@ -254,6 +259,14 @@ Settings/Devices/Choose: Vybrať iný priečinok…
 Settings/Devices/Port: Ostatné zariadenia sa k tomuto počítaču pripájajú cez port $1 (TCP a na jeho nájdenie UDP). Ak sa spýta firewall, povoľte to pre súkromné siete.
 Settings/Devices/Phone: V telefóne sa wiki synchronizujú, kým je TiddlyDesktop otvorený.
 
+Settings/Earlier: Starší TiddlyDesktop
+Settings/Earlier/Text: Zoznam wiki zo staršieho TiddlyDesktopu možno prevziať aj s názvami, obrázkami, štítkami a nastaveniami. Čo už je tu, zostane bez zmeny, a tam sa tiež nič nezmení.
+Settings/Earlier/None: V tomto počítači sa nenašiel žiadny starší TiddlyDesktop.
+Settings/Earlier/Choose: Vybrať priečinok…
+Settings/Earlier/ChooseHint: Pre zoznam na inom mieste, napríklad z TiddlyDesktopu spusteného s `--user-data-dir`, alebo pre kópiu z iného počítača. V priečinku musí byť `user-config-tiddlywiki`.
+Settings/Earlier/Added: Nové v zozname: $1
+Settings/Earlier/Same: Žiadne nové wiki v ňom neboli.
+
 Settings/Flags: Prepínače Chromia
 Settings/Flags/Text: Týmito prepínačmi sa ovláda Chromium, prehliadač vnútri ~TiddlyDesktop.
 Settings/Flags/Reference: Prehľad prepínačov Chromia
@@ -476,6 +489,7 @@ App/Copy/Answered: Odpoveď z $1: $2
 App/Copy/NotReached: Nepodarilo sa spojiť s $1.
 App/Copy/Offline: Nepodarilo sa spojiť s tiddlywiki.com, preto nová wiki používa TiddlyWiki, ktorá je súčasťou TiddlyDesktop, vo verzii $1.
 App/Copy/NoWikiAt: Nie je tu žiadna wiki: $1
+App/Copy/NoList: V tomto priečinku nie je žiadny zoznam wiki z TiddlyDesktopu.
 App/Copy/NoCredentials: Súbor s prihlasovacími údajmi neexistuje: $1
 
 App/Save/Empty: Prázdna wiki sa neuloží

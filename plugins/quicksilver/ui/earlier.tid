@@ -1,0 +1,14 @@
+title: $:/Quicksilver/ui/earlier
+
+\whitespace trim
+\define say(key) <$text text={{$:/language/TiddlyDesktop/Earlier/$key$}}/>
+<$list filter="[[$:/config/Quicksilver/Earlier]!is[tiddler]then{$:/temp/Quicksilver/earlier!!wikis}compare:number:gt[0]]" variable="ignore">
+<div class="td-section td-earlier">
+<div class="td-card">
+<h2><<say Question>></h2>
+<p><$text text={{{ [{$:/language/TiddlyDesktop/Earlier/Hint}split[$1]join{$:/temp/Quicksilver/earlier!!count}] }}}/></p>
+<p class="tc-muted"><bdi dir="ltr" class="td-folder-path"><$text text={{$:/temp/Quicksilver/earlier!!folder}}/></bdi></p>
+<div class="td-row"><$button message="quicksilver-earlier-yes" disabled={{$:/temp/Quicksilver/earlier!!busy}} class="td-button td-primary"><<say Yes>></$button><$button message="quicksilver-earlier-no" disabled={{$:/temp/Quicksilver/earlier!!busy}} class="td-button"><<say No>></$button></div>
+</div>
+</div>
+</$list>

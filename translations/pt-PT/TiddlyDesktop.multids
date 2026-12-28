@@ -30,6 +30,11 @@ List/Empty: Para começar, adicione um ficheiro ou uma pasta TiddlyWiki. Use os 
 List/NoneFound: Nenhuma wiki tem isto no título.
 List/Drop: Largue aqui os seus ficheiros TiddlyWiki para os adicionar
 
+Earlier/Question: Foi encontrada a sua lista de wikis do TiddlyDesktop anterior. Trazê-la para aqui?
+Earlier/Hint: $1, com títulos, imagens e etiquetas, e as suas definições. O TiddlyDesktop anterior mantém a lista dele. Também pode fazer isto mais tarde nas definições.
+Earlier/Yes: Trazer para aqui
+Earlier/No: Não, obrigado
+
 Row/Untitled: Sem título
 Row/Open: abrir
 Row/Reveal: ver na pasta
@@ -245,6 +250,14 @@ Settings/Devices/Folder: Pasta para wikis de outros dispositivos
 Settings/Devices/Choose: Escolher outra pasta…
 Settings/Devices/Port: Os outros dispositivos acedem a este computador pela porta $1 (TCP, e UDP para o encontrar). Se uma firewall perguntar, permita o acesso em redes privadas.
 Settings/Devices/Phone: Num telemóvel, as wikis são sincronizadas enquanto o TiddlyDesktop estiver aberto.
+
+Settings/Earlier: TiddlyDesktop anterior
+Settings/Earlier/Text: A lista de wikis de um TiddlyDesktop anterior pode ser trazida para aqui, com títulos, imagens, etiquetas e definições. O que já está aqui fica como está, e lá nada muda.
+Settings/Earlier/None: Não foi encontrado nenhum TiddlyDesktop anterior neste computador.
+Settings/Earlier/Choose: Escolher uma pasta…
+Settings/Earlier/ChooseHint: Para uma lista noutro local, por exemplo a de um TiddlyDesktop iniciado com `--user-data-dir`, ou uma cópia de outro computador. A pasta tem de conter `user-config-tiddlywiki`.
+Settings/Earlier/Added: Novo na lista: $1
+Settings/Earlier/Same: Não havia wikis novas nela.
 
 Settings/Flags: Opções do Chromium
 Settings/Flags/Text: Estas opções controlam o Chromium, o navegador dentro do ~TiddlyDesktop.
@@ -466,6 +479,7 @@ App/Copy/Answered: $1 respondeu com $2
 App/Copy/NotReached: Não foi possível aceder a $1.
 App/Copy/Offline: Não foi possível aceder a tiddlywiki.com, por isso a nova wiki usa a TiddlyWiki que vem com o TiddlyDesktop, versão $1.
 App/Copy/NoWikiAt: Não há nenhuma wiki em $1
+App/Copy/NoList: Não há nenhuma lista de wikis do TiddlyDesktop nesta pasta.
 App/Copy/NoCredentials: O ficheiro com as credenciais não existe: $1
 
 App/Save/Empty: Uma wiki vazia não é guardada

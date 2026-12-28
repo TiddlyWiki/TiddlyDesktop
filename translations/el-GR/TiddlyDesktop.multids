@@ -30,6 +30,11 @@ List/Empty: Για να ξεκινήσεις, πρόσθεσε ένα αρχεί
 List/NoneFound: Κανένα wiki δεν το έχει αυτό στον τίτλο του.
 List/Drop: Άφησε εδώ τα αρχεία TiddlyWiki σου για να τα προσθέσεις
 
+Earlier/Question: Βρέθηκε η λίστα των wiki από το παλαιότερο TiddlyDesktop. Να μεταφερθεί εδώ;
+Earlier/Hint: $1, με τίτλους, εικόνες και ετικέτες, μαζί με τις ρυθμίσεις σας. Το παλαιότερο TiddlyDesktop κρατά τη λίστα του. Μπορείτε να το κάνετε και αργότερα από τις ρυθμίσεις.
+Earlier/Yes: Μεταφορά
+Earlier/No: Όχι, ευχαριστώ
+
 Row/Untitled: Χωρίς τίτλο
 Row/Open: άνοιγμα
 Row/Reveal: εμφάνιση
@@ -245,6 +250,14 @@ Settings/Devices/Folder: Φάκελος για wiki από άλλες συσκε
 Settings/Devices/Choose: Επιλογή άλλου φακέλου…
 Settings/Devices/Port: Οι άλλες συσκευές συνδέονται με αυτόν τον υπολογιστή στη θύρα $1 (TCP, και UDP για να τον βρίσκουν). Αν ρωτήσει κάποιο τείχος προστασίας, επίτρεψε αυτήν τη θύρα για ιδιωτικά δίκτυα.
 Settings/Devices/Phone: Στο κινητό, τα wiki συγχρονίζονται όσο είναι ανοιχτό το TiddlyDesktop.
+
+Settings/Earlier: Παλαιότερο TiddlyDesktop
+Settings/Earlier/Text: Η λίστα των wiki ενός παλαιότερου TiddlyDesktop μπορεί να μεταφερθεί εδώ, με τίτλους, εικόνες, ετικέτες και ρυθμίσεις. Ό,τι υπάρχει ήδη εδώ μένει όπως είναι, και εκεί δεν αλλάζει τίποτα.
+Settings/Earlier/None: Δεν βρέθηκε παλαιότερο TiddlyDesktop σε αυτόν τον υπολογιστή.
+Settings/Earlier/Choose: Επιλογή φακέλου…
+Settings/Earlier/ChooseHint: Για μια λίστα σε άλλο σημείο, για παράδειγμα ενός TiddlyDesktop που ξεκίνησε με `--user-data-dir`, ή για ένα αντίγραφο από άλλον υπολογιστή. Ο φάκελος πρέπει να περιέχει το `user-config-tiddlywiki`.
+Settings/Earlier/Added: Νέα στη λίστα: $1
+Settings/Earlier/Same: Δεν υπήρχαν νέα wiki σε αυτήν.
 
 Settings/Flags: Διακόπτες του Chromium
 Settings/Flags/Text: Με αυτούς τους διακόπτες ρυθμίζεται το Chromium, το πρόγραμμα περιήγησης μέσα στο ~TiddlyDesktop.
@@ -466,6 +479,7 @@ App/Copy/Answered: Η διεύθυνση $1 απάντησε με $2
 App/Copy/NotReached: Δεν ήταν δυνατή η πρόσβαση στο $1.
 App/Copy/Offline: Δεν ήταν δυνατή η πρόσβαση στο tiddlywiki.com, οπότε το νέο wiki χρησιμοποιεί το TiddlyWiki που συνοδεύει το TiddlyDesktop, έκδοση $1.
 App/Copy/NoWikiAt: Δεν υπάρχει wiki στο $1
+App/Copy/NoList: Σε αυτόν τον φάκελο δεν υπάρχει λίστα wiki του TiddlyDesktop.
 App/Copy/NoCredentials: Το αρχείο με τα διαπιστευτήρια δεν υπάρχει: $1
 
 App/Save/Empty: Ένα κενό wiki δεν αποθηκεύεται

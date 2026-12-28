@@ -30,6 +30,11 @@ List/Empty: برای شروع، یک فایل یا پوشه‌ی TiddlyWiki اض
 List/NoneFound: این متن در عنوان هیچ ویکی‌ای نیست.
 List/Drop: فایل‌های TiddlyWiki را اینجا رها کنید تا اضافه شوند
 
+Earlier/Question: فهرست ویکی‌های شما از TiddlyDesktop قبلی پیدا شد. به اینجا آورده شود؟
+Earlier/Hint: $1، همراه با عنوان‌ها، تصویرها و برچسب‌ها، و تنظیمات شما. TiddlyDesktop قبلی فهرست خود را نگه می‌دارد. بعداً هم می‌توانید این کار را در تنظیمات انجام دهید.
+Earlier/Yes: آوردن به اینجا
+Earlier/No: نه، ممنون
+
 Row/Untitled: بی‌عنوان
 Row/Open: باز کردن
 Row/Reveal: نمایش در پوشه
@@ -245,6 +250,14 @@ Settings/Devices/Folder: پوشه‌ی ویکی‌هایی که از دستگا�
 Settings/Devices/Choose: انتخاب پوشه‌ی دیگر…
 Settings/Devices/Port: دستگاه‌های دیگر از راه پورت $1 به این کامپیوتر وصل می‌شوند (TCP، و UDP برای پیدا کردن آن). اگر فایروال پرسید، این پورت را برای شبکه‌های خصوصی مجاز کنید.
 Settings/Devices/Phone: در گوشی، ویکی‌ها تا وقتی TiddlyDesktop باز است همگام می‌شوند.
+
+Settings/Earlier: TiddlyDesktop قبلی
+Settings/Earlier/Text: می‌توان فهرست ویکی‌های یک TiddlyDesktop قبلی را همراه با عنوان‌ها، تصویرها، برچسب‌ها و تنظیمات به اینجا آورد. آنچه از قبل اینجا هست همان‌طور می‌ماند و آنجا چیزی تغییر نمی‌کند.
+Settings/Earlier/None: هیچ TiddlyDesktop قبلی روی این کامپیوتر پیدا نشد.
+Settings/Earlier/Choose: انتخاب پوشه…
+Settings/Earlier/ChooseHint: برای فهرستی در جای دیگر، مثلاً از یک TiddlyDesktop که با `--user-data-dir` اجرا شده است، یا یک کپی از کامپیوتر دیگر. پوشه باید شامل `user-config-tiddlywiki` باشد.
+Settings/Earlier/Added: تازه در فهرست: $1
+Settings/Earlier/Same: ویکی تازه‌ای در آن نبود.
 
 Settings/Flags: گزینه‌های Chromium
 Settings/Flags/Text: این گزینه‌ها برای کنترل Chromium هستند، مرورگری که درون ~TiddlyDesktop کار می‌کند.
@@ -466,6 +479,7 @@ App/Copy/Answered: پاسخ $1 این بود: $2
 App/Copy/NotReached: دسترسی به $1 ممکن نشد.
 App/Copy/Offline: دسترسی به tiddlywiki.com ممکن نشد، برای همین ویکی جدید از TiddlyWiki همراه TiddlyDesktop استفاده می‌کند، نسخه‌ی $1.
 App/Copy/NoWikiAt: هیچ ویکی‌ای در $1 نیست
+App/Copy/NoList: در این پوشه فهرست ویکی‌های TiddlyDesktop وجود ندارد.
 App/Copy/NoCredentials: فایل اطلاعات ورود وجود ندارد: $1
 
 App/Save/Empty: ویکی خالی ذخیره نمی‌شود

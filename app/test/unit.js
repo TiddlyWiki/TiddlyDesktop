@@ -39,7 +39,7 @@ function translations() {
 	for(const m of phone.matchAll(/\bsay\("([A-Z][\w/]*)"|"(?:App\/)?((?:Phone|Wiki|Changed|Unsaved|Close|Bar|Page|Choose)\/\w+)"/g)) { asked.set("App/" + (m[1] || m[2]), "the Android app"); }
 	assert.equal(keys.filter(key => key.startsWith("App/Phone/") && !asked.has(key)).join("\n"), "", "texts for Android that it does not use");
 	assert(asked.size > 200, "found only " + asked.size + " texts in the code");
-	const known = key => key in english || key + "/other" in english, missing = [...asked].filter(([key]) => !known(key) && !(key.startsWith("App/") && known(key.slice(4))));
+	const known = key => key in english || key + "/other" in english, missing = [...asked].filter(([key]) => !known(key));
 	assert.equal(missing.map(m => m.join(" in ")).join("\n"), "", "texts that nobody has written");
 
 	// A form for more than one number, such as the Russian "one" for 21, has to say which, and the others may leave it out
@@ -551,6 +551,49 @@ async function plugins() {
 	}
 }
 
+// The list of an earlier TiddlyDesktop: where it is, and what is read from it
+async function earlierList() {
+	const {places, find, read, add} = require("../src/brain/earlier"), boot = require.resolve("tiddlywiki/boot/boot.js"), root = path.join(dir, "earlier"), at = (...p) => path.join(root, ...p), LIST = "user-config-tiddlywiki";
+	const wiki = (folder, info, files = {}) => { fs.mkdirSync(path.join(folder, "tiddlers", "sub"), {recursive: true}); fs.writeFileSync(path.join(folder, "tiddlywiki.info"), typeof info === "string" ? info : JSON.stringify(info)); for(const [name, text] of Object.entries(files)) { fs.writeFileSync(path.join(folder, "tiddlers", name), text); } return folder; }, OF = {plugins: ["tiddlywiki/filesystem", "tiddlywiki/tiddlydesktop"]};
+	assert.deepEqual(places({data: "d", custom: false, appData: at("config"), local: false}), [at("config", "TiddlyDesktop")]);
+	assert.deepEqual(places({data: "d", custom: false, appData: at("Roaming"), local: at("Local")}), [at("Roaming", "TiddlyDesktop"), at("Local", "TiddlyDesktop")]);
+	assert.deepEqual(places({data: "d", custom: true, appData: at("config"), local: at("Local")}), ["d"], "a folder of its own for the data has nothing to do with the usual one");
+	const own = at("config", "TiddlyDesktop-Quicksilver"), look = (...folders) => find(folders, own);
+	assert.equal(look(at("nowhere")), null);
+	// Where 0.0.22 has been seen to put it, on Linux and on Windows, and where the first ones did
+	for(const inside of [["linux", "Default", LIST], ["windows", "User Data", "Default", LIST], ["first", LIST]]) { assert.equal(look(at("nowhere"), at(inside[0])), null); const made = wiki(at(...inside), OF); assert.equal(look(at("nowhere"), at(inside[0])), made); }
+	assert.equal(look(at("linux", "Default", LIST)), at("linux", "Default", LIST), "the folder itself");
+	wiki(path.join(own, LIST), OF);
+	assert.equal(look(own), null, "not our own");
+	if(posix) { fs.symlinkSync(own, at("alias")); assert.equal(look(at("alias")), null, "not our own by another name either"); }
+	const both = wiki(path.join(own, "Default", LIST), OF);
+	assert.equal(look(own), both, "one that had the same folder for its data");
+	for(const [name, info] of [["another", {plugins: ["tiddlywiki/filesystem"]}], ["damaged", "{"], ["odd", "null"], ["bare", "{}"]]) { wiki(at(name, LIST), info); assert.equal(look(at(name)), null, name); }
+
+	const C = "$:/TiddlyDesktop/Config/", svg = "<svg/>", from = wiki(at("full", LIST), {plugins: ["tiddlywiki/filesystem", "tiddlywiki/tiddlydesktop", "me/tool"], themes: ["tiddlywiki/vanilla", "tiddlywiki/centralised"], languages: ["de-DE", "xx-XX"]}, {
+		"a.tid": "title: wikifile:///a ü.html\ntags: wikilist wikifile\nmodified: 20240101120000000\n\n", "sub/b.tid": "title: wikifolder:///b\ntags: [[a b]] wikilist\n\n", "c.tid": "title: not one\ntags: [[a wikilist]]\n\nText",
+		"d.png": Buffer.from("PNG"), "d.png.meta": "title: " + C + "favicon/wikifile:///a ü.html\ntype: image/png\n", "e.tid": "title: " + C + "favicon/none\ntype: \n\nfavicon.ico", "f.tid": "title: " + C + "favicon/svg\ntype: image/svg+xml\n\n" + Buffer.from(svg).toString("base64"), "g.tid": "title: " + C + "favicon/text\ntype: image/svg+xml\n\n" + svg,
+		"h.tid": "title: $:/StoryList\nlist: x\n\n", "i.tid": "title: $:/state/x\n\nx", "j.tid": "title: $:/temp/x\n\nx", "k.tid": "title: $:/StoryListOfMine\n\nx", "l.js": "/*\\\ntitle: evil.js\ntype: application/javascript\nmodule-type: startup\n\\*/\nglobal.earlierHasRun = true;"
+	});
+	const {wikis, tiddlers, more, folder} = await read({folder: from, boot}), named = new Map(tiddlers.map(f => [f.title, f]));
+	assert.equal(folder, from);
+	assert.equal(wikis, 2);
+	assert.deepEqual([...named.keys()].filter(t => !t.startsWith(C)).sort(), ["$:/StoryListOfMine", "evil.js", "not one", "wikifile:///a ü.html", "wikifolder:///b"]);
+	assert.equal(named.get("wikifile:///a ü.html").modified, "20240101120000000");
+	assert.deepEqual([...named].filter(([t]) => t.startsWith(C)).map(([t, f]) => [t.slice(C.length + 8), f.text]).sort(), [["svg", svg], ["text", svg], ["wikifile:///a ü.html", Buffer.from("PNG").toString("base64")]]);
+	assert.equal(global.earlierHasRun, undefined, "nothing in it runs");
+	assert.deepEqual(more, {plugins: ["me/tool"], themes: ["tiddlywiki/centralised"], languages: ["xx-XX"]});
+	assert.deepEqual([(await read({folder: at("first", LIST), boot})).wikis, fs.existsSync(at("first", LIST, "tiddlers"))], [0, true]);
+	fs.rmSync(at("first", LIST, "tiddlers"), {recursive: true});
+	assert.equal((await read({folder: at("first", LIST), boot})).wikis, 0, "without any tiddlers");
+	const info = () => JSON.parse(fs.readFileSync(path.join(own, LIST, "tiddlywiki.info"), "utf8"));
+	assert.equal(add(own, {plugins: [], themes: [], languages: []}), false);
+	assert.deepEqual(info(), OF);
+	assert.equal(add(own, more), true);
+	assert.deepEqual(info(), {plugins: [...OF.plugins, "me/tool"], themes: ["tiddlywiki/centralised"], languages: ["xx-XX"]});
+	assert.equal(add(own, more), false, "it is there already");
+}
+
 (async() => {
 try {
 	// The old wikis that some of these read. On a new computer they are not there yet.
@@ -643,6 +686,7 @@ try {
 	versions();
 	await rebuilding();
 	await plugins();
+	await earlierList();
 	await require("./sync")();
 	await require("./wire")();
 	await require("./devices")();

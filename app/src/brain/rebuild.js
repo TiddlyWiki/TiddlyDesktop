@@ -208,4 +208,4 @@ async function toFile({folder, dest, boot, write}) {
 	return {path: dest, note: notes.join("\n")};
 }
 
-module.exports = {update, toFolder, toFile};
+module.exports = {fresh, update, toFolder, toFile};

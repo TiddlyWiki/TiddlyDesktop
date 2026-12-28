@@ -3,7 +3,7 @@ title: $:/plugins/tiddlywiki/quicksilver/startup.js
 type: application/javascript
 module-type: startup
 
-Search in all wikis, their earlier versions, bringing two versions together, sync with other devices, new versions of TiddlyWiki, plugins, links between
+Search in all wikis, their earlier versions, the list of an earlier TiddlyDesktop, bringing two versions together, sync with other devices, new versions of TiddlyWiki, plugins, links between
 wikis, and the inbox. The work is done outside
 the backstage wiki, see $tw.desktop.ask; here it becomes tiddlers that the windows show.
 
@@ -200,6 +200,68 @@ exports.startup = function() {
 	// They are other folders now
 	desktop.on("library", looked);
 	setTimeout(looked, 1500);
+
+	// ---- The list of an earlier TiddlyDesktop, see brain/earlier.js ----
+
+	const EARLIER = TEMP + "earlier", ANSWER = "$:/config/Quicksilver/Earlier", TAB = "$:/TiddlyDesktop/Settings/Earlier", isOurs = title => ["$:/plugins/tiddlywiki/tiddlydesktop", "$:/plugins/tiddlywiki/quicksilver"].includes(wiki.getShadowSource(title));
+	const count = wikis => say("Settings/Devices/Count", wikis), showEarlier = fields => put(Object.assign({}, fieldsOf(EARLIER), {title: EARLIER, count: count(+(fields.wikis || fieldsOf(EARLIER).wikis || 0))}, fields));
+	async function lookForEarlier() {
+		const {folder, wikis} = await desktop.ask("earlier") || {folder: "", wikis: 0};
+		showEarlier({folder, wikis: String(wikis)});
+	}
+	// Our list stays as it is, and what it does not have comes from the other one. Returns whether that was something.
+	function take(fields) {
+		const {title} = fields, old = fieldsOf(title), there = wiki.tiddlerExists(title);
+		// This one has been chosen by the program and not by the user, as it says nothing about when
+		if(title === "$:/language") { if(there && old.modified || !wiki.tiddlerExists(fields.text)) { return false; } } else if(title === "wikilist" && there) {
+			// The order of the wikis
+			fields = Object.assign({}, old, {list: [...new Set([].concat(old.list || [], $tw.utils.parseStringArray(fields.list || "")))]});
+		} else if(there) { return false; } else if(title === "WikiListWindow") {
+			// The title of the window is a setting, and it is kept in the window
+			const name = (fields["page-title"] || "").trim();
+			if(!name || name === (old["page-title"] || "").trim()) { return false; }
+			fields = Object.assign({}, old, {"page-title": name});
+		} else if(isOurs(title) && title !== "$:/TiddlyDesktop/BackupPath" && !/^\$:\/config\/Quicksilver\/(?!Device|Sync)/.test(title)) {
+			// A part of the program that somebody has changed. The one from then does not fit any more.
+			return false;
+		}
+		put(fields);
+		return true;
+	}
+	let taking = false;
+	async function takeOver(folder) {
+		if(taking) { return; }
+		taking = true;
+		showEarlier({busy: "yes"});
+		try {
+			const {tiddlers, again} = await desktop.ask("earlier-take", folder), taken = tiddlers.filter(take), wikis = taken.filter(f => $tw.utils.parseStringArray(f.tags || "").includes("wikilist")).length;
+			put({title: ANSWER, text: "yes"});
+			showEarlier({why: "", done: wikis ? say("Settings/Earlier/Added", count(wikis)) : say("Settings/Earlier/Same")});
+			// Programs in it start with this wiki
+			if(again || taken.some(f => f["module-type"] || f["plugin-type"] && /"module-type"/.test(f.text))) { desktop.send("restart"); }
+		} finally {
+			taking = false;
+			showEarlier({busy: "no"});
+		}
+	}
+	on("earlier-yes", () => takeOver(""));
+	on("earlier-no", () => put({title: ANSWER, text: "no"}));
+	// In the settings, the window with the alerts may be closed
+	const chosenEarlier = folder => takeOver(folder).catch(e => showEarlier({why: e.message, done: ""}));
+	on("earlier-again", () => chosenEarlier(""));
+	$tw.rootWidget.addEventListener("quicksilver-earlier-folder", ({files}) => {
+		if(files && files[0]) { chosenEarlier(files[0].path); }
+		return false;
+	});
+	if(desktop.platform !== "android") {
+		// Not in the plugin, as there is nothing like it on a phone. What is "bundled" is not saved.
+		put({title: TAB, tags: ["$:/TiddlyDesktop/Settings"], caption: "{{$:/language/TiddlyDesktop/Settings/Earlier}}", text: "{{||$:/Quicksilver/ui/earlier-settings}}", bundled: "yes"});
+		if(!wiki.tiddlerExists(ANSWER)) { setTimeout(() => lookForEarlier().catch(e => logger.log(e.message)), 100); }
+		wiki.addEventListener("change", changes => {
+			if("$:/temp/setings/toc/selectedTiddler" in changes && wiki.getTiddlerText("$:/temp/setings/toc/selectedTiddler") === TAB) { showEarlier({why: "", done: ""}); lookForEarlier().catch(e => logger.log(e.message)); }
+			if("$:/language/TiddlyDesktop/Earlier/Question" in changes && wiki.tiddlerExists(EARLIER)) { showEarlier({}); }
+		});
+	}
 
 	// ---- Links between wikis ----
 

@@ -196,6 +196,7 @@ const groups = {
 			ok(button + " opens", await until(() => phone.sh("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'; true").includes("PartActivity"), 5000));
 			const shown = await back("$tw.desktop.windowList.windows.get(" + JSON.stringify(tiddler) + ").container.innerText");
 			ok(button + " has its content", text.test(shown), shown);
+			if(button === "Settings") { ok("nothing about an earlier TiddlyDesktop on a phone", /Backups/.test(shown) && !/Earlier TiddlyDesktop/.test(shown) && !await page("!!document.querySelector('.td-earlier')")); }
 			const width = await back("$tw.desktop.windowList.windows.get(" + JSON.stringify(tiddler) + ").container.ownerDocument.defaultView.innerWidth");
 			ok(button + " is as wide as the phone", width > 200 && width < 600, width);
 			phone.back();

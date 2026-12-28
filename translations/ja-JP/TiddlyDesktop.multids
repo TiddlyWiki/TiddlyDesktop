@@ -30,6 +30,11 @@ List/Empty: まず TiddlyWiki のファイルかフォルダーを追加して�
 List/NoneFound: この文字列をタイトルに含む Wiki はありません。
 List/Drop: TiddlyWiki ファイルをここにドロップすると追加されます
 
+Earlier/Question: 以前の TiddlyDesktop の Wiki 一覧が見つかりました。引き継ぎますか?
+Earlier/Hint: $1 (タイトル、画像、タグを含む) と設定を引き継ぎます。以前の TiddlyDesktop の一覧はそのまま残ります。後から設定で引き継ぐこともできます。
+Earlier/Yes: 引き継ぐ
+Earlier/No: いいえ
+
 Row/Untitled: 無題
 Row/Open: 開く
 Row/Reveal: 場所を表示
@@ -240,6 +245,14 @@ Settings/Devices/Folder: 他のデバイスの Wiki を入れるフォルダー
 Settings/Devices/Choose: 別のフォルダーを選択…
 Settings/Devices/Port: 他のデバイスは、ポート $1 でこのコンピューターに接続します（TCP。コンピューターを見つけるときは UDP）。ファイアウォールの確認が表示されたら、プライベートネットワークでの使用を許可してください。
 Settings/Devices/Phone: スマートフォンでは、TiddlyDesktop を開いている間に Wiki が同期されます。
+
+Settings/Earlier: 以前の TiddlyDesktop
+Settings/Earlier/Text: 以前の TiddlyDesktop の Wiki 一覧を、タイトル、画像、タグ、設定とともに引き継ぐことができます。すでにここにあるものはそのまま残り、以前の側は何も変更されません。
+Settings/Earlier/None: このコンピューターに以前の TiddlyDesktop は見つかりませんでした。
+Settings/Earlier/Choose: フォルダーを選択…
+Settings/Earlier/ChooseHint: 別の場所にある一覧に使います。たとえば `--user-data-dir` を付けて起動した TiddlyDesktop のものや、別のコンピューターからコピーしたものです。フォルダーの中に `user-config-tiddlywiki` が必要です。
+Settings/Earlier/Added: 一覧に追加: $1
+Settings/Earlier/Same: 新しい Wiki はありませんでした。
 
 Settings/Flags: Chromium フラグ
 Settings/Flags/Text: これらのフラグは、~TiddlyDesktop に組み込まれているブラウザー Chromium を制御します。
@@ -461,6 +474,7 @@ App/Copy/Answered: $1 からステータス $2 が返されました
 App/Copy/NotReached: $1 に接続できませんでした。
 App/Copy/Offline: tiddlywiki.com に接続できなかったため、新しい Wiki には TiddlyDesktop に付属の TiddlyWiki（バージョン $1）を使います。
 App/Copy/NoWikiAt: $1 に Wiki はありません
+App/Copy/NoList: このフォルダーに TiddlyDesktop の Wiki 一覧はありません。
 App/Copy/NoCredentials: 認証情報のファイルが存在しません: $1
 
 App/Save/Empty: 空の Wiki は保存できません

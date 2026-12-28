@@ -6,7 +6,7 @@ const {app, BrowserWindow, Menu, Tray, clipboard, dialog, globalShortcut, ipcMai
 	crypto = require("crypto"), fs = require("fs"), path = require("path"), {hostname} = require("os"), {pathToFileURL, fileURLToPath} = require("url"),
 	{format, written} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
 	{FolderServer, stopAll, release, edited} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"), askPage = require("./ask-page"),
-	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {iconAt} = require("./brain/icon"), {split} = require("./brain/links"), library = require("./brain/library"), createView = require("./view"), texts = require("./brain/texts"), {say} = texts;
+	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {iconAt} = require("./brain/icon"), {split} = require("./brain/links"), library = require("./brain/library"), earlier = require("./brain/earlier"), createView = require("./view"), texts = require("./brain/texts"), {say} = texts;
 
 const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"),
 	ICON = path.join(__dirname, "icon.png"), BACKSTAGE_PAGE = pathToFileURL(path.join(__dirname, "backstage", "backstage.html")).href, BACKSTAGE = "backstage", LIST = "backstage://WikiListWindow",
@@ -559,6 +559,18 @@ const windowAnswers = {
 		if(made.note) { dialog.showMessageBox({type: "info", message: say("Wiki/NewReady"), detail: made.note}); }
 		return made.path;
 	},
+	// The list of an earlier TiddlyDesktop, see brain/earlier.js: {folder, wikis: how many}, or null
+	earlier: async() => {
+		const folder = earlierList();
+		return folder && {folder, wikis: (await ask("earlier", {folder, boot: TW_BOOT})).wikis};
+	},
+	// What is in it, or in the folder that somebody has chosen. `again`: our backstage wiki has more plugins now, and has to start anew.
+	"earlier-take": async chosen => {
+		const data = app.getPath("userData"), folder = chosen ? earlier.find([chosen], data) : earlierList();
+		if(!folder) { throw new Error(say("Copy/NoList")); }
+		const {tiddlers, more} = await ask("earlier", {folder, boot: TW_BOOT});
+		return {tiddlers, again: earlier.add(data, more)};
+	},
 	"copy-text": text => { clipboard.writeText(String(text)); return null; },
 	"copy-link": async(url, title) => { clipboard.writeText(answers["link-text"](url, title)); return null; },
 	"history-back": async(url, n) => {
@@ -574,6 +586,11 @@ const windowAnswers = {
 		saving.writeWiki(target, text);
 		return target;
 	}
+};
+
+const earlierList = () => {
+	const data = app.getPath("userData");
+	return earlier.find(earlier.places({data, custom: app.commandLine.hasSwitch("user-data-dir"), appData: app.getPath("appData"), local: process.platform === "win32" && process.env.LOCALAPPDATA}), data);
 };
 
 // ---- Sync with other devices ----

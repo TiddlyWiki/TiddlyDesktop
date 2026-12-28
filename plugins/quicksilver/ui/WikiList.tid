@@ -18,6 +18,8 @@ color:#333333;"><<tag>></$button>
 {{WikiList/ui/Buttons/DeleteUnusedTags}}
 </p>
 
+{{$:/Quicksilver/ui/earlier}}
+
 {{$:/Quicksilver/ui/inbox}}
 
 <$let

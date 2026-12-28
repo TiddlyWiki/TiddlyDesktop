@@ -30,6 +30,11 @@ List/Empty: Tilføj en TiddlyWiki-fil eller -mappe for at komme i gang. Klik på
 List/NoneFound: Ingen wiki har dette i titlen.
 List/Drop: Slip dine TiddlyWiki-filer her for at tilføje dem
 
+Earlier/Question: Din wikiliste fra det tidligere TiddlyDesktop blev fundet. Vil du overtage den?
+Earlier/Hint: $1, med titler, billeder og tags, og dine indstillinger. Det tidligere TiddlyDesktop beholder sin liste. Du kan også gøre det senere i indstillingerne.
+Earlier/Yes: Overtag den
+Earlier/No: Nej tak
+
 Row/Untitled: Uden titel
 Row/Open: åbn
 Row/Reveal: vis i mappe
@@ -245,6 +250,14 @@ Settings/Devices/Folder: Mappe til wikier fra andre enheder
 Settings/Devices/Choose: Vælg en anden mappe…
 Settings/Devices/Port: De andre enheder når denne computer på port $1 (TCP, og UDP til at finde den). Hvis en firewall spørger, så tillad det på private netværk.
 Settings/Devices/Phone: På en telefon synkroniseres wikier, så længe TiddlyDesktop er åben.
+
+Settings/Earlier: Tidligere TiddlyDesktop
+Settings/Earlier/Text: Wikilisten fra et tidligere TiddlyDesktop kan overtages med titler, billeder, tags og indstillinger. Det, der allerede er her, forbliver, som det er, og der ændres intet dér.
+Settings/Earlier/None: Der blev ikke fundet et tidligere TiddlyDesktop på denne computer.
+Settings/Earlier/Choose: Vælg en mappe…
+Settings/Earlier/ChooseHint: Til en liste et andet sted, for eksempel fra et TiddlyDesktop, der blev startet med `--user-data-dir`, eller en kopi fra en anden computer. Mappen skal indeholde `user-config-tiddlywiki`.
+Settings/Earlier/Added: Nyt i listen: $1
+Settings/Earlier/Same: Der var ingen nye wikier i den.
 
 Settings/Flags: Chromium-flag
 Settings/Flags/Text: Med disse flag kan du styre Chromium, browseren i ~TiddlyDesktop.
@@ -466,6 +479,7 @@ App/Copy/Answered: $1 svarede med $2
 App/Copy/NotReached: $1 kunne ikke nås.
 App/Copy/Offline: tiddlywiki.com kunne ikke nås, så den nye wiki bruger den TiddlyWiki, der følger med TiddlyDesktop, version $1.
 App/Copy/NoWikiAt: Der er ingen wiki på $1
+App/Copy/NoList: Der er ingen wikiliste fra TiddlyDesktop i denne mappe.
 App/Copy/NoCredentials: Filen med loginoplysninger findes ikke: $1
 
 App/Save/Empty: En tom wiki bliver ikke gemt

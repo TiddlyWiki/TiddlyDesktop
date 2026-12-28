@@ -1,0 +1,16 @@
+title: $:/Quicksilver/ui/earlier-settings
+
+\whitespace trim
+\define say(key) <$text text={{$:/language/TiddlyDesktop/Settings/Earlier/$key$}}/>
+<p><<say Text>></p>
+<$list filter="[{$:/temp/Quicksilver/earlier!!folder}!match[]]" variable="folder" emptyMessage="<p class='tc-muted'><<say None>></p>">
+<div class="td-folder">
+<bdi dir="ltr" class="td-folder-path"><$text text=<<folder>>/></bdi>
+<div class="tc-muted"><$text text={{$:/temp/Quicksilver/earlier!!count}}/></div>
+<$button message="quicksilver-earlier-again" disabled={{$:/temp/Quicksilver/earlier!!busy}} class="td-button"><$text text={{$:/language/TiddlyDesktop/Earlier/Yes}}/></$button>
+</div>
+</$list>
+<$list filter="[{$:/temp/Quicksilver/earlier!!done}!match[]]" variable="done"><p><strong><$text text=<<done>>/></strong></p></$list>
+<$list filter="[{$:/temp/Quicksilver/earlier!!why}!match[]]" variable="why"><p class="td-sync-failed"><$text text=<<why>>/></p></$list>
+<div class="td-file-input-wrapper"><$button class="td-button"><<say Choose>></$button><$browse nwdirectory="yes" message="quicksilver-earlier-folder"/></div>
+<p class="tc-muted">{{$:/language/TiddlyDesktop/Settings/Earlier/ChooseHint}}</p>

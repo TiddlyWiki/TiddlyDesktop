@@ -30,6 +30,11 @@ List/Empty: Per començar, afegiu un fitxer o una carpeta de TiddlyWiki. Feu cli
 List/NoneFound: Cap wiki no té aquest text al títol.
 List/Drop: Deixeu anar aquí els vostres fitxers de TiddlyWiki per afegir-los
 
+Earlier/Question: S’ha trobat la llista de wikis del TiddlyDesktop anterior. La vols incorporar?
+Earlier/Hint: $1, amb títols, imatges i etiquetes, i els teus paràmetres. El TiddlyDesktop anterior conserva la seva llista. També ho pots fer més tard als paràmetres.
+Earlier/Yes: Incorpora-la
+Earlier/No: No, gràcies
+
 Row/Untitled: Sense títol
 Row/Open: obre
 Row/Reveal: ubicació
@@ -245,6 +250,14 @@ Settings/Devices/Folder: Carpeta per als wikis d’altres dispositius
 Settings/Devices/Choose: Tria una altra carpeta…
 Settings/Devices/Port: Els altres dispositius accedeixen a aquest ordinador pel port $1 (TCP, i UDP per trobar-lo). Si un tallafoc demana permís, doneu-lo per a les xarxes privades.
 Settings/Devices/Phone: En un telèfon, els wikis se sincronitzen mentre TiddlyDesktop està obert.
+
+Settings/Earlier: TiddlyDesktop anterior
+Settings/Earlier/Text: Es pot incorporar la llista de wikis d’un TiddlyDesktop anterior, amb títols, imatges, etiquetes i paràmetres. El que ja hi ha aquí es queda igual, i allà no canvia res.
+Settings/Earlier/None: No s’ha trobat cap TiddlyDesktop anterior en aquest ordinador.
+Settings/Earlier/Choose: Tria una carpeta…
+Settings/Earlier/ChooseHint: Per a una llista en un altre lloc, per exemple d’un TiddlyDesktop iniciat amb `--user-data-dir`, o una còpia d’un altre ordinador. La carpeta ha de contenir `user-config-tiddlywiki`.
+Settings/Earlier/Added: Nou a la llista: $1
+Settings/Earlier/Same: No hi havia cap wiki nou.
 
 Settings/Flags: Opcions de Chromium
 Settings/Flags/Text: Aquestes opcions serveixen per controlar Chromium, el navegador que hi ha dins de ~TiddlyDesktop.
@@ -466,6 +479,7 @@ App/Copy/Answered: $1 ha respost: $2
 App/Copy/NotReached: No s’ha pogut accedir a $1.
 App/Copy/Offline: No s’ha pogut accedir a tiddlywiki.com. Per això el wiki nou té el TiddlyWiki que ve amb TiddlyDesktop, versió $1.
 App/Copy/NoWikiAt: No hi ha cap wiki en aquesta ubicació: $1
+App/Copy/NoList: En aquesta carpeta no hi ha cap llista de wikis de TiddlyDesktop.
 App/Copy/NoCredentials: El fitxer de les credencials no existeix: $1
 
 App/Save/Empty: Un wiki buit no es desa

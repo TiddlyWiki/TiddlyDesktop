@@ -30,6 +30,11 @@ List/Empty: للبدء، أضف ملف TiddlyWiki أو مجلد TiddlyWiki. ان
 List/NoneFound: لا يوجد ويكي يحتوي عنوانه على هذا النص.
 List/Drop: أفلت ملفات TiddlyWiki هنا لإضافتها
 
+Earlier/Question: عُثر على قائمة الويكيات من TiddlyDesktop السابق. هل تريد نقلها إلى هنا؟
+Earlier/Hint: $1، مع العناوين والصور والوسوم وإعداداتك. يحتفظ TiddlyDesktop السابق بقائمته. يمكنك أيضًا فعل ذلك لاحقًا من الإعدادات.
+Earlier/Yes: نقلها إلى هنا
+Earlier/No: لا، شكرًا
+
 Row/Untitled: بلا عنوان
 Row/Open: فتح
 Row/Reveal: عرض في المجلد
@@ -276,6 +281,14 @@ Settings/Devices/Choose: اختيار مجلد آخر…
 Settings/Devices/Port: تتصل الأجهزة الأخرى بهذا الكمبيوتر عبر المنفذ $1 (TCP، وكذلك UDP للعثور عليه). إذا سألك جدار حماية، فاسمح بهذا المنفذ للشبكات الخاصة.
 Settings/Devices/Phone: على الهاتف، تتم مزامنة الويكيات ما دام TiddlyDesktop مفتوحًا.
 
+Settings/Earlier: TiddlyDesktop السابق
+Settings/Earlier/Text: يمكن نقل قائمة الويكيات من TiddlyDesktop سابق مع العناوين والصور والوسوم والإعدادات. يبقى الموجود هنا كما هو، ولا يتغير شيء هناك.
+Settings/Earlier/None: لم يُعثر على TiddlyDesktop سابق على هذا الكمبيوتر.
+Settings/Earlier/Choose: اختيار مجلد…
+Settings/Earlier/ChooseHint: لقائمة في مكان آخر، مثل قائمة TiddlyDesktop شُغّل باستخدام `--user-data-dir`، أو نسخة من كمبيوتر آخر. يجب أن يحتوي المجلد على `user-config-tiddlywiki`.
+Settings/Earlier/Added: الجديد في القائمة: $1
+Settings/Earlier/Same: لم تكن فيها ويكيات جديدة.
+
 Settings/Flags: خيارات Chromium
 Settings/Flags/Text: تتحكم هذه الخيارات في Chromium، وهو المتصفح الذي يعمل داخل ~TiddlyDesktop.
 Settings/Flags/Reference: قائمة خيارات Chromium
@@ -501,6 +514,7 @@ App/Copy/Answered: ردّ $1 بالرمز $2
 App/Copy/NotReached: تعذّر الوصول إلى $1.
 App/Copy/Offline: تعذّر الوصول إلى tiddlywiki.com، لذلك يستخدم الويكي الجديد TiddlyWiki المرفق مع TiddlyDesktop، الإصدار $1.
 App/Copy/NoWikiAt: لا يوجد ويكي في $1
+App/Copy/NoList: لا توجد في هذا المجلد قائمة ويكيات خاصة بـ TiddlyDesktop.
 App/Copy/NoCredentials: ملف بيانات الدخول غير موجود: $1
 
 App/Save/Empty: لا يمكن حفظ ويكي فارغ

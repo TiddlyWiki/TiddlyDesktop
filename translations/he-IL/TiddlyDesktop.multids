@@ -30,6 +30,11 @@ List/Empty: כדי להתחיל, צריך להוסיף קובץ או תיקיי�
 List/NoneFound: אין ויקי שהטקסט הזה מופיע בכותרת שלו.
 List/Drop: שחרור קובצי TiddlyWiki כאן יוסיף אותם
 
+Earlier/Question: נמצאה רשימת הוויקים שלך מ־TiddlyDesktop הקודם. להעביר אותה לכאן?
+Earlier/Hint: $1, עם כותרות, תמונות ותגים, וגם ההגדרות שלך. TiddlyDesktop הקודם שומר על הרשימה שלו. אפשר לעשות זאת גם אחר כך בהגדרות.
+Earlier/Yes: להעביר לכאן
+Earlier/No: לא, תודה
+
 Row/Untitled: ללא כותרת
 Row/Open: פתיחה
 Row/Reveal: הצגה בתיקייה
@@ -255,6 +260,14 @@ Settings/Devices/Choose: בחירת תיקייה אחרת…
 Settings/Devices/Port: המכשירים האחרים מתחברים למחשב הזה דרך פורט $1 (TCP, וגם UDP כדי למצוא אותו). אם חומת אש שואלת, צריך לאפשר את הפורט הזה ברשתות פרטיות.
 Settings/Devices/Phone: בטלפון, הוויקים מסתנכרנים כל עוד TiddlyDesktop פתוח.
 
+Settings/Earlier: TiddlyDesktop קודם
+Settings/Earlier/Text: אפשר להעביר לכאן את רשימת הוויקים של TiddlyDesktop קודם, עם כותרות, תמונות, תגים והגדרות. מה שכבר נמצא כאן נשאר כפי שהוא, ושם שום דבר לא משתנה.
+Settings/Earlier/None: לא נמצא TiddlyDesktop קודם במחשב הזה.
+Settings/Earlier/Choose: בחירת תיקייה…
+Settings/Earlier/ChooseHint: לרשימה במקום אחר, למשל של TiddlyDesktop שהופעל עם `--user-data-dir`, או לעותק ממחשב אחר. בתיקייה צריך להיות `user-config-tiddlywiki`.
+Settings/Earlier/Added: חדש ברשימה: $1
+Settings/Earlier/Same: לא היו בה ויקים חדשים.
+
 Settings/Flags: אפשרויות Chromium
 Settings/Flags/Text: האפשרויות האלה שולטות ב־Chromium, הדפדפן שפועל בתוך ~TiddlyDesktop.
 Settings/Flags/Reference: רשימת האפשרויות של Chromium
@@ -477,6 +490,7 @@ App/Copy/Answered: התשובה של $1 הייתה $2
 App/Copy/NotReached: לא ניתן היה להגיע אל $1.
 App/Copy/Offline: לא ניתן היה להגיע אל tiddlywiki.com, ולכן הוויקי החדש משתמש ב־TiddlyWiki שמגיע עם TiddlyDesktop, גרסה $1.
 App/Copy/NoWikiAt: אין ויקי ב־$1
+App/Copy/NoList: אין בתיקייה הזאת רשימת ויקים של TiddlyDesktop.
 App/Copy/NoCredentials: הקובץ עם פרטי ההתחברות לא קיים: $1
 
 App/Save/Empty: אי אפשר לשמור ויקי ריק

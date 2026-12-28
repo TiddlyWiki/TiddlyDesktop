@@ -30,6 +30,11 @@ List/Empty: ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੋਈ TiddlyWiki ਫ਼ਾਈ�
 List/NoneFound: ਕਿਸੇ ਵੀ ਵਿਕੀ ਦੇ ਸਿਰਲੇਖ ਵਿੱਚ ਇਹ ਨਹੀਂ ਹੈ।
 List/Drop: ਆਪਣੀਆਂ TiddlyWiki ਫ਼ਾਈਲਾਂ ਸ਼ਾਮਲ ਕਰਨ ਲਈ ਉਹਨਾਂ ਨੂੰ ਇੱਥੇ ਛੱਡੋ
 
+Earlier/Question: ਪਹਿਲਾਂ ਵਾਲੇ TiddlyDesktop ਦੀ ਤੁਹਾਡੀ ਵਿਕੀ ਸੂਚੀ ਮਿਲੀ ਹੈ। ਕੀ ਇਸ ਨੂੰ ਇੱਥੇ ਲਿਆਉਣਾ ਹੈ?
+Earlier/Hint: $1, ਸਿਰਲੇਖਾਂ, ਤਸਵੀਰਾਂ ਅਤੇ ਟੈਗਾਂ ਸਮੇਤ, ਅਤੇ ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ। ਪਹਿਲਾਂ ਵਾਲੇ TiddlyDesktop ਦੀ ਸੂਚੀ ਉੱਥੇ ਹੀ ਰਹਿੰਦੀ ਹੈ। ਇਹ ਬਾਅਦ ਵਿੱਚ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਵੀ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।
+Earlier/Yes: ਇੱਥੇ ਲਿਆਓ
+Earlier/No: ਨਹੀਂ, ਧੰਨਵਾਦ
+
 Row/Untitled: ਬਿਨਾਂ ਸਿਰਲੇਖ
 Row/Open: ਖੋਲ੍ਹੋ
 Row/Reveal: ਦਿਖਾਓ
@@ -245,6 +250,14 @@ Settings/Devices/Folder: ਹੋਰ ਡੀਵਾਈਸਾਂ ਤੋਂ ਆਉਣ 
 Settings/Devices/Choose: ਕੋਈ ਹੋਰ ਫੋਲਡਰ ਚੁਣੋ…
 Settings/Devices/Port: ਹੋਰ ਡੀਵਾਈਸ ਪੋਰਟ $1 ਰਾਹੀਂ ਇਸ ਕੰਪਿਊਟਰ ਤੱਕ ਪਹੁੰਚਦੇ ਹਨ (TCP, ਅਤੇ ਇਸਨੂੰ ਲੱਭਣ ਲਈ UDP)। ਜੇ ਫਾਇਰਵਾਲ ਪੁੱਛੇ, ਤਾਂ ਨਿੱਜੀ ਨੈੱਟਵਰਕਾਂ ਲਈ ਇਜਾਜ਼ਤ ਦਿਓ।
 Settings/Devices/Phone: ਫ਼ੋਨ ’ਤੇ ਵਿਕੀਆਂ ਉਦੋਂ ਹੀ ਸਿੰਕ ਹੁੰਦੀਆਂ ਹਨ ਜਦੋਂ TiddlyDesktop ਖੁੱਲ੍ਹਾ ਹੋਵੇ।
+
+Settings/Earlier: ਪਹਿਲਾਂ ਵਾਲਾ TiddlyDesktop
+Settings/Earlier/Text: ਪਹਿਲਾਂ ਵਾਲੇ TiddlyDesktop ਦੀ ਵਿਕੀ ਸੂਚੀ ਸਿਰਲੇਖਾਂ, ਤਸਵੀਰਾਂ, ਟੈਗਾਂ ਅਤੇ ਸੈਟਿੰਗਾਂ ਸਮੇਤ ਇੱਥੇ ਲਿਆਂਦੀ ਜਾ ਸਕਦੀ ਹੈ। ਜੋ ਇੱਥੇ ਪਹਿਲਾਂ ਤੋਂ ਹੈ ਉਹ ਉਵੇਂ ਹੀ ਰਹਿੰਦਾ ਹੈ, ਅਤੇ ਉੱਥੇ ਕੁਝ ਨਹੀਂ ਬਦਲਦਾ।
+Settings/Earlier/None: ਇਸ ਕੰਪਿਊਟਰ ’ਤੇ ਪਹਿਲਾਂ ਵਾਲਾ ਕੋਈ TiddlyDesktop ਨਹੀਂ ਮਿਲਿਆ।
+Settings/Earlier/Choose: ਫੋਲਡਰ ਚੁਣੋ…
+Settings/Earlier/ChooseHint: ਕਿਸੇ ਹੋਰ ਥਾਂ ਦੀ ਸੂਚੀ ਲਈ, ਜਿਵੇਂ `--user-data-dir` ਨਾਲ ਸ਼ੁਰੂ ਕੀਤੇ TiddlyDesktop ਦੀ, ਜਾਂ ਕਿਸੇ ਹੋਰ ਕੰਪਿਊਟਰ ਤੋਂ ਕਾਪੀ ਕੀਤੀ ਹੋਈ। ਫੋਲਡਰ ਵਿੱਚ `user-config-tiddlywiki` ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।
+Settings/Earlier/Added: ਸੂਚੀ ਵਿੱਚ ਨਵਾਂ: $1
+Settings/Earlier/Same: ਉਸ ਵਿੱਚ ਕੋਈ ਨਵੀਂ ਵਿਕੀ ਨਹੀਂ ਸੀ।
 
 Settings/Flags: Chromium ਫਲੈਗ
 Settings/Flags/Text: ਇਹਨਾਂ ਫਲੈਗਾਂ ਨਾਲ Chromium ਨੂੰ ਕੰਟਰੋਲ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਜੋ ~TiddlyDesktop ਦੇ ਅੰਦਰਲਾ ਬ੍ਰਾਊਜ਼ਰ ਹੈ।
@@ -466,6 +479,7 @@ App/Copy/Answered: $1 ਤੋਂ ਇਹ ਜਵਾਬ ਮਿਲਿਆ: $2
 App/Copy/NotReached: $1 ਤੱਕ ਪਹੁੰਚਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।
 App/Copy/Offline: tiddlywiki.com ਤੱਕ ਪਹੁੰਚਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ, ਇਸ ਲਈ ਨਵੀਂ ਵਿਕੀ ਵਿੱਚ ਉਹੀ TiddlyWiki ਹੈ ਜੋ TiddlyDesktop ਦੇ ਨਾਲ ਆਉਂਦਾ ਹੈ (ਵਰਜਨ $1)।
 App/Copy/NoWikiAt: $1 ’ਤੇ ਕੋਈ ਵਿਕੀ ਨਹੀਂ ਹੈ
+App/Copy/NoList: ਇਸ ਫੋਲਡਰ ਵਿੱਚ TiddlyDesktop ਦੀ ਕੋਈ ਵਿਕੀ ਸੂਚੀ ਨਹੀਂ ਹੈ।
 App/Copy/NoCredentials: ਕ੍ਰੀਡੈਂਸ਼ੀਅਲ ਵਾਲੀ ਫ਼ਾਈਲ ਮੌਜੂਦ ਨਹੀਂ ਹੈ: $1
 
 App/Save/Empty: ਖਾਲੀ ਵਿਕੀ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾਂਦੀ

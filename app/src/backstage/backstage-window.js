@@ -128,7 +128,13 @@ class BackstageWindow {
 			const search = this.container.querySelector(".td-search input"), alerts = this.container.querySelector(".tc-alerts");
 			const open = [...this.container.querySelectorAll(".tc-drop-down, .tc-block-dropdown")].some(e => e.getClientRects().length);
 			if((search && search.value) || (alerts && alerts.children.length) || open) { return; }
-			const {tag, direction} = language(), html = "<style>" + sheet.text.replace(/<\/style/gi, "<\\/style") + "</style><div class=\"tc-page-container-wrapper\" lang=\"" + tag + "\" dir=\"" + direction + "\">" + this.container.innerHTML + "</div>",
+			// The question at the first start comes a moment later. In the picture, it would be in the way of a click on something else.
+			let {container} = this;
+			if(container.querySelector(".td-earlier")) {
+				container = container.cloneNode(true);
+				for(const e of container.querySelectorAll(".td-earlier")) { e.remove(); }
+			}
+			const {tag, direction} = language(), html = "<style>" + sheet.text.replace(/<\/style/gi, "<\\/style") + "</style><div class=\"tc-page-container-wrapper\" lang=\"" + tag + "\" dir=\"" + direction + "\">" + container.innerHTML + "</div>",
 				file = path.join(data, "wiki-list.ghost.html");
 			if(html === this.ghost) { return; }
 			this.ghost = html;
