@@ -76,7 +76,8 @@ module.exports = function({$tw, data, isFolder, languages}) {
 		},
 		// A folder wiki's title can be typed into the list, so only fill it in where there is none
 		"wiki-title": ({url, kind, title}) => { if(kind !== "folder" || !configText("title", url)) { put({title: CONFIG + "title/" + url, text: title}); } },
-		"wiki-favicon": ({url, type, text}) => put({title: CONFIG + "favicon/" + url, type, text}),
+		// Without a text the wiki has none any more
+		"wiki-favicon": ({url, type, text}) => { const title = CONFIG + "favicon/" + url; if(text) { put({title, type, text}); } else if($tw.wiki.tiddlerExists(title)) { $tw.wiki.deleteTiddler(title); } },
 		"wiki-removed": url => $tw.wiki.deleteTiddler(url),
 		// Everything on disk? TiddlyWiki writes tiddlers a moment after they change.
 		drain: () => {

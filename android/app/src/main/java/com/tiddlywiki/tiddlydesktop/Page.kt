@@ -242,17 +242,9 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
                 // Only what the user has really picked
                 if (Chooser.picked(file)) try { Brain.call("grant", mapOf("wiki" to wiki.path, "target" to file)) } catch (e: Exception) { Log.w("TiddlyDesktop", "grant", e) }
             }
-            "wiki-icon" -> if (wiki != null) icon(args.getString(0))?.let { Shell.tell("wiki-favicon", mapOf("url" to wiki.url) + it) }
+            "wiki-icon" -> if (wiki != null) { val address = text(0) ?: ""; Shell.icon(wiki, address) }
         }
         return null
-    }
-
-    /** A data: icon as TiddlyWiki stores pictures: SVG as text, everything else as base64. */
-    private fun icon(url: String): Map<String, String>? {
-        val m = if (url.length < 500000) Regex("^data:(image/[\\w.+-]+)(?:;[^,;]*)*?(;base64)?,(.*)$", RegexOption.DOT_MATCHES_ALL).find(url) else null
-        val (type, base64, body) = m?.destructured ?: return null
-        val bytes = try { if (base64.isEmpty()) Uri.decode(body).toByteArray() else Base64.decode(Uri.decode(body), Base64.DEFAULT) } catch (e: IllegalArgumentException) { return null }
-        return mapOf("type" to type, "text" to if (type == "image/svg+xml") bytes.toString(Charsets.UTF_8) else Base64.encodeToString(bytes, Base64.NO_WRAP))
     }
 
     // ---- What the page gets to see ----

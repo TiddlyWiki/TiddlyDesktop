@@ -1921,8 +1921,114 @@ async function syncFolders() {
 	} finally { await phone.devices.close(); await release(there); }
 }
 
+// The list shows the favicon of each wiki, and nothing once the wiki has none any more
+async function icons() {
+	await until(() => shell.ready);
+	const ICON = "$:/favicon.ico", png = (colour, size = 16) => electron.nativeImage.createFromBitmap(Buffer.concat(Array(size * size).fill(Buffer.from(colour))), {width: size, height: size}).toPNG(), RED = png([0, 0, 255, 255]), BLUE = png([255, 0, 0, 255]);
+	const row = r => rowOf(path.basename(r.path)), shown = r => page("(r => (i => i ? i.src : r.querySelector('.td-monogram') ? 'none' : '?')(r.querySelector('.td-wikilist-thumbnail img')))(" + row(r) + ")"), stored = r => back("$tw.wiki.tiddlerExists('$:/TiddlyDesktop/Config/favicon/' + " + JSON.stringify(r.url) + ")");
+	const is = (r, bytes) => until(async() => await shown(r) === "data:image/png;base64," + bytes.toString("base64"), 5000), none = r => until(async() => await shown(r) === "none" && !await stored(r), 5000);
+	const set = (r, fields) => js(r, "$tw.wiki.addTiddler(new $tw.Tiddler(" + JSON.stringify(Object.assign({title: ICON, type: "image/png", text: ""}, fields)) + ")); 1"), remove = r => js(r, "$tw.wiki.deleteTiddler('" + ICON + "'); 1");
+	const ghost = () => fs.readFileSync(path.join(DATA, "wiki-list.ghost.html"), "utf8");
+	// The colour in the middle of what the list shows, and how large that is
+	const looks = r => page("(i => i.decode().then(() => { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 1; x.drawImage(i, 0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].join() + ' ' + i.naturalWidth; }))(" + row(r) + ".querySelector('.td-wikilist-thumbnail img'))").catch(e => e.message);
+
+	const fixture5 = path.join(FIX, "tw5-5.1.0.html"), files = {Now: EMPTY, Old: fixture5}, before = asked.length;
+	for(const [name, from] of Object.entries(files)) {
+		const file = path.join(WORK, name + ".html");
+		fs.copyFileSync(from, file);
+		let r = await open(file);
+		ok(name + ": without a favicon there are its initials", await none(r), await shown(r));
+		await set(r, {text: RED.toString("base64")});
+		ok(name + ": a favicon comes into the list", await is(r, RED), await shown(r));
+		await set(r, {text: BLUE.toString("base64")});
+		ok(name + ": so does another one", await is(r, BLUE), await shown(r));
+		await remove(r);
+		ok(name + ": and it goes when it is deleted", await none(r), await shown(r));
+		await set(r, {text: RED.toString("base64")});
+		ok(name + ": it can come again", await is(r, RED), await shown(r));
+		await saveNow(r);
+		await until(() => r.saves > 0);
+		await close(r);
+		ok(name + ": a wiki that is closed keeps it", await is(r, RED) && await until(() => ghost().includes(RED.toString("base64")), 5000));
+		// As it was with those who have deleted one before
+		elsewhere(file, t => t.delete(ICON));
+		r = await open(file);
+		ok(name + ": one that has been deleted elsewhere goes when the wiki is opened", await none(r), await shown(r));
+		ok(name + ": also from what the next start shows first", await until(() => !ghost().includes(RED.toString("base64")), 5000));
+		await close(r);
+	}
+
+	const file = path.join(WORK, "Now.html");
+	let r = await open(file);
+	// More than fits into the list
+	await js(r, "{const c = document.createElement('canvas'), x = c.getContext('2d'), d = x.createImageData(c.width = 700, c.height = 700); for(let i = 0; i < d.data.length; i++) { d.data[i] = i % 4 === 3 ? 255 : Math.random() * 256; } x.putImageData(d, 0, 0); window.large = c.toDataURL('image/png').split(',')[1]; $tw.wiki.addTiddler({title: '" + ICON + "', type: 'image/png', text: window.large}); 1}");
+	ok("a large picture becomes a small one", await until(async() => / 240$/.test(await looks(r)), 6000) && await js(r, "window.large.length") > 1000000, await looks(r));
+	await set(r, {type: "image/svg+xml", text: "<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'><rect width='9' height='9' fill='#0f0'/></svg>"});
+	ok("a drawing is shown", await until(async() => await looks(r) === "0,255,0,255 9", 5000), await looks(r));
+	// A picture in a file, as the external attachments leave it
+	fs.mkdirSync(path.join(WORK, "pictures ü"));
+	fs.writeFileSync(path.join(WORK, "pictures ü", "a #1.png"), RED);
+	const far = path.join(path.dirname(WORK), path.basename(WORK) + "-far.png");
+	fs.writeFileSync(far, BLUE);
+	try {
+		await set(r, {_canonical_uri: "pictures%20%C3%BC/a%20%231.png"});
+		ok("a picture beside the wiki is shown", await until(async() => await looks(r) === "255,0,0,255 16", 5000), await looks(r));
+		await set(r, {_canonical_uri: "../" + path.basename(far)});
+		ok("one that the wiki may not read is not, and the one before goes", await none(r), await shown(r));
+		shell.state.grant(file, far);
+		await set(r, {text: RED.toString("base64")});
+		await is(r, RED);
+		await set(r, {_canonical_uri: "../" + path.basename(far)});
+		ok("one that the user has given to it is", await is(r, BLUE), await shown(r));
+	} finally { fs.unlinkSync(far); }
+	ok("nobody is asked about any of this", asked.length === before, JSON.stringify(asked.slice(before)));
+	await set(r, {text: RED.toString("base64")});
+	await is(r, RED);
+	await saveNow(r);
+	await until(() => js(r, "!document.body.classList.contains('tc-dirty')"));
+	if(electron.ImageView) {
+		ok("a wiki that sleeps keeps its favicon", await until(() => shell.care.sleep(r), 5000) && (await sleep(700), await is(r, RED)), await shown(r));
+		await shell.care.live(r);
+	}
+	await js(r, "$tw.crypto.setPassword('x'); $tw.wiki.addTiddler({title: 'Hidden', text: 'x'}); 1");
+	await saveNow(r);
+	await until(() => /encryptedStoreArea/.test(fs.readFileSync(file, "utf8")));
+	await close(r);
+	shell.openPaths([file]);
+	r = recordOf(file);
+	await until(() => js(r, "!!document.querySelector('.tc-password-wrapper')"), 6000);
+	await sleep(1000);
+	ok("so does one that still asks for its password", await is(r, RED), await shown(r));
+	r.win.destroy();
+
+	// A wiki folder
+	const dir = path.join(WORK, "Folder");
+	fs.mkdirSync(path.join(dir, "files"), {recursive: true});
+	fs.writeFileSync(path.join(dir, "tiddlywiki.info"), '{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}');
+	fs.writeFileSync(path.join(dir, "files", "blue.png"), BLUE);
+	r = await open(dir);
+	await set(r, {text: RED.toString("base64")});
+	ok("a folder shows its favicon", await is(r, RED), await shown(r));
+	await set(r, {_canonical_uri: "files/blue.png"});
+	ok("and one in its files", await until(async() => await looks(r) === "0,0,255,255 16", 5000), await looks(r));
+	await remove(r);
+	ok("and none when it is deleted", await none(r), await shown(r));
+	await close(r);
+
+	// Classic has it in the head of its page
+	const old = path.join(WORK, "Classic.html"), plain = fs.readFileSync(path.join(FIX, "classic-2.10.2.html"), "utf8");
+	fs.writeFileSync(old, plain.replace(/<head>/i, () => "<head>\n<link rel=\"shortcut icon\" href=\"data:image/png;base64," + RED.toString("base64") + "\" />"));
+	r = await open(old);
+	ok("Classic shows its favicon", await is(r, RED), await shown(r));
+	await close(r);
+	fs.writeFileSync(old, plain);
+	r = await open(old);
+	ok("and none when it has none any more", await none(r), await shown(r));
+	await close(r);
+}
+
 const GROUPS = {
-	sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	icons, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

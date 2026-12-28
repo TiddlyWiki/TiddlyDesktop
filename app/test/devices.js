@@ -123,16 +123,19 @@ module.exports = async() => {
 		if(process.platform !== "win32") { assert.equal(fs.statSync(path.join(pc.data, "sync", "devices.json")).mode & 0o777, 0o600); }
 
 		// ---- From the computer to the phone ----
-		const notes = pc.add("Notes.html", [{title: "A", text: "1"}, {title: "B", text: "1"}], "My notes");
+		const ICON = "$:/favicon.ico", icons = d => d.told.filter(([event]) => event === "wiki-favicon").map(([, value]) => value);
+		const notes = pc.add("Notes.html", [{title: "A", text: "1"}, {title: "B", text: "1"}, {title: ICON, type: "image/png", text: "AAAA"}], "My notes");
 		assert.deepEqual(await pc.ask("link", "wikifile://" + notes, phoneId), []);
 		const notesThere = arrivesAt(phone, "Notes");
 		await until(() => fs.existsSync(notesThere), "the wiki arrives");
-		await same([notes, notesThere], {A: "1", B: "1"});
+		await same([notes, notesThere], {A: "1", B: "1", [ICON]: "AAAA"});
 		assert.equal(phone.list.get("wikifile://" + notesThere), "My notes");
+		assert.deepEqual(icons(phone), [{url: "wikifile://" + notesThere, type: "image/png", text: "AAAA"}]);
 		await until(() => phone.links()[0].time && !pc.links()[0].working, "both know that it is the same");
 		// Written on either side
-		pc.save(notes, {A: "from the computer"});
+		pc.save(notes, {A: "from the computer", [ICON]: null});
 		await same([notes, notesThere], {A: "from the computer", B: "1"});
+		assert.deepEqual(icons(phone).slice(1), [{url: "wikifile://" + notesThere}], "the list hears that its favicon has gone, though nobody has opened the wiki");
 		assert.deepEqual(phone.arrived.slice(-1), [notesThere]);
 		phone.save(notesThere, {B: null, C: "from the phone"});
 		await same([notes, notesThere], {A: "from the computer", C: "from the phone"});

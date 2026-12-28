@@ -14,6 +14,7 @@ function whatElse() {
 	} catch(e) { console.log("  NOTE " + e.message.split("\n")[0]); }
 }
 const ok = (name, good, note) => { console.log("  " + (good ? "PASS " : "FAIL ") + name + (good || note === undefined ? "" : "  [" + String(note).slice(0, 300) + "]")); if(good) { passed++; } else { failed++; whatElse(); } };
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
 const TEXT = "</script> <b>& ünï 日本 \\u0041 $& ok", LIT = JSON.stringify(TEXT);
 const READY = {tw5: "!!(window.$tw&&$tw.wiki&&$tw.rootWidget&&document.querySelector('.tc-page-container'))", classic: "!!(window.store&&window.story&&document.getElementById('sidebarOptions')&&document.getElementById('sidebarOptions').childNodes.length)"};
 
@@ -168,6 +169,21 @@ const groups = {
 		phone.start();
 		ok("a wiki goes on the list", await until(() => page("[...document.querySelectorAll('.td-wiki-url')].some(e=>e.textContent.trim()===" + JSON.stringify("wikifile://" + one) + ")")));
 		ok("with its title", await until(() => page("document.querySelector('.td-wiki-title').textContent.includes('My TiddlyWiki')")));
+		const wiki = await opened(one, "tw5"), icon = fields => phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler(" + JSON.stringify(Object.assign({title: "$:/favicon.ico", type: "image/png", text: ""}, fields)) + "));1"), PIXEL = PNG.toString("base64");
+		const shown = () => page("(i=>i?i.src:document.querySelector('.td-monogram')?'none':'?')(document.querySelector('.td-wikilist-thumbnail img'))"), none = () => until(async() => await shown() === "none", 5000), picture = () => until(async() => await shown() === "data:image/png;base64," + PIXEL, 5000);
+		ok("without a favicon there are its initials", await none(), await shown());
+		await icon({text: PIXEL});
+		ok("a favicon comes into the list", await picture(), await shown());
+		await phone.js(wiki, "$tw.wiki.deleteTiddler('$:/favicon.ico');1");
+		ok("and goes when it is deleted", await none(), await shown());
+		const small = "/tmp/td-icon-" + process.pid + ".png";
+		fs.writeFileSync(small, PNG);
+		phone.push(small, HOME + "/bild ü/a #1.png");
+		fs.unlinkSync(small);
+		await icon({_canonical_uri: "bild%20%C3%BC/a%20%231.png"});
+		ok("a picture beside the wiki can be one as well", await until(async() => /^data:image\/png/.test(await shown()), 5000), await shown());
+		await phone.js(wiki, "$tw.wiki.deleteTiddler('$:/favicon.ico');1");
+		await none();
 		ok("and on the disk, in the original format", await until(() => phone.own("cat files/user-config-tiddlywiki/tiddlers/wikifile*").includes("title: wikifile://" + one)),
 			JSON.stringify([await back("(s=>({dirty:s.isDirty(),busy:s.numTasksInProgress,now:Date.now(),changed:(s.tiddlerInfo[$tw.wiki.getTiddlersWithTag('wikilist')[0]]||{}).timestampLastSaved,waits:!!s.taskTimerId}))($tw.syncer)").catch(e => e.message), phone.own("ls -la files/user-config-tiddlywiki/tiddlers; date +%s").slice(-160)]));
 		const plugin = await back("JSON.stringify($tw.wiki.getTiddlerData('$:/plugins/tiddlywiki/tiddlydesktop').tiddlers)"), $tw = require("../../app/node_modules/tiddlywiki/boot/boot.js").TiddlyWiki();
@@ -237,6 +253,11 @@ const groups = {
 		ok("everything is there after reopening", await phone.js(wiki, "$tw.wiki.getTiddlerText('Prüfung 日本')") === TEXT && await phone.js(wiki, "$tw.wiki.getTiddlerText('Last words')") === "a moment before closing");
 		await phone.js(wiki, "$tw.wiki.deleteTiddler('Last words');1");
 		ok("deleting works", await until(() => !phone.exists(dir + "/tiddlers/Last words.tid")));
+		const shown = () => page("(i=>i?i.src:document.querySelector('.td-monogram')?'none':'?')(document.querySelector('.td-wikilist-thumbnail img'))");
+		await phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'$:/favicon.ico',type:'image/png',text:" + JSON.stringify(PNG.toString("base64")) + "}));1");
+		ok("its favicon comes into the list", await until(async() => await shown() === "data:image/png;base64," + PNG.toString("base64"), 5000), await shown());
+		await phone.js(wiki, "$tw.wiki.deleteTiddler('$:/favicon.ico');1");
+		ok("and goes when it is deleted", await until(async() => await shown() === "none", 5000), await shown());
 		phone.endNode();
 		await phone.js(wiki, "$tw.wiki.addTiddler(new $tw.Tiddler({title:'After the crash',text:'still here'}));1");
 		ok("it goes on after Android has ended Node", await until(() => phone.exists(dir + "/tiddlers/After the crash.tid"), 25000));

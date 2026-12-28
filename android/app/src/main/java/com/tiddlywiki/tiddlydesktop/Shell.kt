@@ -94,6 +94,9 @@ object Shell {
 
     // ---- What is not saved yet ----
 
+    /** The address of a wiki's favicon, or "" when it has none. Node tells the list. */
+    fun icon(wiki: Wiki, address: String) = inLine { Brain.call("icon", mapOf("path" to wiki.path, "kind" to wiki.kind, "url" to wiki.url), address) }
+
     fun draft(page: Page, text: String?) {
         val wiki = page.wiki!!
         val whole = text != null && page.brought // it has what was brought back

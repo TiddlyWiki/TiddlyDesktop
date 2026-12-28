@@ -32,6 +32,47 @@ module.exports = {
 		}
 	},
 
+	/*
+	Tells the app the address of the wiki's favicon, now and whenever it changes, or "" when it has none. Not before the wiki has started: one that still
+	asks for its password may well have one.
+	*/
+	icon() {
+		const TITLE = "$:/favicon.ico", NONE = "favicon.ico", host = window.tiddlydesktop, {$tw} = window, five = !!($tw && $tw.wiki && $tw.rootWidget && $tw.saverHandler);
+		if(!five && !(window.store && window.story && document.readyState === "complete")) { setTimeout(() => this.icon(), 50); return; }
+		const all = () => [...document.querySelectorAll("link[rel~=icon]")], KNOWN = /^data:image\/(?:png|jpeg|gif|webp|svg\+xml|x-icon|vnd\.microsoft\.icon)[;,]/;
+		// As a small PNG. Fails where a page may show a picture and not read it.
+		const drawn = address => new Promise((done, failed) => {
+			const image = new window.Image();
+			image.onload = () => {
+				try {
+					const wide = image.naturalWidth || 240, high = image.naturalHeight || 240, part = Math.min(1, 240 / Math.max(wide, high)), canvas = document.createElement("canvas");
+					canvas.width = Math.max(1, Math.round(wide * part));
+					canvas.height = Math.max(1, Math.round(high * part));
+					canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+					done(canvas.toDataURL("image/png"));
+				} catch(e) { failed(e); }
+			};
+			image.onerror = failed;
+			image.src = address;
+		});
+		let last = null;
+		const report = () => {
+			const links = all(), link = links.find(l => /^data:image\//.test(l.href)) || links[0], {fields: {text, _canonical_uri: uri}} = (five && $tw.wiki.getTiddler(TITLE)) || {fields: {}}, address = link && link.getAttribute("href") ? link.href : "";
+			// Every TiddlyWiki 5 names this one, whether it is there or not. If there is a tiddler, TiddlyWiki is about to show that.
+			const none = !address || (five && link.getAttribute("href") === NONE);
+			if((none && (uri ? uri !== NONE : text)) || last === (none ? "" : address)) { return; }
+			const now = last = none ? "" : address;
+			if(!now || (KNOWN.test(now) && now.length < 400000)) { return host.icon(now); }
+			// Even loading one from outside the folder of the wiki could make the app ask the user, or tell a server something. The app knows whether it may be shown.
+			if(!now.startsWith("data:") && !now.startsWith(new URL(".", document.baseURI).href)) { return host.icon(now); }
+			drawn(now).catch(() => now.startsWith("data:") ? "" : now).then(address => { if(last === now) { host.icon(address); } });
+		};
+		// When the tiddler is deleted, TiddlyWiki leaves its picture in the page
+		if(five) { $tw.wiki.addEventListener("change", changes => { if(changes[TITLE] && !$tw.wiki.getTiddler(TITLE)) { for(const link of all()) { link.setAttribute("href", NONE); } } }); }
+		new window.MutationObserver(report).observe(document.head, {childList: true, subtree: true, attributes: true, attributeFilter: ["href"]});
+		report();
+	},
+
 	secret: () => !!(window.$tw && window.$tw.crypto && window.$tw.crypto.hasPassword && window.$tw.crypto.hasPassword()),
 
 	save() {

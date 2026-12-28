@@ -87,6 +87,9 @@ on Linux; no Mac has been tried yet.
   their own. The wiki list, titles, icons and settings are tiddlers in that wiki, in the original format, so an
   existing `user-config-tiddlywiki` folder can be used as it is. The markup of the wiki list is byte for byte
   what the original produces.
+- **The picture of a wiki in the list** is its favicon. A script in the page (`icon` in `page-tasks.js`, the same on the phone) reports it whenever it changes,
+  and says so when there is none any more: TiddlyWiki itself leaves the old one in the page when `$:/favicon.ico` is deleted. It says nothing before the
+  wiki has started, so one that sleeps or asks for its password keeps its picture. A sync tells the list by itself, as the wiki need not be open.
 - **What the plugin needs from its host**, `$tw.desktop`, is rebuilt in `src/backstage/`: `windowList`,
   `backstageWindow`, `gui`. So are three things of NW.js: `File.path`, and the browse widget's `nwsaveas` and
   `nwdirectory`. `File.path` also works inside wikis, where TiddlyWiki's external attachments depend on it.

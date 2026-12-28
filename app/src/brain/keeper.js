@@ -7,7 +7,7 @@ has changed it, and arrived(path, how) when a sync has. how: for a wiki folder, 
 a sync has brought files that the wiki names. boot: where TiddlyWiki's boot.js is.
 */
 "use strict";
-const path = require("path"), saving = require("./save"), {Guard} = require("./guard"), {ask, historyOf} = require("./helper"), {stampOf} = require("./files"), {say} = require("./texts");
+const path = require("path"), saving = require("./save"), {Guard} = require("./guard"), {ask, historyOf} = require("./helper"), {stampOf} = require("./files"), {FAVICON, iconAmong} = require("./icon"), {say} = require("./texts");
 
 module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, pictures = () => {}, boot = require.resolve("tiddlywiki/boot/boot.js")}) => {
 	const drafts = require("./drafts")(path.join(data, "drafts"));
@@ -87,8 +87,16 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, p
 	Pages that show the wiki do not know of it. The guard brings both together when they save, and arrived() may load them again.
 	*/
 	const isFolder = wiki => /^wikifolder:/.test(wiki.url), folders = require("./folders")({data, boot, arrived});
-	function copyOf(wiki, note = () => {}) {
-		if(isFolder(wiki)) { return folders.copyOf(wiki, note); }
+	function copyOf(wiki, note) {
+		const copy = isFolder(wiki) ? folders.copyOf(wiki, note) : copyOfFile(wiki, note);
+		return Object.assign({}, copy, {async apply(sum, change) {
+			const made = await copy.apply(sum, change), {set = [], remove = []} = change;
+			// Nobody else would tell the list as long as the wiki is not open
+			if(remove.includes(FAVICON) || set.some(t => t.title === FAVICON)) { tell("wiki-favicon", Object.assign({url: wiki.url}, iconAmong(set))); }
+			return made;
+		}});
+	}
+	function copyOfFile(wiki, note = () => {}) {
 		const {path: file} = wiki;
 		return {
 			list: () => ask("sync-list", {file}),

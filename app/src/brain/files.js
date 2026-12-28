@@ -68,12 +68,14 @@ function inside(root, urlPath) {
 	return contains(root, full) ? full : null;
 }
 
+const typeOf = file => MIME[path.extname(file).slice(1).toLowerCase()] || "application/octet-stream";
+
 // Answer with a file, honouring Range so that audio and video can seek
 async function serveFile(file, request) {
 	let stat;
 	try { stat = await fs.promises.stat(file); } catch(e) { return new Response("Not found", {status: 404}); }
 	if(!stat.isFile()) { return new Response("Not found", {status: 404}); }
-	const type = MIME[path.extname(file).slice(1).toLowerCase()] || "application/octet-stream",
+	const type = typeOf(file),
 		headers = {"content-type": type + (TEXT.test(type) ? "; charset=utf-8" : ""), "accept-ranges": "bytes", "cache-control": "no-cache"},
 		range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range") || "");
 	let start = 0, end = stat.size - 1, status = 200;
@@ -103,4 +105,4 @@ function tidy(file) {
 // Is a text a wiki at all, and which kind? What somebody has written in a tiddler does not count, there a "<" is never written as such.
 const isWiki = text => /<[^<>]*\bid=["']?(?:shadowArea|storeArea|encryptedStoreArea)\b|<[^<>]*\bclass=["']?tiddlywiki-tiddler-store\b/.test(text), kindIn = text => text.includes("shadowArea") && /<[^<>]*\bid=["']?shadowArea\b/.test(text) ? "classic" : "tw5";
 
-module.exports = {inspect, isWiki, kindIn, versionOf, older, isMedia, contains, inside, serveFile, fileUrl, tidy, stampOf};
+module.exports = {inspect, isWiki, kindIn, versionOf, older, isMedia, typeOf, contains, inside, serveFile, fileUrl, tidy, stampOf};

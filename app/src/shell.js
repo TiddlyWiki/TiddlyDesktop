@@ -6,7 +6,7 @@ const {app, BrowserWindow, Menu, Tray, clipboard, dialog, globalShortcut, ipcMai
 	crypto = require("crypto"), fs = require("fs"), path = require("path"), {hostname} = require("os"), {pathToFileURL, fileURLToPath} = require("url"),
 	{format, written} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
 	{FolderServer, stopAll, release, edited} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"), askPage = require("./ask-page"),
-	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {split} = require("./brain/links"), library = require("./brain/library"), createView = require("./view"), texts = require("./brain/texts"), {say} = texts;
+	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {iconAt} = require("./brain/icon"), {split} = require("./brain/links"), library = require("./brain/library"), createView = require("./view"), texts = require("./brain/texts"), {say} = texts;
 
 const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"),
 	ICON = path.join(__dirname, "icon.png"), BACKSTAGE_PAGE = pathToFileURL(path.join(__dirname, "backstage", "backstage.html")).href, BACKSTAGE = "backstage", LIST = "backstage://WikiListWindow",
@@ -58,10 +58,6 @@ function openWiki(target, listed) {
 		record.title = title;
 		tell("wiki-title", {url, kind, title});
 	});
-	contents.on("page-favicon-updated", (event, icons) => {
-		const icon = icons.map(iconFields).find(Boolean);
-		if(icon) { tell("wiki-favicon", Object.assign({url}, icon)); }
-	});
 	win.on("close", () => {
 		record.closing = true;
 		state.setBounds(url, win.getNormalBounds());
@@ -99,14 +95,6 @@ async function opened(url) {
 	if(!record) { throw new Error(say("Wiki/OpenFailed")); }
 	await care.live(record);
 	return record;
-}
-
-// A data: icon as TiddlyWiki stores pictures: SVG as text, everything else as base64
-function iconFields(icon) {
-	const match = icon.length < 500000 && /^data:(image\/[\w.+-]+)(?:;[^,;]*)*?(;base64)?,(.*)$/s.exec(icon);
-	if(!match) { return null; }
-	const bytes = match[2] ? Buffer.from(match[3], "base64") : Buffer.from(decodeURIComponent(match[3]));
-	return {type: match[1], text: match[1] === "image/svg+xml" ? bytes.toString("utf8") : bytes.toString("base64")};
 }
 
 const SANDBOX = {sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: true, plugins: true, preload: path.join(__dirname, "shim", "preload.js")};
@@ -651,6 +639,7 @@ function listen() {
 		const r = mine(event);
 		if(r && r.kind !== "folder" && (text === null || typeof text === "string")) { care.draft(r, text); }
 	});
+	ipcMain.on("wiki-icon", (event, address) => { const r = mine(event); if(r) { tell("wiki-favicon", Object.assign({url: r.url}, iconAt(state, r, address))); } });
 	ipcMain.on("wiki-watched", event => { const r = mine(event); if(r) { care.offer(r).catch(e => console.error("What was not saved could not be looked at: " + e.message)); } });
 	ipcMain.on("wiki-path", event => { const r = byContents.get(event.sender.id); event.returnValue = r ? r.path : null; });
 	// The user has dropped or picked this file in the wiki, so the wiki may show it from now on

@@ -14,7 +14,7 @@ user first: until then the link is `asked` here and `waits` there, and nothing g
 A wiki is a file or a folder, and is the same on both sides. The files that it names, such as pictures, are fetched by whoever does not have them, see "Files that a wiki names".
 */
 "use strict";
-const fs = require("fs"), path = require("path"), crypto = require("crypto"), wire = require("./wire"), {meet, agreed, survey, sumOf} = require("./sync"), {format} = require("./address"), {writeWiki} = require("./save"), {stampOf, tidy, isWiki, kindIn} = require("./files"), attachments = require("./attachments"), {readBundle, surveyBundle} = require("./folder-sync"), {onEdit} = require("./folder-server"), {read: readTiddlers} = require("./tiddlers"), {say} = require("./texts");
+const fs = require("fs"), path = require("path"), crypto = require("crypto"), wire = require("./wire"), {meet, agreed, survey, sumOf} = require("./sync"), {format} = require("./address"), {writeWiki} = require("./save"), {stampOf, tidy, isWiki, kindIn} = require("./files"), {FAVICON, iconAmong} = require("./icon"), attachments = require("./attachments"), {readBundle, surveyBundle} = require("./folder-sync"), {onEdit} = require("./folder-server"), {read: readTiddlers} = require("./tiddlers"), {say} = require("./texts");
 const {Line, LIMITS, plain: line} = wire, PROTOCOL = 2, NOWHERE = {role: "", port: 0, counter: 0, devices: [], hub: null, links: []};
 // How often in a day: new wikis from one device, its wishes for one that is there already, its questions for those of the same name, and the files it brings
 const MOST = {make: 300, join: 100, offer: 500, files: 20000};
@@ -109,7 +109,8 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 			// Whatever it names, somebody else has named
 			const at = kind === "folder" ? own : target, {places} = attachments.sort(attachments.namedIn(tiddlersIn(content, kind)), kind);
 			try { note(at, places); if(kind === "folder") { await keeper.folders.make(own, content, title || called); } else { writeWiki(target, content); } } catch(e) { tidy(own); throw e; }
-			return enlist(at, title, kind === "folder" ? kind : kindIn(content));
+			const inside = kind === "folder" ? readBundle(content) : content.includes(FAVICON) && readTiddlers(content);
+			return enlist(at, title, kind === "folder" ? kind : kindIn(content), inside && iconAmong([...inside.tiddlers.values()]));
 		}
 	}
 	const isRight = (content, kind) => kind === "folder" ? !!readBundle(content) : isWiki(content) && !readBundle(content);
@@ -122,10 +123,11 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		if((from.today[what] || 0) >= MOST[what]) { throw told(say("Sync/TooMany", MOST[what])); }
 	}
 	function count(from, what) { may(from, what); from.today[what] = (from.today[what] || 0) + 1; }
-	function enlist(target, title, kind) {
+	function enlist(target, title, kind, icon) {
 		const url = format(kind === "folder" ? kind : "file", target);
 		tell("wiki-opened", {url, kind});
 		if(title) { tell("wiki-title", {url, kind, title: line(title, 200)}); }
+		if(icon) { tell("wiki-favicon", Object.assign({url}, icon)); }
 		return {url, path: target};
 	}
 	// A wiki of the same name may well be the same wiki, but only the user knows

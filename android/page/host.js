@@ -193,16 +193,9 @@ if(role === "wiki") {
 	wholeScreen();
 	if(config.kind === "folder") { carryBodies(); }
 	load("preload");
-	// Desktop browsers report a page's icon by themselves
-	let icon = null;
-	const report = () => {
-		const link = document.querySelector("link[rel~=icon]"), href = link && link.href;
-		if(href && href !== icon) { call("wiki-icon", icon = href); }
-	};
 	document.addEventListener("DOMContentLoaded", () => {
 		if(config.kind !== "folder") { load("page-tasks").unsaved("watch"); }
-		report();
-		new window.MutationObserver(report).observe(document.head, {childList: true, subtree: true, attributes: true, attributeFilter: ["href"]});
+		load("page-tasks").icon();
 	});
 	// Android reports a download without the name the page has given it
 	const note = link => { if(link && link.hasAttribute("download")) { downloading = link.getAttribute("download"); } }, click = window.HTMLAnchorElement.prototype.click;

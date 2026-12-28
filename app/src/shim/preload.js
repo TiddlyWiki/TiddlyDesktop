@@ -13,6 +13,8 @@ contextBridge.exposeInMainWorld("tiddlydesktop", {
 	// What has been changed and not been saved, or null. And: the page has begun to look after that.
 	draft: text => ipcRenderer.send("wiki-draft", typeof text === "string" ? text : null),
 	watched: () => ipcRenderer.send("wiki-watched"),
+	// The address of its favicon, or "" if it has none, see page-tasks.js
+	icon: address => ipcRenderer.send("wiki-icon", String(address)),
 	path: kind === "classic" ? ipcRenderer.sendSync("wiki-path") : null,
 	// Only a file the user has dropped or picked has a path. The main process notes that the wiki may show it.
 	filePath: file => {

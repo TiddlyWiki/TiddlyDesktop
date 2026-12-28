@@ -316,7 +316,11 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 			keeper.loaded(record);
 		});
 		// As early as possible, so that no change comes before it
-		contents.on("dom-ready", () => { if(record.kind !== "folder" && contents.getURL() !== "about:blank") { inPage(record, "unsaved", "watch").catch(() => { /* the page has gone */ }); } });
+		contents.on("dom-ready", () => {
+			if(contents.getURL() === "about:blank") { return; }
+			if(record.kind !== "folder") { inPage(record, "unsaved", "watch").catch(() => { /* the page has gone */ }); }
+			inPage(record, "icon").catch(() => { /* the page has gone */ });
+		});
 		contents.on("render-process-gone", (event, {reason}) => { setImmediate(() => revive(record, reason).catch(() => { /* the window has been closed */ })); });
 		contents.on("input-event", (event, input) => { if(input.type !== "mouseMove") { record.input = Date.now(); } if(/Down|gesture.*Tap/i.test(input.type) || input.type === "mouseWheel") { record.touched = true; } });
 		contents.on("did-create-window", child => { record.children++; child.once("closed", () => { record.children--; }); });

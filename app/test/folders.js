@@ -85,6 +85,13 @@ module.exports = async() => {
 		await until(async() => await here.text("Violets") === "blue", "and the other way");
 		await far.remove("Tulips");
 		await until(async() => await here.text("Tulips") === null, "what is deleted goes");
+		const icons = () => phone.told.filter(([event]) => event === "wiki-favicon").map(([, value]) => value), [url, before] = ["wikifolder://" + there, icons().length];
+		await here.put("$:/favicon.ico", PNG.toString("base64"), {type: "image/png"});
+		await until(() => icons().length > before, "the list hears of a favicon");
+		await until(async() => await far.text("$:/favicon.ico"), "which is there");
+		await here.remove("$:/favicon.ico");
+		await until(() => icons().length > before + 1, "and that it has gone");
+		assert.deepEqual(icons().slice(before), [{url, type: "image/png", text: PNG.toString("base64")}, {url}]);
 		// Where somebody is belongs to one device
 		await far.put("$:/StoryList", "", {list: "Violets"});
 		await far.put("Draft of 'Roses'", "whi", {"draft.of": "Roses", "draft.title": "Roses"});
