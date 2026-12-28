@@ -325,6 +325,14 @@ Settings/UserConfig/Open: Konfigurationsordner öffnen
 
 Settings/WikiListTitle: Titel des Fensters mit der Wiki-Liste
 
+Settings/Permissions: Berechtigungen
+Settings/Permissions/Text: Das hast du deinen Wikis außerhalb ihrer eigenen Ordner erlaubt. Wenn du etwas zurücknimmst, wirst du wieder gefragt, sobald du das Wiki das nächste Mal öffnest und es das braucht.
+Settings/Permissions/Show: Darf Dateien aus diesem Ordner zeigen
+Settings/Permissions/Save: Darf in diesem Ordner speichern
+Settings/Permissions/Files: Einzelne Dateien, die du diesem Wiki gegeben hast: $1
+Settings/Permissions/TakeBack: Zurücknehmen
+Settings/Permissions/None: Du hast noch nichts erlaubt.
+
 Settings/Start: Start und Infobereich
 Settings/Start/List: Die Wiki-Liste auch dann zeigen, wenn beim Start Wikis geöffnet werden
 Settings/Start/Hint: Welche das sind, wählst du in der Wiki-Liste: „beim Start öffnen“, unter „erweitert“.

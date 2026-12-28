@@ -3,11 +3,9 @@ Starts, talks to and stops the server process of a folder wiki.
 */
 "use strict";
 const fs = require("fs"), os = require("os"), path = require("path"), http = require("http"), crypto = require("crypto"),
-	{spawn} = require("child_process"), {Readable} = require("stream"), {ask, historyOf} = require("./helper"), foreign = require("./foreign"), {contains} = require("./files"), {say} = require("./texts");
+	{spawn} = require("child_process"), {Readable} = require("stream"), {ask, historyOf} = require("./helper"), foreign = require("./foreign"), {contains, real} = require("./files"), {say} = require("./texts");
 
 const HOP = new Set(["connection", "keep-alive", "transfer-encoding", "host", "origin", "referer", "accept-encoding", "content-length"]);
-// As the system writes it: on Windows and a Mac, the same folder can be written in many ways
-const real = p => { try { return fs.realpathSync.native(p); } catch(e) { return path.resolve(p); } };
 const running = new Set();
 /*
 A sync works with wikis that no window shows, too, see folders.js. It then has a server of its own. Two for the same folder would not know of each other, and one would
@@ -64,7 +62,7 @@ class FolderServer {
 	may. The names are how the wiki calls them. Both are to be remembered. needed: it can not be opened otherwise.
 	*/
 	constructor(folder, {bootPath, data, network = null, onNetworkError = () => {}, keep = true, languages = "", limits = {}, alone = false, outside = [], onOutside = null}) {
-		Object.assign(this, {alone, outside, onOutside, refused: false, anew: false, given: false, asked: new Map(), counter: 0, folder, bootPath, data, network, onNetworkError, languages, history: keep ? historyOf(data, folder) : null, log: "", up: false, heard: 0, limits: Object.assign({}, LIMITS, limits), written: new Map()});
+		Object.assign(this, {alone, outside, onOutside, refused: false, bound: false, anew: false, given: false, asked: new Map(), counter: 0, folder, bootPath, data, network, onNetworkError, languages, history: keep ? historyOf(data, folder) : null, log: "", up: false, heard: 0, limits: Object.assign({}, LIMITS, limits), written: new Map()});
 	}
 
 	// Resolves once the server accepts requests. Safe to call again: restarts a server that has died.
@@ -140,7 +138,7 @@ class FolderServer {
 			child.on("message", m => {
 				this.heard++;
 				if(m.alive) { within(this.limits.ready, "ready"); }
-				if(m.started) { within(this.limits.silent, "listening"); elsewhere = m.outside; }
+				if(m.started) { within(this.limits.silent, "listening"); elsewhere = m.outside; this.bound = !!elsewhere && elsewhere.bound; }
 				if(m.ready && elsewhere && elsewhere.folders.length) {
 					clearInterval(timer);
 					return resolve(this.mayLeave(elsewhere).then(yes => { if(yes) { return this.relaunch(); } if(this.child === child && !this.stopping) { this.up = true; } }));
@@ -183,9 +181,25 @@ class FolderServer {
 	}
 	// Both names are in the list. A link that leads elsewhere by now is a new question.
 	isAllowed(f) { return this.outside.includes(f) && this.outside.includes(real(f)); }
-	async relaunch() {
+	/*
+	The user has taken it back for all but these folders. What the server has accepted is still written, and what comes after that is kept in the wiki, without a question until it is
+	opened again. A wiki that has no place of its own keeps it for as long as it is open. Resolves when nothing can be written there any more: on Android, a page talks to the server itself,
+	and still reaches the old one while that is about to end.
+	*/
+	takeBack(outside) {
+		this.outside = outside;
+		if(this.bound) { return Promise.resolve(); }
+		this.refused = true;
+		if(!this.ready) { return Promise.resolve(); }
+		return new Promise(ended => {
+			const ready = this.ready = this.ready.then(() => this.relaunch(ended));
+			ready.catch(() => { if(this.ready === ready) { this.ready = null; windows.delete(this); } ended(); });
+		});
+	}
+	async relaunch(ended = () => {}) {
 		this.anew = true;
 		try { await this.stop(); } finally { this.anew = false; }
+		ended();
 		if(this.given) { throw over(); }
 		// A sync may have come in between
 		if(!this.alone) { await release(this.folder); }

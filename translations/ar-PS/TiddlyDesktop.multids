@@ -354,6 +354,14 @@ Settings/UserConfig/Open: فتح مجلد إعدادات المستخدم
 
 Settings/WikiListTitle: عنوان نافذة قائمة الويكيات
 
+Settings/Permissions: الأذونات
+Settings/Permissions/Text: هذا ما سمحت به لمواقع الويكي خارج مجلداتها. إذا سحبت إذنًا، فستُسأل من جديد عندما تفتح الويكي في المرة القادمة ويحتاج إليه.
+Settings/Permissions/Show: يمكنه عرض ملفات من هذا المجلد
+Settings/Permissions/Save: يمكنه الحفظ في هذا المجلد
+Settings/Permissions/Files: ملفات منفردة أعطيتها لهذا الويكي: $1
+Settings/Permissions/TakeBack: سحب الإذن
+Settings/Permissions/None: لم تسمح بأي شيء بعد.
+
 Settings/Start: بدء التشغيل وعلبة النظام
 Settings/Start/List: إظهار قائمة الويكيات أيضًا عندما تُفتح ويكيات عند بدء التشغيل
 Settings/Start/Hint: تختار هذه الويكيات في قائمة الويكيات: «فتح عند بدء التشغيل»، ضمن «متقدم».

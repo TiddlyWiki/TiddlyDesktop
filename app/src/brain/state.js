@@ -25,9 +25,14 @@ class State {
 	}
 	setBounds(name, bounds) { this.set("bounds", Object.assign({}, this.data.bounds, {[name]: bounds})); }
 	// Files outside its folder that this wiki may show
-	grant(wiki, target) { this.set("granted", Object.assign({}, this.data.granted, {[wiki]: [...new Set((this.data.granted[wiki] || []).concat(target))]})); }
+	grant(wiki, target) { this.keep("granted", wiki, (this.data.granted[wiki] || []).concat(target)); }
 	// Other folders in which this wiki folder may write
-	letOut(wiki, folders) { this.set("outside", Object.assign({}, this.data.outside, {[wiki]: [...new Set((this.data.outside[wiki] || []).concat(folders))]})); }
+	letOut(wiki, folders) { this.keep("outside", wiki, (this.data.outside[wiki] || []).concat(folders)); }
+	keep(section, wiki, list) {
+		const all = Object.assign({}, this.data[section], {[wiki]: [...new Set(list)]});
+		if(!list.length) { delete all[wiki]; }
+		this.set(section, all);
+	}
 	flush() {
 		if(!this.timer) { return; }
 		clearTimeout(this.timer);

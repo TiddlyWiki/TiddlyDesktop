@@ -81,7 +81,7 @@ A wiki folder needs a `tiddlywiki.info` with the plugins `tiddlywiki/tiddlyweb` 
 **Wiki folders with parts from other folders.** A wiki folder can include other wikis (`includeWikis` in its `tiddlywiki.info`), or name files in other folders (`tiddlywiki.files`). TiddlyWiki saves a change to where the tiddler comes from.
 When you open such a wiki, the program shows you these folders and asks whether the wiki may save there, too:
 
-- **If you allow it,** changes are saved there. You are asked again only when another folder is added.
+- **If you allow it,** changes are saved there. You are asked again only when another folder is added. *Settings → Permissions* shows what you have allowed, and takes it back.
 - **If you do not,** what you change is kept in the wiki itself, and what you delete comes back the next time. You are asked again when you open the wiki again.
 - **A few wikis have no place of their own for changes,** because their `tiddlywiki.files` names only other folders. They can only be opened if you allow it.
 
@@ -250,6 +250,7 @@ Hebrew go from right to left. Except for English and German, the texts were tran
 | Plugins and editions | your own folders with plugins, themes, languages and editions |
 | Speed and memory | the picture of a wiki while it starts, and sleep |
 | Writing | spelling, and its languages |
+| Permissions | in which other folders your wikis may show files or save. *Take back* ends that |
 | Templates | your own templates for new wikis |
 | Wiki List Window Title | the title of the window |
 | Earlier TiddlyDesktop | takes over its list and settings (on a computer) |
@@ -335,6 +336,9 @@ can read what is in its own folder, also other wikis there, and what you have dr
 **Other folders.** If a wiki folder takes a part of itself from other folders, you are asked before it may save there, see [Which wikis it can open](#which-wikis-it-can-open). The question shows where these folders really are, also behind a link with a harmless name.
 The folder in which TiddlyDesktop keeps its own data is never among them.
 
+**Taking it back.** *Settings → Permissions* lists what you have allowed each wiki outside of its folder: showing files, and saving. *Take back* works at once, also while the wiki is open. What it changes after that is kept in the wiki itself, and you are asked again when you open it the next time. (Only a
+wiki that has no place of its own for changes goes on until it is closed.)
+
 **The backstage wiki may do everything** that a program may, so only put plugins into it that you trust. The same holds for wiki folders: plugins in them can have parts that run on Node.js, as with TiddlyWiki itself.
 Once another device can write into a wiki folder, its server is locked in: it can read only this wiki and what belongs to TiddlyWiki, save only in this wiki, and start no other programs.
 
@@ -353,7 +357,6 @@ Once another device can write into a wiki folder, its server is locked in: it ca
 - **No updates by itself,** and no message that there is a new version.
 - **Android on 32-bit devices** is not supported.
 - **Wiki folders that include other wikis** can not be synced, and neither can a file on one device with a folder on another.
-- **Taking back a permission.** There is no setting for the folders in which a wiki may show files or save. On a computer, end the program and delete the entry of the wiki in `state.json`, see [Where it keeps its data](#where-it-keeps-its-data). Then you are asked again.
 - **Plugins that need Node.js in the window of a wiki** do not work there.
 - **The location on a computer:** only the Android app can give it to a wiki. Chromium would ask Google for it, and Google would want a key and a list of the wireless networks around.
 - **Several people in one wiki at the same time**, as in the preview 0.0.23, is not built.

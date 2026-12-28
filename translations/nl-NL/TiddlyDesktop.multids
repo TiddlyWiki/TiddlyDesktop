@@ -324,6 +324,14 @@ Settings/UserConfig/Open: Configuratiemap openen
 
 Settings/WikiListTitle: Titel van het venster met de wikilijst
 
+Settings/Permissions: Machtigingen
+Settings/Permissions/Text: Dit heb je je wiki’s buiten hun eigen mappen toegestaan. Als je iets intrekt, wordt het je opnieuw gevraagd zodra je de wiki de volgende keer opent en die het nodig heeft.
+Settings/Permissions/Show: Mag bestanden uit deze map tonen
+Settings/Permissions/Save: Mag in deze map opslaan
+Settings/Permissions/Files: Losse bestanden die je aan deze wiki hebt gegeven: $1
+Settings/Permissions/TakeBack: Intrekken
+Settings/Permissions/None: Je hebt nog niets toegestaan.
+
 Settings/Start: Starten en systeemvak
 Settings/Start/List: De wikilijst ook tonen als er bij het starten wiki's worden geopend
 Settings/Start/Hint: Welke wiki's dat zijn, kies je in de wikilijst: “openen bij het starten”, onder “geavanceerd”.

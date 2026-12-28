@@ -156,7 +156,7 @@ function serve(ses, record) {
 			if(record.win.isDestroyed()) { return false; }
 			const {response} = await dialog.showMessageBox(record.win, {type: "question", message: say("Wiki/SaveOutside", record.title), detail: needed ? say("Wiki/NoSaveOutside", folders.join(", ")) : folders.join("\n") + "\n\n" + say("Wiki/SaveOutsideHint"),
 				buttons: [say("DontAllow"), say("Allow")], defaultId: 0, cancelId: 0});
-			if(response === 1) { state.letOut(record.path, names.concat(folders)); }
+			if(response === 1) { state.letOut(record.path, names.concat(folders)); tell("allowed"); }
 			return response === 1;
 		}});
 	record.server.start().catch(() => { /* reported by the page request below */ });
@@ -186,7 +186,7 @@ async function mayShow(record, file) {
 	if(!record.asking.has(folder)) {
 		record.asking.set(folder, dialog.showMessageBox(record.win, {type: "question", message: say("Wiki/ShowFiles", record.title), detail: folder,
 			buttons: [say("DontAllow"), say("Allow")], defaultId: 0, cancelId: 0}).then(r => {
-			if(r.response === 1) { state.grant(record.path, folder); } else { record.refused = true; }
+			if(r.response === 1) { state.grant(record.path, folder); tell("allowed"); } else { record.refused = true; }
 		}));
 	}
 	await record.asking.get(folder);
@@ -709,7 +709,7 @@ function listen() {
 	// The user has dropped or picked this file in the wiki, so the wiki may show it from now on
 	ipcMain.on("wiki-given", (event, file) => {
 		const r = mine(event);
-		if(r && r.kind !== "folder" && !files.contains(rootOf(r), file)) { state.grant(r.path, file); }
+		if(r && r.kind !== "folder" && !files.contains(rootOf(r), file)) { state.grant(r.path, file); tell("allowed"); }
 		event.returnValue = true;
 	});
 	// In a wiki folder, it goes where the wiki can show it
@@ -846,7 +846,7 @@ function start(options) {
 	({state, trace, createList, own} = options);
 	const data = app.getPath("userData");
 	library.use({picked: state.data.settings.library});
-	answers = require("./brain/answers")(data, TW_BOOT);
+	answers = Object.assign(require("./brain/answers")(data, TW_BOOT), require("./brain/permissions")(state, tell, wiki => (windows.get(wiki) || {}).server));
 	// Before anything is said: the language of the last time, or of the system at the very first start
 	texts.use(state.data.language || require("./brain/languages").speech(options.first));
 	care = require("./care")({state, data, tell, byContents, saved: file => { if(devices) { devices.saved(file); } }});

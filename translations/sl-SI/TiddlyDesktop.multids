@@ -340,6 +340,14 @@ Settings/UserConfig/Open: Odpri konfiguracijsko mapo
 
 Settings/WikiListTitle: Naslov okna s seznamom wikijev
 
+Settings/Permissions: Dovoljenja
+Settings/Permissions/Text: To ste svojim wikijem dovolili zunaj njihovih lastnih map. Če kaj prekličete, boste znova vprašani, ko boste wiki naslednjič odprli in bo to potreboval.
+Settings/Permissions/Show: Sme prikazovati datoteke iz te mape
+Settings/Permissions/Save: Sme shranjevati v to mapo
+Settings/Permissions/Files: Posamezne datoteke, ki ste jih dali temu wikiju: $1
+Settings/Permissions/TakeBack: Prekliči dovoljenje
+Settings/Permissions/None: Dovolili niste še ničesar.
+
 Settings/Start: Zagon in področje za obvestila
 Settings/Start/List: Pokaži tudi seznam wikijev, kadar se ob zagonu odprejo wikiji
 Settings/Start/Hint: Te wikije izberete na seznamu wikijev: »odpri ob zagonu« pod »napredno«.

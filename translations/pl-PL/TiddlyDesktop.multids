@@ -339,6 +339,14 @@ Settings/UserConfig/Open: Otwórz folder konfiguracji
 
 Settings/WikiListTitle: Tytuł okna z listą wiki
 
+Settings/Permissions: Uprawnienia
+Settings/Permissions/Text: Na to zezwolono twoim wiki poza ich własnymi folderami. Jeśli coś cofniesz, pytanie pojawi się ponownie, gdy następnym razem otworzysz wiki i będzie tego potrzebować.
+Settings/Permissions/Show: Może pokazywać pliki z tego folderu
+Settings/Permissions/Save: Może zapisywać w tym folderze
+Settings/Permissions/Files: Pojedyncze pliki przekazane tej wiki: $1
+Settings/Permissions/TakeBack: Cofnij
+Settings/Permissions/None: Na nic jeszcze nie zezwolono.
+
 Settings/Start: Start i zasobnik systemowy
 Settings/Start/List: Pokazuj także listę wiki, gdy przy starcie otwierają się wiki
 Settings/Start/Hint: Wybierasz je na liście wiki: „otwieraj przy starcie”, w części „zaawansowane”.

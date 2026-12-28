@@ -1471,6 +1471,17 @@ const groups = {
 		await gone(wiki);
 		page = await open(wiki, "folder");
 		ok("and nobody is asked again", await phone.js(page, "$tw.wiki.getTiddlerText('One')+$tw.wiki.getTiddlerText('Two')") === "newold");
+		// Taken back in the settings, while the wiki is open
+		const settings = code => back("(d => { if(!d) { return ''; } " + code + " })(($tw.desktop.windowList.windows.get('$:/TiddlyDesktop/Settings')||{}).container)");
+		await back("$tw.wiki.addTiddler({title:'$:/temp/setings/toc/selectedTiddler',text:'$:/TiddlyDesktop/Settings/Permissions'});$tw.desktop.windowList.openTiddler('$:/TiddlyDesktop/Settings');1");
+		const shown = () => settings("return [...d.querySelectorAll('.td-allowed')].map(e => e.textContent.trim().replace(/\\s+/g, ' ')).join('|');");
+		ok("the settings show what is allowed", await until(async() => { const t = await shown(); return /\/TiddlyDesktop test\/Anderes ?May save in this folder ?Take back$/.test(t); }, 10000), await shown());
+		await settings("d.querySelector('.td-allowed button').click(); return 1;");
+		ok("and take it back", await until(async() => await shown() === "" && await settings("return /You have not allowed anything yet/.test(d.textContent);"), 8000), await shown());
+		await edit(page, "Two", "later");
+		ok("what comes after that is kept in the wiki", await until(() => /later$/.test(text(wiki, "Two.tid")), 15000) && /"old"/.test(text(other, "two.json")), all());
+		phone.back();
+		await until(() => !/Settings/.test(phone.focus()), 3000);
 		phone.back();
 		await gone(wiki);
 	},

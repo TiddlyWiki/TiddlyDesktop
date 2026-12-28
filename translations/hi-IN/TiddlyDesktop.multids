@@ -324,6 +324,14 @@ Settings/UserConfig/Open: उपयोगकर्ता कॉन्फ़ि�
 
 Settings/WikiListTitle: विकि सूची की विंडो का शीर्षक
 
+Settings/Permissions: अनुमतियाँ
+Settings/Permissions/Text: आपने अपने विकी को उनके अपने फ़ोल्डरों के बाहर इन चीज़ों की अनुमति दी है। अगर आप कोई अनुमति वापस लेते हैं, तो अगली बार जब आप विकी खोलेंगे और उसे इसकी ज़रूरत होगी, तब आपसे फिर पूछा जाएगा।
+Settings/Permissions/Show: इस फ़ोल्डर की फ़ाइलें दिखा सकता है
+Settings/Permissions/Save: इस फ़ोल्डर में सहेज सकता है
+Settings/Permissions/Files: अलग-अलग फ़ाइलें जो आपने इस विकी को दी हैं: $1
+Settings/Permissions/TakeBack: वापस लें
+Settings/Permissions/None: आपने अभी तक कोई अनुमति नहीं दी है।
+
 Settings/Start: शुरुआत और सिस्टम ट्रे
 Settings/Start/List: शुरू होने पर विकि खुलें, तब भी विकि सूची दिखाएँ
 Settings/Start/Hint: ये विकि आप विकि सूची में चुनते हैं: “उन्नत” के अंदर “शुरू होने पर खोलें”।

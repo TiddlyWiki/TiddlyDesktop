@@ -33,7 +33,7 @@ async function serve(window, folder, network, onProblem, onOutside) {
 }
 
 // Wikis that are open, by their window: {id, path, url, kind, guard}
-const open = new Map(), answers = require("./brain/answers")(data, boot), keeper = require("./brain/keeper")({data, settings: () => state.data.settings, tell, saved: file => { if(devices) { devices.saved(file); } }, boot, arrived: (file, how) => tell("arrived", {path: file, pull: !!how && !how.again, restart: !!how && how.restart}), pictures: (file, places) => tell("pictures", {path: file, places})});
+const open = new Map(), answers = Object.assign(require("./brain/answers")(data, boot), require("./brain/permissions")(state, event => tell(event, ""), wiki => [...servers.values()].find(server => server.folder === wiki))), keeper = require("./brain/keeper")({data, settings: () => state.data.settings, tell, saved: file => { if(devices) { devices.saved(file); } }, boot, arrived: (file, how) => tell("arrived", {path: file, pull: !!how && !how.again, restart: !!how && how.restart}), pictures: (file, places) => tell("pictures", {path: file, places})});
 const wikiIn = window => { if(!open.has(window)) { throw new Error(say("Phone/Closed")); } return open.get(window); };
 /*
 Sync with a computer. A phone is always one of the devices around it. It is connected while the app can be seen, and the app says when that is.
@@ -132,7 +132,7 @@ const calls = {
 		return serve(window, folder, network, problem, async(folders, names, needed) => {
 			reply(window, false);
 			const yes = await new Promise(done => { questions.set(window, done); tell("save-outside", {window, path: folder, text: needed ? say("Wiki/NoSaveOutside", folders.join(", ")) : folders.join("\n") + "\n\n" + say("Wiki/SaveOutsideHint")}); });
-			if(yes) { state.letOut(folder, names.concat(folders)); }
+			if(yes) { state.letOut(folder, names.concat(folders)); tell("allowed", ""); }
 			return yes;
 		});
 	},
@@ -147,7 +147,7 @@ const calls = {
 	},
 	icon: (wiki, address) => { tell("wiki-favicon", Object.assign({url: wiki.url}, iconAt(state, wiki, address))); },
 	"may-show": ({wiki, file}) => wikis.mayShow(state, wiki, path.resolve(file)),
-	grant: ({wiki, target}) => { if(!files.contains(path.dirname(wiki), target)) { state.grant(wiki, target); } },
+	grant: ({wiki, target}) => { if(!files.contains(path.dirname(wiki), target)) { state.grant(wiki, target); tell("allowed", ""); } },
 	// A file that somebody brings into a wiki folder
 	attach: ({wiki, file}) => attachments.take(wiki, file),
 	backups({path: file}) {

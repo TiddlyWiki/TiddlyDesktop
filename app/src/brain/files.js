@@ -120,4 +120,7 @@ function tidy(file) {
 // Is a text a wiki at all, and which kind? What somebody has written in a tiddler does not count, there a "<" is never written as such.
 const isWiki = text => /<[^<>]*\bid=["']?(?:shadowArea|storeArea|encryptedStoreArea)\b|<[^<>]*\bclass=["']?tiddlywiki-tiddler-store\b/.test(text), kindIn = text => text.includes("shadowArea") && /<[^<>]*\bid=["']?shadowArea\b/.test(text) ? "classic" : "tw5";
 
-module.exports = {EXTENSIONS, isPage, inspect, isWiki, kindIn, versionOf, older, isMedia, isDocument, extensionsFor, typeOf, contains, inside, serveFile, fileUrl, tidy, stampOf};
+// As the system writes it: on Windows and a Mac, the same folder can be written in many ways. A link becomes what it leads to.
+const real = file => { try { return fs.realpathSync.native(file); } catch(e) { return path.resolve(file); } };
+
+module.exports = {real, EXTENSIONS, isPage, inspect, isWiki, kindIn, versionOf, older, isMedia, isDocument, extensionsFor, typeOf, contains, inside, serveFile, fileUrl, tidy, stampOf};

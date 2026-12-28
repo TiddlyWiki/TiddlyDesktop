@@ -48,11 +48,14 @@ function reads(folder, wanted) {
 	return whole(start(folder)) || named.some(one => one.whole ? whole(one.whole) : !!one.isTiddlerFile && new RegExp(one.filesRegExp || "").test("One.tid") && (one.at === wanted || (!!one.searchSubdirectories && isIn(one.at, wanted))));
 }
 
-// Once the wiki has been read: {folders: where it would write but may not, needed: whether it has no place of its own for changes}. An included wiki counts as one folder.
+/*
+Once the wiki has been read: {folders: where it would write but may not, needed: whether it has no place for changes otherwise, bound: whether none is in the wiki itself}.
+An included wiki counts as one folder.
+*/
 function find($tw, folder) {
 	const home = $tw.boot.wikiTiddlersPath, own = homeOf($tw, folder), wikis = [...included(folder)], folders = new Set(own === home ? [] : [home]);
 	for(const {filepath} of Object.values($tw.boot.files)) { if(isOutside(filepath)) { folders.add(wikis.find(wiki => isIn(wiki, filepath)) || path.dirname(filepath)); } }
-	return {folders: [...folders].filter(one => ![...folders].some(other => other !== one && isIn(other, one))), needed: folders.size > 0 && !reads(folder, own)};
+	return {folders: [...folders].filter(one => ![...folders].some(other => other !== one && isIn(other, one))), needed: folders.size > 0 && !reads(folder, own), bound: !reads(folder, isIn(folder, home) ? home : start(folder))};
 }
 
 /*

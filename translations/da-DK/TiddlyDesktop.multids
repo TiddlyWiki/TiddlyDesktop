@@ -324,6 +324,14 @@ Settings/UserConfig/Open: Åbn konfigurationsmappen
 
 Settings/WikiListTitle: Titel på vinduet med wikilisten
 
+Settings/Permissions: Tilladelser
+Settings/Permissions/Text: Det har du tilladt dine wikier uden for deres egne mapper. Hvis du trækker noget tilbage, bliver du spurgt igen, næste gang du åbner wikien, og den har brug for det.
+Settings/Permissions/Show: Må vise filer fra denne mappe
+Settings/Permissions/Save: Må gemme i denne mappe
+Settings/Permissions/Files: Enkelte filer, som du har givet denne wiki: $1
+Settings/Permissions/TakeBack: Træk tilbage
+Settings/Permissions/None: Du har ikke tilladt noget endnu.
+
 Settings/Start: Start og meddelelsesområde
 Settings/Start/List: Vis også wikilisten, når wikier åbnes ved start
 Settings/Start/Hint: Du vælger disse wikier i wikilisten: »åbn ved start« under »avanceret«.

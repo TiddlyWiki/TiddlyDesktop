@@ -324,6 +324,14 @@ Settings/UserConfig/Open: Abrir la carpeta de configuración
 
 Settings/WikiListTitle: Título de la ventana con la lista de wikis
 
+Settings/Permissions: Permisos
+Settings/Permissions/Text: Esto es lo que has permitido a tus wikis fuera de sus propias carpetas. Si retiras algo, se te volverá a preguntar la próxima vez que abras el wiki y lo necesite.
+Settings/Permissions/Show: Puede mostrar archivos de esta carpeta
+Settings/Permissions/Save: Puede guardar en esta carpeta
+Settings/Permissions/Files: Archivos sueltos que has dado a este wiki: $1
+Settings/Permissions/TakeBack: Retirar
+Settings/Permissions/None: Todavía no has permitido nada.
+
 Settings/Start: Inicio y bandeja del sistema
 Settings/Start/List: Mostrar también la lista de wikis cuando se abren wikis al iniciar
 Settings/Start/Hint: Estos wikis se eligen en la lista de wikis: «abrir al iniciar», en «avanzado».

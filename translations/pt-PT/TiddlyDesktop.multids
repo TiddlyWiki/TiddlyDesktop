@@ -324,6 +324,14 @@ Settings/UserConfig/Open: Abrir a pasta de configuração
 
 Settings/WikiListTitle: Título da janela com a lista de wikis
 
+Settings/Permissions: Permissões
+Settings/Permissions/Text: Isto é o que permitiu às suas wikis fora das pastas delas. Se revogar algo, a pergunta será feita de novo da próxima vez que abrir a wiki e ela precisar disso.
+Settings/Permissions/Show: Pode mostrar ficheiros desta pasta
+Settings/Permissions/Save: Pode guardar nesta pasta
+Settings/Permissions/Files: Ficheiros avulsos que deu a esta wiki: $1
+Settings/Permissions/TakeBack: Revogar
+Settings/Permissions/None: Ainda não permitiu nada.
+
 Settings/Start: Início e área de notificação
 Settings/Start/List: Mostrar também a lista de wikis quando se abrem wikis ao iniciar
 Settings/Start/Hint: Escolhe estas wikis na lista de wikis: «abrir ao iniciar», em «avançado».

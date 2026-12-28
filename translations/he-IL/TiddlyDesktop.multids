@@ -333,6 +333,14 @@ Settings/UserConfig/Open: פתיחת תיקיית התצורה
 
 Settings/WikiListTitle: כותרת החלון של רשימת הוויקים
 
+Settings/Permissions: הרשאות
+Settings/Permissions/Text: זה מה שהותר לוויקים מחוץ לתיקיות שלהם. אם מבטלים הרשאה, השאלה תופיע שוב בפעם הבאה שהוויקי ייפתח ויזדקק לה.
+Settings/Permissions/Show: רשאי להציג קבצים מהתיקייה הזאת
+Settings/Permissions/Save: רשאי לשמור בתיקייה הזאת
+Settings/Permissions/Files: קבצים בודדים שניתנו לוויקי הזה: $1
+Settings/Permissions/TakeBack: ביטול ההרשאה
+Settings/Permissions/None: עדיין לא הותר דבר.
+
 Settings/Start: הפעלה ומגש המערכת
 Settings/Start/List: להציג גם את רשימת הוויקים כשוויקים נפתחים עם ההפעלה
 Settings/Start/Hint: בוחרים את הוויקים האלה ברשימת הוויקים: ״פתיחה עם ההפעלה״, תחת ״מתקדם״.

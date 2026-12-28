@@ -201,6 +201,22 @@ exports.startup = function() {
 	desktop.on("library", looked);
 	setTimeout(looked, 1500);
 
+	// ---- What wikis have been allowed outside of their folders, see brain/permissions.js ----
+
+	const ALLOWED = "$:/TiddlyDesktop/Settings/Permissions", SELECTED = "$:/temp/setings/toc/selectedTiddler";
+	async function showAllowed() {
+		const all = await desktop.ask("allowed", wiki.getTiddlersWithTag("wikilist")), order = n => String(n).padStart(4, "0");
+		clear("allowed/");
+		all.forEach((one, i) => [...["Save", "Show"].flatMap(how => one[how].map(folder => ({how, folder}))), ...(one.files ? [{how: "Files", files: String(one.files)}] : [])].forEach((what, n) =>
+			put(Object.assign({title: TEMP + "allowed/" + order(i) + "/" + order(n), where: one.wiki, name: titleOf(one.url || one.wiki)}, what))));
+	}
+	const nowAllowed = () => showAllowed().catch(e => logger.log(e.message));
+	on("take-back", (how, {wiki: where, folder}) => desktop.ask("take-back", where, how, folder || ""));
+	desktop.on("allowed", nowAllowed);
+	// The names are those of the wiki list
+	wiki.addEventListener("change", changes => { if(changes[SELECTED] && wiki.getTiddlerText(SELECTED) === ALLOWED) { nowAllowed(); } });
+	setTimeout(nowAllowed, 1500);
+
 	// ---- The list of an earlier TiddlyDesktop, see brain/earlier.js ----
 
 	const EARLIER = TEMP + "earlier", ANSWER = "$:/config/Quicksilver/Earlier", TAB = "$:/TiddlyDesktop/Settings/Earlier", isOurs = title => ["$:/plugins/tiddlywiki/tiddlydesktop", "$:/plugins/tiddlywiki/quicksilver"].includes(wiki.getShadowSource(title));

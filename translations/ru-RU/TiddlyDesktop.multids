@@ -340,6 +340,14 @@ Settings/UserConfig/Open: Открыть папку конфигурации
 
 Settings/WikiListTitle: Заголовок окна со списком вики
 
+Settings/Permissions: Разрешения
+Settings/Permissions/Text: Это то, что вы разрешили своим вики за пределами их собственных папок. Если отозвать разрешение, вопрос появится снова, когда вы в следующий раз откроете вики и оно ей понадобится.
+Settings/Permissions/Show: Может показывать файлы из этой папки
+Settings/Permissions/Save: Может сохранять в этой папке
+Settings/Permissions/Files: Отдельные файлы, которые вы передали этой вики: $1
+Settings/Permissions/TakeBack: Отозвать
+Settings/Permissions/None: Вы пока ничего не разрешили.
+
 Settings/Start: Запуск и область уведомлений
 Settings/Start/List: Показывать список вики и тогда, когда при запуске открываются вики
 Settings/Start/Hint: Эти вики выбираются в списке вики: «открывать при запуске» в разделе «дополнительно».

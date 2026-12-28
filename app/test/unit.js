@@ -730,6 +730,50 @@ async function elsewhere() {
 		await again.stop();
 		assert(!contains(data, wiki));
 	})));
+	// Taken back in the settings, while the wiki is open
+	{
+		const {State} = require("../src/brain/state"), wiki = path.join(home, "taken"), other = path.join(home, "taken from"), third = path.join(home, "third"), state = new State(path.join(home, "taken.json")), told = [], asked = [];
+		for(const place of [wiki, other, third]) { fs.mkdirSync(path.join(place, "tiddlers"), {recursive: true}); fs.writeFileSync(path.join(place, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: [], includeWikis: place === wiki ? ["../taken from", "../third"] : []})); if(place !== wiki) { fs.writeFileSync(path.join(place, "tiddlers", "x.tid"), "title: " + (place === other ? "One" : "Three") + "\n\nold"); } }
+		// Without this one, nothing would come from there any more in the end, and nobody would have to be asked
+		fs.writeFileSync(path.join(other, "tiddlers", "y.tid"), "title: Four\n\nold");
+		const start = () => new FolderServer(wiki, {bootPath, data, keep: false, outside: state.data.outside[wiki], onOutside: async(folders, names) => { asked.push(folders); state.letOut(wiki, names.concat(folders)); return true; }}), at = place => read(path.join(place, "tiddlers", "x.tid"));
+		let server = start();
+		const {allowed, "take-back": takeBack} = require("../src/brain/permissions")(state, event => told.push(event), folder => folder === wiki ? server : undefined);
+		await ask(server, "PUT", "One", "first");
+		state.grant(wiki, path.join(home, "shown") + path.sep);
+		for(const name of ["a.png", "b.png"]) { state.grant(wiki, path.join(home, name)); }
+		assert.deepEqual(allowed(["wikifolder://" + wiki]), [{wiki, url: "wikifolder://" + wiki, Save: [other, third], Show: [path.join(home, "shown") + path.sep], files: 2}]);
+		// What was accepted a moment before is still written there
+		await ask(server, "PUT", "One", "second");
+		const {child} = server;
+		await takeBack(wiki, "Save", other);
+		assert(child.exitCode !== null && told.length === 1, "it is said to be taken back when it is");
+		await ask(server, "PUT", "Three", "still");
+		assert(/second$/.test(at(other)), at(other));
+		await ask(server, "PUT", "One", "kept");
+		assert(await until(() => /kept$/.test(read(path.join(wiki, "tiddlers", "One.tid"))) && /still$/.test(at(third))), "one is taken back, the other is not");
+		assert(/second$/.test(at(other)) && asked.length === 1, "nobody is asked while it is open");
+		await server.stop();
+		server = start();
+		assert.equal(await textOf(server, "One"), "kept");
+		assert.deepEqual([asked.length, asked[1]], [2, [other]], "but when it is opened again");
+		await server.stop();
+		await takeBack(wiki, "Show", path.join(home, "shown") + path.sep);
+		assert.deepEqual([allowed([])[0].Show, allowed([])[0].files, allowed([])[0].url], [[], 2, ""]);
+		await takeBack(wiki, "Files", "");
+		for(const folder of [other, third]) { await takeBack(wiki, "Save", folder); }
+		assert.deepEqual([allowed([]), state.data.outside, state.data.granted, told.length], [[], {}, {}, 5]);
+		state.flush();
+	}
+	// One that has no place of its own goes on as it is until it is closed
+	{
+		const wiki = path.join(home, "only true"), other = path.join(home, "other only true", "tiddlers"), server = new FolderServer(wiki, {bootPath, data, keep: false, outside: [other]});
+		await server.start();
+		await server.takeBack([]);
+		await ask(server, "PUT", "One", "goes on");
+		assert(await until(() => /goes on$/.test(read(path.join(other, "One.tid")))), "nothing is lost");
+		await server.stop();
+	}
 	if(!posix) { return; }
 	// The name of a link says nothing about where it leads
 	const wiki = path.join(home, "linked"), link = path.join(home, "Harmless"), places = ["first", "second"].map(name => path.join(home, name)), asked = [];

@@ -326,6 +326,14 @@ Settings/UserConfig/Open: Отвори ја папката со конфигур
 
 Settings/WikiListTitle: Наслов на прозорецот со листата со викија
 
+Settings/Permissions: Дозволи
+Settings/Permissions/Text: Ова им го имате дозволено на вашите викија надвор од нивните папки. Ако повлечете нешто, ќе бидете прашани повторно следниот пат кога ќе го отворите викито и ќе му треба.
+Settings/Permissions/Show: Смее да прикажува фајлови од оваа папка
+Settings/Permissions/Save: Смее да зачувува во оваа папка
+Settings/Permissions/Files: Поединечни фајлови што сте му ги дале на ова вики: $1
+Settings/Permissions/TakeBack: Повлечи
+Settings/Permissions/None: Сè уште немате дозволено ништо.
+
 Settings/Start: Стартување и област за известувања
 Settings/Start/List: Прикажи ја и листата со викија кога при стартување се отвораат викија
 Settings/Start/Hint: Овие викија ги избирате во листата со викија: „отвори при стартување“, под „напредно“.

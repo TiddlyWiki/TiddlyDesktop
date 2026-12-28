@@ -331,6 +331,14 @@ Settings/UserConfig/Open: Open user config folder
 
 Settings/WikiListTitle: Wiki List Window Title
 
+Settings/Permissions: Permissions
+Settings/Permissions/Text: This is what you have allowed your wikis outside of their own folders. If you take something back, you are asked again the next time you open the wiki and it needs that.
+Settings/Permissions/Show: May show files from this folder
+Settings/Permissions/Save: May save in this folder
+Settings/Permissions/Files: Single files that you have given to this wiki: $1
+Settings/Permissions/TakeBack: Take back
+Settings/Permissions/None: You have not allowed anything yet.
+
 Settings/Start: Start and tray
 Settings/Start/List: Show the wiki list as well when wikis open at the start
 Settings/Start/Hint: You choose these wikis in the wiki list: “open at the start”, under “advanced”.

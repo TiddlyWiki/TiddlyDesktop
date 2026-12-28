@@ -2374,7 +2374,7 @@ async function including() {
 			fs.mkdirSync(path.join(place, "tiddlers"), {recursive: true});
 			fs.writeFileSync(path.join(place, "tiddlywiki.info"), JSON.stringify(Object.assign({}, basics, place === dir ? {includeWikis: ["../Included " + allow]} : {})));
 		}
-		for(const title of ["Near", "Gone"]) { fs.writeFileSync(path.join(other, "tiddlers", title + ".tid"), "title: " + title + "\n\nold"); }
+		for(const title of ["Near", "Gone", "Untouched"]) { fs.writeFileSync(path.join(other, "tiddlers", title + ".tid"), "title: " + title + "\n\nold"); }
 		const text = (place, title) => { try { return fs.readFileSync(path.join(place, "tiddlers", title + ".tid"), "utf8"); } catch(e) { return ""; } }, edit = (r, title) => js(r, "$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler('" + title + "'), {title: '" + title + "', text: 'new'}, $tw.wiki.getModificationFields())); 1");
 		asked.length = 0;
 		answers.box = allow ? 1 : 0;
@@ -2391,7 +2391,23 @@ async function including() {
 		const again = await open(dir);
 		ok("opened again, " + (allow ? "nobody is asked again" : "the question is there again"), questions().length === (allow ? 1 : 2), JSON.stringify(asked));
 		ok("and all of it is there", await js(again, "['Near','Own','Gone'].map(t => $tw.wiki.getTiddlerText(t, '-')).join()") === "new,new," + (allow ? "-" : "old"));
+		if(!allow) { await close(again); continue; }
+		// The settings show it, and take it back while the wiki is open
+		const S = "$:/TiddlyDesktop/Settings", settings = code => win("backstage://" + S).webContents.executeJavaScript(code), shown = () => settings("document.querySelector('.tc-tabbed-table-of-contents-content').innerText.replace(/\\s+/g, ' ')");
+		await until(() => shell.family.has("backstage") && back("!!(window.$tw && $tw.desktop && $tw.desktop.windowList)"), 15000);
+		await back("$tw.desktop.windowList.openTiddler('" + S + "'); 1");
+		await sees(S, "(a => { if(!a) { return false; } a.click(); return true; })([...document.querySelectorAll('.tc-table-of-contents a')].find(a => a.textContent.trim() === 'Permissions'))", 15000);
+		ok("the settings show what is allowed", await until(async() => { const t = await shown(); return t.includes(dir) && t.includes(other + " May save in this folder Take back"); }, 8000), await shown());
+		await settings("document.querySelector('.td-allowed button').click(); 1");
+		ok("and take it back", await until(async() => /You have not allowed anything yet/.test(await shown()), 6000), await shown());
+		await js(again, "$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler('Near'), {text: 'later'}, $tw.wiki.getModificationFields())); 1");
+		ok("what comes after that is kept in the wiki", await until(() => /later$/.test(text(dir, "Near")), 12000) && /new$/.test(text(other, "Near")), JSON.stringify([text(dir, "Near"), text(other, "Near")]));
+		ok("without a question", questions().length === 1);
 		await close(again);
+		const third = await open(dir);
+		ok("which comes when it is opened again", questions().length === 2 && await js(third, "$tw.wiki.getTiddlerText('Near')") === "later", JSON.stringify(asked));
+		await close(third);
+		win("backstage://" + S).close();
 	}
 	// Leaving while the question is there: nothing hangs, and nothing is allowed
 	const dir = path.join(WORK, "Including false"), show = dialog.showMessageBox;

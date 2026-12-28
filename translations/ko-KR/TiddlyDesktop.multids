@@ -319,6 +319,14 @@ Settings/UserConfig/Open: 사용자 설정 폴더 열기
 
 Settings/WikiListTitle: 위키 목록 창의 제목
 
+Settings/Permissions: 권한
+Settings/Permissions/Text: 위키 자체 폴더 밖에서 허용한 항목입니다. 권한을 취소하면 다음에 위키를 열어 그 권한이 필요할 때 다시 묻습니다.
+Settings/Permissions/Show: 이 폴더의 파일을 표시할 수 있음
+Settings/Permissions/Save: 이 폴더에 저장할 수 있음
+Settings/Permissions/Files: 이 위키에 직접 넣은 파일: $1
+Settings/Permissions/TakeBack: 취소
+Settings/Permissions/None: 아직 허용한 항목이 없습니다.
+
 Settings/Start: 시작 및 시스템 트레이
 Settings/Start/List: 시작할 때 위키가 열려도 위키 목록을 함께 표시
 Settings/Start/Hint: 어떤 위키를 열지는 위키 목록의 “고급”에 있는 “시작할 때 열기”에서 선택합니다.

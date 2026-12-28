@@ -332,6 +332,14 @@ Settings/UserConfig/Open: Otevřít složku s konfigurací
 
 Settings/WikiListTitle: Název okna se seznamem wiki
 
+Settings/Permissions: Oprávnění
+Settings/Permissions/Text: Toto jste svým wiki povolili mimo jejich vlastní složky. Když něco odvoláte, budete dotázáni znovu, až wiki příště otevřete a bude to potřebovat.
+Settings/Permissions/Show: Smí zobrazovat soubory z této složky
+Settings/Permissions/Save: Smí ukládat do této složky
+Settings/Permissions/Files: Jednotlivé soubory, které jste této wiki dali: $1
+Settings/Permissions/TakeBack: Odvolat
+Settings/Permissions/None: Zatím jste nic nepovolili.
+
 Settings/Start: Spuštění a oznamovací oblast
 Settings/Start/List: Zobrazit i seznam wiki, když se při spuštění otevírají wiki
 Settings/Start/Hint: Které to jsou, vyberete v seznamu wiki: „otevřít při spuštění“ v části „pokročilé“.

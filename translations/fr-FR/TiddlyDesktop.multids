@@ -325,6 +325,14 @@ Settings/UserConfig/Open: Ouvrir le dossier de configuration
 
 Settings/WikiListTitle: Titre de la fenêtre de la liste des wikis
 
+Settings/Permissions: Autorisations
+Settings/Permissions/Text: Voici ce que vous avez autorisé à vos wikis en dehors de leurs propres dossiers. Si vous retirez une autorisation, la question vous sera posée à nouveau la prochaine fois que vous ouvrirez le wiki et qu’il en aura besoin.
+Settings/Permissions/Show: Peut afficher des fichiers de ce dossier
+Settings/Permissions/Save: Peut enregistrer dans ce dossier
+Settings/Permissions/Files: Fichiers isolés que vous avez donnés à ce wiki : $1
+Settings/Permissions/TakeBack: Retirer
+Settings/Permissions/None: Vous n’avez encore rien autorisé.
+
 Settings/Start: Démarrage et zone de notification
 Settings/Start/List: Afficher aussi la liste des wikis quand des wikis s’ouvrent au démarrage
 Settings/Start/Hint: Vous choisissez ces wikis dans la liste des wikis : « ouvrir au démarrage », sous « avancé ».

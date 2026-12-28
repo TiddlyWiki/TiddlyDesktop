@@ -324,6 +324,14 @@ Settings/UserConfig/Open: Aperi le dossier de configuration del usator
 
 Settings/WikiListTitle: Titulo del fenestra con le lista de wikis
 
+Settings/Permissions: Permissiones
+Settings/Permissions/Text: Isto es lo que tu ha permittite a tu wikis foras de lor proprie dossiers. Si tu retira alique, on te demanda de novo le proxime vice que tu aperi le wiki e illo ha besonio de isto.
+Settings/Permissions/Show: Pote monstrar files ab iste dossier
+Settings/Permissions/Save: Pote salveguardar in iste dossier
+Settings/Permissions/Files: Files singule que tu ha date a iste wiki: $1
+Settings/Permissions/TakeBack: Retirar
+Settings/Permissions/None: Tu non ha ancora permittite alique.
+
 Settings/Start: Initio e area de notification
 Settings/Start/List: Monstrar anque le lista de wikis quando wikis se aperi al initio
 Settings/Start/Hint: Tu selige iste wikis in le lista de wikis: “aperir al initio”, sub “avantiate”.

@@ -325,6 +325,14 @@ Settings/UserConfig/Open: Apri la cartella di configurazione
 
 Settings/WikiListTitle: Titolo della finestra con l’elenco dei wiki
 
+Settings/Permissions: Permessi
+Settings/Permissions/Text: Questo è ciò che hai consentito ai tuoi wiki al di fuori delle loro cartelle. Se revochi qualcosa, ti verrà chiesto di nuovo la prossima volta che apri il wiki e ne ha bisogno.
+Settings/Permissions/Show: Può mostrare i file di questa cartella
+Settings/Permissions/Save: Può salvare in questa cartella
+Settings/Permissions/Files: Singoli file che hai dato a questo wiki: $1
+Settings/Permissions/TakeBack: Revoca
+Settings/Permissions/None: Non hai ancora consentito nulla.
+
 Settings/Start: Avvio e area di notifica
 Settings/Start/List: Mostra anche l’elenco dei wiki quando all’avvio si aprono dei wiki
 Settings/Start/Hint: Scegli questi wiki nell’elenco dei wiki: “Apri all’avvio”, sotto “Avanzate”.

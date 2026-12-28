@@ -324,6 +324,14 @@ Settings/UserConfig/Open: ਵਰਤੋਂਕਾਰ ਸੰਰੂਪਣ ਫੋਲ�
 
 Settings/WikiListTitle: ਵਿਕੀ ਸੂਚੀ ਦੀ ਵਿੰਡੋ ਦਾ ਸਿਰਲੇਖ
 
+Settings/Permissions: ਇਜਾਜ਼ਤਾਂ
+Settings/Permissions/Text: ਤੁਸੀਂ ਆਪਣੇ ਵਿਕੀਆਂ ਨੂੰ ਉਹਨਾਂ ਦੇ ਆਪਣੇ ਫੋਲਡਰਾਂ ਤੋਂ ਬਾਹਰ ਇਹਨਾਂ ਚੀਜ਼ਾਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿੱਤੀ ਹੈ। ਜੇ ਤੁਸੀਂ ਕੋਈ ਇਜਾਜ਼ਤ ਵਾਪਸ ਲੈਂਦੇ ਹੋ, ਤਾਂ ਅਗਲੀ ਵਾਰ ਜਦੋਂ ਤੁਸੀਂ ਵਿਕੀ ਖੋਲ੍ਹੋਗੇ ਅਤੇ ਉਸਨੂੰ ਇਸਦੀ ਲੋੜ ਹੋਵੇਗੀ, ਤਾਂ ਤੁਹਾਨੂੰ ਦੁਬਾਰਾ ਪੁੱਛਿਆ ਜਾਵੇਗਾ।
+Settings/Permissions/Show: ਇਸ ਫੋਲਡਰ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਦਿਖਾ ਸਕਦਾ ਹੈ
+Settings/Permissions/Save: ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਸੰਭਾਲ ਸਕਦਾ ਹੈ
+Settings/Permissions/Files: ਵੱਖਰੀਆਂ ਫ਼ਾਈਲਾਂ ਜੋ ਤੁਸੀਂ ਇਸ ਵਿਕੀ ਨੂੰ ਦਿੱਤੀਆਂ ਹਨ: $1
+Settings/Permissions/TakeBack: ਵਾਪਸ ਲਓ
+Settings/Permissions/None: ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੱਤੀ।
+
 Settings/Start: ਸ਼ੁਰੂਆਤ ਅਤੇ ਸਿਸਟਮ ਟ੍ਰੇ
 Settings/Start/List: ਸ਼ੁਰੂ ਹੋਣ ’ਤੇ ਵਿਕੀਆਂ ਖੁੱਲ੍ਹਣ, ਤਾਂ ਵੀ ਵਿਕੀ ਸੂਚੀ ਦਿਖਾਓ
 Settings/Start/Hint: ਇਹ ਵਿਕੀਆਂ ਤੁਸੀਂ ਵਿਕੀ ਸੂਚੀ ਵਿੱਚ ਚੁਣਦੇ ਹੋ: “ਉੱਨਤ” ਹੇਠਾਂ “ਸ਼ੁਰੂ ਹੋਣ ’ਤੇ ਖੋਲ੍ਹੋ”।

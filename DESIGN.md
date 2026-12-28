@@ -142,7 +142,7 @@ Rules:
 - A window may write only its own file, plus Classic's backups beside it.
 - The server of a wiki folder may write only into that folder. For what the wiki takes from elsewhere (`includeWikis`, `tiddlywiki.files`, `default-tiddler-location`), the user is asked once. The server
   says what it is after it has read the wiki (`outside.js`), before any page has it, and starts again with more rights if the answer is yes. The answer is kept with the real path, so a link that leads elsewhere later is a new question.
-  The folder with the program's own data is never asked about. A wiki that another device may write into gets none of this.
+  The settings can take it back (`permissions.js`): the server finishes what it has accepted, and starts again with less rights. The folder with the program's own data is never asked about. A wiki that another device may write into gets none of this.
 - A wiki may read its own folder, and files the user has dropped or picked in it. For other pictures, sound,
   video and PDFs elsewhere, the user is asked once per folder. Nothing else is readable.
 - A folder wiki that is closed right after an edit finishes saving instead of asking about unsaved changes.

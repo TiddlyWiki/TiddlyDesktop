@@ -324,6 +324,14 @@ Settings/UserConfig/Open: باز کردن پوشه‌ی پیکربندی کار�
 
 Settings/WikiListTitle: عنوان پنجره‌ی فهرست ویکی‌ها
 
+Settings/Permissions: مجوزها
+Settings/Permissions/Text: این‌ها چیزهایی است که بیرون از پوشه‌های خود ویکی‌ها به آن‌ها اجازه داده‌اید. اگر چیزی را پس بگیرید، دفعه‌ی بعد که ویکی را باز کنید و به آن نیاز داشته باشد، دوباره از شما پرسیده می‌شود.
+Settings/Permissions/Show: اجازه دارد فایل‌های این پوشه را نمایش دهد
+Settings/Permissions/Save: اجازه دارد در این پوشه ذخیره کند
+Settings/Permissions/Files: فایل‌های تکی که به این ویکی داده‌اید: $1
+Settings/Permissions/TakeBack: پس گرفتن
+Settings/Permissions/None: هنوز به چیزی اجازه نداده‌اید.
+
 Settings/Start: شروع و ناحیه‌ی اعلان
 Settings/Start/List: نمایش فهرست ویکی‌ها حتی وقتی هنگام شروع ویکی‌هایی باز می‌شوند
 Settings/Start/Hint: این ویکی‌ها را در فهرست ویکی‌ها انتخاب می‌کنید: «باز شدن هنگام شروع»، زیر «پیشرفته».

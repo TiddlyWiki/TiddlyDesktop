@@ -324,6 +324,14 @@ Settings/UserConfig/Open: Άνοιγμα φακέλου ρυθμίσεων χρ�
 
 Settings/WikiListTitle: Τίτλος του παραθύρου με τη λίστα των wiki
 
+Settings/Permissions: Άδειες
+Settings/Permissions/Text: Αυτά έχεις επιτρέψει στα wiki σου έξω από τους δικούς τους φακέλους. Αν ανακαλέσεις κάτι, θα ερωτηθείς ξανά την επόμενη φορά που θα ανοίξεις το wiki και θα το χρειαστεί.
+Settings/Permissions/Show: Μπορεί να δείχνει αρχεία από αυτόν τον φάκελο
+Settings/Permissions/Save: Μπορεί να αποθηκεύει σε αυτόν τον φάκελο
+Settings/Permissions/Files: Μεμονωμένα αρχεία που έδωσες σε αυτό το wiki: $1
+Settings/Permissions/TakeBack: Ανάκληση
+Settings/Permissions/None: Δεν έχεις επιτρέψει τίποτα ακόμη.
+
 Settings/Start: Εκκίνηση και περιοχή ειδοποιήσεων
 Settings/Start/List: Να εμφανίζεται και η λίστα των wiki όταν ανοίγουν wiki κατά την εκκίνηση
 Settings/Start/Hint: Επιλέγεις αυτά τα wiki στη λίστα των wiki: «άνοιγμα κατά την εκκίνηση», στα «προηγμένα».

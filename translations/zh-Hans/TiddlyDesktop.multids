@@ -319,6 +319,14 @@ Settings/UserConfig/Open: 打开用户配置文件夹
 
 Settings/WikiListTitle: 维基列表窗口的标题
 
+Settings/Permissions: 权限
+Settings/Permissions/Text: 这是您允许各维基在其自身文件夹之外进行的操作。如果您收回某项权限，下次打开该维基且需要时会再次询问您。
+Settings/Permissions/Show: 可以显示此文件夹中的文件
+Settings/Permissions/Save: 可以保存到此文件夹
+Settings/Permissions/Files: 您提供给此维基的单个文件：$1
+Settings/Permissions/TakeBack: 收回
+Settings/Permissions/None: 您尚未允许任何操作。
+
 Settings/Start: 启动和系统托盘
 Settings/Start/List: 启动时打开维基的情况下，也显示维基列表
 Settings/Start/Hint: 您可以在维基列表中选择这些维基：“高级”下的“启动时打开”。

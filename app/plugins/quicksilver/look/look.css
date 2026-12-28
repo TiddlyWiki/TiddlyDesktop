@@ -207,6 +207,8 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-folder { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; max-width: 620px; margin: 0 0 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .td-backstage-tiddler-window .td-folder .tc-muted { grid-row: 2; font-size: calc(var(--size) * 0.867); }
 .td-backstage-tiddler-window .td-folder button { grid-column: 2; grid-row: 1 / 3; }
+.td-backstage-tiddler-window .td-allowed-wiki { margin: 24px 0 8px; }
+.td-backstage-tiddler-window .td-allowed-wiki .tc-muted { font-size: calc(var(--size) * 0.867); }
 .td-backstage-tiddler-window .td-folder.td-line { min-height: 34px; }
 .td-backstage-tiddler-window .td-folder.td-line button { grid-row: 1; }
 

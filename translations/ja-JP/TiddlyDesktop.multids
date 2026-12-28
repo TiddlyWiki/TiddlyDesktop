@@ -319,6 +319,14 @@ Settings/UserConfig/Open: ユーザー設定フォルダーを開く
 
 Settings/WikiListTitle: Wiki 一覧ウィンドウのタイトル
 
+Settings/Permissions: 許可
+Settings/Permissions/Text: Wiki 自身のフォルダーの外で許可した内容です。取り消すと、次に Wiki を開いてそれが必要になったときに、もう一度確認されます。
+Settings/Permissions/Show: このフォルダーのファイルを表示できます
+Settings/Permissions/Save: このフォルダーに保存できます
+Settings/Permissions/Files: この Wiki に渡した個別のファイル: $1
+Settings/Permissions/TakeBack: 取り消す
+Settings/Permissions/None: まだ何も許可していません。
+
 Settings/Start: 起動と通知領域
 Settings/Start/List: 起動時に Wiki を開くときも Wiki 一覧を表示する
 Settings/Start/Hint: どの Wiki を開くかは、Wiki 一覧の「詳細」にある「起動時に開く」で選びます。

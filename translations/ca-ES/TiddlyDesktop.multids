@@ -324,6 +324,14 @@ Settings/UserConfig/Open: Obre la carpeta de configuració
 
 Settings/WikiListTitle: Títol de la finestra de la llista de wikis
 
+Settings/Permissions: Permisos
+Settings/Permissions/Text: Això és el que heu permès als vostres wikis fora de les seves carpetes. Si retireu un permís, se us tornarà a preguntar la pròxima vegada que obriu el wiki i el necessiti.
+Settings/Permissions/Show: Pot mostrar fitxers d’aquesta carpeta
+Settings/Permissions/Save: Pot desar en aquesta carpeta
+Settings/Permissions/Files: Fitxers solts que heu donat a aquest wiki: $1
+Settings/Permissions/TakeBack: Retira
+Settings/Permissions/None: Encara no heu permès res.
+
 Settings/Start: Inici i àrea de notificació
 Settings/Start/List: Mostra també la llista de wikis quan s’obren wikis en iniciar
 Settings/Start/Hint: Trieu aquests wikis a la llista de wikis: «obre en iniciar», a «avançat».
