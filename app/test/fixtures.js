@@ -5,6 +5,7 @@ Fetches the real, historical TiddlyWiki files the tests open and save. Pinned by
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), dir = path.join(__dirname, "fixtures");
 const FILES = {
 	"classic-2.10.2.html": ["https://classic.tiddlywiki.com/empty.html", "88e7996916d79acd44b81e39e5224668df1d56de7cc1edfa19ad9d1b5a212c50"],
+	"classic-2.3.0.html": ["https://classic.tiddlywiki.com/archive/empty.2.3.0.html", "68330687ffd8d8d4630ef8ac88488315afa72187e30b56a88b61d2dc45d38c95"],
 	"classic-2.4.1.html": ["https://classic.tiddlywiki.com/archive/empty.2.4.1.html", "cbc4c47d7a778b48450146a5c8f517be871e9895fe2a1e139bd4f643e69e95e1"],
 	"classic-2.6.5.html": ["https://classic.tiddlywiki.com/archive/empty.2.6.5.html", "88c9ee1890778a516267dd577c4407ffef37d465743718213baed73f8ad25ba3"],
 	"tw5-5.1.0.html": ["https://tiddlywiki.com/archive/empty/Empty-TiddlyWiki-5.1.0.html", "a9979667cda266d485b9ad65208a59d3cd7ec88b9f931a4fd9b39b804fd118e2"],

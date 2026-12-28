@@ -8,20 +8,43 @@ const fs = require("fs"), path = require("path"), {say} = require("./texts"), {i
 const pause = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
 // Errors that mean "this folder will not take a temp file or a rename", where writing in place is
-// still worth trying. A full disk is deliberately not among them: writing in place truncates the
-// wiki first, so on a full disk it would destroy the only good copy.
+// still worth trying. A full disk is deliberately not among them: there the old wiki is better left alone.
 const IN_PLACE_OK = new Set(["EACCES", "EPERM", "EBUSY", "EXDEV", "ENOTSUP"]);
+
+/*
+Write into the same file, for where a rename is not possible or not wanted. If that fails half way, as on a full disk, the old text
+comes back. `spare` is a copy of the new text beside it: there in case the computer stops meanwhile, and gone first when room is needed.
+*/
+function overwrite(target, text, spare) {
+	let before = null;
+	try { before = fs.readFileSync(target); } catch(e) { /* a new file */ }
+	const fd = fs.openSync(target, before ? "r+" : "w"), put = bytes => {
+		for(let at = 0; at < bytes.length;) { at += fs.writeSync(fd, bytes, at, bytes.length - at, at); }
+		fs.ftruncateSync(fd, bytes.length);
+		fs.fsyncSync(fd);
+	};
+	try {
+		put(Buffer.from(text));
+	} catch(e) {
+		if(spare) { fs.rmSync(spare, {force: true}); }
+		if(before) { put(before); }
+		throw e;
+	} finally {
+		fs.closeSync(fd);
+	}
+}
 
 /*
 Write via a temp file and an atomic rename, so the file is only ever the old wiki or the new one.
 The real path is resolved first: renaming over a symlink would replace the link, not the wiki.
+A file with a second name, a hard link, would lose that with a rename, so the text goes into the file itself.
 */
 function writeWiki(file, text) {
 	if(typeof text !== "string" || !text) { throw new Error(say("Save/Empty")); }
-	let target = file, mode = null;
+	let target = file, mode = null, linked = false;
 	try { target = fs.realpathSync(file); } catch(e) { /* a new file has no real path yet */ }
 	fs.mkdirSync(path.dirname(target), {recursive: true});
-	try { mode = fs.statSync(target).mode & 0o777; } catch(e) { /* new file */ }
+	try { const stat = fs.statSync(target); mode = stat.mode & 0o777; linked = stat.nlink > 1; } catch(e) { /* new file */ }
 	const temp = path.join(path.dirname(target), "." + path.basename(target) + ".tdsave");
 	try {
 		const fd = fs.openSync(temp, "w");
@@ -30,6 +53,10 @@ function writeWiki(file, text) {
 			fs.fsyncSync(fd);
 		} finally {
 			fs.closeSync(fd);
+		}
+		if(linked) {
+			overwrite(target, text, temp);
+			return fs.unlinkSync(temp);
 		}
 		if(mode !== null) { fs.chmodSync(temp, mode); }
 		// Windows virus scanners and sync clients hold files open briefly
@@ -45,7 +72,7 @@ function writeWiki(file, text) {
 	} catch(e) {
 		try { fs.unlinkSync(temp); } catch(e2) { /* never created */ }
 		if(!IN_PLACE_OK.has(e.code)) { throw e; }
-		fs.writeFileSync(target, text);
+		overwrite(target, text);
 	}
 }
 

@@ -120,7 +120,7 @@ and `%`; content contains Japanese text and `</script>`.
 |---|---|---|---|
 | TW5 file, 5.1.23 and later | its real `file://` address | `$tw.customSaver`, TW5's official host hook | 5.1.23, 5.2.7, 5.3.6, 5.5.0-prerelease |
 | TW5 file, older | its real `file://` address | the TiddlyFox protocol | 5.1.0, 5.1.11, 5.1.17, 5.1.22 |
-| Classic file | its real `file://` address | `window.saveFile` / `loadFile` / `getLocalPath` from the host | 2.4.1, 2.6.5, 2.10.2 |
+| Classic file | its real `file://` address | `window.saveFile` / `loadFile` / `getLocalPath` from the host | 2.3.0, 2.4.1, 2.6.5, 2.10.2 |
 | Folder wiki | its own `http-wiki://` origin | TiddlyWiki's own `--listen` server and sync adaptor | 5.5.0-prerelease |
 
 The program comes with TiddlyWiki 5.5.0-prerelease, and with 5.5.0 as soon as that is released. The prerelease is not on
@@ -128,13 +128,15 @@ npm, so `app/package.json` names a commit of TiddlyWiki's `master`. New wikis an
 
 Rules:
 
-- One save function: temp file, fsync, atomic rename. Keep the preview's symlink and file-mode handling.
+- One save function: temp file, fsync, atomic rename. Keep the preview's symlink and file-mode handling. A file with hard links is written
+  in place, or its other names would keep the old wiki (issue 348).
 - A window may write only its own file, plus Classic's backups beside it.
 - A wiki may read its own folder, and files the user has dropped or picked in it. For other pictures, sound,
   video and PDFs elsewhere, the user is asked once per folder. Nothing else is readable.
 - A folder wiki that is closed right after an edit finishes saving instead of asking about unsaved changes.
 - Failure is always reported to the wiki, so it stays marked as unsaved.
-- A full disk must never cost the old wiki: writing in place is only tried when the folder refuses a temp file.
+- A full disk must never cost the old wiki: writing in place is only tried when the folder refuses a temp file, or for hard links after the
+  temp file has been written. If it fails half way, the old text is put back.
 - A folder wiki's server is stopped only after it has written everything. It accepts edits a moment before
   they reach the disk, so killing it with the window would lose the last one.
 - If that server dies, the next one first gets every edit the dead one had accepted in its last 10 seconds. The page

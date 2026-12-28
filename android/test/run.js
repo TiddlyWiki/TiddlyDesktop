@@ -218,7 +218,7 @@ const groups = {
 	async current() { phone.fresh(); phone.start(); await live(); for(const v of ["5.1.23", "5.3.6"]) { await tw5(v, path.join(FIX, "tw5-" + v + ".html")); } await tw5("current", EMPTY); },
 	async classic() {
 		phone.fresh(); phone.start(); await live();
-		for(const v of ["2.4.1", "2.6.5", "2.10.2"]) {
+		for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) {
 			const file = HOME + "/50% ü/classic " + v + " ü#1.html";
 			phone.push(path.join(FIX, "classic-" + v + ".html"), file);
 			let wiki = await open(file, "classic");

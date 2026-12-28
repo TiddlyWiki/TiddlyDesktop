@@ -203,6 +203,7 @@ function versions() {
 	assert.deepEqual(fixture("tw5-5.1.0"), {kind: "tw5", version: "5.1.0"});
 	assert.deepEqual(fixture("tw5-5.3.6"), {kind: "tw5", version: "5.3.6"});
 	assert.deepEqual(fixture("classic-2.4.1"), {kind: "classic", version: "2.4.1"});
+	assert.deepEqual(fixture("classic-2.3.0"), {kind: "classic", version: "2.3.0"});
 	assert.deepEqual(fixture("classic-2.10.2"), {kind: "classic", version: "2.10.2"});
 	assert.equal(fixture("missing"), null);
 	for(const [a, b, old] of [["5.4.1", "5.5.0-prerelease", true], ["5.5.0-prerelease", "5.5.0", true], ["5.5.0", "5.5.0-prerelease", false], ["5.5.0-prerelease", "5.5.0-prerelease", false], ["5.10.0", "5.9.9", false], ["5.1.9", "5.1.10", true], ["1.2", "1.3", true], ["1.2", "1.2.0", false], ["1.2", "1.2.1", true]]) { assert.equal(files.older(a, b), old, a + " " + b); }
@@ -612,6 +613,23 @@ try {
 		writeWiki(link, "through link");
 		assert.ok(fs.lstatSync(link).isSymbolicLink(), "the link is still a link");
 		assert.equal(fs.readFileSync(file, "utf8"), "through link");
+	}
+	{
+		// A second name for the same file, as people make for their backups, stays one
+		reset();
+		const other = path.join(dir, "second name.html"), full = Object.assign(new Error("ENOSPC: no space left"), {code: "ENOSPC"}), put = fs.writeSync;
+		fs.linkSync(file, other);
+		for(const text of ["longer than before ü", "short"]) {
+			writeWiki(file, text);
+			assert.deepEqual([fs.readFileSync(file, "utf8"), fs.readFileSync(other, "utf8"), fs.statSync(file).nlink], [text, text, 2]);
+		}
+		let calls = 0;
+		fs.writeSync = (fd, bytes, from, length, at) => { if(calls++ === 0) { return put(fd, bytes, from, 4, at); } if(calls === 2) { throw full; } return put(fd, bytes, from, length, at); };
+		assert.throws(() => writeWiki(file, "much longer than the one before"), /ENOSPC/);
+		fs.writeSync = put;
+		assert.deepEqual([calls, fs.readFileSync(file, "utf8"), fs.readFileSync(other, "utf8")], [3, "short", "short"], "and a full disk does no harm there either");
+		fs.unlinkSync(other);
+		assert.deepEqual(left(), []);
 	}
 	// A disk that fills up half way must leave the old wiki whole
 	reset();
