@@ -2,7 +2,7 @@
 Runs after npm install, and again before start, test and packaging when something it depends on has changed.
 
 1. Fetch the Electron binary if npm did not: recent versions of npm skip the install scripts of dependencies.
-2. Take the TiddlyDesktop plugin from ../plugins into the library folder TiddlyWiki loads it from.
+2. Take the TiddlyDesktop plugin from plugins into the library folder TiddlyWiki loads it from.
    The Quicksilver plugin goes beside it: the look of the landing page, and the parts that are new.
 3. Collect the languages: which ones TiddlyWiki has, and the texts of TiddlyDesktop in them, from ../translations.
 4. Render the empty single-file wiki for new wikis, and the wiki list for the very first start, in each language. All are generated from the bundled TiddlyWiki, so they always match it.
@@ -16,7 +16,7 @@ let electron = null;
 try { electron = path.dirname(require.resolve("electron/package.json")); } catch(e) { /* production install */ }
 if(electron && !fs.existsSync(path.join(electron, "path.txt"))) { execFileSync(process.execPath, [path.join(electron, "install.js")], {stdio: "inherit"}); }
 
-const tw = path.dirname(require.resolve("tiddlywiki/package.json")), out = path.resolve(__dirname, "..", "resources"), plugins = path.resolve(__dirname, "..", "..", "plugins"), translations = path.resolve(plugins, "..", "translations"),
+const tw = path.dirname(require.resolve("tiddlywiki/package.json")), out = path.resolve(__dirname, "..", "resources"), plugins = path.resolve(__dirname, "..", "plugins"), translations = path.resolve(__dirname, "..", "..", "translations"),
 	{version} = require("../package.json"), stamp = path.join(out, "stamp.json");
 const inputs = [path.join(plugins, "tiddlydesktop"), path.join(plugins, "quicksilver"), translations].flatMap(folder => fs.readdirSync(folder, {recursive: true}).map(f => path.join(folder, f))).concat(__filename, path.join(__dirname, "..", "src", "brain", "speak.js"), path.join(__dirname, "..", "src", "brain", "languages.js"), path.join(tw, "package.json"), path.join(__dirname, "..", "package.json"));
 const now = JSON.stringify(inputs.map(f => { const s = fs.statSync(f); return [f, s.size, s.mtimeMs]; }));

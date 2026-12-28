@@ -379,8 +379,8 @@ npm run dist            # installers for this system
 | `src/shim/` | The save functions that each wiki gets |
 | `scripts/prepare.js` | Makes `resources/`: the plugins, the languages, the empty wiki. Runs by itself when it is needed |
 | `test/` | `unit.js` and its parts for the brain, `e2e.js` for the whole program |
-| [`../plugins/tiddlydesktop/`](../plugins/tiddlydesktop) | The wiki list itself: the plugin of the earlier TiddlyDesktop, changed only so that it can be translated |
-| [`../plugins/quicksilver/`](../plugins/quicksilver) | Its look, and everything that is new in it |
+| `plugins/tiddlydesktop/` | The wiki list itself: a copy of the plugin of the earlier TiddlyDesktop, changed only so that it can be translated |
+| `plugins/quicksilver/` | Its look, and everything that is new in it |
 | [`../translations/`](../translations) | The texts in all languages |
 | [`../android/`](../android) | The Android app |
 

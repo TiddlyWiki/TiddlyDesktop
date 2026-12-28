@@ -1,0 +1,9 @@
+title: $:/TiddlyDesktop/Help/Introduction
+caption: {{$:/language/TiddlyDesktop/Help/Introduction}}
+tags: $:/TiddlyDesktop/Help
+
+{{$:/language/TiddlyDesktop/Help/Introduction/Text}}
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/i3Bggkm7paA" frameborder="0" allowfullscreen></iframe>
+
+<$text text={{{ [{$:/language/TiddlyDesktop/Help/Introduction/Version}split[$1]join{$:/TiddlyDesktop/version}] }}}/>

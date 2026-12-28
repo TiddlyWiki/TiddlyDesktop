@@ -1,0 +1,9 @@
+title: WikiListToolbar
+
+<div class="td-toolbar">
+<$list filter="[all[tiddlers+shadows]tag[toolbar]]" variable="toolbar">
+<div class="td-toolbar-item">
+<$transclude tiddler=<<toolbar>>/>
+</div>
+</$list>
+</div>

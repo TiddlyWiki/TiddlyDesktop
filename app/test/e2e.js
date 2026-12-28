@@ -392,7 +392,7 @@ async function wikilist() {
 	const url = "wikifile://" + seeded, row = u => "[...document.querySelectorAll('.td-wikilist-item')].find(r => r.querySelector('.td-wiki-url').textContent.trim() === " + JSON.stringify(u) + ")",
 		click = (u, button) => page("(" + row(u) + ").querySelector('.td-wikilist-button-" + button + "').click(); 1");
 	ok("the backstage window boots TiddlyWiki, hidden, on Node and the DOM", await back("!!($tw.node && $tw.browser && $tw.version)") && !win("backstage").isVisible());
-	ok("the plugin is the original", await back("$tw.wiki.getTiddlerText('WikiListRow') === null || !!$tw.wiki.getTiddler('$:/plugins/tiddlywiki/tiddlydesktop')") && same(path.join(__dirname, "..", "..", "plugins", "tiddlydesktop"), path.join(__dirname, "..", "resources", "plugins", "tiddlywiki", "tiddlydesktop")));
+	ok("the plugin is the original", await back("$tw.wiki.getTiddlerText('WikiListRow') === null || !!$tw.wiki.getTiddler('$:/plugins/tiddlywiki/tiddlydesktop')") && same(path.join(__dirname, "..", "plugins", "tiddlydesktop"), path.join(__dirname, "..", "resources", "plugins", "tiddlywiki", "tiddlydesktop")));
 	ok("the ghost was up before TiddlyWiki", await page("window.early.ghost && !window.early.tw"));
 	ok("a click in the ghost opens the wiki", await until(() => shell.windows.size === 1, 5000));
 	ok("what was typed into the ghost is not lost", await until(() => page("!document.getElementById('td-ghost') && document.querySelector('.td-search input').value === 'typed early'"), 3000));

@@ -1,0 +1,10 @@
+title: $:/TiddlyDesktop/Settings/UserConfig
+caption: {{$:/language/TiddlyDesktop/Settings/UserConfig}}
+tags: $:/TiddlyDesktop/Settings
+
+{{$:/language/TiddlyDesktop/Settings/UserConfig/Text}}
+
+<$button>
+<$action-sendmessage $message="tiddlydesktop-open-config-folder" $param="USER_CONFIG_FOLDER"/>
+<$text text={{$:/language/TiddlyDesktop/Settings/UserConfig/Open}}/>
+</$button>

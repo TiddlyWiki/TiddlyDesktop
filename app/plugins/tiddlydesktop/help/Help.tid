@@ -1,0 +1,7 @@
+title: $:/TiddlyDesktop/Help
+page-title: <$text text={{$:/language/TiddlyDesktop/Help/Window}}/>
+list: $:/TiddlyDesktop/Help/Introduction $:/TiddlyDesktop/Help/Usage $:/TiddlyDesktop/Help/Internals $:/TiddlyDesktop/Help/Development
+
+<$importvariables filter="[[$:/core/macros/toc]]">
+<$macrocall $name="toc-tabbed-internal-nav" tag="$:/TiddlyDesktop/Help" selectedTiddler="$:/temp/help/toc/selectedTiddler" unselectedText="<p><$text text={{$:/language/TiddlyDesktop/Help/Select}}/></p>" missingText="<p><$text text={{$:/language/TiddlyDesktop/Settings/Missing}}/></p>"/>
+</$importvariables>

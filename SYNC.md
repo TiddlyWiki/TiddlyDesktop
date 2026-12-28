@@ -13,7 +13,7 @@ other files that belong to them.
 | `app/src/brain/foreign.js` | what a wiki folder may do that another device can write into |
 | `app/src/care.js`, and `Shell.kt` on the phone | an open wiki shows what a sync has brought |
 | `Scan.kt`, `page/scan.html` on the phone | the camera reads the code. What decodes it is part of TiddlyWiki's QR code plugin |
-| `plugins/quicksilver` | *Devices* in the settings, *sync* in the wiki list, the window to decide in |
+| `app/plugins/quicksilver` | *Devices* in the settings, *sync* in the wiki list, the window to decide in |
 
 ## What it is like
 

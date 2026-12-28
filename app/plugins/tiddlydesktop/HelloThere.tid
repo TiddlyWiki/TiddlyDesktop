@@ -1,0 +1,16 @@
+title: HelloThere
+
+\define folder()
+<$button>
+<$action-sendmessage $message="tiddlydesktop-open-config-folder" $param="USER_CONFIG_FOLDER"/>
+<$text text={{$:/language/TiddlyDesktop/Backstage/ThisFolder}}/>
+</$button>
+\end
+
+{{$:/language/TiddlyDesktop/Backstage/Welcome}}
+
+* WikiListWindow, which is made up of
+** WikiListToolbar
+** WikiList
+* [[$:/TiddlyDesktop/Settings]]
+* [[$:/TiddlyDesktop/Help]]

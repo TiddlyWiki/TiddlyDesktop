@@ -189,7 +189,7 @@ const groups = {
 		const plugin = await back("JSON.stringify($tw.wiki.getTiddlerData('$:/plugins/tiddlywiki/tiddlydesktop').tiddlers)"), $tw = require("../../app/node_modules/tiddlywiki/boot/boot.js").TiddlyWiki();
 		$tw.boot.argv = [path.join(__dirname, "..", "..", "app", "node_modules", "tiddlywiki", "editions", "empty")];
 		$tw.boot.boot();
-		const original = JSON.parse($tw.loadPluginFolder(path.join(__dirname, "..", "..", "plugins", "tiddlydesktop")).text).tiddlers, here = JSON.parse(plugin);
+		const original = JSON.parse($tw.loadPluginFolder(path.join(__dirname, "..", "..", "app", "plugins", "tiddlydesktop")).text).tiddlers, here = JSON.parse(plugin);
 		ok("the plugin is the original", Object.keys(original).every(t => JSON.stringify(original[t]) === JSON.stringify(here[t]) || t === "$:/TiddlyDesktop/version"), Object.keys(original).filter(t => JSON.stringify(original[t]) !== JSON.stringify(here[t])));
 		for(const [button, tiddler, text] of [["Settings", "$:/TiddlyDesktop/Settings", /Backups[^]*Version\s*\d/], ["Help", "$:/TiddlyDesktop/Help", /Introduction/]]) {
 			await page("[...document.querySelectorAll('.td-toolbar button')].find(b=>b.textContent.trim()===" + JSON.stringify(button) + ").click();1");

@@ -8,7 +8,7 @@ Linux machine.
 
 1. Very fast.
 2. Full TiddlyWiki5 functionality, with the TiddlyWiki core unmodified.
-3. The landing page is the original one: the `plugins/tiddlydesktop` plugin, changed only so that it can be translated, in a TiddlyWiki5 that
+3. The landing page is the original one: `app/plugins/tiddlydesktop`, a copy of its plugin that was changed only so that it can be translated, in a TiddlyWiki5 that
    the hidden backstage window boots on Node. The palette and theme chosen there style it.
 4. Saving works for TW5 single files, TiddlyWiki Classic single files, and folder wikis through the Node server.
 5. Windows, macOS (including older versions) and Linux.
@@ -164,7 +164,7 @@ Traps already found:
 
 ## The look
 
-The landing page keeps its original structure. A second plugin, `plugins/quicksilver`, is loaded beside the original one.
+The landing page keeps its original structure. A second plugin, `app/plugins/quicksilver`, is loaded beside the original one.
 It gives the page its look and adds what is new.
 
 - **The palette and the theme of the backstage wiki decide.** All colours come from the palette, also those that some

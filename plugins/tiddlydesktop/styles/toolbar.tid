@@ -18,20 +18,7 @@ tags: $:/tags/Stylesheet
 
 .td-toolbar-item {
     display: inline-block;
-    position: relative;
-    margin-inline-end: 1em;
-}
-
-/* TiddlyWiki puts a menu at the left end of its button, and writes the place on the element itself. From right to left, it has to be the right end. */
-@media (min-width: 601px) {
-	[dir=rtl] .td-toolbar-item > .tc-popup { left: auto !important; right: 0; }
-}
-
-/* In a narrow window there is no room beside the button */
-@media (max-width: 600px) {
-	.td-toolbar-item { position: static; }
-	.td-toolbar-item > .tc-popup { top: calc(100% - 12px) !important; left: 16px !important; right: 16px; }
-	.td-toolbar-item > .tc-popup > .tc-drop-down { min-width: 0; max-width: none; white-space: normal; }
+    margin-right: 1em;
 }
 
 .td-logo {

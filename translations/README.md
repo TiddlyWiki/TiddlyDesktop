@@ -1,7 +1,7 @@
 # Translating TiddlyDesktop
 
 Each folder here has the texts of TiddlyDesktop in one language, and is named like the language in TiddlyWiki:
-`de-DE`, `fr-FR`, `zh-Hans`. The English originals are in `plugins/tiddlydesktop/language`. Everything comes from
+`de-DE`, `fr-FR`, `zh-Hans`. The English originals are in `app/plugins/tiddlydesktop/language`. Everything comes from
 these files: the wiki list, the settings, the help, the menus and messages of the program, and the Android app.
 
 TiddlyWiki's own texts are not here. They come with TiddlyWiki, which has its own way to translate them:
@@ -12,7 +12,7 @@ These translations are made by machine, and only the German one has been looked 
 
 ## A new language
 
-1. Copy `plugins/tiddlydesktop/language` to a folder here with the name of the language. TiddlyWiki must have this language.
+1. Copy `app/plugins/tiddlydesktop/language` to a folder here with the name of the language. TiddlyWiki must have this language.
 2. Translate what comes after the colon in `TiddlyDesktop.multids`, one text per line, and the text of the `.tid` files
    below their empty line. Keep the names before the colon, and the `title:` lines.
 3. Run `npm test` in `app`. It says which texts are missing and where something in a text has got lost. `npm start` shows

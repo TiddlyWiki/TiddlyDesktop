@@ -1,20 +1,20 @@
 title: $:/TiddlyDesktop/Settings/Templates
-caption: {{$:/language/TiddlyDesktop/Settings/Templates}}
+caption: Templates
 tags: $:/TiddlyDesktop/Settings
 
 <$list filter="[all[tiddlers+shadows]tag[template]]">
 <div style="margin-bottom:1em;padding:0.5em;background:white;">
 <div style="float:right;">
 <$list filter="[<currentTiddler>is[shadow]is[missing]]" variable="ignore" emptyMessage="""
-<$button tooltip={{$:/language/TiddlyDesktop/Settings/Templates/DeleteHint}} class="tc-btn-invisible td-button">
+<$button tooltip="Delete this template" class="tc-btn-invisible td-button">
 <$action-deletetiddler $tiddler=<<currentTiddler>>/>
-{{$:/core/images/delete-button}} <$text text={{$:/language/TiddlyDesktop/Settings/Templates/Delete}}/>
+{{$:/core/images/delete-button}} Delete
 </$button>
 """>
-<span class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Settings/Templates/BuiltIn}}/></span>
+<span class="tc-muted">(built-in)</span>
 </$list>
 </div>
-<div><$transclude field="caption" mode="inline"/></div>
+<div><$text text={{!!caption}}/></div>
 <div class="tc-muted">
 <$list filter="[<currentTiddler>get[source]prefix[http]]" variable="ignore" emptyMessage="<$text text={{!!source}}/>">
 <$link><$text text={{!!source}}/></$link>
@@ -23,29 +23,29 @@ tags: $:/TiddlyDesktop/Settings
 </div>
 </$list>
 
-!! <$text text={{$:/language/TiddlyDesktop/Settings/Templates/New}}/>
+!! Add a new template
 
-''<$text text={{$:/language/TiddlyDesktop/Settings/Templates/Caption}}/>'' <$edit-text tag="input" tiddler="$:/temp/newtemplate/caption" default=""/>
+''Caption'': <$edit-text tag="input" tiddler="$:/temp/newtemplate/caption" default=""/>
 
-''<$text text={{$:/language/TiddlyDesktop/Settings/Templates/Source}}/>'' <$edit-text tag="input" tiddler="$:/temp/newtemplate/source" default=""/>
+''Source'': <$edit-text tag="input" tiddler="$:/temp/newtemplate/source" default=""/>
 
-<$list filter="[{$:/temp/newtemplate/source}prefix[http://]] ~[{$:/temp/newtemplate/source}prefix[https://]] ~[{$:/temp/newtemplate/source}prefix[wikifile://]] ~[{$:/temp/newtemplate/source}prefix[wikifolder://]]" variable="ignore" emptyMessage="<button disabled><$text text={{$:/language/TiddlyDesktop/Settings/Templates/Invalid}}/></button>">
+<$list filter="[{$:/temp/newtemplate/source}prefix[http://]] ~[{$:/temp/newtemplate/source}prefix[https://]] ~[{$:/temp/newtemplate/source}prefix[wikifile://]] ~[{$:/temp/newtemplate/source}prefix[wikifolder://]]" variable="ignore" emptyMessage="<button disabled>Invalid source</button>">
 <$button>
-<$text text={{$:/language/TiddlyDesktop/Settings/Templates/Add}}/>
+Add Template
 <$action-createtiddler $basetitle="$:/TiddlyDesktop/Templates/Custom" caption={{$:/temp/newtemplate/caption}} source={{$:/temp/newtemplate/source}} tags="template"/>
 <$action-setfield $tiddler="$:/temp/newtemplate/caption" $value=""/>
 <$action-setfield $tiddler="$:/temp/newtemplate/source" $value=""/>
 </$button>
 </$list>
 
-<$text text={{$:/language/TiddlyDesktop/Settings/Templates/Patterns}}/>
+The source must match one of these patterns:
 
 * `wikifile://<path-to-wiki-file>`
 * `wikifolder://<path-to-wiki-folder>`
 * `http://<url-of-wiki-file>`
 * `https://<url-of-wiki-file>`
 
-<$text text={{$:/language/TiddlyDesktop/Settings/Templates/Examples}}/>
+Examples:
 
 ```
 wikifile:///Users/jobloggs/files/wiki.html

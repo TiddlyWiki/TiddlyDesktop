@@ -1,0 +1,12 @@
+title: $:/TiddlyDesktop/Help/Backups
+caption: {{$:/language/TiddlyDesktop/Help/Backups}}
+tags: $:/TiddlyDesktop/Help/Usage
+
+\define settings()
+<$button>
+<$action-sendmessage $message="tiddlydesktop-add-wiki-url" $param="backstage://$:/TiddlyDesktop/Settings"/>
+{{$:/core/images/options-button}} <$text text={{$:/language/TiddlyDesktop/Toolbar/Settings}}/>
+</$button>
+\end
+
+{{$:/language/TiddlyDesktop/Help/Backups/Text}}

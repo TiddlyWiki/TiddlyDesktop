@@ -28,7 +28,7 @@ function translations() {
 	assert.equal(say("he-IL", {a: "$1: $2"})("a", "Wiki", 3), "\u2068Wiki\u2069: 3", "a name stays together where the text goes the other way");
 
 	// Everything the pages and the program say
-	const folders = ["plugins/tiddlydesktop", "plugins/quicksilver", "app/src"], asked = new Map(), read = [];
+	const folders = ["app/plugins/tiddlydesktop", "app/plugins/quicksilver", "app/src"], asked = new Map(), read = [];
 	for(const folder of folders) { for(const f of fs.readdirSync(path.join(root, folder), {recursive: true})) { if(/\.(?:tid|js|html|css)$/.test(f)) { read.push([path.join(folder, f), fs.readFileSync(path.join(root, folder, f), "utf8")]); } } }
 	for(const [file, text] of read) {
 		for(const m of text.matchAll(/\$:\/language\/TiddlyDesktop\/([\w/]+)(?=[\]}"'!|\s])/g)) { if(!m[1].endsWith("/")) { asked.set(m[1], file); } }

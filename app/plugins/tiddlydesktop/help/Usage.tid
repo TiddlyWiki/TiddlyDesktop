@@ -1,0 +1,5 @@
+title: $:/TiddlyDesktop/Help/Usage
+caption: {{$:/language/TiddlyDesktop/Help/Usage}}
+tags: $:/TiddlyDesktop/Help
+
+{{$:/language/TiddlyDesktop/Help/Usage/Text}}

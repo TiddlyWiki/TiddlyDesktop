@@ -12,14 +12,14 @@ tags: $:/tags/Stylesheet
 
 .td-wikilist .td-wikilist-item {
 	border: none;
-	border-inline-start: 5px solid transparent;
+	border-left: 5px solid transparent;
 	margin: 0 0 1em 0;
     box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
     background: <<colour wikilist-item>>;
 }
 
 .td-wikilist .td-wikilist-item:hover {
-	border-inline-start: 5px solid <<colour wikilist-item-border-hover>>;
+	border-left: 5px solid <<colour wikilist-item-border-hover>>;
     box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.3);
 }
 
@@ -66,17 +66,6 @@ tags: $:/tags/Stylesheet
 	color: <<colour wikilist-url>>;
 }
 
-/* An address goes from left to right in every language */
-[dir=rtl] .td-wikilist .td-wiki-url {
-	direction: ltr;
-	text-align: right;
-}
-
-.td-wikilist .td-wiki-update {
-	margin-inline-start: 0.6em;
-	text-decoration: underline;
-}
-
 .td-wikilist .td-wikilist-item .td-wiki-toolbar {
 	font-size: 0.8em;
 	margin-top: 0.5em;
@@ -87,7 +76,7 @@ tags: $:/tags/Stylesheet
 
 .td-wikilist .td-wiki-toolbar-item {
 	display: inline-block;
-	margin-inline-end: 1em;
+	margin-right: 1em;
 }
 
 .td-wikilist .td-wikilist-button-open {

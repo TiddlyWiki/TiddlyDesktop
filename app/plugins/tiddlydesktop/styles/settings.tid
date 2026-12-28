@@ -1,0 +1,8 @@
+title: $:/TiddlyDesktop/styles/settings
+tags: $:/tags/Stylesheet
+
+\rules only filteredtranscludeinline transcludeinline macrodef macrocallinline
+
+.td-big-textarea {
+	width: 100%;
+}

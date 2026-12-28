@@ -1,0 +1,119 @@
+title: $:/TiddlyDesktop/styles/wikilist
+tags: $:/tags/Stylesheet
+
+\rules only filteredtranscludeinline transcludeinline macrodef macrocallinline
+
+.td-wikilist {
+	padding: 1em;
+	background: <<colour wikilist-background>>;
+	width: 100%;
+	margin: 0;
+}
+
+.td-wikilist .td-wikilist-item {
+	border: none;
+	border-inline-start: 5px solid transparent;
+	margin: 0 0 1em 0;
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+    background: <<colour wikilist-item>>;
+}
+
+.td-wikilist .td-wikilist-item:hover {
+	border-inline-start: 5px solid <<colour wikilist-item-border-hover>>;
+    box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.3);
+}
+
+.td-wikilist .td-wikilist-item .td-wikilist-thumbnail {
+	display: inline-block;
+	vertical-align: top;
+	margin: 12px 0 12px 12px;
+}
+
+.td-wikilist .td-wikilist-item .td-wikilist-thumbnail button {
+	display: inline-block;
+	width: 70px;
+	height: 70px;
+}
+
+.td-wikilist .td-wikilist-item .td-wikilist-thumbnail button img {
+	pointer-events: none;
+	display: inline-block;
+	width: auto;
+	height: auto;
+	max-width: 64px;
+	max-height: 64px;
+}
+
+.td-wikilist .td-wikilist-info {
+	display: inline-block;
+	vertical-align: top;
+	margin: 12px;
+	color: <<colour wikilist-info>>;
+}
+
+.td-wikilist .td-wiki-title {
+	font-weight: bold;
+	color: <<colour wikilist-title>>;
+}
+
+.td-wikilist .td-wiki-title svg {
+	width: 1.2em;
+	height: 1.2em;
+	fill: <<colour wikilist-title-svg>>;
+}
+
+.td-wikilist .td-wiki-url {
+	color: <<colour wikilist-url>>;
+}
+
+/* An address goes from left to right in every language */
+[dir=rtl] .td-wikilist .td-wiki-url {
+	direction: ltr;
+	text-align: right;
+}
+
+.td-wikilist .td-wiki-update {
+	margin-inline-start: 0.6em;
+	text-decoration: underline;
+}
+
+.td-wikilist .td-wikilist-item .td-wiki-toolbar {
+	font-size: 0.8em;
+	margin-top: 0.5em;
+}
+
+.td-wikilist .td-wikilist-item:hover .td-wiki-toolbar {
+}
+
+.td-wikilist .td-wiki-toolbar-item {
+	display: inline-block;
+	margin-inline-end: 1em;
+}
+
+.td-wikilist .td-wikilist-button-open {
+	background-color: <<colour wikilist-button-open>>;
+}
+
+.td-wikilist .td-wikilist-button-open:hover {
+	background-color: <<colour wikilist-button-open-hover>>;
+}
+
+.td-wikilist .td-wikilist-button-reveal {
+	background-color: <<colour wikilist-button-reveal>>;
+}
+
+.td-wikilist .td-wikilist-button-reveal:hover {
+	background-color: <<colour wikilist-button-reveal-hover>>;
+}
+
+.td-wikilist .td-wikilist-button-remove {
+	background-color: <<colour wikilist-button-remove>>;
+}
+
+.td-wikilist .td-wikilist-button-remove:hover {
+	background-color: <<colour wikilist-button-remove-hover>>;
+}
+
+.td-wikilist-info .td-wiki-toolbar .tc-add-tag-name input {
+	border: none;
+}
