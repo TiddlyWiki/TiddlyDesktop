@@ -449,6 +449,7 @@ App/Wiki/StillNotSaved: 该维基未能保存。
 
 App/NoPage: 此版本没有 $1 页面
 App/NoPageHint: Chromium 的命令行开关仍然可用：启动 TiddlyDesktop 时将其加到命令行中，例如 --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop 会将每个维基与您计算机的其余部分隔离开。您的系统不允许此文件夹中的程序这样做，因此 TiddlyDesktop 没有启动。请改为安装 .deb 软件包，或在终端中用下面这一行允许一次：
 
 App/Changed/Outside: “$1”已在此窗口之外被更改。
 App/Changed/OutsideHint: 重新加载即可查看这些更改。如果直接继续，保存时会将它们与您的更改合并。

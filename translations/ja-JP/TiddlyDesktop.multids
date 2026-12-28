@@ -449,6 +449,7 @@ App/Wiki/StillNotSaved: Wiki は保存されていません。
 
 App/NoPage: このバージョンには $1 のページがありません
 App/NoPageHint: Chromium のコマンドラインスイッチは引き続き使えます。TiddlyDesktop を起動するときにコマンドラインに追加してください。例: --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop は、それぞれの Wiki をコンピューターのほかの部分から切り離して動かします。お使いのシステムは、このフォルダーにあるプログラムにそれを許可していないため、TiddlyDesktop は起動しませんでした。代わりに .deb パッケージをインストールするか、ターミナルで次の行を一度だけ実行して許可してください:
 
 App/Changed/Outside: 「$1」がこのウィンドウの外で変更されました。
 App/Changed/OutsideHint: 変更を見るには、再読み込みしてください。このまま続けると、保存するときにあなたの変更と統合されます。

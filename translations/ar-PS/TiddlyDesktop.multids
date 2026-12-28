@@ -484,6 +484,7 @@ App/Wiki/StillNotSaved: لم يُحفظ الويكي.
 
 App/NoPage: لا توجد في هذا الإصدار صفحة للعنوان $1
 App/NoPageHint: ما زالت خيارات Chromium تعمل: أضفها إلى سطر الأوامر عند بدء تشغيل TiddlyDesktop، مثلًا: TiddlyDesktop --force-device-scale-factor=1.5
+App/NoSandbox: يعزل TiddlyDesktop كل ويكي عن بقية حاسوبك. نظامك لا يسمح بذلك لبرنامج موجود في هذا المجلد، ولهذا لم يبدأ TiddlyDesktop. ثبّت حزمة ‎.deb بدلًا من ذلك، أو اسمح به مرة واحدة بهذا السطر في الطرفية:
 
 App/Changed/Outside: عُدِّل الويكي «$1» خارج هذه النافذة.
 App/Changed/OutsideHint: أعد تحميله لترى التغييرات. وإذا تابعت من دونها، فستُدمج مع تغييراتك عند الحفظ.

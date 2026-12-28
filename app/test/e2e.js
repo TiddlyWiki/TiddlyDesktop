@@ -34,7 +34,8 @@ if(group === "wikilist") {
 }
 if(group === "lifecycle") {
 	fs.copyFileSync(EMPTY, seeded);
-	process.argv.push(seeded);
+	// As the file managers of Linux write it
+	process.argv.push(pathToFileURL(seeded).href);
 }
 // Two wikis that open at the start, and one that is not there any more
 const DAILY = ["Täglich", "Auch", "Weg"].map(name => path.join(WORK, name + ".html"));

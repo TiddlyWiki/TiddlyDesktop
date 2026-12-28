@@ -470,6 +470,7 @@ App/Wiki/StillNotSaved: Wiki ni bil shranjen.
 
 App/NoPage: Ta različica nima strani za $1
 App/NoPageHint: Stikala Chromiuma vseeno delujejo: dodajte jih v ukazno vrstico, ko zaženete TiddlyDesktop, na primer --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop drži vsak wiki ločeno od preostalega računalnika. Vaš sistem tega ne dovoli programu v tej mapi, zato se TiddlyDesktop ni zagnal. Namesto tega namestite paket .deb ali to enkrat dovolite s to vrstico v terminalu:
 
 App/Changed/Outside: Wiki »$1« je bil spremenjen zunaj tega okna.
 App/Changed/OutsideHint: Znova ga naložite, da vidite spremembe. Če nadaljujete brez njih, se ob shranjevanju združijo z vašimi.

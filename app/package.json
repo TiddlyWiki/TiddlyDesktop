@@ -4,8 +4,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "A very fast desktop home for TiddlyWiki 5 and TiddlyWiki Classic",
+  "homepage": "https://github.com/TiddlyWiki/TiddlyDesktop",
   "license": "BSD-3-Clause",
   "main": "src/main.js",
+  "desktopName": "tiddlydesktop-quicksilver.desktop",
   "scripts": {
     "postinstall": "node scripts/prepare.js",
     "prestart": "node scripts/prepare.js start",
@@ -27,6 +29,7 @@
     "electron-builder": "^26.0.0"
   },
   "build": {
+    "extends": "./scripts/for-linux.js",
     "appId": "com.tiddlywiki.tiddlydesktop.quicksilver",
     "directories": { "output": "dist", "buildResources": "build" },
     "artifactName": "TiddlyDesktop-Quicksilver-${version}-${os}-${arch}.${ext}",
@@ -40,7 +43,13 @@
     "electronLanguages": ["en-US"],
     "toolsets": { "appimage": "1.0.3" },
     "fileAssociations": [{ "ext": ["html", "htm", "tw", "twd"], "name": "TiddlyWiki", "role": "Editor", "rank": "Alternate" }],
-    "linux": { "target": ["AppImage", "tar.gz"], "category": "Office", "icon": "../icons/app-icon512.png" },
+    "afterAllArtifactBuild": "./scripts/tar.js",
+    "linux": { "target": ["AppImage", "deb"], "category": "Office", "icon": "../icons/app-icon512.png", "syncDesktopName": true, "desktop": { "entry": { "Name": "TiddlyDesktop Quicksilver" } }, "synopsis": "A home for TiddlyWiki on the desktop", "maintainer": "TiddlyWiki community (https://github.com/TiddlyWiki/TiddlyDesktop)" },
+    "deb": {
+      "mimeTypes": ["text/html"],
+      "packageCategory": "text",
+      "depends": ["libgtk-3-0", "libnotify4", "libnss3", "libxss1", "libxtst6", "xdg-utils", "libatspi2.0-0", "libuuid1", "libsecret-1-0", "libgbm1", "libasound2t64 | libasound2"]
+    },
     "mac": { "identity": "-", "hardenedRuntime": false, "target": ["dmg", "zip"], "category": "public.app-category.productivity", "icon": "../icons/app-icon1024.png" },
     "win": { "target": ["nsis", "zip"], "icon": "../icons/app-icon256.png" }
   }

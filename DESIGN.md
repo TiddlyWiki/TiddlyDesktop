@@ -99,6 +99,9 @@ on Linux; no Mac has been tried yet.
 - **What the plugin needs from its host**, `$tw.desktop`, is rebuilt in `src/backstage/`: `windowList`,
   `backstageWindow`, `gui`. So are three things of NW.js: `File.path`, and the browse widget's `nwsaveas` and
   `nwdirectory`. `File.path` also works inside wikis, where TiddlyWiki's external attachments depend on it.
+- **Packages for Linux** (issues 14, 247, 323). Chromium needs user namespaces for its sandbox, and Ubuntu since 23.10 gives them only to programs with an AppArmor profile. The `deb` brings one. Where
+  there are no user namespaces at all, it makes `chrome-sandbox` belong to root instead. Its folder has no space in its name, as Chromium does not find that helper otherwise. The `tar.gz` starts
+  through a script, because without a sandbox Chromium ends before anything of ours runs. The AppImage starts itself with `--no-sandbox` there.
 - **Tray**: the original's icon and menu. As in the original, the program ends with its last window.
 - **Instant start**: the main process puts the wiki list window up before it loads anything else. The window
   first shows its *ghost*, the list as last seen (at the very first start, an empty list rendered when the app

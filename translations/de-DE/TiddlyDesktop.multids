@@ -455,6 +455,7 @@ App/Wiki/StillNotSaved: Das Wiki wurde nicht gespeichert.
 
 App/NoPage: Diese Version hat keine Seite für $1
 App/NoPageHint: Die Schalter von Chromium funktionieren trotzdem: Gib sie auf der Befehlszeile an, wenn du TiddlyDesktop startest, zum Beispiel --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop hält jedes Wiki vom Rest deines Computers fern. Dein System erlaubt das einem Programm in diesem Ordner nicht, deshalb ist TiddlyDesktop nicht gestartet. Installiere stattdessen das .deb-Paket, oder erlaube es einmalig mit dieser Zeile in einem Terminal:
 
 App/Changed/Outside: „$1“ wurde außerhalb dieses Fensters geändert.
 App/Changed/OutsideHint: Lade es neu, um die Änderungen zu sehen. Wenn du ohne sie weitermachst, werden sie beim Speichern mit deinen zusammengeführt.

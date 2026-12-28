@@ -463,6 +463,7 @@ App/Wiki/StillNotSaved: הוויקי לא נשמר.
 
 App/NoPage: בגרסה הזאת אין דף עבור $1
 App/NoPageHint: האפשרויות של Chromium עדיין פועלות: אפשר להוסיף אותן לשורת הפקודה שמפעילה את TiddlyDesktop, למשל: TiddlyDesktop --force-device-scale-factor=1.5
+App/NoSandbox: ‏TiddlyDesktop מפריד כל ויקי משאר המחשב. המערכת שלך לא מתירה זאת לתוכנה שנמצאת בתיקייה הזאת, ולכן TiddlyDesktop לא הופעל. אפשר להתקין במקום זאת את חבילת ה־‎.deb, או להתיר זאת פעם אחת בעזרת השורה הזאת במסוף:
 
 App/Changed/Outside: הוויקי ״$1״ השתנה מחוץ לחלון הזה.
 App/Changed/OutsideHint: כדי לראות את השינויים צריך לטעון אותו מחדש. אם ממשיכים בלעדיהם, הם ימוזגו עם השינויים שלך בזמן השמירה.

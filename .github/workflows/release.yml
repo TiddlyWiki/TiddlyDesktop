@@ -48,7 +48,7 @@ jobs:
             - **Mac, macOS 13 or newer:** `mac-arm64.dmg` for Apple processors, `mac-x64.dmg` for Intel.
             - **Mac, macOS 10.15 to 12:** `older-mac-x64.dmg`.
               After the first try to open it: *System Settings*, *Privacy & Security*, *Open Anyway*. On older ones, open it with the right mouse button.
-            - **Linux:** make the `AppImage` executable and start it, or unpack the `tar.gz` and start `tiddlydesktop-quicksilver`.
+            - **Linux:** on Ubuntu, Debian, Mint and the like, install the `deb`: `sudo apt install ./` and its name. Everywhere else, make the `AppImage` executable and start it, or unpack the `tar.gz` and start `tiddlydesktop-quicksilver`.
             - **Android 7 or newer:** open the `apk` on the phone and allow it to be installed. If an earlier build is installed already, remove that first, because each one has a key of its own. This also deletes what the app keeps itself: the wiki list, settings, earlier versions, and changes that were not saved. The wikis stay.
 
             `SHA256SUMS.txt` has the checksum of each file, to see whether a download is complete and unchanged: `sha256sum --ignore-missing -c SHA256SUMS.txt` on Linux, `shasum -a 256 <file>` on a Mac, `Get-FileHash <file>` in the PowerShell of Windows.
@@ -102,6 +102,10 @@ jobs:
         run: |
           npm run dist -- --linux --x64 --publish never
           node test/packaged.js dist/linux-unpacked/tiddlydesktop-quicksilver
+          # As somebody would install it, with Ubuntu's rule that only programs it knows get a sandbox. It was switched off above
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1
+          sudo apt-get install -y ./dist/*.deb
+          node test/packaged.js /usr/bin/tiddlydesktop-quicksilver
       - name: Build for Windows
         if: runner.os == 'Windows'
         run: |
@@ -126,7 +130,7 @@ jobs:
         run: |
           shopt -s nullglob
           files=()
-          for f in {dist,older}/TiddlyDesktop-Quicksilver-*; do case "$f" in *.AppImage|*.tar.gz|*.exe|*.zip|*.dmg) files+=("$f");; esac; done
+          for f in {dist,older}/TiddlyDesktop-Quicksilver-*; do case "$f" in *.AppImage|*.deb|*.tar.gz|*.exe|*.zip|*.dmg) files+=("$f");; esac; done
           ls -l "${files[@]}"
           gh release upload "$TAG" "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
 

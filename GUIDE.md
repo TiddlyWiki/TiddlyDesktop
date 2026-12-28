@@ -12,7 +12,8 @@ None of the files is signed, so every system warns about them once.
 | Windows 10 or newer | `win-x64.exe`, or `win-x64.zip` to run it without installing | In the blue window: *More info*, then *Run anyway* |
 | Mac, macOS 13 or newer | `mac-arm64.dmg` for Apple processors, `mac-x64.dmg` for Intel | Try to open it once, then *System Settings*, *Privacy & Security*, *Open Anyway* |
 | Mac, macOS 10.15 to 12 | `older-mac-x64.dmg` | Open it with the right mouse button |
-| Linux | `linux-x86_64.AppImage`, or `linux-x64.tar.gz` | Make the AppImage executable: `chmod +x` and its name |
+| Ubuntu, Debian, Mint | `linux-amd64.deb` | Install it: `sudo apt install ./` and its name |
+| Other Linux | `linux-x86_64.AppImage`, or `linux-x64.tar.gz` | Make the AppImage executable: `chmod +x` and its name |
 | Android 7 or newer | `android-arm64.apk` | Allow the installation, and then the access to all files: your wikis are files |
 
 The version for older Macs has an older browser in it that gets no security updates any more. Take it only if the other one does not start.

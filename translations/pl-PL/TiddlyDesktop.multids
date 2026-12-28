@@ -469,6 +469,7 @@ App/Wiki/StillNotSaved: Wiki nie została zapisana.
 
 App/NoPage: Ta wersja nie ma strony $1
 App/NoPageHint: Flagi Chromium nadal działają: dodaj je w wierszu poleceń, gdy uruchamiasz TiddlyDesktop, na przykład --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop trzyma każdą wiki z dala od reszty twojego komputera. Twój system nie pozwala na to programowi w tym folderze, dlatego TiddlyDesktop się nie uruchomił. Zainstaluj zamiast tego pakiet .deb albo zezwól na to jeden raz tym wierszem w terminalu:
 
 App/Changed/Outside: Wiki „$1” została zmieniona poza tym oknem.
 App/Changed/OutsideHint: Wczytaj ją ponownie, aby zobaczyć zmiany. Jeśli będziesz pracować dalej bez nich, zostaną połączone z twoimi przy zapisywaniu.

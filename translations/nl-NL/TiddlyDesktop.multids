@@ -454,6 +454,7 @@ App/Wiki/StillNotSaved: De wiki is niet opgeslagen.
 
 App/NoPage: Deze versie heeft geen pagina voor $1
 App/NoPageHint: De vlaggen van Chromium werken nog wel: geef ze op de opdrachtregel mee wanneer je TiddlyDesktop start, bijvoorbeeld --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop houdt elke wiki gescheiden van de rest van je computer. Je systeem staat dat niet toe aan een programma in deze map, dus is TiddlyDesktop niet gestart. Installeer in plaats daarvan het .deb-pakket, of sta het één keer toe met deze regel in een terminal:
 
 App/Changed/Outside: “$1” is buiten dit venster gewijzigd.
 App/Changed/OutsideHint: Laad de wiki opnieuw om de wijzigingen te zien. Als je zonder die wijzigingen doorgaat, worden ze bij het opslaan met die van jou samengevoegd.

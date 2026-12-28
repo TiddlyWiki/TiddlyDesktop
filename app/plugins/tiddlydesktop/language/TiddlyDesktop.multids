@@ -463,6 +463,7 @@ App/Wiki/StillNotSaved: The wiki has not been saved.
 
 App/NoPage: This version has no page for $1
 App/NoPageHint: Chromium's switches still work: add them to the command line when you start TiddlyDesktop, for example --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop keeps each wiki apart from the rest of your computer. Your system does not allow that to a program in this folder, so TiddlyDesktop has not started. Install the .deb package instead, or allow it once with this line in a terminal:
 
 App/Changed/Outside: “$1” has been changed outside this window.
 App/Changed/OutsideHint: Load it again to see the changes. If you go on without, they are brought together with yours when you save.

@@ -454,6 +454,7 @@ App/Wiki/StillNotSaved: A wiki não foi salva.
 
 App/NoPage: Esta versão não tem uma página para $1
 App/NoPageHint: As opções do Chromium continuam funcionando: adicione-as à linha de comando ao iniciar o TiddlyDesktop, por exemplo --force-device-scale-factor=1.5
+App/NoSandbox: O TiddlyDesktop mantém cada wiki separada do resto do seu computador. O seu sistema não permite isso a um programa que está nesta pasta, por isso o TiddlyDesktop não foi iniciado. Instale o pacote .deb ou permita isso uma única vez com esta linha em um terminal:
 
 App/Changed/Outside: A wiki “$1” foi alterada fora desta janela.
 App/Changed/OutsideHint: Recarregue a wiki para ver as alterações. Se você continuar sem recarregar, elas serão combinadas com as suas quando você salvar.

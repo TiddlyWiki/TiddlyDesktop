@@ -449,6 +449,7 @@ App/Wiki/StillNotSaved: 維基未能儲存。
 
 App/NoPage: 此版本沒有 $1 頁面
 App/NoPageHint: Chromium 的命令列參數仍然有效：啟動 TiddlyDesktop 時將它們加到命令列，例如 --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop 會將每個維基與您電腦的其他部分隔開。您的系統不允許此資料夾中的程式這樣做，因此 TiddlyDesktop 沒有啟動。請改為安裝 .deb 套件，或在終端機中用下面這一行允許一次：
 
 App/Changed/Outside: 「$1」已在此視窗之外變更。
 App/Changed/OutsideHint: 重新載入即可看到這些變更。如果直接繼續，儲存時會將它們與您的變更合併。

@@ -462,6 +462,7 @@ App/Wiki/StillNotSaved: Wiki nebola uložená.
 
 App/NoPage: Táto verzia nemá stránku $1
 App/NoPageHint: Prepínače Chromia fungujú aj tak: pridajte ich do príkazového riadka, keď TiddlyDesktop spúšťate, napríklad --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop drží každú wiki oddelene od zvyšku vášho počítača. Váš systém to programu v tomto priečinku nedovoľuje, preto sa TiddlyDesktop nespustil. Nainštalujte namiesto toho balík .deb, alebo to raz povoľte týmto riadkom v termináli:
 
 App/Changed/Outside: Wiki „$1“ sa zmenila mimo tohto okna.
 App/Changed/OutsideHint: Zmeny uvidíte, keď ju načítate znova. Ak budete pokračovať bez nich, zlúčia sa s vašimi pri ukladaní.

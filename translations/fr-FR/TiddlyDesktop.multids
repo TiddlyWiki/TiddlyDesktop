@@ -455,6 +455,7 @@ App/Wiki/StillNotSaved: Le wiki n’a pas été enregistré.
 
 App/NoPage: Cette version n’a pas de page pour $1
 App/NoPageHint: Les options de Chromium fonctionnent quand même : ajoutez-les à la ligne de commande au démarrage de TiddlyDesktop, par exemple --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop tient chaque wiki à l’écart du reste de votre ordinateur. Votre système ne le permet pas à un programme placé dans ce dossier, et TiddlyDesktop n’a donc pas démarré. Installez plutôt le paquet .deb, ou autorisez-le une fois pour toutes avec cette ligne dans un terminal :
 
 App/Changed/Outside: « $1 » a été modifié en dehors de cette fenêtre.
 App/Changed/OutsideHint: Rechargez-le pour voir les modifications. Si vous continuez sans elles, elles seront fusionnées avec les vôtres à l’enregistrement.

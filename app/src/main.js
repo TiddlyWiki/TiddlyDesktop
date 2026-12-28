@@ -2,7 +2,7 @@
 Entry point. Does one thing first: put the window on the screen. Everything else is loaded after that.
 */
 "use strict";
-const {app, BrowserWindow, Menu, protocol} = require("electron"), path = require("path"), fs = require("fs"), {State} = require("./brain/state");
+const {app, BrowserWindow, Menu, protocol} = require("electron"), path = require("path"), fs = require("fs"), {fileURLToPath} = require("url"), {State} = require("./brain/state");
 
 // TD_TRACE=<milliseconds since the epoch at launch> prints a timeline of the start
 const trace = process.env.TD_TRACE ? (name, at) => console.log("TRACE " + name + " " + Math.round((at || Date.now()) - process.env.TD_TRACE)) : () => {};
@@ -25,8 +25,9 @@ const switches = argv => ["search", "note"].filter(name => argv.includes("--" + 
 const early = [];
 let shell = null;
 const open = targets => shell ? shell.openPaths(targets) : early.push(...targets);
-// Everything on the command line that is an existing file or folder, apart from the app itself
-const targetsIn = (argv, cwd) => argv.slice(1).filter(a => !a.startsWith("-")).slice(app.isPackaged ? 0 : 1).map(a => path.resolve(cwd, a)).filter(a => fs.existsSync(a));
+// Everything on the command line that is an existing file or folder, apart from the app itself. The file managers of Linux write file:///home/…
+const placeOf = (target, cwd) => { try { return /^file:\/\//i.test(target) ? fileURLToPath(target) : path.resolve(cwd, target); } catch(e) { return ""; } };
+const targetsIn = (argv, cwd) => argv.slice(1).filter(a => !a.startsWith("-")).slice(app.isPackaged ? 0 : 1).map(a => placeOf(a, cwd)).filter(a => a && fs.existsSync(a));
 
 // What the user speaks, for the first start. Later on, the backstage wiki knows. --lang is Chromium's own switch.
 const languages = () => (app.commandLine.getSwitchValue("lang") || app.getPreferredSystemLanguages().join(",")).replace(/[^\w,-]/g, "");

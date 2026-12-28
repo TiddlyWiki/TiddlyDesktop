@@ -454,6 +454,7 @@ App/Wiki/StillNotSaved: Wikin har inte sparats.
 
 App/NoPage: Denna version har ingen sida för $1
 App/NoPageHint: Chromiums flaggor fungerar ändå: lägg till dem på kommandoraden när du startar TiddlyDesktop, till exempel --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop håller varje wiki åtskild från resten av din dator. Ditt system tillåter inte det för ett program i denna mapp, så TiddlyDesktop har inte startat. Installera .deb-paketet i stället, eller tillåt det en gång med den här raden i en terminal:
 
 App/Changed/Outside: ”$1” har ändrats utanför detta fönster.
 App/Changed/OutsideHint: Ladda om wikin för att se ändringarna. Om du fortsätter utan dem slås de samman med dina när du sparar.

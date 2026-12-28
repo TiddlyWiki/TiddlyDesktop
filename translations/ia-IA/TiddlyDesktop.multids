@@ -454,6 +454,7 @@ App/Wiki/StillNotSaved: Le wiki non ha essite salvate.
 
 App/NoPage: Iste version non ha un pagina pro $1
 App/NoPageHint: Le parametros de Chromium functiona totevia: adde los al linea de commando quando tu lancea TiddlyDesktop, per exemplo --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop tene cata wiki separate del resto de tu computator. Tu systema non permitte isto a un programma in iste dossier, e pro isto TiddlyDesktop non ha comenciate. Installa le pacchetto .deb in vice de isto, o permitte lo un vice con iste linea in un terminal:
 
 App/Changed/Outside: “$1” ha essite cambiate foras de iste fenestra.
 App/Changed/OutsideHint: Recarga lo pro vider le cambios. Si tu continua sin illos, illos essera fusionate con le tues quando tu salva.

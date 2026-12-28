@@ -33,10 +33,13 @@ There is no public release yet. Until then, you can [build it yourself](#develop
 | Windows 10 or newer | `win-x64.exe`, or `win-x64.zip` to run it without installing | In the blue window: *More info*, then *Run anyway* |
 | macOS 13 or newer | `mac-arm64.dmg` for Apple processors, `mac-x64.dmg` for Intel | Try to open it once, then *System Settings*, *Privacy & Security*, *Open Anyway* |
 | macOS 10.15 to 12 | `older-mac-x64.dmg` | Open it with the right mouse button |
-| Linux | `linux-x86_64.AppImage`, or `linux-x64.tar.gz` | Make the AppImage executable: `chmod +x` and its name |
+| Ubuntu, Debian, Mint | `linux-amd64.deb` | Install it: `sudo apt install ./` and its name |
+| Other Linux | `linux-x86_64.AppImage`, or `linux-x64.tar.gz` | Make the AppImage executable: `chmod +x` and its name |
 | Android 7 or newer | `android-arm64.apk` | Allow the installation, and then the access to all files |
 
 - **Nothing else is needed.** Node.js and TiddlyWiki come with the program.
+- **On Linux, the `deb` is the best choice** where it can be installed. Ubuntu since 23.10 allows the sandbox in which each wiki runs only to programs that have been installed. There, the AppImage starts without
+  that sandbox, and the `tar.gz` does not start at first, but shows the line that allows it.
 - **The version for older Macs** has an older browser in it (Chromium 128) that gets no security updates any more. Take it only where the other one does not start.
 - **It does not update itself.** On a computer, the new version takes the place of the old one, and the list and settings stay. On Android, a preview has to be removed first, because each has a
   key of its own. That also deletes what the app keeps itself: the wiki list, the settings, earlier versions, and changes that were not saved. The wikis stay in their folder.
@@ -315,7 +318,7 @@ Everything else in it is Chromium's. To begin anew, end the program and delete t
 
 ## Security and privacy
 
-**What a wiki may do.** A wiki is a web page and may contain programs. So each one runs in a sandbox of its own, without Node.js. It can write only its own file (and Classic its backups beside it). It
+**What a wiki may do.** A wiki is a web page and may contain programs. So each one runs in a sandbox of its own, without Node.js. (The one exception is the AppImage on a Linux that allows no sandboxes, see [Install it](#install-it).) It can write only its own file (and Classic its backups beside it). It
 can read what is in its own folder, also other wikis there, and what you have dropped into it or allowed. A wiki from somebody you do not know belongs in a folder of its own.
 
 **The backstage wiki may do everything** that a program may, so only put plugins into it that you trust. The same holds for wiki folders: plugins in them can have parts that run on Node.js, as with TiddlyWiki itself.
@@ -408,6 +411,8 @@ npm run dist            # installers for this system
 - `TD_PATIENCE=3` waits three times as long before something counts as failed, for slow machines.
 - `TD_ELECTRON=<path>` tests with another Electron, such as the one for older Macs (32.3.3).
 - `node test/packaged.js <program>` starts a finished package and checks that it works.
+
+`npm run dist` makes the packages for the system it runs on. For Linux these are an AppImage, a `deb` and a `tar.gz`; `scripts/for-linux.js` and `scripts/tar.js` have what is special about them.
 
 ### Releases and tests on GitHub
 
