@@ -662,6 +662,25 @@ async function earlierList() {
 	assert.equal(add(own, more), false, "it is there already");
 }
 
+// One of several tiddlers in a file is changed or deleted. TiddlyWiki deletes the file then, and the others have to be somewhere else by that time
+async function several() {
+	const {FolderServer} = require("../src/brain/folder-server"), bootPath = require.resolve("tiddlywiki/boot/boot.js"), home = path.join(dir, "several"), titles = ["One", "Two", "Three"], patience = +process.env.TD_PATIENCE || 1;
+	const list = odd => titles.map((title, i) => Object.assign({title, text: "Text of " + title}, odd.includes(i) ? {note: "with a space at the end "} : {})), retain = {"retain-original-tiddler-path": true}, json = {"ext.tid": "title: $:/config/FileSystemExtensions\n\n[!is[system]then[.json]]"};
+	const kinds = {plain: [[]], odd: [[0, 1, 2]], kept: [[], retain], "kept, odd": [[0, 1, 2], retain], "kept, one odd": [[1], retain], "kept, the first odd": [[0], retain], "kept, json for all": [[], retain, json], "one name for all": [[], {}, {"path.tid": "title: $:/config/FileSystemPaths\n\n[!is[system]then[all]]"}]};
+	const texts = folder => { const $tw = require(bootPath).TiddlyWiki(); $tw.boot.argv = [folder]; $tw.boot.boot(); return titles.map(title => $tw.wiki.getTiddlerText(title, "-")).join(); };
+	await Promise.all(Object.entries(kinds).flatMap(([name, [odd, config, more]]) => ["PUT", "DELETE"].map(async method => {
+		const folder = path.join(home, name + " " + method), tiddlers = path.join(folder, "tiddlers"), [first] = list(odd), want = (method === "PUT" ? "changed" : "-") + ",Text of Two,Text of Three";
+		fs.mkdirSync(tiddlers, {recursive: true});
+		fs.writeFileSync(path.join(folder, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: [], config}));
+		for(const [file, text] of Object.entries(Object.assign({"several.json": JSON.stringify(list(odd))}, more))) { fs.writeFileSync(path.join(tiddlers, file), text); }
+		const server = new FolderServer(folder, {bootPath, data: path.join(home, "data"), keep: false}), body = method === "PUT" ? JSON.stringify({title: "One", text: "changed", fields: first.note ? {note: first.note} : {}}) : undefined;
+		assert.equal((await server.handle(new Request("http://wiki/" + (body ? "recipes" : "bags") + "/default/tiddlers/One", {method, headers: {"x-requested-with": "TiddlyWiki", "content-type": "application/json"}, body}))).status, 204);
+		for(let i = 0; i < 40 * patience && (fs.existsSync(path.join(tiddlers, "several.json")) || texts(folder) !== want); i++) { await new Promise(done => setTimeout(done, 100)); }
+		await server.stop();
+		assert.equal(texts(folder), want, name + ", " + method);
+	})));
+}
+
 // Files that somebody brings into a wiki folder, and the kinds that a field for files accepts
 async function attachments() {
 	const {take} = require("../src/brain/attachments"), {filters} = require("../src/pick"), wiki = path.join(dir, "book ü"), store = path.join(wiki, "files"), put = (name, text) => { const f = path.join(dir, "from", ...name.split("/")); fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, text); return f; };
@@ -811,6 +830,7 @@ try {
 	await require("./devices").storm(3000, 7);
 	await require("./folders")();
 	await servers();
+	await several();
 	console.log("unit tests passed");
 } finally {
 	fs.rmSync(dir, {recursive: true, force: true});

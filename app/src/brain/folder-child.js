@@ -52,9 +52,21 @@ A file may have several tiddlers in it, such as a .json from an export. When one
 the file it was in, and with it all the others, which nobody has touched. So here the others get files of their own first.
 */
 function splitUp() {
-	const {files} = $tw.boot, remove = $tw.utils.deleteTiddlerFile, {syncer} = $tw;
-	$tw.utils.deleteTiddlerFile = (info, done) => {
-		const others = Object.keys(files).filter(title => files[title].filepath === info.filepath && $tw.wiki.tiddlerExists(title));
+	const {files} = $tw.boot, {deleteTiddlerFile: remove, generateTiddlerFileInfo: infoFor} = $tw.utils, {syncer} = $tw, leaving = new Set();
+	const inside = (file, but) => Object.keys(files).filter(title => title !== but && files[title].filepath === file && $tw.wiki.tiddlerExists(title));
+	/*
+	With "retain-original-tiddler-path", the new file of a tiddler that needs a .json, such as one with a space at the end of a field, has the name of the old one, and would
+	take its place with the others still in it. TiddlyWiki gives it a number when it does not know that the old one was the file of this tiddler.
+	*/
+	$tw.utils.generateTiddlerFileInfo = (tiddler, options) => {
+		const {fileInfo} = options, file = fileInfo && fileInfo.filepath, shared = file && (leaving.has(file) || inside(file, tiddler.fields.title).length);
+		return infoFor(tiddler, shared ? Object.assign({}, options, {fileInfo: Object.assign({}, fileInfo, {filepath: undefined})}) : options);
+	};
+	$tw.utils.deleteTiddlerFile = (info, end) => {
+		const file = info.filepath, done = (...result) => { leaving.delete(file); end(...result); };
+		// Outside of the wiki, nothing can be deleted, and so nothing gets lost
+		const others = process.permission && !process.permission.has("fs.write", file) ? [] : inside(file);
+		leaving.add(file);
 		const next = () => {
 			const title = others.shift();
 			if(title === undefined) { return remove(info, done); }

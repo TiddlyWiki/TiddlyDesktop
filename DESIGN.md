@@ -158,7 +158,7 @@ Rules:
 Traps already found:
 
 - TiddlyWiki's server deletes a file with several tiddlers when one of them changes or is deleted, and the others are gone from the disk. In `folder-child.js` the others
-  get files of their own first.
+  get files of their own first. With `retain-original-tiddler-path` the new file can have the name of the old one and take its place, so it gets a number then.
 - Classic keeps its options in cookies, and Chromium has none for `file:`. `preload.js` keeps them in the storage of the page.
 - Classic 2.6 has its own `Array.prototype.find`, which takes a value and not a function. What runs in the page must not use `find()`.
 - TiddlyWiki's external attachments switch themselves on only when the address starts with `file:`. A private
