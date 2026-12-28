@@ -28,11 +28,11 @@ object Chooser {
 
     /**
      * File.path: which of the files that were picked last is this? Any thread but the main one. beside: the wiki wants to refer to
-     * the file instead of taking it in. If it has no path, because it is in the cloud or in another app, a copy goes next to the wiki.
+     * the file instead of taking it in. If it has no path, because it is in the cloud or in another app, a copy goes next to the wiki, or into the wiki folder.
      */
     fun pathOf(name: String, size: Long, beside: Wiki?): String? {
         val file = synchronized(recent) { recent.lastOrNull { it.name == name && (it.size == size || it.size < 0) } } ?: return null
-        if (file.path == null && file.source != null && beside != null) synchronized(file) { if (file.path == null) file.path = copy(file.source, name, File(File(beside.path).parentFile, "files")) }
+        if (file.path == null && file.source != null && beside != null) synchronized(file) { if (file.path == null) file.path = copy(file.source, name, File(if (beside.kind == "folder") File(beside.path) else File(beside.path).parentFile, "files")) }
         return file.path
     }
     private fun copy(from: Uri, name: String, folder: File): String? {

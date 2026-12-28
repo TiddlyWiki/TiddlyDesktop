@@ -882,6 +882,52 @@ async function choosing() {
 	await close(recordOf(path.join(wikis, "Neu.html")));
 }
 
+// Attachments of a wiki folder, which shows only what is in its "files"
+async function attached() {
+	const dir = path.join(WORK, "Ordner ü"), at = (...way) => path.join(WORK, ...way), store = path.join(dir, "files"), NAME = "Bild ü 50% #1.png", png = n => electron.nativeImage.createFromBitmap(Buffer.alloc(n * 4 * 7, 200), {width: n, height: 7}).toPNG();
+	const pictures = [[at("anderswo", NAME), 11], [at("auch dort", NAME), 12], [path.join(store, "schon da", "nah.png"), 13]], [one, two, three] = pictures.map(p => p[0]), FIRST = "files/Bild%20%C3%BC%2050%25%20%231.png", SECOND = "files/Bild%20%C3%BC%2050%25%20%231%202.png";
+	for(const [f, n] of pictures) { fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, png(n)); }
+	fs.writeFileSync(at("auch dort", "Text.txt"), "nur Text");
+	fs.writeFileSync(path.join(dir, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem", "tiddlywiki/external-attachments"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
+	const r = await open(dir);
+	await until(() => js(r, "!!$tw.boot.executedStartupModules['external-attachments'] && $tw.hooks.names['th-importing-file'][0].toString().includes('others')"));
+	const brought = () => js(r, "Object.values(JSON.parse($tw.wiki.getTiddlerText('$:/Import', '{\"tiddlers\":{}}')).tiddlers).map(t => [t.title, t._canonical_uri || null, (t.text || '').length])"),
+		bring = async(files, count) => {
+			await js(r, "$tw.wiki.deleteTiddler('$:/Import'); 1");
+			await until(async() => !(await brought()).length, 2000);
+			// The whole page takes them
+			await drop(r.win.webContents, 300, 300, files);
+			await until(async() => (await brought()).length === count, 5000);
+			return JSON.stringify((await brought()).sort());
+		}, width = src => js(r, "new Promise(d => { const i = new Image(); i.onload = () => d(i.width); i.onerror = () => d(0); i.src = " + JSON.stringify(src) + "; })"), listed = () => fs.readdirSync(store).sort().join();
+	let now = await bring([one], 1);
+	ok("a picture dropped on a wiki folder becomes an attachment", now === JSON.stringify([[NAME, FIRST, 0]]), now);
+	ok("it is in the folder of the wiki, and shows", listed() === NAME + ",schon da" && await width(FIRST) === 11, listed());
+	now = await bring([two], 1);
+	ok("another one of the same name takes nothing away", now === JSON.stringify([[NAME, SECOND, 0]]) && await width(SECOND) === 12 && await width(FIRST) === 11, now);
+	await bring([one], 1);
+	now = await bring([two], 1);
+	ok("the same one again is no other file", now === JSON.stringify([[NAME, SECOND, 0]]) && listed() === "Bild ü 50% #1 2.png," + NAME + ",schon da", now + listed());
+	now = await bring([three, at("auch dort", "Text.txt")], 2);
+	ok("one that is there already stays where it is, and text is still taken in", now === JSON.stringify([["Text.txt", null, 8], ["nah.png", "files/schon%20da/nah.png", 0]]) && listed().split(",").length === 3, now);
+	await js(r, "[...document.querySelectorAll('[data-tiddler-title=\"$:/Import\"] button')].find(b => /^import$/i.test(b.textContent.trim())).click(); 1");
+	const kept = () => fs.readdirSync(path.join(dir, "tiddlers")).filter(f => f.startsWith("nah")).map(f => fs.readFileSync(path.join(dir, "tiddlers", f), "utf8")).join("\n");
+	ok("the tiddler on the disk only names it", await until(() => /^_canonical_uri: files\/schon%20da\/nah\.png$/m.test(kept()), 8000), kept());
+	// Nothing can be written there
+	fs.renameSync(store, store + " 2");
+	fs.writeFileSync(store, "");
+	const inside = text => { const [[title, address, length] = []] = JSON.parse(text); return title === NAME && address === null && length > 50; };
+	now = await bring([one], 1);
+	ok("what can not be copied becomes a part of the wiki, and the user hears of it", inside(now) && asked.some(a => a[0] === "box" && a[1].includes(NAME)), now + JSON.stringify(asked));
+	fs.unlinkSync(store);
+	fs.renameSync(store + " 2", store);
+	await js(r, "$tw.wiki.addTiddler({title: '$:/config/ExternalAttachments/Enable', text: 'no'}); 1");
+	now = await bring([two], 1);
+	ok("so it does without the setting, as TiddlyWiki has it", inside(now) && listed().split(",").length === 3, now);
+	await until(() => js(r, "!$tw.syncer.isDirty()"), 5000);
+	await close(r);
+}
+
 // Video sites play only for a page that says who it is. Pages at file:// and on our own scheme can not, so the app does.
 async function embeds() {
 	const seen = [], server = http.createServer((request, response) => {
@@ -2478,7 +2524,7 @@ async function start() {
 }
 
 const GROUPS = {
-	reports, options, subfolders, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	reports, options, subfolders, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

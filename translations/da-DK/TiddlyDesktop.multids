@@ -450,6 +450,7 @@ App/Wiki/OpenLink: Skal dette link åbnes med et andet program?
 App/Wiki/NotReachable: »$1« kan ikke nås fra andre computere
 App/Wiki/NoFile: Dette vindue har ingen wikifil
 App/Wiki/NotSaved: Dine ændringer er ikke blevet gemt.
+App/Wiki/NotAttached: »$1« kunne ikke kopieres til mappen »files« i denne wiki. Den bliver i stedet en del af wikien.
 App/Wiki/StillNotSaved: Wikien er ikke blevet gemt.
 
 App/NoPage: Denne version har ingen side til $1

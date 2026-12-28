@@ -450,6 +450,7 @@ App/Wiki/OpenLink: Να ανοίξει αυτός ο σύνδεσμος με ά�
 App/Wiki/NotReachable: Το «$1» δεν είναι προσβάσιμο από άλλους υπολογιστές
 App/Wiki/NoFile: Αυτό το παράθυρο δεν έχει αρχείο wiki
 App/Wiki/NotSaved: Οι αλλαγές σου δεν αποθηκεύτηκαν.
+App/Wiki/NotAttached: Το «$1» δεν ήταν δυνατό να αντιγραφεί στον φάκελο «files» αυτού του wiki. Αντί γι’ αυτό γίνεται μέρος του wiki.
 App/Wiki/StillNotSaved: Το wiki δεν αποθηκεύτηκε.
 
 App/NoPage: Αυτή η έκδοση δεν έχει σελίδα για το $1

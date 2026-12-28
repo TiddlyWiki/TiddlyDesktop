@@ -662,6 +662,36 @@ async function earlierList() {
 	assert.equal(add(own, more), false, "it is there already");
 }
 
+// Files that somebody brings into a wiki folder, and the kinds that a field for files accepts
+async function attachments() {
+	const {take} = require("../src/brain/attachments"), {filters} = require("../src/pick"), wiki = path.join(dir, "book ü"), store = path.join(wiki, "files"), put = (name, text) => { const f = path.join(dir, "from", ...name.split("/")); fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, text); return f; };
+	fs.mkdirSync(wiki);
+	// At the same time, as when several are dropped at once
+	const all = await Promise.all([put("a/x.png", "one"), put("b/x.png", "two"), put("c/x.png", "one"), put("a/y (1).png", "three")].map(f => take(wiki, f)));
+	assert.deepEqual(all, ["files/x.png", "files/x%202.png", "files/x.png", "files/y%20(1).png"]);
+	assert.deepEqual(fs.readdirSync(store).sort(), ["x 2.png", "x.png", "y (1).png"]);
+	assert.deepEqual(["x.png", "x 2.png"].map(f => fs.readFileSync(path.join(store, f), "utf8")), ["one", "two"]);
+	fs.mkdirSync(path.join(store, "deep"));
+	fs.writeFileSync(path.join(store, "deep", "z#?.png".replace("?", posix ? "?" : "")), "four");
+	assert.equal(await take(wiki, path.join(store, "deep", "z#?.png".replace("?", posix ? "?" : ""))), "files/deep/z%23" + (posix ? "%3F" : "") + ".png", "what is there already stays");
+	await assert.rejects(take(wiki, path.join(dir, "from", "a")), /not a file/);
+	await assert.rejects(take(wiki, path.join(dir, "from", "none.png")), /ENOENT/);
+	if(posix) {
+		assert.equal(await take(wiki, put("a/what: \"a|b\".png", "five")), "files/what_%20_a_b_.png", "a name that every system can have");
+		// The folder may be a link to where somebody keeps the pictures
+		const other = path.join(dir, "book 2"), pictures = path.join(dir, "from", "b");
+		fs.mkdirSync(other);
+		fs.symlinkSync(pictures, path.join(other, "files"));
+		assert.equal(await take(other, path.join(pictures, "x.png")), "files/x.png");
+		assert.deepEqual(fs.readdirSync(pictures), ["x.png"]);
+	}
+	assert(!fs.readdirSync(store).some(f => f.startsWith(".")), "nothing half done is left");
+	assert.deepEqual(filters(""), []);
+	assert.deepEqual(filters(".tid, .JSON")[0].extensions, ["tid", "json"]);
+	assert(filters("image/*")[0].extensions.includes("png") && !filters("image/*")[0].extensions.includes("pdf"));
+	assert.deepEqual(filters("application/pdf,application/x-nobody-knows"), [], "rather all files than too few");
+}
+
 (async() => {
 try {
 	// The old wikis that some of these read. On a new computer they are not there yet.
@@ -770,6 +800,7 @@ try {
 	timeMachine();
 	await drafts();
 	links();
+	await attachments();
 	versions();
 	await rebuilding();
 	await plugins();

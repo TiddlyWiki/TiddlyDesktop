@@ -450,6 +450,7 @@ App/Wiki/OpenLink: Deze link openen met een ander programma?
 App/Wiki/NotReachable: “$1” is niet bereikbaar voor andere computers
 App/Wiki/NoFile: Dit venster heeft geen wikibestand
 App/Wiki/NotSaved: Je wijzigingen zijn niet opgeslagen.
+App/Wiki/NotAttached: “$1” kon niet naar de map “files” van deze wiki worden gekopieerd. Het wordt in plaats daarvan een deel van de wiki.
 App/Wiki/StillNotSaved: De wiki is niet opgeslagen.
 
 App/NoPage: Deze versie heeft geen pagina voor $1

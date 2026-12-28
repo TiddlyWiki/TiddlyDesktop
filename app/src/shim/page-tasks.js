@@ -33,6 +33,26 @@ module.exports = {
 	},
 
 	/*
+	TiddlyWiki's plugin for external attachments only works for a wiki at a file: address. In a wiki folder, the app does it, with the same setting: it puts the
+	file into the "files" of the folder. Instead of the plugin and not after it, because each hook is given what the one before has returned.
+	*/
+	attach() {
+		const HOOK = "th-importing-file", PLUGIN = "$:/plugins/tiddlywiki/external-attachments", host = window.tiddlydesktop, {$tw} = window;
+		if(!($tw && $tw.wiki && $tw.rootWidget && $tw.saverHandler)) { setTimeout(() => this.attach(), 50); return; }
+		if(!$tw.modules.titles[PLUGIN + "/startup.js"]) { return; }
+		if(!$tw.boot.executedStartupModules["external-attachments"]) { setTimeout(() => this.attach(), 50); return; }
+		const others = $tw.hooks.names[HOOK] || [];
+		$tw.hooks.names[HOOK] = [info => {
+			const {file, type, callback} = info;
+			if(!info.isBinary || $tw.wiki.getTiddlerText("$:/config/ExternalAttachments/Enable", "") !== "yes" || !file.path) { return others.reduce((value, hook) => hook(value), info); }
+			host.attach(file).catch(() => null).then(address => {
+				if(address) { callback([{title: file.name, type, _canonical_uri: address}]); } else { $tw.wiki.readFileContent(file, type, true, undefined, callback); }
+			});
+			return true;
+		}];
+	},
+
+	/*
 	Tells the app the address of the wiki's favicon, now and whenever it changes, or "" when it has none. Not before the wiki has started: one that still
 	asks for its password may well have one.
 	*/

@@ -99,6 +99,9 @@ on Linux; no Mac has been tried yet.
 - **What the plugin needs from its host**, `$tw.desktop`, is rebuilt in `src/backstage/`: `windowList`,
   `backstageWindow`, `gui`. So are three things of NW.js: `File.path`, and the browse widget's `nwsaveas` and
   `nwdirectory`. `File.path` also works inside wikis, where TiddlyWiki's external attachments depend on it.
+- **External attachments in a wiki folder** (issue 238). The plugin only works at a `file:` address, and TiddlyWiki's server gives out only what is in `files`. So the app
+  takes the place of the plugin's hook in the page (`attach` in `page-tasks.js`), follows the same setting, and copies the file into `files`
+  (`take` in `attachments.js`). Core and plugin stay as they are. The hook is replaced and not added, because TiddlyWiki gives each hook what the one before has returned.
 - **Choosing files on Linux** (issue 314). Chromium's own dialog begins at "Recent" every time. So on Linux a click on a field for files goes to the app (`pick.js`), which asks with a dialog that
   begins where the last one was, and hands the answer to the field through the browser's debugging interface: nothing else can make a file that has a path. Without a portal, Electron 45
   (Chromium 156) shows a dialog of GTK in which "Cancel" is the default button, so Enter and a double click choose nothing. That is so with and without us; Electron 32 did not have it.
@@ -342,8 +345,7 @@ landing page is the original plugin, booted by the backstage wiki, exactly as on
 - **External attachments.** A file that is picked is referred to where it is, a photo in `../../DCIM/Camera/` for example, and the wiki may
   show it without a question. A file that has no path, because it is in a cloud or in another app, gets a copy in a folder `files`
   beside the wiki, but only when the plugin is switched on. Android may open a changed copy of a photo to hide where it was taken.
-  Then its own list of all files says which one it really is. As on the desktop, folder wikis do not need the plugin: there every
-  picture is a file already.
+  Then its own list of all files says which one it really is. For a wiki folder, both kinds of files go into its `files`, as on the desktop.
 - **Fullscreen.** Android would draw the page in a second view, where a pull does not bring the panel, the menu for a selected text has no
   link to another wiki, and a link finds no place to go. So for the whole page the app hides the clock and the navigation bar
   itself, and tells the page what a browser would. The page goes up to the edge, beside the camera. In landscape it leaves the camera's side free. Only the CSS selector `:fullscreen` does not match then. Single elements, such as

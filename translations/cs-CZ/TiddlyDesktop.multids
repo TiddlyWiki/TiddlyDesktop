@@ -458,6 +458,7 @@ App/Wiki/OpenLink: Otevřít tento odkaz v jiném programu?
 App/Wiki/NotReachable: Wiki „$1“ není dostupná pro jiné počítače
 App/Wiki/NoFile: Toto okno nemá soubor wiki
 App/Wiki/NotSaved: Vaše změny nebyly uloženy.
+App/Wiki/NotAttached: „$1“ se nepodařilo zkopírovat do složky „files“ této wiki. Místo toho se stane součástí wiki.
 App/Wiki/StillNotSaved: Wiki nebyla uložena.
 
 App/NoPage: Tato verze nemá stránku $1

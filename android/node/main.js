@@ -10,7 +10,7 @@ is when the app has gone, and only after the last write.
 const http = require("http"), fs = require("fs"), path = require("path");
 const app = __dirname, boot = path.join(app, "tiddlywiki", "boot", "boot.js"), empty = path.join(app, "resources", "empty.html"), {TD_DATA: data, TD_SOCKET: socket, TD_LANGUAGES: wished = "en", TD_NAME: called = "Android", TD_DOCUMENTS: documents = data} = process.env;
 const {State} = require("./brain/state"), saving = require("./brain/save"), {settled, ask} = require("./brain/helper"), files = require("./brain/files"), wikis = require("./brain/wikis"), {FolderServer, stopAll, release, edited} = require("./brain/folder-server"),
-	{iconAt} = require("./brain/icon"), languages = require("./brain/languages"), texts = require("./brain/texts"), library = require("./brain/library"), {say} = texts;
+	{iconAt} = require("./brain/icon"), attachments = require("./brain/attachments"), languages = require("./brain/languages"), texts = require("./brain/texts"), library = require("./brain/library"), {say} = texts;
 
 const state = new State(path.join(data, "state.json")), servers = new Map(); // window, or "backstage" -> FolderServer
 // What the messages from here are in: the language of the last time, or at the very first start what the user prefers
@@ -136,6 +136,8 @@ const calls = {
 	icon: (wiki, address) => { tell("wiki-favicon", Object.assign({url: wiki.url}, iconAt(state, wiki, address))); },
 	"may-show": ({wiki, file}) => wikis.mayShow(state, wiki, path.resolve(file)),
 	grant: ({wiki, target}) => { if(!files.contains(path.dirname(wiki), target)) { state.grant(wiki, target); } },
+	// A file that somebody brings into a wiki folder
+	attach: ({wiki, file}) => attachments.take(wiki, file),
 	backups({path: file}) {
 		const folder = saving.backupFolder(file, state.data.settings.backupPath);
 		fs.mkdirSync(folder, {recursive: true});

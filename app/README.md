@@ -206,7 +206,7 @@ What to know:
 
 ## Working in a wiki
 
-- **Attachments.** Every wiki gets the real path of a file that you drop into it or choose (`File.path`). TiddlyWiki's *External Attachments* plugin needs that to refer to a picture instead of taking it into the wiki.
+- **Attachments.** Every wiki gets the real path of a file that you drop into it or choose (`File.path`). TiddlyWiki's *External Attachments* plugin needs that to refer to a picture instead of taking it into the wiki. In a wiki folder, the plugin works as well: the file is copied into the folder `files` of the wiki, because TiddlyWiki shows only what is in there. A file that is there already stays where it is.
 - **Choosing files** begins in the folder where you were last, one for wikis and one for what you import. Windows and macOS do that by themselves. On Linux it needs a desktop with version 4 of the *FileChooser* portal, such as Debian 13 or Ubuntu 26.04. Older ones, also Ubuntu 24.04, begin where they always did.
 - **Pictures, sound, videos and PDFs** beside a wiki are shown. For those in another folder, you are asked once.
 - **Videos from YouTube** and similar sites play in every window: in files, wiki folders, the wiki list and the backstage.
@@ -289,7 +289,7 @@ The app is the same TiddlyDesktop, with the same wiki list and the same code for
 - **While writing,** hold your finger on the text to link to another wiki.
 - **Fullscreen** covers the whole screen, also the bar with the clock.
 - **Links to files:** texts and pictures are shown in a window of the app. A PDF or another document opens in the app that you have for it, which can read this one file and no other.
-- **Attachments:** a photo is referred to where it is. A file from a cloud, which has no path, gets a copy in the folder `files` beside the wiki.
+- **Attachments:** a photo is referred to where it is. A file from a cloud, which has no path, gets a copy in the folder `files` beside the wiki. Wiki folders get a copy of every file, in their own `files`.
 - **Where you are:** TiddlyWiki's *Geospatial* plugin can ask the phone for the location. TiddlyDesktop asks you first, for each wiki, and forgets the answer when the wiki is closed. Android asks as well, the first time.
 - **Android may end an app at any time.** What was not saved is offered when the wiki is opened again.
 

@@ -445,6 +445,7 @@ App/Wiki/OpenLink: 이 링크를 다른 프로그램으로 열까요?
 App/Wiki/NotReachable: 다른 컴퓨터에서 “$1” 위키에 연결할 수 없습니다
 App/Wiki/NoFile: 이 창에는 위키 파일이 없습니다
 App/Wiki/NotSaved: 변경 사항이 저장되지 않았습니다.
+App/Wiki/NotAttached: “$1” 파일을 이 위키의 “files” 폴더에 복사할 수 없습니다. 대신 위키 안에 포함됩니다.
 App/Wiki/StillNotSaved: 위키가 저장되지 않았습니다.
 
 App/NoPage: 이 버전에는 $1 페이지가 없습니다

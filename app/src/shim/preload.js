@@ -24,6 +24,11 @@ contextBridge.exposeInMainWorld("tiddlydesktop", {
 		if(found) { ipcRenderer.sendSync("wiki-given", found); }
 		return found;
 	},
+	// Puts such a file where a wiki folder can show it. Resolves with its address there, or with null if that can not be done.
+	attach: file => {
+		const found = webUtils.getPathForFile(file);
+		return found ? ipcRenderer.invoke("wiki-attach", found) : Promise.resolve(null);
+	},
 	notSaved: () => ipcRenderer.sendSync("wiki-not-saved"),
 	prompt: (message, value) => ipcRenderer.sendSync("wiki-prompt", String(message === undefined ? "" : message), String(value === undefined || value === null ? "" : value))
 });

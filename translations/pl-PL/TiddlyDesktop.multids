@@ -465,6 +465,7 @@ App/Wiki/OpenLink: Otworzyć ten link w innym programie?
 App/Wiki/NotReachable: Wiki „$1” nie jest dostępna dla innych komputerów
 App/Wiki/NoFile: To okno nie ma pliku wiki
 App/Wiki/NotSaved: Twoje zmiany nie zostały zapisane.
+App/Wiki/NotAttached: Nie udało się skopiować „$1” do folderu „files” tej wiki. Zamiast tego stanie się częścią wiki.
 App/Wiki/StillNotSaved: Wiki nie została zapisana.
 
 App/NoPage: Ta wersja nie ma strony $1

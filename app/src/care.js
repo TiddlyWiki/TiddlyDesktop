@@ -318,7 +318,7 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 		// As early as possible, so that no change comes before it
 		contents.on("dom-ready", () => {
 			if(contents.getURL() === "about:blank") { return; }
-			if(record.kind !== "folder") { inPage(record, "unsaved", "watch").catch(() => { /* the page has gone */ }); }
+			if(record.kind !== "folder") { inPage(record, "unsaved", "watch").catch(() => { /* the page has gone */ }); } else { inPage(record, "attach").catch(() => { /* the page has gone */ }); }
 			inPage(record, "icon").catch(() => { /* the page has gone */ });
 		});
 		contents.on("render-process-gone", (event, {reason}) => { setImmediate(() => revive(record, reason).catch(() => { /* the window has been closed */ })); });

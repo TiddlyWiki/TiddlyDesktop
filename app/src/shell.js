@@ -705,6 +705,15 @@ function listen() {
 		if(r && r.kind !== "folder" && !files.contains(rootOf(r), file)) { state.grant(r.path, file); }
 		event.returnValue = true;
 	});
+	// In a wiki folder, it goes where the wiki can show it
+	ipcMain.handle("wiki-attach", async(event, file) => {
+		const r = mine(event);
+		if(!r || r.kind !== "folder" || typeof file !== "string") { return null; }
+		try { return await require("./brain/attachments").take(r.path, file); } catch(e) {
+			dialog.showMessageBox(r.win, {type: "warning", message: say("Wiki/NotAttached", path.basename(file)), detail: e.message});
+			return null;
+		}
+	});
 	ipcMain.on("wiki-not-saved", event => { event.returnValue = say("Wiki/NotSaved"); });
 	ipcMain.on("wiki-prompt", (event, message, value) => {
 		const box = new BrowserWindow({parent: BrowserWindow.fromWebContents(event.sender), modal: true, width: 420, height: 170, useContentSize: true, resizable: false, minimizable: false, title: "",

@@ -3,7 +3,7 @@ Pictures, sound, video and PDFs that lie beside a wiki, or in the "files" of a w
 devices.js. Nothing else, and none that lies elsewhere: what a wiki names may have been written by another device.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {isMedia, contains, stampOf, tidy} = require("./files");
+const fs = require("fs"), path = require("path"), crypto = require("crypto"), {isMedia, contains, stampOf, tidy} = require("./files");
 
 const namedIn = tiddlers => [...new Set(tiddlers.map(fields => fields._canonical_uri).filter(uri => typeof uri === "string" && uri))];
 // The places in these tiddlers that the wiki has not named before. named(): the addresses that it has
@@ -71,4 +71,39 @@ async function put(root, place, from) {
 	return true;
 }
 
-module.exports = {namedIn, newlyNamed, placeOf, sort, rootOf, find, isMissing, put};
+/*
+Somebody brings a file into a wiki folder as an external attachment. TiddlyWiki's server only gives out what is in "files", so a file from elsewhere is copied there. Returns the
+address that leads to it. A second file of the same name gets a number, unless it is the same one again. One after the other, or two of the same name would take the same place.
+*/
+let before = Promise.resolve();
+const take = (wiki, file) => before = before.catch(() => { /* somebody else has heard of it */ }).then(() => bring(path.join(wiki, "files"), file));
+async function bring(root, file) {
+	const address = way => ["files"].concat(way.split(path.sep)).map(encodeURIComponent).join("/");
+	if(!(await fs.promises.stat(file)).isFile()) { throw new Error("This is not a file: " + file); }
+	for(const [home, at] of [[path.resolve(root), path.resolve(file)], [await real(root), await real(file)]]) { if(home && at && contains(home, at)) { return address(path.relative(home, at)); } }
+	await fs.promises.mkdir(root, {recursive: true});
+	// The folder may be on its way to another system
+	const name = path.basename(file).replace(/[/\\:*?"<>|\u0000-\u001f]/g, "_"), {name: stem, ext} = path.parse(name);
+	for(let i = 1; ; i++) {
+		const way = i === 1 ? name : stem + " " + i + ext, target = path.join(root, way);
+		if(!await isMissing(root, way)) {
+			if(await same(file, target)) { return address(way); }
+			continue;
+		}
+		// Nobody may see half a picture
+		const part = path.join(root, "." + crypto.randomBytes(8).toString("hex") + ".tdpart");
+		try {
+			await fs.promises.copyFile(file, part, fs.constants.COPYFILE_FICLONE);
+			await fs.promises.rename(part, target);
+		} catch(e) { tidy(part); throw e; }
+		return address(way);
+	}
+}
+async function same(a, b) {
+	const [x, y] = await Promise.all([a, b].map(f => fs.promises.stat(f).catch(() => null)));
+	if(!x || !y || !y.isFile() || x.size !== y.size) { return false; }
+	const hash = async f => { const sum = crypto.createHash("sha256"); for await(const part of fs.createReadStream(f)) { sum.update(part); } return sum.digest("hex"); };
+	return await hash(a) === await hash(b);
+}
+
+module.exports = {namedIn, newlyNamed, placeOf, sort, rootOf, find, isMissing, put, take};

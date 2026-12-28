@@ -451,6 +451,7 @@ App/Wiki/OpenLink: Ouvrir ce lien avec un autre programme ?
 App/Wiki/NotReachable: « $1 » n’est pas accessible depuis d’autres ordinateurs
 App/Wiki/NoFile: Cette fenêtre n’a pas de fichier wiki
 App/Wiki/NotSaved: Vos modifications n’ont pas été enregistrées.
+App/Wiki/NotAttached: « $1 » n’a pas pu être copié dans le dossier « files » de ce wiki. Il devient une partie du wiki.
 App/Wiki/StillNotSaved: Le wiki n’a pas été enregistré.
 
 App/NoPage: Cette version n’a pas de page pour $1

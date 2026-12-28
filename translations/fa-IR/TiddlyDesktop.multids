@@ -450,6 +450,7 @@ App/Wiki/OpenLink: این پیوند با برنامه‌ی دیگری باز ش
 App/Wiki/NotReachable: ویکی «$1» برای کامپیوترهای دیگر در دسترس نیست
 App/Wiki/NoFile: این پنجره فایل ویکی ندارد
 App/Wiki/NotSaved: تغییرات شما ذخیره نشده است.
+App/Wiki/NotAttached: «$1» در پوشه‌ی «files» این ویکی کپی نشد. به جای آن، بخشی از خود ویکی می‌شود.
 App/Wiki/StillNotSaved: ویکی ذخیره نشده است.
 
 App/NoPage: این نسخه صفحه‌ای برای $1 ندارد

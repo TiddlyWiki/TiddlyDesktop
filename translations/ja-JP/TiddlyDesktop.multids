@@ -445,6 +445,7 @@ App/Wiki/OpenLink: このリンクを別のプログラムで開きますか？
 App/Wiki/NotReachable: 他のコンピューターから「$1」にアクセスできません
 App/Wiki/NoFile: このウィンドウには Wiki ファイルがありません
 App/Wiki/NotSaved: 変更は保存されていません。
+App/Wiki/NotAttached: 「$1」をこの Wiki の「files」フォルダーにコピーできませんでした。代わりに Wiki の中に取り込まれます。
 App/Wiki/StillNotSaved: Wiki は保存されていません。
 
 App/NoPage: このバージョンには $1 のページがありません

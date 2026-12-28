@@ -459,6 +459,7 @@ App/Wiki/OpenLink: לפתוח את הקישור הזה בתוכנה אחרת?
 App/Wiki/NotReachable: מחשבים אחרים לא יכולים להגיע לוויקי ״$1״
 App/Wiki/NoFile: לחלון הזה אין קובץ ויקי
 App/Wiki/NotSaved: השינויים שלך לא נשמרו.
+App/Wiki/NotAttached: לא ניתן היה להעתיק את ״$1״ לתיקייה ״files״ של הוויקי הזה. במקום זאת הוא הופך לחלק מהוויקי.
 App/Wiki/StillNotSaved: הוויקי לא נשמר.
 
 App/NoPage: בגרסה הזאת אין דף עבור $1

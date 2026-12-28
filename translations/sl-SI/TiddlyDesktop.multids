@@ -466,6 +466,7 @@ App/Wiki/OpenLink: Želite to povezavo odpreti z drugim programom?
 App/Wiki/NotReachable: Wiki »$1« ni dosegljiv za druge računalnike
 App/Wiki/NoFile: To okno nima wiki datoteke
 App/Wiki/NotSaved: Vaše spremembe niso bile shranjene.
+App/Wiki/NotAttached: »$1« ni bilo mogoče kopirati v mapo »files« tega wikija. Namesto tega postane del wikija.
 App/Wiki/StillNotSaved: Wiki ni bil shranjen.
 
 App/NoPage: Ta različica nima strani za $1

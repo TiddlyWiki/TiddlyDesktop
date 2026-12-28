@@ -253,13 +253,21 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             // 0 is the page itself, everything else one of the windows it has opened
             "close-window" -> args.getInt(0).let { n -> Shell.main { Shell.windowOf(this, n)?.let { child -> Printing.afterwards(child) { Shell.closing(child) } } } }
             "print" -> args.getInt(0).let { n -> Shell.main { (if (n == 0) this else Shell.windowOf(this, n))?.let { Printing.start(it) } } }
-            "path-of" -> return Chooser.pathOf(args.getString(0), args.getLong(1), if (atFile && args.optBoolean(2)) wiki else null)
+            "path-of" -> return Chooser.pathOf(args.getString(0), args.getLong(1), if (args.optBoolean(2)) wiki else null)
             "colour" -> args.getInt(0).let { Shell.main { if (view.alpha == 1f) screen?.colour(it) } }
             "wiki-path" -> return wiki?.path
             "wiki-given" -> if (wiki != null && wiki.kind != "folder") text(0)?.let { file ->
                 // Only what the user has really picked
                 if (Chooser.picked(file)) try { Brain.call("grant", mapOf("wiki" to wiki.path, "target" to file)) } catch (e: Exception) { Log.w("TiddlyDesktop", "grant", e) }
             }
+            // In a wiki folder, it goes where the wiki can show it
+            "wiki-attach" -> args.getInt(0).let { id -> Shell.later {
+                val file = text(1)
+                val place = try {
+                    if (wiki == null || wiki.kind != "folder" || file == null || !Chooser.picked(file)) null else Brain.call("attach", mapOf("wiki" to wiki.path, "file" to file)) as? String
+                } catch (e: Exception) { Shell.main { Shell.tellUser(say("Wiki/NotAttached", File(file!!).name), e.message ?: e.toString()) }; null }
+                Shell.main { answered(id, place) }
+            } }
             "wiki-icon" -> if (wiki != null) { val address = text(0) ?: ""; Shell.icon(wiki, address) }
         }
         return null

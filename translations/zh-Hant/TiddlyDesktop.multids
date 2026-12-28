@@ -445,6 +445,7 @@ App/Wiki/OpenLink: 要用其他程式開啟此連結嗎？
 App/Wiki/NotReachable: 其他電腦無法連線到「$1」
 App/Wiki/NoFile: 此視窗沒有對應的維基檔案
 App/Wiki/NotSaved: 您的變更未能儲存。
+App/Wiki/NotAttached: 無法將「$1」複製到此維基的「files」資料夾。它會改為成為維基的一部分。
 App/Wiki/StillNotSaved: 維基未能儲存。
 
 App/NoPage: 此版本沒有 $1 頁面

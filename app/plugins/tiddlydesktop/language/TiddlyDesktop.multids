@@ -459,6 +459,7 @@ App/Wiki/OpenLink: Open this link with another program?
 App/Wiki/NotReachable: “$1” is not reachable for other computers
 App/Wiki/NoFile: This window has no wiki file
 App/Wiki/NotSaved: Your changes have not been saved.
+App/Wiki/NotAttached: “$1” could not be copied to the folder “files” of this wiki. It becomes a part of the wiki instead.
 App/Wiki/StillNotSaved: The wiki has not been saved.
 
 App/NoPage: This version has no page for $1

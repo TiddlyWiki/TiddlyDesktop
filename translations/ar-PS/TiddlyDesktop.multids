@@ -480,6 +480,7 @@ App/Wiki/OpenLink: هل تريد فتح هذا الرابط ببرنامج آخ�
 App/Wiki/NotReachable: لا يمكن لأجهزة الكمبيوتر الأخرى الوصول إلى الويكي «$1»
 App/Wiki/NoFile: ليس لهذه النافذة ملف ويكي
 App/Wiki/NotSaved: لم تُحفظ تغييراتك.
+App/Wiki/NotAttached: تعذّر نسخ «$1» إلى المجلد «files» في هذا الويكي. سيصبح جزءًا من الويكي بدلًا من ذلك.
 App/Wiki/StillNotSaved: لم يُحفظ الويكي.
 
 App/NoPage: لا توجد في هذا الإصدار صفحة للعنوان $1

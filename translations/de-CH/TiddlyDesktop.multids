@@ -21,6 +21,7 @@ App/Wiki/DidNotStart: «$1» ist nicht gestartet.
 App/Wiki/NotInList: «$1» ist nicht in der Liste der Wikis.
 App/Wiki/Permission: Darf «$1» das benutzen: $2?
 App/Wiki/ShowFiles: Darf «$1» Dateien aus diesem Ordner zeigen?
+App/Wiki/NotAttached: «$1» konnte nicht in den Ordner «files» dieses Wikis kopiert werden. Stattdessen wird es ein Teil des Wikis.
 App/Wiki/NotReachable: «$1» ist für andere Computer nicht erreichbar
 App/Changed/Outside: «$1» wurde ausserhalb dieses Fensters geändert.
 App/Changed/Also: «$1» wurde auch ausserhalb dieses Fensters geändert.

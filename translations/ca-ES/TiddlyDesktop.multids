@@ -450,6 +450,7 @@ App/Wiki/OpenLink: Voleu obrir aquest enllaç amb un altre programa?
 App/Wiki/NotReachable: No es pot accedir a «$1» des d’altres ordinadors
 App/Wiki/NoFile: Aquesta finestra no té cap fitxer wiki
 App/Wiki/NotSaved: Els vostres canvis no s’han desat.
+App/Wiki/NotAttached: «$1» no s’ha pogut copiar a la carpeta «files» d’aquest wiki. En lloc d’això, passa a formar part del wiki.
 App/Wiki/StillNotSaved: El wiki no s’ha desat.
 
 App/NoPage: Aquesta versió no té cap pàgina per a $1

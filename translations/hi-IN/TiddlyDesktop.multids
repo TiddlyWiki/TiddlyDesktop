@@ -450,6 +450,7 @@ App/Wiki/OpenLink: क्या यह लिंक किसी दूसरे
 App/Wiki/NotReachable: दूसरे कंप्यूटर “$1” तक नहीं पहुंच सकते
 App/Wiki/NoFile: इस विंडो की कोई विकि फ़ाइल नहीं है
 App/Wiki/NotSaved: आपके बदलाव सेव नहीं हुए हैं।
+App/Wiki/NotAttached: “$1” को इस विकि के “files” फ़ोल्डर में कॉपी नहीं किया जा सका। इसके बजाय वह विकि का हिस्सा बन जाएगा।
 App/Wiki/StillNotSaved: विकि सेव नहीं हुआ है।
 
 App/NoPage: इस वर्शन में $1 के लिए कोई पेज नहीं है

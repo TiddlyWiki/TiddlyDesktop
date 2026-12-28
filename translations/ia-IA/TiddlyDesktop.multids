@@ -450,6 +450,7 @@ App/Wiki/OpenLink: Aperir iste ligamine con un altere programma?
 App/Wiki/NotReachable: “$1” non es accessibile pro altere computatores
 App/Wiki/NoFile: Iste fenestra non ha un file wiki
 App/Wiki/NotSaved: Tu cambios non ha essite salvate.
+App/Wiki/NotAttached: “$1” non poteva esser copiate al dossier “files” de iste wiki. In vice de isto, illo deveni un parte del wiki.
 App/Wiki/StillNotSaved: Le wiki non ha essite salvate.
 
 App/NoPage: Iste version non ha un pagina pro $1

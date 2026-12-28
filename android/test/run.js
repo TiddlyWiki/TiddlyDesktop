@@ -90,6 +90,44 @@ async function editor(wiki) {
 }
 const LINKED = "|tiddlydesktop:Koch%20buch.html#Pflaumen%20kuchen]]";
 
+// Brings files into a wiki through Android's own list of files, as somebody does with TiddlyWiki's button for it. wikiOf(): the page of the wiki
+function attaching(wikiOf) {
+	// Through Android's list. root: where to look, or null for what it shows first.
+	const pick = async(label, root, ...folders) => {
+		await phone.js(wikiOf(), "$tw.wiki.deleteTiddler('$:/Import');(i=>{i.value='';i.click()})(document.querySelector('.tc-file-input-wrapper input,input[type=file]'));1");
+		await until(() => phone.focus().includes("documentsui"), 10000);
+		await sleep(1200);
+		await phone.tap(/^Show roots$/);
+		await sleep(700);
+		// "Images" and "Documents" are also the names of filters
+		for(const place of [root, ...folders]) {
+			const entry = await until(() => phone.screen().filter(i => place.test(i.text) && /:id\/title$/.test(i.id)).pop(), 8000);
+			if(!entry) { throw new Error("Not in the list: " + place + " " + phone.screen().map(i => i.text).filter(Boolean).join("|")); }
+			phone.tapAt(entry.x, entry.y);
+			if(place === root) { await until(() => !phone.see(/^Open from$/), 4000); }
+			await sleep(700);
+		}
+		await sleep(900);
+		await phone.tap(label);
+		const IMPORT = "[...document.querySelectorAll('[data-tiddler-title=\"$:/Import\"] button')].find(b=>/^import$/i.test(b.textContent.trim()))";
+		if(!await until(() => phone.js(wikiOf(), "!!" + IMPORT), 10000)) { throw new Error("nothing to import"); }
+		await phone.js(wikiOf(), IMPORT + ".click();1");
+	};
+	const uri = title => phone.js(wikiOf(), "(t=>t?JSON.stringify([t.fields._canonical_uri,t.fields.text||'']):null)($tw.wiki.getTiddler(" + JSON.stringify(title) + "))"), refers = async(title, to) => await until(async() => await uri(title) === JSON.stringify([to, ""]), 5000),
+		shows = title => until(() => phone.js(wikiOf(), "new Promise(d=>{const i=new Image();i.onload=()=>d(i.width===7);i.onerror=()=>d(false);i.src=$tw.wiki.getTiddler(" + JSON.stringify(title) + ").fields._canonical_uri})"), 5000);
+	const step = async(what, title, to, ...way) => {
+		try { await pick(...way); } catch(e) { ok(what, false, e.message); phone.back(); return; }
+		ok(what + " is referred to where it is", await refers(title, to), await uri(title));
+		ok(what + " shows, without a question", await uri(title) !== null && await shows(title) && !phone.see(/^Let “/));
+	};
+	const ready = async() => {
+		await phone.js(wikiOf(), "$tw.wiki.addTiddler({title:'$:/state/tab/sidebar--595412856',text:'$:/core/ui/SideBar/Tools'});1");
+		if(!await until(() => phone.js(wikiOf(), "!!document.querySelector('input[type=file]')"), 3000)) { await phone.js(wikiOf(), "[...document.querySelectorAll('.tc-sidebar-lists .tc-tab-buttons button')].find(b=>/tools/i.test(b.textContent)).click();1"); }
+		await until(() => phone.js(wikiOf(), "!!document.querySelector('input[type=file]')"), 4000);
+	};
+	return {pick, uri, refers, shows, step, ready};
+}
+
 // A real tap in the middle of something in the page
 async function tapOn(wiki, element, w) {
 	const view = phone.screen().find(i => i.kind === "android.webkit.WebView"), [x, y] = await phone.js(wiki, "(e=>{e.scrollIntoView({block:'center'});const b=e.getBoundingClientRect(),v=visualViewport,k=v.scale*" + w + "/innerWidth;return [(b.left+b.width/2-v.offsetLeft)*k,(b.top+b.height/2-v.offsetTop)*k]})(" + element + ")");
@@ -503,37 +541,8 @@ const groups = {
 		phone.sh("for a in $(pm list packages documentsui | cut -d: -f2); do am force-stop $a; done");
 		await sleep(1500);
 		let wiki = await open(file, "tw5");
-		// Through Android's list. root: where to look, or null for what it shows first.
-		const pick = async(label, root, ...folders) => {
-			await phone.js(wiki, "$tw.wiki.deleteTiddler('$:/Import');(i=>{i.value='';i.click()})(document.querySelector('.tc-file-input-wrapper input,input[type=file]'));1");
-			await until(() => phone.focus().includes("documentsui"), 10000);
-			await sleep(1200);
-			await phone.tap(/^Show roots$/);
-			await sleep(700);
-			// "Images" and "Documents" are also the names of filters
-			for(const place of [root, ...folders]) {
-				const entry = await until(() => phone.screen().filter(i => place.test(i.text) && /:id\/title$/.test(i.id)).pop(), 8000);
-				if(!entry) { throw new Error("Not in the list: " + place + " " + phone.screen().map(i => i.text).filter(Boolean).join("|")); }
-				phone.tapAt(entry.x, entry.y);
-				if(place === root) { await until(() => !phone.see(/^Open from$/), 4000); }
-				await sleep(700);
-			}
-			await sleep(900);
-			await phone.tap(label);
-			const IMPORT = "[...document.querySelectorAll('[data-tiddler-title=\"$:/Import\"] button')].find(b=>/^import$/i.test(b.textContent.trim()))";
-			if(!await until(() => phone.js(wiki, "!!" + IMPORT), 10000)) { throw new Error("nothing to import"); }
-			await phone.js(wiki, IMPORT + ".click();1");
-		};
-		await phone.js(wiki, "$tw.wiki.addTiddler({title:'$:/state/tab/sidebar--595412856',text:'$:/core/ui/SideBar/Tools'});1");
-		if(!await until(() => phone.js(wiki, "!!document.querySelector('input[type=file]')"), 3000)) { await phone.js(wiki, "[...document.querySelectorAll('.tc-sidebar-lists .tc-tab-buttons button')].find(b=>/tools/i.test(b.textContent)).click();1"); }
-		await until(() => phone.js(wiki, "!!document.querySelector('input[type=file]')"), 4000);
-		const uri = title => phone.js(wiki, "(t=>t?JSON.stringify([t.fields._canonical_uri,t.fields.text||'']):null)($tw.wiki.getTiddler(" + JSON.stringify(title) + "))"), refers = async(title, to) => await until(async() => await uri(title) === JSON.stringify([to, ""]), 5000),
-			shows = title => until(() => phone.js(wiki, "new Promise(d=>{const i=new Image();i.onload=()=>d(i.width===7);i.onerror=()=>d(false);i.src=$tw.wiki.getTiddler(" + JSON.stringify(title) + ").fields._canonical_uri})"), 5000);
-		const step = async(what, title, to, ...way) => {
-			try { await pick(...way); } catch(e) { ok(what, false, e.message); phone.back(); return; }
-			ok(what + " is referred to where it is", await refers(title, to), await uri(title));
-			ok(what + " shows, without a question", await uri(title) !== null && await shows(title) && !phone.see(/^Let “/));
-		};
+		const {pick, uri, shows, step, ready} = attaching(() => wiki);
+		await ready();
 		await step("a photo from the camera", "TD Foto ü.jpg", "../../../DCIM/Camera/TD%20Foto%20%C3%BC.jpg", /^TD Foto ü/, ...(sdk < 30 ? [STORAGE, /^DCIM$/, /^Camera$/] : [/^Images$/, /^Camera$/]));
 		await step("a picture beside the wiki", "TD neben.jpg", "bilder/TD%20neben.jpg", /^TD neben/, ...(sdk < 30 ? [STORAGE, /^Documents$/, /^TiddlyDesktop test$/, /^Reise ü$/, /^bilder$/] : [/^Images$/, /^bilder$/]));
 		if(phone.sh("pm list packages " + APP + ".test").trim()) {
@@ -556,6 +565,23 @@ const groups = {
 		ok("after opening the wiki again they are all there", await shows("TD Foto ü.jpg") && await shows("TD neben.jpg") && !phone.see(/^Let “/));
 		phone.back();
 		await gone(file);
+		// A wiki folder, which shows only what is in its "files"
+		const book = HOME + "/Reisebuch ü";
+		put('{"plugins":["tiddlywiki/tiddlyweb","tiddlywiki/filesystem","tiddlywiki/external-attachments"],"themes":["tiddlywiki/vanilla","tiddlywiki/snowwhite"]}', book + "/tiddlywiki.info");
+		wiki = await open(book, "folder");
+		await until(() => phone.js(wiki, "!!$tw.boot.executedStartupModules['external-attachments']"), 8000);
+		await ready();
+		const listed = () => phone.sh("ls -A " + Phone.q(book + "/files") + " 2>/dev/null; true").trim(), PHOTO = "TD Foto ü.jpg", tid = () => phone.sh("cat " + Phone.q(book + "/tiddlers/") + "TD*.tid 2>/dev/null; true"); // TiddlyWiki makes an u of the ü in the name
+		await step("a photo, in a wiki folder,", PHOTO, "files/TD%20Foto%20%C3%BC.jpg", /^TD Foto ü/, ...(sdk < 30 ? [STORAGE, /^DCIM$/, /^Camera$/] : [/^Images$/, /^Camera$/]));
+		ok("because it has been copied there", listed() === PHOTO && phone.exists(camera + PHOTO), listed());
+		ok("the tiddler on the disk only names it", await until(() => /^_canonical_uri: files\/TD%20Foto%20%C3%BC\.jpg$/m.test(tid()), 8000), tid());
+		if(phone.sh("pm list packages " + APP + ".test").trim()) {
+			await step("a file from a cloud, in a wiki folder,", "aus der Wolke ü.png", "files/aus%20der%20Wolke%20%C3%BC.png", /^aus der Wolke/, /^Testwolke$/);
+			ok("which is there only once", listed().split("\n").sort().join() === PHOTO + ",aus der Wolke ü.png", listed());
+		}
+		phone.back();
+		await gone(book);
+		phone.sh("rm -rf " + Phone.q(book));
 		phone.sh("rm -f " + Phone.q(camera + "TD Foto ü.jpg"));
 	},
 	// What other apps and the system have to do with it

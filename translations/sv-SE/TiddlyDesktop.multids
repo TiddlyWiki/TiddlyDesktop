@@ -450,6 +450,7 @@ App/Wiki/OpenLink: Öppna denna länk med ett annat program?
 App/Wiki/NotReachable: ”$1” kan inte nås från andra datorer
 App/Wiki/NoFile: Detta fönster har ingen wikifil
 App/Wiki/NotSaved: Dina ändringar har inte sparats.
+App/Wiki/NotAttached: ”$1” kunde inte kopieras till mappen ”files” i denna wiki. Den blir i stället en del av wikin.
 App/Wiki/StillNotSaved: Wikin har inte sparats.
 
 App/NoPage: Denna version har ingen sida för $1
