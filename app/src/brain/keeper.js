@@ -13,9 +13,10 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, p
 	const drafts = require("./drafts")(path.join(data, "drafts"));
 	const wanted = wiki => !settings().noBackups.includes(wiki.url), folder = wiki => historyOf(data, wiki.path);
 
-	function keep(wiki, file = wiki.path, always = false) {
+	// text: what has just been written into it. Somebody else may write into the file before the helper gets round to reading it.
+	function keep(wiki, file = wiki.path, always = false, text) {
 		if(wiki.kind === "folder" || !(always || wanted(wiki))) { return Promise.resolve(false); }
-		return ask("keep", {folder: folder(wiki), file}).catch(e => console.error("This version could not be kept: " + e.message));
+		return ask("keep", Object.assign({folder: folder(wiki), file}, text === undefined ? {} : {text, time: Date.now()})).catch(e => console.error("This version could not be kept: " + e.message));
 	}
 
 	// The page of this wiki is being loaded
@@ -65,7 +66,7 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, p
 		saving.backup(wiki.path, settings().backupPath);
 		saving.writeWiki(wiki.path, text);
 		saved(wiki.path);
-		await keep(wiki, wiki.path, true);
+		await keep(wiki, wiki.path, true, text);
 	}
 
 	// Something in the helper makes a new text for the file. It has to be saved and not be changed meanwhile.
@@ -100,7 +101,7 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, p
 				if(stampOf(file) !== stamp) { throw Object.assign(new Error(say("Save/SameMoment")), {changed: true}); }
 				note(change, fresh, named);
 				saving.writeWiki(file, text);
-				keep(wiki, file, true);
+				keep(wiki, file, true, text);
 				tell("wiki-saved", wiki.url);
 				arrived(file);
 				return {sum: fresh};

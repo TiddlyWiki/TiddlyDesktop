@@ -139,6 +139,16 @@ module.exports = async() => {
 		assert.deepEqual(pc.arrived, [notes]);
 		// What it was before can be found again on both sides
 		await until(async() => await kept(pc, notes) >= 2 && await kept(phone, notesThere) >= 3, "the versions from before");
+		// Even if somebody saves in the moment in which something arrives
+		{
+			const file = path.join(root, "moment.html"), url = "wikifile://" + file, written = text => wikiWith([core, {title: "A", text}]), copy = pc.keeper.copyOf({path: file, url});
+			fs.writeFileSync(file, written("one"));
+			await copy.apply((await copy.list()).sum, {set: [{title: "A", text: "arrived"}]});
+			fs.writeFileSync(file, written("three"));
+			await pc.keeper.keep({path: file, url}, file, true);
+			const folder = historyOf(pc.data, file), all = await Promise.all((await ask("list", {folder})).map(({n}) => ask("text", {folder, n})));
+			assert.deepEqual(all.map(t => /"A","text":"(\w+)"/.exec(t)[1]).sort(), ["arrived", "one", "three"]);
+		}
 		// Something else has written to the file
 		fs.writeFileSync(notes, wikiWith([core, {title: "A", text: "from elsewhere"}, {title: "C", text: "from the phone"}]));
 		await same([notes, notesThere], {A: "from elsewhere", C: "from the phone"});
