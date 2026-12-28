@@ -81,6 +81,8 @@ function inside(root, urlPath) {
 	return contains(root, full) ? full : null;
 }
 
+// Of the files that a field in a page accepts, given as ".tid", "image/png" or "image/*"
+const extensionsFor = accept => accept.startsWith(".") ? [accept.slice(1)] : Object.keys(MIME).filter(extension => accept.endsWith("/*") ? MIME[extension].startsWith(accept.slice(0, -1)) : MIME[extension] === accept);
 const typeOf = file => MIME[path.extname(file).slice(1).toLowerCase()] || "application/octet-stream";
 
 // Answer with a file, honouring Range so that audio and video can seek
@@ -118,4 +120,4 @@ function tidy(file) {
 // Is a text a wiki at all, and which kind? What somebody has written in a tiddler does not count, there a "<" is never written as such.
 const isWiki = text => /<[^<>]*\bid=["']?(?:shadowArea|storeArea|encryptedStoreArea)\b|<[^<>]*\bclass=["']?tiddlywiki-tiddler-store\b/.test(text), kindIn = text => text.includes("shadowArea") && /<[^<>]*\bid=["']?shadowArea\b/.test(text) ? "classic" : "tw5";
 
-module.exports = {EXTENSIONS, isPage, inspect, isWiki, kindIn, versionOf, older, isMedia, isDocument, typeOf, contains, inside, serveFile, fileUrl, tidy, stampOf};
+module.exports = {EXTENSIONS, isPage, inspect, isWiki, kindIn, versionOf, older, isMedia, isDocument, extensionsFor, typeOf, contains, inside, serveFile, fileUrl, tidy, stampOf};

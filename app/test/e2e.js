@@ -324,6 +324,23 @@ async function pick(contents, selector, files) {
 // The same with a click on the field and time to think, in which the menu around the field closes and the browser clears up
 async function pickSlowly(contents, selector, files, meanwhile) {
 	const d = contents.debugger;
+	// There the app has a dialog of its own, see pick.js
+	if(process.platform === "linux") {
+		const {showOpenDialog} = dialog;
+		let there = false;
+		dialog.showOpenDialog = async() => {
+			await meanwhile();
+			d.attach("1.3");
+			for(let i = 0; i < 3; i++) { await d.sendCommand("HeapProfiler.collectGarbage"); await sleep(50); }
+			d.detach();
+			there = true;
+			return {filePaths: files};
+		};
+		await contents.executeJavaScript("document.querySelector(" + JSON.stringify(selector) + ").click()", true);
+		const asked = await until(() => there, 4000);
+		dialog.showOpenDialog = showOpenDialog;
+		return asked ? "" : "no file was asked for";
+	}
 	d.attach("1.3");
 	await d.sendCommand("Page.enable");
 	await d.sendCommand("Page.setInterceptFileChooserDialog", {enabled: true});
@@ -791,6 +808,78 @@ async function attachments() {
 	ok("after reopening, the given file still shows", await width(given) === 12);
 	ok("yes opens that folder", await width(there) === 13);
 	await close(r);
+}
+
+// Where the dialogs for files begin. Only on Linux, as the others have that from the system.
+async function choosing() {
+	const file = path.join(WORK, "Wiki.html"), far = path.join(WORK, "weit", "weg ü"), near = path.join(WORK, "nah"), wikis = path.join(WORK, "Wikis"), seen = [], one = path.join(far, "eins.txt"), two = path.join(far, "zwei.json"), three = path.join(near, "drei.txt");
+	fs.copyFileSync(EMPTY, file);
+	for(const dir of [far, near, wikis]) { fs.mkdirSync(dir, {recursive: true}); }
+	for(const f of [one, two, three]) { fs.writeFileSync(f, f.endsWith("json") ? "[]" : "Inhalt von " + path.basename(f)); }
+	fs.copyFileSync(EMPTY, path.join(wikis, "Neu.html"));
+	let answer = [];
+	dialog.showOpenDialog = async(...args) => { seen.push(args.pop()); await sleep(100); return {canceled: !answer.length, filePaths: answer}; };
+	const r = await open(file), click = async(selector, ...files) => {
+		const before = seen.length;
+		answer = files;
+		await js(r, "window.got = null; 1");
+		await r.win.webContents.executeJavaScript("document.querySelector(" + JSON.stringify(selector) + ").click()", true);
+		await until(async() => seen.length > before && await js(r, "!!window.got"), 4000);
+		return js(r, "window.got");
+	};
+	await js(r, `{
+		const box = document.createElement("div");
+		box.innerHTML = "<input type=file id=plain><input type=file id=some multiple accept='.tid, image/*'><label id=label>x<input type=file accept='.xyz,application/x-unknown'></label>";
+		document.body.appendChild(box);
+		for(const i of box.querySelectorAll("input")) {
+			i.addEventListener("change", async() => { const f = [...i.files]; window.got = ["change", f.map(x => x.path), await Promise.all(f.map(x => x.text()))]; });
+			i.addEventListener("cancel", () => { window.got = ["cancel", i.files.length]; });
+		}
+	} 1`);
+	let got = await click("#plain", one);
+	ok("a wiki gets the file, its path and what is in it", JSON.stringify(got) === JSON.stringify(["change", [one], ["Inhalt von eins.txt"]]), JSON.stringify(got));
+	ok("the first time, the system decides where the dialog begins", seen.length === 1 && !seen[0].defaultPath && seen[0].properties.join() === "openFile" && !seen[0].filters.length, JSON.stringify(seen));
+	got = await click("#some", two, three);
+	ok("then it is where one was last", seen[1].defaultPath === far, JSON.stringify(seen[1]));
+	ok("several files, and of the kinds the page wants", JSON.stringify(got) === JSON.stringify(["change", [two, three], ["[]", "Inhalt von drei.txt"]]) && seen[1].properties.includes("multiSelections") && seen[1].filters[0].extensions.includes("tid") &&
+		seen[1].filters[0].extensions.includes("webp") && !seen[1].filters[0].extensions.includes("pdf") && seen[1].filters[1].extensions.join() === "*", JSON.stringify([got, seen[1]]));
+	got = await click("#label");
+	ok("nothing chosen: the page hears of it, and the place stays", JSON.stringify(got) === "[\"cancel\",0]" && seen[2].defaultPath === far && !seen[2].filters.length, JSON.stringify([got, seen[2]]));
+	fs.rmSync(far, {recursive: true});
+	got = await click("#label", three);
+	ok("a folder that is gone is forgotten", got[1][0] === three && !seen[3].defaultPath, JSON.stringify(seen[3]));
+	// TiddlyWiki's own button, whose menu closes
+	await js(r, "$tw.wiki.addTiddler({title: 'B', text: '<$browse/>'}); $tw.wiki.addTiddler({title: '$:/StoryList', list: 'B'}); 1");
+	await until(() => js(r, "!!document.querySelector('[data-tiddler-title=B] input[type=file]')"));
+	answer = [three];
+	await r.win.webContents.executeJavaScript("document.querySelector('[data-tiddler-title=B] input[type=file]').click()", true);
+	ok("TiddlyWiki imports what was chosen", await until(() => js(r, "($tw.wiki.getTiddlerText('$:/Import') || '').includes('Inhalt von drei.txt')"), 4000));
+	// A click counts for some seconds
+	await until(() => js(r, "!navigator.userActivation.isActive"), 9000);
+	const quiet = seen.length;
+	await js(r, "document.getElementById('plain').click(); 1");
+	await sleep(300);
+	ok("a page can not ask by itself", seen.length === quiet);
+	// The wiki list, which remembers its own place
+	await until(() => shell.ready);
+	const add = async() => { await page("document.querySelector('.td-add-wiki-dropdown') || [...document.querySelectorAll('.td-toolbar button')].find(b => b.textContent.trim() === 'Add wiki').click(); 1"); await until(() => page("!!document.querySelector('.td-add-wiki-dropdown input[type=file]')"), 3000); },
+		field = "document.querySelector('.td-add-wiki-dropdown input[type=file]:not([nwdirectory])').click(); 1";
+	await until(() => page("!!document.querySelector('.td-toolbar button')"));
+	await add();
+	answer = [path.join(wikis, "Neu.html")];
+	let count = seen.length;
+	await win(LIST).webContents.executeJavaScript(field, true);
+	ok("the wiki list does not begin among the files for a wiki", await until(() => recordOf(answer[0]), 5000) && !seen[count].defaultPath, JSON.stringify(seen[count]));
+	await add();
+	count = seen.length;
+	answer = [];
+	await win(LIST).webContents.executeJavaScript(field, true);
+	ok("but where the last wiki was", await until(() => seen.length > count, 3000) && seen[count].defaultPath === wikis, JSON.stringify(seen[count]));
+	shell.state.flush();
+	ok("both are remembered for the next time", JSON.stringify(JSON.parse(fs.readFileSync(path.join(DATA, "state.json"), "utf8")).folders) === JSON.stringify({files: near, wikis}), JSON.stringify(shell.state.data.folders));
+	answers.close = 1;
+	await close(r);
+	await close(recordOf(path.join(wikis, "Neu.html")));
 }
 
 // Video sites play only for a page that says who it is. Pages at file:// and on our own scheme can not, so the app does.
@@ -2389,7 +2478,7 @@ async function start() {
 }
 
 const GROUPS = {
-	reports, options, subfolders, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	reports, options, subfolders, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

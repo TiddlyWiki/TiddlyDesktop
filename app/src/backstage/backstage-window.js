@@ -27,6 +27,12 @@ async function onFileInput(event) {
 		// The click has also closed the menu the field was in. Unless somebody holds on to the field, the browser may clear it away
 		// while the user is still looking for the file, and the answer gets lost.
 		asked = input;
+		// Other systems open their dialog where one was last, see pick.js
+		const win = input.ownerDocument.defaultView;
+		if(process.platform !== "linux" || input.webkitdirectory || win.tdAsked) { return; }
+		event.preventDefault();
+		win.tdAsked = input;
+		try { await ipcRenderer.invoke("pick", win === window ? "backstage" : win.name || "backstage://" + LIST, input.accept, input.multiple); } finally { win.tdAsked = null; }
 		return;
 	}
 	event.preventDefault();

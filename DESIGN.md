@@ -99,6 +99,9 @@ on Linux; no Mac has been tried yet.
 - **What the plugin needs from its host**, `$tw.desktop`, is rebuilt in `src/backstage/`: `windowList`,
   `backstageWindow`, `gui`. So are three things of NW.js: `File.path`, and the browse widget's `nwsaveas` and
   `nwdirectory`. `File.path` also works inside wikis, where TiddlyWiki's external attachments depend on it.
+- **Choosing files on Linux** (issue 314). Chromium's own dialog begins at "Recent" every time. So on Linux a click on a field for files goes to the app (`pick.js`), which asks with a dialog that
+  begins where the last one was, and hands the answer to the field through the browser's debugging interface: nothing else can make a file that has a path. Without a portal, Electron 45
+  (Chromium 156) shows a dialog of GTK in which "Cancel" is the default button, so Enter and a double click choose nothing. That is so with and without us; Electron 32 did not have it.
 - **Packages for Linux** (issues 14, 247, 323). Chromium needs user namespaces for its sandbox, and Ubuntu since 23.10 gives them only to programs with an AppArmor profile. The `deb` brings one. Where
   there are no user namespaces at all, it makes `chrome-sandbox` belong to root instead. Its folder has no space in its name, as Chromium does not find that helper otherwise. The `tar.gz` starts
   through a script, because without a sandbox Chromium ends before anything of ours runs. The AppImage starts itself with `--no-sandbox` there.

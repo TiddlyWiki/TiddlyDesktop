@@ -6,7 +6,7 @@ const {app, BrowserWindow, Menu, Tray, clipboard, dialog, globalShortcut, ipcMai
 	crypto = require("crypto"), fs = require("fs"), path = require("path"), {hostname} = require("os"), {pathToFileURL, fileURLToPath} = require("url"),
 	{format, written} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
 	{FolderServer, stopAll, release, edited} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"), askPage = require("./ask-page"),
-	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {iconAt} = require("./brain/icon"), {split} = require("./brain/links"), library = require("./brain/library"), earlier = require("./brain/earlier"), createView = require("./view"), texts = require("./brain/texts"), {say} = texts;
+	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {iconAt} = require("./brain/icon"), {split} = require("./brain/links"), library = require("./brain/library"), pick = require("./pick"), earlier = require("./brain/earlier"), createView = require("./view"), texts = require("./brain/texts"), {say} = texts;
 
 const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"),
 	ICON = path.join(__dirname, "icon.png"), BACKSTAGE_PAGE = pathToFileURL(path.join(__dirname, "backstage", "backstage.html")).href, BACKSTAGE = "backstage", LIST = "backstage://WikiListWindow",
@@ -352,10 +352,13 @@ async function clone(source, dest) {
 	}
 }
 
-async function choose(options, saveAs) {
-	const parent = BrowserWindow.getFocusedWindow() || (family.get(LIST) || {}).win, args = parent && parent.isVisible() ? [parent, options] : [options];
-	const r = await (saveAs ? dialog.showSaveDialog(...args) : dialog.showOpenDialog(...args));
-	return (saveAs ? [r.filePath] : r.filePaths || []).filter(Boolean);
+// about: "wikis", or "files" that go into one. On Linux the dialog begins where the last one about these was. Other systems see to that themselves.
+async function choose(options, saveAs, about = "wikis") {
+	const parent = BrowserWindow.getFocusedWindow() || (family.get(LIST) || {}).win, last = state.data.folders[about], remembers = process.platform === "linux" && !saveAs;
+	if(remembers && !options.defaultPath && last && fs.existsSync(last)) { options.defaultPath = last; }
+	const args = parent && parent.isVisible() ? [parent, options] : [options], r = await (saveAs ? dialog.showSaveDialog(...args) : dialog.showOpenDialog(...args)), chosen = (saveAs ? [r.filePath] : r.filePaths || []).filter(Boolean);
+	if(remembers && chosen.length) { state.set("folders", Object.assign({}, state.data.folders, {[about]: path.dirname(chosen[0])})); }
+	return chosen;
 }
 const documents = name => path.join(app.getPath("documents"), name), HTML = [{name: "TiddlyWiki", extensions: files.EXTENSIONS}];
 
@@ -662,6 +665,14 @@ function listen() {
 		const html = accept === ".html";
 		return (await (saveAs === null ? choose({properties: ["openDirectory", "createDirectory"]}) :
 			choose({defaultPath: documents(saveAs + (html ? ".html" : "")), filters: html ? HTML : [], buttonLabel: html ? undefined : say("Choose/CreateFolder"), properties: ["showOverwriteConfirmation", "createDirectory"]}, true)))[0];
+	});
+
+	// On Linux, a field for files in a page, see pick.js. name: which of our own windows it is in. Resolves with whether something has been chosen.
+	ipcMain.handle("pick", async(event, name, accept, multiple) => {
+		const r = isOwn(event.sender) ? family.get(name) : mine(event);
+		if(!r) { return false; }
+		const chosen = await choose({properties: ["openFile"].concat(multiple ? "multiSelections" : []), filters: pick.filters(accept)}, false, isOwn(event.sender) ? "wikis" : "files");
+		return !!chosen.length && !r.win.isDestroyed() && pick.give(r.win.webContents, chosen);
 	});
 
 	// Synchronous on purpose: when TiddlyWiki is told "saved", the bytes are on the disk

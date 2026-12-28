@@ -207,6 +207,7 @@ What to know:
 ## Working in a wiki
 
 - **Attachments.** Every wiki gets the real path of a file that you drop into it or choose (`File.path`). TiddlyWiki's *External Attachments* plugin needs that to refer to a picture instead of taking it into the wiki.
+- **Choosing files** begins in the folder where you were last, one for wikis and one for what you import. Windows and macOS do that by themselves. On Linux it needs a desktop with version 4 of the *FileChooser* portal, such as Debian 13 or Ubuntu 26.04. Older ones, also Ubuntu 24.04, begin where they always did.
 - **Pictures, sound, videos and PDFs** beside a wiki are shown. For those in another folder, you are asked once.
 - **Videos from YouTube** and similar sites play in every window: in files, wiki folders, the wiki list and the backstage.
 - **Find** with Ctrl+F. **Size** with Ctrl and + − 0, Ctrl and the wheel, or two fingers. Each wiki keeps its own size.

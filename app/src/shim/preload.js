@@ -46,7 +46,24 @@ function whenLive() {
 }
 whenLive();
 
-/* global window, document, location */
+/* global window, document, location, navigator */
+/*
+Somebody clicks on a field for files. Other systems open their dialog where one was last. On Linux the app does that, see pick.js: the click
+goes no further, and the field has its files once this returns.
+*/
+if(process.platform === "linux") {
+	window.addEventListener("click", async event => {
+		const [field] = event.composedPath();
+		if(!(field instanceof window.HTMLInputElement) || field.type !== "file" || field.webkitdirectory || event.defaultPrevented || !navigator.userActivation.isActive) { return; }
+		event.preventDefault();
+		if(globalThis.tdAsked) { return; }
+		globalThis.tdAsked = field;
+		try {
+			if(!await ipcRenderer.invoke("pick", null, field.accept, field.multiple)) { field.dispatchEvent(new Event("cancel", {bubbles: true})); }
+		} finally { globalThis.tdAsked = null; }
+	}, true);
+}
+
 /*
 A link opens something else and never takes the place of the wiki. One without a target, as written by hand, would make the browser ask
 the wiki first whether it may go, and the user about changes that are not saved. So it gets the target that TiddlyWiki gives its own.
