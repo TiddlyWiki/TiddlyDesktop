@@ -15,6 +15,7 @@ App/Menu/CloseWindow: Fenster schliessen
 App/Menu/ActualSize: Originalgrösse
 App/Menu/ZoomIn: Vergrössern
 App/Page/CopyLinkTo: Link zu «$1» kopieren
+App/Password/Open: «$1» öffnen
 App/Bar/Close: Schliessen (Esc)
 App/Bar/Larger: Grösser
 App/Wiki/SaveFirst: «$1» hat Änderungen, die nicht gespeichert sind. Speichere es zuerst.

@@ -351,6 +351,7 @@ Settings/Permissions/Text: Toto ste svojim wiki povolili mimo ich vlastných pri
 Settings/Permissions/Show: Môže zobrazovať súbory z tohto priečinka
 Settings/Permissions/Save: Môže ukladať do tohto priečinka
 Settings/Permissions/Files: Jednotlivé súbory, ktoré ste dali tejto wiki: $1
+Settings/Permissions/Password: Jej heslo je zapamätané.
 Settings/Permissions/TakeBack: Odvolať
 Settings/Permissions/None: Zatiaľ ste nič nepovolili.
 
@@ -521,6 +522,12 @@ App/Crashed/Twice: Wiki „$1“ už dvakrát prestala fungovať.
 App/Crashed/Hint: Čo nebolo uložené, zostalo zachované.
 App/Crashed/Again: Skúsiť znova
 App/Crashed/Close: Zatvoriť
+
+App/Password/Remember: Zapamätať si heslo na tomto počítači
+App/Password/Finger: Odteraz otvárať odtlačkom prsta alebo tvárou
+App/Password/Open: Otvoriť „$1“
+App/Password/Type: Použiť heslo
+App/Password/NotKept: Heslo sa nepodarilo zapamätať.
 
 App/Copy/Exists: $1 už existuje. Zvoľte iný názov.
 App/Copy/ExistsOrOpen: $1 už existuje. Zvoľte iný názov alebo otvorte túto existujúcu wiki.

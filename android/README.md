@@ -31,6 +31,7 @@ It installs beside the preview app and beside the old one: its id is `com.tiddly
 | `…/Scan.kt`, `page/scan.html` | Reads the code of a computer to sync with, see [`../SYNC.md`](../SYNC.md) |
 | `…/Speech.kt` | What the app says itself, in the language of the backstage wiki |
 | `…/Notes.kt`, `Pictures.kt` | Notes from the share menu and the widget, and the picture a wiki shows while it starts |
+| `…/Fingers.kt` | Opens encrypted wikis with a fingerprint or the face |
 | `node/main.js` | The Node side, around the desktop version's `app/src/brain` |
 | `page/host.js` | Gives the desktop version's page scripts the few parts of Electron they use |
 | `scripts/` | Gradle runs these: fetch Node, pack TiddlyWiki and the plugin, prepare the languages |
@@ -44,6 +45,7 @@ empties. Groups: `list`, `old`, `current`, `classic`, `folder`, `choose`, `repor
 `history`, `find`, `unsaved`, `view`, `renew`, `plugins`, `links`, `called` (links from other apps), `newer`, `pick`, `writing`, `whole` and `wholewriting` (the whole screen), `look`, `picture`, `crash`,
 `folders`, `languages`, `printing`, `sync` (with a computer that runs in the test itself, which only an emulator finds), `external` (attachments, all of it only after `./gradlew installDebugAndroidTest`), and `video`, which
 needs the internet. It expects a debug build and a phone set to English.
+`fingers` needs an emulator with a screen lock and one finger in its settings, registered with `adb emu finger touch 1`. Without that it is left out.
 
 The Android 10 emulator image without Google Play carries WebView 74, which can not draw text properly there, not
 even in its own test browser, and sometimes ends the app over it. This helps on such an image:

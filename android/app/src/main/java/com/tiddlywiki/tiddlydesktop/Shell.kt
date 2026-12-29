@@ -48,7 +48,7 @@ object Shell {
     fun later(what: () -> Unit) { background.execute(what) }
     /** The same, but one after the other: what is not saved yet must not be overtaken by something older. */
     private val line = Executors.newSingleThreadExecutor()
-    private fun inLine(what: () -> Unit) { line.execute { quietly(what) } }
+    fun inLine(what: () -> Unit) { line.execute { quietly(what) } }
 
     fun start(app: Application) {
         this.app = app
@@ -361,7 +361,7 @@ object Shell {
             "hide" -> screens.filterIsInstance<PartActivity>().filter { it.name == first }.forEach { it.finish() }
             "remove" -> {
                 val page = windows.values.find { it.wiki!!.url == first }
-                if (page == null) { Pictures.forget(first!!.substringAfter("://")); tell("wiki-removed", first) } else { page.wiki!!.remove = true; (page.screen as? WikiActivity)?.leave() }
+                if (page == null) { first!!.substringAfter("://").let { Pictures.forget(it); Fingers.forget(it) }; tell("wiki-removed", first) } else { page.wiki!!.remove = true; (page.screen as? WikiActivity)?.leave() }
             }
             "reveal" -> reveal(from, File(first!!).let { if (it.isDirectory) it else it.parentFile!! })
             "backups" -> work(from, null) { Brain.call("backups", mapOf("path" to first)) as String }.then { reveal(from, File(it)) }

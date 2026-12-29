@@ -207,7 +207,7 @@ exports.startup = function() {
 	async function showAllowed() {
 		const all = await desktop.ask("allowed", wiki.getTiddlersWithTag("wikilist")), order = n => String(n).padStart(4, "0");
 		clear("allowed/");
-		all.forEach((one, i) => [...["Save", "Show"].flatMap(how => one[how].map(folder => ({how, folder}))), ...(one.files ? [{how: "Files", files: String(one.files)}] : [])].forEach((what, n) =>
+		all.forEach((one, i) => [...["Save", "Show"].flatMap(how => one[how].map(folder => ({how, folder}))), ...(one.files ? [{how: "Files", files: String(one.files)}] : []), ...(one.password ? [{how: "Password"}] : [])].forEach((what, n) =>
 			put(Object.assign({title: TEMP + "allowed/" + order(i) + "/" + order(n), where: one.wiki, name: titleOf(one.url || one.wiki)}, what))));
 	}
 	const nowAllowed = () => showAllowed().catch(e => logger.log(e.message));

@@ -77,7 +77,10 @@ function openWiki(target, listed) {
 // A wiki has been taken off the list. Its versions stay, in case that was a mistake: the wiki is still there, too.
 function forget(url) {
 	const wiki = wikiAt(url);
-	if(wiki) { care.forget({id: idOf(wiki.path)}); }
+	if(wiki) {
+		care.forget({id: idOf(wiki.path)});
+		state.password(wiki.path, null);
+	}
 	tell("wiki-removed", url);
 }
 
@@ -743,6 +746,11 @@ function listen() {
 			return null;
 		}
 	});
+	// The password of an encrypted wiki
+	const passwords = require("./passwords")(state, say, record => { if(!record.win.isDestroyed()) { dialog.showMessageBox(record.win, {type: "warning", message: say("Password/NotKept")}); } });
+	for(const name of ["offer", "give", "keep"]) {
+		ipcMain.handle("wiki-password-" + name, (event, text) => { const r = mine(event); return r && r.guard && r.guard.encrypted ? passwords[name](r, text) : name === "offer" ? {} : ""; });
+	}
 	ipcMain.on("wiki-not-saved", event => { event.returnValue = say("Wiki/NotSaved"); });
 	ipcMain.on("wiki-prompt", (event, message, value) => {
 		const box = new BrowserWindow({parent: BrowserWindow.fromWebContents(event.sender), modal: true, width: 420, height: 170, useContentSize: true, resizable: false, minimizable: false, title: "",

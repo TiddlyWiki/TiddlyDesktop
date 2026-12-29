@@ -338,6 +338,7 @@ Settings/Permissions/Text: Wiki 自身のフォルダーの外で許可した内
 Settings/Permissions/Show: このフォルダーのファイルを表示できます
 Settings/Permissions/Save: このフォルダーに保存できます
 Settings/Permissions/Files: この Wiki に渡した個別のファイル: $1
+Settings/Permissions/Password: パスワードを記憶しています。
 Settings/Permissions/TakeBack: 取り消す
 Settings/Permissions/None: まだ何も許可していません。
 
@@ -506,6 +507,12 @@ App/Crashed/Twice: 「$1」の動作が 2 回停止しました。
 App/Crashed/Hint: 保存されていなかった内容は失われずに残っています。
 App/Crashed/Again: もう一度試す
 App/Crashed/Close: 閉じる
+
+App/Password/Remember: このコンピューターにパスワードを記憶する
+App/Password/Finger: 今後は指紋または顔で開く
+App/Password/Open: 「$1」を開く
+App/Password/Type: パスワードを使う
+App/Password/NotKept: パスワードを記憶できませんでした。
 
 App/Copy/Exists: $1 はすでに存在します。別の名前を選んでください。
 App/Copy/ExistsOrOpen: $1 はすでに存在します。別の名前を選ぶか、既存のものを開いてください。

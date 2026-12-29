@@ -194,7 +194,7 @@ if(role === "wiki") {
 	if(config.kind === "folder") { carryBodies(); }
 	load("preload");
 	document.addEventListener("DOMContentLoaded", () => {
-		if(config.kind !== "folder") { load("page-tasks").unsaved("watch"); } else { load("page-tasks").attach(); }
+		if(config.kind !== "folder") { load("page-tasks").unsaved("watch"); load("page-tasks").unlock(); } else { load("page-tasks").attach(); }
 		load("page-tasks").icon();
 	});
 	// Android reports a download without the name the page has given it

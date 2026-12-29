@@ -373,6 +373,7 @@ Settings/Permissions/Text: هذا ما سمحت به لمواقع الويكي �
 Settings/Permissions/Show: يمكنه عرض ملفات من هذا المجلد
 Settings/Permissions/Save: يمكنه الحفظ في هذا المجلد
 Settings/Permissions/Files: ملفات منفردة أعطيتها لهذا الويكي: $1
+Settings/Permissions/Password: كلمة مروره محفوظة.
 Settings/Permissions/TakeBack: سحب الإذن
 Settings/Permissions/None: لم تسمح بأي شيء بعد.
 
@@ -546,6 +547,12 @@ App/Crashed/Twice: توقف الويكي «$1» عن العمل مرتين.
 App/Crashed/Hint: تم الاحتفاظ بما لم يُحفظ.
 App/Crashed/Again: إعادة المحاولة
 App/Crashed/Close: إغلاقه
+
+App/Password/Remember: تذكُّر كلمة المرور على هذا الحاسوب
+App/Password/Finger: الفتح من الآن فصاعدًا ببصمة الإصبع أو الوجه
+App/Password/Open: فتح «$1»
+App/Password/Type: استخدام كلمة المرور
+App/Password/NotKept: تعذّر حفظ كلمة المرور.
 
 App/Copy/Exists: يوجد $1 بالفعل. اختر اسمًا آخر.
 App/Copy/ExistsOrOpen: يوجد $1 بالفعل. اختر اسمًا آخر، أو افتحه بدلًا من ذلك.

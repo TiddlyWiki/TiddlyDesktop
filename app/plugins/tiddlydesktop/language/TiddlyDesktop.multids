@@ -350,6 +350,7 @@ Settings/Permissions/Text: This is what you have allowed your wikis outside of t
 Settings/Permissions/Show: May show files from this folder
 Settings/Permissions/Save: May save in this folder
 Settings/Permissions/Files: Single files that you have given to this wiki: $1
+Settings/Permissions/Password: Its password is remembered.
 Settings/Permissions/TakeBack: Take back
 Settings/Permissions/None: You have not allowed anything yet.
 
@@ -520,6 +521,12 @@ App/Crashed/Twice: “$1” has stopped working twice.
 App/Crashed/Hint: What was not saved has been kept.
 App/Crashed/Again: Try again
 App/Crashed/Close: Close it
+
+App/Password/Remember: Remember the password on this computer
+App/Password/Finger: From now on, open with fingerprint or face
+App/Password/Open: Open “$1”
+App/Password/Type: Use the password
+App/Password/NotKept: The password could not be remembered.
 
 App/Copy/Exists: $1 already exists. Choose another name.
 App/Copy/ExistsOrOpen: $1 already exists. Choose another name, or open it instead.

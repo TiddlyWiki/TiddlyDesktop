@@ -343,6 +343,7 @@ Settings/Permissions/Text: Det har du tilladt dine wikier uden for deres egne ma
 Settings/Permissions/Show: Må vise filer fra denne mappe
 Settings/Permissions/Save: Må gemme i denne mappe
 Settings/Permissions/Files: Enkelte filer, som du har givet denne wiki: $1
+Settings/Permissions/Password: Dens kodeord huskes.
 Settings/Permissions/TakeBack: Træk tilbage
 Settings/Permissions/None: Du har ikke tilladt noget endnu.
 
@@ -511,6 +512,12 @@ App/Crashed/Twice: »$1« er gået ned to gange.
 App/Crashed/Hint: Det, der ikke var gemt, er bevaret.
 App/Crashed/Again: Prøv igen
 App/Crashed/Close: Luk
+
+App/Password/Remember: Husk kodeordet på denne computer
+App/Password/Finger: Åbn fremover med fingeraftryk eller ansigt
+App/Password/Open: Åbn »$1«
+App/Password/Type: Brug kodeordet
+App/Password/NotKept: Kodeordet kunne ikke huskes.
 
 App/Copy/Exists: $1 findes allerede. Vælg et andet navn.
 App/Copy/ExistsOrOpen: $1 findes allerede. Vælg et andet navn, eller åbn den i stedet.

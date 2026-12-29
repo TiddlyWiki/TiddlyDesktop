@@ -344,6 +344,7 @@ Settings/Permissions/Text: Questo è ciò che hai consentito ai tuoi wiki al di 
 Settings/Permissions/Show: Può mostrare i file di questa cartella
 Settings/Permissions/Save: Può salvare in questa cartella
 Settings/Permissions/Files: Singoli file che hai dato a questo wiki: $1
+Settings/Permissions/Password: La sua password è memorizzata.
 Settings/Permissions/TakeBack: Revoca
 Settings/Permissions/None: Non hai ancora consentito nulla.
 
@@ -513,6 +514,12 @@ App/Crashed/Twice: “$1” ha smesso di funzionare due volte.
 App/Crashed/Hint: Ciò che non era salvato è stato conservato.
 App/Crashed/Again: Riprova
 App/Crashed/Close: Chiudi
+
+App/Password/Remember: Ricorda la password su questo computer
+App/Password/Finger: D’ora in poi apri con l’impronta o il volto
+App/Password/Open: Apri “$1”
+App/Password/Type: Usa la password
+App/Password/NotKept: Non è stato possibile memorizzare la password.
 
 App/Copy/Exists: $1 esiste già. Scegli un altro nome.
 App/Copy/ExistsOrOpen: $1 esiste già. Scegli un altro nome, oppure aprilo.

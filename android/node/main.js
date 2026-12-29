@@ -60,7 +60,15 @@ const calls = {
 		// The user has said that what is not saved may be lost
 		if(lost) { keeper.drafts.keep(id, null); }
 		keeper.loaded(open.get(window));
+		const {guard} = open.get(window);
+		if(guard && !guard.encrypted) { state.password(target, null); }
 	},
+	// The password of an encrypted wiki, as only Android can read it, see Fingers.kt
+	password({window, path: target}) {
+		const {guard} = wikiIn(window);
+		return {encrypted: !!guard && guard.encrypted, sealed: state.data.passwords[target] || null};
+	},
+	"password-keep": ({path: target, sealed}) => { state.password(target, sealed || null); },
 	// saved: true, or the reason why not, like on the desktop. taken: titles of what has come from elsewhere.
 	save({window, id, path: target, url, kind, claimed}, text) {
 		const wiki = open.get(window) || {id, path: target, url, kind}, saved = keeper.save(wiki, claimed, text);

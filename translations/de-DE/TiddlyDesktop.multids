@@ -344,6 +344,7 @@ Settings/Permissions/Text: Das hast du deinen Wikis außerhalb ihrer eigenen Ord
 Settings/Permissions/Show: Darf Dateien aus diesem Ordner zeigen
 Settings/Permissions/Save: Darf in diesem Ordner speichern
 Settings/Permissions/Files: Einzelne Dateien, die du diesem Wiki gegeben hast: $1
+Settings/Permissions/Password: Sein Passwort ist gemerkt.
 Settings/Permissions/TakeBack: Zurücknehmen
 Settings/Permissions/None: Du hast noch nichts erlaubt.
 
@@ -513,6 +514,12 @@ App/Crashed/Twice: „$1“ ist zweimal abgestürzt.
 App/Crashed/Hint: Was nicht gespeichert war, wurde aufgehoben.
 App/Crashed/Again: Noch einmal versuchen
 App/Crashed/Close: Schließen
+
+App/Password/Remember: Passwort auf diesem Computer merken
+App/Password/Finger: Ab jetzt mit Fingerabdruck oder Gesicht öffnen
+App/Password/Open: „$1“ öffnen
+App/Password/Type: Passwort verwenden
+App/Password/NotKept: Das Passwort konnte nicht gemerkt werden.
 
 App/Copy/Exists: $1 gibt es schon. Wähle einen anderen Namen.
 App/Copy/ExistsOrOpen: $1 gibt es schon. Wähle einen anderen Namen, oder öffne es stattdessen.

@@ -343,6 +343,7 @@ Settings/Permissions/Text: Dit heb je je wiki’s buiten hun eigen mappen toeges
 Settings/Permissions/Show: Mag bestanden uit deze map tonen
 Settings/Permissions/Save: Mag in deze map opslaan
 Settings/Permissions/Files: Losse bestanden die je aan deze wiki hebt gegeven: $1
+Settings/Permissions/Password: Het wachtwoord is onthouden.
 Settings/Permissions/TakeBack: Intrekken
 Settings/Permissions/None: Je hebt nog niets toegestaan.
 
@@ -511,6 +512,12 @@ App/Crashed/Twice: “$1” is twee keer vastgelopen.
 App/Crashed/Hint: Wat niet was opgeslagen, is bewaard.
 App/Crashed/Again: Opnieuw proberen
 App/Crashed/Close: Sluiten
+
+App/Password/Remember: Wachtwoord op deze computer onthouden
+App/Password/Finger: Voortaan openen met vingerafdruk of gezicht
+App/Password/Open: “$1” openen
+App/Password/Type: Wachtwoord gebruiken
+App/Password/NotKept: Het wachtwoord kon niet worden onthouden.
 
 App/Copy/Exists: $1 bestaat al. Kies een andere naam.
 App/Copy/ExistsOrOpen: $1 bestaat al. Kies een andere naam, of open deze wiki.

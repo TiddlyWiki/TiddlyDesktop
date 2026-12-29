@@ -344,6 +344,7 @@ Settings/Permissions/Text: Voici ce que vous avez autorisé à vos wikis en deho
 Settings/Permissions/Show: Peut afficher des fichiers de ce dossier
 Settings/Permissions/Save: Peut enregistrer dans ce dossier
 Settings/Permissions/Files: Fichiers isolés que vous avez donnés à ce wiki : $1
+Settings/Permissions/Password: Son mot de passe est mémorisé.
 Settings/Permissions/TakeBack: Retirer
 Settings/Permissions/None: Vous n’avez encore rien autorisé.
 
@@ -513,6 +514,12 @@ App/Crashed/Twice: « $1 » a cessé de fonctionner deux fois.
 App/Crashed/Hint: Ce qui n’était pas enregistré a été conservé.
 App/Crashed/Again: Réessayer
 App/Crashed/Close: Fermer
+
+App/Password/Remember: Mémoriser le mot de passe sur cet ordinateur
+App/Password/Finger: Désormais, ouvrir avec l’empreinte ou le visage
+App/Password/Open: Ouvrir « $1 »
+App/Password/Type: Utiliser le mot de passe
+App/Password/NotKept: Le mot de passe n’a pas pu être mémorisé.
 
 App/Copy/Exists: $1 existe déjà. Choisissez un autre nom.
 App/Copy/ExistsOrOpen: $1 existe déjà. Choisissez un autre nom, ou ouvrez-le plutôt.

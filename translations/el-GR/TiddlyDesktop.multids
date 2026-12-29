@@ -343,6 +343,7 @@ Settings/Permissions/Text: Αυτά έχεις επιτρέψει στα wiki σ
 Settings/Permissions/Show: Μπορεί να δείχνει αρχεία από αυτόν τον φάκελο
 Settings/Permissions/Save: Μπορεί να αποθηκεύει σε αυτόν τον φάκελο
 Settings/Permissions/Files: Μεμονωμένα αρχεία που έδωσες σε αυτό το wiki: $1
+Settings/Permissions/Password: Ο κωδικός του είναι αποθηκευμένος.
 Settings/Permissions/TakeBack: Ανάκληση
 Settings/Permissions/None: Δεν έχεις επιτρέψει τίποτα ακόμη.
 
@@ -511,6 +512,12 @@ App/Crashed/Twice: Το «$1» σταμάτησε να λειτουργεί δύ
 App/Crashed/Hint: Ό,τι δεν είχε αποθηκευτεί διατηρήθηκε.
 App/Crashed/Again: Νέα προσπάθεια
 App/Crashed/Close: Κλείσιμο
+
+App/Password/Remember: Απομνημόνευση του κωδικού σε αυτόν τον υπολογιστή
+App/Password/Finger: Από εδώ και πέρα, άνοιγμα με δακτυλικό αποτύπωμα ή πρόσωπο
+App/Password/Open: Άνοιγμα του «$1»
+App/Password/Type: Χρήση του κωδικού
+App/Password/NotKept: Δεν ήταν δυνατή η απομνημόνευση του κωδικού.
 
 App/Copy/Exists: Το $1 υπάρχει ήδη. Διάλεξε άλλο όνομα.
 App/Copy/ExistsOrOpen: Το $1 υπάρχει ήδη. Διάλεξε άλλο όνομα ή άνοιξέ το.

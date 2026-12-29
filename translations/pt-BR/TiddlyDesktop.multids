@@ -343,6 +343,7 @@ Settings/Permissions/Text: Isto é o que você permitiu às suas wikis fora das 
 Settings/Permissions/Show: Pode mostrar arquivos desta pasta
 Settings/Permissions/Save: Pode salvar nesta pasta
 Settings/Permissions/Files: Arquivos avulsos que você deu a esta wiki: $1
+Settings/Permissions/Password: A senha dela está guardada.
 Settings/Permissions/TakeBack: Revogar
 Settings/Permissions/None: Você ainda não permitiu nada.
 
@@ -511,6 +512,12 @@ App/Crashed/Twice: “$1” parou de funcionar duas vezes.
 App/Crashed/Hint: O que não estava salvo foi guardado.
 App/Crashed/Again: Tentar novamente
 App/Crashed/Close: Fechar
+
+App/Password/Remember: Lembrar a senha neste computador
+App/Password/Finger: A partir de agora, abrir com a digital ou o rosto
+App/Password/Open: Abrir “$1”
+App/Password/Type: Usar a senha
+App/Password/NotKept: Não foi possível guardar a senha.
 
 App/Copy/Exists: $1 já existe. Escolha outro nome.
 App/Copy/ExistsOrOpen: $1 já existe. Escolha outro nome ou abra a wiki que já está lá.

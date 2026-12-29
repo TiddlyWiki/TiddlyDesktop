@@ -86,6 +86,47 @@ module.exports = {
 	},
 
 	/*
+	A wiki with a password asks for it in a form of TiddlyWiki. That gets one more line, to have it remembered. A password that is remembered is put into the form as the user would do it.
+	What the user has typed is only handed over once TiddlyWiki has accepted it, and only if the user wants that.
+	*/
+	async unlock() {
+		const {password} = window.tiddlydesktop, started = () => window.$tw && window.$tw.rootWidget, asks = () => document.querySelector(".tc-password-wrapper form");
+		if(!password || !document.getElementById("encryptedStoreArea")) { return; }
+		while(!asks() && !started()) { await new Promise(done => setTimeout(done, 20)); }
+		const form = asks(), field = form && form.querySelector("input[name=password]");
+		if(!field || started()) { return; }
+		// quiet: the user sees nothing of it, as on a computer
+		const {label, kept, quiet} = await password.offer();
+		if(!label || !form.isConnected) { return; }
+		const line = document.createElement("label"), box = document.createElement("input"), wrapper = form.parentElement;
+		let given = null, again = !kept;
+		Object.assign(box, {type: "checkbox", checked: kept});
+		line.append(box, " " + label);
+		line.style.cssText = "display: block; margin: 0.75em 0;";
+		// TiddlyWiki makes everything in this form as wide as the form
+		box.style.cssText = "display: inline-block; width: auto; margin: 0 0.4em 0 0; vertical-align: baseline;";
+		form.insertBefore(line, form.querySelector("button"));
+		// Before that of TiddlyWiki, which is on the form itself
+		document.addEventListener("submit", event => {
+			const typed = field.value;
+			if(event.target !== form || !typed) { return; }
+			setTimeout(() => { if(!form.isConnected && (box.checked ? again && typed !== given : kept)) { password.keep(box.checked ? typed : null); } }, 0);
+		}, true);
+		if(!kept) { return; }
+		if(quiet) { wrapper.style.visibility = "hidden"; }
+		// null: the user would rather type it. "": it can not be read any more.
+		given = await password.give().catch(() => "");
+		if(given && form.isConnected && !field.value) {
+			field.value = given;
+			form.dispatchEvent(new window.Event("submit", {bubbles: true, cancelable: true}));
+		}
+		// It has another one by now
+		again = given !== null;
+		wrapper.style.visibility = "";
+		if(form.isConnected) { field.focus(); }
+	},
+
+	/*
 	Tells the app the address of the wiki's favicon, now and whenever it changes, or "" when it has none. Not before the wiki has started: one that still
 	asks for its password may well have one.
 	*/

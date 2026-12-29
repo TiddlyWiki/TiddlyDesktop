@@ -20,6 +20,13 @@ electron.shell.openPath = async file => { opened.push("open:" + file); return an
 
 const DATA = path.join(WORK, "data"), TIDDLERS = path.join(DATA, "user-config-tiddlywiki", "tiddlers"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"), seeded = path.join(WORK, "seeded.html"),
 	NASTY = "<img src=x onerror=\"window.pwned=1\">";
+// The keychain of the system. Electron 32 has only the older way to ask it.
+const keychain = {works: true, version: "v11"};
+if(group === "passwords") {
+	const turn = b => Buffer.from(b.map(x => x ^ 90)), seal = text => { if(!keychain.works) { throw new Error("locked"); } return Buffer.concat([Buffer.from(keychain.version), turn(Buffer.from(text))]); },
+		open = bytes => { if(!keychain.works) { throw new Error("locked"); } return turn(bytes.subarray(3)).toString(); };
+	Object.assign(electron.safeStorage, electron.safeStorage.encryptStringAsync ? {encryptStringAsync: async text => seal(text), decryptStringAsync: async bytes => ({result: open(bytes), shouldReEncrypt: false})} : {encryptString: seal, decryptString: open});
+}
 // GitHub, as far as the program asks it for newer versions
 const releases = [];
 if(group === "newer") {
@@ -2639,6 +2646,101 @@ async function called() {
 	await wiki() && close(wiki());
 }
 
+// Encrypted wikis whose password is remembered
+async function passwords() {
+	const file = path.join(WORK, "Tagebuch ü.html"), other = path.join(WORK, "Other.html"), kept = () => shell.state.data.passwords[file] || "", BOX = "document.querySelector('.tc-password-wrapper form input[type=checkbox]')", FIELD = "document.querySelector('.tc-password-wrapper form input[type=password]')",
+		show = target => { shell.openPaths([target]); return [...shell.windows.values()].find(r => r.path === target); }, asks = r => until(() => js(r, "!!" + BOX + " && " + BOX + ".getClientRects().length > 0 && getComputedStyle(" + BOX + ").visibility === 'visible'"), 6000),
+		type = (r, text, tick) => js(r, "if(" + BOX + ".checked !== " + tick + ") { " + BOX + ".click(); } " + FIELD + ".value = " + JSON.stringify(text) + "; document.querySelector('.tc-password-wrapper form button[type=submit]').click(); 1"),
+		isOpen = r => until(() => js(r, "!!(window.$tw && $tw.rootWidget && document.querySelector('.tc-page-container')) && $tw.wiki.getTiddlerText('Hidden') === 'x'"), 8000);
+	for(const target of [file, other]) {
+		fs.copyFileSync(EMPTY, target);
+		const r = await open(target);
+		await js(r, "$tw.crypto.setPassword('Schlüssel 1'); $tw.wiki.addTiddler({title: 'Hidden', text: 'x'}); 1");
+		await saveNow(r);
+		await until(() => /encryptedStoreArea/.test(fs.readFileSync(target, "utf8")));
+		await close(r);
+	}
+	let r = show(file);
+	ok("the form offers to remember the password, and does not insist", await asks(r) && await js(r, "!" + BOX + ".checked && " + BOX + ".parentElement.textContent.trim() === 'Remember the password on this computer'"));
+	if(process.env.PICTURES) { await sleep(500); fs.writeFileSync(path.join(process.env.PICTURES, "password.png"), (await r.win.webContents.capturePage()).toPNG()); }
+	await type(r, "wrong", true);
+	await sleep(300);
+	ok("a wrong one is not kept", kept() === "" && await js(r, "!!" + FIELD));
+	await type(r, "Schlüssel 1", false);
+	ok("nor a right one, if the user does not want it", await isOpen(r) && (await sleep(200), kept() === ""));
+	await close(r);
+	r = show(file);
+	await asks(r);
+	await type(r, "Schlüssel 1", true);
+	ok("it is kept if the user wants it", await isOpen(r) && await until(() => kept() !== "", 3000));
+	shell.state.flush();
+	ok("not in a way that can be read", !/Schl/.test(fs.readFileSync(path.join(DATA, "state.json"), "utf8")) && !/Schl/.test(Buffer.from(kept(), "base64").toString("latin1")));
+	await close(r);
+	r = show(file);
+	ok("from then on the wiki opens by itself", await isOpen(r));
+	ok("nothing in the wiki can ask for it later on", await js(r, "tiddlydesktop.password.give()") === "");
+	r.win.webContents.reload();
+	await sleep(300);
+	ok("also when it is loaded again", await isOpen(r));
+	const o = show(other);
+	ok("another wiki does not get it", await asks(o) && await js(o, "tiddlydesktop.password.give()") === "" && await js(o, "!" + BOX + ".checked"));
+	await close(o);
+
+	await js(r, "$tw.crypto.setPassword('Schlüssel 2'); $tw.wiki.addTiddler({title: 'Zwei', text: 'x'}); 1");
+	const before = kept(), saves = r.saves;
+	await saveNow(r);
+	await until(() => r.saves > saves);
+	await close(r);
+	r = show(file);
+	ok("with another password, the wiki asks", await asks(r) && await js(r, BOX + ".checked && !" + FIELD + ".value"));
+	await type(r, "Schlüssel 2", true);
+	ok("and that one is kept", await isOpen(r) && await until(() => kept() !== before && kept() !== "", 3000));
+	await close(r);
+	r = show(file);
+	ok("and opens it", await isOpen(r));
+	await close(r);
+	keychain.works = false;
+	r = show(file);
+	ok("without the keychain the wiki asks", await asks(r));
+	const said = asked.length;
+	await type(r, "Schlüssel 2", true);
+	ok("and says that it could not keep it", await isOpen(r) && await until(() => asked.length > said && /could not be remembered/.test(asked[asked.length - 1][1]), 3000), JSON.stringify(asked.slice(said)));
+	keychain.works = true;
+	await close(r);
+
+	const SETTINGS = "$:/TiddlyDesktop/Settings";
+	await until(() => shell.ready);
+	await until(() => page("!!document.querySelector('.td-toolbar')"));
+	await page("[...document.querySelectorAll('.td-toolbar button')].find(b => b.textContent.trim() === 'Settings').click(); 1");
+	await sees(SETTINGS, "document.links.length > 5 || 1");
+	await back("$tw.wiki.addTiddler({title: '$:/temp/setings/toc/selectedTiddler', text: '$:/TiddlyDesktop/Settings/Permissions'}); 1");
+	ok("the settings show whose password is remembered", await sees(SETTINGS, "[...document.querySelectorAll('.td-allowed.td-line')].filter(e => /Its password is remembered/.test(e.textContent)).length === 1"));
+	if(process.env.PICTURES) { await sleep(300); fs.writeFileSync(path.join(process.env.PICTURES, "password-settings.png"), (await win("backstage://" + SETTINGS).webContents.capturePage()).toPNG()); }
+	await sees(SETTINGS, "document.querySelector('.td-allowed.td-line button').click() || 1");
+	ok("and forget it", await until(() => kept() === "", 3000));
+	r = show(file);
+	ok("then the wiki asks again", await asks(r) && await js(r, "!" + BOX + ".checked"));
+	if(process.platform === "linux") {
+		keychain.version = "v10";
+		const told = asked.length;
+		await type(r, "Schlüssel 2", true);
+		ok("nothing is kept with a key that everybody knows", await isOpen(r) && await until(() => asked.length > told, 3000) && kept() === "");
+		keychain.version = "v11";
+		await close(r);
+		r = show(file);
+		await asks(r);
+	}
+	await type(r, "Schlüssel 2", true);
+	await isOpen(r) && await until(() => kept() !== "", 3000);
+	await js(r, "$tw.crypto.setPassword(null); $tw.wiki.addTiddler({title: 'Drei', text: 'x'}); 1");
+	await saveNow(r);
+	await until(() => !/<pre id="encryptedStoreArea"[^>]*>\{/.test(fs.readFileSync(file, "utf8")));
+	await close(r);
+	r = show(file);
+	ok("a wiki without a password needs none", await isOpen(r) && await until(() => kept() === "", 3000));
+	await close(r);
+}
+
 // The wiki list says when there is a newer version of the program
 async function newer() {
 	await until(() => shell.ready);
@@ -2889,7 +2991,7 @@ async function start() {
 }
 
 const GROUPS = {
-	reports, options, newer, called, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	reports, options, newer, called, passwords, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

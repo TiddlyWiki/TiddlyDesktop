@@ -702,6 +702,71 @@ const groups = {
 		await back("$tw.wiki.addTiddler({title:'$:/temp/setings/toc/selectedTiddler',text:'$:/TiddlyDesktop/Settings/Outside'});1");
 		ok("nothing has to be set up", await until(() => back("$tw.wiki.getTiddlerText('$:/temp/Quicksilver/outside')==='installed'"), 5000));
 	},
+	// Encrypted wikis that are opened with a fingerprint. For an emulator with a screen lock and one finger, the first one.
+	async fingers() {
+		if(!/"count":[1-9]/.test(phone.sh("dumpsys fingerprint")) || phone.sh("locksettings get-disabled").trim() === "true") { console.log("  NOTE left out, there is no finger or no screen lock in the settings of this device"); return; }
+		const file = HOME + "/Tagebuch ü.html", other = HOME + "/Other.html", BOX = "document.querySelector('.tc-password-wrapper form input[type=checkbox]')", FIELD = "document.querySelector('.tc-password-wrapper form input[type=password]')";
+		const kept = () => { try { return (JSON.parse(phone.own("cat files/state.json")).passwords || {})[file] || ""; } catch(e) { return ""; } }, words = () => phone.dump().map(i => i.text).filter(Boolean).join("|");
+		const show = async target => { await back("$tw.desktop.windowList.openByPathname(" + JSON.stringify(target) + ");1"); return phone.page(new RegExp("^file:.*" + path.posix.basename(target).slice(-9))); };
+		const asks = wiki => until(() => phone.js(wiki, "!!" + BOX), 10000), isOpen = wiki => until(() => phone.js(wiki, READY.tw5 + "&&$tw.wiki.getTiddlerText('Hidden')==='x'"), 10000), prompt = match => until(() => match.test(words()), 9000);
+		const type = (wiki, text, tick) => phone.js(wiki, "if(" + BOX + ".checked!==" + tick + "){" + BOX + ".click();}" + FIELD + ".value=" + JSON.stringify(text) + ";document.querySelector('.tc-password-wrapper form button').click();1");
+		phone.fresh();
+		phone.start();
+		await live();
+		for(const target of [file, other]) {
+			phone.push(EMPTY, target);
+			const wiki = await open(target, "tw5");
+			await phone.js(wiki, "$tw.crypto.setPassword('Schlüssel 1');$tw.wiki.addTiddler({title:'Hidden',text:'x'});1");
+			await until(() => phone.js(wiki, "document.body.classList.contains('tc-dirty')"), 4000);
+			await phone.js(wiki, "$tw.rootWidget.dispatchEvent({type:'tm-save-wiki'});1");
+			await until(() => phone.js(wiki, "!document.body.classList.contains('tc-dirty')"), 8000);
+			phone.back();
+			await gone(target);
+		}
+		let wiki = await show(file);
+		ok("the form offers the fingerprint, and does not insist", await asks(wiki) && await phone.js(wiki, "!" + BOX + ".checked&&" + BOX + ".parentElement.textContent.trim()==='From now on, open with fingerprint or face'"));
+		await type(wiki, "Schlüssel 1", true);
+		ok("with the right password, the wiki is open", await isOpen(wiki));
+		ok("then it wants to see the finger", await prompt(/From now on, open with fingerprint or face/), words());
+		ok("before that nothing is kept", kept() === "");
+		await phone.finger(1);
+		ok("the password is kept", await until(() => kept() !== "", 6000));
+		ok("not in a way that can be read", !/Schl/.test(phone.own("cat files/state.json") + Buffer.from(kept(), "base64").toString("latin1")));
+		await sleep(800);
+		phone.back();
+		await gone(file);
+		wiki = await show(file);
+		ok("the next time the wiki asks for the finger", await prompt(/^(?:.*\|)?Open “.+”/), words());
+		await phone.finger(2);
+		await sleep(1200);
+		ok("another finger does not open it", !await phone.js(wiki, READY.tw5));
+		await phone.finger(1);
+		ok("the right one does", await isOpen(wiki));
+		ok("nothing in the wiki can ask for the password later on", await phone.js(wiki, "tiddlydesktop.password.give()") === "");
+		await sleep(800);
+		phone.back();
+		await gone(file);
+		const before = kept();
+		wiki = await show(file);
+		await prompt(/Open “/);
+		{ const b = phone.dump().find(i => /^use the password$/i.test(i.text)); phone.sh("input tap " + b.x + " " + b.y); }
+		ok("one can also type it", await until(() => phone.js(wiki, "!!" + BOX + "&&" + BOX + ".checked&&!" + FIELD + ".value"), 5000));
+		await sleep(500);
+		await type(wiki, "Schlüssel 1", true);
+		ok("and nothing changes", await isOpen(wiki) && (await sleep(1000), kept() === before));
+		phone.back();
+		await gone(file);
+		wiki = await show(other);
+		ok("another wiki does not get it", await asks(wiki) && await phone.js(wiki, "tiddlydesktop.password.give()") === "" && await phone.js(wiki, "!" + BOX + ".checked"));
+		phone.back();
+		await gone(other);
+		await back("$tw.desktop.ask('take-back'," + JSON.stringify(file) + ",'Password','').then(()=>{window.taken=true;});1");
+		ok("it can be taken back", await until(() => kept() === "", 6000));
+		wiki = await show(file);
+		ok("then the wiki asks for the password again", await asks(wiki) && await phone.js(wiki, "!" + BOX + ".checked"));
+		phone.back();
+		await gone(file);
+	},
 	// A newer version of the app. The page of the release is in the browser, nothing is downloaded.
 	async newer() {
 		phone.fresh();

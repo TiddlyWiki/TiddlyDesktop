@@ -345,6 +345,7 @@ Settings/Permissions/Text: Ова им го имате дозволено на �
 Settings/Permissions/Show: Смее да прикажува фајлови од оваа папка
 Settings/Permissions/Save: Смее да зачувува во оваа папка
 Settings/Permissions/Files: Поединечни фајлови што сте му ги дале на ова вики: $1
+Settings/Permissions/Password: Неговата лозинка е запаметена.
 Settings/Permissions/TakeBack: Повлечи
 Settings/Permissions/None: Сè уште немате дозволено ништо.
 
@@ -514,6 +515,12 @@ App/Crashed/Twice: Викито „$1“ двапати престана да р
 App/Crashed/Hint: Незачуваните промени се сочувани.
 App/Crashed/Again: Обиди се повторно
 App/Crashed/Close: Затвори го
+
+App/Password/Remember: Запамети ја лозинката на овој компјутер
+App/Password/Finger: Отсега отворај со отпечаток или лице
+App/Password/Open: Отвори „$1“
+App/Password/Type: Користи ја лозинката
+App/Password/NotKept: Лозинката не можеше да се запамети.
 
 App/Copy/Exists: $1 веќе постои. Изберете друго име.
 App/Copy/ExistsOrOpen: $1 веќе постои. Изберете друго име, или отворете го постоечкото вики.

@@ -13,6 +13,8 @@ contextBridge.exposeInMainWorld("tiddlydesktop", {
 	// What has been changed and not been saved, or null. And: the page has begun to look after that.
 	draft: text => ipcRenderer.send("wiki-draft", typeof text === "string" ? text : null),
 	watched: () => ipcRenderer.send("wiki-watched"),
+	// The password of the wiki, if the user wants to have it remembered, see page-tasks.js
+	password: {offer: () => ipcRenderer.invoke("wiki-password-offer"), give: () => ipcRenderer.invoke("wiki-password-give"), keep: text => ipcRenderer.invoke("wiki-password-keep", text)},
 	// The address of its favicon, or "" if it has none, see page-tasks.js
 	icon: address => ipcRenderer.send("wiki-icon", String(address)),
 	// The same as a small PNG, for the window. Not on a phone or a Mac, where windows have no icon.

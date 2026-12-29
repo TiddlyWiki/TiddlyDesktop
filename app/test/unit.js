@@ -847,7 +847,7 @@ async function elsewhere() {
 		await ask(server, "PUT", "One", "first");
 		state.grant(wiki, path.join(home, "shown") + path.sep);
 		for(const name of ["a.png", "b.png"]) { state.grant(wiki, path.join(home, name)); }
-		assert.deepEqual(allowed(["wikifolder://" + wiki]), [{wiki, url: "wikifolder://" + wiki, Save: [other, third], Show: [path.join(home, "shown") + path.sep], files: 2}]);
+		assert.deepEqual(allowed(["wikifolder://" + wiki]), [{wiki, url: "wikifolder://" + wiki, Save: [other, third], Show: [path.join(home, "shown") + path.sep], files: 2, password: false}]);
 		// What was accepted a moment before is still written there
 		await ask(server, "PUT", "One", "second");
 		const {child} = server;

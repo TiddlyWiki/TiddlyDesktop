@@ -343,6 +343,7 @@ Settings/Permissions/Text: Isto es lo que tu ha permittite a tu wikis foras de l
 Settings/Permissions/Show: Pote monstrar files ab iste dossier
 Settings/Permissions/Save: Pote salveguardar in iste dossier
 Settings/Permissions/Files: Files singule que tu ha date a iste wiki: $1
+Settings/Permissions/Password: Su contrasigno es memorate.
 Settings/Permissions/TakeBack: Retirar
 Settings/Permissions/None: Tu non ha ancora permittite alique.
 
@@ -511,6 +512,12 @@ App/Crashed/Twice: “$1” ha cessate de functionar duo vices.
 App/Crashed/Hint: Lo que non esseva salvate ha essite conservate.
 App/Crashed/Again: Essaya de novo
 App/Crashed/Close: Claude lo
+
+App/Password/Remember: Memorar le contrasigno in iste computator
+App/Password/Finger: De nunc in avante, aperir con le impression digital o le facie
+App/Password/Open: Aperir “$1”
+App/Password/Type: Usar le contrasigno
+App/Password/NotKept: Le contrasigno non poteva esser memorate.
 
 App/Copy/Exists: $1 existe jam. Selige un altere nomine.
 App/Copy/ExistsOrOpen: $1 existe jam. Selige un altere nomine, o aperi lo.

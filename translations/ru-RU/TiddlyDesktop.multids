@@ -359,6 +359,7 @@ Settings/Permissions/Text: Это то, что вы разрешили свои�
 Settings/Permissions/Show: Может показывать файлы из этой папки
 Settings/Permissions/Save: Может сохранять в этой папке
 Settings/Permissions/Files: Отдельные файлы, которые вы передали этой вики: $1
+Settings/Permissions/Password: Её пароль запомнен.
 Settings/Permissions/TakeBack: Отозвать
 Settings/Permissions/None: Вы пока ничего не разрешили.
 
@@ -530,6 +531,12 @@ App/Crashed/Twice: Вики «$1» дважды аварийно заверши�
 App/Crashed/Hint: Несохранённые изменения не потеряны.
 App/Crashed/Again: Попробовать снова
 App/Crashed/Close: Закрыть
+
+App/Password/Remember: Запомнить пароль на этом компьютере
+App/Password/Finger: Впредь открывать по отпечатку пальца или лицу
+App/Password/Open: Открыть «$1»
+App/Password/Type: Ввести пароль
+App/Password/NotKept: Не удалось запомнить пароль.
 
 App/Copy/Exists: $1 уже существует. Выберите другое имя.
 App/Copy/ExistsOrOpen: $1 уже существует. Выберите другое имя или откройте существующую вики.

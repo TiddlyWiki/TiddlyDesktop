@@ -12,8 +12,8 @@ tags: $:/TiddlyDesktop/Settings
 <div class="tc-muted"><bdi dir="ltr" class="td-folder-path"><$text text=<<where>>/></bdi></div>
 </div>
 <$list filter="[prefix[$:/temp/Quicksilver/allowed/]field:where<where>sort[title]]">
-<div class={{{ [{!!how}match[Files]then[td-folder td-allowed td-line]else[td-folder td-allowed]] }}}>
-<$list filter="[{!!how}!match[Files]]" variable="ignore" emptyMessage="<span><$text text={{{ [{$:/language/TiddlyDesktop/Settings/Permissions/Files}split[$1]join{!!files}] }}}/></span>">
+<div class={{{ [{!!how}match[Files]] [{!!how}match[Password]] +[limit[1]then[td-folder td-allowed td-line]] :else[[td-folder td-allowed]] }}}>
+<$list filter="[{!!how}!match[Files]!match[Password]]" variable="ignore" emptyMessage="<span><$text text={{{ [[$:/language/TiddlyDesktop/Settings/Permissions/]addsuffix{!!how}get[text]split[$1]join{!!files}] }}}/></span>">
 <bdi dir="ltr" class="td-folder-path"><$text text={{!!folder}}/></bdi>
 <div class="tc-muted"><$text text={{{ [[$:/language/TiddlyDesktop/Settings/Permissions/]addsuffix{!!how}get[text]] }}}/></div>
 </$list>

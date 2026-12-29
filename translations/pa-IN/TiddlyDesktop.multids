@@ -343,6 +343,7 @@ Settings/Permissions/Text: ਤੁਸੀਂ ਆਪਣੇ ਵਿਕੀਆਂ ਨ�
 Settings/Permissions/Show: ਇਸ ਫੋਲਡਰ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਦਿਖਾ ਸਕਦਾ ਹੈ
 Settings/Permissions/Save: ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਸੰਭਾਲ ਸਕਦਾ ਹੈ
 Settings/Permissions/Files: ਵੱਖਰੀਆਂ ਫ਼ਾਈਲਾਂ ਜੋ ਤੁਸੀਂ ਇਸ ਵਿਕੀ ਨੂੰ ਦਿੱਤੀਆਂ ਹਨ: $1
+Settings/Permissions/Password: ਇਸਦਾ ਪਾਸਵਰਡ ਯਾਦ ਰੱਖਿਆ ਹੋਇਆ ਹੈ।
 Settings/Permissions/TakeBack: ਵਾਪਸ ਲਓ
 Settings/Permissions/None: ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੱਤੀ।
 
@@ -511,6 +512,12 @@ App/Crashed/Twice: “$1” ਨੇ ਦੋ ਵਾਰ ਕੰਮ ਕਰਨਾ ਬ�
 App/Crashed/Hint: ਜੋ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ ਸੀ, ਉਹ ਸਾਂਭ ਕੇ ਰੱਖਿਆ ਗਿਆ ਹੈ।
 App/Crashed/Again: ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ
 App/Crashed/Close: ਬੰਦ ਕਰੋ
+
+App/Password/Remember: ਇਸ ਕੰਪਿਊਟਰ 'ਤੇ ਪਾਸਵਰਡ ਯਾਦ ਰੱਖੋ
+App/Password/Finger: ਹੁਣ ਤੋਂ ਫਿੰਗਰਪ੍ਰਿੰਟ ਜਾਂ ਚਿਹਰੇ ਨਾਲ ਖੋਲ੍ਹੋ
+App/Password/Open: “$1” ਖੋਲ੍ਹੋ
+App/Password/Type: ਪਾਸਵਰਡ ਵਰਤੋ
+App/Password/NotKept: ਪਾਸਵਰਡ ਯਾਦ ਨਹੀਂ ਰੱਖਿਆ ਜਾ ਸਕਿਆ।
 
 App/Copy/Exists: $1 ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਹੈ। ਕੋਈ ਹੋਰ ਨਾਮ ਚੁਣੋ।
 App/Copy/ExistsOrOpen: $1 ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਹੈ। ਕੋਈ ਹੋਰ ਨਾਮ ਚੁਣੋ ਜਾਂ ਉਸੇ ਨੂੰ ਖੋਲ੍ਹੋ।

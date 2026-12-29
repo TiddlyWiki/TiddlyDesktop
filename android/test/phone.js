@@ -120,6 +120,16 @@ class Phone {
 		}
 		return [];
 	}
+	// A finger on the sensor of an emulator. How its console is reached depends on how adb knows the emulator. The finger has to be in Android's settings already.
+	async finger(n) {
+		const at = /^(?:localhost|127\.0\.0\.1):(\d+)$/.exec(this.serial);
+		if(!at) { this.adb("emu", "finger", "touch", String(n)); await sleep(400); this.adb("emu", "finger", "remove"); return; }
+		const secret = require("fs").readFileSync(path.join(require("os").homedir(), ".emulator_console_auth_token"), "utf8").trim(), console = require("net").connect(at[1] - 1, "127.0.0.1");
+		console.on("data", () => { /* it says hello */ }).on("error", () => { /* it has gone */ });
+		console.write("auth " + secret + "\nfinger touch " + n + "\n");
+		await sleep(400);
+		await new Promise(done => { console.on("close", done); console.end("finger remove\nquit\n"); });
+	}
 	see(match) { const items = this.screen(); return items.find(i => match.test(i.text)) || items.find(i => match.test(i.name)) || items.find(i => match.test(i.id)); }
 	tapAt(x, y) {
 		this.clearWay();

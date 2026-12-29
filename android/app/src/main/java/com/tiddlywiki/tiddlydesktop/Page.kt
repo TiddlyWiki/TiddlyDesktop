@@ -110,6 +110,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
     var leaving = false
     /** Whether there is something to see and to work with. */
     @Volatile var live = false
+    /** It has been given the password of the wiki, see Fingers */
+    @Volatile var unlocked = false
     @Volatile var saves = 0
     /** Where the page was before a sync had it loaded again, until it is there again. */
     @Volatile var back: JSONObject? = null
@@ -268,6 +270,9 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
                 } catch (e: Exception) { Shell.main { Shell.tellUser(say("Wiki/NotAttached", File(file!!).name), e.message ?: e.toString()) }; null }
                 Shell.main { answered(id, place) }
             } }
+            "wiki-password-offer" -> args.getInt(0).let { id -> if (atFile) Fingers.offer(wiki!!) { Shell.main { answered(id, it) } } else Shell.main { answered(id, emptyMap<String, Any?>()) } }
+            "wiki-password-give" -> args.getInt(0).let { id -> if (atFile) Fingers.give(this, wiki!!) { Shell.main { answered(id, it) } } else Shell.main { answered(id, "") } }
+            "wiki-password-keep" -> { val typed = text(1); if (atFile) Fingers.keep(this, wiki!!, typed); args.getInt(0).let { id -> Shell.main { answered(id, null) } } }
             "wiki-icon" -> if (wiki != null) { val address = text(0) ?: ""; Shell.icon(wiki, address) }
         }
         return null
@@ -382,7 +387,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             return true
         }
 
-        override fun onPageStarted(view: WebView, url: String, icon: Bitmap?) { discard = false; if (role == "wiki") place?.wide = false; if (leaving && url == "about:blank") { leaving = false; onLeft() } }
+        override fun onPageStarted(view: WebView, url: String, icon: Bitmap?) { discard = false; unlocked = false; if (role == "wiki") place?.wide = false; if (leaving && url == "about:blank") { leaving = false; onLeft() } }
 
         override fun onPageFinished(view: WebView, url: String) {
             if (role == "wiki" && url != "about:blank") Trace.mark("wiki loaded")

@@ -343,6 +343,7 @@ Settings/Permissions/Text: आपने अपने विकी को उन�
 Settings/Permissions/Show: इस फ़ोल्डर की फ़ाइलें दिखा सकता है
 Settings/Permissions/Save: इस फ़ोल्डर में सहेज सकता है
 Settings/Permissions/Files: अलग-अलग फ़ाइलें जो आपने इस विकी को दी हैं: $1
+Settings/Permissions/Password: इसका पासवर्ड याद रखा गया है।
 Settings/Permissions/TakeBack: वापस लें
 Settings/Permissions/None: आपने अभी तक कोई अनुमति नहीं दी है।
 
@@ -511,6 +512,12 @@ App/Crashed/Twice: “$1” ने दो बार काम करना ब�
 App/Crashed/Hint: जो सेव नहीं हुआ था, उसे सुरक्षित रखा गया है।
 App/Crashed/Again: फिर से कोशिश करें
 App/Crashed/Close: बंद करें
+
+App/Password/Remember: इस कंप्यूटर पर पासवर्ड याद रखें
+App/Password/Finger: अब से फ़िंगरप्रिंट या चेहरे से खोलें
+App/Password/Open: “$1” खोलें
+App/Password/Type: पासवर्ड का उपयोग करें
+App/Password/NotKept: पासवर्ड याद नहीं रखा जा सका।
 
 App/Copy/Exists: $1 पहले से मौजूद है। कोई दूसरा नाम चुनें।
 App/Copy/ExistsOrOpen: $1 पहले से मौजूद है। कोई दूसरा नाम चुनें या उसी को खोलें।

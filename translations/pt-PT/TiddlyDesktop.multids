@@ -343,6 +343,7 @@ Settings/Permissions/Text: Isto é o que permitiu às suas wikis fora das pastas
 Settings/Permissions/Show: Pode mostrar ficheiros desta pasta
 Settings/Permissions/Save: Pode guardar nesta pasta
 Settings/Permissions/Files: Ficheiros avulsos que deu a esta wiki: $1
+Settings/Permissions/Password: A palavra-passe dela está guardada.
 Settings/Permissions/TakeBack: Revogar
 Settings/Permissions/None: Ainda não permitiu nada.
 
@@ -511,6 +512,12 @@ App/Crashed/Twice: «$1» deixou de funcionar duas vezes.
 App/Crashed/Hint: O que não estava guardado foi conservado.
 App/Crashed/Again: Tentar novamente
 App/Crashed/Close: Fechar
+
+App/Password/Remember: Memorizar a palavra-passe neste computador
+App/Password/Finger: A partir de agora, abrir com a impressão digital ou o rosto
+App/Password/Open: Abrir «$1»
+App/Password/Type: Usar a palavra-passe
+App/Password/NotKept: Não foi possível guardar a palavra-passe.
 
 App/Copy/Exists: $1 já existe. Escolha outro nome.
 App/Copy/ExistsOrOpen: $1 já existe. Escolha outro nome ou abra a wiki existente.

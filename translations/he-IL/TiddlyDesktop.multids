@@ -352,6 +352,7 @@ Settings/Permissions/Text: זה מה שהותר לוויקים מחוץ לתיק
 Settings/Permissions/Show: רשאי להציג קבצים מהתיקייה הזאת
 Settings/Permissions/Save: רשאי לשמור בתיקייה הזאת
 Settings/Permissions/Files: קבצים בודדים שניתנו לוויקי הזה: $1
+Settings/Permissions/Password: הסיסמה שלו שמורה.
 Settings/Permissions/TakeBack: ביטול ההרשאה
 Settings/Permissions/None: עדיין לא הותר דבר.
 
@@ -522,6 +523,12 @@ App/Crashed/Twice: הוויקי ״$1״ הפסיק לעבוד פעמיים.
 App/Crashed/Hint: מה שעוד לא נשמר בוויקי נשמר בצד.
 App/Crashed/Again: לנסות שוב
 App/Crashed/Close: סגירת הוויקי
+
+App/Password/Remember: לזכור את הסיסמה במחשב הזה
+App/Password/Finger: מעכשיו לפתוח בטביעת אצבע או בזיהוי פנים
+App/Password/Open: פתיחת ״$1״
+App/Password/Type: שימוש בסיסמה
+App/Password/NotKept: לא ניתן היה לשמור את הסיסמה.
 
 App/Copy/Exists: כבר קיים $1. צריך לבחור שם אחר.
 App/Copy/ExistsOrOpen: כבר קיים $1. אפשר לבחור שם אחר, או לפתוח אותו במקום זאת.

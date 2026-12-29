@@ -343,6 +343,7 @@ Settings/Permissions/Text: این‌ها چیزهایی است که بیرون �
 Settings/Permissions/Show: اجازه دارد فایل‌های این پوشه را نمایش دهد
 Settings/Permissions/Save: اجازه دارد در این پوشه ذخیره کند
 Settings/Permissions/Files: فایل‌های تکی که به این ویکی داده‌اید: $1
+Settings/Permissions/Password: رمز آن به خاطر سپرده شده است.
 Settings/Permissions/TakeBack: پس گرفتن
 Settings/Permissions/None: هنوز به چیزی اجازه نداده‌اید.
 
@@ -511,6 +512,12 @@ App/Crashed/Twice: ویکی «$1» دو بار از کار افتاده است.
 App/Crashed/Hint: آنچه ذخیره نشده بود نگه داشته شده است.
 App/Crashed/Again: تلاش دوباره
 App/Crashed/Close: بستن آن
+
+App/Password/Remember: به خاطر سپردن رمز روی این رایانه
+App/Password/Finger: از این پس با اثر انگشت یا چهره باز شود
+App/Password/Open: باز کردن «$1»
+App/Password/Type: استفاده از رمز
+App/Password/NotKept: رمز به خاطر سپرده نشد.
 
 App/Copy/Exists: فایل یا پوشه‌ی $1 از قبل وجود دارد. نام دیگری انتخاب کنید.
 App/Copy/ExistsOrOpen: فایل یا پوشه‌ی $1 از قبل وجود دارد. نام دیگری انتخاب کنید، یا به جای آن همان را باز کنید.

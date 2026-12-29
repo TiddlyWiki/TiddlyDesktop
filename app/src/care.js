@@ -325,7 +325,7 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 		showPicture(record);
 		contents.on("did-start-navigation", event => {
 			if(!event.isMainFrame || event.isSameDocument || event.url === "about:blank") { return; }
-			record.isLive = record.watched = false;
+			record.isLive = record.watched = record.unlocked = false;
 			// Whatever a sync has brought, this page will have it
 			behind.delete(record);
 			// It was only for the page that is going now. The next one may have changes nobody has agreed to lose.
@@ -336,6 +336,7 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 		// As early as possible, so that no change comes before it
 		contents.on("dom-ready", () => {
 			if(contents.getURL() === "about:blank") { return; }
+			if(record.guard && record.guard.encrypted) { inPage(record, "unlock").catch(() => { /* the page has gone */ }); } else if(record.guard) { state.password(record.path, null); }
 			if(record.kind !== "folder") { inPage(record, "unsaved", "watch").catch(() => { /* the page has gone */ }); } else { inPage(record, "attach").catch(() => { /* the page has gone */ }); }
 			inPage(record, "icon").catch(() => { /* the page has gone */ });
 		});

@@ -244,7 +244,7 @@ class WikiActivity : Screen() {
             page.view.destroy()
             val wiki = page.wiki!!
             Shell.stopServer(wiki, page.lost)
-            if (wiki.remove) { Pictures.forget(wiki); Shell.tell("wiki-removed", wiki.url) }
+            if (wiki.remove) { Pictures.forget(wiki); Fingers.forget(wiki.path); Shell.tell("wiki-removed", wiki.url) }
         }
         super.onDestroy()
     }

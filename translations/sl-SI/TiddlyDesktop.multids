@@ -359,6 +359,7 @@ Settings/Permissions/Text: To ste svojim wikijem dovolili zunaj njihovih lastnih
 Settings/Permissions/Show: Sme prikazovati datoteke iz te mape
 Settings/Permissions/Save: Sme shranjevati v to mapo
 Settings/Permissions/Files: Posamezne datoteke, ki ste jih dali temu wikiju: $1
+Settings/Permissions/Password: Njegovo geslo je shranjeno.
 Settings/Permissions/TakeBack: Prekliči dovoljenje
 Settings/Permissions/None: Dovolili niste še ničesar.
 
@@ -530,6 +531,12 @@ App/Crashed/Twice: Wiki »$1« je dvakrat prenehal delovati.
 App/Crashed/Hint: Neshranjene spremembe so se ohranile.
 App/Crashed/Again: Poskusi znova
 App/Crashed/Close: Zapri ga
+
+App/Password/Remember: Zapomni si geslo v tem računalniku
+App/Password/Finger: Odslej odpiraj s prstnim odtisom ali obrazom
+App/Password/Open: Odpri »$1«
+App/Password/Type: Uporabi geslo
+App/Password/NotKept: Gesla ni bilo mogoče shraniti.
 
 App/Copy/Exists: $1 že obstaja. Izberite drugo ime.
 App/Copy/ExistsOrOpen: $1 že obstaja. Izberite drugo ime ali raje odprite obstoječi wiki.

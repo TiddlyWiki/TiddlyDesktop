@@ -358,6 +358,7 @@ Settings/Permissions/Text: Na to zezwolono twoim wiki poza ich własnymi foldera
 Settings/Permissions/Show: Może pokazywać pliki z tego folderu
 Settings/Permissions/Save: Może zapisywać w tym folderze
 Settings/Permissions/Files: Pojedyncze pliki przekazane tej wiki: $1
+Settings/Permissions/Password: Jej hasło jest zapamiętane.
 Settings/Permissions/TakeBack: Cofnij
 Settings/Permissions/None: Na nic jeszcze nie zezwolono.
 
@@ -529,6 +530,12 @@ App/Crashed/Twice: Wiki „$1” dwa razy przestała działać.
 App/Crashed/Hint: To, co nie było zapisane, zostało zachowane.
 App/Crashed/Again: Spróbuj ponownie
 App/Crashed/Close: Zamknij
+
+App/Password/Remember: Zapamiętaj hasło na tym komputerze
+App/Password/Finger: Od teraz otwieraj odciskiem palca lub twarzą
+App/Password/Open: Otwórz „$1”
+App/Password/Type: Użyj hasła
+App/Password/NotKept: Nie udało się zapamiętać hasła.
 
 App/Copy/Exists: $1 już istnieje. Wybierz inną nazwę.
 App/Copy/ExistsOrOpen: $1 już istnieje. Wybierz inną nazwę albo otwórz istniejącą wiki.

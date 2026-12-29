@@ -71,6 +71,9 @@ have the same wiki open in both programs at once.
 
 TiddlyWiki itself is not changed in any way, neither in your wikis nor in the program. So everything that TiddlyWiki 5 can do works, plugins included. Encrypted wikis work as well.
 
+**Encrypted wikis without typing the password each time.** Where TiddlyWiki asks for the password there is one more line, and it is off until you tick it. On a computer it says *Remember the password on this computer*, and from then on the wiki opens by itself.
+On a phone it says *From now on, open with fingerprint or face*. *Settings → Permissions* shows whose password is remembered, and *Take back* ends it. See [Security and privacy](#security-and-privacy) for where the password is.
+
 A file may be called `.html`, `.htm`, `.hta`, `.tw` or `.twd`.
 
 A wiki folder needs a `tiddlywiki.info` with the plugins `tiddlywiki/tiddlyweb` and `tiddlywiki/filesystem`, or it can not be saved. Two things about its files are different from TiddlyWiki's own server:
@@ -267,7 +270,7 @@ Hebrew go from right to left. Except for English and German, the texts were tran
 | Speed and memory | the picture of a wiki while it starts, and sleep |
 | Writing | spelling, and its languages |
 | Links and web pages | links from other programs, and the bookmark for your browser |
-| Permissions | in which other folders your wikis may show files or save. *Take back* ends that |
+| Permissions | in which other folders your wikis may show files or save. *Take back* ends that. Also whose password is remembered |
 | Templates | your own templates for new wikis |
 | Wiki List Window Title | the title of the window |
 | Earlier TiddlyDesktop | takes over its list and settings (on a computer) |
@@ -318,6 +321,7 @@ The app is the same TiddlyDesktop, with the same wiki list and the same code for
 - **While writing,** hold your finger on the text to link to another wiki.
 - **Fullscreen** covers the whole screen, also the bar with the clock.
 - **Links to files:** texts and pictures are shown in a window of the app. A PDF or another document opens in the app that you have for it, which can read this one file and no other.
+- **Fingerprint or face:** an encrypted wiki can open with that, if you tick it where the wiki asks for its password. It needs Android 9 or newer, and a finger or face in Android's settings that Android takes to be safe enough for keys.
 - **Attachments:** a photo is referred to where it is. A file from a cloud, which has no path, gets a copy in the folder `files` beside the wiki. Wiki folders get a copy of every file, in their own `files`.
 - **Where you are:** TiddlyWiki's *Geospatial* plugin can ask the phone for the location. TiddlyDesktop asks you first, for each wiki, and forgets the answer when the wiki is closed. Android asks as well, the first time.
 - **Android may end an app at any time.** What was not saved is offered when the wiki is opened again.
@@ -341,7 +345,7 @@ This is in it:
 | `history` | the earlier versions of your wikis |
 | `drafts` | what has not been saved yet |
 | `sync` | the devices, their keys, and what they last had in common |
-| `state.json` | the places of the windows, sizes, and in which other folders a wiki may show files (`granted`) or save (`outside`) |
+| `state.json` | the places of the windows, sizes, and in which other folders a wiki may show files (`granted`) or save (`outside`). Remembered passwords of encrypted wikis (`passwords`), which only the system can read |
 | `open`, `pictures`, `compiled`, `wiki-list.ghost.html` | only for speed and for comparing. The program makes them again |
 
 Everything else in it is Chromium's. To begin anew, end the program and delete the folder. Your wikis are not in it, but the history is.
@@ -356,6 +360,10 @@ The folder in which TiddlyDesktop keeps its own data is never among them.
 
 **Taking it back.** *Settings → Permissions* lists what you have allowed each wiki outside of its folder: showing files, and saving. *Take back* works at once, also while the wiki is open. What it changes after that is kept in the wiki itself, and you are asked again when you open it the next time. (Only a
 wiki that has no place of its own for changes goes on until it is closed.)
+
+**Remembered passwords.** Nothing is remembered unless you tick it for a wiki. What is in our files is encrypted, and the key is with the system: in the keychain of a Mac, the data protection of Windows, or the keyring of a Linux desktop. Without a keyring, nothing is remembered. This keeps the password from
+somebody who gets hold of the files, but not from somebody who sits at the computer while you are logged in, nor from other programs that run in your name. On a phone, Android lends out the key only after it has recognised your finger or face. When another finger is added
+in Android's settings, that key is of no use any more, and you type the password once again. A wiki gets only its own password, and only while it asks for it.
 
 **The backstage wiki may do everything** that a program may, so only put plugins into it that you trust. The same holds for wiki folders: plugins in them can have parts that run on Node.js, as with TiddlyWiki itself.
 Once another device can write into a wiki folder, its server is locked in: it can read only this wiki and what belongs to TiddlyWiki, save only in this wiki, and start no other programs.
@@ -432,6 +440,7 @@ npm run dist            # installers for this system
 | `src/care.js` | What an open wiki gets besides its window: save guard, versions, its picture, sleep, what it has not saved |
 | `src/view.js` | Finding text in a wiki, its size, and links while writing |
 | `src/brain/` | Everything that needs no window. Plain Node.js, shared with [Android](../android/README.md). Each file says at its top what it is for |
+| `src/passwords.js` | Remembers the passwords of encrypted wikis, with a key that the system has |
 | `src/scheme.js` | Has the system open `tiddlydesktop:` links with this program |
 | `src/pick.js`, `src/no-sandbox.js` | For Linux: the folder in which a dialog for files begins, and what to do when the system allows no sandbox |
 | `src/shim/` | The save functions that each wiki gets |

@@ -343,6 +343,7 @@ Settings/Permissions/Text: Detta har du tillåtit dina wikier utanför deras egn
 Settings/Permissions/Show: Får visa filer från denna mapp
 Settings/Permissions/Save: Får spara i denna mapp
 Settings/Permissions/Files: Enstaka filer som du har gett denna wiki: $1
+Settings/Permissions/Password: Dess lösenord är sparat.
 Settings/Permissions/TakeBack: Ta tillbaka
 Settings/Permissions/None: Du har inte tillåtit något ännu.
 
@@ -511,6 +512,12 @@ App/Crashed/Twice: ”$1” har kraschat två gånger.
 App/Crashed/Hint: Det som inte hade sparats finns kvar.
 App/Crashed/Again: Försök igen
 App/Crashed/Close: Stäng
+
+App/Password/Remember: Kom ihåg lösenordet på den här datorn
+App/Password/Finger: Öppna med fingeravtryck eller ansikte från och med nu
+App/Password/Open: Öppna ”$1”
+App/Password/Type: Använd lösenordet
+App/Password/NotKept: Lösenordet kunde inte sparas.
 
 App/Copy/Exists: $1 finns redan. Välj ett annat namn.
 App/Copy/ExistsOrOpen: $1 finns redan. Välj ett annat namn, eller öppna den i stället.

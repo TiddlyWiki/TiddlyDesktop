@@ -320,6 +320,9 @@ All of these are on the desktop and on Android.
    A bookmark (`BOOKMARK`) makes such an address from the page in the browser. An extension could do more, but it would need a shop for each browser, and permission to read every page. Windows passes on addresses of some 2000 letters, so a longer selection goes
    through the clipboard. An installer tells the system about the links; what is only unpacked asks first. On Linux that is a file in `~/.local/share/applications`. Without a desktop environment, `xdg-open` reads this file itself and understands no quotes, and GLib
    does not like a percent sign, so a program in a folder with such a name is started through a link.
+13. **Remembered passwords** (`src/passwords.js`, `Fingers.kt`, `unlock` in `page-tasks.js`). TiddlyWiki asks for the password of an encrypted wiki before any plugin runs, in a form of its own. That form gets one more line, and a remembered password is put into it as the user would do it, so
+   nothing in TiddlyWiki had to change. What was typed is handed over only when TiddlyWiki has accepted it. On a computer the key is with the system, through Electron's `safeStorage`. On Linux without a keyring, Chromium takes a key that is the same everywhere and says so only in the first letters of
+   the result (`v10`), so that is refused. On Android there is a key for each wiki that works only right after a finger or a face, for keeping as well as for opening. The oldest version with a dialog for that is 9. Whether a phone can do it is found out by making such a key.
 
 A sync between computer and phone without a cloud: [`SYNC.md`](SYNC.md) says how it works, and how far it has been built.
 

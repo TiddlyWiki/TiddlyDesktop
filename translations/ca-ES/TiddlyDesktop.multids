@@ -343,6 +343,7 @@ Settings/Permissions/Text: Això és el que heu permès als vostres wikis fora d
 Settings/Permissions/Show: Pot mostrar fitxers d’aquesta carpeta
 Settings/Permissions/Save: Pot desar en aquesta carpeta
 Settings/Permissions/Files: Fitxers solts que heu donat a aquest wiki: $1
+Settings/Permissions/Password: Se’n recorda la contrasenya.
 Settings/Permissions/TakeBack: Retira
 Settings/Permissions/None: Encara no heu permès res.
 
@@ -511,6 +512,12 @@ App/Crashed/Twice: «$1» ha deixat de funcionar dues vegades.
 App/Crashed/Hint: El que no estava desat s’ha conservat.
 App/Crashed/Again: Torna-ho a provar
 App/Crashed/Close: Tanca
+
+App/Password/Remember: Recorda la contrasenya en aquest ordinador
+App/Password/Finger: A partir d’ara, obre amb l’empremta o la cara
+App/Password/Open: Obre «$1»
+App/Password/Type: Fes servir la contrasenya
+App/Password/NotKept: No s’ha pogut recordar la contrasenya.
 
 App/Copy/Exists: $1 ja existeix. Trieu un altre nom.
 App/Copy/ExistsOrOpen: $1 ja existeix. Trieu un altre nom, o bé obriu-lo.
