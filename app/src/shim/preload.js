@@ -38,18 +38,27 @@ contextBridge.exposeInMainWorld("tiddlydesktop", {
 /*
 Tell the app when there is something to see, so that it can take away the picture that stood in for the wiki.
 Asking now and then costs less than watching every change while TiddlyWiki starts.
+An encrypted wiki first shows a form for its password. The app gets to know that, too, and when the user has opened the wiki.
 */
 function whenLive() {
-	const started = Date.now(), timer = setInterval(() => {
-		const there = document.querySelector(".tc-page-container, .tc-password-wrapper") || (kind === "classic" && document.readyState === "complete");
-		if(!there && Date.now() - started < 10000) { return; }
-		clearInterval(timer);
-		// A window that is covered paints nothing, so do not wait for that for ever
-		let told = false;
-		const tell = () => { if(!told) { told = true; ipcRenderer.send("wiki-live"); } };
-		window.requestAnimationFrame(() => window.requestAnimationFrame(tell));
-		setTimeout(tell, 300);
-	}, 25);
+	const page = () => document.querySelector(".tc-page-container"), asks = () => !page() && !!document.getElementById("encryptedStoreArea") && !!document.querySelector(".tc-password-wrapper form");
+	// A window that is covered paints nothing, so do not wait for that for ever
+	const painted = then => {
+		let done = false;
+		const once = () => { if(!done) { done = true; then(); } };
+		window.requestAnimationFrame(() => window.requestAnimationFrame(once));
+		setTimeout(once, 300);
+	};
+	let since = Date.now(), locked = false;
+	(function look() {
+		if(locked && asks()) { since = Date.now(); return setTimeout(look, 100); }
+		const there = page() || (!locked && document.querySelector(".tc-password-wrapper")) || (kind === "classic" && document.readyState === "complete");
+		if(!there && Date.now() - since < 10000) { return setTimeout(look, 25); }
+		if(locked) { return painted(() => ipcRenderer.send("wiki-unlocked")); }
+		locked = asks();
+		painted(() => ipcRenderer.send("wiki-live", locked));
+		if(locked) { look(); }
+	})();
 }
 whenLive();
 

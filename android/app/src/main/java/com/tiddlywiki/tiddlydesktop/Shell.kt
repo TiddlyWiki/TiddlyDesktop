@@ -420,8 +420,8 @@ object Shell {
 
     private fun answerTo(from: Page, name: String, args: JSONArray): Any? {
         when (name) {
-            "open-at" -> opened(from, args.getString(0)).task("open", args.getString(1))
-            "put" -> return opened(from, args.getString(0)).task("put", args.getJSONArray(1), args.optBoolean(2)) ?: throw Brain.Problem(say("Wiki/NoTiddlers"))
+            "open-at" -> unlocked(from, args.getString(0))?.task("open", args.getString(1))
+            "put" -> return (unlocked(from, args.getString(0)) ?: throw Brain.Problem(say("Wiki/OpenFailed"))).task("put", args.getJSONArray(1), args.optBoolean(2)) ?: throw Brain.Problem(say("Wiki/NoTiddlers"))
             "decide" -> return decide(opened(from, args.getString(0)), args.getJSONObject(1))
             "update" -> return update(args.getString(0))
             "convert" -> return convert(from, args.getString(0), args.getString(1))
@@ -495,7 +495,7 @@ object Shell {
     /** A wiki as a website: its own page makes the pages, and Node writes them. The same as on the desktop, see brain/website.js. */
     private fun website(from: Page, url: String, chosen: String, tag: String): Any? {
         val there = windows[url.substringAfter("://")]
-        val page = there?.takeIf { it.live } ?: opened(from, url)
+        val page = there?.takeIf { it.live && !it.locked } ?: unlocked(from, url) ?: throw Brain.Problem(say("Website/Interrupted"))
         if (page.wiki!!.kind == "classic") throw Brain.Problem(say("Make/OnlyTiddlyWiki5"))
         fun answer(name: String, vararg args: Any?) = Brain.call("answer", mapOf("name" to name, "args" to JSONArray(args)))
         val options = answer("website-start", url, chosen, tag)
@@ -556,6 +556,15 @@ object Shell {
             Thread.sleep(50)
         }
         throw Brain.Problem(say("Wiki/NotOpened"))
+    }
+    /** The same, and an encrypted wiki has been opened with its password. That takes as long as the user needs for it. null: the user has closed it instead. */
+    private fun unlocked(from: Page, url: String): Page? {
+        val page = opened(from, url)
+        while (page.locked || !page.live) {
+            if (page.leaving || windows[url.substringAfter("://")] !== page) return null
+            Thread.sleep(100)
+        }
+        return page
     }
 
     /** Loads a wiki again whose file is the one that counts. */

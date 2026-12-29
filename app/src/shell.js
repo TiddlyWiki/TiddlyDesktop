@@ -93,11 +93,20 @@ async function saved(record) {
 }
 
 // The window of a wiki in the list, opened if need be, once the wiki can be worked with
-async function opened(url) {
+function windowOf(url) {
 	const wiki = wikiAt(url), record = wiki && openWiki(wiki.path, url);
 	if(!record) { throw new Error(say("Wiki/OpenFailed")); }
+	return record;
+}
+async function opened(url) {
+	const record = windowOf(url);
 	await care.live(record);
 	return record;
+}
+// The same, and with its password if it has one. null: the user has closed it instead.
+async function unlocked(url) {
+	const record = windowOf(url);
+	return await care.unlocked(record) ? record : null;
 }
 
 const SANDBOX = {sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: true, plugins: true, preload: path.join(__dirname, "shim", "preload.js")};
@@ -304,8 +313,7 @@ async function openAt(file, title) {
 	const record = openWiki(file);
 	if(!record || !title) { return; }
 	try {
-		await care.live(record);
-		await care.inPage(record, "open", title);
+		if(await care.unlocked(record)) { await care.inPage(record, "open", title); }
 	} catch(e) { /* closed again, or it has not started and says so itself */ }
 }
 
@@ -544,10 +552,16 @@ What the backstage wiki asks and waits for. What needs no window is in brain/ans
 */
 const windowAnswers = {
 	// Show a tiddler that was found by a search
-	"open-at": async(url, title) => { await care.inPage(await opened(url), "open", title); return null; },
+	"open-at": async(url, title) => {
+		const record = await unlocked(url);
+		if(record) { await care.inPage(record, "open", title); }
+		return null;
+	},
 	// Put notes or restored tiddlers into a wiki. Returns the titles they have there.
 	put: async(url, tiddlers, replace) => {
-		const titles = await care.inPage(await opened(url), "put", tiddlers, !!replace);
+		const record = await unlocked(url);
+		if(!record) { throw new Error(say("Wiki/OpenFailed")); }
+		const titles = await care.inPage(record, "put", tiddlers, !!replace);
 		if(!titles) { throw new Error(say("Wiki/NoTiddlers")); }
 		return titles;
 	},
@@ -605,7 +619,10 @@ const windowAnswers = {
 	},
 	// A wiki as a website: see brain/website.js. Its own page makes it, so it has to be open.
 	website: async(url, chosen, tag) => {
-		const there = windows.has(path.resolve(wikiAt(url).path)), record = await opened(url), {win} = record;
+		const there = windows.has(path.resolve(wikiAt(url).path)), record = await unlocked(url);
+		if(!record) { throw new Error(say("Website/Interrupted")); }
+		// Typing the password is not yet doing something with the wiki
+		const {win} = record, before = record.guard && record.guard.encrypted ? record.input : 0;
 		const page = (step, options) => askPage(win.webContents, "(" + publish + ")(" + JSON.stringify(step) + "," + JSON.stringify(options || {}) + ")").catch(e => { throw new Error(win.isDestroyed() || !record.isLive ? say("Website/Interrupted") : e.message); });
 		if(!record.kind || record.kind === "classic") { throw new Error(say("Make/OnlyTiddlyWiki5")); }
 		const {pages: all} = await page("start", await answers["website-start"](url, chosen, tag));
@@ -613,7 +630,7 @@ const windowAnswers = {
 		for(let part; (part = await page("next"));) { tell("website", {url, n: await answers["website-take"](url, part), all}); }
 		const made = await answers["website-end"](url, all);
 		// Opened only for this, and nobody has done anything with it
-		if(!there && !record.input && !win.isDestroyed()) { win.close(); }
+		if(!there && record.input === before && !win.isDestroyed()) { win.close(); }
 		return made;
 	},
 	"website-look": folder => { os.openPath(path.join(folder, "index.html")); return null; },

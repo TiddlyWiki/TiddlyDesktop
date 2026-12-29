@@ -22,7 +22,7 @@ const DATA = path.join(WORK, "data"), TIDDLERS = path.join(DATA, "user-config-ti
 	NASTY = "<img src=x onerror=\"window.pwned=1\">";
 // The keychain of the system. Electron 32 has only the older way to ask it.
 const keychain = {works: true, version: "v11"};
-if(group === "passwords") {
+if(group === "passwords" || group === "locked") {
 	const turn = b => Buffer.from(b.map(x => x ^ 90)), seal = text => { if(!keychain.works) { throw new Error("locked"); } return Buffer.concat([Buffer.from(keychain.version), turn(Buffer.from(text))]); },
 		open = bytes => { if(!keychain.works) { throw new Error("locked"); } return turn(bytes.subarray(3)).toString(); };
 	Object.assign(electron.safeStorage, electron.safeStorage.encryptStringAsync ? {encryptStringAsync: async text => seal(text), decryptStringAsync: async bytes => ({result: open(bytes), shouldReEncrypt: false})} : {encryptString: seal, decryptString: open});
@@ -2848,6 +2848,86 @@ async function website() {
 	ok("with an encrypted wiki, the list says that its website is not", await until(() => page("[...document.querySelectorAll('.td-site-encrypted')].some(e => /its website is not/.test(e.textContent))"), 4000));
 }
 
+// An encrypted wiki shows a form for its password first. What is to be done with the wiki waits until the user has opened it.
+async function locked() {
+	const file = path.join(WORK, "Geheim ü.html"), url = "wikifile://" + file, SITE = path.join(WORK, "Geheim ü website"), FORM = ".tc-password-wrapper form", record = () => shell.windows.get(file);
+	const asks = () => until(() => record() && js(record(), "!!document.querySelector('" + FORM + "')").catch(() => false), 8000), isOpen = () => until(() => js(record(), "!!(window.$tw && $tw.rootWidget && document.querySelector('.tc-page-container'))"), 8000);
+	const type = (text, keep) => js(record(), (keep ? "document.querySelector('" + FORM + " input[type=checkbox]').click(); " : "") + "document.querySelector('" + FORM + " input[type=password]').value = " + JSON.stringify(text) + "; document.querySelector('" + FORM + " button').click(); 1");
+	// {done, why} as soon as there is an answer
+	const asked = (...args) => { const state = {}; back("$tw.desktop.ask(..." + JSON.stringify(args) + ").then(made => JSON.stringify({made}), e => JSON.stringify({why: e.message || String(e)}))").then(text => Object.assign(state, {over: true}, JSON.parse(text))); return state; };
+	const over = state => until(() => state.over, 10000), closed = () => until(() => !record(), 5000), shown = title => until(() => js(record(), "$tw.wiki.getTiddlerList('$:/StoryList').includes(" + JSON.stringify(title) + ")"), 5000);
+	fs.copyFileSync(EMPTY, file);
+	const r = await open(file);
+	await js(r, "$tw.crypto.setPassword('Schlüssel 1'); [{title: 'Brot', text: '[[Butter]]'}, {title: 'Butter', text: 'weich'}].forEach(t => $tw.wiki.addTiddler(t)); 1");
+	await saveNow(r);
+	await until(() => /encryptedStoreArea/.test(fs.readFileSync(file, "utf8")));
+	await until(() => shell.ready);
+
+	let s = asked("website", url, "", "");
+	await over(s);
+	ok("a website from an encrypted wiki that is open", s.made && /weich/.test(fs.readFileSync(path.join(SITE, "butter.html"), "utf8")), JSON.stringify(s));
+	await close(r);
+	fs.rmSync(SITE, {recursive: true, force: true});
+
+	s = asked("website", url, "", "");
+	ok("one that is closed asks for its password", await asks());
+	await sleep(1500);
+	ok("until then, nothing happens", !s.over && !fs.existsSync(SITE), JSON.stringify(s));
+	await type("wrong");
+	await sleep(300);
+	ok("nor with a wrong one", !s.over && !fs.existsSync(SITE), JSON.stringify(s));
+	// As somebody does it who types
+	record().win.webContents.sendInputEvent({type: "keyDown", keyCode: "A"});
+	await until(() => record().input);
+	await type("Schlüssel 1");
+	await over(s);
+	ok("then the website is made", s.made && /weich/.test(fs.readFileSync(path.join(SITE, "butter.html"), "utf8")), JSON.stringify(s));
+	ok("and the wiki that was opened for it is closed again", await closed());
+
+	s = asked("website", url, "", "");
+	await asks();
+	record().win.close();
+	await over(s);
+	ok("whoever closes it instead gets to know that there is no new website", /was closed/.test(s.why), JSON.stringify(s));
+
+	s = asked("open-at", url, "Butter");
+	await asks();
+	await sleep(1200);
+	await type("Schlüssel 1");
+	ok("a link to a tiddler waits for the password, too", await isOpen() && await shown("Butter"), JSON.stringify(s));
+	await close(record());
+
+	s = asked("put", url, [{title: "Notiz", text: "von unterwegs"}], false);
+	await asks();
+	await sleep(1200);
+	const early = !!s.over;
+	await type("Schlüssel 1", true);
+	await over(s);
+	ok("and so does a note", !early && s.made && s.made[0] === "Notiz" && await js(record(), "$tw.wiki.getTiddlerText('Notiz')") === "von unterwegs", JSON.stringify(s));
+	await saveNow(record());
+	await until(() => js(record(), "!$tw.saverHandler.isDirty()"), 5000);
+	await until(() => shell.state.data.passwords[file], 3000);
+	await close(record());
+
+	s = asked("website", url, "", "");
+	await over(s);
+	ok("with a password that is remembered, nobody has to do anything", s.made && fs.existsSync(path.join(SITE, "notiz.html")) && await closed(), JSON.stringify(s));
+
+	// The form is there already when somebody asks for something
+	shell.state.password(file, null);
+	shell.openPaths([file]);
+	await asks();
+	await until(() => record().isLive);
+	s = asked("website", url, "", "");
+	await sleep(600);
+	ok("a wiki that stands there with its form is asked about, too", !s.over);
+	await type("Schlüssel 1");
+	await over(s);
+	await sleep(400);
+	ok("and stays open", s.made && !!record(), JSON.stringify(s));
+	await close(record());
+}
+
 // The wiki list says when there is a newer version of the program
 async function newer() {
 	await until(() => shell.ready);
@@ -2965,7 +3045,7 @@ async function subfolders() {
 			ok("opened again, everything is there once", await js(again, "['Home','Note','Top','Fresh','One','Two'].map(t => $tw.wiki.getTiddlerText(t, '-')).join()") === "-,new,new,new,new,old");
 			await close(again);
 		} else {
-			ok("unless the wiki wants it otherwise", await until(() => has("Home.tid"), 8000) && !fs.existsSync(at("meta", "Home.tid")), all());
+			ok("unless the wiki wants it otherwise", await until(() => has("Home.tid") && !fs.existsSync(at("meta", "Home.tid")), 8000), all());
 			await js(r, "$tw.wiki.deleteTiddler('One'); 1");
 			ok("deleting one of several in a file leaves the others", await until(() => fs.existsSync(at("Two.tid")) && !fs.existsSync(at("meta", "two.json")), 8000) && !fs.existsSync(at("One.tid")), all());
 			await edit("Two");
@@ -3098,7 +3178,7 @@ async function start() {
 }
 
 const GROUPS = {
-	reports, options, newer, called, passwords, website, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	reports, options, newer, called, passwords, website, locked, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

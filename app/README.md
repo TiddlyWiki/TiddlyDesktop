@@ -245,7 +245,7 @@ read them and follow the links between them, and nobody can change anything.
 - **Where it is:** in a new folder beside the wiki, or wherever you choose. TiddlyDesktop never writes into a folder with other things in it, but makes a new one there.
 - **Later,** *Bring it up to date* writes only what is different, and takes away the pages of tiddlers that are gone. The other pages keep their addresses. What you have put into the folder yourself stays, such as a `CNAME` file.
 
-The website of an encrypted wiki is not encrypted.
+An encrypted wiki that is not open asks for its password first, and the website is made once it is right. The website of an encrypted wiki is not encrypted.
 
 ## Working in a wiki
 

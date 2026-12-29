@@ -169,14 +169,35 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 	async function live(record) {
 		if(record.asleep) { await wake(record); }
 		if(!record.isLive) { await new Promise((done, reject) => { record.waiting.push(done); setTimeout(() => reject(new Error(say("Wiki/DidNotStart", record.title))), 20000); }); }
+		if(record.win.isDestroyed()) { throw new Error(say("Wiki/OpenFailed")); }
 		// What is put into it now is to be among what is kept until it is saved
-		for(let i = 0; i < 20 && record.kind !== "folder" && !record.watched && !record.win.isDestroyed(); i++) { await new Promise(done => setTimeout(done, 50)); }
+		for(let i = 0; i < 20 && record.kind !== "folder" && !record.watched && !record.locked && !record.win.isDestroyed(); i++) { await new Promise(done => setTimeout(done, 50)); }
 	}
+	// The same, and an encrypted wiki has been opened with its password. That takes as long as the user needs for it. False if the window has been closed instead.
+	async function unlocked(record) {
+		try {
+			await live(record);
+			while(record.locked) {
+				await new Promise(done => record.opening.push(done));
+				await live(record);
+			}
+		} catch(e) { if(!record.win.isDestroyed()) { throw e; } }
+		return !record.win.isDestroyed();
+	}
+	function unlock(record) {
+		record.locked = false;
+		for(const done of record.opening.splice(0)) { done(); }
+	}
+	ipcMain.on("wiki-unlocked", event => {
+		const record = byContents.get(event.sender.id);
+		if(record && event.senderFrame === event.sender.mainFrame) { unlock(record); }
+	});
 
-	ipcMain.on("wiki-live", event => {
+	ipcMain.on("wiki-live", (event, locked) => {
 		const record = byContents.get(event.sender.id);
 		if(!record || event.senderFrame !== event.sender.mainFrame || event.sender.getURL() === "about:blank") { return; }
 		record.isLive = true;
+		if(locked) { record.locked = true; } else { unlock(record); }
 		if(record.asleep) {
 			const {place} = record.asleep;
 			record.asleep = null;
@@ -321,7 +342,7 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 
 	function attach(record) {
 		const {win} = record, contents = win.webContents;
-		Object.assign(record, {used: Date.now(), input: 0, waiting: [], children: 0, isLive: false, watched: false, touched: false, guard: null, lost: false, brought: false, revived: 0});
+		Object.assign(record, {used: Date.now(), input: 0, waiting: [], opening: [], children: 0, isLive: false, locked: false, watched: false, touched: false, guard: null, lost: false, brought: false, revived: 0});
 		showPicture(record);
 		contents.on("did-start-navigation", event => {
 			if(!event.isMainFrame || event.isSameDocument || event.url === "about:blank") { return; }
@@ -350,6 +371,8 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 		});
 		win.on("closed", () => {
 			behind.delete(record);
+			for(const done of record.waiting.splice(0)) { done(); }
+			unlock(record);
 			if(record.guard) { record.guard.close(); }
 			if(record.lost) { keeper.drafts.keep(record.id, null); }
 		});
@@ -357,5 +380,5 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 	// Copies that were left behind when the program or the computer stopped
 	files.tidy(path.join(data, "open"));
 
-	return {attach, save, inPage, live, sleep, wake, decide, goBack, forget, draft, offer, keeper};
+	return {attach, save, inPage, live, unlocked, sleep, wake, decide, goBack, forget, draft, offer, keeper};
 };

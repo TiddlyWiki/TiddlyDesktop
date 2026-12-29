@@ -110,6 +110,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
     var leaving = false
     /** Whether there is something to see and to work with. */
     @Volatile var live = false
+    /** What there is to see is only the form for the password of an encrypted wiki. */
+    @Volatile var locked = false
     /** It has been given the password of the wiki, see Fingers */
     @Volatile var unlocked = false
     @Volatile var saves = 0
@@ -248,7 +250,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
                 }
             }
             "desktop-ask" -> if (own) Shell.ask(this, args.getInt(0), args.getString(1), JSONArray((2 until args.length()).map { args.get(it) }))
-            "wiki-live" -> if (role == "wiki" && !leaving) { live = true; back?.let { Shell.returned(this, it) } ?: Shell.main { (place as? WikiActivity)?.live() } }
+            "wiki-unlocked" -> { locked = false }
+            "wiki-live" -> if (role == "wiki" && !leaving) { locked = args.optBoolean(0); live = true; back?.let { Shell.returned(this, it) } ?: Shell.main { (place as? WikiActivity)?.live() } }
             // What is not saved, or nothing. The page does not wait for it to be written.
             "wiki-draft" -> if (atFile && !lost) { val draft = text(0); Shell.draft(this, draft) }
             "wiki-watched" -> if (atFile) Shell.offer(this)

@@ -756,6 +756,12 @@ const groups = {
 		ok("and nothing changes", await isOpen(wiki) && (await sleep(1000), kept() === before));
 		phone.back();
 		await gone(file);
+		await back("window.tdMade=null;$tw.desktop.ask('website'," + JSON.stringify("wikifile://" + file) + ",'','').then(made=>{window.tdMade=JSON.stringify(made)},e=>{window.tdMade=e.message});1");
+		await prompt(/Open “/);
+		await sleep(600);
+		const waits = await back("window.tdMade") === null;
+		await phone.finger(1);
+		ok("the finger is enough for making a website from it", waits && /"folder"/.test(await until(() => back("window.tdMade"), 20000)) && await gone(file), await back("window.tdMade"));
 		wiki = await show(other);
 		ok("another wiki does not get it", await asks(wiki) && await phone.js(wiki, "tiddlydesktop.password.give()") === "" && await phone.js(wiki, "!" + BOX + ".checked"));
 		phone.back();
@@ -987,6 +993,71 @@ const groups = {
 		const made = JSON.parse(await back("$tw.desktop.ask('website'," + JSON.stringify(at) + ",'','').then(JSON.stringify)"));
 		ok("a wiki folder becomes a website, too", made.pages === 1 && made.folder === dir + " website" && phone.read(made.folder + "/eins.html").includes("Zwei"), JSON.stringify(made));
 		ok("and stays open", (await phone.pages()).some(p => /^https:\/\/[0-9a-f]{16}\./.test(p.url)));
+	},
+	// An encrypted wiki first asks for its password. What is to be done with it waits for that.
+	async locked() {
+		phone.fresh();
+		const file = HOME + "/Geheim ü.html", url = "wikifile://" + file, site = HOME + "/Geheim ü website", TEMP = "$:/temp/Quicksilver/website/" + url, FORM = "document.querySelector('.tc-password-wrapper form')";
+		const state = () => back("JSON.stringify(($tw.wiki.getTiddler(" + JSON.stringify(TEMP) + ")||{fields:{}}).fields)").then(JSON.parse), files = () => phone.sh("ls " + Phone.q(site) + " 2>/dev/null || true").split(/\s+/).filter(Boolean),
+			click = text => page("(b=>!!b&&(b.click(),true))([...document.querySelectorAll('.td-site button,.td-wikilist-button-website')].find(b=>b.textContent.trim()==='" + text + "'&&b.offsetParent))"),
+			done = () => until(async() => { const s = await state(); return s.text === "" && (s.why || /Ready/.test(s.said)) && s; }, 20000);
+		// Resolves with the page once it shows the form
+		const asks = () => until(async() => { const p = (await phone.pages()).find(p => p.url.startsWith("file:") && decodeURIComponent(p.url).includes("Geheim")); return p && await phone.js(p, "!!" + FORM).catch(() => false) && p; }, 12000);
+		const type = (wiki, text) => phone.js(wiki, FORM + ".querySelector('input[type=password]').value=" + JSON.stringify(text) + ";" + FORM + ".querySelector('button').click();1");
+		const ask = (...args) => back("window.tdAsked=null;$tw.desktop.ask(..." + JSON.stringify(args) + ").then(made=>{window.tdAsked={made}},e=>{window.tdAsked={why:e.message||String(e)}});1"), asked = () => back("JSON.stringify(window.tdAsked)").then(JSON.parse);
+		phone.push(EMPTY, file);
+		phone.start();
+		await live();
+		let wiki = await open(file, "tw5");
+		await phone.js(wiki, "$tw.crypto.setPassword('Schlüssel 1');$tw.wiki.addTiddler({title:'Brot',text:'[[Butter]]'});1");
+		await write(wiki, "Butter", "weich");
+		await until(() => phone.read(file).includes("encryptedStoreArea"));
+		await ask("website", url, "", "");
+		ok("a website from an encrypted wiki that is open", await until(asked, 20000) && files().includes("butter.html"), JSON.stringify(await asked()));
+		phone.back();
+		await gone(file);
+		phone.sh("rm -r " + Phone.q(site));
+
+		await page("document.querySelector('.td-wikilist-button-advanced').click();1");
+		await until(() => page("!!document.querySelector('.td-wikilist-button-website')"));
+		await click("website");
+		await until(() => page("!!document.querySelector('.td-site')"));
+		await click("Make the website");
+		wiki = await asks();
+		ok("one that is closed asks for its password", !!wiki);
+		await sleep(2500);
+		ok("until then, nothing happens", (await state()).text === "working" && !files().length, JSON.stringify(await state()));
+		await type(wiki, "wrong");
+		await sleep(400);
+		await type(wiki, "Schlüssel 1");
+		const s = await done();
+		ok("then the website is made", s && s.folder === site && phone.read(site + "/butter.html").includes("weich"), JSON.stringify(s));
+		ok("and the list is back, with the result", await gone(file) && await until(() => page("/Ready/.test((document.querySelector('.td-site-said')||{}).textContent)")));
+
+		await click("Bring it up to date");
+		await asks();
+		await sleep(600);
+		phone.back();
+		const none = await done();
+		ok("whoever closes it instead gets to know that there is no new website", none && /was closed/.test(none.why), JSON.stringify(none));
+		await gone(file);
+
+		await ask("put", url, [{title: "Notiz", text: "von unterwegs"}], false);
+		wiki = await asks();
+		await sleep(1500);
+		const early = await asked();
+		await type(wiki, "Schlüssel 1");
+		ok("a note waits for the password, too", !early && await until(asked) && await phone.js(wiki, "$tw.wiki.getTiddlerText('Notiz')") === "von unterwegs", JSON.stringify([early, await asked()]));
+		await until(() => phone.js(wiki, "document.body.classList.contains('tc-dirty')"), 4000);
+		await phone.js(wiki, "$tw.rootWidget.dispatchEvent({type:'tm-save-wiki'});1");
+		await until(() => phone.js(wiki, "!document.body.classList.contains('tc-dirty')"), 8000);
+		phone.back();
+		await gone(file);
+		await ask("open-at", url, "Butter");
+		wiki = await asks();
+		await sleep(1500);
+		await type(wiki, "Schlüssel 1");
+		ok("and so does a link to a tiddler", await until(() => phone.js(wiki, "!!$tw.rootWidget&&$tw.wiki.getTiddlerList('$:/StoryList').includes('Butter')"), 8000));
 	},
 	// Search in all wikis, and notes from everywhere
 	async find() {
