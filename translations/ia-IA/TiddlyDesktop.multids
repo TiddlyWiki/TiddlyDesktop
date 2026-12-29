@@ -170,6 +170,22 @@ Merge/Kept: Ambe versiones remane in le chronologia del wiki.
 Merge/Beside: Tu version es ora in un file separate: $1
 Merge/Saved: Salvate.
 
+Website/Button: sito web
+Website/ButtonHint: Facer paginas web de iste wiki, preste a esser cargate
+Website/About: Face un dossier con un pagina web pro cata nota, que tu pote cargar a qualcunque servitor web. Omnes qui visita le paginas pote leger los, e nemo pote cambiar los.
+Website/Encrypted: Iste wiki es codificate, ma su sito web non lo es: quicunque ha le dossier pote leger lo.
+Website/Tag: Solmente notas con iste etiquetta:
+Website/All: tote le notas
+Website/Make: Facer le sito web
+Website/Again: Actualisar lo
+Website/Elsewhere: In un altere dossier…
+Website/Look: Reguardar lo
+Website/Folder: Monstrar le dossier
+Website/Begins: Le paginas es facite…
+Website/Working: Le paginas es facite: $1 de $2
+Website/Ready: Preste. Paginas: $1, files nove o cambiate: $2
+Website/Left: Istes non ha venite con le altere, nam solmente imagines, sonos, videos e PDFs del dossier del wiki lo face:
+
 Sync/Button: synchronisa
 Sync/ButtonHint: Mantene iste wiki equal in plure apparatos
 Sync/Title: Mantene iste wiki equal in:
@@ -518,6 +534,9 @@ App/Password/Finger: De nunc in avante, aperir con le impression digital o le fa
 App/Password/Open: Aperir “$1”
 App/Password/Type: Usar le contrasigno
 App/Password/NotKept: Le contrasigno non poteva esser memorate.
+
+App/Website/Interrupted: Le wiki ha essite claudite o recargate ante que su sito web esseva preste. Essaya de novo.
+App/Website/Nothing: Il non ha notas pro le sito web.
 
 App/Copy/Exists: $1 existe jam. Selige un altere nomine.
 App/Copy/ExistsOrOpen: $1 existe jam. Selige un altere nomine, o aperi lo.

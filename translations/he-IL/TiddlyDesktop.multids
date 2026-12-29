@@ -175,6 +175,22 @@ Merge/Kept: שתי הגרסאות נשארות בהיסטוריה של הווי�
 Merge/Beside: הגרסה שלך נמצאת עכשיו בקובץ נפרד: $1
 Merge/Saved: נשמר.
 
+Website/Button: אתר
+Website/ButtonHint: יצירת דפי אינטרנט מהוויקי הזה, מוכנים להעלאה
+Website/About: יוצר תיקייה עם דף אינטרנט לכל טידלר, שאפשר להעלות לכל שרת אינטרנט. כל מי שמבקר בדפים יכול לקרוא אותם, ואיש לא יכול לשנות אותם.
+Website/Encrypted: הוויקי הזה מוצפן, אבל האתר שלו לא: כל מי שהתיקייה בידיו יכול לקרוא אותו.
+Website/Tag: רק טידלרים עם התגית הזאת:
+Website/All: כל הטידלרים
+Website/Make: יצירת האתר
+Website/Again: עדכון האתר
+Website/Elsewhere: בתיקייה אחרת…
+Website/Look: צפייה באתר
+Website/Folder: הצגת התיקייה
+Website/Begins: הדפים נוצרים…
+Website/Working: הדפים נוצרים: $1 מתוך $2
+Website/Ready: מוכן. דפים: $1, קבצים חדשים או שהשתנו: $2
+Website/Left: אלה לא נכללו, כי רק תמונות, צלילים, סרטונים וקובצי PDF מהתיקייה של הוויקי נכללים:
+
 Sync/Button: סנכרון
 Sync/ButtonHint: להשאיר את הוויקי הזה זהה בכמה מכשירים
 Sync/Title: להשאיר את הוויקי הזה זהה במכשירים:
@@ -529,6 +545,9 @@ App/Password/Finger: מעכשיו לפתוח בטביעת אצבע או בזיה
 App/Password/Open: פתיחת ״$1״
 App/Password/Type: שימוש בסיסמה
 App/Password/NotKept: לא ניתן היה לשמור את הסיסמה.
+
+App/Website/Interrupted: הוויקי נסגר או נטען מחדש לפני שהאתר שלו היה מוכן. אפשר לנסות שוב.
+App/Website/Nothing: אין טידלרים לאתר.
 
 App/Copy/Exists: כבר קיים $1. צריך לבחור שם אחר.
 App/Copy/ExistsOrOpen: כבר קיים $1. אפשר לבחור שם אחר, או לפתוח אותו במקום זאת.

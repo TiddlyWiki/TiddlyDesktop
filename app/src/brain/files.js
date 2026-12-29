@@ -47,7 +47,8 @@ function versionOf(file) {
 		try { length = fs.readSync(handle, bytes, 0, bytes.length, 0); } finally { fs.closeSync(handle); }
 	} catch(e) { return null; }
 	const text = bytes.toString("latin1", 0, length), tw5 = /<meta name="tiddlywiki-version" content="([\w.+-]+)"/.exec(text), classic = /\bversion ?= ?\{ ?title: ?"TiddlyWiki", ?major: ?(\d+), ?minor: ?(\d+), ?revision: ?(\d+)/.exec(text);
-	return tw5 ? {kind: "tw5", version: tw5[1]} : classic ? {kind: "classic", version: classic.slice(1).join(".")} : null;
+	// What an encrypted wiki has in it comes before all the programs
+	return tw5 ? Object.assign({kind: "tw5", version: tw5[1]}, isEncrypted(text) && {encrypted: true}) : classic ? {kind: "classic", version: classic.slice(1).join(".")} : null;
 }
 
 // Is version a older than b, of TiddlyWiki or of a plugin, which may say no more than "1.2"? For TiddlyWiki itself, a prerelease and the release after it are the same.

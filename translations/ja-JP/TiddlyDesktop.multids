@@ -169,6 +169,22 @@ Merge/Kept: どちらのバージョンも Wiki の履歴に残ります。
 Merge/Beside: あなたのバージョンは別のファイルに保存されました: $1
 Merge/Saved: 保存しました。
 
+Website/Button: ウェブサイト
+Website/ButtonHint: この Wiki からアップロードできるウェブページを作成します
+Website/About: Tiddler ごとに 1 つのウェブページが入ったフォルダーを作成します。どのウェブサーバーにもアップロードできます。ページを訪れた人は誰でも読むことができ、変更することは誰にもできません。
+Website/Encrypted: この Wiki は暗号化されていますが、ウェブサイトは暗号化されません。フォルダーを持っている人は誰でも読むことができます。
+Website/Tag: このタグが付いた Tiddler のみ:
+Website/All: すべての Tiddler
+Website/Make: ウェブサイトを作成
+Website/Again: 最新の状態にする
+Website/Elsewhere: 別のフォルダーに作成…
+Website/Look: 見てみる
+Website/Folder: フォルダーを表示
+Website/Begins: ページを作成しています…
+Website/Working: ページを作成しています: $1 / $2
+Website/Ready: 完了しました。ページ: $1、新規または変更されたファイル: $2
+Website/Left: 次のものは含まれていません。含まれるのは、Wiki のフォルダーにある画像、音声、動画、PDF だけです:
+
 Sync/Button: 同期
 Sync/ButtonHint: この Wiki を複数のデバイスで同じ内容に保ちます
 Sync/Title: この Wiki を同じ内容に保つデバイス:
@@ -513,6 +529,9 @@ App/Password/Finger: 今後は指紋または顔で開く
 App/Password/Open: 「$1」を開く
 App/Password/Type: パスワードを使う
 App/Password/NotKept: パスワードを記憶できませんでした。
+
+App/Website/Interrupted: ウェブサイトが完成する前に、Wiki が閉じられたか再読み込みされました。もう一度お試しください。
+App/Website/Nothing: ウェブサイトにする Tiddler がありません。
 
 App/Copy/Exists: $1 はすでに存在します。別の名前を選んでください。
 App/Copy/ExistsOrOpen: $1 はすでに存在します。別の名前を選ぶか、既存のものを開いてください。

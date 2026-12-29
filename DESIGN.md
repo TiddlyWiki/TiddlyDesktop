@@ -351,6 +351,10 @@ Traps found on the way:
   them, and a folder wiki only the first.
 - Below a folder that somebody chooses there may be a whole disk. The search for plugins goes three folders deep, and leaves out `node_modules`.
 - A header of a request to Node may have 16 KB. The texts of a language are longer and go in the body.
+14. **A website from a wiki** (`src/shim/publish.js`, `src/brain/website.js`). TiddlyWiki can render static pages itself, but only on Node or as one large file, and the pages of the first kind have links and buttons that lead nowhere. Here, the page of the wiki makes them, with `$:/core/ui/ViewTemplate`
+   in TiddlyWiki's own fake document, so all plugins, macros and colours of the wiki are in them, and single files work like folders. What comes out goes through the parser of the browser, which leaves no scripts, no `on…` and no `javascript:`. The page works for 150 ms at a time and hands over what it has,
+   so the window stays usable, and the documentation of TiddlyWiki with 1,800 pages needs less than 20 seconds. A small file in the folder (`tiddlydesktop-website.json`) says which pages are ours and which name each has. So a page keeps its address when others come or go, only what is different is
+   written, and nothing else in the folder is ever touched. If the wiki is closed half way, the old pages stay. Which files may come along is decided by the same function as for attachments, so another wiki in the folder is never among them.
 
 ## Android
 

@@ -68,10 +68,10 @@ exports.startup = function() {
 	async function readVersions(urls) {
 		const found = await desktop.ask("versions", urls.filter(isFile), $tw.version);
 		urls.filter(isFile).forEach((url, i) => {
-			const was = wiki.getTiddler(VERSION + url), {kind, version, old} = found[i] || {};
+			const was = wiki.getTiddler(VERSION + url), {kind, version, old, encrypted} = found[i] || {};
 			if(!version) { return wiki.deleteTiddler(VERSION + url); }
-			if(was && was.fields.text === version && was.fields.kind === kind) { return; }
-			put({title: VERSION + url, text: version, kind, old: old ? "yes" : "no"});
+			if(was && was.fields.text === version && was.fields.kind === kind && was.fields.encrypted === (encrypted ? "yes" : "no")) { return; }
+			put({title: VERSION + url, text: version, kind, old: old ? "yes" : "no", encrypted: encrypted ? "yes" : "no"});
 		});
 	}
 	let known = "", reading = null;
@@ -83,6 +83,7 @@ exports.startup = function() {
 			known = all;
 			for(const title of wiki.allTitles().filter(t => t.startsWith(VERSION) && !urls.includes(t.slice(VERSION.length)))) { wiki.deleteTiddler(title); }
 			readVersions(urls).catch(e => logger.log(e.message));
+			readSites(urls).catch(e => logger.log(e.message));
 		}, 300);
 	};
 	wiki.addEventListener("change", versions);
@@ -102,6 +103,32 @@ exports.startup = function() {
 		desktop.ask("convert", param, files[0].path).catch(alerts).then(() => wiki.deleteTiddler(TEMP + "convert/" + param));
 		return false;
 	});
+
+	// ---- A website from a wiki, see brain/website.js ----
+
+	const SITE = TEMP + "website/", siteOf = url => (wiki.getTiddler(SITE + url) || {fields: {}}).fields;
+	// Everything but the tag, which the user may be writing
+	const showSite = (url, fields) => put(Object.assign({title: SITE + url, tag: siteOf(url).tag || "", folder: siteOf(url).folder || ""}, fields));
+	async function readSites(urls) {
+		const found = await desktop.ask("websites", urls);
+		urls.forEach((url, i) => { if(found[i] && !siteOf(url).title) { showSite(url, found[i]); } });
+	}
+	async function publish(url, chosen) {
+		if(siteOf(url).text === "working") { return; }
+		const {tag = ""} = siteOf(url);
+		showSite(url, {text: "working", said: say("Website/Begins")});
+		try {
+			const {folder, pages, changed, left} = await desktop.ask("website", url, chosen, tag.trim()), some = left.slice(0, 5).join(", ") + (left.length > 5 ? " …" : "");
+			showSite(url, {text: "", folder, said: say("Website/Ready", pages, changed), left: some});
+		} catch(e) { showSite(url, {text: "", why: e.message}); }
+	}
+	desktop.on("website", ({url, n, all}) => { if(siteOf(url).text === "working") { showSite(url, {text: "working", said: say("Website/Working", n, all)}); } });
+	on("website", url => publish(url, ""));
+	$tw.rootWidget.addEventListener("quicksilver-website-in", ({param, files}) => {
+		if(files && files[0]) { publish(param, files[0].path); }
+		return false;
+	});
+	on("website-look", folder => desktop.ask("website-look", folder));
 
 	// ---- Plugins, themes and languages in a wiki ----
 

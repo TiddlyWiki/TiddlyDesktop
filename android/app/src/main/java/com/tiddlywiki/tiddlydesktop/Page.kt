@@ -170,6 +170,14 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
         done.await(10, java.util.concurrent.TimeUnit.SECONDS)
         return result
     }
+    /** The same for a script that may take longer. It answers with an array of what it has to say, so that nothing at all means that the page has gone. */
+    fun result(code: String): Any? {
+        val done = java.util.concurrent.CountDownLatch(1)
+        var result: JSONArray? = null
+        Shell.main { run("[$code]") { result = decoded(it) as? JSONArray; done.countDown() } }
+        for (i in 1..180) if (done.await(1, java.util.concurrent.TimeUnit.SECONDS) || Shell.windows[wiki?.path] !== this) break
+        return (result ?: throw Brain.Problem(say("Website/Interrupted"))).get(0).takeIf { it != JSONObject.NULL }
+    }
     fun answered(id: Int, reply: Any?) = run("__td.answer(" + literal(token) + "," + id + "," + literal(reply) + ")")
     fun reload() { live = false; view.reload() }
     /** With or without the clock and the navigation bar. The page itself stays as it is, and is told. */

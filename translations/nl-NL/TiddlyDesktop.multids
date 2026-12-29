@@ -170,6 +170,22 @@ Merge/Kept: Beide versies blijven in de geschiedenis van de wiki.
 Merge/Beside: Jouw versie staat nu in een eigen bestand: $1
 Merge/Saved: Opgeslagen.
 
+Website/Button: website
+Website/ButtonHint: Van deze wiki webpagina’s maken, klaar om te uploaden
+Website/About: Maakt een map met een webpagina voor elke tiddler, die je naar elke webserver kunt uploaden. Iedereen die de pagina’s bezoekt kan ze lezen, en niemand kan ze veranderen.
+Website/Encrypted: Deze wiki is versleuteld, maar de website niet: wie de map heeft, kan die lezen.
+Website/Tag: Alleen tiddlers met deze tag:
+Website/All: alle tiddlers
+Website/Make: Website maken
+Website/Again: Bijwerken
+Website/Elsewhere: In een andere map…
+Website/Look: Bekijken
+Website/Folder: Map tonen
+Website/Begins: De pagina’s worden gemaakt…
+Website/Working: De pagina’s worden gemaakt: $1 van $2
+Website/Ready: Klaar. Pagina’s: $1, nieuwe of gewijzigde bestanden: $2
+Website/Left: Deze zijn niet meegekomen, want dat doen alleen afbeeldingen, geluiden, video’s en PDF’s uit de map van de wiki:
+
 Sync/Button: synchroniseren
 Sync/ButtonHint: Deze wiki op meerdere apparaten gelijk houden
 Sync/Title: Deze wiki gelijk houden op:
@@ -518,6 +534,9 @@ App/Password/Finger: Voortaan openen met vingerafdruk of gezicht
 App/Password/Open: “$1” openen
 App/Password/Type: Wachtwoord gebruiken
 App/Password/NotKept: Het wachtwoord kon niet worden onthouden.
+
+App/Website/Interrupted: De wiki is gesloten of opnieuw geladen voordat de website klaar was. Probeer het opnieuw.
+App/Website/Nothing: Er zijn geen tiddlers voor de website.
 
 App/Copy/Exists: $1 bestaat al. Kies een andere naam.
 App/Copy/ExistsOrOpen: $1 bestaat al. Kies een andere naam, of open deze wiki.

@@ -5,7 +5,7 @@ The desktop shell: wiki windows, the windows of the backstage wiki, menus, dialo
 const {app, BrowserWindow, Menu, Tray, clipboard, ClipboardItem, dialog, globalShortcut, ipcMain, nativeImage, nativeTheme, net, session, shell: os} = require("electron"),
 	crypto = require("crypto"), fs = require("fs"), path = require("path"), {hostname} = require("os"), {pathToFileURL, fileURLToPath} = require("url"),
 	{format, written} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
-	{FolderServer, stopAll, release, edited} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"), askPage = require("./ask-page"),
+	{FolderServer, stopAll, release, edited} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"), publish = require("./shim/publish"), askPage = require("./ask-page"),
 	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {iconAt} = require("./brain/icon"), {split} = require("./brain/links"), library = require("./brain/library"), pick = require("./pick"), earlier = require("./brain/earlier"), createView = require("./view"), outside = require("./brain/outside-links"), scheme = require("./scheme"), texts = require("./brain/texts"), {say} = texts;
 
 const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"),
@@ -603,6 +603,20 @@ const windowAnswers = {
 		const {tiddlers, more} = await ask("earlier", {folder, boot: TW_BOOT});
 		return {tiddlers, again: earlier.add(data, more)};
 	},
+	// A wiki as a website: see brain/website.js. Its own page makes it, so it has to be open.
+	website: async(url, chosen, tag) => {
+		const there = windows.has(path.resolve(wikiAt(url).path)), record = await opened(url), {win} = record;
+		const page = (step, options) => askPage(win.webContents, "(" + publish + ")(" + JSON.stringify(step) + "," + JSON.stringify(options || {}) + ")").catch(e => { throw new Error(win.isDestroyed() || !record.isLive ? say("Website/Interrupted") : e.message); });
+		if(!record.kind || record.kind === "classic") { throw new Error(say("Make/OnlyTiddlyWiki5")); }
+		const {pages: all} = await page("start", await answers["website-start"](url, chosen, tag));
+		if(!all) { throw new Error(say("Website/Nothing")); }
+		for(let part; (part = await page("next"));) { tell("website", {url, n: await answers["website-take"](url, part), all}); }
+		const made = await answers["website-end"](url, all);
+		// Opened only for this, and nobody has done anything with it
+		if(!there && !record.input && !win.isDestroyed()) { win.close(); }
+		return made;
+	},
+	"website-look": folder => { os.openPath(path.join(folder, "index.html")); return null; },
 	// The languages whose spelling can be checked, and those that are
 	spelling: async() => ({all: session.defaultSession.availableSpellCheckerLanguages, now: session.defaultSession.getSpellCheckerLanguages()}),
 	"copy-text": text => { clipboard.writeText(String(text)); return null; },
@@ -876,7 +890,7 @@ function start(options) {
 	({state, trace, createList, own} = options);
 	const data = app.getPath("userData");
 	library.use({picked: state.data.settings.library});
-	answers = Object.assign(require("./brain/answers")(data, TW_BOOT), require("./brain/permissions")(state, tell, wiki => (windows.get(wiki) || {}).server));
+	answers = Object.assign(require("./brain/answers")(data, TW_BOOT), require("./brain/permissions")(state, tell, wiki => (windows.get(wiki) || {}).server), require("./brain/website")(state, wikiAt));
 	// Before anything is said: the language of the last time, or of the system at the very first start
 	texts.use(state.data.language || require("./brain/languages").speech(options.first));
 	care = require("./care")({state, data, tell, byContents, saved: file => { if(devices) { devices.saved(file); } }});
@@ -915,4 +929,4 @@ function start(options) {
 	return {openPaths, showWikiList, everywhere, fromOutside};
 }
 
-module.exports = {start, openPaths, createWiki, clone, actions, everywhere, windows, family, get care() { return care; }, get newer() { return newer; }, get view() { return view; }, get tray() { return tray; }, get state() { return state; }, get devices() { return devices; }, get ready() { return ready; }};
+module.exports = {start, openPaths, createWiki, clone, actions, everywhere, windows, family, get care() { return care; }, get newer() { return newer; }, get answers() { return answers; }, get view() { return view; }, get tray() { return tray; }, get state() { return state; }, get devices() { return devices; }, get ready() { return ready; }};

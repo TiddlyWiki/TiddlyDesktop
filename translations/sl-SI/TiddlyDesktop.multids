@@ -178,6 +178,22 @@ Merge/Kept: Obe različici ostaneta v zgodovini wikija.
 Merge/Beside: Vaša različica je zdaj v svoji datoteki: $1
 Merge/Saved: Shranjeno.
 
+Website/Button: spletišče
+Website/ButtonHint: Iz tega wikija naredi spletne strani, pripravljene za nalaganje
+Website/About: Naredi mapo s spletno stranjo za vsak tiddler, ki jo lahko naložite na kateri koli spletni strežnik. Vsak, ki obišče strani, jih lahko bere, spremeniti pa jih ne more nihče.
+Website/Encrypted: Ta wiki je šifriran, njegovo spletišče pa ni: prebere ga lahko vsak, ki ima mapo.
+Website/Tag: Samo tiddlerji s to oznako:
+Website/All: vsi tiddlerji
+Website/Make: Naredi spletišče
+Website/Again: Posodobi spletišče
+Website/Elsewhere: V drugi mapi …
+Website/Look: Oglej si ga
+Website/Folder: Pokaži mapo
+Website/Begins: Strani nastajajo …
+Website/Working: Strani nastajajo: $1 od $2
+Website/Ready: Končano. Strani: $1, nove ali spremenjene datoteke: $2
+Website/Left: Te datoteke niso vključene, ker se vključijo samo slike, zvoki, videoposnetki in PDF-ji iz mape wikija:
+
 Sync/Button: sinhroniziraj
 Sync/ButtonHint: Ta wiki naj bo enak v več napravah
 Sync/Title: Sinhroniziraj ta wiki z napravami:
@@ -537,6 +553,9 @@ App/Password/Finger: Odslej odpiraj s prstnim odtisom ali obrazom
 App/Password/Open: Odpri »$1«
 App/Password/Type: Uporabi geslo
 App/Password/NotKept: Gesla ni bilo mogoče shraniti.
+
+App/Website/Interrupted: Wiki je bil zaprt ali znova naložen, preden je bilo njegovo spletišče pripravljeno. Poskusite znova.
+App/Website/Nothing: Za spletišče ni nobenega tiddlerja.
 
 App/Copy/Exists: $1 že obstaja. Izberite drugo ime.
 App/Copy/ExistsOrOpen: $1 že obstaja. Izberite drugo ime ali raje odprite obstoječi wiki.

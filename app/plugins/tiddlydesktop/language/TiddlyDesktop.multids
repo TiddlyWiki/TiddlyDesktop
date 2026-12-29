@@ -176,6 +176,21 @@ Merge/Beside: Your version is now in a file of its own: $1
 Merge/Saved: Saved.
 
 # “Here” is the device that shows the text, $1 the other one
+Website/Button: website
+Website/ButtonHint: Make web pages from this wiki, ready to be uploaded
+Website/About: Makes a folder with a web page for each tiddler, which you can upload to any web server. Everybody who visits the pages can read them, and nobody can change them.
+Website/Encrypted: This wiki is encrypted, but its website is not: whoever has the folder can read it.
+Website/Tag: Only tiddlers with this tag:
+Website/All: all tiddlers
+Website/Make: Make the website
+Website/Again: Bring it up to date
+Website/Elsewhere: In another folder…
+Website/Look: Look at it
+Website/Folder: Show the folder
+Website/Begins: Making the pages…
+Website/Working: Making the pages: $1 of $2
+Website/Ready: Ready. Pages: $1, new or changed files: $2
+Website/Left: These did not come along, because only pictures, sound, videos and PDFs from the folder of the wiki do:
 Sync/Button: sync
 Sync/ButtonHint: Keep this wiki the same on several devices
 Sync/Title: Keep this wiki the same on:
@@ -527,6 +542,9 @@ App/Password/Finger: From now on, open with fingerprint or face
 App/Password/Open: Open “$1”
 App/Password/Type: Use the password
 App/Password/NotKept: The password could not be remembered.
+
+App/Website/Interrupted: The wiki was closed or loaded again before its website was ready. Try it again.
+App/Website/Nothing: There are no tiddlers for the website.
 
 App/Copy/Exists: $1 already exists. Choose another name.
 App/Copy/ExistsOrOpen: $1 already exists. Choose another name, or open it instead.

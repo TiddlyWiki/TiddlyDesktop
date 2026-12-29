@@ -169,6 +169,22 @@ Merge/Kept: 두 버전 모두 위키의 버전 기록에 남습니다.
 Merge/Beside: 내 버전을 별도의 파일로 저장했습니다: $1
 Merge/Saved: 저장했습니다.
 
+Website/Button: 웹사이트
+Website/ButtonHint: 이 위키로 바로 업로드할 수 있는 웹 페이지 만들기
+Website/About: 티들러마다 웹 페이지가 하나씩 들어 있는 폴더를 만듭니다. 어떤 웹 서버에든 업로드할 수 있습니다. 페이지를 방문하는 사람은 누구나 읽을 수 있고, 아무도 바꿀 수 없습니다.
+Website/Encrypted: 이 위키는 암호화되어 있지만 웹사이트는 그렇지 않습니다. 폴더를 가진 사람은 누구나 읽을 수 있습니다.
+Website/Tag: 이 태그가 있는 티들러만:
+Website/All: 모든 티들러
+Website/Make: 웹사이트 만들기
+Website/Again: 최신 상태로 만들기
+Website/Elsewhere: 다른 폴더에…
+Website/Look: 살펴보기
+Website/Folder: 폴더 보기
+Website/Begins: 페이지를 만드는 중…
+Website/Working: 페이지를 만드는 중: $1 / $2
+Website/Ready: 완료되었습니다. 페이지: $1, 새로 만들거나 바뀐 파일: $2
+Website/Left: 다음은 포함되지 않았습니다. 위키 폴더에 있는 그림, 소리, 동영상, PDF만 포함됩니다:
+
 Sync/Button: 동기화
 Sync/ButtonHint: 이 위키를 여러 기기에서 똑같이 유지합니다
 Sync/Title: 이 위키를 똑같이 유지할 기기:
@@ -513,6 +529,9 @@ App/Password/Finger: 앞으로 지문이나 얼굴로 열기
 App/Password/Open: “$1” 열기
 App/Password/Type: 비밀번호 사용
 App/Password/NotKept: 비밀번호를 저장하지 못했습니다.
+
+App/Website/Interrupted: 웹사이트가 완성되기 전에 위키가 닫히거나 다시 로드되었습니다. 다시 시도하세요.
+App/Website/Nothing: 웹사이트로 만들 티들러가 없습니다.
 
 App/Copy/Exists: $1 항목이 이미 있습니다. 다른 이름을 선택하세요.
 App/Copy/ExistsOrOpen: $1 항목이 이미 있습니다. 다른 이름을 선택하거나, 대신 그 항목을 여세요.

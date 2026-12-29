@@ -33,7 +33,7 @@ async function serve(window, folder, network, onProblem, onOutside) {
 }
 
 // Wikis that are open, by their window: {id, path, url, kind, guard}
-const open = new Map(), answers = Object.assign(require("./brain/answers")(data, boot), require("./brain/permissions")(state, event => tell(event, ""), wiki => [...servers.values()].find(server => server.folder === wiki))), keeper = require("./brain/keeper")({data, settings: () => state.data.settings, tell, saved: file => { if(devices) { devices.saved(file); } }, boot, arrived: (file, how) => tell("arrived", {path: file, pull: !!how && !how.again, restart: !!how && how.restart}), pictures: (file, places) => tell("pictures", {path: file, places})});
+const open = new Map(), answers = Object.assign(require("./brain/answers")(data, boot), require("./brain/permissions")(state, event => tell(event, ""), wiki => [...servers.values()].find(server => server.folder === wiki)), require("./brain/website")(state, require("./brain/answers").wikiAt)), keeper = require("./brain/keeper")({data, settings: () => state.data.settings, tell, saved: file => { if(devices) { devices.saved(file); } }, boot, arrived: (file, how) => tell("arrived", {path: file, pull: !!how && !how.again, restart: !!how && how.restart}), pictures: (file, places) => tell("pictures", {path: file, places})});
 const wikiIn = window => { if(!open.has(window)) { throw new Error(say("Phone/Closed")); } return open.get(window); };
 /*
 Sync with a computer. A phone is always one of the devices around it. It is connected while the app can be seen, and the app says when that is.
@@ -118,6 +118,7 @@ const calls = {
 	// A new wiki from an edition
 	edition: ({edition, dest, folder}) => folder ? ask("folder-from", {edition, dest}) : ask("to-file", {folder: edition, dest, boot}),
 	// A file becomes a folder, or the other way round
+	"website-take": ({url}, part) => answers["website-take"](url, JSON.parse(part)),
 	convert: ({path: target, dest, folder}) => folder ? ask("to-file", {folder: target, dest, boot}) : ask("to-folder", {file: target, dest, boot}),
 	answer({name, args}) {
 		const known = Object.hasOwn(answers, name) ? answers[name] : devices && Object.hasOwn(devices.answers, name) && devices.answers[name];

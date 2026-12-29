@@ -1,0 +1,30 @@
+title: $:/Quicksilver/ui/website
+
+\whitespace trim
+\define say(key) <$text text={{$:/language/TiddlyDesktop/Website/$key$}}/>
+\define make(caption,class) <$button class="td-button $class$" disabled=<<busy>>><$action-sendmessage $message="quicksilver-website" $param=<<url>>/><<say $caption$>></$button>
+\define place(caption) <div class="td-file-input-wrapper"><$button class="td-button" disabled=<<busy>>><<say $caption$>></$button><$list filter="[<busy>match[no]]" variable="ignore"><$browse nwdirectory="yes" message="quicksilver-website-in" param=<<url>>/></$list></div>
+<$let url=<<currentTiddler>> kind={{{ [all[current]addprefix[$:/temp/Quicksilver/version/]get[kind]] }}} open={{{ [all[current]addprefix[$:/state/popup/website/]] }}} site={{{ [all[current]addprefix[$:/temp/Quicksilver/website/]] }}} busy={{{ [all[current]addprefix[$:/temp/Quicksilver/website/]get[text]match[working]then[yes]] :else[[no]] }}}>
+<$list filter="[<kind>!match[classic]]" variable="ignore">
+<div class="td-wiki-toolbar-item">
+<$button popup=<<open>> tooltip={{$:/language/TiddlyDesktop/Website/ButtonHint}} class="tc-btn-invisible td-button td-wikilist-button-website"><<say Button>></$button>
+</div>
+<$reveal type="popup" state=<<open>> class="td-plugins-popup">
+<div class="tc-drop-down td-plugins td-sync td-site">
+<p><<say About>></p>
+<$list filter="[all[current]addprefix[$:/temp/Quicksilver/version/]get[encrypted]match[yes]]" variable="ignore"><p class="td-site-encrypted"><<say Encrypted>></p></$list>
+<p><label><<say Tag>> <$edit-text tiddler=<<site>> field="tag" tag="input" default="" placeholder={{$:/language/TiddlyDesktop/Website/All}} disabled=<<busy>>/></label></p>
+<$list filter="[<site>get[folder]!match[]]" variable="folder" emptyMessage="""<div class="td-row"><<make Make td-primary>><<place Elsewhere>></div>""">
+<p class="td-site-folder"><bdi dir="ltr"><$text text=<<folder>>/></bdi></p>
+<div class="td-row"><<make Again td-primary>>
+<$list filter="[{$:/temp/Quicksilver/platform}match[computer]]" variable="ignore"><$button class="td-button"><$action-sendmessage $message="quicksilver-website-look" $param=<<folder>>/><<say Look>></$button></$list>
+<$button class="td-button"><$action-sendmessage $message="tiddlydesktop-reveal-url-in-shell" $param={{{ [[wikifolder://]addsuffix<folder>] }}}/><<say Folder>></$button>
+<<place Elsewhere>></div>
+</$list>
+<$list filter="[<site>get[said]!match[]]" variable="said"><p class="td-site-said"><$text text=<<said>>/></p></$list>
+<$list filter="[<site>get[left]!match[]]" variable="left"><p class="tc-muted td-site-left"><<say Left>> <bdi><$text text=<<left>>/></bdi></p></$list>
+<$list filter="[<site>get[why]!match[]]" variable="why"><p class="td-sync-failed"><$text text=<<why>>/></p></$list>
+</div>
+</$reveal>
+</$list>
+</$let>

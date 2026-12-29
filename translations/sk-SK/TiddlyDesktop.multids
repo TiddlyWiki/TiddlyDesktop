@@ -174,6 +174,22 @@ Merge/Kept: Obe verzie zostávajú v histórii wiki.
 Merge/Beside: Vaša verzia je teraz v samostatnom súbore: $1
 Merge/Saved: Uložené.
 
+Website/Button: web
+Website/ButtonHint: Vytvoriť z tejto wiki webové stránky pripravené na nahratie
+Website/About: Vytvorí priečinok s webovou stránkou pre každý tiddler, ktorý môžete nahrať na akýkoľvek webový server. Každý, kto stránky navštívi, ich môže čítať, a nikto ich nemôže zmeniť.
+Website/Encrypted: Táto wiki je zašifrovaná, ale jej web nie: kto má priečinok, môže si ho prečítať.
+Website/Tag: Iba tiddlery s týmto štítkom:
+Website/All: všetky tiddlery
+Website/Make: Vytvoriť web
+Website/Again: Aktualizovať web
+Website/Elsewhere: V inom priečinku…
+Website/Look: Pozrieť si ho
+Website/Folder: Zobraziť priečinok
+Website/Begins: Vytvárajú sa stránky…
+Website/Working: Vytvárajú sa stránky: $1 z $2
+Website/Ready: Hotovo. Stránky: $1, nové alebo zmenené súbory: $2
+Website/Left: Tieto súbory na webe nie sú, pretože sa pridávajú iba obrázky, zvuky, videá a PDF z priečinka wiki:
+
 Sync/Button: synchronizovať
 Sync/ButtonHint: Udržiavať túto wiki rovnakú vo viacerých zariadeniach
 Sync/Title: Synchronizovať túto wiki so zariadeniami:
@@ -528,6 +544,9 @@ App/Password/Finger: Odteraz otvárať odtlačkom prsta alebo tvárou
 App/Password/Open: Otvoriť „$1“
 App/Password/Type: Použiť heslo
 App/Password/NotKept: Heslo sa nepodarilo zapamätať.
+
+App/Website/Interrupted: Wiki bola zatvorená alebo znova načítaná skôr, než bol jej web hotový. Skúste to znova.
+App/Website/Nothing: Pre web nie sú žiadne tiddlery.
 
 App/Copy/Exists: $1 už existuje. Zvoľte iný názov.
 App/Copy/ExistsOrOpen: $1 už existuje. Zvoľte iný názov alebo otvorte túto existujúcu wiki.

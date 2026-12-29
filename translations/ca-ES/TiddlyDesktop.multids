@@ -170,6 +170,22 @@ Merge/Kept: Totes dues versions es queden a l’historial del wiki.
 Merge/Beside: La vostra versió és ara en un fitxer a part: $1
 Merge/Saved: S’ha desat.
 
+Website/Button: lloc web
+Website/ButtonHint: Fes pàgines web d’aquest wiki, a punt per pujar
+Website/About: Fa una carpeta amb una pàgina web per a cada tiddler, que podeu pujar a qualsevol servidor web. Tothom qui visiti les pàgines les pot llegir, i ningú no les pot canviar.
+Website/Encrypted: Aquest wiki està encriptat, però el seu lloc web no: qui tingui la carpeta el pot llegir.
+Website/Tag: Només els tiddlers amb aquesta etiqueta:
+Website/All: tots els tiddlers
+Website/Make: Fes el lloc web
+Website/Again: Posa’l al dia
+Website/Elsewhere: En una altra carpeta…
+Website/Look: Mira’l
+Website/Folder: Mostra la carpeta
+Website/Begins: S’estan fent les pàgines…
+Website/Working: S’estan fent les pàgines: $1 de $2
+Website/Ready: Fet. Pàgines: $1, fitxers nous o canviats: $2
+Website/Left: Aquests no s’hi han inclòs, perquè només s’hi inclouen imatges, sons, vídeos i PDF de la carpeta del wiki:
+
 Sync/Button: sincronitza
 Sync/ButtonHint: Mantén aquest wiki igual en diversos dispositius
 Sync/Title: Mantén aquest wiki igual en aquests dispositius:
@@ -518,6 +534,9 @@ App/Password/Finger: A partir d’ara, obre amb l’empremta o la cara
 App/Password/Open: Obre «$1»
 App/Password/Type: Fes servir la contrasenya
 App/Password/NotKept: No s’ha pogut recordar la contrasenya.
+
+App/Website/Interrupted: El wiki s’ha tancat o s’ha tornat a carregar abans que el lloc web estigués a punt. Torneu-ho a provar.
+App/Website/Nothing: No hi ha cap tiddler per al lloc web.
 
 App/Copy/Exists: $1 ja existeix. Trieu un altre nom.
 App/Copy/ExistsOrOpen: $1 ja existeix. Trieu un altre nom, o bé obriu-lo.

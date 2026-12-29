@@ -169,6 +169,22 @@ Merge/Kept: 两个版本都会保留在此维基的历史记录中。
 Merge/Beside: 您的版本现已存为单独的文件：$1
 Merge/Saved: 已保存。
 
+Website/Button: 网站
+Website/ButtonHint: 用此维基制作可直接上传的网页
+Website/About: 制作一个文件夹，其中每个条目都有一个网页，可以上传到任何网络服务器。访问这些网页的人都能阅读，但谁也不能更改。
+Website/Encrypted: 此维基已加密，但它的网站没有加密：拿到该文件夹的人都能阅读。
+Website/Tag: 仅限带有此标签的条目：
+Website/All: 所有条目
+Website/Make: 制作网站
+Website/Again: 更新网站
+Website/Elsewhere: 放到其他文件夹…
+Website/Look: 查看网站
+Website/Folder: 显示文件夹
+Website/Begins: 正在制作网页…
+Website/Working: 正在制作网页：$1 / $2
+Website/Ready: 已完成。网页：$1，新增或更改的文件：$2
+Website/Left: 以下内容未包含在内，因为只会包含维基文件夹中的图片、声音、视频和 PDF：
+
 Sync/Button: 同步
 Sync/ButtonHint: 让此维基在多台设备上保持一致
 Sync/Title: 让此维基在以下设备上保持一致：
@@ -513,6 +529,9 @@ App/Password/Finger: 以后用指纹或面容打开
 App/Password/Open: 打开“$1”
 App/Password/Type: 使用密码
 App/Password/NotKept: 无法记住密码。
+
+App/Website/Interrupted: 网站尚未完成，维基就被关闭或重新加载了。请重试。
+App/Website/Nothing: 没有可用于网站的条目。
 
 App/Copy/Exists: $1 已存在。请选择其他名称。
 App/Copy/ExistsOrOpen: $1 已存在。请选择其他名称，或者直接打开它。

@@ -171,6 +171,22 @@ Merge/Kept: Entrambe le versioni restano nella cronologia del wiki.
 Merge/Beside: La tua versione è ora in un file a sé: $1
 Merge/Saved: Salvato.
 
+Website/Button: sito web
+Website/ButtonHint: Creare da questo wiki delle pagine web, pronte da caricare
+Website/About: Crea una cartella con una pagina web per ogni frammento, che puoi caricare su qualsiasi server web. Chiunque visiti le pagine può leggerle, e nessuno può modificarle.
+Website/Encrypted: Questo wiki è cifrato, ma il suo sito web no: chi ha la cartella può leggerlo.
+Website/Tag: Solo frammenti con questa etichetta:
+Website/All: tutti i frammenti
+Website/Make: Crea il sito web
+Website/Again: Aggiornalo
+Website/Elsewhere: In un’altra cartella…
+Website/Look: Guardalo
+Website/Folder: Mostra la cartella
+Website/Begins: Creazione delle pagine…
+Website/Working: Creazione delle pagine: $1 di $2
+Website/Ready: Pronto. Pagine: $1, file nuovi o modificati: $2
+Website/Left: Questi non sono stati inclusi, perché lo sono solo immagini, suoni, video e PDF della cartella del wiki:
+
 Sync/Button: Sincronizza
 Sync/ButtonHint: Mantieni questo wiki uguale su più dispositivi
 Sync/Title: Mantieni questo wiki uguale su:
@@ -520,6 +536,9 @@ App/Password/Finger: D’ora in poi apri con l’impronta o il volto
 App/Password/Open: Apri “$1”
 App/Password/Type: Usa la password
 App/Password/NotKept: Non è stato possibile memorizzare la password.
+
+App/Website/Interrupted: Il wiki è stato chiuso o ricaricato prima che il suo sito web fosse pronto. Riprova.
+App/Website/Nothing: Non ci sono frammenti per il sito web.
 
 App/Copy/Exists: $1 esiste già. Scegli un altro nome.
 App/Copy/ExistsOrOpen: $1 esiste già. Scegli un altro nome, oppure aprilo.

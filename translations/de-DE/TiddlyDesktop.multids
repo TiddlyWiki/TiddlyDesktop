@@ -171,6 +171,22 @@ Merge/Kept: Beide Versionen bleiben im Verlauf des Wikis.
 Merge/Beside: Deine Version ist jetzt in einer eigenen Datei: $1
 Merge/Saved: Gespeichert.
 
+Website/Button: Website
+Website/ButtonHint: Aus diesem Wiki Webseiten machen, fertig zum Hochladen
+Website/About: Macht einen Ordner mit einer Webseite für jeden Tiddler, den du auf jeden Webserver hochladen kannst. Alle, die die Seiten besuchen, können sie lesen, und niemand kann sie ändern.
+Website/Encrypted: Dieses Wiki ist verschlüsselt, seine Website aber nicht: Wer den Ordner hat, kann sie lesen.
+Website/Tag: Nur Tiddler mit diesem Tag:
+Website/All: alle Tiddler
+Website/Make: Website erstellen
+Website/Again: Auf den neuesten Stand bringen
+Website/Elsewhere: In einem anderen Ordner …
+Website/Look: Ansehen
+Website/Folder: Ordner anzeigen
+Website/Begins: Die Seiten werden erstellt …
+Website/Working: Die Seiten werden erstellt: $1 von $2
+Website/Ready: Fertig. Seiten: $1, neue oder geänderte Dateien: $2
+Website/Left: Diese sind nicht mitgekommen, denn das tun nur Bilder, Töne, Videos und PDFs aus dem Ordner des Wikis:
+
 Sync/Button: synchronisieren
 Sync/ButtonHint: Dieses Wiki auf mehreren Geräten gleich halten
 Sync/Title: Dieses Wiki gleich halten auf:
@@ -520,6 +536,9 @@ App/Password/Finger: Ab jetzt mit Fingerabdruck oder Gesicht öffnen
 App/Password/Open: „$1“ öffnen
 App/Password/Type: Passwort verwenden
 App/Password/NotKept: Das Passwort konnte nicht gemerkt werden.
+
+App/Website/Interrupted: Das Wiki wurde geschlossen oder neu geladen, bevor seine Website fertig war. Versuche es noch einmal.
+App/Website/Nothing: Es gibt keine Tiddler für die Website.
 
 App/Copy/Exists: $1 gibt es schon. Wähle einen anderen Namen.
 App/Copy/ExistsOrOpen: $1 gibt es schon. Wähle einen anderen Namen, oder öffne es stattdessen.

@@ -184,6 +184,22 @@ Merge/Kept: يبقى الإصداران في سجل الويكي.
 Merge/Beside: إصدارك الآن في ملف مستقل: $1
 Merge/Saved: تم الحفظ.
 
+Website/Button: موقع ويب
+Website/ButtonHint: إنشاء صفحات ويب من هذا الويكي، جاهزة للرفع
+Website/About: ينشئ مجلدًا فيه صفحة ويب لكل تدلر، ويمكنك رفعه إلى أي خادم ويب. كل من يزور الصفحات يستطيع قراءتها، ولا يستطيع أحد تغييرها.
+Website/Encrypted: هذا الويكي مشفّر، لكن موقعه ليس كذلك: كل من لديه المجلد يستطيع قراءته.
+Website/Tag: التدلرز التي تحمل هذا الوسم فقط:
+Website/All: كل التدلرز
+Website/Make: إنشاء الموقع
+Website/Again: تحديث الموقع
+Website/Elsewhere: في مجلد آخر…
+Website/Look: معاينة
+Website/Folder: إظهار المجلد
+Website/Begins: يجري إنشاء الصفحات…
+Website/Working: يجري إنشاء الصفحات: $1 من $2
+Website/Ready: جاهز. الصفحات: $1، الملفات الجديدة أو المتغيّرة: $2
+Website/Left: لم تُنقل هذه الملفات، لأن ما يُنقل هو فقط الصور والأصوات ومقاطع الفيديو وملفات PDF من مجلد الويكي:
+
 Sync/Button: المزامنة
 Sync/ButtonHint: إبقاء هذا الويكي متطابقًا على عدة أجهزة
 Sync/Title: إبقاء هذا الويكي متطابقًا على:
@@ -553,6 +569,9 @@ App/Password/Finger: الفتح من الآن فصاعدًا ببصمة الإص
 App/Password/Open: فتح «$1»
 App/Password/Type: استخدام كلمة المرور
 App/Password/NotKept: تعذّر حفظ كلمة المرور.
+
+App/Website/Interrupted: أُغلق الويكي أو أُعيد تحميله قبل أن يجهز موقعه. حاول مرة أخرى.
+App/Website/Nothing: لا توجد تدلرز للموقع.
 
 App/Copy/Exists: يوجد $1 بالفعل. اختر اسمًا آخر.
 App/Copy/ExistsOrOpen: يوجد $1 بالفعل. اختر اسمًا آخر، أو افتحه بدلًا من ذلك.

@@ -170,6 +170,22 @@ Merge/Kept: Begge versioner bliver i wikiens historik.
 Merge/Beside: Din version ligger nu i sin egen fil: $1
 Merge/Saved: Gemt.
 
+Website/Button: websted
+Website/ButtonHint: Lav websider af denne wiki, klar til at blive lagt op
+Website/About: Laver en mappe med en webside for hver tiddler, som du kan lægge op på en hvilken som helst webserver. Alle, der besøger siderne, kan læse dem, og ingen kan ændre dem.
+Website/Encrypted: Denne wiki er krypteret, men dens websted er ikke: den, der har mappen, kan læse det.
+Website/Tag: Kun tiddlere med dette tag:
+Website/All: alle tiddlere
+Website/Make: Lav webstedet
+Website/Again: Opdatér webstedet
+Website/Elsewhere: I en anden mappe…
+Website/Look: Se det
+Website/Folder: Vis mappen
+Website/Begins: Siderne bliver lavet…
+Website/Working: Siderne bliver lavet: $1 af $2
+Website/Ready: Færdig. Sider: $1, nye eller ændrede filer: $2
+Website/Left: Disse kom ikke med, for det gør kun billeder, lyd, videoer og PDF-filer fra wikiens mappe:
+
 Sync/Button: synkroniser
 Sync/ButtonHint: Hold denne wiki ens på flere enheder
 Sync/Title: Hold denne wiki ens på:
@@ -518,6 +534,9 @@ App/Password/Finger: Åbn fremover med fingeraftryk eller ansigt
 App/Password/Open: Åbn »$1«
 App/Password/Type: Brug kodeordet
 App/Password/NotKept: Kodeordet kunne ikke huskes.
+
+App/Website/Interrupted: Wikien blev lukket eller indlæst igen, før dens websted var færdigt. Prøv igen.
+App/Website/Nothing: Der er ingen tiddlere til webstedet.
 
 App/Copy/Exists: $1 findes allerede. Vælg et andet navn.
 App/Copy/ExistsOrOpen: $1 findes allerede. Vælg et andet navn, eller åbn den i stedet.

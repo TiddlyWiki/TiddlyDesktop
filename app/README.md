@@ -127,6 +127,7 @@ command line, or in your file manager with *Open with*.
 | *plugins* | plugins, themes and languages for this wiki. A number says how many can be updated |
 | *sync* | keeps it the same on several devices |
 | *make a folder of it…*, *make a single file of it…* | makes a second wiki of the other kind. The first one stays as it is |
+| *website* | makes web pages of the wiki, see [A website from a wiki](#a-website-from-a-wiki). Not for Classic |
 | Host, Port, Credentials, Readers, Writers | lets browsers on other devices use this wiki folder, see below |
 
 Drag the wikis to put them in another order. The search field finds wikis by their title and also takes a [filter](https://tiddlywiki.com/#Filters), such as `[tag[Work]]`. Below the list it shows
@@ -232,6 +233,19 @@ What to know:
 - **Only connect devices of your own.** A wiki can contain programs, so whoever can write into your wiki can do what a wiki can do.
 
 [`SYNC.md`](../SYNC.md) has the rules, the protection, and what has been tried.
+
+## A website from a wiki
+
+*advanced → website → Make the website* makes a folder with a web page for each tiddler, a list of all of them, and a first page with the tiddlers that the wiki begins with. The folder is ready to be uploaded to any web server. There is no program in it: whoever visits the pages can
+read them and follow the links between them, and nobody can change anything.
+
+- **What is in it:** all tiddlers, or only those with a tag that you give. Never drafts, and never tiddlers whose names begin with `$:/`. Links to tiddlers that are not in it become plain text. But they keep their names, so a tiddler that is not in it can still be mentioned.
+- **How it looks:** as in the wiki, with its palette and theme, and with the date and the name of whoever changed a tiddler last if the wiki shows them. Buttons are left out, and fields and checkboxes can only be looked at, as they need TiddlyWiki to work.
+- **Pictures** in the wiki come along, and so do pictures, sound, videos and PDFs from the wiki's own folder. Other files stay at home, and you are told which.
+- **Where it is:** in a new folder beside the wiki, or wherever you choose. TiddlyDesktop never writes into a folder with other things in it, but makes a new one there.
+- **Later,** *Bring it up to date* writes only what is different, and takes away the pages of tiddlers that are gone. The other pages keep their addresses. What you have put into the folder yourself stays, such as a `CNAME` file.
+
+The website of an encrypted wiki is not encrypted.
 
 ## Working in a wiki
 
@@ -345,7 +359,7 @@ This is in it:
 | `history` | the earlier versions of your wikis |
 | `drafts` | what has not been saved yet |
 | `sync` | the devices, their keys, and what they last had in common |
-| `state.json` | the places of the windows, sizes, and in which other folders a wiki may show files (`granted`) or save (`outside`). Remembered passwords of encrypted wikis (`passwords`), which only the system can read |
+| `state.json` | the places of the windows, sizes, and in which other folders a wiki may show files (`granted`) or save (`outside`). Remembered passwords of encrypted wikis (`passwords`), which only the system can read. Where the websites of your wikis are (`websites`) |
 | `open`, `pictures`, `compiled`, `wiki-list.ghost.html` | only for speed and for comparing. The program makes them again |
 
 Everything else in it is Chromium's. To begin anew, end the program and delete the folder. Your wikis are not in it, but the history is.
@@ -443,7 +457,7 @@ npm run dist            # installers for this system
 | `src/passwords.js` | Remembers the passwords of encrypted wikis, with a key that the system has |
 | `src/scheme.js` | Has the system open `tiddlydesktop:` links with this program |
 | `src/pick.js`, `src/no-sandbox.js` | For Linux: the folder in which a dialog for files begins, and what to do when the system allows no sandbox |
-| `src/shim/` | The save functions that each wiki gets |
+| `src/shim/` | The save functions that each wiki gets, and what makes web pages of a wiki (`publish.js`) |
 | `scripts/prepare.js` | Makes `resources/`: the plugins, the languages, the empty wiki. Runs by itself when it is needed |
 | `test/` | `unit.js` and its parts for the brain, `outside.js` for changes by other programs, `e2e.js` for the whole program |
 | `plugins/tiddlydesktop/` | The wiki list itself: a copy of the plugin of the earlier TiddlyDesktop, changed only so that it can be translated |
@@ -453,7 +467,7 @@ npm run dist            # installers for this system
 
 ### Tests
 
-`npm test` starts the real program and works in it as a person would: more than 850 checks. The first time, it fetches old versions of TiddlyWiki and compares their checksums.
+`npm test` starts the real program and works in it as a person would: more than 900 checks. The first time, it fetches old versions of TiddlyWiki and compares their checksums.
 
 - `npm test <group>…` runs only some of them. `test/run.js` has the names.
 - `TD_PATIENCE=3` waits three times as long before something counts as failed, for slow machines.

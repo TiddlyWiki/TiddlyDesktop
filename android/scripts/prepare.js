@@ -66,6 +66,7 @@ new Function(page.replace("__CONFIG__", "{}")); // throws if it is not JavaScrip
 assert.strictEqual(page.split("__CONFIG__").length, 2);
 // Inside a <script> element, these two would end or change it
 fs.writeFileSync(path.join(assets, "page.js"), page.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--"));
+fs.copyFileSync(path.join(src, "shim", "publish.js"), path.join(assets, "publish.js"));
 const list = read(src, "backstage", "wiki-list.html"), WIDTH = "<meta charset=\"utf-8\">";
 assert(list.includes(WIDTH) && list.includes("<script src=\"wiki-list.js\"></script>"));
 fs.writeFileSync(path.join(assets, "wiki-list.html"), list.replace("<script src=\"wiki-list.js\"></script>\n", "").replace(WIDTH, WIDTH + "\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"));

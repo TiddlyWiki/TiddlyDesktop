@@ -170,6 +170,22 @@ Merge/Kept: Båda versionerna finns kvar i wikins historik.
 Merge/Beside: Din version finns nu i en egen fil: $1
 Merge/Saved: Sparat.
 
+Website/Button: webbplats
+Website/ButtonHint: Gör webbsidor av denna wiki, klara att laddas upp
+Website/About: Gör en mapp med en webbsida för varje tiddler, som du kan ladda upp till vilken webbserver som helst. Alla som besöker sidorna kan läsa dem, och ingen kan ändra dem.
+Website/Encrypted: Denna wiki är krypterad, men dess webbplats är det inte: den som har mappen kan läsa den.
+Website/Tag: Bara tiddlers med denna tagg:
+Website/All: alla tiddlers
+Website/Make: Gör webbplatsen
+Website/Again: Uppdatera webbplatsen
+Website/Elsewhere: I en annan mapp…
+Website/Look: Titta på den
+Website/Folder: Visa mappen
+Website/Begins: Sidorna görs…
+Website/Working: Sidorna görs: $1 av $2
+Website/Ready: Klart. Sidor: $1, nya eller ändrade filer: $2
+Website/Left: Dessa kom inte med, för det gör bara bilder, ljud, videor och PDF-filer från wikins mapp:
+
 Sync/Button: synkronisera
 Sync/ButtonHint: Håll denna wiki likadan på flera enheter
 Sync/Title: Håll denna wiki likadan på:
@@ -518,6 +534,9 @@ App/Password/Finger: Öppna med fingeravtryck eller ansikte från och med nu
 App/Password/Open: Öppna ”$1”
 App/Password/Type: Använd lösenordet
 App/Password/NotKept: Lösenordet kunde inte sparas.
+
+App/Website/Interrupted: Wikin stängdes eller laddades om innan dess webbplats var klar. Försök igen.
+App/Website/Nothing: Det finns inga tiddlers för webbplatsen.
 
 App/Copy/Exists: $1 finns redan. Välj ett annat namn.
 App/Copy/ExistsOrOpen: $1 finns redan. Välj ett annat namn, eller öppna den i stället.

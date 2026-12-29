@@ -93,6 +93,7 @@ title: WikiListRow
 {{||$:/Quicksilver/ui/plugins}}
 {{||$:/Quicksilver/ui/sync}}
 {{||$:/Quicksilver/ui/convert}}
+{{||$:/Quicksilver/ui/website}}
 <$list filter="[all[current]prefix[wikifolder://]]">
 <div class="td-wiki-toolbar-item">
 <div>

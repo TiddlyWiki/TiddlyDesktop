@@ -2578,8 +2578,9 @@ async function options() {
 // What other programs and web pages can do with links to this one
 async function called() {
 	const NOTE = "$:/Quicksilver/Note", INBOX = "$tw.wiki.getTiddlersWithTag('$:/Quicksilver/Inbox')", from = (...args) => app.emit("second-instance", {}, [process.execPath, ...args], WORK), wiki = () => shell.windows.get(COOKBOOK),
-		at = title => until(async() => wiki() && await js(wiki(), "$tw.wiki.getTiddlerList('$:/StoryList')[0]") === title, 8000), note = () => sees(NOTE, "[document.querySelector('input').value, document.querySelector('textarea').value]");
-	ok("a link starts the program, and opens the tiddler", await at("Pancakes & more"));
+		at = (title, ms = 8000) => until(async() => wiki() && await js(wiki(), "$tw.wiki.getTiddlerList('$:/StoryList')[0]") === title, ms), note = () => sees(NOTE, "[document.querySelector('input').value, document.querySelector('textarea').value]");
+	// The first start of all takes its time when many groups run at once
+	ok("a link starts the program, and opens the tiddler", await at("Pancakes & more", 20000), [shell.ready, !!wiki(), wiki() && wiki().isLive].join());
 	ok("the wiki list is there, too", shell.family.has(LIST) && win(LIST).isVisible());
 	from("TIDDLYDESKTOP://kochbuch%20u%CC%88.html#Waffles", "--note", SECRET);
 	ok("the next one goes to the same window", await at("Waffles") && shell.windows.size === 1);
@@ -2621,7 +2622,7 @@ async function called() {
 	await click("a");
 	ok("and what is selected", await last(2) === JSON.stringify({caption: "Ein Blatt & mehr", text: "Grüße aus 50%", url: place, clipboard: false}), gone.join());
 	await click("b");
-	ok("a long one through the clipboard, for Windows passes no long addresses on", await last(3) === JSON.stringify({caption: "Ein Blatt & mehr", text: "", url: place, clipboard: true}) && gone[2].length < 2000 && (await electron.clipboard.readText()).trim() === "wörter ".repeat(600).trim(), gone[2] + " | " + (await electron.clipboard.readText()).slice(0, 80));
+	ok("a long one through the clipboard, for Windows passes no long addresses on", await last(3) === JSON.stringify({caption: "Ein Blatt & mehr", text: "", url: place, clipboard: true}) && gone[2].length < 2000 && await until(async() => (await electron.clipboard.readText()).trim() === "wörter ".repeat(600).trim(), 3000), gone[2] + " | " + (await electron.clipboard.readText()).slice(0, 80));
 	browser.destroy();
 	server.close();
 
@@ -2739,6 +2740,112 @@ async function passwords() {
 	r = show(file);
 	ok("a wiki without a password needs none", await isOpen(r) && await until(() => kept() === "", 3000));
 	await close(r);
+}
+
+// A wiki becomes a folder of web pages
+async function website() {
+	const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64"), dir = path.join(WORK, "Küche"), file = path.join(dir, "Rezepte 1.html"), url = "wikifile://" + file, secret = "Geheimer Entwurf", SITE = path.join(dir, "Rezepte 1 website"), read = (name, at = SITE) => { try { return fs.readFileSync(path.join(at, name), "utf8"); } catch(e) { return ""; } };
+	fs.mkdirSync(path.join(dir, "bilder"), {recursive: true});
+	fs.copyFileSync(EMPTY, file);
+	fs.writeFileSync(path.join(dir, "bilder", "Brot & Käse.png"), PNG);
+	fs.copyFileSync(EMPTY, path.join(dir, "Tagebuch.html"));
+	fs.writeFileSync(path.join(WORK, "outside.png"), PNG);
+	const r = await open(file), BASE = PNG.toString("base64");
+	await js(r, `[
+		{title: "Brot & Käse", tags: "Rezepte", text: "Mit [[Butter]], [[${secret}]] und [[Nirgends]].\\n\\n<script>window.bad=1</script><a href='javascript:alert(1)' onclick='alert(2)'>x</a><$button>Knopf</$button>\\n\\n[img[bilder/Brot%20&%20K%C3%A4se.png]] [img[../outside.png]] [ext[Tagebuch|Tagebuch.html]] {{Bild}}"},
+		{title: "Butter", tags: "Rezepte", text: "!Weich"}, {title: "Bild", type: "image/png", text: "${BASE}"}, {title: "Entwurf", "draft.of": "${secret}", "draft.title": "${secret}", text: "nicht fertig"},
+		{title: "$:/DefaultTiddlers", text: "[[Brot & Käse]]"}, {title: "$:/SiteTitle", text: "Meine Küche"}, {title: "$:/privat", text: "System"}
+	].forEach(t => $tw.wiki.addTiddler(new $tw.Tiddler(t))); 1`);
+	await saveNow(r);
+	await until(() => shell.ready);
+	await until(() => page("!!document.querySelector('.td-wikilist-item')"), 8000);
+	const TEMP = "$:/temp/Quicksilver/website/" + url, state = () => back("JSON.stringify(($tw.wiki.getTiddler(" + JSON.stringify(TEMP) + ") || {fields: {}}).fields)").then(JSON.parse),
+		row = "[...document.querySelectorAll('.td-wikilist-item')].find(e => /Rezepte 1/.test(e.textContent))", click = text => page("(b => !!b && (b.click(), true))([..." + row + ".querySelectorAll('.td-site button, .td-wikilist-button-website')].find(b => b.textContent.trim() === '" + text + "'))"),
+		done = () => until(async() => { const s = await state(); return s.text === "" && (s.why || /Ready/.test(s.said)) && s; }, 15000);
+	await page(row + ".querySelector('.td-wikilist-button-advanced').click(); 1");
+	await until(() => page("!!" + row + ".querySelector('.td-wikilist-button-website')"), 4000);
+	await click("website");
+	ok("the wiki list says what a website is", await until(() => page("/web page for each tiddler/.test((" + row + ".querySelector('.td-site') || {}).textContent)"), 4000));
+	if(process.env.PICTURES) { await sleep(400); fs.writeFileSync(path.join(process.env.PICTURES, "website-first.png"), (await win(LIST).webContents.capturePage()).toPNG()); }
+	await click("Make the website");
+	let s = await done();
+	ok("one click makes it, beside the wiki", s && s.folder === SITE && fs.existsSync(path.join(SITE, "index.html")) && fs.existsSync(path.join(SITE, "style.css")), JSON.stringify(s));
+	const bread = read("brot-kase.html"), index = read("index.html");
+	ok("each tiddler has a page, with an address that every server can have", bread && read("butter.html") && read("bild.html") && read("contents.html"), fs.readdirSync(SITE).join());
+	ok("it begins with what the wiki begins with", /Meine Küche/.test(index) && /Butter<\/a>/.test(index));
+	ok("links lead to the other pages, and never to one that is not there", /href="butter\.html"/.test(bread) && /Nirgends/.test(bread) && !/href="[^"]*(?:[Nn]irgends|td-|#)/.test(bread));
+	ok("drafts and what belongs to the wiki itself stay at home", !fs.readdirSync(SITE).some(f => /entwurf|privat/i.test(f)) && !/nicht fertig/.test(bread));
+	ok("there is no program in it", !/<script|javascript:|onclick|Knopf/i.test(bread));
+	ok("pictures come along, from the wiki and from beside it", (bread.match(/ src="(?:files\/[^"]+|data:image\/png;base64,[^"]+)"/g) || []).length === 2 && fs.existsSync(path.join(SITE, "files", "Brot-Käse.png")), (bread.match(/ src="[^"]{0,60}/g) || []).join());
+	ok("other files and wikis do not, and the user knows", s && /outside\.png/.test(s.left) && /Tagebuch\.html/.test(s.left) && !fs.readdirSync(path.join(SITE, "files")).some(f => /outside|Tagebuch/.test(f)) && !/outside|Tagebuch\.html/.test(bread));
+	const win2 = new electron.BrowserWindow({show: false, webPreferences: {sandbox: true}});
+	await win2.loadURL(pathToFileURL(path.join(SITE, "brot-kase.html")).href);
+	ok("a browser shows it, as the wiki looks", await win2.webContents.executeJavaScript("document.querySelector('.tc-title').textContent.trim() === 'Brot & Käse' && [...document.images].every(i => i.naturalWidth > 0) && getComputedStyle(document.querySelector('.tc-tiddler-frame')).backgroundColor !== 'rgba(0, 0, 0, 0)' && !window.bad"));
+	if(process.env.PICTURES) { win2.setSize(900, 700); win2.showInactive(); await sleep(500); fs.writeFileSync(path.join(process.env.PICTURES, "website-page.png"), (await win2.webContents.capturePage()).toPNG()); }
+	win2.destroy();
+
+	// The second time
+	const time = name => fs.statSync(path.join(SITE, name)).mtimeMs, was = [time("butter.html"), time("style.css")];
+	fs.writeFileSync(path.join(SITE, "CNAME"), "example.org");
+	await js(r, "$tw.wiki.deleteTiddler('Bild'); $tw.wiki.addTiddler({title: '(brot) käse', text: 'Same address'}); $tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler('Brot & Käse'), {text: 'Neu'})); 1");
+	await sleep(50);
+	await click("Bring it up to date");
+	s = await done();
+	ok("the next time, only what is different is written", s && !s.why && /Neu/.test(read("brot-kase.html")) && time("butter.html") === was[0] && time("style.css") === was[1], JSON.stringify(s));
+	ok("pages keep their addresses", /Same address/.test(read("brot-kase-2.html")));
+	ok("what is gone is taken away, and what others have put there stays", !fs.existsSync(path.join(SITE, "bild.html")) && read("CNAME") === "example.org");
+	if(process.env.PICTURES) { await sleep(400); fs.writeFileSync(path.join(process.env.PICTURES, "website-again.png"), (await win(LIST).webContents.capturePage()).toPNG()); }
+
+	// The text and the buttons begin at the same place, in the original look, too
+	const LOOK = "$:/config/Quicksilver/Look", aligned = () => page("(() => { const site = " + row + ".querySelector('.td-site'), range = document.createRange(); range.selectNodeContents(site.querySelector('p')); return Math.abs(range.getBoundingClientRect().left - site.querySelector('.td-row button').getBoundingClientRect().left); })()");
+	ok("the buttons are below the text", await aligned() <= 2, await aligned());
+	await back("$tw.wiki.addTiddler({title: '" + LOOK + "', text: 'original'}); 1");
+	ok("in the original look as well", await until(async() => await aligned() <= 2, 3000), await aligned());
+	if(process.env.PICTURES) { await sleep(400); fs.writeFileSync(path.join(process.env.PICTURES, "website-original.png"), (await win(LIST).webContents.capturePage()).toPNG()); }
+	await back("$tw.wiki.deleteTiddler('" + LOOK + "'); 1");
+
+	// Only some of them, and at another place
+	const elsewhere = path.join(WORK, "Web");
+	fs.mkdirSync(elsewhere);
+	fs.writeFileSync(path.join(elsewhere, "mine.txt"), "x");
+	await back("$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler(" + JSON.stringify(TEMP) + "), {tag: 'Rezepte'})); $tw.rootWidget.dispatchEvent({type: 'quicksilver-website-in', param: " + JSON.stringify(url) + ", files: [{path: " + JSON.stringify(elsewhere) + "}]}); 1");
+	s = await done();
+	const other = path.join(elsewhere, "Rezepte 1 website");
+	ok("in a folder with something in it, it gets one of its own", s && s.folder === other && read("mine.txt", elsewhere) === "x", JSON.stringify(s));
+	ok("with a tag, only those tiddlers are in it", read("butter.html", other) && !fs.existsSync(path.join(other, "brot-kase-2.html")) && !/\(brot\) käse/.test(read("contents.html", other)), fs.existsSync(other) && fs.readdirSync(other).join());
+	await back("$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler(" + JSON.stringify(TEMP) + "), {tag: 'Nobody'})); $tw.rootWidget.dispatchEvent({type: 'quicksilver-website', param: " + JSON.stringify(url) + "}); 1");
+	s = await done();
+	ok("without any tiddlers there is no website, and the old one stays", s && /no tiddlers/.test(s.why) && read("butter.html", other), JSON.stringify(s));
+	await saveNow(r);
+	await until(() => js(r, "!$tw.saverHandler.isDirty()"), 5000);
+	await close(r);
+
+	// A wiki folder that is not open
+	const folder = path.join(WORK, "Ordner"), at = "wikifolder://" + folder;
+	fs.mkdirSync(path.join(folder, "tiddlers"), {recursive: true});
+	fs.mkdirSync(path.join(folder, "files"));
+	fs.writeFileSync(path.join(folder, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
+	fs.writeFileSync(path.join(folder, "tiddlers", "Eins.tid"), "title: Eins\n\n[img[files/a.png]] [[Zwei]]");
+	fs.writeFileSync(path.join(folder, "tiddlers", "Zwei.tid"), "title: Zwei\n\nzwei");
+	fs.writeFileSync(path.join(folder, "files", "a.png"), PNG);
+	const made = await back("$tw.desktop.ask('website', " + JSON.stringify(at) + ", " + JSON.stringify(path.join(folder, "tiddlers")) + ", '').then(JSON.stringify)").then(JSON.parse), page1 = read("eins.html", made.folder);
+	ok("a wiki folder becomes a website, too, but never in itself", made.folder === path.join(WORK, "Ordner website") && made.pages === 2 && /href="zwei\.html"/.test(page1) && /src="files\/a\.png"/.test(page1), JSON.stringify(made));
+	ok("a wiki that was opened only for that is closed again", await until(() => !shell.windows.has(folder), 8000));
+
+	// Interrupted: the pages that are missing are still pages of the website
+	const again = await open(folder), half = back("$tw.desktop.ask('website', " + JSON.stringify(at) + ", '', '').then(JSON.stringify, e => e.message)");
+	shell.answers["website-take"] = (take => async(...args) => { const n = await take(...args); if(n === 1) { again.win.webContents.reload(); await until(() => !again.isLive); await until(() => again.isLive); } return n; })(shell.answers["website-take"]);
+	await half;
+	ok("half a website takes nothing away", page1 === read("eins.html", made.folder) && read("zwei.html", made.folder));
+	await close(again);
+
+	// An encrypted wiki
+	const locked = path.join(WORK, "Verschlossen.html"), lockedAt = "wikifile://" + locked;
+	fs.writeFileSync(locked, fs.readFileSync(EMPTY, "utf8").replace(/(<body[^>]*>)/, "$1<pre id=\"encryptedStoreArea\" type=\"text/plain\" style=\"display:none;\">{&quot;iv&quot;:1}</pre>"));
+	await back("$tw.wiki.addTiddler({title: " + JSON.stringify(lockedAt) + ", tags: 'wikilist wikifile'}); $tw.wiki.addTiddler({title: " + JSON.stringify("$:/TiddlyDesktop/Config/advanced/" + lockedAt) + ", text: 'yes'}); 1");
+	await until(() => back("($tw.wiki.getTiddler(" + JSON.stringify("$:/temp/Quicksilver/version/" + lockedAt) + ") || {fields: {}}).fields.encrypted === 'yes'"), 5000);
+	await back("$tw.wiki.addTiddler({title: " + JSON.stringify("$:/state/popup/website/" + lockedAt) + ", text: '(0,0,10,10)'}); 1");
+	ok("with an encrypted wiki, the list says that its website is not", await until(() => page("[...document.querySelectorAll('.td-site-encrypted')].some(e => /its website is not/.test(e.textContent))"), 4000));
 }
 
 // The wiki list says when there is a newer version of the program
@@ -2991,7 +3098,7 @@ async function start() {
 }
 
 const GROUPS = {
-	reports, options, newer, called, passwords, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	reports, options, newer, called, passwords, website, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

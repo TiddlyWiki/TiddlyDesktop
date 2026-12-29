@@ -170,6 +170,22 @@ Merge/Kept: Ambas versiones se conservan en el historial del wiki.
 Merge/Beside: Tu versión está ahora en un archivo aparte: $1
 Merge/Saved: Guardado.
 
+Website/Button: sitio web
+Website/ButtonHint: Hacer páginas web de este wiki, listas para subir
+Website/About: Crea una carpeta con una página web para cada tiddler, que puedes subir a cualquier servidor web. Todos los que visiten las páginas pueden leerlas y nadie puede cambiarlas.
+Website/Encrypted: Este wiki está cifrado, pero su sitio web no: quien tenga la carpeta puede leerlo.
+Website/Tag: Solo tiddlers con esta etiqueta:
+Website/All: todos los tiddlers
+Website/Make: Crear el sitio web
+Website/Again: Ponerlo al día
+Website/Elsewhere: En otra carpeta…
+Website/Look: Verlo
+Website/Folder: Mostrar la carpeta
+Website/Begins: Creando las páginas…
+Website/Working: Creando las páginas: $1 de $2
+Website/Ready: Listo. Páginas: $1, archivos nuevos o cambiados: $2
+Website/Left: Estos no se han incluido, porque solo se incluyen imágenes, sonidos, vídeos y PDF de la carpeta del wiki:
+
 Sync/Button: sincronizar
 Sync/ButtonHint: Mantener este wiki igual en varios dispositivos
 Sync/Title: Mantener este wiki igual en:
@@ -518,6 +534,9 @@ App/Password/Finger: Abrir a partir de ahora con la huella o la cara
 App/Password/Open: Abrir «$1»
 App/Password/Type: Usar la contraseña
 App/Password/NotKept: No se ha podido recordar la contraseña.
+
+App/Website/Interrupted: El wiki se ha cerrado o se ha vuelto a cargar antes de que su sitio web estuviera listo. Vuelve a intentarlo.
+App/Website/Nothing: No hay tiddlers para el sitio web.
 
 App/Copy/Exists: $1 ya existe. Elige otro nombre.
 App/Copy/ExistsOrOpen: $1 ya existe. Elige otro nombre o ábrelo.

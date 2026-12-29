@@ -937,6 +937,57 @@ const groups = {
 		ok("its page opens from the wiki list", await until(() => back("!!$tw.desktop.windowList.windows.get('$:/Quicksilver/History')&&$tw.desktop.windowList.windows.get('$:/Quicksilver/History').container.innerText.includes('My')")));
 		if(process.env.PICTURES) { await sleep(1500); phone.picture(process.env.PICTURES + "/history.png"); }
 	},
+	// A wiki becomes a folder of web pages, see brain/website.js. What is in them is tested on the desktop.
+	async website() {
+		phone.fresh();
+		const one = HOME + "/Küche 1.html", url = "wikifile://" + one, site = HOME + "/Küche 1 website", dir = HOME + "/Ordner ü", at = "wikifolder://" + dir, TEMP = "$:/temp/Quicksilver/website/" + url, tmp = "/tmp/td-website-" + process.pid,
+			state = () => back("JSON.stringify(($tw.wiki.getTiddler(" + JSON.stringify(TEMP) + ")||{fields:{}}).fields)").then(JSON.parse), files = where => phone.sh("ls " + Phone.q(where)).split(/\s+/).filter(Boolean),
+			click = text => page("(b=>!!b&&(b.click(),true))([...document.querySelectorAll('.td-site button,.td-wikilist-button-website')].find(b=>b.textContent.trim()==='" + text + "'&&b.offsetParent))"),
+			done = () => until(async() => { const s = await state(); return s.text === "" && (s.why || /Ready/.test(s.said)) && s; }, 30000);
+		fs.writeFileSync(tmp, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64"));
+		phone.push(tmp, HOME + "/Bild.png");
+		phone.push(EMPTY, one);
+		phone.start();
+		await live();
+		const wiki = await open(one, "tw5");
+		await phone.js(wiki, "[{title:'Brot & Käse',text:'[[Butter]] [img[Bild.png]]\\n\\n'+'ü '.repeat(30000)}].forEach(t=>$tw.wiki.addTiddler(t));1");
+		await write(wiki, "Butter", "weich");
+		await until(() => phone.read(one).includes("weich"));
+		phone.back();
+		await gone(one);
+		await page("document.querySelector('.td-wikilist-button-advanced').click();1");
+		await until(() => page("!!document.querySelector('.td-wikilist-button-website')"));
+		await click("website");
+		ok("the wiki list says what a website is", await until(() => page("/web page for each tiddler/.test((document.querySelector('.td-site')||{}).textContent)")));
+		if(process.env.PICTURES) { await sleep(900); phone.picture(process.env.PICTURES + "/website-first.png"); }
+		await click("Make the website");
+		const first = await done(), bread = phone.read(site + "/brot-kase.html");
+		ok("one tap makes it, beside the wiki", first && first.folder === site && ["index.html", "contents.html", "style.css", "butter.html"].every(f => files(site).includes(f)), JSON.stringify(first));
+		ok("pages may be long, and pictures come along", bread.length > 60000 && /href="butter\.html"/.test(bread) && /src="files\/Bild\.png"/.test(bread) && files(site + "/files").includes("Bild.png"), bread.length);
+		ok("the wiki that was opened for it is closed again", await gone(one));
+		ok("the list is there, and has the result", await until(() => page("/Ready/.test((document.querySelector('.td-site-said')||{}).textContent)")));
+		ok("what a phone cannot do is not offered", await page("(t=>t.includes('Show the folder')&&!t.includes('Look at it'))(document.querySelector('.td-site').textContent)"));
+		if(process.env.PICTURES) { await sleep(900); phone.picture(process.env.PICTURES + "/website-again.png"); }
+		await click("Bring it up to date");
+		const second = await done();
+		ok("the next time, nothing has to be written", second && / 0$/.test(second.said) && second.folder === site, JSON.stringify(second));
+		// This one comes first in the alphabet, and would get the same name
+		await write(await open(one, "tw5"), "(Brot) Käse", "anders");
+		await until(() => phone.read(one).includes("anders"));
+		await back("$tw.desktop.ask('website'," + JSON.stringify(url) + ",'','').then(()=>1)");
+		ok("pages keep their addresses", phone.read(site + "/brot-kase.html").includes("ü ü") && phone.read(site + "/brot-kase-2.html").includes("anders"), files(site).join());
+
+		// A wiki folder that is open stays so
+		fs.writeFileSync(tmp, JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
+		phone.push(tmp, dir + "/tiddlywiki.info");
+		fs.writeFileSync(tmp, "title: Eins\n\n[[Zwei]]");
+		phone.push(tmp, dir + "/tiddlers/Eins.tid");
+		fs.rmSync(tmp);
+		await open(dir, "folder");
+		const made = JSON.parse(await back("$tw.desktop.ask('website'," + JSON.stringify(at) + ",'','').then(JSON.stringify)"));
+		ok("a wiki folder becomes a website, too", made.pages === 1 && made.folder === dir + " website" && phone.read(made.folder + "/eins.html").includes("Zwei"), JSON.stringify(made));
+		ok("and stays open", (await phone.pages()).some(p => /^https:\/\/[0-9a-f]{16}\./.test(p.url)));
+	},
 	// Search in all wikis, and notes from everywhere
 	async find() {
 		phone.fresh();

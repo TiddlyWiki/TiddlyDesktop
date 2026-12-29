@@ -978,6 +978,71 @@ async function attachments() {
 	assert.deepEqual(filters("application/pdf,application/x-nobody-knows"), [], "rather all files than too few");
 }
 
+// Web pages of a wiki: where they are written, and what never is. What is in them, e2e.js tests.
+async function website() {
+	const site = require("../src/brain/website"), {State} = require("../src/brain/state"), home = path.join(dir, "site ü"), file = path.join(home, "Küche.html"), url = "wikifile://" + file, folder = path.join(home, "Ordner"), at = "wikifolder://" + folder;
+	fs.mkdirSync(path.join(folder, "tiddlers"), {recursive: true});
+	for(const name of ["Küche.html", "Bild.png", "secret.txt", path.join("Ordner", "tiddlywiki.info")]) { fs.writeFileSync(path.join(home, name), name); }
+	const state = new State(path.join(home, "state.json")), wikiAt = u => ({url: u, path: u.replace(/^wikif\w+:\/\//, ""), kind: u === at ? "folder" : "file"}), answers = site(state, wikiAt),
+		page = (title, name, html = title) => ({title, name: name + ".html", html}), part = (pages, files = [], places = []) => ({pages, files, places}), read = (...way) => fs.readFileSync(path.join(...way), "utf8");
+	const make = async(which, chosen, parts, all) => { const {names} = answers["website-start"](which, chosen, ""); for(const p of parts) { await answers["website-take"](which, p); } return Object.assign(await answers["website-end"](which, all), {names}); };
+	const first = await make(url, "", [part([page("Eins", "eins", "<img src=\"td-place:0\"> <img alt=\"a > b\" src=\"td-place:1\"> <a href=\"td-place:2\">x</a>"), page("Zwei", "zwei")], [{name: "files/a.png", base64: "AAAA"}], ["Bild.png", "../outside.png", "secret.txt"]), part([page("", "index"), page("", "contents")])], 2),
+		place = path.join(home, "Küche website");
+	assert.deepEqual([first.folder, first.pages, first.left, first.names], [place, 2, ["../outside.png", "secret.txt"], {}]);
+	assert.equal(read(place, "eins.html"), "<img src=\"files/Bild.png\">  <a>x</a>");
+	assert.deepEqual(answers.websites([url, at]), [{folder: place, tag: ""}, null]);
+	// The next time: the same place, the same names, and only what is different
+	fs.writeFileSync(path.join(place, "mine.txt"), "mine");
+	const second = await make(url, "", [part([page("Eins", "eins", "neu"), page("", "index"), page("", "contents")])], 1);
+	assert.deepEqual([second.folder, second.pages, second.names, second.changed], [place, 1, {Eins: "eins", Zwei: "zwei"}, 4]);
+	assert.deepEqual(fs.readdirSync(place).sort(), ["contents.html", "eins.html", "files", "index.html", "mine.txt", "tiddlydesktop-website.json"]);
+	assert.deepEqual(fs.readdirSync(path.join(place, "files")), []);
+	// Half a website is an error, and the whole one stays
+	await assert.rejects(make(url, "", [part([page("Eins", "eins", "neu")])], 2), /before its website was ready/);
+	assert.ok(fs.existsSync(path.join(place, "index.html")));
+	// A name from a wiki leads nowhere else
+	for(const name of ["../x.html", "..", "a/b.html", "files/../../x", "C:x", "a\\b", "/etc/x", ".htaccess", "files/.htaccess", "x.html.", "a\u0000b"]) {
+		answers["website-start"](url, "", "");
+		await assert.rejects(answers["website-take"](url, part([], [{name, base64: "AAAA"}])), /no name for a file/, name);
+	}
+	// Not even if the note in the folder says so
+	const note = JSON.parse(read(place, "tiddlydesktop-website.json"));
+	fs.writeFileSync(path.join(place, "tiddlydesktop-website.json"), JSON.stringify(Object.assign(note, {files: note.files.concat("../secret.txt", "../../state.json")})));
+	await make(url, "", [part([page("Eins", "eins")])], 1);
+	assert.ok(fs.existsSync(path.join(home, "secret.txt")));
+	// Another folder: that one if it is empty, a new one in it if it is not, and one beside the website of another wiki
+	const empty = path.join(home, "leer"), full = path.join(home, "voll");
+	fs.mkdirSync(empty);
+	fs.mkdirSync(full);
+	fs.writeFileSync(path.join(full, "x"), "x");
+	const one = [part([page("Eins", "eins")])], where = async(which, chosen) => (await make(which, chosen, one, 1)).folder;
+	assert.equal(await where(url, empty), empty);
+	assert.equal(await where(url, ""), empty);
+	assert.equal(await where(url, full), path.join(full, "Küche website"));
+	assert.equal(await where(at, empty), path.join(home, "Ordner website"));
+	assert.equal(await where(at, empty), path.join(home, "Ordner website"));
+	// Never in a wiki folder, whose server would take the pages for tiddlers
+	assert.equal(await where(at, path.join(folder, "tiddlers")), path.join(home, "Ordner website"));
+	fs.mkdirSync(path.join(home, "Neu website"));
+	fs.writeFileSync(path.join(home, "Neu website", "x"), "x");
+	fs.writeFileSync(path.join(home, "Neu.html"), "x");
+	assert.equal(await where("wikifile://" + path.join(home, "Neu.html"), ""), path.join(home, "Neu website 2"));
+	// Moved, or on another device: still the same website, unless there is another wiki with this name that has it
+	const twin = path.join(home, "zwei", "Küche.html");
+	fs.mkdirSync(path.dirname(twin));
+	fs.writeFileSync(twin, "x");
+	assert.equal(await where("wikifile://" + twin, full), path.join(full, "Küche website 2"));
+	const moved = path.join(home, "umgezogen");
+	fs.mkdirSync(moved);
+	fs.renameSync(file, path.join(moved, "Küche.html"));
+	fs.renameSync(path.join(full, "Küche website"), path.join(moved, "Küche website"));
+	const there = await make("wikifile://" + path.join(moved, "Küche.html"), "", one, 1);
+	assert.deepEqual([there.folder, there.names, there.changed], [path.join(moved, "Küche website"), {Eins: "eins"}, 0]);
+	// Where nothing can be read, that is what the user is told
+	await assert.rejects(where("wikifile://" + path.join(home, "secret.txt", "x.html"), ""), /ENOTDIR|EEXIST|ENOENT/); // Windows says it in another way
+	state.flush();
+}
+
 (async() => {
 try {
 	// The old wikis that some of these read. On a new computer they are not there yet.
@@ -1102,6 +1167,7 @@ try {
 	await servers();
 	await several();
 	await elsewhere();
+	await website();
 	await shared();
 	console.log("unit tests passed");
 } finally {

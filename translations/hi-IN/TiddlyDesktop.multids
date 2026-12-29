@@ -170,6 +170,22 @@ Merge/Kept: दोनों वर्शन विकि के इतिहा�
 Merge/Beside: आपका वर्शन अब एक अलग फ़ाइल में है: $1
 Merge/Saved: सेव हो गया।
 
+Website/Button: वेबसाइट
+Website/ButtonHint: इस विकि से वेब पेज बनाएँ, अपलोड के लिए तैयार
+Website/About: हर tiddler के लिए एक वेब पेज वाला फ़ोल्डर बनाता है, जिसे आप किसी भी वेब सर्वर पर अपलोड कर सकते हैं। पेजों पर आने वाला हर व्यक्ति उन्हें पढ़ सकता है, और कोई उन्हें बदल नहीं सकता।
+Website/Encrypted: यह विकि एन्क्रिप्ट किया हुआ है, लेकिन इसकी वेबसाइट नहीं: जिसके पास फ़ोल्डर है, वह उसे पढ़ सकता है।
+Website/Tag: केवल इस टैग वाले tiddler:
+Website/All: सभी tiddler
+Website/Make: वेबसाइट बनाएँ
+Website/Again: वेबसाइट अपडेट करें
+Website/Elsewhere: किसी दूसरे फ़ोल्डर में…
+Website/Look: देखें
+Website/Folder: फ़ोल्डर दिखाएँ
+Website/Begins: पेज बनाए जा रहे हैं…
+Website/Working: पेज बनाए जा रहे हैं: $2 में से $1
+Website/Ready: तैयार। पेज: $1, नई या बदली हुई फ़ाइलें: $2
+Website/Left: ये साथ नहीं आए, क्योंकि केवल विकि के फ़ोल्डर की तस्वीरें, ध्वनियाँ, वीडियो और PDF साथ आते हैं:
+
 Sync/Button: सिंक करें
 Sync/ButtonHint: इस विकि को कई डिवाइस पर एक जैसा रखें
 Sync/Title: इस विकि को इन डिवाइस पर एक जैसा रखें:
@@ -518,6 +534,9 @@ App/Password/Finger: अब से फ़िंगरप्रिंट या �
 App/Password/Open: “$1” खोलें
 App/Password/Type: पासवर्ड का उपयोग करें
 App/Password/NotKept: पासवर्ड याद नहीं रखा जा सका।
+
+App/Website/Interrupted: वेबसाइट तैयार होने से पहले विकि बंद हो गया या फिर से लोड हुआ। फिर से कोशिश करें।
+App/Website/Nothing: वेबसाइट के लिए कोई tiddler नहीं है।
 
 App/Copy/Exists: $1 पहले से मौजूद है। कोई दूसरा नाम चुनें।
 App/Copy/ExistsOrOpen: $1 पहले से मौजूद है। कोई दूसरा नाम चुनें या उसी को खोलें।

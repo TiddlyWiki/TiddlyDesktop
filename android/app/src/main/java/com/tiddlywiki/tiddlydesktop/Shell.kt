@@ -426,6 +426,7 @@ object Shell {
             "update" -> return update(args.getString(0))
             "convert" -> return convert(from, args.getString(0), args.getString(1))
             "change-plugins" -> changePlugins(args.getString(0), args.getJSONArray(1), args.getJSONArray(2))
+            "website" -> return website(from, args.getString(0), args.getString(1), args.getString(2))
             "edition" -> return fromEdition(from, args.getString(0), args.getString(1) == "folder", args.getString(2))
             "copy-link" -> copyLink(args.getString(0), args.getString(1))
             "copy-address" -> copyLink(args.getString(0), args.getString(1), "address-text")
@@ -489,6 +490,28 @@ object Shell {
         clear(dest)
         return made(from, Brain.call("convert", mapOf("path" to path, "dest" to dest, "folder" to url.startsWith("wikifolder:"))) as JSONObject)
     }
+
+    private val publish by lazy { "(function(module){" + app.assets.open("publish.js").use { it.readBytes().toString(Charsets.UTF_8) } + "\nreturn module.exports})({})" }
+    /** A wiki as a website: its own page makes the pages, and Node writes them. The same as on the desktop, see brain/website.js. */
+    private fun website(from: Page, url: String, chosen: String, tag: String): Any? {
+        val there = windows[url.substringAfter("://")]
+        val page = there?.takeIf { it.live } ?: opened(from, url)
+        if (page.wiki!!.kind == "classic") throw Brain.Problem(say("Make/OnlyTiddlyWiki5"))
+        fun answer(name: String, vararg args: Any?) = Brain.call("answer", mapOf("name" to name, "args" to JSONArray(args)))
+        val options = answer("website-start", url, chosen, tag)
+        val all = (page.result("$publish(\"start\",$options)") as JSONObject).getInt("pages")
+        if (all == 0) throw Brain.Problem(say("Website/Nothing"))
+        while (true) {
+            // Too much for a header, so it goes the way that wikis go
+            val part = page.result("$publish(\"next\")") ?: break
+            tell("website", JSONObject().put("url", url).put("n", Brain.call("website-take", mapOf("url" to url), part.toString())).put("all", all))
+        }
+        val made = answer("website-end", url, all)
+        // Opened only for this: back to where the user has come from
+        if (there == null) main { if (windows[page.wiki.path] === page) (page.screen as? WikiActivity)?.leave() }
+        return made
+    }
+
     private fun fromEdition(from: Page, edition: String, folder: Boolean, dest: String): String {
         clear(dest)
         return made(from, Brain.call("edition", mapOf("edition" to edition, "folder" to folder, "dest" to dest)) as JSONObject)
