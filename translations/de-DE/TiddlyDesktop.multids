@@ -154,6 +154,9 @@ Links/HintPhone: So machst du einen Link: Halte den Finger auf den Text, den du 
 Links/Copy: Link kopieren
 Links/CopyHint: Einen Link zu diesem Tiddler kopieren, für ein anderes Wiki
 
+Links/Address: Adresse kopieren
+Links/AddressHint: Die Adresse dieses Tiddlers kopieren, für eine E-Mail oder ein anderes Programm
+
 Merge/Window: Zwei Versionen von $1
 Merge/Whole: Etwas anderes hat die Datei dieses Wikis geändert, seit du es geöffnet hast. Die beiden lassen sich nicht vergleichen, weil die Tiddler verschlüsselt sind oder die Datei eine andere Form hat.
 Merge/KeepBoth: Beide behalten
@@ -328,6 +331,13 @@ Settings/UserConfig/Text: In diesem Ordner speichert ~TiddlyDesktop seine Konfig
 Settings/UserConfig/Open: Konfigurationsordner öffnen
 
 Settings/WikiListTitle: Titel des Fensters mit der Wiki-Liste
+
+Settings/Outside: Links und Webseiten
+Settings/Outside/Text: Der Briefumschlag neben einem gefundenen Tiddler kopiert seine Adresse. In einer E-Mail, einem Kalender oder einer Aufgabenliste ist diese Adresse ein Link, der den Tiddler öffnet, und zwar auf jedem Gerät, das ein Wiki mit demselben Namen in seiner Liste hat.
+Settings/Outside/Open: Solche Links aus anderen Programmen mit TiddlyDesktop öffnen
+Settings/Outside/Page: Webseiten festhalten
+Settings/Outside/PageText: Lege in deinem Browser ein neues Lesezeichen an und füge dort diese Adresse ein. Wenn du auf das Lesezeichen klickst, öffnet sich eine neue Notiz mit der Seite, die du gerade liest, und mit dem, was du dort markiert hast.
+Settings/Outside/Copy: Adresse für das Lesezeichen kopieren
 
 Settings/Permissions: Berechtigungen
 Settings/Permissions/Text: Das hast du deinen Wikis außerhalb ihrer eigenen Ordner erlaubt. Wenn du etwas zurücknimmst, wirst du wieder gefragt, sobald du das Wiki das nächste Mal öffnest und es das braucht.

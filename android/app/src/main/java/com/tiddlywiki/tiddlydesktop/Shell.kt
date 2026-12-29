@@ -428,6 +428,7 @@ object Shell {
             "change-plugins" -> changePlugins(args.getString(0), args.getJSONArray(1), args.getJSONArray(2))
             "edition" -> return fromEdition(from, args.getString(0), args.getString(1) == "folder", args.getString(2))
             "copy-link" -> copyLink(args.getString(0), args.getString(1))
+            "copy-address" -> copyLink(args.getString(0), args.getString(1), "address-text")
             "history-back" -> {
                 val page = opened(from, args.getString(0))
                 Brain.call("go-back", mapOf("window" to page.wiki!!.window, "n" to args.getInt(1)))
@@ -501,9 +502,9 @@ object Shell {
     }
 
     /** Any thread. */
-    fun copyLink(url: String, title: String) = later {
+    fun copyLink(url: String, title: String, how: String = "link-text") = later {
         quietly {
-            val text = Brain.call("answer", mapOf("name" to "link-text", "args" to JSONArray(listOf(url, title)))) as String
+            val text = Brain.call("answer", mapOf("name" to how, "args" to JSONArray(listOf(url, title)))) as String
             main { copy(title, text) }
         }
     }

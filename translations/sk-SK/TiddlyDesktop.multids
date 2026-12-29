@@ -157,6 +157,9 @@ Links/HintPhone: Odkaz vytvoríte tak, že podržíte prst na texte, ktorý prá
 Links/Copy: Kopírovať odkaz
 Links/CopyHint: Kopírovať odkaz na tento tiddler, aby ste ho mohli prilepiť do inej wiki
 
+Links/Address: Kopírovať adresu
+Links/AddressHint: Kopírovať adresu tohto tiddlera do e-mailu alebo iného programu
+
 Merge/Window: Dve verzie wiki „$1“
 Merge/Whole: Súbor tejto wiki sa od jej otvorenia zmenil aj mimo jej okna. Tieto dve verzie sa nedajú porovnať, pretože tiddlery sú zašifrované alebo má súbor inú podobu.
 Merge/KeepBoth: Ponechať obe
@@ -335,6 +338,13 @@ Settings/UserConfig/Text: V tomto priečinku má ~TiddlyDesktop uloženú svoju 
 Settings/UserConfig/Open: Otvoriť priečinok s konfiguráciou
 
 Settings/WikiListTitle: Názov okna so zoznamom wiki
+
+Settings/Outside: Odkazy a webové stránky
+Settings/Outside/Text: Obálka vedľa nájdeného tiddlera skopíruje jeho adresu. V e-maile, kalendári alebo zozname úloh je táto adresa odkazom, ktorý tiddler otvorí, a to na každom zariadení, ktoré má v zozname wiki s rovnakým názvom.
+Settings/Outside/Open: Otvárať takéto odkazy z iných programov v TiddlyDesktope
+Settings/Outside/Page: Uchovávanie webových stránok
+Settings/Outside/PageText: Vytvorte v prehliadači novú záložku a prilepte do nej túto adresu. Po kliknutí na záložku sa otvorí nová poznámka so stránkou, ktorú práve čítate, a s tým, čo ste na nej vybrali.
+Settings/Outside/Copy: Kopírovať adresu pre záložku
 
 Settings/Permissions: Povolenia
 Settings/Permissions/Text: Toto ste svojim wiki povolili mimo ich vlastných priečinkov. Ak niečo odvoláte, otázka sa zobrazí znova, keď wiki nabudúce otvoríte a bude to potrebovať.

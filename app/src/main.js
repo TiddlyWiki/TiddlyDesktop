@@ -22,8 +22,11 @@ protocol.registerSchemesAsPrivileged([{scheme: "http-wiki", privileges: {standar
 
 // --search and --note do the same as the keys. For desktops that give no program a key of its own, such as Hyprland or Sway.
 const switches = argv => ["search", "note"].filter(name => argv.includes("--" + name));
-const early = [];
+// tiddlydesktop: links from other programs, see brain/outside-links.js
+const linksIn = argv => argv.slice(1).filter(a => /^tiddlydesktop:/i.test(a)).slice(0, 1);
+const early = [], asked = [];
 let shell = null;
+const follow = links => { if(shell) { links.forEach(shell.fromOutside); } else { asked.push(...links); } };
 const open = targets => shell ? shell.openPaths(targets) : early.push(...targets);
 // Everything on the command line that is an existing file or folder, apart from the app itself. The file managers of Linux write file:///home/…
 const placeOf = (target, cwd) => { try { return /^file:\/\//i.test(target) ? fileURLToPath(target) : path.resolve(cwd, target); } catch(e) { return ""; } };
@@ -51,24 +54,26 @@ if(!app.requestSingleInstanceLock()) {
 } else {
 	// macOS hands files over this way, possibly before we are ready
 	app.on("open-file", (event, file) => { event.preventDefault(); open([file]); });
+	app.on("open-url", (event, link) => { event.preventDefault(); follow(linksIn(["", link])); });
 	app.on("second-instance", (event, argv, cwd) => {
-		const targets = targetsIn(argv, cwd);
-		const wanted = switches(argv);
-		if(targets.length) { open(targets); } else if(shell && wanted.length) { shell.everywhere[wanted[0]](); } else if(shell) { shell.showWikiList(); }
+		// What comes with a link is somebody else's, so nothing beside it counts
+		const links = linksIn(argv), targets = targetsIn(argv, cwd), wanted = switches(argv);
+		if(links.length) { follow(links); } else if(targets.length) { open(targets); } else if(shell && wanted.length) { shell.everywhere[wanted[0]](); } else if(shell) { shell.showWikiList(); }
 	});
 	app.whenReady().then(() => {
 		trace("ready");
-		early.push(...targetsIn(process.argv, process.cwd()));
+		asked.push(...linksIn(process.argv));
+		if(!asked.length) { early.push(...targetsIn(process.argv, process.cwd())); }
 		state = new State(path.join(data(), "state.json"));
 		// Nothing has been remembered yet, so this is the first start
 		if(!state.data.language) { first = require("./brain/languages").pick(languages().split(",")); }
 		// What the user wants to have at every start, unless this one is for something else
-		const atStart = early.length ? [] : state.data.settings.atStart.filter(wiki => fs.existsSync(wiki.path));
+		const atStart = early.length || asked.length ? [] : state.data.settings.atStart.filter(wiki => fs.existsSync(wiki.path));
 		if(!early.length && !(atStart.length && state.data.settings.quicksilver.ListAtStart === "no")) { list = createList(); }
 		setImmediate(() => {
 			shell = require("./shell").start({state, trace, createList, list, own: OWN, targets: early.splice(0), atStart, first});
 			trace("shell");
-			for(const name of switches(process.argv)) { shell.everywhere[name](); }
+			if(asked.length) { follow(asked.splice(0)); } else { for(const name of switches(process.argv)) { shell.everywhere[name](); } }
 		});
 	});
 }

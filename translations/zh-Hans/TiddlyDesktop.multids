@@ -152,6 +152,9 @@ Links/HintPhone: 要创建链接，请长按正在编写的文本，然后点按
 Links/Copy: 复制链接
 Links/CopyHint: 复制此条目的链接，供其他维基使用
 
+Links/Address: 复制地址
+Links/AddressHint: 复制此条目的地址，用于电子邮件或其他程序
+
 Merge/Window: “$1”的两个版本
 Merge/Whole: 自您打开此维基以来，它的文件已在别处被更改。由于条目已加密或文件的格式不同，无法比较这两个版本。
 Merge/KeepBoth: 保留两者
@@ -322,6 +325,13 @@ Settings/UserConfig/Text: ~TiddlyDesktop 将内部配置存储在此文件夹中
 Settings/UserConfig/Open: 打开用户配置文件夹
 
 Settings/WikiListTitle: 维基列表窗口的标题
+
+Settings/Outside: 链接与网页
+Settings/Outside/Text: 点击找到的条目旁边的信封，可复制该条目的地址。在电子邮件、日历或任务清单中，这个地址就是一个链接，凡是列表中有同名维基的设备，都可以用它打开该条目。
+Settings/Outside/Open: 用 TiddlyDesktop 打开其他程序中的此类链接
+Settings/Outside/Page: 保存网页
+Settings/Outside/PageText: 在浏览器中新建一个书签，并将此地址粘贴进去。点击该书签时，会打开一个新便笺，其中包含您正在阅读的网页以及您在网页上选中的内容。
+Settings/Outside/Copy: 复制书签的地址
 
 Settings/Permissions: 权限
 Settings/Permissions/Text: 这是您允许各维基在其自身文件夹之外进行的操作。如果您收回某项权限，下次打开该维基且需要时会再次询问您。

@@ -194,6 +194,22 @@ async function everyLanguage() {
 }
 
 // What is not saved yet outlives the program
+// What other programs and web pages may ask for
+async function fromOutside() {
+	const {read, compose} = require("../src/brain/outside-links"), {target} = require("../src/brain/links"), {format} = require("../src/brain/address"), file = format("file", path.join(dir, "Koch buch.html")), folder = format("folder", path.join(dir, "note")), list = [file, folder];
+	assert.equal(read("https://example.org/"), null);
+	assert.equal(read("tiddlydesktop://note?text=" + "a".repeat(200001)), null);
+	assert.deepEqual(read("tiddlydesktop:note#Pancakes"), {link: "tiddlydesktop:note#Pancakes"}, "a wiki may be called that");
+	assert.deepEqual(read("TiddlyDesktop://NOTE/?title=%0Aa%00%0A%20b&text=1%0D%0A2&url=HTTPS://x.org/%23a%20b"), {note: {caption: "a b", text: "1\n2", url: "", clipboard: false}});
+	assert.deepEqual(compose(read("tiddlydesktop:note?url=https%3A%2F%2Fx.org%2F&clipboard=1").note, "\u0007 copied\r\n"), {caption: "", text: "copied\n\nhttps://x.org/"});
+	assert.deepEqual(compose(read("tiddlydesktop:note?text=a&clipboard=1").note, "secret"), {caption: "", text: "a"});
+	for(const url of ["javascript:alert(1)", "file:///etc/passwd", "data:text/html,x", "https:", " https://a b"]) { assert.equal(read("tiddlydesktop:note?" + new URLSearchParams({url})).note.url, "", url); }
+	// From nowhere, a link goes by the name, and only to what is in the list
+	assert.deepEqual(target("tiddlydesktop:KOCH%20buch.html#A%23b", null, list), {url: file, title: "A#b"});
+	assert.deepEqual(target("tiddlydesktop://somewhere/else/note#x", null, list), {url: folder, title: "x"});
+	for(const link of ["Koch%20buch.html#x", "file:///home/a/Koch%20buch.html", "tiddlydesktop:Other.html", "tiddlydesktop:", "tiddlydesktop:%", "tiddlydesktop:" + encodeURIComponent(process.execPath)]) { assert.equal(target(link, null, list).url, null, link); }
+}
+
 async function versions() {
 	const {newest, parse} = require("../src/brain/newer"), at = "https://github.com/a/b/releases/tag/", all = (...tags) => tags.map(tag => ({tag_name: tag, html_url: at + tag})), best = (own, ...tags) => (newest(own, all(...tags), "a/b") || {}).version;
 	assert.equal(best("0.1.0-preview.18", "v0.0.22", "v0.0.21"), undefined);
@@ -1069,6 +1085,7 @@ try {
 	saveGuard();
 	await arrives();
 	timeMachine();
+	await fromOutside();
 	await versions();
 	await drafts();
 	links();

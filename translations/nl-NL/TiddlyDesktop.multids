@@ -153,6 +153,9 @@ Links/HintPhone: Zo maak je een link: houd je vinger op de tekst die je aan het 
 Links/Copy: Link kopiëren
 Links/CopyHint: Een link naar deze tiddler kopiëren, voor een andere wiki
 
+Links/Address: Adres kopiëren
+Links/AddressHint: Het adres van deze tiddler kopiëren, voor een e-mail of een ander programma
+
 Merge/Window: Twee versies van $1
 Merge/Whole: Het bestand van deze wiki is van buitenaf gewijzigd sinds je de wiki hebt geopend. De twee versies kunnen niet worden vergeleken, omdat de tiddlers versleuteld zijn of het bestand een andere vorm heeft.
 Merge/KeepBoth: Beide bewaren
@@ -327,6 +330,13 @@ Settings/UserConfig/Text: In deze map bewaart ~TiddlyDesktop zijn configuratie. 
 Settings/UserConfig/Open: Configuratiemap openen
 
 Settings/WikiListTitle: Titel van het venster met de wikilijst
+
+Settings/Outside: Links en webpagina's
+Settings/Outside/Text: De envelop naast een gevonden tiddler kopieert het adres ervan. In een e-mail, een agenda of een takenlijst is dit adres een link die de tiddler opent, op elk apparaat dat een wiki met dezelfde naam in de lijst heeft.
+Settings/Outside/Open: Zulke links uit andere programma's met TiddlyDesktop openen
+Settings/Outside/Page: Webpagina's bewaren
+Settings/Outside/PageText: Maak in je browser een nieuwe bladwijzer en plak dit adres erin. Als je op de bladwijzer klikt, opent er een nieuwe notitie met de pagina die je leest en wat je daar hebt geselecteerd.
+Settings/Outside/Copy: Adres voor de bladwijzer kopiëren
 
 Settings/Permissions: Machtigingen
 Settings/Permissions/Text: Dit heb je je wiki’s buiten hun eigen mappen toegestaan. Als je iets intrekt, wordt het je opnieuw gevraagd zodra je de wiki de volgende keer opent en die het nodig heeft.

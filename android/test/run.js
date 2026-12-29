@@ -663,6 +663,58 @@ const groups = {
 			await gone(target);
 		}
 	},
+	// Links in other apps and in web pages, see outside-links.js
+	async called() {
+		phone.fresh();
+		phone.start();
+		await live();
+		const file = HOME + "/Koch buch.html", secret = HOME + "/Geheim.html", INBOX = "$tw.wiki.getTiddlersWithTag('$:/Quicksilver/Inbox')";
+		const follow = link => phone.sh("am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d " + Phone.q(link)), at = title => until(async() => await phone.js(await opened(file, "tw5"), "$tw.wiki.getTiddlerList('$:/StoryList')[0]") === title, 15000);
+		for(const f of [file, secret]) { phone.push(EMPTY, f); }
+		await open(file, "tw5");
+		ok("it is in the list", await until(() => back("$tw.wiki.getTiddlersWithTag('wikilist').length===1"), 5000));
+		follow("tiddlydesktop:Koch%20buch.html#Eins%20%26%20zwei");
+		ok("a link opens the tiddler", await at("Eins & zwei"));
+		await sleep(1500);
+		phone.sh("am force-stop " + APP);
+		phone.pid = null;
+		follow("tiddlydesktop://KOCH%20BUCH.HTML#Drei");
+		ok("also when the app does not run", await at("Drei"));
+		ok("with its wiki in front", await until(() => phone.focus().includes("WikiActivity"), 5000), phone.focus());
+		for(const link of ["Geheim.html#x", "../Geheim.html", encodeURIComponent(secret), "file://" + encodeURI(secret)]) {
+			follow("tiddlydesktop:" + link);
+			ok("a wiki that is not in the list stays closed: " + link.slice(0, 16), !!await until(() => phone.see(/is not in the list of wikis/), 8000) && !await phone.page(/Geheim/).catch(() => null), phone.screen().map(i => i.text).filter(Boolean).join("|"));
+			phone.back();
+			await sleep(700);
+		}
+
+		const kept = () => back(INBOX + ".length");
+		follow("tiddlydesktop://note?title=Eine%20Seite&text=Gr%C3%BC%C3%9Fe%20%26+mehr&url=https%3A%2F%2Fexample.org%2F%3Fa%3D1%23b");
+		ok("a page comes into a new note", !!await until(() => phone.see(/^Grüße & mehr\s+https:\/\/example\.org\/\?a=1#b$/), 8000) && !!phone.see(/^Eine Seite$/), phone.screen().map(i => i.text).filter(Boolean).join("|"));
+		ok("nobody but the user keeps it", await kept() === 0);
+		await phone.tap(/^Keep$/);
+		ok("then it is in the inbox", await until(async() => await kept() === 1, 8000));
+		follow("tiddlydesktop:note?text=Nur+das&url=javascript%3Aalert(1)");
+		ok("only addresses of web pages come along", !!await until(() => phone.see(/^Nur das$/), 8000), phone.screen().map(i => i.text).filter(Boolean).join("|"));
+		phone.back();
+		await sleep(500);
+
+		await back("$tw.wiki.addTiddler({title:'$:/temp/setings/toc/selectedTiddler',text:'$:/TiddlyDesktop/Settings/Outside'});1");
+		ok("nothing has to be set up", await until(() => back("$tw.wiki.getTiddlerText('$:/temp/Quicksilver/outside')==='installed'"), 5000));
+	},
+	// A newer version of the app. The page of the release is in the browser, nothing is downloaded.
+	async newer() {
+		phone.fresh();
+		phone.start();
+		await live();
+		const note = () => page("(e=>e?e.innerText:'')(document.querySelector('.td-newer'))");
+		ok("an app from the source asks nobody", await until(() => back("$tw.wiki.getTiddler('$:/temp/Quicksilver/newer').fields.possible==='no'"), 8000) && await note() === "");
+		await back("$tw.wiki.addTiddler({title:'$:/temp/Quicksilver/newer',possible:'yes',version:'97.0.0',url:'https://github.com/x/y/releases/tag/v97.0.0'});1");
+		ok("a newer version is in the wiki list", await until(async() => /97\.0\.0 is available/.test(await note()), 5000));
+		ok("and fits on the screen", await page("[...document.querySelectorAll('.td-newer .td-card,.td-newer button')].every(e=>e.getBoundingClientRect().right<=innerWidth+1)&&document.documentElement.scrollWidth<=innerWidth+1"));
+		await page("document.querySelectorAll('.td-newer button')[0].click();1");
+		ok("a button leads to its page", await until(() => !phone.focus().startsWith(APP + "/"), 8000), phone.focus());
+	},
 	// Android ends or loses parts of the app. None of it may cost the user anything that was saved.
 	// The palette of the backstage wiki decides about the colours, not the system
 	async look() {

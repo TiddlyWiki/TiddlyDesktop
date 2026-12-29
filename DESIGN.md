@@ -315,6 +315,11 @@ All of these are on the desktop and on Android.
 11. **A message when there is a newer version** (`brain/newer.js`). The program contains a whole browser, so somebody who never hears of an update has old holes in it. Once a day it asks GitHub for the list of releases of the repository that it was built from,
    which `release.yml` writes into `package.json` as `releases`. Without that, as when it runs from its source, it asks nobody. Who has a preview hears of the next one, who has a release only of releases. It downloads nothing: nothing is signed yet, so it could not
    check what it gets.
+12. **Links from other programs** (`brain/outside-links.js`, `src/scheme.js`). The links between wikis go by the name of a wiki, so the same address can stand in an e-mail. Only the system had to learn whom to ask. Every web page can have such a link too, and a browser
+   may have been told to follow them without a question. So a link opens nothing but wikis in the list, and never by a path. Nothing beside a link on the command line counts. `tiddlydesktop://note?…` shows a note, and keeping it is up to the user.
+   A bookmark (`BOOKMARK`) makes such an address from the page in the browser. An extension could do more, but it would need a shop for each browser, and permission to read every page. Windows passes on addresses of some 2000 letters, so a longer selection goes
+   through the clipboard. An installer tells the system about the links; what is only unpacked asks first. On Linux that is a file in `~/.local/share/applications`. Without a desktop environment, `xdg-open` reads this file itself and understands no quotes, and GLib
+   does not like a percent sign, so a program in a folder with such a name is started through a link.
 
 A sync between computer and phone without a cloud: [`SYNC.md`](SYNC.md) says how it works, and how far it has been built.
 

@@ -176,6 +176,19 @@ You need not write this by hand:
 
 *links*, under *advanced* in the wiki list, shows which wikis link to one.
 
+### Links from other programs
+
+The same address works in an e-mail, a calendar or a task list. The envelope beside a tiddler that the search has found copies it. A link opens the tiddler, and starts TiddlyDesktop if need be, on every device that has a wiki of this name in its list.
+
+After an installation on Windows, macOS or Android, or of the `.deb`, your system knows such links already. For the AppImage and what is only unpacked, switch it on in *Settings → Links and web pages*.
+
+**Keep a web page.** *Settings → Links and web pages* has the address for a bookmark in your browser. A click on it opens a new note with the title and the address of the page, and what you have selected there. You keep it or not. On a phone, share the page with
+TiddlyDesktop instead.
+
+The bookmark uses an address that other programs and scripts can use as well: `tiddlydesktop://note?title=…&text=…&url=…`
+
+Every web page can have such links, so they can do little: they open only wikis that are in your list, by their names and not by their places, and a note is only kept when you say so.
+
 ## Plugins, themes, languages and updates
 
 **Plugins.** *plugins*, under *advanced*, lists everything that can be put into this wiki, in the three parts *Plugins*, *Themes* and *Languages*. It installs, updates and removes them, and brings along what a plugin depends on. A
@@ -253,6 +266,7 @@ Hebrew go from right to left. Except for English and German, the texts were tran
 | Plugins and editions | your own folders with plugins, themes, languages and editions |
 | Speed and memory | the picture of a wiki while it starts, and sleep |
 | Writing | spelling, and its languages |
+| Links and web pages | links from other programs, and the bookmark for your browser |
 | Permissions | in which other folders your wikis may show files or save. *Take back* ends that |
 | Templates | your own templates for new wikis |
 | Wiki List Window Title | the title of the window |
@@ -287,10 +301,11 @@ From the **command line**, or in a shortcut:
 tiddlydesktop-quicksilver "My Wiki.html" Notes     # opens these wikis, files or folders
 tiddlydesktop-quicksilver --search                 # brings up the search
 tiddlydesktop-quicksilver --note                   # opens an empty note
+tiddlydesktop-quicksilver "tiddlydesktop:Cookbook.html#Pancakes"    # opens this tiddler
 tiddlydesktop-quicksilver --user-data-dir=<folder> # a separate TiddlyDesktop with its own list and settings
 ```
 
-This is the name on Linux. On Windows the program is called `TiddlyDesktop Quicksilver.exe`. If it is running already, the first three go to the running program. Some Linux desktops, such as Hyprland and Sway, let no program have keys of its own. There, bind `--search` and `--note` to keys in the settings of the desktop.
+This is the name on Linux. On Windows the program is called `TiddlyDesktop Quicksilver.exe`. If it is running already, all but the last go to the running program. Some Linux desktops, such as Hyprland and Sway, let no program have keys of its own. There, bind `--search` and `--note` to keys in the settings of the desktop.
 
 ## On Android
 
@@ -417,6 +432,7 @@ npm run dist            # installers for this system
 | `src/care.js` | What an open wiki gets besides its window: save guard, versions, its picture, sleep, what it has not saved |
 | `src/view.js` | Finding text in a wiki, its size, and links while writing |
 | `src/brain/` | Everything that needs no window. Plain Node.js, shared with [Android](../android/README.md). Each file says at its top what it is for |
+| `src/scheme.js` | Has the system open `tiddlydesktop:` links with this program |
 | `src/pick.js`, `src/no-sandbox.js` | For Linux: the folder in which a dialog for files begins, and what to do when the system allows no sandbox |
 | `src/shim/` | The save functions that each wiki gets |
 | `scripts/prepare.js` | Makes `resources/`: the plugins, the languages, the empty wiki. Runs by itself when it is needed |
@@ -428,7 +444,7 @@ npm run dist            # installers for this system
 
 ### Tests
 
-`npm test` starts the real program and works in it as a person would: more than 750 checks. The first time, it fetches old versions of TiddlyWiki and compares their checksums.
+`npm test` starts the real program and works in it as a person would: more than 850 checks. The first time, it fetches old versions of TiddlyWiki and compares their checksums.
 
 - `npm test <group>…` runs only some of them. `test/run.js` has the names.
 - `TD_PATIENCE=3` waits three times as long before something counts as failed, for slow machines.

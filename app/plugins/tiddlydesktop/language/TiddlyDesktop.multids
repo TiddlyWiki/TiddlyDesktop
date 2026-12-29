@@ -158,6 +158,9 @@ Links/HintPhone: To make a link, hold your finger on the text you are writing an
 Links/Copy: Copy link
 Links/CopyHint: Copy a link to this tiddler, for another wiki
 
+Links/Address: Copy address
+Links/AddressHint: Copy the address of this tiddler, for an e-mail or another program
+
 Merge/Window: Two versions of $1
 Merge/Whole: Something else has changed this wiki's file since you opened it. The two cannot be compared, because the tiddlers are encrypted or the file has another form.
 Merge/KeepBoth: Keep both
@@ -334,6 +337,13 @@ Settings/UserConfig/Text: This is the folder in which ~TiddlyDesktop stores inte
 Settings/UserConfig/Open: Open user config folder
 
 Settings/WikiListTitle: Wiki List Window Title
+
+Settings/Outside: Links and web pages
+Settings/Outside/Text: The envelope beside a tiddler that you have found copies its address. In an e-mail, a calendar or a task list, this address is a link that opens the tiddler, on every device that has a wiki of the same name in its list.
+Settings/Outside/Open: Open such links from other programs with TiddlyDesktop
+Settings/Outside/Page: Keep web pages
+Settings/Outside/PageText: Make a new bookmark in your browser, and paste this address into it. When you click on the bookmark, a new note opens with the page that you are reading and what you have selected there.
+Settings/Outside/Copy: Copy the address for the bookmark
 
 Settings/Permissions: Permissions
 Settings/Permissions/Text: This is what you have allowed your wikis outside of their own folders. If you take something back, you are asked again the next time you open the wiki and it needs that.

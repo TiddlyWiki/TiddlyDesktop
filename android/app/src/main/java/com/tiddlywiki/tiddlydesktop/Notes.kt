@@ -78,6 +78,15 @@ class NoteActivity : Activity() {
         findViewById<View>(R.id.keep).setOnClickListener { keep() }
     }
 
+    // A long text from the browser comes in the clipboard. Android lets only the window in front read it.
+    override fun onWindowFocusChanged(focus: Boolean) {
+        super.onWindowFocusChanged(focus)
+        if (!focus || !intent.getBooleanExtra("clipboard", false)) return
+        intent.removeExtra("clipboard")
+        val copied = (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)?.toString()?.trim()?.take(200_000)
+        if (!copied.isNullOrEmpty()) text.setText(listOf(copied, text.text.toString()).filter { it.isNotEmpty() }.joinToString("\n\n"))
+    }
+
     private fun load() {
         @Suppress("DEPRECATION") val uri = intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM) ?: return
         val bytes = try { contentResolver.openInputStream(uri)?.use { it.readBytes() } } catch (e: Exception) { null } ?: return

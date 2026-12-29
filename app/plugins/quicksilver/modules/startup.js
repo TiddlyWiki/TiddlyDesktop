@@ -217,6 +217,19 @@ exports.startup = function() {
 	wiki.addEventListener("change", changes => { if(changes[SELECTED] && wiki.getTiddlerText(SELECTED) === ALLOWED) { nowAllowed(); } });
 	setTimeout(nowAllowed, 1500);
 
+	// ---- Links from other programs, see brain/outside-links.js ----
+
+	const OUTSIDE = TEMP + "outside", showOutside = links => put({title: OUTSIDE, text: links});
+	wiki.addEventListener("change", changes => {
+		if(changes[SELECTED] && wiki.getTiddlerText(SELECTED) === "$:/TiddlyDesktop/Settings/Outside") { desktop.ask("outside").then(showOutside).catch(e => logger.log(e.message)); }
+	});
+	on("outside-set", async wanted => showOutside(await desktop.ask("outside-set", wanted === "yes")));
+	on("outside-bookmark", async() => {
+		await desktop.ask("copy-bookmark");
+		put({title: TEMP + "copied", text: "bookmark"});
+		setTimeout(() => wiki.deleteTiddler(TEMP + "copied"), 1500);
+	});
+
 	// ---- A newer version of this program, see brain/newer.js ----
 
 	const showNewer = ({possible, version, url}) => put({title: TEMP + "newer", possible: possible ? "yes" : "no", version, url});
@@ -332,9 +345,10 @@ exports.startup = function() {
 	on("links", url => showLinks(url));
 	desktop.on("links", ({url, title}) => showLinks(url, title).catch(e => alarm(e.message)));
 	on("open-link", (param, {wiki: url, tiddler}) => tiddler ? desktop.ask("open-at", url, tiddler) : desktop.send("open", url.replace(/^wiki(?:file|folder):\/\//, ""), url));
-	on("copy-link", async(param, {wiki: url, tiddler}) => {
-		await desktop.ask("copy-link", url, tiddler || "");
-		put({title: TEMP + "copied", text: url + "#" + (tiddler || "")});
+	// how: "address" for other programs
+	on("copy-link", async(how, {wiki: url, tiddler}) => {
+		await desktop.ask(how === "address" ? "copy-address" : "copy-link", url, tiddler || "");
+		put({title: TEMP + "copied", text: (how || "") + url + "#" + (tiddler || "")});
 		setTimeout(() => wiki.deleteTiddler(TEMP + "copied"), 1500);
 	});
 
@@ -573,8 +587,16 @@ exports.startup = function() {
 		wiki.deleteTiddler(DRAFT);
 		desktop.send("hide", "backstage://$:/Quicksilver/Note");
 	});
-	desktop.on("note", () => {
+	// more: what another program wants to have in it. What the user has written there already stays.
+	desktop.on("note", more => {
 		const shown = desktop.windowList.windows.get("$:/Quicksilver/Note"), input = shown && shown.doc.querySelector("textarea");
+		if(more) {
+			const {text = "", caption = ""} = (wiki.getTiddler(DRAFT) || {fields: {}}).fields, others = caption.trim() && caption.trim() !== more.caption;
+			const all = {caption: caption.trim() ? caption : more.caption, text: [text.trim() && text, others && more.caption, more.text].filter(Boolean).join("\n\n")};
+			put(Object.assign({title: DRAFT}, all));
+			// TiddlyWiki does not touch a field in which the user is writing
+			if(input) { input.value = all.text; shown.doc.querySelector("input").value = all.caption; }
+		}
 		if(input) { input.focus(); }
 	});
 	// From the share menu and the widget on Android

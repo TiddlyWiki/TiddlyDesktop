@@ -45,6 +45,8 @@ function syncing() {
 	return devices = devices || require("./brain/devices")({data, keeper, tell, platform: "android", name: () => options().DeviceName || called, folder: () => options().SyncFolder || path.join(documents, "TiddlyDesktop")});
 }
 Object.assign(answers, require("./brain/newer")({program: require("./program.json"), fetch, state, tell, on: () => seen && state.data.settings.quicksilver.Newer !== "no"}).answers);
+// The installation has seen to it that links from other apps open here, see the manifest
+answers.outside = () => "installed";
 // Other programs may write into the wikis, too
 const watcher = keeper.watch(() => [...open.values()].filter(wiki => wiki.kind !== "folder").concat([...servers].filter(([window]) => window !== "backstage").map(([, server]) => ({kind: "folder", server}))));
 // Copies that were left behind when Android ended the app

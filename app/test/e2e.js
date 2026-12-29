@@ -43,6 +43,15 @@ if(group === "lifecycle") {
 	// As the file managers of Linux write it
 	process.argv.push(pathToFileURL(seeded).href);
 }
+// Started by a link in another program
+const COOKBOOK = path.join(WORK, "Kochbuch ü.html"), SECRET = path.join(WORK, "Secret.html");
+if(group === "called") {
+	fs.mkdirSync(TIDDLERS, {recursive: true});
+	for(const file of [COOKBOOK, SECRET]) { fs.copyFileSync(EMPTY, file); }
+	fs.writeFileSync(path.join(TIDDLERS, "a.tid"), "title: " + require("../src/brain/address").format("file", COOKBOOK) + "\ntags: wikilist wikifile\n\n");
+	process.env.XDG_DATA_HOME = path.join(WORK, "share");
+	process.argv.push("tiddlydesktop:Kochbuch%20%C3%BC.html#Pancakes%20%26%20more", SECRET);
+}
 // Two wikis that open at the start, and one that is not there any more
 const DAILY = ["Täglich", "Auch", "Weg"].map(name => path.join(WORK, name + ".html"));
 if(group === "start" || group === "start-alone") {
@@ -1879,6 +1888,10 @@ async function links() {
 	await page("Object.assign(document.querySelector('.td-search input'), {value: 'Flour'}).dispatchEvent(new Event('input', {bubbles: true})); 1");
 	await until(() => page("document.querySelector('.td-found-row .td-copy-link').click() || 1"), 6000);
 	ok("a search result gives its link", await until(async() => (await electron.clipboard.readText()).startsWith("[ext[Pan"), 4000));
+	await page("document.querySelectorAll('.td-found-row')[0].querySelectorAll('.td-copy-link')[1].click(); 1");
+	ok("or its address, for other programs", await until(async() => /^tiddlydesktop:[^\s"]+#Pan[^\s"]*$/.test(await electron.clipboard.readText()), 4000), await electron.clipboard.readText());
+	const html = electron.ClipboardItem ? await (await electron.clipboard.read())[0].getType("text/html").then(b => b.text()) : electron.clipboard.readHTML();
+	ok("which is a link with a name in an e-mail", /<a href="tiddlydesktop:[^"]+#Pan[^"]*">Pan[^<]*<\/a>/.test(html), html);
 	for(const w of [n, b, c]) { await close(w); }
 }
 
@@ -2555,6 +2568,77 @@ async function options() {
 	}
 }
 
+// What other programs and web pages can do with links to this one
+async function called() {
+	const NOTE = "$:/Quicksilver/Note", INBOX = "$tw.wiki.getTiddlersWithTag('$:/Quicksilver/Inbox')", from = (...args) => app.emit("second-instance", {}, [process.execPath, ...args], WORK), wiki = () => shell.windows.get(COOKBOOK),
+		at = title => until(async() => wiki() && await js(wiki(), "$tw.wiki.getTiddlerList('$:/StoryList')[0]") === title, 8000), note = () => sees(NOTE, "[document.querySelector('input').value, document.querySelector('textarea').value]");
+	ok("a link starts the program, and opens the tiddler", await at("Pancakes & more"));
+	ok("the wiki list is there, too", shell.family.has(LIST) && win(LIST).isVisible());
+	from("TIDDLYDESKTOP://kochbuch%20u%CC%88.html#Waffles", "--note", SECRET);
+	ok("the next one goes to the same window", await at("Waffles") && shell.windows.size === 1);
+	await sleep(300);
+	ok("nothing beside a link counts", !shell.windows.has(SECRET) && !shell.family.has("backstage://" + NOTE));
+	answers.box = 1;
+	for(const link of ["Secret.html#x", "../Secret.html", encodeURIComponent(SECRET), pathToFileURL(SECRET).href, "", "//", "wiki/"]) {
+		const before = asked.length;
+		from("tiddlydesktop:" + link);
+		ok("a wiki that is not in the list stays closed: " + link.slice(0, 20), await until(() => asked.length > before, 3000) && shell.windows.size === 1, JSON.stringify(asked.slice(before)));
+	}
+	answers.box = 0;
+
+	const make = o => "tiddlydesktop://note?" + new URLSearchParams(o);
+	from(make({title: "A  page\n&", text: NASTY + "\n\u0000second", url: "https://example.org/a?b=1&c=2#d"}));
+	ok("a page comes into a new note", await until(async() => shell.family.has("backstage://" + NOTE) && win("backstage://" + NOTE).isVisible() && (await note()).join() === "A page &," + NASTY + "\nsecond\n\nhttps://example.org/a?b=1&c=2#d", 5000), JSON.stringify(await note()));
+	ok("nobody but the user keeps it", await page(INBOX + ".length") === 0);
+	from("tiddlydesktop:note?text=1%2B1&url=javascript:alert(1)&title=Other");
+	ok("what is written there already stays", await until(async() => (await note())[1].endsWith("\n\nOther\n\n1+1"), 3000) && (await note())[0] === "A page &", JSON.stringify(await note()));
+	await sees(NOTE, "document.querySelector('.td-primary').click() || 1");
+	ok("then it is in the inbox", await until(async() => await page(INBOX + ".length") === 1, 3000) && await until(() => page("(e => !!e && e.innerText.includes('<img src=x') && !e.querySelector('img') && !window.pwned)(document.querySelector('.td-inbox'))"), 3000));
+	await electron.clipboard.writeText("a long text");
+	from(make({title: "Long", url: "https://example.org/", clipboard: "1"}));
+	ok("a long text comes in the clipboard", await until(async() => (await note()).join() === "Long,a long text\n\nhttps://example.org/", 4000), JSON.stringify(await note()));
+	await sees(NOTE, "document.querySelector('.td-primary').click() || 1");
+
+	// The bookmark, in a page of its own
+	const browser = new BrowserWindow({show: true}), {read, BOOKMARK} = require("../src/brain/outside-links"), gone = [];
+	browser.webContents.on("will-navigate", (event, url) => { event.preventDefault(); gone.push(url); });
+	const server = http.createServer((q, r) => r.end("<!doctype html><meta charset=utf-8><title>Ein Blatt & mehr</title><p id=a>Grüße\n<b>aus</b> 50%</p><p id=b>" + "wörter ".repeat(600) + "</p>"));
+	await new Promise(done => server.listen(0, "127.0.0.1", done));
+	const place = "http://127.0.0.1:" + server.address().port + "/x?y=%20z#t";
+	await browser.loadURL(place);
+	browser.focus();
+	browser.webContents.focus();
+	const click = id => browser.webContents.executeJavaScript((id ? "getSelection().selectAllChildren(" + id + ");" : "getSelection().removeAllRanges();") + BOOKMARK.replace("javascript:", ""), true), last = async n => { await until(() => gone.length === n, 3000); return JSON.stringify((read(gone[n - 1] || "") || {}).note); };
+	await click("");
+	ok("the bookmark sends the page", await last(1) === JSON.stringify({caption: "Ein Blatt & mehr", text: "", url: place, clipboard: false}), gone.join());
+	await click("a");
+	ok("and what is selected", await last(2) === JSON.stringify({caption: "Ein Blatt & mehr", text: "Grüße aus 50%", url: place, clipboard: false}), gone.join());
+	await click("b");
+	ok("a long one through the clipboard, for Windows passes no long addresses on", await last(3) === JSON.stringify({caption: "Ein Blatt & mehr", text: "", url: place, clipboard: true}) && gone[2].length < 2000 && (await electron.clipboard.readText()).trim() === "wörter ".repeat(600).trim(), gone[2] + " | " + (await electron.clipboard.readText()).slice(0, 80));
+	browser.destroy();
+	server.close();
+
+	// The settings, and what the system is told
+	const SETTINGS = "$:/TiddlyDesktop/Settings", tick = "document.querySelector('.tc-checkbox input')";
+	await page("[...document.querySelectorAll('.td-toolbar button')].find(b => b.textContent.trim() === 'Settings').click(); 1");
+	await sees(SETTINGS, "!!document.querySelector('.tc-table-of-contents') || document.links.length > 5");
+	await back("$tw.wiki.addTiddler({title: '$:/temp/setings/toc/selectedTiddler', text: '$:/TiddlyDesktop/Settings/Outside'}); 1");
+	await sees(SETTINGS, "[...document.querySelectorAll('button')].find(b => /for the bookmark/.test(b.textContent)).click() || 1");
+	ok("the bookmark can be copied", await until(async() => await electron.clipboard.readText() === BOOKMARK, 3000));
+	if(process.platform === "linux" && require("child_process").spawnSync("xdg-mime", ["--version"]).status === 0) {
+		const file = path.join(WORK, "share", "applications", "tiddlydesktop-quicksilver-links.desktop");
+		if(await until(() => sees(SETTINGS, "!!" + tick), 3000)) {
+			ok("nothing is changed in the system without the user", !fs.existsSync(file) && await sees(SETTINGS, "!" + tick + ".checked"));
+			await sees(SETTINGS, tick + ".click() || 1");
+			ok("the system sends the links here", await until(() => sees(SETTINGS, tick + ".checked"), 6000) && /^Exec=\S.+ %u$/m.test(fs.readFileSync(file, "utf8")) && shell.state.data.links === true);
+			if(process.env.PICTURES) { await sleep(400); fs.writeFileSync(path.join(process.env.PICTURES, "outside.png"), (await win("backstage://" + SETTINGS).webContents.capturePage()).toPNG()); }
+			await sees(SETTINGS, tick + ".click() || 1");
+			ok("until the user takes it back", await until(async() => !fs.existsSync(file) && await sees(SETTINGS, "!" + tick + ".checked"), 6000));
+		} else { if(process.env.PICTURES) { fs.writeFileSync(path.join(process.env.PICTURES, "outside-none.png"), (await win("backstage://" + SETTINGS).webContents.capturePage()).toPNG()); } console.log("NOTE another program has these links here"); }
+	}
+	await wiki() && close(wiki());
+}
+
 // The wiki list says when there is a newer version of the program
 async function newer() {
 	await until(() => shell.ready);
@@ -2805,7 +2889,7 @@ async function start() {
 }
 
 const GROUPS = {
-	reports, options, newer, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	reports, options, newer, called, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

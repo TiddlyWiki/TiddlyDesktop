@@ -5,6 +5,7 @@ import android.app.Activity
 import android.app.ActivityManager
 import android.content.Intent
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import org.json.JSONObject
 import java.io.File
@@ -31,9 +32,14 @@ class MainActivity : Screen() {
     }
     /** From the menu that a long press on the app's icon opens. */
     private fun wanted(intent: Intent) {
-        if (intent.action != "search") return
+        val action = intent.action
+        if (action != "search" && action != "link") return
         intent.action = Intent.ACTION_MAIN
-        Shell.tell("search", null)
+        if (action == "search") return Shell.tell("search", null)
+        // Back from the list of recent apps, Android brings the old intent again
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        // From another app. Which wikis there are, the backstage wiki knows, see links.js.
+        Shell.tell("link", mapOf("link" to intent.getStringExtra("link"), "from" to null))
     }
     // Leaves the app without ending it, as Android does by itself from version 12
     override fun back() { moveTaskToBack(true) }
@@ -248,8 +254,27 @@ class WikiActivity : Screen() {
 class OpenActivity : Activity() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
+        if (intent.data?.scheme.equals("tiddlydesktop", true)) { follow(intent.dataString!!); return finish() }
         val path = intent.data?.let { Paths.of(this, it) }
         if (path != null) Shell.open(null, path) else android.widget.Toast.makeText(this, say("Phone/NoPath"), android.widget.Toast.LENGTH_LONG).show()
         finish()
+    }
+
+    /**
+     * A link from any other app, or from a web page, see outside-links.js in the brain: a new note, which the user sees and keeps or not, or a tiddler in a wiki of the list.
+     */
+    private fun follow(link: String) {
+        if (link.length > 200_000) return
+        if (!NOTE.containsMatchIn(link)) return startActivity(Intent(this, MainActivity::class.java).setAction("link").putExtra("link", link).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        val asked = Uri.parse(link.replace(NOTE, "tiddlydesktop://note?"))
+        fun of(name: String) = asked.getQueryParameter(name).orEmpty().trim()
+        val url = of("url").takeIf { ADDRESS.matches(it) }.orEmpty()
+        startActivity(Intent(this, NoteActivity::class.java).setAction(Intent.ACTION_SEND).setType("text/plain").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .putExtra(Intent.EXTRA_SUBJECT, of("title").replace(Regex("\\s+"), " ").take(300)).putExtra(Intent.EXTRA_TEXT, listOf(of("text"), url).filter { it.isNotEmpty() }.joinToString("\n\n"))
+            .putExtra("clipboard", of("text").isEmpty() && of("clipboard") == "1"))
+    }
+    private companion object {
+        val NOTE = Regex("^tiddlydesktop:(?://)?note/?\\?", RegexOption.IGNORE_CASE)
+        val ADDRESS = Regex("https?://\\S+", RegexOption.IGNORE_CASE)
     }
 }

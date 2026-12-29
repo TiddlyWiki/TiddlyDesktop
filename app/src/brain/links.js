@@ -46,9 +46,13 @@ function addressOf(wiki, title, from, wikis) {
 	return found && found.wiki.path === wiki.path ? address : pathToFileURL(wiki.path).href.replace(/[\s|[\]()'^]/g, code) + (title ? "#" + encode(title).replace(/:/g, code) : "");
 }
 
-// For the wiki list: {url, title}, or {url: null, name, title}. A wiki that lies beside the one with the link need not be in the list.
+/*
+For the wiki list: {url, title}, or {url: null, name, title}. A wiki that lies beside the one with the link need not be in the list.
+Without `from`, the link comes from another program. Then only the wikis in the list count, and only by their names.
+*/
 function target(link, from, urls) {
-	const at = url => { const a = parse(url, isFolder); return a && a.pathname ? {path: path.resolve(a.pathname), url} : null; }, source = at(from), found = source && find(link, source.path, urls.map(at).filter(Boolean));
+	const at = url => { const a = parse(url, isFolder); return a && a.pathname ? {path: path.resolve(a.pathname), url} : null; }, source = from ? at(from) : null,
+		found = (source || SCHEME.test(link)) && find(link, source ? source.path : "", urls.map(at).filter(Boolean));
 	if(found) { return {url: found.wiki.url, title: found.title}; }
 	const {name, title} = split(link);
 	let file = null;

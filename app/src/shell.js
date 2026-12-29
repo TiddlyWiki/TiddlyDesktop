@@ -2,11 +2,11 @@
 The desktop shell: wiki windows, the windows of the backstage wiki, menus, dialogs, and the messages between them.
 */
 "use strict";
-const {app, BrowserWindow, Menu, Tray, clipboard, dialog, globalShortcut, ipcMain, nativeImage, nativeTheme, net, session, shell: os} = require("electron"),
+const {app, BrowserWindow, Menu, Tray, clipboard, ClipboardItem, dialog, globalShortcut, ipcMain, nativeImage, nativeTheme, net, session, shell: os} = require("electron"),
 	crypto = require("crypto"), fs = require("fs"), path = require("path"), {hostname} = require("os"), {pathToFileURL, fileURLToPath} = require("url"),
 	{format, written} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
 	{FolderServer, stopAll, release, edited} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"), askPage = require("./ask-page"),
-	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {iconAt} = require("./brain/icon"), {split} = require("./brain/links"), library = require("./brain/library"), pick = require("./pick"), earlier = require("./brain/earlier"), createView = require("./view"), texts = require("./brain/texts"), {say} = texts;
+	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {iconAt} = require("./brain/icon"), {split} = require("./brain/links"), library = require("./brain/library"), pick = require("./pick"), earlier = require("./brain/earlier"), createView = require("./view"), outside = require("./brain/outside-links"), scheme = require("./scheme"), texts = require("./brain/texts"), {say} = texts;
 
 const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"),
 	ICON = path.join(__dirname, "icon.png"), BACKSTAGE_PAGE = pathToFileURL(path.join(__dirname, "backstage", "backstage.html")).href, BACKSTAGE = "backstage", LIST = "backstage://WikiListWindow",
@@ -603,6 +603,21 @@ const windowAnswers = {
 	// The languages whose spelling can be checked, and those that are
 	spelling: async() => ({all: session.defaultSession.availableSpellCheckerLanguages, now: session.defaultSession.getSpellCheckerLanguages()}),
 	"copy-text": text => { clipboard.writeText(String(text)); return null; },
+	// For other programs. Those that know more than plain text get a link with the name of the tiddler.
+	"copy-address": async(url, title) => {
+		const text = answers["address-text"](url, title), safe = s => s.replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
+		const html = "<a href=\"" + safe(text) + "\">" + safe(title || path.basename(wikiAt(url).path)) + "</a>";
+		// From Electron 45 on, as in the browser
+		await clipboard.write(ClipboardItem ? [new ClipboardItem({"text/plain": text, "text/html": html})] : {text, html});
+		return null;
+	},
+	// Whether links from other programs open here
+	outside: () => scheme.state(),
+	"outside-set": async on => {
+		state.set("links", !!on);
+		return scheme.set(!!on);
+	},
+	"copy-bookmark": async() => { await clipboard.writeText(outside.BOOKMARK); return null; },
 	"copy-link": async(url, title) => { clipboard.writeText(answers["link-text"](url, title)); return null; },
 	"history-back": async(url, n) => {
 		const record = await opened(url);
@@ -641,8 +656,15 @@ function syncing() {
 
 const NOTE = "backstage://$:/Quicksilver/Note", everywhere = {
 	search() { showWikiList(); tell("search"); },
-	note() { startBackstage(); tell("open", NOTE); tell("note"); }
+	note(more) { startBackstage(); tell("open", NOTE); tell("note", more); }
 };
+// Another program has opened a link with this one. Which wikis there are, the backstage wiki knows.
+async function fromOutside(address) {
+	const {link, note} = outside.read(address) || {};
+	// Electron gives it at once, and from version 45 on after a moment
+	if(note) { everywhere.note(outside.compose(note, note.clipboard ? await clipboard.readText() : "")); }
+	if(link) { startBackstage(); tell("link", {link, from: null}); }
+}
 let keys = "";
 // The system decides whether we get a key, so the settings say what has become of it
 function hotkeys() {
@@ -775,7 +797,7 @@ function trayMenu() {
 		{label: "TiddlyDesktop v" + app.getVersion(), enabled: false},
 		{label: say("Menu/WikiList"), click: showWikiList},
 		{label: say("Tray/Search"), click: everywhere.search},
-		{label: say("Tray/NewNote"), click: everywhere.note},
+		{label: say("Tray/NewNote"), click: () => everywhere.note()},
 		{label: say("Tray/Settings"), click: open("backstage://$:/TiddlyDesktop/Settings")},
 		{type: "separator"},
 		{label: say("Tray/Help"), click: open("backstage://$:/TiddlyDesktop/Help")},
@@ -881,7 +903,8 @@ function start(options) {
 	// Nobody waits for the tray icon, so it comes after the window
 	setTimeout(() => { started = true; showTray(); }, 400);
 	setTimeout(hotkeys, 1000);
-	return {openPaths, showWikiList, everywhere};
+	if(state.data.links) { setTimeout(() => scheme.again().catch(e => console.error(e.message)), 5000); }
+	return {openPaths, showWikiList, everywhere, fromOutside};
 }
 
 module.exports = {start, openPaths, createWiki, clone, actions, everywhere, windows, family, get care() { return care; }, get newer() { return newer; }, get view() { return view; }, get tray() { return tray; }, get state() { return state; }, get devices() { return devices; }, get ready() { return ready; }};

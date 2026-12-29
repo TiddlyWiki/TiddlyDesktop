@@ -153,6 +153,9 @@ Links/HintPhone: Pro facer un ligamine, tene tu digito sur le texto que tu scrib
 Links/Copy: Copia ligamine
 Links/CopyHint: Copia un ligamine a iste nota, pro un altere wiki
 
+Links/Address: Copiar le adresse
+Links/AddressHint: Copia le adresse de iste nota, pro un e-mail o un altere programma
+
 Merge/Window: Duo versiones de $1
 Merge/Whole: Alique altere ha cambiate le file de iste wiki post que tu lo aperiva. Le duo versiones non pote esser comparate, proque le notas es codificate o le file ha un altere forma.
 Merge/KeepBoth: Conserva ambes
@@ -327,6 +330,13 @@ Settings/UserConfig/Text: In iste dossier ~TiddlyDesktop conserva su configurati
 Settings/UserConfig/Open: Aperi le dossier de configuration del usator
 
 Settings/WikiListTitle: Titulo del fenestra con le lista de wikis
+
+Settings/Outside: Ligamines e paginas web
+Settings/Outside/Text: Le inveloppe al latere de un nota trovate copia su adresse. In un e-mail, un calendario o un lista de cargas, iste adresse es un ligamine que aperi le nota, in omne apparato que ha un wiki del mesme nomine in su lista.
+Settings/Outside/Open: Aperir tal ligamines de altere programmas con TiddlyDesktop
+Settings/Outside/Page: Guardar paginas web
+Settings/Outside/PageText: Crea un nove marcapaginas in tu navigator e colla iste adresse in illo. Quando tu clicca super le marcapaginas, un nove annotation se aperi con le pagina que tu lege e lo que tu ha seligite in illo.
+Settings/Outside/Copy: Copiar le adresse pro le marcapaginas
 
 Settings/Permissions: Permissiones
 Settings/Permissions/Text: Isto es lo que tu ha permittite a tu wikis foras de lor proprie dossiers. Si tu retira alique, on te demanda de novo le proxime vice que tu aperi le wiki e illo ha besonio de isto.

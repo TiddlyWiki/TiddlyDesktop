@@ -43,6 +43,8 @@
     "electronLanguages": ["en-US"],
     "toolsets": { "appimage": "1.0.3" },
     "fileAssociations": [{ "ext": ["html", "htm", "tw", "twd"], "name": "TiddlyWiki", "role": "Editor", "rank": "Alternate" }],
+    "protocols": { "name": "Tiddlers", "schemes": ["tiddlydesktop"] },
+    "nsis": { "include": "./scripts/windows-links.nsh" },
     "afterAllArtifactBuild": "./scripts/tar.js",
     "linux": { "target": ["AppImage", "deb"], "category": "Office", "icon": "../icons/app-icon512.png", "syncDesktopName": true, "desktop": { "entry": { "Name": "TiddlyDesktop Quicksilver" } }, "synopsis": "A home for TiddlyWiki on the desktop", "maintainer": "TiddlyWiki community (https://github.com/TiddlyWiki/TiddlyDesktop)" },
     "deb": {

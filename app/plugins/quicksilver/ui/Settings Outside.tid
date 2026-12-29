@@ -1,0 +1,21 @@
+title: $:/TiddlyDesktop/Settings/Outside
+caption: {{$:/language/TiddlyDesktop/Settings/Outside}}
+tags: $:/TiddlyDesktop/Settings
+
+\define say(key) <$text text={{$:/language/TiddlyDesktop/Settings/Outside/$key$}}/>
+{{$:/language/TiddlyDesktop/Settings/Outside/Text}}
+
+<$list filter="[{$:/temp/Quicksilver/outside}match[on]] [{$:/temp/Quicksilver/outside}match[off]]" variable="now">
+
+<$checkbox filter="[<now>match[on]]" checkactions="""<$action-sendmessage $message="quicksilver-outside-set" $param="yes"/>""" uncheckactions="""<$action-sendmessage $message="quicksilver-outside-set" $param="no"/>"""> <<say Open>></$checkbox>
+
+</$list>
+<$list filter="[{$:/temp/Quicksilver/platform}match[computer]]" variable="ignore">
+
+!! <<say Page>>
+
+{{$:/language/TiddlyDesktop/Settings/Outside/PageText}}
+
+<$button class="td-button" message="quicksilver-outside-bookmark"><$list filter="[{$:/temp/Quicksilver/copied}match[bookmark]]" variable="ignore" emptyMessage=<<say Copy>>><$text text={{$:/language/TiddlyDesktop/Settings/Devices/Copied}}/></$list></$button>
+
+</$list>

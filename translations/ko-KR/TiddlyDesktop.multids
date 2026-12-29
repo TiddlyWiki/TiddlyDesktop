@@ -152,6 +152,9 @@ Links/HintPhone: 링크를 만들려면 작성 중인 텍스트를 길게 누르
 Links/Copy: 링크 복사
 Links/CopyHint: 다른 위키에 넣을 수 있도록 이 티들러의 링크를 복사합니다
 
+Links/Address: 주소 복사
+Links/AddressHint: 이메일이나 다른 프로그램에 넣을 수 있도록 이 티들러의 주소를 복사합니다
+
 Merge/Window: “$1” 위키의 두 버전
 Merge/Whole: 이 위키를 연 뒤에 다른 곳에서 위키 파일이 변경되었습니다. 티들러가 암호화되어 있거나 파일의 형식이 달라서 두 버전을 비교할 수 없습니다.
 Merge/KeepBoth: 둘 다 유지
@@ -322,6 +325,13 @@ Settings/UserConfig/Text: ~TiddlyDesktop이 내부 설정을 저장하는 폴더
 Settings/UserConfig/Open: 사용자 설정 폴더 열기
 
 Settings/WikiListTitle: 위키 목록 창의 제목
+
+Settings/Outside: 링크와 웹 페이지
+Settings/Outside/Text: 검색으로 찾은 티들러 옆의 봉투는 그 주소를 복사합니다. 이메일, 캘린더, 할 일 목록에서 이 주소는 티들러를 여는 링크가 되며, 같은 이름의 위키가 목록에 있는 모든 기기에서 작동합니다.
+Settings/Outside/Open: 다른 프로그램의 이런 링크를 TiddlyDesktop으로 열기
+Settings/Outside/Page: 웹 페이지 보관
+Settings/Outside/PageText: 브라우저에서 새 북마크를 만들고 이 주소를 붙여 넣으세요. 북마크를 클릭하면 읽고 있는 페이지와 거기서 선택한 내용이 담긴 새 메모가 열립니다.
+Settings/Outside/Copy: 북마크용 주소 복사
 
 Settings/Permissions: 권한
 Settings/Permissions/Text: 위키 자체 폴더 밖에서 허용한 항목입니다. 권한을 취소하면 다음에 위키를 열어 그 권한이 필요할 때 다시 묻습니다.

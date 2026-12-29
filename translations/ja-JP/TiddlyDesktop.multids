@@ -152,6 +152,9 @@ Links/HintPhone: リンクを作るには、入力中のテキストを長押し
 Links/Copy: リンクをコピー
 Links/CopyHint: 他の Wiki で使えるように、この Tiddler へのリンクをコピーします
 
+Links/Address: アドレスをコピー
+Links/AddressHint: メールや他のプログラムで使えるように、この Tiddler のアドレスをコピーします
+
 Merge/Window: 「$1」の 2 つのバージョン
 Merge/Whole: この Wiki を開いた後に、ファイルが別のところで変更されました。Tiddler が暗号化されているか、ファイルの形式が異なるため、2 つを比較できません。
 Merge/KeepBoth: 両方を残す
@@ -322,6 +325,13 @@ Settings/UserConfig/Text: ~TiddlyDesktop が内部の設定を保存するフォ
 Settings/UserConfig/Open: ユーザー設定フォルダーを開く
 
 Settings/WikiListTitle: Wiki 一覧ウィンドウのタイトル
+
+Settings/Outside: リンクと Web ページ
+Settings/Outside/Text: 検索で見つかった Tiddler の横にある封筒は、そのアドレスをコピーします。メール、カレンダー、タスクリストの中では、このアドレスは Tiddler を開くリンクになります。同じ名前の Wiki が一覧にある端末なら、どれでも開けます。
+Settings/Outside/Open: 他のプログラムにあるこのようなリンクを TiddlyDesktop で開く
+Settings/Outside/Page: Web ページを残す
+Settings/Outside/PageText: ブラウザーで新しいブックマークを作り、このアドレスを貼り付けてください。ブックマークをクリックすると、読んでいるページとそこで選択した部分が入った新しいメモが開きます。
+Settings/Outside/Copy: ブックマーク用のアドレスをコピー
 
 Settings/Permissions: 許可
 Settings/Permissions/Text: Wiki 自身のフォルダーの外で許可した内容です。取り消すと、次に Wiki を開いてそれが必要になったときに、もう一度確認されます。

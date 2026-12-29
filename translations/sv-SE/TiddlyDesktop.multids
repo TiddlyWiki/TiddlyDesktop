@@ -153,6 +153,9 @@ Links/HintPhone: Så här gör du en länk: Håll fingret på texten som du hål
 Links/Copy: Kopiera länk
 Links/CopyHint: Kopiera en länk till denna tiddler, för en annan wiki
 
+Links/Address: Kopiera adress
+Links/AddressHint: Kopiera adressen till denna tiddler, för ett mejl eller ett annat program
+
 Merge/Window: Två versioner av $1
 Merge/Whole: Wikins fil har ändrats från annat håll sedan du öppnade wikin. De två versionerna går inte att jämföra, eftersom innehållet är krypterat eller filen har en annan form.
 Merge/KeepBoth: Behåll båda
@@ -327,6 +330,13 @@ Settings/UserConfig/Text: I denna mapp sparar ~TiddlyDesktop sin konfiguration. 
 Settings/UserConfig/Open: Öppna konfigurationsmappen
 
 Settings/WikiListTitle: Rubrik på fönstret med wikilistan
+
+Settings/Outside: Länkar och webbsidor
+Settings/Outside/Text: Kuvertet bredvid en tiddler som du har hittat kopierar dess adress. I ett mejl, en kalender eller en uppgiftslista är adressen en länk som öppnar tiddlern, på varje enhet som har en wiki med samma namn i sin lista.
+Settings/Outside/Open: Öppna sådana länkar från andra program med TiddlyDesktop
+Settings/Outside/Page: Spara webbsidor
+Settings/Outside/PageText: Skapa ett nytt bokmärke i din webbläsare och klistra in den här adressen i det. När du klickar på bokmärket öppnas en ny anteckning med sidan du läser och det du har markerat där.
+Settings/Outside/Copy: Kopiera adressen till bokmärket
 
 Settings/Permissions: Behörigheter
 Settings/Permissions/Text: Detta har du tillåtit dina wikier utanför deras egna mappar. Om du tar tillbaka något får du frågan igen nästa gång du öppnar wikin och den behöver det.

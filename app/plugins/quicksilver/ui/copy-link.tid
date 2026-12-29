@@ -6,4 +6,8 @@ title: $:/Quicksilver/ui/copy-link
 <$action-sendmessage $message="quicksilver-copy-link" wiki={{!!wiki}} tiddler={{!!tiddler}}/>
 <$list filter="[{$:/temp/Quicksilver/copied}match<address>]" variable="ignore" emptyMessage="{{$:/core/images/link}}">{{$:/core/images/done-button}}</$list>
 </$button>
+<$button class="tc-btn-invisible td-copy-link" tooltip={{$:/language/TiddlyDesktop/Links/AddressHint}} aria-label={{$:/language/TiddlyDesktop/Links/Address}}>
+<$action-sendmessage $message="quicksilver-copy-link" $param="address" wiki={{!!wiki}} tiddler={{!!tiddler}}/>
+<$list filter="[{$:/temp/Quicksilver/copied}removeprefix[address]match<address>]" variable="ignore" emptyMessage="{{$:/core/images/mail}}">{{$:/core/images/done-button}}</$list>
+</$button>
 </$let>

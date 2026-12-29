@@ -154,6 +154,9 @@ Links/HintPhone: Per creare un link, tieni il dito premuto sul testo che stai sc
 Links/Copy: Copia link
 Links/CopyHint: Copia un link a questo frammento, per un altro wiki
 
+Links/Address: Copia indirizzo
+Links/AddressHint: Copia l’indirizzo di questo frammento, per un’e-mail o un altro programma
+
 Merge/Window: Due versioni di “$1”
 Merge/Whole: Il file di questo wiki è stato modificato altrove da quando l’hai aperto. Le due versioni non si possono confrontare, perché i frammenti sono cifrati o il file ha un’altra forma.
 Merge/KeepBoth: Conserva entrambe
@@ -328,6 +331,13 @@ Settings/UserConfig/Text: In questa cartella ~TiddlyDesktop salva la sua configu
 Settings/UserConfig/Open: Apri la cartella di configurazione
 
 Settings/WikiListTitle: Titolo della finestra con l’elenco dei wiki
+
+Settings/Outside: Link e pagine web
+Settings/Outside/Text: La busta accanto a un frammento trovato ne copia l’indirizzo. In un’e-mail, in un calendario o in un elenco di attività, questo indirizzo è un link che apre il frammento, su ogni dispositivo che ha nell’elenco un wiki con lo stesso nome.
+Settings/Outside/Open: Apri con TiddlyDesktop questi link da altri programmi
+Settings/Outside/Page: Conservare pagine web
+Settings/Outside/PageText: Crea un nuovo segnalibro nel browser e incolla lì questo indirizzo. Quando fai clic sul segnalibro si apre una nuova nota con la pagina che stai leggendo e con ciò che vi hai selezionato.
+Settings/Outside/Copy: Copia l’indirizzo per il segnalibro
 
 Settings/Permissions: Permessi
 Settings/Permissions/Text: Questo è ciò che hai consentito ai tuoi wiki al di fuori delle loro cartelle. Se revochi qualcosa, ti verrà chiesto di nuovo la prossima volta che apri il wiki e ne ha bisogno.

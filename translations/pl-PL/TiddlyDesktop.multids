@@ -160,6 +160,9 @@ Links/HintPhone: Aby utworzyć link, przytrzymaj palec na tekście, który pisze
 Links/Copy: Kopiuj link
 Links/CopyHint: Skopiuj link do tego tiddlera, aby wkleić go w innej wiki
 
+Links/Address: Kopiuj adres
+Links/AddressHint: Skopiuj adres tego tiddlera, do e-maila lub innego programu
+
 Merge/Window: Dwie wersje wiki „$1”
 Merge/Whole: Odkąd ta wiki jest otwarta, jej plik został zmieniony gdzie indziej. Tych dwóch wersji nie można porównać, bo tiddlery są zaszyfrowane albo plik ma inną postać.
 Merge/KeepBoth: Zachowaj obie
@@ -342,6 +345,13 @@ Settings/UserConfig/Text: W tym folderze ~TiddlyDesktop przechowuje swoją konfi
 Settings/UserConfig/Open: Otwórz folder konfiguracji
 
 Settings/WikiListTitle: Tytuł okna z listą wiki
+
+Settings/Outside: Linki i strony internetowe
+Settings/Outside/Text: Koperta obok znalezionego tiddlera kopiuje jego adres. W e-mailu, kalendarzu lub na liście zadań ten adres jest linkiem, który otwiera tiddler na każdym urządzeniu mającym na liście wiki o tej samej nazwie.
+Settings/Outside/Open: Otwieraj takie linki z innych programów w TiddlyDesktop
+Settings/Outside/Page: Zachowywanie stron internetowych
+Settings/Outside/PageText: Utwórz w przeglądarce nową zakładkę i wklej do niej ten adres. Kliknięcie zakładki otwiera nową notatkę ze stroną, którą czytasz, i z tym, co na niej zaznaczono.
+Settings/Outside/Copy: Kopiuj adres do zakładki
 
 Settings/Permissions: Uprawnienia
 Settings/Permissions/Text: Na to zezwolono twoim wiki poza ich własnymi folderami. Jeśli coś cofniesz, pytanie pojawi się ponownie, gdy następnym razem otworzysz wiki i będzie tego potrzebować.

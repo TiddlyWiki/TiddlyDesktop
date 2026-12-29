@@ -12,7 +12,7 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 	const keeper = createKeeper({data, settings: () => state.data.settings, tell, saved, boot: require.resolve("tiddlywiki/boot/boot.js"),
 		arrived: (file, how) => { for(const record of recordsAt(file)) { arrived(record, how); } }, pictures: (file, places) => { for(const record of recordsAt(file)) { if(record.isLive) { inPage(record, "pictures", places).catch(() => { /* the window has been closed meanwhile */ }); } } }}),
 		recordsAt = file => [...byContents.values()].filter(record => path.resolve(record.path) === path.resolve(file)), option = (name, fallback) => state.data.settings.quicksilver[name] || fallback, pictureOf = record => path.join(data, "pictures", record.id + ".jpg");
-	const source = "({" + Object.entries(tasks).map(([name, f]) => (/^\w+\(/.test(f) ? "" : name + ": ") + f).join(",\n") + "})",
+	const source = "({" + Object.entries(tasks).map(([name, f]) => (/^(?:async )?\w+\(/.test(f) ? "" : name + ": ") + f).join(",\n") + "})",
 		inPage = (record, name, ...args) => askPage(record.win.webContents, source + "." + name + "(" + args.map(a => JSON.stringify(a)).join(",") + ")");
 
 	// ---- A picture in front of the page ----

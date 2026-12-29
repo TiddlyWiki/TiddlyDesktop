@@ -161,6 +161,9 @@ Links/HintPhone: Povezavo ustvarite tako, da pridržite prst na besedilu, ki ga 
 Links/Copy: Kopiraj povezavo
 Links/CopyHint: Kopiraj povezavo do tega tiddlerja za drug wiki
 
+Links/Address: Kopiraj naslov
+Links/AddressHint: Kopiraj naslov tega tiddlerja za e-pošto ali drug program
+
 Merge/Window: Dve različici wikija »$1«
 Merge/Whole: Odkar ste odprli ta wiki, je nekaj drugega spremenilo njegovo datoteko. Različic ni mogoče primerjati, ker so tiddlerji šifrirani ali ker ima datoteka drugačno obliko.
 Merge/KeepBoth: Obdrži obe
@@ -343,6 +346,13 @@ Settings/UserConfig/Text: V tej mapi ~TiddlyDesktop hrani svojo konfiguracijo. P
 Settings/UserConfig/Open: Odpri konfiguracijsko mapo
 
 Settings/WikiListTitle: Naslov okna s seznamom wikijev
+
+Settings/Outside: Povezave in spletne strani
+Settings/Outside/Text: Ovojnica ob najdenem tiddlerju kopira njegov naslov. V e-pošti, koledarju ali na seznamu opravil je ta naslov povezava, ki odpre tiddler, in sicer na vsaki napravi, ki ima na seznamu wiki z istim imenom.
+Settings/Outside/Open: Take povezave iz drugih programov odpiraj s TiddlyDesktopom
+Settings/Outside/Page: Shranjevanje spletnih strani
+Settings/Outside/PageText: V brskalniku ustvarite nov zaznamek in vanj prilepite ta naslov. Ko kliknete zaznamek, se odpre nov zapisek s stranjo, ki jo berete, in s tem, kar ste na njej izbrali.
+Settings/Outside/Copy: Kopiraj naslov za zaznamek
 
 Settings/Permissions: Dovoljenja
 Settings/Permissions/Text: To ste svojim wikijem dovolili zunaj njihovih lastnih map. Če kaj prekličete, boste znova vprašani, ko boste wiki naslednjič odprli in bo to potreboval.

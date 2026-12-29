@@ -3,7 +3,7 @@ What the backstage wiki can ask that has nothing to do with windows. The same on
 Wikis are named by their address in the wiki list. boot: where TiddlyWiki's boot.js is.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {parse} = require("./address"), {ask, historyOf} = require("./helper"), {target, addressOf} = require("./links"), {versionOf} = require("./files"), library = require("./library"), {written, compose, nameOf} = require("./address"), {say} = require("./texts");
+const fs = require("fs"), path = require("path"), {parse, linkTo} = require("./address"), {ask, historyOf} = require("./helper"), {target, addressOf} = require("./links"), {versionOf} = require("./files"), library = require("./library"), {written, compose, nameOf} = require("./address"), {say} = require("./texts");
 const isFolder = p => { try { return fs.statSync(p).isDirectory(); } catch(e) { return false; } };
 const wikiAt = url => { const a = parse(url, isFolder); return a && a.pathname ? {path: path.resolve(a.pathname), kind: a.type, url} : null; };
 
@@ -21,6 +21,8 @@ module.exports = (data, boot) => {
 		// The links between these wikis, and where a link in one of them leads to
 		links: urls => ask("links", {wikis: urls.map(wikiAt).filter(Boolean)}),
 		"link-target": (link, from, urls) => target(link, from, urls),
+		// For other programs
+		"address-text": (url, title) => linkTo(wikiAt(url).path, title),
 		"link-text": (url, title) => { const {path} = wikiAt(url); return written(path, title, (versionOf(path) || {}).kind === "classic"); },
 		/*
 		Tiddlers in other wikis than the one at `from`, to link to from there. `whole` are the wikis that are meant themselves, `writing`

@@ -56,6 +56,13 @@
                 <data android:mimeType="text/html" />
                 <data android:mimeType="application/xhtml+xml" />
             </intent-filter>
+            <!-- Links to tiddlers in other apps and in web pages -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="tiddlydesktop" />
+            </intent-filter>
         </activity>
     </application>
 </manifest>
