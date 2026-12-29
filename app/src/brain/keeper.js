@@ -56,6 +56,22 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, p
 		return result;
 	}
 
+	/*
+	What is in the file of an open wiki and not in its page: {set: fields of tiddlers, remove: titles}. null if the page has to be loaded again to have it.
+	When the page has it, took() has to be called. It returns whether that is all, as the file may have been changed once more.
+	*/
+	async function news({kind, guard}) {
+		if(kind !== "tw5" || !guard || guard.encrypted || guard.conflict) { return null; }
+		const {turn, file, copy} = guard, stamp = stampOf(file);
+		// Somebody may ask every two seconds
+		if(!guard.found || guard.found.turn !== turn || guard.found.stamp !== stamp) { guard.found = {turn, stamp, news: await ask("news", {file, copy}).catch(() => null)}; }
+		return guard.found.news;
+	}
+	function took({guard}) {
+		guard.took();
+		return !guard.stale && !guard.changed();
+	}
+
 	// Make an earlier version the present one. The present one is a version itself, and a backup. The page has to be loaded again.
 	async function goBack(wiki, n) {
 		if(wiki.kind === "folder") { throw new Error(say("Save/OneAtATime")); }
@@ -88,7 +104,7 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, p
 	/*
 	A wiki as sync.js wants it. note(change, sum, named) is called right before a change is written, with the sum of the wiki after it, and the places of files that it has
 	not named before, see attachments.js. For a file:
-	Pages that show the wiki do not know of it. The guard brings both together when they save, and arrived() may load them again.
+	Pages that show the wiki do not know of it. The guard brings both together when they save, and arrived() gives them the news() or loads them again.
 	*/
 	const isFolder = wiki => /^wikifolder:/.test(wiki.url), folders = require("./folders")({data, boot, arrived});
 	function copyOf(wiki, note) {
@@ -123,5 +139,5 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, p
 
 	const urisOf = wiki => isFolder(wiki) ? folders.uris(wiki.path) : ask("sync-uris", {file: wiki.path});
 
-	return {keep, loaded, save, goBack, update, plugins, drafts, copyOf, urisOf, folders, pictures};
+	return {keep, loaded, save, news, took, goBack, update, plugins, drafts, copyOf, urisOf, folders, pictures};
 };

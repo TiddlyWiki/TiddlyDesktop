@@ -70,6 +70,9 @@ const calls = {
 		return fresh;
 	},
 	decide({window, choices}) { wikiIn(window).guard.decide(choices); },
+	// What a sync has brought, see bring() in care.js
+	news: async({window}) => { const news = await keeper.news(wikiIn(window)); return news && {set: news.set, remove: news.remove}; },
+	took: ({window}) => keeper.took(wikiIn(window)),
 	beside: ({window}) => wikiIn(window).guard.keepBeside(),
 	"go-back": ({window, n}) => keeper.goBack(wikiIn(window), n),
 	version: ({url, n, target}) => answers["history-text"](url, n).then(text => { saving.writeWiki(target, text); }),

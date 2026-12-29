@@ -1645,7 +1645,8 @@ const groups = {
 			await phone.js(wiki, "document.activeElement&&document.activeElement.blur();window.scrollTo(0,1500);window.same=true;1");
 			desk.save(there, {There: "from the desk"});
 			ok("what is saved there is in the open wiki", await until(() => phone.js(wiki, "$tw.wiki.getTiddlerText('There')==='from the desk'"), 15000));
-			ok("which has been loaded again", !await phone.js(wiki, "window.same"));
+			await sleep(300);
+			ok("which has not been loaded again for it, and has nothing to save", await phone.js(wiki, "window.same===true&&!$tw.saverHandler.isDirty()"));
 			ok("and shows the same place", await until(() => phone.js(wiki, "Math.abs(window.scrollY-1500)<5&&document.querySelector('.tc-title').innerText.trim()==='Long'"), 5000), await phone.js(wiki, "window.scrollY+' '+$tw.wiki.getTiddlerList('$:/StoryList')"));
 			await sleep(700);
 			ok("without a question", !phone.see(/^(?:Load again|Later)$/i));
@@ -1659,8 +1660,14 @@ const groups = {
 			ok("a page with unsaved changes stays as it is", await phone.js(wiki, "window.same===true&&$tw.wiki.getTiddlerText('Unsaved')==='still here'"));
 			await phone.js(wiki, "$tw.rootWidget.dispatchEvent({type:'tm-save-wiki'});1");
 			ok("saved, both are in the file", await until(() => { const t = texts(notes); return t.Unsaved === "still here" && t.There === "from the desk, again"; }, 8000));
-			ok("in the window", await until(() => phone.js(wiki, "$tw.wiki.getTiddlerText('Unsaved')==='still here'&&$tw.wiki.getTiddlerText('There')==='from the desk, again'"), 15000));
+			ok("in the window", await until(() => phone.js(wiki, "window.same===true&&$tw.wiki.getTiddlerText('Unsaved')==='still here'&&$tw.wiki.getTiddlerText('There')==='from the desk, again'"), 15000));
 			ok("and on the computer", await until(() => textsIn(there).Unsaved === "still here", 8000));
+			// What TiddlyWiki reads when it starts
+			await until(() => phone.js(wiki, "!$tw.saverHandler.isDirty()"), 4000);
+			await phone.js(wiki, "document.activeElement&&document.activeElement.blur();window.scrollTo(0,1500);1");
+			desk.save(there, {"$:/SiteTitle": "Our notes"});
+			ok("for a setting of the wiki it is loaded again", await until(() => phone.js(wiki, "!window.same&&$tw.wiki.getTiddlerText('$:/SiteTitle')==='Our notes'"), 15000));
+			ok("at the same place", await until(() => phone.js(wiki, "Math.abs(window.scrollY-1500)<5"), 5000), await phone.js(wiki, "window.scrollY"));
 			ok("still without a question", !phone.see(/^(?:Load again|Later)$/i));
 			phone.back();
 			await gone(notes);

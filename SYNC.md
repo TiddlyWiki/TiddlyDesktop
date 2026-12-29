@@ -150,8 +150,16 @@ in pieces of 1 MB. If the connection breaks, it goes on where it was. In an open
 - **Others stay where they are,** such as photos in the camera's folder. The list says how many.
 - **Limits:** 4 GB for one file, 20,000 files a day from each device, and 300 MB stay free on the disk.
 
-**A wiki that is open** shows what has come as soon as nothing is unsaved, no editor is open and nobody is typing: a file is loaded again at the same place, as after
-its sleep, and without a question. If it has unsaved changes, both are brought together when it is saved. A wiki with a password asks first, as it would need the password again.
+**A wiki that is open** shows what has come without a question. TiddlyWiki 5 gets the tiddlers that are different into the open page: nothing is loaded again, and everything
+else stays as it is. The app compares the file as the page has last known it with the file as it is now, so it does not matter how much has come meanwhile. After that, the page has
+exactly what is in the file, there is nothing to save, and the next save is like any other.
+
+- **With unsaved changes,** both are brought together when the wiki is saved, and the page gets the rest then.
+- **A tiddler with an open draft** is not replaced. Whoever is writing it would write over what has come without knowing of it. So all of it waits until nothing is unsaved, no editor is open
+  and nobody is typing.
+- **What TiddlyWiki reads when it starts** (all that begins with `$:/`, plugins, modules) needs the page to be loaded again, at the same place, as after its sleep. So do Classic, and versions of
+  TiddlyWiki 5 whose way of counting changes we do not know. All from 5.1.0 on that are tested are fine.
+- **A wiki with a password** asks first, as it would need the password again.
 
 ## When
 

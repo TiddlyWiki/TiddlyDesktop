@@ -214,8 +214,9 @@ object Shell {
     }
 
     /**
-     * Pages whose file a sync has written to. They are loaded again at the same place as soon as nobody is in the middle of something. If there
-     * is something unsaved, both are brought together when it is saved, and the page is loaded after that. As on the desktop, see care.js.
+     * Pages whose file a sync has written to. They get the tiddlers that are different. If TiddlyWiki can not take them in while it runs, they are loaded again
+     * at the same place as soon as nobody is in the middle of something. If there is something unsaved, both are brought together when it is saved, and the page
+     * gets the rest after that. As on the desktop, see care.js.
      */
     private val behind = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<Page, Boolean>())
     private var watching = false
@@ -233,12 +234,26 @@ object Shell {
         val screen = page.place as? WikiActivity ?: return false
         return page.live && !page.leaving && page.back == null && page.printed == null && !screen.wide && screen.panel?.shown != true && (screen !== front || android.os.SystemClock.uptimeMillis() - screen.used > 2500) && family.values.none { it.opener === page }
     }
+    /** Not for the main thread. */
+    private fun bring(page: Page): Boolean {
+        val wiki = page.wiki ?: return false
+        if (wiki.kind == "folder" || page.task("dirty") != false) return false
+        val window = mapOf("window" to wiki.window)
+        try {
+            val news = Brain.call("news", window) as? JSONObject ?: return false
+            if (!page.live || page.task("bring", news) != true) return false
+            if (Brain.call("took", window) == true) behind.remove(page)
+            return true
+        } catch (e: Exception) { return false } // the window has been closed meanwhile
+    }
     private fun refresh(page: Page) {
-        if (page.refreshing || !calm(page)) return
+        if (page.refreshing || !page.live || page.leaving || page.back != null) return
+        val calm = calm(page)
         page.refreshing = true
         later {
             var goes = false
             try {
+                if (bring(page) || !calm) return@later
                 val sound = (app.getSystemService(android.content.Context.AUDIO_SERVICE) as android.media.AudioManager).isMusicActive
                 if (page.task("dirty") != false || page.task("busy", sound, true) != false) return@later
                 // It would ask for its password again, so it is for the user to say when. See `look`.

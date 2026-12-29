@@ -4,7 +4,8 @@ computer may change it meanwhile, and saving over that would lose somebody's wor
 
 What the page has started from is kept as a copy. If the file is something else when the page wants to save, there
 are three versions to compare. The copy is always what the page has last known, never what a merge has made: a page
-that has not been loaded again still does not have the other side's changes, so its next save is merged again.
+that has not been loaded again still does not have the other side's changes, so its next save is merged again. After a
+sync, the page can be given what it does not have, see news() in keeper.js. Then the copy is that version of the file.
 */
 "use strict";
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), {save, refusal, backup, resolveTarget, writeWiki, isDisguised} = require("./save"), {merge} = require("./merge"), {isEncrypted} = require("./tiddlers"), {tidy, stampOf} = require("./files");
@@ -13,7 +14,7 @@ const sumOf = data => crypto.createHash("sha1").update(data).digest("hex");
 class Guard {
 	// copy: where to keep what the page has started from
 	constructor(file, kind, copy) {
-		Object.assign(this, {file, kind, copy, decided: {}, conflict: null, stale: false, encrypted: false});
+		Object.assign(this, {file, kind, copy, decided: {}, conflict: null, stale: false, encrypted: false, turn: 0, found: null});
 		fs.mkdirSync(path.dirname(copy), {recursive: true});
 		this.loaded();
 	}
@@ -31,6 +32,7 @@ class Guard {
 	}
 	// What the page has last known. Without a copy, on a full disk, a merge is not possible and the user is asked instead.
 	remember(content) {
+		this.turn++;
 		try { fs.writeFileSync(this.copy, content); } catch(e) { tidy(this.copy); }
 	}
 	// Has somebody else written to the file? A file that was only touched does not count, and neither does one that has gone.
@@ -41,6 +43,13 @@ class Guard {
 		if(sumOf(fs.readFileSync(this.file)) !== this.sum) { return true; }
 		this.stamp = stamp;
 		return false;
+	}
+	// The page has been given what news() in keeper.js has found, and now has all that was in the file then. Unless it has been loaded or saved since: then the copy is a later one.
+	took() {
+		const {turn, news} = this.found || {};
+		if(!news || turn !== this.turn) { return; }
+		try { fs.renameSync(this.copy + ".next", this.copy); } catch(e) { tidy(this.copy); }
+		Object.assign(this, {turn: turn + 1, found: null, stale: false, sum: news.sum, stamp: news.stamp});
 	}
 	/*
 	Returns true, or a message saying why the wiki was not saved. After that, `taken` has the titles that came from the
@@ -101,7 +110,7 @@ class Guard {
 			return target;
 		}
 	}
-	close() { for(const f of [this.copy, this.copy + ".mine"]) { tidy(f); } }
+	close() { for(const f of [this.copy, this.copy + ".mine", this.copy + ".next"]) { tidy(f); } }
 }
 
 module.exports = {Guard};

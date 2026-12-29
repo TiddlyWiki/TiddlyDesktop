@@ -205,6 +205,7 @@ What you write on one device is on the others a few seconds after it has been sa
 What to know:
 
 - **It works tiddler by tiddler.** Changes to different tiddlers come together by themselves. If the same tiddler was changed on both sides, that one waits, and you choose, on either device.
+- **In an open wiki,** what you have written on the other device appears by itself, and the page stays as it is. If you have unsaved changes, it comes when you save. If a plugin or a setting of the wiki has changed, and in Classic, the wiki is loaded again at the same place.
 - **It takes** files, wiki folders, and the pictures, sounds, videos and PDFs that belong to them.
 - **Every sync can be undone,** as both sides keep the version from before in the history.
 - **A phone syncs while TiddlyDesktop is open** there.

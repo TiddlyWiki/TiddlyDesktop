@@ -5,7 +5,7 @@ older Macs. TD_PATIENCE=<number> waits so many times longer before something cou
 */
 "use strict";
 const {spawn, execFile} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
-const ALL = ["reports", "options", "subfolders", "including", "choices", "start", "start-alone", "icons", "earlier", "sync", "sync-folders", "look", "wikilist", "lifecycle", "attachments", "attached", ...(process.platform === "linux" ? ["choosing"] : []), "tw5-old", "tw5-new", "classic", "folder", "windows", "embeds", "guard", "history", "find", "rest", "unsaved", "view", "renew", "plugins", "links", "writing", "languages"], only = process.argv.slice(2);
+const ALL = ["reports", "options", "subfolders", "including", "arriving", "choices", "start", "start-alone", "icons", "earlier", "sync", "sync-folders", "look", "wikilist", "lifecycle", "attachments", "attached", ...(process.platform === "linux" ? ["choosing"] : []), "tw5-old", "tw5-new", "classic", "folder", "windows", "embeds", "guard", "history", "find", "rest", "unsaved", "view", "renew", "plugins", "links", "writing", "languages"], only = process.argv.slice(2);
 
 async function group(name, electron, fixtures, index) {
 	const work = fs.mkdtempSync(path.join(os.tmpdir(), "td-test-")), linux = process.platform === "linux", env = Object.assign({}, process.env, {TD_WORK: work, TD_FIXTURES: fixtures});

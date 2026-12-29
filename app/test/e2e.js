@@ -978,6 +978,75 @@ const saveNow = async r => {
 const textIn = (r, title) => js(r, r.kind === "classic" ? "(store.fetchTiddler(" + JSON.stringify(title) + ") || {}).text" : "$tw.wiki.getTiddlerText(" + JSON.stringify(title) + ")");
 const sees = (name, code, ms = 5000) => until(() => win("backstage://" + name).webContents.executeJavaScript(code), ms);
 
+// What a sync brings goes into the open page
+async function arriving() {
+	await until(() => shell.ready);
+	const {care} = shell, fields = set => Object.entries(set).map(([title, what]) => Object.assign({title, created: "20261229120000000", modified: "20261229120000000"}, typeof what === "string" ? {text: what} : what));
+	const send = async(r, set, remove = []) => { const copy = care.keeper.copyOf({path: r.path, url: r.url}); await copy.apply((await copy.list()).sum, {set: fields(set), remove}); };
+	const same = r => js(r, "window.sameAsBefore === true"), seen = (r, text) => js(r, "document.body.innerText.includes(" + JSON.stringify(text) + ")"), dirty = r => care.inPage(r, "dirty"), wait = (r, title, text) => until(async() => await textIn(r, title) === text, 8000);
+	const start = async(name, from) => {
+		const file = path.join(WORK, name + ".html");
+		fs.copyFileSync(from, file);
+		elsewhere(file, t => { for(const [title, text] of [["A", "a"], ["B", "b"], ["C", "c"], ["$:/DefaultTiddlers", "A B"]]) { t.set(title, {title, text}); } });
+		const r = await open(file);
+		await until(() => r.isLive);
+		await js(r, "window.sameAsBefore = true; 1");
+		return r;
+	};
+	let r = null;
+	for(const [v, from] of [["now", EMPTY], ...["5.3.6", "5.2.7", "5.1.23", "5.1.22", "5.1.17", "5.1.11", "5.1.0"].map(v => [v, fixture(v)])]) {
+		const said = asked.length;
+		r = await start("Arriving " + v, from);
+		await send(r, {A: "a there", New: {text: "new there", tags: "[[two words]] x"}}, ["B"]);
+		ok(v + ": what comes is in the open page", await wait(r, "A", "a there") && await textIn(r, "New") === "new there" && await js(r, "!$tw.wiki.tiddlerExists('B') && $tw.wiki.getTiddler('New').fields.tags.join() === 'two words,x'"));
+		ok(v + ": which is not loaded again for it", await same(r));
+		ok(v + ": and shows it", await until(() => seen(r, "a there"), 3000));
+		await sleep(150);
+		ok(v + ": there is nothing to save", !await dirty(r) && !r.guard.stale && !r.guard.changed());
+		await add(r, "Mine", "m");
+		ok(v + ": what is written then is", await until(() => dirty(r), 3000));
+		await saveNow(r);
+		ok(v + ": the next save is like any other", await until(() => texts(r.path).Mine === "m", 5000) && (t => t.A === "a there" && t.New === "new there" && !("B" in t) && t.C === "c")(texts(r.path)) && !r.taken.length && !r.guard.stale && asked.length === said, JSON.stringify([r.taken, asked.slice(said)]));
+		if(v !== "now") { await until(async() => !await dirty(r), 3000); await close(r); }
+	}
+
+	r = recordOf(path.join(WORK, "Arriving now.html"));
+	const said = asked.length;
+	await until(async() => !await dirty(r), 3000);
+	await js(r, "window.sameAsBefore = true; 1");
+	await Promise.all([send(r, {A: "a 1"}).then(() => send(r, {A: "a 2"})).then(() => send(r, {C: "c 2"}, ["New"]))]);
+	ok("several changes, one right after the other", await wait(r, "C", "c 2") && await textIn(r, "A") === "a 2" && !await textIn(r, "New") && await same(r) && await until(() => !r.guard.changed(), 5000));
+	// Somebody writes at the very same moment
+	await until(async() => !await dirty(r) && r.watched, 3000);
+	await js(r, "{const {wiki} = $tw, add = wiki.addTiddler; wiki.addTiddler = function(t) { add.call(wiki, t); if(t.fields && t.fields.title === 'A') { wiki.addTiddler = add; add.call(wiki, new $tw.Tiddler({title: 'Mine', text: 'at the same moment'})); } }; 1}");
+	await send(r, {A: "a 3"});
+	ok("what is written at the same moment counts as not saved", await wait(r, "A", "a 3") && await textIn(r, "Mine") === "at the same moment" && await until(() => dirty(r), 2000));
+	ok("and is kept until it is", await until(() => /at the same moment/.test(kept()), 5000));
+	// With something unsaved, what comes waits for the save
+	await send(r, {C: "c 3"});
+	await sleep(2300);
+	ok("a page with unsaved changes stays as it is", await textIn(r, "C") === "c 2" && await dirty(r));
+	await saveNow(r);
+	ok("saved, it gets the rest", await wait(r, "C", "c 3") && await same(r) && await textIn(r, "Mine") === "at the same moment");
+	ok("and the file has all", (t => t.A === "a 3" && t.C === "c 3" && t.Mine === "at the same moment")(texts(r.path)) && await until(async() => !r.guard.stale && !await dirty(r), 3000));
+	// A tiddler that is being written is not taken away from under the writer
+	await js(r, "$tw.wiki.addTiddler({title: \"Draft of 'A'\", 'draft.of': 'A', 'draft.title': 'A', text: 'my own'}); $tw.wiki.addTiddler({title: '$:/StoryList', list: [\"Draft of 'A'\", 'C']}); 1");
+	await saveNow(r);
+	await until(async() => !await dirty(r) && await js(r, "!!document.querySelector('.tc-tiddler-edit-frame')"), 4000);
+	await send(r, {A: "a 4"});
+	await sleep(2300);
+	ok("nor one that somebody is writing", await textIn(r, "A") === "a 3" && await same(r));
+	await js(r, "$tw.wiki.deleteTiddler(\"Draft of 'A'\"); $tw.wiki.addTiddler({title: '$:/StoryList', list: ['A', 'C']}); 1");
+	await saveNow(r);
+	ok("until that is over", await wait(r, "A", "a 4") && await same(r));
+	ok("all of it without a question", asked.length === said, JSON.stringify(asked.slice(said)));
+	// Settings and plugins
+	await until(async() => !await dirty(r) && !r.guard.stale, 4000);
+	await send(r, {"$:/SiteTitle": "from there", C: "c 4"});
+	ok("for a setting of the wiki it is loaded again", await wait(r, "$:/SiteTitle", "from there") && !await same(r) && await textIn(r, "C") === "c 4");
+	await until(() => r.isLive && !r.cover);
+}
+
 async function guard() {
 	await until(() => shell.ready);
 	for(const [name, from] of [["TiddlyWiki 5", EMPTY], ["TiddlyWiki 5.1.17", fixture("5.1.17")], ["Classic", path.join(FIX, "classic-2.10.2.html")]]) {
@@ -1908,7 +1977,7 @@ async function sync() {
 		const said = asked.length;
 		phone.save(there, {There: "from the phone"});
 		ok("what is saved there is in the open window", await until(async() => await textIn(r, "There") === "from the phone", 10000));
-		await until(() => r.isLive);
+		ok("which has not been loaded again for that", await js(r, "window.sameAsBefore === true"));
 		ok("which shows the same place", await until(() => js(r, "Math.abs(window.scrollY - 1500) < 5 && [...document.querySelectorAll('.tc-title')].map(t => t.innerText.trim()).join().startsWith('Long')"), 5000), await js(r, "window.scrollY + ' ' + $tw.wiki.getTiddlerText('$:/StoryList') + $tw.wiki.getTiddlerList('$:/StoryList')"));
 		ok("without a question", asked.length === said, JSON.stringify(asked.slice(said)));
 		ok("and without a picture left in front of it", await until(() => !r.cover, 4000) && !r.asleep);
@@ -2603,7 +2672,7 @@ async function start() {
 }
 
 const GROUPS = {
-	reports, options, subfolders, including, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	reports, options, subfolders, including, arriving, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

@@ -20,6 +20,39 @@ module.exports = {
 	// A sync has changed something in a wiki folder. TiddlyWiki asks its server for that once a minute, and this is the moment.
 	pull() { if(window.$tw && window.$tw.syncer) { window.$tw.syncer.syncFromServer(); } },
 
+	/*
+	A sync has changed the file of this wiki, and these are the tiddlers that are different: `set` has their fields, `remove` titles. Puts them in as if they had been there
+	from the start, so that there is nothing to save. Returns false if that is not possible now, or in this TiddlyWiki.
+	*/
+	bring({set, remove}) {
+		const {$tw} = window, wiki = $tw && $tw.wiki, saver = $tw && $tw.saverHandler, titles = new Set(set.map(fields => fields.title).concat(remove)), put = new Map();
+		if(!saver || !$tw.rootWidget || !saver.filterFn || typeof saver.numChanges !== "number" || !saver.updateDirtyStatus || !wiki.getSizeOfTiddlerEventQueue || wiki.getSizeOfTiddlerEventQueue() || this.dirty()) { return false; }
+		// Whoever is writing one of these would replace what has come without knowing of it
+		let written = false;
+		wiki.each(t => { if(titles.has(t.fields["draft.of"])) { written = true; } });
+		if(written) { return false; }
+		// TiddlyWiki has just counted these as changes of the user, some of which may have come at the same time
+		let counted = false;
+		const count = changes => {
+			if(counted) { return; }
+			counted = true;
+			setTimeout(() => wiki.removeEventListener("change", count), 0);
+			const ours = Object.keys(changes).filter(t => titles.has(t) && wiki.getTiddler(t) === put.get(t));
+			saver.numChanges = Math.max(0, saver.numChanges - saver.filterFn.call(wiki, each => ours.forEach(t => each(wiki.getTiddler(t), t))).length);
+			saver.updateDirtyStatus();
+			// What the page has is what is in the file, as after a save
+			if(!saver.numChanges) { window.dispatchEvent(new window.Event("td-saved")); }
+		};
+		if(!titles.size) { return true; }
+		wiki.addEventListener("change", count);
+		for(const fields of set) {
+			wiki.addTiddler(new $tw.Tiddler(fields));
+			put.set(fields.title, wiki.getTiddler(fields.title));
+		}
+		for(const title of remove) { wiki.deleteTiddler(title); }
+		return true;
+	},
+
 	// These files that the wiki names were not there when the page was loaded, and are now. `places` are seen from the wiki.
 	pictures(places) {
 		const wanted = new Set(places), decoded = s => { try { return decodeURIComponent(s); } catch(e) { return s; } }, base = decoded(new URL(".", document.baseURI).href);

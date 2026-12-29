@@ -81,6 +81,15 @@ if(isMainThread) {
 			sameKind(text, made);
 			return {text: made, stamp, sum: sumOf(made), named: newlyNamed(change.text ? tiddlersIn(change.text) : change.set || [], () => urisIn(text))};
 		},
+		// What has come into the file since the page knew it, if TiddlyWiki 5 can take it in while it runs. What it reads when it starts is not among that, and neither is what somebody is just writing.
+		news({file, copy}) {
+			const {stamp, text} = current(file), {read} = require("./tiddlers"), {same, PASSING} = require("./merge"), was = read(fs.readFileSync(copy, "utf8")), now = read(text);
+			if(!was || !now) { return null; }
+			const titles = [...new Set([...was.tiddlers.keys(), ...now.tiddlers.keys()])].filter(t => !PASSING.test(t) && !same(was.tiddlers.get(t), now.tiddlers.get(t))), set = titles.filter(t => now.tiddlers.has(t)).map(t => now.tiddlers.get(t));
+			if(titles.some(t => t.startsWith("$:/")) || set.some(fields => "draft.of" in fields || "plugin-type" in fields || "module-type" in fields)) { return null; }
+			fs.writeFileSync(copy + ".next", text);
+			return {set, remove: titles.filter(t => !now.tiddlers.has(t)), stamp, sum: crypto.createHash("sha1").update(text).digest("hex")};
+		},
 		// The addresses of files that tiddlers name, see attachments.js
 		"sync-uris": ({file}) => urisIn(current(file).text),
 		search: ({query, wikis, limit}) => search(query, wikis, limit),

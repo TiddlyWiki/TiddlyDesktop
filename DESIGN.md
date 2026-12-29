@@ -213,7 +213,7 @@ All of them are built. What turned out different from the plan is said here.
 4. **Ghost frame for wikis.** A picture stands in while a wiki starts. It is taken a moment after the start, not when the
    wiki closes, because that is what the next start looks like. Never of encrypted wikis, and a wiki that gets a
    password loses its picture. Needs Android 8 there. The same kind of picture stands in while a wiki sleeps, and while it
-   is loaded again because a sync has changed it. Electron paints an `ImageView` behind the page unless it has a layer of its
+   is loaded again because a sync has changed a plugin or a setting, or a Classic wiki. Electron paints an `ImageView` behind the page unless it has a layer of its
    own, which `setBackgroundBlur(0)` gives it. A test looks at the screen for that: the view being there says nothing.
    The Electron for older Macs has no such call, so there the empty window is seen for a moment when a wiki is loaded again.
 5. **Save guard** (`brain/guard.js`, `merge.js`). A copy of the file as it was loaded is kept while a wiki is open. If something

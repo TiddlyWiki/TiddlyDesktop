@@ -118,8 +118,9 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 	// ---- What a sync has brought ----
 
 	/*
-	A sync has written to the file of an open wiki. The wiki is loaded again at the same place, as after its sleep, as soon as nobody is in
-	the middle of something. If it has unsaved changes, both are brought together when it is saved, and it is loaded after that.
+	A sync has written to the file of an open wiki. Its page gets the tiddlers that are different. If TiddlyWiki can not take them in while it runs, the wiki
+	is loaded again at the same place, as after its sleep, as soon as nobody is in the middle of something. If it has unsaved changes, both are brought together
+	when it is saved, and the page gets the rest after that.
 	*/
 	const behind = new Set();
 	// how: for a wiki folder, whose page gets most things from its server without being loaded again, see folder-sync.js
@@ -129,13 +130,22 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 		behind.add(record);
 		refresh(record).catch(() => { /* the window has been closed meanwhile */ });
 	}
+	async function bring(record) {
+		if(await inPage(record, "dirty")) { return false; }
+		const news = await keeper.news(record);
+		if(!news || record.win.isDestroyed() || !record.isLive || !await inPage(record, "bring", {set: news.set, remove: news.remove})) { return false; }
+		if(keeper.took(record)) { behind.delete(record); }
+		return true;
+	}
 	async function refresh(record) {
 		const {win} = record;
 		if(win.isDestroyed() || record.asleep) { return behind.delete(record); }
 		const contents = win.webContents, calm = () => record.isLive && !record.children && !contents.isCurrentlyAudible() && !contents.isDevToolsOpened() && !(win.isFocused() && Date.now() - record.input < 2500);
-		if(record.refreshing || !calm()) { return; }
+		if(record.refreshing || !record.isLive) { return; }
 		record.refreshing = true;
 		try {
+			if(record.kind !== "folder" && await bring(record)) { return; }
+			if(!calm()) { return; }
 			if(await inPage(record, "dirty") || await inPage(record, "busy")) { return; }
 			// It would ask for its password again, so it is for the user to say when. See `look`.
 			if(await secret(record)) { return behind.delete(record); }
@@ -229,7 +239,7 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 				record.brought = false;
 				keeper.drafts.decided(record.id);
 			}
-			if(record.taken.length) { setImmediate(behind.has(record) && !record.decided ? arrived : bringIn, record, record.taken); }
+			if(record.taken.length) { setImmediate(() => (behind.has(record) && !record.decided ? refresh(record) : bringIn(record, record.taken)).catch(() => { /* the window has been closed meanwhile */ })); }
 		}
 		return result;
 	}

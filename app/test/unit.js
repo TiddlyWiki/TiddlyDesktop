@@ -413,6 +413,51 @@ async function rebuilding() {
 	await assert.rejects(rebuild.toFile({folder: dest, dest: file.path, boot, write: writeWiki}), /already exists/);
 }
 
+// What a sync has written into the file of an open wiki, for its page
+async function arrives() {
+	const file = path.join(dir, "arrives.html"), wiki = {id: "arrives", path: file, url: "wikifile://" + file, kind: "tw5"}, options = {settings: () => ({noBackups: [], backupPath: "", quicksilver: {}}), tell() {}, data: path.join(dir, "arrives")};
+	const keeper = require("../src/brain/keeper")(options), outside = texts => fs.writeFileSync(file, json(texts)), titles = news => news && [news.set.map(t => t.title + "=" + t.text), news.remove];
+	outside({A: "a", B: "b", C: "c"});
+	keeper.loaded(wiki);
+	const {guard} = wiki;
+	outside({A: "a 2", C: "c", D: "d"});
+	assert.deepEqual(titles(await keeper.news(wiki)), [["A=a 2", "D=d"], ["B"]]);
+	assert.equal(await keeper.news(wiki), await keeper.news(wiki), "looked at once");
+	assert.equal(keeper.took(wiki), true);
+	assert.deepEqual([guard.changed(), textsOf(guard.copy), titles(await keeper.news(wiki))], [false, {A: "a 2", C: "c", D: "d"}, [[], []]]);
+	// The page has not been given the second change
+	outside({A: "a 3", C: "c", D: "d"});
+	await keeper.news(wiki);
+	outside({A: "a 3", C: "c 3", D: "d"});
+	assert.equal(keeper.took(wiki), false, "there is more");
+	assert.deepEqual(titles(await keeper.news(wiki)), [["C=c 3"], []]);
+	assert.equal(keeper.took(wiki), true);
+	// The page has saved before that was known here
+	outside({A: "a 4", C: "c 3", D: "d"});
+	await keeper.news(wiki);
+	assert.equal(keeper.save(wiki, file, json({A: "a 4", C: "c 3", D: "d", E: "mine"})), true);
+	keeper.took(wiki);
+	assert.deepEqual([textsOf(guard.copy).E, textsOf(file).E, guard.changed()], ["mine", "mine", false], "the later one counts");
+	// After a save that has brought both together, the page gets what it does not have
+	outside({A: "a 4", C: "there", D: "d", E: "mine"});
+	assert.equal(keeper.save(wiki, file, json({A: "a 5", C: "c 3", D: "d", E: "mine"})), true);
+	assert.deepEqual([guard.stale, titles(await keeper.news(wiki))], [true, [["C=there"], []]]);
+	assert.deepEqual([keeper.took(wiki), guard.stale], [true, false]);
+	assert.equal(keeper.save(wiki, file, json({A: "a 6", C: "there", D: "d", E: "mine"})), true);
+	assert.deepEqual([wiki.taken, textsOf(file).C], [[], "there"]);
+	// Only by loading it again
+	for(const more of [{"$:/SiteTitle": "x"}, {"$:/plugins/x": "x"}]) {
+		outside(Object.assign({A: "a 7"}, more));
+		assert.equal(await keeper.news(wiki), null);
+	}
+	keeper.loaded(wiki);
+	fs.writeFileSync(file, "<pre id=\"encryptedStoreArea\" type=\"text/plain\" style=\"display:none;\">{secret}</pre>");
+	assert.equal(await keeper.news(wiki), null);
+	guard.close();
+	assert.deepEqual(fs.readdirSync(path.dirname(guard.copy)), []);
+	await require("../src/brain/helper").settled();
+}
+
 function saveGuard() {
 	for(const [kind, make] of [["tw5", json], ["classic", div]]) {
 		const own = path.join(dir, "guard-" + kind + ".html"), copy = path.join(dir, "open", kind), options = {backups: false}, outside = texts => fs.writeFileSync(own, make(texts));
@@ -978,6 +1023,7 @@ try {
 	issues();
 	limits();
 	saveGuard();
+	await arrives();
 	timeMachine();
 	await drafts();
 	links();
