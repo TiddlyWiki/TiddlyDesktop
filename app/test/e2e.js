@@ -1047,6 +1047,100 @@ async function arriving() {
 	await until(() => r.isLive && !r.cover);
 }
 
+// Another program writes into a wiki that is open, and nobody does anything for it
+async function others() {
+	await until(() => shell.ready);
+	const same = r => js(r, "window.sameAsBefore === true"), stay = r => js(r, "window.sameAsBefore = true; 1"), is = (r, title, text) => until(async() => await textIn(r, title) === text, 8000), said = asked.length, {care} = shell;
+	const start = async(name, from) => {
+		const file = path.join(WORK, name + ".html");
+		fs.copyFileSync(from, file);
+		elsewhere(file, t => { for(const [title, text] of [["A", "a"], ["B", "b"]]) { t.set(title, {title, text}); } });
+		const r = await open(file);
+		await until(() => r.isLive);
+		await stay(r);
+		return r;
+	};
+	const [r, old, classic] = await Promise.all([start("Other", EMPTY), start("Older", fixture("5.1.17")), start("Other classic", path.join(FIX, "classic-2.10.2.html"))]);
+	for(const one of [r, old, classic]) { elsewhere(one.path, t => { set(t, "A", "from an editor"); t.set("New", {title: "New", text: "new"}); t.delete("B"); }); }
+	ok("what another program writes is in the page", await is(r, "A", "from an editor") && await textIn(r, "New") === "new" && await js(r, "!$tw.wiki.tiddlerExists('B')"));
+	ok("which is not loaded again for it", await same(r));
+	ok("in an older TiddlyWiki as well", await is(old, "A", "from an editor") && await same(old));
+	ok("TiddlyWiki Classic is loaded again", await is(classic, "A", "from an editor") && !await same(classic));
+	const past = r => back("$tw.desktop.ask('history-list'," + JSON.stringify("wikifile://" + r.path) + ").then(l => l.length)");
+	ok("it is a version of its own", await until(async() => await past(r) >= 2, 4000), String(await past(r)));
+	// Not a wiki any more, for a moment
+	const whole = fs.readFileSync(r.path);
+	fs.writeFileSync(r.path, whole.subarray(0, whole.length / 2));
+	await sleep(2600);
+	ok("half a file changes nothing", await textIn(r, "A") === "from an editor" && await same(r));
+	fs.writeFileSync(r.path, whole);
+	elsewhere(r.path, t => { set(t, "A", "whole again"); });
+	ok("the whole one does", await is(r, "A", "whole again") && await same(r));
+	await add(r, "Mine", "mine");
+	elsewhere(r.path, t => { set(t, "A", "meanwhile"); });
+	await sleep(2600);
+	ok("a page with something unsaved waits", await textIn(r, "A") === "whole again");
+	await saveNow(r);
+	ok("and has both when it is saved", await is(r, "A", "meanwhile") && await textIn(r, "Mine") === "mine" && texts(r.path).A === "meanwhile" && texts(r.path).Mine === "mine" && await same(r));
+	ok("nobody was asked anything", asked.length === said, JSON.stringify(asked.slice(said)));
+	await close(old);
+	await close(classic);
+
+	// It would have to ask for its password again
+	const locked = await start("Locked", EMPTY);
+	await js(locked, "$tw.crypto.setPassword('x'); $tw.wiki.addTiddler({title: 'Hidden', text: 'x'}); 1");
+	await saveNow(locked);
+	await until(() => /encryptedStoreArea/.test(fs.readFileSync(locked.path, "utf8")) && locked.saves > 0);
+	await until(async() => !await care.inPage(locked, "dirty"), 3000);
+	const focused = locked.win.isFocused;
+	locked.win.isFocused = () => false;
+	fs.appendFileSync(locked.path, "\n<!-- somebody else --></html>");
+	await sleep(3200);
+	ok("a wiki with a password is left alone while nobody uses it", asked.length === said && await same(locked), JSON.stringify(asked.slice(said)));
+	answers.box = 1;
+	locked.win.emit("focus");
+	ok("and asks when the user comes back", await until(() => asked.length === said + 1, 4000) && /outside/.test(asked[said][1]), JSON.stringify(asked.slice(said)));
+	locked.win.emit("focus");
+	await sleep(500);
+	ok("once", asked.length === said + 1 && await same(locked));
+	locked.win.isFocused = () => true;
+	locked.input = 0;
+	fs.appendFileSync(locked.path, "\n<!-- somebody else --></html>");
+	ok("or at once, if it is in use", await until(() => asked.length === said + 2, 8000), JSON.stringify(asked.slice(said)));
+	locked.win.isFocused = focused;
+	answers.box = 0;
+	await close(locked);
+
+	// A wiki folder
+	const dir = path.join(WORK, "Others"), at = name => path.join(dir, "tiddlers", name + ".tid"), put = (name, text, title = name) => fs.writeFileSync(at(name), "title: " + title + "\n\n" + text);
+	fs.mkdirSync(path.join(dir, "tiddlers"), {recursive: true});
+	fs.writeFileSync(path.join(dir, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
+	for(const [name, text] of [["A", "a"], ["B", "b"]]) { put(name, text); }
+	put("start", "A B", "$:/DefaultTiddlers");
+	const f = await open(dir), before = asked.length;
+	await until(() => f.isLive);
+	await stay(f);
+	await sleep(1800);
+	const from = Date.now();
+	put("A", "from an editor");
+	ok("in a wiki folder, too", await until(() => js(f, "document.body.innerText.includes('from an editor')"), 8000) && await same(f), String(Date.now() - from) + " ms");
+	console.log("NOTE after " + (Date.now() - from) + " ms");
+	put("New", "new");
+	fs.unlinkSync(at("B"));
+	ok("new files and deleted ones", await is(f, "New", "new") && await until(() => js(f, "!$tw.wiki.tiddlerExists('B')"), 8000) && await same(f));
+	await js(f, "$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler('A'), {text: 'and by me'})); 1");
+	ok("the page saves into the same file", await until(() => /and by me$/.test(fs.readFileSync(at("A"), "utf8")), 8000));
+	await sleep(800);
+	ok("and that is no news", await textIn(f, "A") === "and by me" && await same(f));
+	put("title", "Named by an editor", "$:/SiteTitle");
+	ok("for a setting of the wiki it is loaded again", await is(f, "$:/SiteTitle", "Named by an editor") && !await same(f));
+	await until(() => f.isLive && !f.cover);
+	fs.writeFileSync(path.join(dir, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem", "tiddlywiki/markdown"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
+	ok("and for another plugin, with a new server", await until(() => js(f, "!!window.$tw && !!$tw.wiki && $tw.wiki.tiddlerExists('$:/plugins/tiddlywiki/markdown')"), 15000));
+	ok("nobody was asked anything about that", asked.length === before, JSON.stringify(asked.slice(before)));
+	await until(() => f.isLive && !f.cover);
+}
+
 async function guard() {
 	await until(() => shell.ready);
 	for(const [name, from] of [["TiddlyWiki 5", EMPTY], ["TiddlyWiki 5.1.17", fixture("5.1.17")], ["Classic", path.join(FIX, "classic-2.10.2.html")]]) {
@@ -1060,19 +1154,20 @@ async function guard() {
 		// Different tiddlers
 		elsewhere(file, t => { set(t, "B", "b there"); t.set("C", {title: "C", text: "c there"}); });
 		await add(r, "A", "a here");
-		answers.box = 1; // later
 		const said = asked.length;
+		// The page does not learn about it for a while
+		r.refreshing = true;
 		await saveNow(r);
 		ok(name + ": changes from both sides are in the file", await until(() => { const t = texts(file); return t.A === "a here" && t.B === "b there" && t.C === "c there"; }, 5000), JSON.stringify(texts(file)).slice(-300));
-		ok(name + ": and the user learns about it", await until(() => asked.length > said, 3000) && /outside this window/.test(asked[asked.length - 1][1]), JSON.stringify(asked.slice(said)));
-		// The page does not know that yet, and saves again
+		await sleep(300);
+		ok(name + ": but not in the page yet", !await textIn(r, "C") && await textIn(r, "B") === "b");
 		await add(r, "D", "d here");
-		answers.box = 0; // load it again
-		await sleep(100);
 		await saveNow(r);
 		ok(name + ": a page that has not been loaded again does no harm", await until(() => { const t = texts(file); return t.D === "d here" && t.B === "b there" && t.C === "c there"; }, 5000));
-		ok(name + ": loaded again, it shows both", await until(async() => await textIn(r, "C") === "c there" && await textIn(r, "D") === "d here", 8000));
-		await until(() => r.isLive);
+		r.refreshing = false;
+		ok(name + ": a moment later it shows both", await until(async() => await textIn(r, "C") === "c there" && await textIn(r, "D") === "d here", 8000));
+		ok(name + ": without a question", asked.length === said, JSON.stringify(asked.slice(said)));
+		await until(() => r.isLive && !r.cover && !r.guard.stale);
 		// The same tiddler
 		elsewhere(file, t => { set(t, "A", "a changed there"); set(t, "D", "d changed there"); });
 		const there = fs.readFileSync(file, "utf8");
@@ -1088,10 +1183,9 @@ async function guard() {
 		ok(name + ": the choice is what is saved", await until(() => { const t = texts(file); return t.A === "a changed here" && t.D === "d changed there" && t.B === "b there"; }, 6000), JSON.stringify(texts(file)).slice(0, 300));
 		ok(name + ": and what the page shows", await until(async() => await textIn(r, "D") === "d changed there", 8000));
 		await until(() => r.isLive);
-		// Coming back to a window whose file has changed
+		// Nobody has to come back to the window for it
 		elsewhere(file, t => { set(t, "B", "b once more"); });
-		r.win.emit("focus");
-		ok(name + ": a look at the file when the window is used again", await until(async() => await textIn(r, "B") === "b once more", 8000));
+		ok(name + ": what another program writes is in the page", await until(async() => await textIn(r, "B") === "b once more", 8000));
 		ok(name + ": the question goes when it is answered", !win("backstage://" + MERGE).isVisible());
 		// Nothing agreed to before may let later changes go
 		ok(name + ": a wiki that has been loaded again asks about new changes", !r.discard);
@@ -2672,7 +2766,7 @@ async function start() {
 }
 
 const GROUPS = {
-	reports, options, subfolders, including, arriving, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	reports, options, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

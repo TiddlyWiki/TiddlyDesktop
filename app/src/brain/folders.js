@@ -3,7 +3,7 @@ Wiki folders for the sync, see devices.js. Their tiddlers are only read and writ
 wiki is open, otherwise one that is started for this and goes a moment later. folder-sync.js is what runs in there.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), crypto = require("crypto"), foreign = require("./foreign"), {infoIn, release, serverFor, isUp, running} = require("./folder-server"), {readBundle, infoFrom, NEEDED} = require("./folder-sync"), {writeWiki} = require("./save"), {say} = require("./texts");
+const fs = require("fs"), path = require("path"), crypto = require("crypto"), foreign = require("./foreign"), {infoIn, release, serverFor, isUp, running, onCame} = require("./folder-server"), {readBundle, infoFrom, NEEDED} = require("./folder-sync"), {writeWiki} = require("./save"), {say} = require("./texts");
 
 const told = message => Object.assign(new Error(message), {told: message});
 const isPairs = list => Array.isArray(list) && list.every(e => Array.isArray(e) && e.length === 2 && e.every(s => typeof s === "string"));
@@ -32,9 +32,10 @@ async function stampOf(folder) {
 	return sum.update(info.mtimeMs + " " + info.size + "\n" + found.sort().join("\n")).digest("hex");
 }
 
-// arrived(folder, {again, restart}): a change from another device has been written, see carryOut() in folder-sync.js
+// arrived(folder, {again, restart}): a change from another device has been written, see carryOut() in folder-sync.js, or one from another program has been read, see folder-watch.js
 module.exports = ({data, boot, arrived = () => {}}) => {
 	const call = (folder, what, ...args) => serverFor(folder, {bootPath: boot, data}).call(what, ...args);
+	onCame((folder, how) => { arrived(folder, how); });
 	const cacheOf = folder => path.join(data, "sync", "list-" + crypto.createHash("sha256").update(path.resolve(folder)).digest("hex").slice(0, 16) + ".json");
 
 	/*

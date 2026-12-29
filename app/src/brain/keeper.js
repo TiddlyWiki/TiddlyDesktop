@@ -3,11 +3,11 @@ Saving with everything around it, the same on the desktop and on Android: the sa
 saved yet, and what the backstage wiki has to know. A wiki here is {id, path, url, kind}, and gets its guard when its page is loaded.
 
 settings() returns the settings, tell(event, value) reaches the backstage wiki. saved(path) is called when a page has saved its wiki, or something here
-has changed it, and arrived(path, how) when a sync has. how: for a wiki folder, {again, restart} as in folder-sync.js. pictures(path, places) is called when
+has changed it, and arrived(path, how) when a sync or another program has. how: for a wiki folder, {again, restart} as in folder-sync.js. pictures(path, places) is called when
 a sync has brought files that the wiki names. boot: where TiddlyWiki's boot.js is.
 */
 "use strict";
-const path = require("path"), saving = require("./save"), {Guard} = require("./guard"), {ask, historyOf} = require("./helper"), {stampOf} = require("./files"), {FAVICON, iconAmong} = require("./icon"), {say} = require("./texts");
+const path = require("path"), saving = require("./save"), {Guard} = require("./guard"), {ask, historyOf} = require("./helper"), {stampOf} = require("./files"), {FAVICON, iconAmong} = require("./icon"), watching = require("./watch"), {say} = require("./texts");
 
 module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, pictures = () => {}, boot = require.resolve("tiddlywiki/boot/boot.js")}) => {
 	const drafts = require("./drafts")(path.join(data, "drafts"));
@@ -71,6 +71,15 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, p
 		guard.took();
 		return !guard.stale && !guard.changed();
 	}
+
+	// Notices when another program writes into a wiki that is open, see watch.js. wikis(): those with a page
+	const watch = wikis => watching({wikis, came(wiki) {
+		// A version of its own, whatever happens to it later
+		keep(wiki);
+		tell("wiki-saved", wiki.url);
+		saved(wiki.path);
+		arrived(wiki.path);
+	}});
 
 	// Make an earlier version the present one. The present one is a version itself, and a backup. The page has to be loaded again.
 	async function goBack(wiki, n) {
@@ -139,5 +148,5 @@ module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, p
 
 	const urisOf = wiki => isFolder(wiki) ? folders.uris(wiki.path) : ask("sync-uris", {file: wiki.path});
 
-	return {keep, loaded, save, news, took, goBack, update, plugins, drafts, copyOf, urisOf, folders, pictures};
+	return {keep, loaded, save, news, took, watch, goBack, update, plugins, drafts, copyOf, urisOf, folders, pictures};
 };

@@ -701,13 +701,17 @@ const groups = {
 		elsewhere([{title: "Von drüben", text: "hallo"}]);
 		await set("Von hier", "auch hallo");
 		ok("different tiddlers from both sides are both saved", await until(() => inFile("Von drüben") === "hallo" && inFile("Von hier") === "auch hallo"), inFile("Von drüben") + " " + inFile("Von hier"));
-		ok("the wiki says what has come from elsewhere", !!await until(() => phone.see(/changed outside this window/), 6000));
-		await phone.tap(/^Load it again$/i);
-		ok("and shows it after loading again", await until(() => here("Von drüben").then(t => t === "hallo")) && await here("Von hier") === "auch hallo");
-		await until(() => phone.js(wiki, READY.tw5));
+		ok("and in the page", await until(() => here("Von drüben").then(t => t === "hallo")) && await here("Von hier") === "auch hallo");
+		ok("without a question", !phone.see(/^(?:Load it again|Later)$/i));
+		await until(() => phone.js(wiki, "!$tw.saverHandler.isDirty()"), 4000);
 		await sleep(1200);
+		// While something is not saved, nothing comes into the page
+		await phone.js(wiki, "$tw.wiki.addTiddler({title:'Beide',text:'von hier'});1");
+		await until(() => phone.js(wiki, "$tw.saverHandler.isDirty()"), 4000);
 		elsewhere([{title: "Beide", text: "von drüben"}]);
-		await set("Beide", "von hier");
+		await sleep(2500);
+		ok("while something is not saved, the page stays as it is", await here("Beide") === "von hier");
+		await phone.js(wiki, "$tw.rootWidget.dispatchEvent({type:'tm-save-wiki'});1");
 		const merge = "$tw.desktop.windowList.windows.get('$:/Quicksilver/Merge')", rows = await until(() => back(merge + "&&" + merge + ".container.innerText.includes('von drüben')&&" + merge + ".container.innerText.includes('von hier')"));
 		ok("a tiddler changed on both sides is shown twice", rows);
 		ok("and nothing is overwritten before the user has decided", inFile("Beide") === "von drüben");
@@ -715,7 +719,9 @@ const groups = {
 		if(process.env.PICTURES) { phone.picture(process.env.PICTURES + "/merge.png"); }
 		await back("(()=>{const c=" + merge + ".container;c.querySelector('.td-side input[type=radio]').click();return 1;})()");
 		await sleep(300);
-		await phone.tap(/^Save the wiki$/);
+		// Where it is drawn. The WebView of Android 10 says where it has been before.
+		const place = await back("(b=>[(b.left+b.width/2)/innerWidth,(b.top+b.height/2)/innerWidth])(" + merge + ".container.querySelector('.td-primary').getBoundingClientRect())"), view = phone.screen().find(i => i.kind === "android.webkit.WebView"), width = (view.x - view.left) * 2;
+		phone.tapAt(view.left + place[0] * width, view.top + place[1] * width);
 		ok("the chosen one is saved", await until(() => inFile("Beide") === "von hier"), inFile("Beide"));
 		ok("the question goes, and the wiki is there and knows it is saved", await until(() => phone.sh("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'; true").includes("WikiActivity") && phone.js(wiki, "!document.body.classList.contains('tc-dirty')")));
 		await sleep(1200);
@@ -725,12 +731,66 @@ const groups = {
 		phone.start(); // from the background, Android lets no app open a window
 		await sleep(700);
 		await back("$tw.desktop.windowList.openByPathname(" + JSON.stringify(one) + ");1");
-		ok("coming back to a wiki whose file has changed, it offers to load it", !!await until(() => phone.see(/changed outside this window/), 8000));
-		await phone.tap(/^Load it again$/i);
-		ok("and then shows the change", await until(() => here("Unterwegs").then(t => t === "neu")));
+		ok("coming back to a wiki whose file has changed, the change is there", await until(() => here("Unterwegs").then(t => t === "neu"), 8000));
+		ok("also without a question", !phone.see(/^(?:Load it again|Later)$/i));
 		phone.back();
 		ok("back closes the wiki", await gone(one));
 		ok("the copy for comparing goes with the wiki", await until(() => phone.own("ls files/open 2>/dev/null | wc -l").trim() === "0"));
+	},
+	// Another app writes into a wiki that is on the screen
+	async others() {
+		const {read} = require("../../app/src/brain/tiddlers"), tmp = "/tmp/td-others-" + process.pid, one = HOME + "/Andere ü.html", folder = HOME + "/Ordner ü", put = (text, to) => { fs.writeFileSync(tmp, text); phone.push(tmp, to); fs.unlinkSync(tmp); };
+		phone.fresh();
+		phone.start();
+		await live();
+		phone.push(EMPTY, one);
+		phone.sh("mkdir -p " + Phone.q(folder + "/tiddlers"));
+		put(JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}), folder + "/tiddlywiki.info");
+		put("title: A\n\na", folder + "/tiddlers/A.tid");
+		put("title: B\n\nb", folder + "/tiddlers/B.tid");
+		put("title: $:/DefaultTiddlers\n\nA B", folder + "/tiddlers/start.tid");
+		let wiki = await open(one, "tw5");
+		const here = title => phone.js(wiki, "$tw.wiki.getTiddlerText(" + JSON.stringify(title) + ")"), same = () => phone.js(wiki, "window.same===true");
+		await phone.js(wiki, "window.same=true;1");
+		await sleep(1200);
+		const file = read(phone.read(one)), map = new Map(file.tiddlers);
+		map.set("Neu", {title: "Neu", text: "von einer anderen App"});
+		put(file.build(map), one);
+		ok("what another app writes is in the page", await until(() => here("Neu").then(t => t === "von einer anderen App"), 8000));
+		ok("which is not loaded again for it, and asks nothing", await same() && !phone.see(/^(?:Load it again|Later)$/i));
+		// It would have to ask for its password again
+		await phone.js(wiki, "$tw.crypto.setPassword('x');$tw.wiki.addTiddler({title:'Hidden',text:'x'});1");
+		await sleep(600);
+		await phone.js(wiki, "$tw.rootWidget.dispatchEvent({type:'tm-save-wiki'});1");
+		await until(() => phone.read(one).includes("encryptedStoreArea"), 8000);
+		await sleep(1200);
+		put(phone.read(one) + "\n<!-- somebody else --></html>", one);
+		ok("a wiki with a password asks first", !!await until(() => phone.see(/^Load it again$/i), 10000) && await same());
+		await phone.tap(/^Keep going$|^Go on$|^Continue$|^Not now$/i).catch(() => phone.back());
+		phone.back();
+		await gone(one);
+
+		wiki = await open(folder, "folder");
+		await phone.js(wiki, "window.same=true;1");
+		await sleep(2500);
+		const from = Date.now();
+		put("title: A\n\nfrom another app", folder + "/tiddlers/A.tid");
+		ok("the same in a wiki folder", await until(() => phone.js(wiki, "document.body.innerText.includes('from another app')"), 40000) && await same());
+		console.log("NOTE after " + (Date.now() - from) + " ms");
+		put("title: C\n\nc", folder + "/tiddlers/C.tid");
+		phone.sh("rm " + Phone.q(folder + "/tiddlers/B.tid"));
+		ok("new files and deleted ones", await until(() => phone.js(wiki, "$tw.wiki.getTiddlerText('C')==='c'&&!$tw.wiki.tiddlerExists('B')"), 40000) && await same());
+		phone.sh("input keyevent HOME");
+		await sleep(1000);
+		put("title: A\n\nmeanwhile", folder + "/tiddlers/A.tid");
+		phone.start();
+		await sleep(700);
+		await back("$tw.desktop.windowList.openByPathname(" + JSON.stringify(folder) + ");1");
+		ok("what was written while the app was away", await until(() => here("A").then(t => t === "meanwhile"), 8000));
+		await phone.js(wiki, "$tw.wiki.addTiddler({title:'A',text:'and by me'});1");
+		ok("the page saves into the same file", await until(() => /and by me$/.test(phone.read(folder + "/tiddlers/A.tid")), 10000));
+		phone.back();
+		await gone(folder);
 	},
 	async history() {
 		phone.fresh();

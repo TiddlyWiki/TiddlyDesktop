@@ -115,20 +115,20 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 		}
 	}, 60000).unref();
 
-	// ---- What a sync has brought ----
+	// ---- What a sync or another program has brought ----
 
 	/*
-	A sync has written to the file of an open wiki. Its page gets the tiddlers that are different. If TiddlyWiki can not take them in while it runs, the wiki
+	Something else has written to the file of an open wiki. Its page gets the tiddlers that are different. If TiddlyWiki can not take them in while it runs, the wiki
 	is loaded again at the same place, as after its sleep, as soon as nobody is in the middle of something. If it has unsaved changes, both are brought together
 	when it is saved, and the page gets the rest after that.
 	*/
 	const behind = new Set();
 	// how: for a wiki folder, whose page gets most things from its server without being loaded again, see folder-sync.js
-	function arrived(record, how) {
-		if(how && !how.again) { if(record.isLive) { inPage(record, "pull").catch(() => { /* the window has been closed meanwhile */ }); } return; }
+	async function arrived(record, how) {
+		if(how && !how.again) { if(record.isLive) { await inPage(record, "pull").catch(() => { /* the window has been closed meanwhile */ }); } return; }
 		if(how && how.restart) { record.restart = true; }
 		behind.add(record);
-		refresh(record).catch(() => { /* the window has been closed meanwhile */ });
+		await refresh(record).catch(() => { /* the window has been closed meanwhile */ });
 	}
 	async function bring(record) {
 		if(await inPage(record, "dirty")) { return false; }
@@ -148,7 +148,7 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 			if(!calm()) { return; }
 			if(await inPage(record, "dirty") || await inPage(record, "busy")) { return; }
 			// It would ask for its password again, so it is for the user to say when. See `look`.
-			if(await secret(record)) { return behind.delete(record); }
+			if(await secret(record)) { behind.delete(record); return win.isFocused() ? ask(record) : undefined; }
 			const place = await inPage(record, "place"), image = ImageView && win.isVisible() && !win.isMinimized() ? await contents.capturePage().catch(() => null) : null;
 			if(await inPage(record, "dirty") || win.isDestroyed() || record.asleep || !calm()) { return; }
 			record.asleep = {place};
@@ -239,7 +239,7 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 				record.brought = false;
 				keeper.drafts.decided(record.id);
 			}
-			if(record.taken.length) { setImmediate(() => (behind.has(record) && !record.decided ? refresh(record) : bringIn(record, record.taken)).catch(() => { /* the window has been closed meanwhile */ })); }
+			if(record.taken.length) { setImmediate(() => (record.decided || record.guard.encrypted ? bringIn(record, record.taken) : arrived(record)).catch(() => { /* the window has been closed meanwhile */ })); }
 		}
 		return result;
 	}
@@ -256,8 +256,14 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 		record.asking.delete("bring in");
 		if(r.response === 0 && !record.win.isDestroyed()) { record.win.webContents.reload(); }
 	}
-	// The user comes back to a window: has its file been changed meanwhile?
+	// The user comes back to a window
 	async function look(record) {
+		watcher.look(record);
+		if(record.guard && record.isLive && await secret(record)) { await ask(record); }
+	}
+	const watcher = keeper.watch(() => [...byContents.values()].filter(record => record.isLive));
+	// Something else has written into this wiki, which has a password. Says so once for each time.
+	async function ask(record) {
 		const {guard} = record;
 		if(!guard || !record.isLive || record.asking.has("look") || behind.has(record)) { return; }
 		// With unsaved changes, both sides are brought together when the wiki is saved. Ask for these first: a save

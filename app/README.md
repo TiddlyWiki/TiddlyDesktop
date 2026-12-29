@@ -143,8 +143,10 @@ whole network. *Credentials* names a file with users and passwords. Without a po
   then one an hour, and after a month one a day.
 - **What you have not saved** is on the disk about a second after you have written it, outside the wiki. After a crash or a power cut, the wiki offers it when you open it again. For an encrypted wiki, this is encrypted
   with its password.
-- **If something else has changed the file** meanwhile, such as Dropbox, Syncthing or a second program, saving brings both together, tiddler by tiddler. It asks only about those tiddlers that were changed on both sides, and
-  shows both versions side by side. Nothing is ever written over without a question.
+- **If another program writes into a wiki that is open,** such as Dropbox, Syncthing, Git or an editor, the page has the change a moment later, also in a wiki folder. Nobody has to load anything, and the wiki stays where you are in it.
+  For a setting or a plugin, and in TiddlyWiki Classic, it is loaded again at the same place, but never while you are writing. Only a wiki with a password asks first, as you would have to type that again.
+- **If you have changed something yourself** meanwhile, saving brings both together, tiddler by tiddler. It asks only about those tiddlers that were changed on both sides, and
+  shows both versions side by side. Nothing is ever written over without a question. A wiki folder saves each tiddler at once, so there what you have written counts, and the other version is in the history.
 - **Closing** a wiki with unsaved changes asks first. A wiki folder saves every change at once and finishes that before it closes.
 
 ## Search and notes
@@ -417,7 +419,7 @@ npm run dist            # installers for this system
 | `src/pick.js`, `src/no-sandbox.js` | For Linux: the folder in which a dialog for files begins, and what to do when the system allows no sandbox |
 | `src/shim/` | The save functions that each wiki gets |
 | `scripts/prepare.js` | Makes `resources/`: the plugins, the languages, the empty wiki. Runs by itself when it is needed |
-| `test/` | `unit.js` and its parts for the brain, `e2e.js` for the whole program |
+| `test/` | `unit.js` and its parts for the brain, `outside.js` for changes by other programs, `e2e.js` for the whole program |
 | `plugins/tiddlydesktop/` | The wiki list itself: a copy of the plugin of the earlier TiddlyDesktop, changed only so that it can be translated |
 | `plugins/quicksilver/` | Its look, and everything that is new in it |
 | [`../translations/`](../translations) | The texts in all languages |

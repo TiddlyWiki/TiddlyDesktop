@@ -218,8 +218,8 @@ All of them are built. What turned out different from the plan is said here.
    The Electron for older Macs has no such call, so there the empty window is seen for a moment when a wiki is loaded again.
 5. **Save guard** (`brain/guard.js`, `merge.js`). A copy of the file as it was loaded is kept while a wiki is open. If something
    else has changed the file, saving merges the two tiddler by tiddler, and asks only about those changed on
-   both sides. If they can not be compared (encrypted, or another form), nothing is overwritten without asking. A wiki
-   the user comes back to offers to load what has changed. Not for folder wikis: their server owns the files.
+   both sides. If they can not be compared (encrypted, or another form), nothing is overwritten without asking. A page without unsaved
+   changes gets what has changed at once, see *Other programs* under *Later additions*. Not for folder wikis: their server owns the files.
 6. **Time machine** (`brain/history.js`). Each saved version is stored as the pieces that were new in it: 2.2 MB for a first
    version of 10 MB, then only the changes. Older versions are thinned out. One tiddler or the whole wiki can go back.
    The plain copies in the backup folder are made as before.
@@ -302,6 +302,16 @@ All of these are on the desktop and on Android.
 
 9. **Spelling.** The settings have a switch for it, which works at once in all windows. On Android it is Android that checks, and has the switch. Chromium
    fetches the dictionary for the system's language from Google when the first window opens, so even who turns it off has got one by then.
+10. **Other programs** (`brain/watch.js`, `brain/folder-watch.js`). What Dropbox, Syncthing, Git or an editor write into an open wiki is in its page a moment later, and takes the same
+   way as what a sync has brought: `bring()` puts the different tiddlers in, or the wiki is loaded again at the same place. Never with unsaved changes or while somebody writes.
+   - *A file* is asked for its time and size once a second. That works on a network drive and is the same on all systems. It has to be the same twice, as the other program may still be writing. Half a file, or
+     one that is no wiki any more, changes nothing. A wiki with a password would ask for it again, so there the user decides, as soon as they are in that window.
+   - *A folder* is watched by its own server, the only one that knows which tiddler is in which file. About 0.3 s after an editor has saved, the page has it. For network drives the server also looks through the names and times
+     every 30 seconds, and when the user comes back to the window. 5000 files take 15 ms.
+     TiddlyWiki itself reads the folder again, with all its rules for `tiddlywiki.files`, included wikis and several files with the same tiddler, but gets the files that are as they were without reading them. So the wiki is
+     always as if it had just been opened. For `tiddlywiki.info` and plugins in the folder, the server starts again.
+   - What the user has written and what is not on the disk yet comes first. What was in the file goes into the history, and so does what the user had written before another program has replaced it. If the folder is not there any
+     more, because its drive has gone, nothing has been deleted.
 
 A sync between computer and phone without a cloud: [`SYNC.md`](SYNC.md) says how it works, and how far it has been built.
 

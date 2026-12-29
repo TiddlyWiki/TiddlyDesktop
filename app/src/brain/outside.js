@@ -84,4 +84,4 @@ function putInList(file, title, fields) {
 	}
 }
 
-module.exports = {isOutside, isIn, homeOf, watch, find, isInList, putInList};
+module.exports = {isOutside, isIn, homeOf, watch, find, isInList, putInList, lists};

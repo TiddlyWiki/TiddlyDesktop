@@ -44,6 +44,8 @@ function syncing() {
 	const options = () => state.data.settings.quicksilver;
 	return devices = devices || require("./brain/devices")({data, keeper, tell, platform: "android", name: () => options().DeviceName || called, folder: () => options().SyncFolder || path.join(documents, "TiddlyDesktop")});
 }
+// Other programs may write into the wikis, too
+const watcher = keeper.watch(() => [...open.values()].filter(wiki => wiki.kind !== "folder").concat([...servers].filter(([window]) => window !== "backstage").map(([, server]) => ({kind: "folder", server}))));
 // Copies that were left behind when Android ended the app
 fs.rmSync(path.join(data, "open"), {recursive: true, force: true});
 
@@ -121,6 +123,7 @@ const calls = {
 	seen({yes}) {
 		if(seen === yes) { return; }
 		seen = yes;
+		if(yes) { watcher.go(); } else { watcher.pause(); }
 		if(devices) { if(yes) { devices.start(); } else { devices.pause(); } }
 	},
 	create: ({path: target, kind}) => wikis.create(target, kind, empty),

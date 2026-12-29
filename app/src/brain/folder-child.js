@@ -10,7 +10,7 @@ const path = require("path");
 // From here on it may take as long as the wiki is large, see LIMITS in folder-server.js
 process.send({alive: true});
 require("./compile-cache").install(process.env.TD_CACHE);
-const {History} = require("./history"), {toJson, inOrder} = require("./tiddlers"), outside = require("./outside");
+const {History} = require("./history"), {toJson, inOrder} = require("./tiddlers"), outside = require("./outside"), watching = require("./folder-watch");
 const [boot, folder, ...network] = process.argv.slice(2);
 if(process.env.TD_CLOSED) { require("./foreign").lookAbove(folder); }
 const $tw = require(boot).TiddlyWiki();
@@ -22,7 +22,7 @@ $tw.hooks.addHook("th-server-command-post-start", (server, nodeServer) => {
 	that there is none, and nothing is saved until the page is loaded again. There is only one place, so take it for that.
 	*/
 	nodeServer.prependListener("request", request => { request.url = request.url.replace(/^([^?]*?\/recipes\/)undefined(?=\/)/, "$1default"); });
-	if(own) { stayInPlace(); splitUp(); sync.begin(); process.send({started: true, outside: outside.find($tw, folder)}); }
+	if(own) { stayInPlace(); splitUp(); sync.begin(); if(others) { others.begin(); } process.send({started: true, outside: outside.find($tw, folder)}); }
 	nodeServer.on("listening", () => { if(own) { process.send({ready: true}); } });
 	nodeServer.on("error", e => {
 		// A port that is taken is no reason to keep the user out of their wiki
@@ -98,21 +98,24 @@ The time machine for a folder wiki. A single file is a version each time it is s
 itself, so a version is the whole wiki as it was when it was opened, now and then while it is being changed, and at the end.
 */
 const history = process.env.TD_HISTORY ? new History(process.env.TD_HISTORY) : null;
-let timer = null;
-const PASSING = /^\$:\/(?:StoryList|HistoryList|Import$|state\/|temp\/)/;
-function keepVersion() {
+let timer = null, unkept = false;
+const {PASSING} = watching, keepSoon = () => { if(!timer) { timer = setTimeout(keepVersion, +process.env.TD_HISTORY_PAUSE || 60000); } };
+// instead: title -> what another program has written, while the user has changed the same tiddler
+function keepVersion(instead) {
 	clearTimeout(timer);
 	timer = null;
+	if(others && !instead) { others.kept(); }
 	if(!history || !$tw.wiki) { return; }
 	const all = [];
-	$tw.wiki.each((tiddler, title) => { if(!PASSING.test(title)) { all.push(inOrder(tiddler.getFieldStrings())); } });
+	$tw.wiki.each((tiddler, title) => { if(!PASSING.test(title) && !(instead && instead.has(title))) { all.push(inOrder(tiddler.getFieldStrings())); } });
+	if(instead) { for(const tiddler of instead.values()) { all.push(inOrder(tiddler.getFieldStrings())); } keepSoon(); } else { unkept = false; }
 	try {
 		history.add("<script class=\"tiddlywiki-tiddler-store\" type=\"application/json\">" + toJson(all.sort((a, b) => a.title < b.title ? -1 : 1)) + "</script>");
 	} catch(e) { console.error("This version could not be kept: " + e.message); }
 }
 
 // For a sync with other devices. It hears of every change, once that has been written.
-const sync = require("./folder-sync")({$tw, folder, keepVersion});
+const sync = require("./folder-sync")({$tw, folder, keepVersion, wroteInfo: () => { if(others) { others.wrote(path.join(folder, "tiddlywiki.info")); } }});
 let edits = null;
 function edited() {
 	if(!$tw.syncer || !$tw.syncer.isDirty()) { edits = null; process.send({edited: true}, () => { /* the app has gone */ }); } else { edits = setTimeout(edited, 300); }
@@ -129,6 +132,7 @@ let stopping = false;
 function stop() {
 	if(stopping) { return; }
 	stopping = true;
+	if(others) { others.stop(); }
 	const started = Date.now(), busy = () => $tw.syncer && ($tw.syncer.numTasksInProgress > 0 || $tw.syncer.isDirty());
 	(function check() {
 		if(busy() && Date.now() - started <= 15000) { return setTimeout(check, 20); }
@@ -140,7 +144,7 @@ function stop() {
 		process.send({edited: true}, () => process.exit(code));
 	})();
 }
-process.on("message", m => { if(m === "stop") { stop(); } else if(m === "there?") { process.send({there: true}); } else if(m && m.asks) { answer(m); } });
+process.on("message", m => { if(m === "stop") { stop(); } else if(m === "look" || m === "look now") { if(others) { others.look(m !== "look"); } } else if(m === "there?") { process.send({there: true}); } else if(m && m.asks) { answer(m); } });
 // The app has gone, however it went: finish writing and leave
 process.on("disconnect", stop);
 
@@ -149,11 +153,14 @@ if(process.env.TD_SPEAK) {
 	require("./speak").install($tw, {list: languages.list(), load: languages.loader(boot, $tw), first: languages.pick(process.env.TD_SPEAK.split(","))});
 }
 outside.watch($tw, folder);
+// Other programs may write into the wiki as well. Nobody does into the backstage wiki of a phone.
+const others = process.env.TD_SPEAK ? null : watching({$tw, folder, keep: keepVersion, wrote: () => { unkept = true; }, before: () => { if(unkept) { keepVersion(); } }, came: what => { process.send({came: what}, () => { /* the app has gone */ }); }});
 $tw.boot.argv = [folder, "--listen", "port=TD_SOCKET", "host="].concat(network.length ? ["--listen", ...network] : []);
 $tw.boot.boot(() => {
 	$tw.wiki.addEventListener("change", changes => { if(!edits && !process.env.TD_SPEAK && Object.keys(changes).some(title => !PASSING.test(title))) { edits = setTimeout(edited, 300); } });
 	setTimeout(() => {
 		keepVersion();
-		$tw.wiki.addEventListener("change", () => { if(!timer) { timer = setTimeout(keepVersion, +process.env.TD_HISTORY_PAUSE || 60000); } });
+		$tw.wiki.addEventListener("change", keepSoon);
+		if(others) { others.start().catch(e => { console.error("Changes by other programs are not noticed: " + e.message); }); }
 	}, 1500);
 });

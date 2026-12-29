@@ -41,7 +41,8 @@ function readBundle(text) {
 }
 const surveyBundle = ({info, tiddlers}) => surveyOf([info, ...tiddlers].map(fields => [fields.title, tiddlerSum(fields)]));
 
-module.exports = ({$tw, folder, keepVersion}) => {
+// wroteInfo(): this has written the tiddlywiki.info, so it was no other program
+module.exports = ({$tw, folder, keepVersion, wroteInfo = () => {}}) => {
 	const sums = new WeakMap(), elsewhere = new Map(), infoFile = path.join(folder, "tiddlywiki.info");
 	let planned = null;
 	// Without these, only TiddlyWiki reads and writes the name of a tiddler's bag
@@ -52,6 +53,7 @@ module.exports = ({$tw, folder, keepVersion}) => {
 		const fresh = path.join(folder, ".tiddlywiki.info.tdsave");
 		fs.writeFileSync(fresh, text);
 		try { fs.renameSync(fresh, infoFile); } catch(e) { fs.writeFileSync(infoFile, text); fs.unlinkSync(fresh); }
+		wroteInfo();
 	}
 	const readInfo = () => JSON.parse(fs.readFileSync(infoFile, "utf8"));
 

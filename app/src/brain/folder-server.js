@@ -12,7 +12,7 @@ A sync works with wikis that no window shows, too, see folders.js. It then has a
 write over what the other has written. So the one of a window always comes first.
 windows: the servers of windows, from the moment in which they are about to start; behind: folder -> the server of a sync
 */
-const windows = new Set(), behind = new Map(), hearing = new Set(), keyOf = folder => path.resolve(folder);
+const windows = new Set(), behind = new Map(), hearing = new Set(), coming = new Set(), keyOf = folder => path.resolve(folder);
 const over = () => Object.assign(new Error("This server is not the one for its wiki any more"), {changed: true});
 /*
 Milliseconds. Without these, a server that hangs would keep its wiki from ever saving again, and the program from ending.
@@ -146,6 +146,7 @@ class FolderServer {
 				if(m.ready) { clearInterval(timer); this.up = true; resolve(); setTimeout(() => makeCache(this.data, this.bootPath), 5000).unref(); }
 				if(m.networkError) { this.onNetworkError(m.networkError); }
 				if(m.edited) { edited(this.folder); }
+				if(m.came) { for(const f of coming) { f(this.folder, m.came); } }
 				if(m.answers && this.asked.has(m.answers)) {
 					const {resolve: done, reject: failed} = this.asked.get(m.answers);
 					this.asked.delete(m.answers);
@@ -205,6 +206,9 @@ class FolderServer {
 		if(!this.alone) { await release(this.folder); }
 		return this.launch();
 	}
+
+	// Has another program written into the folder? It hears of that by itself, but not on a network drive. now: somebody waits for it. See folder-watch.js.
+	look(now = false) { if(this.up && !this.stopping && this.child.connected) { this.child.send(now ? "look now" : "look", () => { /* it may have died already */ }); } }
 
 	hang(child, when) {
 		this.hung = true;
@@ -341,4 +345,6 @@ function serverFor(folder, options) {
 module.exports = {FolderServer, running, infoIn, release, serverFor, isOpen: folder => !!ofWindow(folder), isUp: folder => !!(ofWindow(folder) || behind.get(keyOf(folder))),
 	// f(folder) is called a moment after something has changed in a wiki, and has been written
 	onEdit(f) { hearing.add(f); return () => hearing.delete(f); }, edited,
+	// f(folder, {again, restart}): another program has written into it, and the server has it now, see folder-watch.js
+	onCame(f) { coming.add(f); return () => coming.delete(f); },
 	stopAll: () => Promise.all([...[...behind.keys()].map(release), ...[...running].map(s => s.stop())])};

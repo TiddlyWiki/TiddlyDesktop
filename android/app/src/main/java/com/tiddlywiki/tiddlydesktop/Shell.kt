@@ -214,7 +214,7 @@ object Shell {
     }
 
     /**
-     * Pages whose file a sync has written to. They get the tiddlers that are different. If TiddlyWiki can not take them in while it runs, they are loaded again
+     * Pages whose file a sync or another program has written to. They get the tiddlers that are different. If TiddlyWiki can not take them in while it runs, they are loaded again
      * at the same place as soon as nobody is in the middle of something. If there is something unsaved, both are brought together when it is saved, and the page
      * gets the rest after that. As on the desktop, see care.js.
      */
@@ -257,7 +257,7 @@ object Shell {
                 val sound = (app.getSystemService(android.content.Context.AUDIO_SERVICE) as android.media.AudioManager).isMusicActive
                 if (page.task("dirty") != false || page.task("busy", sound, true) != false) return@later
                 // It would ask for its password again, so it is for the user to say when. See `look`.
-                if (page.task("secret") != false) { behind.remove(page); return@later }
+                if (page.task("secret") != false) { behind.remove(page); main { if (page.place === front) look(page) }; return@later }
                 val place = page.task("place") as? JSONObject ?: return@later
                 val done = CountDownLatch(1)
                 main { (page.place as? WikiActivity)?.let { if (it === front) it.cover(page) { done.countDown() } else done.countDown() } ?: done.countDown() }
@@ -551,16 +551,16 @@ object Shell {
         return null
     }
 
-    /** Both sides are in the file now, but the page shows only its own. */
-    fun bringIn(page: Page, titles: JSONArray) = main {
-        // After a sync that is nothing to ask about
-        if (!page.decided && page in behind) return@main arrived(page)
-        if (page.decided) { page.decided = false; again(page); return@main }
+    /** Both sides are in the file now, but the page shows only its own. That is nothing to ask about, unless it would have to ask for its password again. */
+    fun bringIn(page: Page, titles: JSONArray) = later { val secret = page.task("secret") != false; main { bringIn(page, titles, secret) } }
+    private fun bringIn(page: Page, titles: JSONArray, secret: Boolean) {
+        if (!page.decided && !secret) return arrived(page)
+        if (page.decided) { page.decided = false; again(page); return }
         val names = (0 until minOf(8, titles.length())).joinToString("\n") { titles.getString(it) } + if (titles.length() > 8) "\n…" else ""
         page.screen?.dialog(say("Changed/Outside", page.wiki!!.title), say("Changed/BroughtIn") + "\n\n" + names + "\n\n" + say("Changed/WhenLoaded"), "Changed/LoadAgain", "Later") { if (it) page.reload() }
     }
 
-    /** The user comes back to a wiki: has something else changed its file meanwhile? */
+    /** The user comes back to a wiki, or is in it: has something else changed its file meanwhile? Only a wiki with a password is not simply loaded again, see `refresh`. */
     fun look(page: Page) {
         val wiki = page.wiki ?: return
         if (wiki.kind == "folder" || !page.live || page in behind) return
@@ -568,7 +568,7 @@ object Shell {
             quietly {
                 // With unsaved changes, both sides are brought together when the wiki is saved. Ask for these first: a save
                 // between the two questions would look like a change from outside.
-                if (page.task("dirty") != false || Brain.call("changed", mapOf("window" to wiki.window)) != true) return@quietly
+                if (page.task("dirty") != false || page.task("secret") != true || Brain.call("changed", mapOf("window" to wiki.window)) != true) return@quietly
                 main { page.screen?.dialog(say("Changed/Outside", wiki.title), say("Changed/OutsideHint"), "Changed/LoadAgain", "Changed/GoOn") { if (it) page.reload() } }
             }
         }
