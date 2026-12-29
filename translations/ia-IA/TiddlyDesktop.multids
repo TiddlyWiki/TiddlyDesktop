@@ -79,6 +79,10 @@ Plugins/Older: Iste wiki ha TiddlyWiki $1, e lo que veni hic con TiddlyWiki es f
 Plugins/Apply: Applica le modificationes ($1)
 Plugins/UpdateAll: Actualisa toto ($1)
 
+Newer/Available: TiddlyDesktop $1 es disponibile
+Newer/See: Vider lo que es nove
+Newer/Skip: Saltar iste version
+
 Update/Question: Actualisar TiddlyWiki de $1 a $2?
 Update/Hint: Le extensiones que veni con TiddlyWiki es etiam actualisate. Le wiki como illo es ora remane in su chronologia, dunque tu pote retornar a omne momento.
 Update/Prerelease: Un version preliminar es un version de TiddlyWiki super le qual on labora ancora.
@@ -331,6 +335,9 @@ Settings/Permissions/Save: Pote salveguardar in iste dossier
 Settings/Permissions/Files: Files singule que tu ha date a iste wiki: $1
 Settings/Permissions/TakeBack: Retirar
 Settings/Permissions/None: Tu non ha ancora permittite alique.
+
+Settings/Newer: Informar me quando il ha un nove version de TiddlyDesktop
+Settings/NewerHint: TiddlyDesktop demanda isto a GitHub un vice per die. Illo nunquam discarga o installa alique per se mesme.
 
 Settings/Start: Initio e area de notification
 Settings/Start/List: Monstrar anque le lista de wikis quando wikis se aperi al initio

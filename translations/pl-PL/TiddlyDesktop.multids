@@ -79,6 +79,10 @@ Plugins/Older: Ta wiki ma TiddlyWiki $1, a to, co jest tu dostarczane z TiddlyWi
 Plugins/Apply: Zastosuj zmiany ($1)
 Plugins/UpdateAll: Aktualizuj wszystko ($1)
 
+Newer/Available: Dostępny jest TiddlyDesktop $1
+Newer/See: Zobacz, co nowego
+Newer/Skip: Pomiń tę wersję
+
 Update/Question: Zaktualizować TiddlyWiki z $1 do $2?
 Update/Hint: Wtyczki dostarczane z TiddlyWiki też zostaną zaktualizowane. Obecna wersja wiki pozostanie w jej historii, więc w każdej chwili możesz do niej wrócić.
 Update/Prerelease: Wersja wstępna to wersja TiddlyWiki, nad którą wciąż trwają prace.
@@ -346,6 +350,9 @@ Settings/Permissions/Save: Może zapisywać w tym folderze
 Settings/Permissions/Files: Pojedyncze pliki przekazane tej wiki: $1
 Settings/Permissions/TakeBack: Cofnij
 Settings/Permissions/None: Na nic jeszcze nie zezwolono.
+
+Settings/Newer: Powiadamiaj mnie o nowej wersji TiddlyDesktop
+Settings/NewerHint: TiddlyDesktop pyta o to GitHuba raz dziennie. Sam nigdy niczego nie pobiera ani nie instaluje.
 
 Settings/Start: Start i zasobnik systemowy
 Settings/Start/List: Pokazuj także listę wiki, gdy przy starcie otwierają się wiki

@@ -79,6 +79,10 @@ Plugins/Older: В этой вики TiddlyWiki $1, а то, что входит 
 Plugins/Apply: Применить изменения ($1)
 Plugins/UpdateAll: Обновить всё ($1)
 
+Newer/Available: Вышла версия TiddlyDesktop $1
+Newer/See: Посмотреть, что нового
+Newer/Skip: Пропустить эту версию
+
 Update/Question: Обновить TiddlyWiki с версии $1 до $2?
 Update/Hint: Плагины, которые входят в TiddlyWiki, тоже будут обновлены. Нынешнее состояние вики останется в её истории, так что вернуться можно в любой момент.
 Update/Prerelease: Предварительная версия — это версия TiddlyWiki, работа над которой ещё идёт.
@@ -347,6 +351,9 @@ Settings/Permissions/Save: Может сохранять в этой папке
 Settings/Permissions/Files: Отдельные файлы, которые вы передали этой вики: $1
 Settings/Permissions/TakeBack: Отозвать
 Settings/Permissions/None: Вы пока ничего не разрешили.
+
+Settings/Newer: Сообщать о новой версии TiddlyDesktop
+Settings/NewerHint: TiddlyDesktop раз в день спрашивает об этом GitHub. Сам он никогда ничего не загружает и не устанавливает.
 
 Settings/Start: Запуск и область уведомлений
 Settings/Start/List: Показывать список вики и тогда, когда при запуске открываются вики

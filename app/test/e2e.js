@@ -20,6 +20,12 @@ electron.shell.openPath = async file => { opened.push("open:" + file); return an
 
 const DATA = path.join(WORK, "data"), TIDDLERS = path.join(DATA, "user-config-tiddlywiki", "tiddlers"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"), seeded = path.join(WORK, "seeded.html"),
 	NASTY = "<img src=x onerror=\"window.pwned=1\">";
+// GitHub, as far as the program asks it for newer versions
+const releases = [];
+if(group === "newer") {
+	require("../package.json").releases = "somebody/program";
+	electron.net.fetch = async url => { opened.push(url); return {ok: true, json: async() => releases}; };
+}
 if(group === "wikilist") {
 	// A wiki list as written by earlier versions of TiddlyDesktop
 	fs.copyFileSync(EMPTY, seeded);
@@ -2549,6 +2555,39 @@ async function options() {
 	}
 }
 
+// The wiki list says when there is a newer version of the program
+async function newer() {
+	await until(() => shell.ready);
+	const says = () => page("(e => e ? e.innerText : '')(document.querySelector('.td-newer'))"), press = n => page("document.querySelectorAll('.td-newer button')[" + n + "].click(); 1"), SETTINGS = "$:/TiddlyDesktop/Settings", put = n => releases.unshift({tag_name: "v" + n, html_url: "https://github.com/somebody/program/releases/tag/v" + n, draft: false});
+	await until(() => page("!!document.querySelector('.td-toolbar')"));
+	ok("nothing is said without news", await says() === "");
+	await shell.newer.look(true);
+	ok("one question to GitHub", opened.length === 1 && opened[0].startsWith("https://api.github.com/repos/somebody/program/releases"), opened.join());
+	ok("and still nothing", await says() === "");
+	put("97.0.0");
+	await shell.newer.look(true);
+	ok("a newer version is in the wiki list", await until(async() => /TiddlyDesktop 97\.0\.0 is available/.test(await says()), 3000), await says());
+	if(process.env.PICTURES) { await sleep(400); fs.writeFileSync(path.join(process.env.PICTURES, "newer.png"), (await win(LIST).webContents.capturePage()).toPNG()); }
+	await press(0);
+	ok("a button leads to its page, and nothing is downloaded", await until(() => opened[opened.length - 1] === "https://github.com/somebody/program/releases/tag/v97.0.0", 3000), opened.join());
+	await press(1);
+	ok("this version can be skipped", await until(async() => await says() === "", 3000));
+	await shell.newer.look(true);
+	await sleep(300);
+	ok("for good", await says() === "");
+	put("98.0.0");
+	await shell.newer.look(true);
+	ok("but not the next one", await until(async() => /98\.0\.0/.test(await says()), 3000));
+	await page("[...document.querySelectorAll('.td-toolbar button')].find(b => b.textContent.trim() === 'Settings').click(); 1");
+	ok("the settings have a switch", await sees(SETTINGS, "/new version of TiddlyDesktop/.test(document.body.innerText) && !!document.querySelector('.tc-checkbox input:checked')"));
+	if(process.env.PICTURES) { await sleep(400); fs.writeFileSync(path.join(process.env.PICTURES, "newer-settings.png"), (await win("backstage://" + SETTINGS).webContents.capturePage()).toPNG()); }
+	await sees(SETTINGS, "document.querySelector('.tc-checkbox input').click() || 1");
+	ok("off, nothing is said", await until(async() => await says() === "", 3000) && await until(() => shell.state.data.settings.quicksilver.Newer === "no", 3000));
+	const questions = opened.length;
+	await shell.newer.look(true);
+	ok("nor asked", opened.length === questions);
+}
+
 // A wiki folder with folders in it
 // Tiddlers that a wiki folder takes from another one. The user is asked whether it may save there.
 async function including() {
@@ -2766,7 +2805,7 @@ async function start() {
 }
 
 const GROUPS = {
-	reports, options, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	reports, options, newer, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

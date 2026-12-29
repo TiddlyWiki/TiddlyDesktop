@@ -217,6 +217,14 @@ exports.startup = function() {
 	wiki.addEventListener("change", changes => { if(changes[SELECTED] && wiki.getTiddlerText(SELECTED) === ALLOWED) { nowAllowed(); } });
 	setTimeout(nowAllowed, 1500);
 
+	// ---- A newer version of this program, see brain/newer.js ----
+
+	const showNewer = ({possible, version, url}) => put({title: TEMP + "newer", possible: possible ? "yes" : "no", version, url});
+	desktop.on("newer", showNewer);
+	on("newer-see", url => desktop.send("external", url));
+	on("newer-skip", version => desktop.ask("newer-skip", version));
+	desktop.ask("newer").then(showNewer).catch(e => logger.log(e.message));
+
 	// ---- The list of an earlier TiddlyDesktop, see brain/earlier.js ----
 
 	const EARLIER = TEMP + "earlier", ANSWER = "$:/config/Quicksilver/Earlier", TAB = "$:/TiddlyDesktop/Settings/Earlier", isOurs = title => ["$:/plugins/tiddlywiki/tiddlydesktop", "$:/plugins/tiddlywiki/quicksilver"].includes(wiki.getShadowSource(title));

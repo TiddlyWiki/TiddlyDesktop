@@ -79,6 +79,10 @@ Plugins/Older: Ова вики има TiddlyWiki $1, а тоа што овде �
 Plugins/Apply: Примени ги промените ($1)
 Plugins/UpdateAll: Ажурирај сѐ ($1)
 
+Newer/Available: Достапен е TiddlyDesktop $1
+Newer/See: Види што е ново
+Newer/Skip: Прескокни ја оваа верзија
+
 Update/Question: Да се ажурира TiddlyWiki од $1 на $2?
 Update/Hint: Се ажурираат и плагените што доаѓаат со TiddlyWiki. Викито какво што е сега останува во својата историја, па можете да се вратите во секое време.
 Update/Prerelease: Предиздание е верзија на TiddlyWiki на која сѐ уште се работи.
@@ -333,6 +337,9 @@ Settings/Permissions/Save: Смее да зачувува во оваа папк
 Settings/Permissions/Files: Поединечни фајлови што сте му ги дале на ова вики: $1
 Settings/Permissions/TakeBack: Повлечи
 Settings/Permissions/None: Сè уште немате дозволено ништо.
+
+Settings/Newer: Извести ме кога има нова верзија на TiddlyDesktop
+Settings/NewerHint: TiddlyDesktop го прашува GitHub за тоа еднаш дневно. Никогаш не презема и не инсталира ништо самиот.
 
 Settings/Start: Стартување и област за известувања
 Settings/Start/List: Прикажи ја и листата со викија кога при стартување се отвораат викија

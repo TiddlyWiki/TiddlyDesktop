@@ -79,6 +79,10 @@ Plugins/Older: Deze wiki heeft TiddlyWiki $1, en wat hier bij TiddlyWiki hoort, 
 Plugins/Apply: Wijzigingen toepassen ($1)
 Plugins/UpdateAll: Alles bijwerken ($1)
 
+Newer/Available: TiddlyDesktop $1 is beschikbaar
+Newer/See: Bekijk wat er nieuw is
+Newer/Skip: Deze versie overslaan
+
 Update/Question: TiddlyWiki bijwerken van $1 naar $2?
 Update/Hint: De plugins die bij TiddlyWiki horen, worden ook bijgewerkt. De wiki zoals hij nu is, blijft in de geschiedenis staan, dus je kunt altijd terug.
 Update/Prerelease: Een prerelease is een voorlopige versie van TiddlyWiki waaraan nog wordt gewerkt.
@@ -331,6 +335,9 @@ Settings/Permissions/Save: Mag in deze map opslaan
 Settings/Permissions/Files: Losse bestanden die je aan deze wiki hebt gegeven: $1
 Settings/Permissions/TakeBack: Intrekken
 Settings/Permissions/None: Je hebt nog niets toegestaan.
+
+Settings/Newer: Laat het me weten als er een nieuwe versie van TiddlyDesktop is
+Settings/NewerHint: TiddlyDesktop vraagt dat één keer per dag aan GitHub. Het downloadt of installeert nooit iets uit zichzelf.
 
 Settings/Start: Starten en systeemvak
 Settings/Start/List: De wikilijst ook tonen als er bij het starten wiki's worden geopend

@@ -79,6 +79,10 @@ Plugins/Older: 此維基使用 TiddlyWiki $1，而這裡 TiddlyWiki 隨附的內
 Plugins/Apply: 套用變更（$1）
 Plugins/UpdateAll: 全部更新（$1）
 
+Newer/Available: TiddlyDesktop $1 已推出
+Newer/See: 查看新內容
+Newer/Skip: 略過此版本
+
 Update/Question: 要將 TiddlyWiki 從 $1 更新到 $2 嗎？
 Update/Hint: TiddlyWiki 隨附的插件也會一併更新。維基目前的狀態會保留在歷史記錄中，您隨時可以還原。
 Update/Prerelease: 預先發行版是仍在開發中的 TiddlyWiki 版本。
@@ -326,6 +330,9 @@ Settings/Permissions/Save: 可以儲存到此資料夾
 Settings/Permissions/Files: 您提供給此維基的個別檔案：$1
 Settings/Permissions/TakeBack: 收回
 Settings/Permissions/None: 您尚未允許任何操作。
+
+Settings/Newer: 有新版本的 TiddlyDesktop 時通知我
+Settings/NewerHint: TiddlyDesktop 每天向 GitHub 查詢一次。它絕不會自行下載或安裝任何東西。
 
 Settings/Start: 啟動與系統匣
 Settings/Start/List: 啟動時開啟維基的情況下，也顯示維基列表

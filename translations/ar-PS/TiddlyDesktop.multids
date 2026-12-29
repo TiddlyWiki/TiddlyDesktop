@@ -79,6 +79,10 @@ Plugins/Older: يستخدم هذا الويكي TiddlyWiki $1، أما ما يأ
 Plugins/Apply: تطبيق التغييرات ($1)
 Plugins/UpdateAll: تحديث الكل ($1)
 
+Newer/Available: يتوفر TiddlyDesktop $1
+Newer/See: شاهد الجديد
+Newer/Skip: تخطَّ هذا الإصدار
+
 Update/Question: هل تريد التحديث من TiddlyWiki $1 إلى TiddlyWiki $2؟
 Update/Hint: تُحدَّث أيضًا البرامج المساعدة المرفقة مع TiddlyWiki. ويبقى الويكي بحالته الحالية في سجله، فيمكنك الرجوع إليها في أي وقت.
 Update/Prerelease: الإصدار التمهيدي هو إصدار من TiddlyWiki ما زال العمل عليه جاريًا.
@@ -361,6 +365,9 @@ Settings/Permissions/Save: يمكنه الحفظ في هذا المجلد
 Settings/Permissions/Files: ملفات منفردة أعطيتها لهذا الويكي: $1
 Settings/Permissions/TakeBack: سحب الإذن
 Settings/Permissions/None: لم تسمح بأي شيء بعد.
+
+Settings/Newer: أخبرني عندما يتوفر إصدار جديد من TiddlyDesktop
+Settings/NewerHint: يسأل TiddlyDesktop موقع GitHub عن ذلك مرة في اليوم. ولا ينزّل أو يثبّت أي شيء من تلقاء نفسه.
 
 Settings/Start: بدء التشغيل وعلبة النظام
 Settings/Start/List: إظهار قائمة الويكيات أيضًا عندما تُفتح ويكيات عند بدء التشغيل

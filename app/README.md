@@ -349,6 +349,7 @@ Once another device can write into a wiki folder, its server is locked in: it ca
 
 **What goes over the internet.** The program collects nothing and reports to nobody. It connects:
 
+- to GitHub, once a day, for the list of releases, to tell you when there is a new version. *Settings* has a switch for it. A program that you have built yourself does not ask
 - to tiddlywiki.com, when you make a wiki from one of its templates, or use the plugin library in the backstage wiki
 - to Google, for the dictionaries of the spell checker, one for each language. Chromium does this when the first window opens. Not on Android
 - to whatever your wikis themselves show, such as videos. The site of the video learns that it is shown in TiddlyDesktop, but nothing about the wiki
@@ -357,7 +358,7 @@ Once another device can write into a wiki folder, its server is locked in: it ca
 
 - **Nothing is signed.** A Mac version without a warning needs a paid account at Apple.
 - **Not tried yet:** the version for macOS 10.15 to 12 on a Mac that old. It has only been started on macOS 15.
-- **No updates by itself,** and no message that there is a new version.
+- **No updates by itself.** The program only says that there is a new version. You download and install it yourself.
 - **Android on 32-bit devices** is not supported.
 - **Wiki folders that include other wikis** can not be synced, and neither can a file on one device with a folder on another.
 - **Plugins that need Node.js in the window of a wiki** do not work there.

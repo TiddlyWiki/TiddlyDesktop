@@ -79,6 +79,10 @@ Plugins/Older: این ویکی TiddlyWiki $1 دارد، ولی آنچه اینج
 Plugins/Apply: اعمال تغییرات ($1)
 Plugins/UpdateAll: به‌روزرسانی همه ($1)
 
+Newer/Available: TiddlyDesktop $1 در دسترس است
+Newer/See: دیدن تازه‌ها
+Newer/Skip: رد کردن این نسخه
+
 Update/Question: از TiddlyWiki $1 به TiddlyWiki $2 به‌روزرسانی شود؟
 Update/Hint: افزونه‌هایی که همراه TiddlyWiki هستند نیز به‌روزرسانی می‌شوند. ویکی به همین شکلی که اکنون هست در تاریخچه‌اش می‌ماند، پس هر زمان که بخواهید می‌توانید به آن برگردید.
 Update/Prerelease: «پیش‌انتشار» نسخه‌ای از TiddlyWiki است که هنوز روی آن کار می‌شود.
@@ -331,6 +335,9 @@ Settings/Permissions/Save: اجازه دارد در این پوشه ذخیره �
 Settings/Permissions/Files: فایل‌های تکی که به این ویکی داده‌اید: $1
 Settings/Permissions/TakeBack: پس گرفتن
 Settings/Permissions/None: هنوز به چیزی اجازه نداده‌اید.
+
+Settings/Newer: وقتی نسخه‌ی تازه‌ای از TiddlyDesktop آمد به من خبر بده
+Settings/NewerHint: TiddlyDesktop روزی یک بار این را از GitHub می‌پرسد. هرگز چیزی را خودبه‌خود دانلود یا نصب نمی‌کند.
 
 Settings/Start: شروع و ناحیه‌ی اعلان
 Settings/Start/List: نمایش فهرست ویکی‌ها حتی وقتی هنگام شروع ویکی‌هایی باز می‌شوند

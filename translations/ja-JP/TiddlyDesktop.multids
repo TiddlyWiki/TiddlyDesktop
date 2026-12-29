@@ -79,6 +79,10 @@ Plugins/Older: この Wiki は TiddlyWiki $1 ですが、ここにある TiddlyW
 Plugins/Apply: 変更を適用（$1）
 Plugins/UpdateAll: すべて更新（$1）
 
+Newer/Available: TiddlyDesktop $1 が公開されました
+Newer/See: 新しい点を見る
+Newer/Skip: このバージョンをスキップ
+
 Update/Question: TiddlyWiki を $1 から $2 に更新しますか？
 Update/Hint: TiddlyWiki に付属のプラグインも更新されます。Wiki の現在の状態は履歴に残るので、いつでも元に戻せます。
 Update/Prerelease: プレリリース版は、まだ開発中の TiddlyWiki です。
@@ -326,6 +330,9 @@ Settings/Permissions/Save: このフォルダーに保存できます
 Settings/Permissions/Files: この Wiki に渡した個別のファイル: $1
 Settings/Permissions/TakeBack: 取り消す
 Settings/Permissions/None: まだ何も許可していません。
+
+Settings/Newer: TiddlyDesktop の新しいバージョンが出たら知らせる
+Settings/NewerHint: TiddlyDesktop は 1 日に 1 回 GitHub に確認します。自動でダウンロードやインストールをすることはありません。
 
 Settings/Start: 起動と通知領域
 Settings/Start/List: 起動時に Wiki を開くときも Wiki 一覧を表示する

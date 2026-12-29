@@ -55,6 +55,8 @@ fs.cpSync(path.join(resources, "languages"), path.join(tree, "resources", "langu
 fs.copyFileSync(path.join(resources, "empty.html"), path.join(tree, "resources", "empty.html"));
 fs.cpSync(path.join(desktop, "src", "brain"), path.join(tree, "brain"), {recursive: true});
 fs.copyFileSync(path.join(here, "node", "main.js"), path.join(tree, "main.js"));
+const {version, releases = ""} = JSON.parse(read(desktop, "package.json"));
+fs.writeFileSync(path.join(tree, "program.json"), JSON.stringify({version, releases}));
 
 const src = path.join(desktop, "src"), scripts = {address: "brain/address.js", speak: "brain/speak.js", "backstage-window": "backstage/backstage-window.js", interface: "backstage/interface.js", "wiki-list": "backstage/wiki-list.js",
 	"page-tasks": "shim/page-tasks.js", preload: "shim/preload.js", "finish-syncing": "shim/finish-syncing.js"};

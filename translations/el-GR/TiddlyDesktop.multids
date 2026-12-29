@@ -79,6 +79,10 @@ Plugins/Older: Αυτό το wiki έχει το TiddlyWiki $1, ενώ όσα σ�
 Plugins/Apply: Εφαρμογή αλλαγών ($1)
 Plugins/UpdateAll: Ενημέρωση όλων ($1)
 
+Newer/Available: Το TiddlyDesktop $1 είναι διαθέσιμο
+Newer/See: Δες τι νέο υπάρχει
+Newer/Skip: Παράλειψη αυτής της έκδοσης
+
 Update/Question: Να ενημερωθεί το TiddlyWiki από την έκδοση $1 στην $2;
 Update/Hint: Ενημερώνονται και τα πρόσθετα που συνοδεύουν το TiddlyWiki. Το wiki, όπως είναι τώρα, μένει στο ιστορικό του, οπότε μπορείς να επιστρέψεις σε αυτό όποτε θέλεις.
 Update/Prerelease: Μια προκαταρκτική έκδοση του TiddlyWiki είναι ακόμη υπό ανάπτυξη.
@@ -331,6 +335,9 @@ Settings/Permissions/Save: Μπορεί να αποθηκεύει σε αυτό�
 Settings/Permissions/Files: Μεμονωμένα αρχεία που έδωσες σε αυτό το wiki: $1
 Settings/Permissions/TakeBack: Ανάκληση
 Settings/Permissions/None: Δεν έχεις επιτρέψει τίποτα ακόμη.
+
+Settings/Newer: Να ειδοποιούμαι όταν υπάρχει νέα έκδοση του TiddlyDesktop
+Settings/NewerHint: Το TiddlyDesktop ρωτά το GitHub γι’ αυτό μία φορά την ημέρα. Δεν κατεβάζει ούτε εγκαθιστά ποτέ κάτι από μόνο του.
 
 Settings/Start: Εκκίνηση και περιοχή ειδοποιήσεων
 Settings/Start/List: Να εμφανίζεται και η λίστα των wiki όταν ανοίγουν wiki κατά την εκκίνηση

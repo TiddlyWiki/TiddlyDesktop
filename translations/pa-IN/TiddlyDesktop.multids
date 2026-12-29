@@ -79,6 +79,10 @@ Plugins/Older: ਇਸ ਵਿਕੀ ਵਿੱਚ TiddlyWiki $1 ਹੈ, ਅਤੇ 
 Plugins/Apply: ਬਦਲਾਅ ਲਾਗੂ ਕਰੋ ($1)
 Plugins/UpdateAll: ਸਭ ਅੱਪਡੇਟ ਕਰੋ ($1)
 
+Newer/Available: TiddlyDesktop $1 ਉਪਲਬਧ ਹੈ
+Newer/See: ਵੇਖੋ ਕਿ ਨਵਾਂ ਕੀ ਹੈ
+Newer/Skip: ਇਹ ਸੰਸਕਰਣ ਛੱਡੋ
+
 Update/Question: ਕੀ TiddlyWiki ਨੂੰ $1 ਤੋਂ $2 ’ਤੇ ਅੱਪਡੇਟ ਕਰਨਾ ਹੈ?
 Update/Hint: TiddlyWiki ਦੇ ਨਾਲ ਆਉਣ ਵਾਲੇ ਪਲੱਗਇਨ ਵੀ ਅੱਪਡੇਟ ਹੋ ਜਾਂਦੇ ਹਨ। ਵਿਕੀ ਹੁਣ ਜਿਵੇਂ ਹੈ, ਉਵੇਂ ਹੀ ਉਸਦੇ ਇਤਿਹਾਸ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਕਦੇ ਵੀ ਵਾਪਸ ਜਾ ਸਕਦੇ ਹੋ।
 Update/Prerelease: ਪ੍ਰੀ-ਰਿਲੀਜ਼ TiddlyWiki ਦਾ ਉਹ ਵਰਜਨ ਹੈ ਜਿਸ ’ਤੇ ਹਾਲੇ ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ।
@@ -331,6 +335,9 @@ Settings/Permissions/Save: ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਸੰਭਾਲ �
 Settings/Permissions/Files: ਵੱਖਰੀਆਂ ਫ਼ਾਈਲਾਂ ਜੋ ਤੁਸੀਂ ਇਸ ਵਿਕੀ ਨੂੰ ਦਿੱਤੀਆਂ ਹਨ: $1
 Settings/Permissions/TakeBack: ਵਾਪਸ ਲਓ
 Settings/Permissions/None: ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੱਤੀ।
+
+Settings/Newer: TiddlyDesktop ਦਾ ਨਵਾਂ ਸੰਸਕਰਣ ਆਉਣ 'ਤੇ ਮੈਨੂੰ ਦੱਸੋ
+Settings/NewerHint: TiddlyDesktop ਇਸ ਲਈ ਦਿਨ ਵਿੱਚ ਇੱਕ ਵਾਰ GitHub ਤੋਂ ਪੁੱਛਦਾ ਹੈ। ਇਹ ਆਪਣੇ ਆਪ ਕਦੇ ਕੁਝ ਡਾਊਨਲੋਡ ਜਾਂ ਇੰਸਟਾਲ ਨਹੀਂ ਕਰਦਾ।
 
 Settings/Start: ਸ਼ੁਰੂਆਤ ਅਤੇ ਸਿਸਟਮ ਟ੍ਰੇ
 Settings/Start/List: ਸ਼ੁਰੂ ਹੋਣ ’ਤੇ ਵਿਕੀਆਂ ਖੁੱਲ੍ਹਣ, ਤਾਂ ਵੀ ਵਿਕੀ ਸੂਚੀ ਦਿਖਾਓ

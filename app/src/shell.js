@@ -14,7 +14,7 @@ const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js")
 	// Harmless permissions are granted. Anything that reaches the user's surroundings is asked for.
 	GRANTED = new Set(["fullscreen", "pointerLock", "clipboard-sanitized-write", "clipboard-read", "keyboardLock"]);
 
-let state, trace, createList, own, care, answers, view;
+let state, trace, createList, own, care, answers, view, newer;
 const windows = new Map(); // path of a wiki -> its record
 const byContents = new Map(); // webContents id -> the same record
 
@@ -850,6 +850,8 @@ function start(options) {
 	// Before anything is said: the language of the last time, or of the system at the very first start
 	texts.use(state.data.language || require("./brain/languages").speech(options.first));
 	care = require("./care")({state, data, tell, byContents, saved: file => { if(devices) { devices.saved(file); } }});
+	newer = require("./brain/newer")({program: require("../package.json"), fetch: (url, how) => net.fetch(url, how), state, tell, on: () => state.data.settings.quicksilver.Newer !== "no"});
+	Object.assign(answers, newer.answers);
 	view = createView(state, linking);
 	listen();
 	menu();
@@ -882,4 +884,4 @@ function start(options) {
 	return {openPaths, showWikiList, everywhere};
 }
 
-module.exports = {start, openPaths, createWiki, clone, actions, everywhere, windows, family, get care() { return care; }, get view() { return view; }, get tray() { return tray; }, get state() { return state; }, get devices() { return devices; }, get ready() { return ready; }};
+module.exports = {start, openPaths, createWiki, clone, actions, everywhere, windows, family, get care() { return care; }, get newer() { return newer; }, get view() { return view; }, get tray() { return tray; }, get state() { return state; }, get devices() { return devices; }, get ready() { return ready; }};

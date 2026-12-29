@@ -345,6 +345,8 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-section-title .tc-muted { font-size: calc(var(--size) * 0.867); font-weight: 400; }
 .td-backstage-tiddler-window .td-card { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
 .td-backstage-tiddler-window .td-card:empty { display: none; }
+/* A newer version of the program */
+.td-backstage-tiddler-window .td-newer .td-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 12px 12px 12px 18px; }
 /* The question about the list of an earlier TiddlyDesktop */
 .td-backstage-tiddler-window .td-earlier .td-card { padding: 16px 18px 18px; border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
 .td-backstage-tiddler-window .td-earlier :is(h2, p) { margin: 0 0 6px; }

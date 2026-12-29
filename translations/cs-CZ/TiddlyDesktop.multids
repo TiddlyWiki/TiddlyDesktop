@@ -79,6 +79,10 @@ Plugins/Older: Tato wiki má TiddlyWiki $1, ale to, co je zde součástí Tiddly
 Plugins/Apply: Použít změny ($1)
 Plugins/UpdateAll: Aktualizovat vše ($1)
 
+Newer/Available: K dispozici je TiddlyDesktop $1
+Newer/See: Zobrazit novinky
+Newer/Skip: Přeskočit tuto verzi
+
 Update/Question: Aktualizovat TiddlyWiki z $1 na $2?
 Update/Hint: Aktualizují se i pluginy, které jsou součástí TiddlyWiki. Současná podoba wiki zůstane v její historii, takže se k ní můžete kdykoli vrátit.
 Update/Prerelease: Předběžná verze je verze TiddlyWiki, na které se ještě pracuje.
@@ -339,6 +343,9 @@ Settings/Permissions/Save: Smí ukládat do této složky
 Settings/Permissions/Files: Jednotlivé soubory, které jste této wiki dali: $1
 Settings/Permissions/TakeBack: Odvolat
 Settings/Permissions/None: Zatím jste nic nepovolili.
+
+Settings/Newer: Upozornit na novou verzi TiddlyDesktopu
+Settings/NewerHint: TiddlyDesktop se na to jednou denně zeptá GitHubu. Sám od sebe nikdy nic nestahuje ani neinstaluje.
 
 Settings/Start: Spuštění a oznamovací oblast
 Settings/Start/List: Zobrazit i seznam wiki, když se při spuštění otevírají wiki

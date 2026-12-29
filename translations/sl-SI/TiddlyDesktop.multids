@@ -79,6 +79,10 @@ Plugins/Older: Ta wiki ima TiddlyWiki $1, to, kar je tukaj priloženo TiddlyWiki
 Plugins/Apply: Uveljavi spremembe ($1)
 Plugins/UpdateAll: Posodobi vse ($1)
 
+Newer/Available: Na voljo je TiddlyDesktop $1
+Newer/See: Poglej, kaj je novega
+Newer/Skip: Preskoči to različico
+
 Update/Question: Želite posodobiti TiddlyWiki z različice $1 na $2?
 Update/Hint: Posodobijo se tudi vtičniki, ki so priloženi TiddlyWikiju. Wiki, kakršen je zdaj, ostane v svoji zgodovini, zato se lahko kadar koli vrnete.
 Update/Prerelease: Predizdaja je različica TiddlyWikija, ki je še v razvoju.
@@ -347,6 +351,9 @@ Settings/Permissions/Save: Sme shranjevati v to mapo
 Settings/Permissions/Files: Posamezne datoteke, ki ste jih dali temu wikiju: $1
 Settings/Permissions/TakeBack: Prekliči dovoljenje
 Settings/Permissions/None: Dovolili niste še ničesar.
+
+Settings/Newer: Obvesti me, ko bo na voljo nova različica TiddlyDesktopa
+Settings/NewerHint: TiddlyDesktop o tem enkrat na dan vpraša GitHub. Sam od sebe nikoli ničesar ne prenese ali namesti.
 
 Settings/Start: Zagon in področje za obvestila
 Settings/Start/List: Pokaži tudi seznam wikijev, kadar se ob zagonu odprejo wikiji

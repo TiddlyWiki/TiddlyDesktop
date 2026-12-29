@@ -83,6 +83,10 @@ Plugins/Older: This wiki has TiddlyWiki $1, and what comes with TiddlyWiki here 
 Plugins/Apply: Apply changes ($1)
 Plugins/UpdateAll: Update all ($1)
 
+Newer/Available: TiddlyDesktop $1 is available
+Newer/See: See what is new
+Newer/Skip: Skip this version
+
 Update/Question: Update TiddlyWiki from $1 to $2?
 Update/Hint: The plugins that come with TiddlyWiki are updated as well. The wiki as it is now stays in its history, so you can go back at any time.
 Update/Prerelease: A prerelease is a version of TiddlyWiki that is still being worked on.
@@ -338,6 +342,9 @@ Settings/Permissions/Save: May save in this folder
 Settings/Permissions/Files: Single files that you have given to this wiki: $1
 Settings/Permissions/TakeBack: Take back
 Settings/Permissions/None: You have not allowed anything yet.
+
+Settings/Newer: Tell me when there is a new version of TiddlyDesktop
+Settings/NewerHint: TiddlyDesktop asks GitHub for that once a day. It never downloads or installs anything by itself.
 
 Settings/Start: Start and tray
 Settings/Start/List: Show the wiki list as well when wikis open at the start

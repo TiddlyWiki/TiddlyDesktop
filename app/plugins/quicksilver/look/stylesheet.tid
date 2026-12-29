@@ -5,4 +5,4 @@ tags: $:/tags/Stylesheet
 .td-backstage-tiddler-window code { word-break: break-word; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content { min-width: 0; }
 .td-backstage-tiddler-window .tc-tabbed-table-of-contents-content input { max-width: 100%; }
-<$list filter="[{$:/config/Quicksilver/Look}!match[original]] :intersection[{$:/temp/Quicksilver/browser}!match[old]then{$:/config/Quicksilver/Look}]" variable="ignore">{{$:/Quicksilver/look/colours}}{{$:/Quicksilver/look/look.css}}</$list>
+<$list filter="[{$:/config/Quicksilver/Look}!match[original]] :intersection[{$:/temp/Quicksilver/browser}!match[old]then{$:/config/Quicksilver/Look}]" variable="ignore" emptyMessage=".td-section { margin: 12px; } .td-row button + button { margin-left: 8px; }">{{$:/Quicksilver/look/colours}}{{$:/Quicksilver/look/look.css}}</$list>

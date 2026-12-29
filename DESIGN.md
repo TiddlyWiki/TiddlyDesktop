@@ -312,6 +312,9 @@ All of these are on the desktop and on Android.
      always as if it had just been opened. For `tiddlywiki.info` and plugins in the folder, the server starts again.
    - What the user has written and what is not on the disk yet comes first. What was in the file goes into the history, and so does what the user had written before another program has replaced it. If the folder is not there any
      more, because its drive has gone, nothing has been deleted.
+11. **A message when there is a newer version** (`brain/newer.js`). The program contains a whole browser, so somebody who never hears of an update has old holes in it. Once a day it asks GitHub for the list of releases of the repository that it was built from,
+   which `release.yml` writes into `package.json` as `releases`. Without that, as when it runs from its source, it asks nobody. Who has a preview hears of the next one, who has a release only of releases. It downloads nothing: nothing is signed yet, so it could not
+   check what it gets.
 
 A sync between computer and phone without a cloud: [`SYNC.md`](SYNC.md) says how it works, and how far it has been built.
 

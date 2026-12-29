@@ -194,6 +194,50 @@ async function everyLanguage() {
 }
 
 // What is not saved yet outlives the program
+async function versions() {
+	const {newest, parse} = require("../src/brain/newer"), at = "https://github.com/a/b/releases/tag/", all = (...tags) => tags.map(tag => ({tag_name: tag, html_url: at + tag})), best = (own, ...tags) => (newest(own, all(...tags), "a/b") || {}).version;
+	assert.equal(best("0.1.0-preview.18", "v0.0.22", "v0.0.21"), undefined);
+	assert.equal(best("0.1.0-preview.9", "quicksilver-preview-10", "quicksilver-preview-8", "v0.0.23"), "0.1.0-preview.10");
+	assert.equal(best("0.1.0-preview.18", "quicksilver-preview-19", "v0.1.0"), "0.1.0", "the release comes after all of its previews");
+	assert.equal(best("0.1.0", "quicksilver-preview-19", "v0.1.0", "preview", "v1", "nonsense"), undefined, "who has a release hears of no previews");
+	assert.equal(best("0.9.0", "v0.10.0", "v0.9.9"), "0.10.0");
+	assert.equal(newest("0.1.0", [{tag_name: "v2.0.0", html_url: "https://example.org/x"}, {tag_name: "v2.0.0", html_url: at + "v2.0.0", draft: true}, null, {}], "a/b"), null, "only pages of this repository, and no drafts");
+	assert.equal(newest("0.1.0", {message: "too many questions"}, "a/b"), null);
+	assert.equal(parse("1.2"), null);
+	// Once a day, and only if it is wanted
+	const state = {data: {}, set(name, value) { this.data[name] = value; }}, told = [], asked = [];
+	let wanted = true, there = all("v0.2.0"), works = true;
+	const make = (version, releases = "a/b") => require("../src/brain/newer")({program: {version, releases}, state, on: () => wanted, tell: (event, value) => told.push([event, value]), fetch: async url => { asked.push(url); if(!works) { throw new Error("no network"); } return {ok: true, json: async() => there}; }});
+	let n = make("0.1.0");
+	works = false;
+	assert.equal((await n.look()).version, "");
+	works = true;
+	assert.deepEqual(await n.look(), {possible: true, version: "0.2.0", url: at + "v0.2.0"}, "after a failure it tries again");
+	assert.deepEqual(told, [["newer", {possible: true, version: "0.2.0", url: at + "v0.2.0"}]]);
+	await n.look();
+	assert.equal(asked.length, 2);
+	state.data.newer.time -= 86500000;
+	await n.look();
+	assert.equal(asked.length, 3);
+	n.answers["newer-skip"]("0.2.0");
+	assert.equal(n.now().version, "");
+	there = all("v0.3.0", "v0.2.0");
+	assert.equal((await n.look(true)).version, "0.3.0");
+	wanted = false;
+	assert.equal((await n.look(true)).version, "");
+	assert.equal(asked.length, 4);
+	wanted = true;
+	n.stop();
+	n = make("0.3.0");
+	assert.equal(n.now().version, "", "it has been installed");
+	n.stop();
+	n = make("0.1.0", undefined);
+	n.stop();
+	n = make("0.1.0", "");
+	assert.deepEqual(await n.look(true), {possible: false, version: "", url: ""}, "from the source, it asks nobody");
+	n.stop();
+}
+
 async function drafts() {
 	const folder = path.join(dir, "drafts"), make = () => require("../src/brain/drafts")(folder), first = make();
 	first.keep("w", "one"); first.keep("w", "two"); first.keep("w", "three");
@@ -1025,6 +1069,7 @@ try {
 	saveGuard();
 	await arrives();
 	timeMachine();
+	await versions();
 	await drafts();
 	links();
 	await attachments();

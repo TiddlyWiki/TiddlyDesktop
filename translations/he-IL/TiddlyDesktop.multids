@@ -79,6 +79,10 @@ Plugins/Older: בוויקי הזה יש TiddlyWiki $1, ומה שמגיע כאן 
 Plugins/Apply: החלת השינויים ($1)
 Plugins/UpdateAll: עדכון הכול ($1)
 
+Newer/Available: ‏TiddlyDesktop $1 זמין
+Newer/See: מה חדש
+Newer/Skip: דילוג על הגרסה הזאת
+
 Update/Question: לעדכן מ־TiddlyWiki $1 ל־TiddlyWiki $2?
 Update/Hint: גם הפלאגינים שמגיעים עם TiddlyWiki מתעדכנים. הוויקי כפי שהוא עכשיו נשאר בהיסטוריה שלו, כך שאפשר לחזור אליו בכל עת.
 Update/Prerelease: גרסת טרום־הפצה היא גרסה של TiddlyWiki שעדיין עובדים עליה.
@@ -340,6 +344,9 @@ Settings/Permissions/Save: רשאי לשמור בתיקייה הזאת
 Settings/Permissions/Files: קבצים בודדים שניתנו לוויקי הזה: $1
 Settings/Permissions/TakeBack: ביטול ההרשאה
 Settings/Permissions/None: עדיין לא הותר דבר.
+
+Settings/Newer: להודיע לי כשיש גרסה חדשה של TiddlyDesktop
+Settings/NewerHint: ‏TiddlyDesktop שואל על כך את GitHub פעם ביום. הוא אף פעם לא מוריד או מתקין משהו מעצמו.
 
 Settings/Start: הפעלה ומגש המערכת
 Settings/Start/List: להציג גם את רשימת הוויקים כשוויקים נפתחים עם ההפעלה

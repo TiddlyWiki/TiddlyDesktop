@@ -79,6 +79,10 @@ Plugins/Older: 이 위키는 TiddlyWiki $1 버전이고, 여기 있는 TiddlyWik
 Plugins/Apply: 변경 사항 적용 ($1)
 Plugins/UpdateAll: 모두 업데이트 ($1)
 
+Newer/Available: TiddlyDesktop $1 버전이 나왔습니다
+Newer/See: 새로운 점 보기
+Newer/Skip: 이 버전 건너뛰기
+
 Update/Question: TiddlyWiki를 $1 버전에서 $2 버전으로 업데이트할까요?
 Update/Hint: TiddlyWiki에 포함된 플러그인도 함께 업데이트됩니다. 위키의 현재 상태는 버전 기록에 남으므로 언제든지 되돌릴 수 있습니다.
 Update/Prerelease: 시험판은 아직 개발 중인 TiddlyWiki 버전입니다.
@@ -326,6 +330,9 @@ Settings/Permissions/Save: 이 폴더에 저장할 수 있음
 Settings/Permissions/Files: 이 위키에 직접 넣은 파일: $1
 Settings/Permissions/TakeBack: 취소
 Settings/Permissions/None: 아직 허용한 항목이 없습니다.
+
+Settings/Newer: TiddlyDesktop의 새 버전이 나오면 알려 주기
+Settings/NewerHint: TiddlyDesktop은 하루에 한 번 GitHub에 확인합니다. 스스로 무언가를 내려받거나 설치하는 일은 없습니다.
 
 Settings/Start: 시작 및 시스템 트레이
 Settings/Start/List: 시작할 때 위키가 열려도 위키 목록을 함께 표시

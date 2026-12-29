@@ -79,6 +79,10 @@ Plugins/Older: Aquest wiki té TiddlyWiki $1, i el que ve aquí amb TiddlyWiki e
 Plugins/Apply: Aplica els canvis ($1)
 Plugins/UpdateAll: Actualitza-ho tot ($1)
 
+Newer/Available: TiddlyDesktop $1 ja és disponible
+Newer/See: Mostra les novetats
+Newer/Skip: Omet aquesta versió
+
 Update/Question: Voleu actualitzar TiddlyWiki de la versió $1 a la versió $2?
 Update/Hint: També s’actualitzen els connectors que venen amb TiddlyWiki. El wiki tal com és ara es queda a l’historial, de manera que podeu tornar enrere en qualsevol moment.
 Update/Prerelease: Una versió preliminar és una versió de TiddlyWiki en què encara es treballa.
@@ -331,6 +335,9 @@ Settings/Permissions/Save: Pot desar en aquesta carpeta
 Settings/Permissions/Files: Fitxers solts que heu donat a aquest wiki: $1
 Settings/Permissions/TakeBack: Retira
 Settings/Permissions/None: Encara no heu permès res.
+
+Settings/Newer: Avisa’m quan hi hagi una versió nova de TiddlyDesktop
+Settings/NewerHint: TiddlyDesktop ho consulta a GitHub un cop al dia. Mai no baixa ni instal·la res pel seu compte.
 
 Settings/Start: Inici i àrea de notificació
 Settings/Start/List: Mostra també la llista de wikis quan s’obren wikis en iniciar
