@@ -550,6 +550,8 @@ App/Crashed/Close: Закрыть
 
 App/Password/Remember: Запомнить пароль на этом компьютере
 App/Password/Finger: Впредь открывать по отпечатку пальца или лицу
+App/Password/Touch: Впредь открывать с помощью Touch ID
+App/Password/Reason: открыть «$1»
 App/Password/Open: Открыть «$1»
 App/Password/Type: Ввести пароль
 App/Password/NotKept: Не удалось запомнить пароль.

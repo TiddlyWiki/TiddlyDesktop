@@ -549,6 +549,8 @@ App/Crashed/Close: Zamknij
 
 App/Password/Remember: Zapamiętaj hasło na tym komputerze
 App/Password/Finger: Od teraz otwieraj odciskiem palca lub twarzą
+App/Password/Touch: Od teraz otwieraj za pomocą Touch ID
+App/Password/Reason: otworzyć „$1”
 App/Password/Open: Otwórz „$1”
 App/Password/Type: Użyj hasła
 App/Password/NotKept: Nie udało się zapamiętać hasła.

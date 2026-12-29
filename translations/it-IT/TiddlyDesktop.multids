@@ -533,6 +533,8 @@ App/Crashed/Close: Chiudi
 
 App/Password/Remember: Ricorda la password su questo computer
 App/Password/Finger: D’ora in poi apri con l’impronta o il volto
+App/Password/Touch: D’ora in poi apri con Touch ID
+App/Password/Reason: aprire “$1”
 App/Password/Open: Apri “$1”
 App/Password/Type: Usa la password
 App/Password/NotKept: Non è stato possibile memorizzare la password.

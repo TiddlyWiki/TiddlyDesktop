@@ -531,6 +531,8 @@ App/Crashed/Close: Κλείσιμο
 
 App/Password/Remember: Απομνημόνευση του κωδικού σε αυτόν τον υπολογιστή
 App/Password/Finger: Από εδώ και πέρα, άνοιγμα με δακτυλικό αποτύπωμα ή πρόσωπο
+App/Password/Touch: Από εδώ και πέρα, άνοιγμα με Touch ID
+App/Password/Reason: άνοιγμα του «$1»
 App/Password/Open: Άνοιγμα του «$1»
 App/Password/Type: Χρήση του κωδικού
 App/Password/NotKept: Δεν ήταν δυνατή η απομνημόνευση του κωδικού.

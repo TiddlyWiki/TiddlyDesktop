@@ -526,6 +526,8 @@ App/Crashed/Close: 關閉
 
 App/Password/Remember: 在此電腦上記住密碼
 App/Password/Finger: 以後用指紋或臉部開啟
+App/Password/Touch: 以後用 Touch ID 開啟
+App/Password/Reason: 開啟「$1」
 App/Password/Open: 開啟「$1」
 App/Password/Type: 使用密碼
 App/Password/NotKept: 無法記住密碼。

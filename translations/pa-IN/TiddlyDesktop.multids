@@ -531,6 +531,8 @@ App/Crashed/Close: ਬੰਦ ਕਰੋ
 
 App/Password/Remember: ਇਸ ਕੰਪਿਊਟਰ 'ਤੇ ਪਾਸਵਰਡ ਯਾਦ ਰੱਖੋ
 App/Password/Finger: ਹੁਣ ਤੋਂ ਫਿੰਗਰਪ੍ਰਿੰਟ ਜਾਂ ਚਿਹਰੇ ਨਾਲ ਖੋਲ੍ਹੋ
+App/Password/Touch: ਹੁਣ ਤੋਂ Touch ID ਨਾਲ ਖੋਲ੍ਹੋ
+App/Password/Reason: “$1” ਖੋਲ੍ਹੋ
 App/Password/Open: “$1” ਖੋਲ੍ਹੋ
 App/Password/Type: ਪਾਸਵਰਡ ਵਰਤੋ
 App/Password/NotKept: ਪਾਸਵਰਡ ਯਾਦ ਨਹੀਂ ਰੱਖਿਆ ਜਾ ਸਕਿਆ।

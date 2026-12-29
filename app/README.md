@@ -72,6 +72,7 @@ have the same wiki open in both programs at once.
 TiddlyWiki itself is not changed in any way, neither in your wikis nor in the program. So everything that TiddlyWiki 5 can do works, plugins included. Encrypted wikis work as well.
 
 **Encrypted wikis without typing the password each time.** Where TiddlyWiki asks for the password there is one more line, and it is off until you tick it. On a computer it says *Remember the password on this computer*, and from then on the wiki opens by itself.
+On a Mac with Touch ID it says *From now on, open with Touch ID*, and the wiki opens once macOS has recognised you. You can always type the password instead, for example while the lid is closed.
 On a phone it says *From now on, open with fingerprint or face*. *Settings → Permissions* shows whose password is remembered, and *Take back* ends it. See [Security and privacy](#security-and-privacy) for where the password is.
 
 A file may be called `.html`, `.htm`, `.hta`, `.tw` or `.twd`.
@@ -376,7 +377,8 @@ The folder in which TiddlyDesktop keeps its own data is never among them.
 wiki that has no place of its own for changes goes on until it is closed.)
 
 **Remembered passwords.** Nothing is remembered unless you tick it for a wiki. What is in our files is encrypted, and the key is with the system: in the keychain of a Mac, the data protection of Windows, or the keyring of a Linux desktop. Without a keyring, nothing is remembered. This keeps the password from
-somebody who gets hold of the files, but not from somebody who sits at the computer while you are logged in, nor from other programs that run in your name. On a phone, Android lends out the key only after it has recognised your finger or face. When another finger is added
+somebody who gets hold of the files, but not from somebody who sits at the computer while you are logged in, nor from other programs that run in your name. With Touch ID, somebody
+who sits at your Mac can not simply open the wiki any more, unless they know the password of the Mac, which macOS accepts as well. But the key itself does not depend on your finger, so it does not stop somebody who knows their way around, nor other programs. On a phone, Android lends out the key only after it has recognised your finger or face. When another finger is added
 in Android's settings, that key is of no use any more, and you type the password once again. A wiki gets only its own password, and only while it asks for it.
 
 **The backstage wiki may do everything** that a program may, so only put plugins into it that you trust. The same holds for wiki folders: plugins in them can have parts that run on Node.js, as with TiddlyWiki itself.

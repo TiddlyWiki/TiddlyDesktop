@@ -531,6 +531,8 @@ App/Crashed/Close: Tanca
 
 App/Password/Remember: Recorda la contrasenya en aquest ordinador
 App/Password/Finger: A partir d’ara, obre amb l’empremta o la cara
+App/Password/Touch: A partir d’ara, obre amb el Touch ID
+App/Password/Reason: obrir «$1»
 App/Password/Open: Obre «$1»
 App/Password/Type: Fes servir la contrasenya
 App/Password/NotKept: No s’ha pogut recordar la contrasenya.

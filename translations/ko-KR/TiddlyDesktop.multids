@@ -526,6 +526,8 @@ App/Crashed/Close: 닫기
 
 App/Password/Remember: 이 컴퓨터에 비밀번호 저장
 App/Password/Finger: 앞으로 지문이나 얼굴로 열기
+App/Password/Touch: 앞으로 Touch ID로 열기
+App/Password/Reason: “$1” 열기
 App/Password/Open: “$1” 열기
 App/Password/Type: 비밀번호 사용
 App/Password/NotKept: 비밀번호를 저장하지 못했습니다.

@@ -531,6 +531,8 @@ App/Crashed/Close: Sluiten
 
 App/Password/Remember: Wachtwoord op deze computer onthouden
 App/Password/Finger: Voortaan openen met vingerafdruk of gezicht
+App/Password/Touch: Voortaan openen met Touch ID
+App/Password/Reason: “$1” te openen
 App/Password/Open: “$1” openen
 App/Password/Type: Wachtwoord gebruiken
 App/Password/NotKept: Het wachtwoord kon niet worden onthouden.

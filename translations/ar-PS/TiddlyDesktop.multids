@@ -566,6 +566,8 @@ App/Crashed/Close: إغلاقه
 
 App/Password/Remember: تذكُّر كلمة المرور على هذا الحاسوب
 App/Password/Finger: الفتح من الآن فصاعدًا ببصمة الإصبع أو الوجه
+App/Password/Touch: الفتح من الآن فصاعدًا باستخدام Touch ID
+App/Password/Reason: فتح «$1»
 App/Password/Open: فتح «$1»
 App/Password/Type: استخدام كلمة المرور
 App/Password/NotKept: تعذّر حفظ كلمة المرور.

@@ -526,6 +526,8 @@ App/Crashed/Close: 关闭
 
 App/Password/Remember: 在此计算机上记住密码
 App/Password/Finger: 以后用指纹或面容打开
+App/Password/Touch: 以后用触控 ID 打开
+App/Password/Reason: 打开“$1”
 App/Password/Open: 打开“$1”
 App/Password/Type: 使用密码
 App/Password/NotKept: 无法记住密码。

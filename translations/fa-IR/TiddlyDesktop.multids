@@ -531,6 +531,8 @@ App/Crashed/Close: بستن آن
 
 App/Password/Remember: به خاطر سپردن رمز روی این رایانه
 App/Password/Finger: از این پس با اثر انگشت یا چهره باز شود
+App/Password/Touch: از این پس با Touch ID باز شود
+App/Password/Reason: باز کردن «$1»
 App/Password/Open: باز کردن «$1»
 App/Password/Type: استفاده از رمز
 App/Password/NotKept: رمز به خاطر سپرده نشد.

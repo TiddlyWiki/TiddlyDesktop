@@ -526,6 +526,8 @@ App/Crashed/Close: 閉じる
 
 App/Password/Remember: このコンピューターにパスワードを記憶する
 App/Password/Finger: 今後は指紋または顔で開く
+App/Password/Touch: 今後は Touch ID で開く
+App/Password/Reason: 「$1」を開く
 App/Password/Open: 「$1」を開く
 App/Password/Type: パスワードを使う
 App/Password/NotKept: パスワードを記憶できませんでした。

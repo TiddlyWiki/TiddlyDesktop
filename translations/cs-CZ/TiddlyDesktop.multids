@@ -541,6 +541,8 @@ App/Crashed/Close: Zavřít
 
 App/Password/Remember: Zapamatovat heslo na tomto počítači
 App/Password/Finger: Odteď otevírat otiskem prstu nebo obličejem
+App/Password/Touch: Odteď otevírat pomocí Touch ID
+App/Password/Reason: otevřít „$1“
 App/Password/Open: Otevřít „$1“
 App/Password/Type: Použít heslo
 App/Password/NotKept: Heslo se nepodařilo zapamatovat.

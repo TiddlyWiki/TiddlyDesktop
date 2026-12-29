@@ -542,6 +542,8 @@ App/Crashed/Close: סגירת הוויקי
 
 App/Password/Remember: לזכור את הסיסמה במחשב הזה
 App/Password/Finger: מעכשיו לפתוח בטביעת אצבע או בזיהוי פנים
+App/Password/Touch: מעכשיו לפתוח באמצעות Touch ID
+App/Password/Reason: לפתוח את ״$1״
 App/Password/Open: פתיחת ״$1״
 App/Password/Type: שימוש בסיסמה
 App/Password/NotKept: לא ניתן היה לשמור את הסיסמה.

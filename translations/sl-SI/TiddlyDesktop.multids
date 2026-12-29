@@ -550,6 +550,8 @@ App/Crashed/Close: Zapri ga
 
 App/Password/Remember: Zapomni si geslo v tem računalniku
 App/Password/Finger: Odslej odpiraj s prstnim odtisom ali obrazom
+App/Password/Touch: Odslej odpiraj s Touch ID
+App/Password/Reason: želi odpreti »$1«
 App/Password/Open: Odpri »$1«
 App/Password/Type: Uporabi geslo
 App/Password/NotKept: Gesla ni bilo mogoče shraniti.

@@ -323,6 +323,8 @@ All of these are on the desktop and on Android.
 13. **Remembered passwords** (`src/passwords.js`, `Fingers.kt`, `unlock` in `page-tasks.js`). TiddlyWiki asks for the password of an encrypted wiki before any plugin runs, in a form of its own. That form gets one more line, and a remembered password is put into it as the user would do it, so
    nothing in TiddlyWiki had to change. What was typed is handed over only when TiddlyWiki has accepted it. On a computer the key is with the system, through Electron's `safeStorage`. On Linux without a keyring, Chromium takes a key that is the same everywhere and says so only in the first letters of
    the result (`v10`), so that is refused. On Android there is a key for each wiki that works only right after a finger or a face, for keeping as well as for opening. The oldest version with a dialog for that is 9. Whether a phone can do it is found out by making such a key.
+   On a Mac with Touch ID the wiki opens with that. Electron's `promptTouchID` only says yes or no, and macOS takes the password of the Mac or a Watch as well. A key in the keychain that needs a finger is only for programs that a developer known to Apple has signed. So the password is
+   marked, before what `safeStorage` made of it and within that, too, so that it takes more than a change in `state.json` to do without the finger. Our reason becomes part of a sentence of macOS, “… is trying to …”, which is different in each language (`App/Password/Reason`).
 
 A sync between computer and phone without a cloud: [`SYNC.md`](SYNC.md) says how it works, and how far it has been built.
 

@@ -531,6 +531,8 @@ App/Crashed/Close: Luk
 
 App/Password/Remember: Husk kodeordet på denne computer
 App/Password/Finger: Åbn fremover med fingeraftryk eller ansigt
+App/Password/Touch: Åbn fremover med Touch ID
+App/Password/Reason: åbne »$1«
 App/Password/Open: Åbn »$1«
 App/Password/Type: Brug kodeordet
 App/Password/NotKept: Kodeordet kunne ikke huskes.

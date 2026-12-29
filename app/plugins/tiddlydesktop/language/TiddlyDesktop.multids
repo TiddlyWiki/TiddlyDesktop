@@ -539,6 +539,8 @@ App/Crashed/Close: Close it
 
 App/Password/Remember: Remember the password on this computer
 App/Password/Finger: From now on, open with fingerprint or face
+App/Password/Touch: From now on, open with Touch ID
+App/Password/Reason: open “$1”
 App/Password/Open: Open “$1”
 App/Password/Type: Use the password
 App/Password/NotKept: The password could not be remembered.

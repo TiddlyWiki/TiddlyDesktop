@@ -531,6 +531,8 @@ App/Crashed/Close: Stäng
 
 App/Password/Remember: Kom ihåg lösenordet på den här datorn
 App/Password/Finger: Öppna med fingeravtryck eller ansikte från och med nu
+App/Password/Touch: Öppna med Touch ID från och med nu
+App/Password/Reason: öppna ”$1”
 App/Password/Open: Öppna ”$1”
 App/Password/Type: Använd lösenordet
 App/Password/NotKept: Lösenordet kunde inte sparas.

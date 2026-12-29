@@ -531,6 +531,8 @@ App/Crashed/Close: Fechar
 
 App/Password/Remember: Memorizar a palavra-passe neste computador
 App/Password/Finger: A partir de agora, abrir com a impressão digital ou o rosto
+App/Password/Touch: A partir de agora, abrir com o Touch ID
+App/Password/Reason: abrir «$1»
 App/Password/Open: Abrir «$1»
 App/Password/Type: Usar a palavra-passe
 App/Password/NotKept: Não foi possível guardar a palavra-passe.

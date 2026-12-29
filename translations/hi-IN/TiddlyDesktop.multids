@@ -531,6 +531,8 @@ App/Crashed/Close: बंद करें
 
 App/Password/Remember: इस कंप्यूटर पर पासवर्ड याद रखें
 App/Password/Finger: अब से फ़िंगरप्रिंट या चेहरे से खोलें
+App/Password/Touch: अब से Touch ID से खोलें
+App/Password/Reason: ‘$1’ खोलने
 App/Password/Open: “$1” खोलें
 App/Password/Type: पासवर्ड का उपयोग करें
 App/Password/NotKept: पासवर्ड याद नहीं रखा जा सका।

@@ -534,6 +534,8 @@ App/Crashed/Close: Затвори го
 
 App/Password/Remember: Запамети ја лозинката на овој компјутер
 App/Password/Finger: Отсега отворај со отпечаток или лице
+App/Password/Touch: Отсега отворај со Touch ID
+App/Password/Reason: отвори „$1“
 App/Password/Open: Отвори „$1“
 App/Password/Type: Користи ја лозинката
 App/Password/NotKept: Лозинката не можеше да се запамети.
