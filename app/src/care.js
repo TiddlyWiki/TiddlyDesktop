@@ -5,7 +5,7 @@ still starting, and putting wikis to sleep that nobody has used for a while.
 "use strict";
 const electron = require("electron"), {dialog, nativeImage, ipcMain} = electron, fs = require("fs"), path = require("path"),
 	createKeeper = require("./brain/keeper"), files = require("./brain/files"), tasks = require("./shim/page-tasks"), askPage = require("./ask-page"), finishSyncing = require("./shim/finish-syncing"), texts = require("./brain/texts"), {say} = texts;
-// On the Electron for older Macs there is nothing to show a picture with, so there wikis start and stay awake as they always did
+// An Electron that has nothing to show a picture with: there, wikis start without one and stay awake
 const {ImageView} = electron;
 
 module.exports = ({state, data, tell, byContents, saved}) => {
@@ -21,6 +21,8 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 		uncover(record);
 		const view = record.cover = new ImageView(), fit = () => { const {width, height} = record.win.getContentBounds(); view.setBounds({x: 0, y: 0, width, height}); };
 		view.setImage(image);
+		// Blurs nothing. But without it, Electron paints the picture behind the page, whatever the order is, and it is only seen where there is no page. The Electron for older Macs can not do it.
+		if(view.setBackgroundBlur) { view.setBackgroundBlur(0); }
 		record.win.contentView.addChildView(view);
 		fit();
 		view.fit = fit;

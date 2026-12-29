@@ -1134,6 +1134,13 @@ async function find() {
 	ok("--search goes to the search field", await until(() => page("document.activeElement === document.querySelector('.td-search input')"), 3000));
 }
 
+// What is in the middle of the window on the screen: [red, green, blue]. Only where a program may look at the screen without a question, and where no other test is on it.
+async function onScreen(r) {
+	const {size} = electron.screen.getPrimaryDisplay(), [{thumbnail}] = await electron.desktopCapturer.getSources({types: ["screen"], thumbnailSize: size}), at = r.win.getContentBounds(), {width, height} = thumbnail.getSize();
+	const x = Math.round((at.x + at.width / 2) * width / size.width), y = Math.round((at.y + at.height / 2) * height / size.height);
+	return [...thumbnail.crop({x, y, width: 1, height: 1}).toBitmap()].slice(0, 3).reverse();
+}
+
 async function rest() {
 	await until(() => shell.ready);
 	const file = path.join(WORK, "Big.html"), secret = path.join(WORK, "Secret.html"), dir = path.join(WORK, "Folder"), picture = r => path.join(DATA, "pictures", r.id + ".jpg"), {care} = shell, HAS = !!electron.ImageView;
@@ -1172,7 +1179,20 @@ async function rest() {
 	await js(r, "window.scrollTo(0, 900); 1");
 	const title = r.win.getTitle();
 	// Without a picture it stays awake. The app tries again later, and so does this.
+	const contents = r.win.webContents, {width, height} = r.win.getContentBounds(), red = async() => { const [x, y, z] = await onScreen(r); return x > 200 && y < 60 && z < 60; };
+	// The Electron for older Macs can not do it
+	const FRONT = process.platform === "linux" && "setBackgroundBlur" in new electron.ImageView();
+	let inFront = null;
+	if(FRONT) {
+		r.win.moveTop();
+		// Red, so that it can not be mistaken for the page or the window behind it
+		contents.capturePage = async() => electron.nativeImage.createFromBitmap(Buffer.alloc(width * height * 4, Buffer.from([0, 0, 255, 255])), {width, height});
+		// The page is still there. Electron would paint it over the picture, and that would only be seen when it goes: as a black window, if the system is dark.
+		contents.loadURL = async(...a) => { delete contents.loadURL; inFront = await until(red, 4000) ? "red" : String(await onScreen(r)); return contents.loadURL(...a); };
+	}
 	ok("an unused wiki goes to sleep", await until(() => care.sleep(r), 5000) && !!r.cover);
+	delete contents.capturePage;
+	if(FRONT) { ok("and its picture can be seen, in front of the page", inFront === "red", inFront); }
 	ok("and gives its memory back", await until(() => memory() === 0, 4000), before + " MB, then " + memory());
 	console.log("NOTE " + Math.round(before) + " MB freed");
 	ok("its window looks the same", r.win.getTitle() === title && !r.win.isDestroyed());
@@ -1180,6 +1200,7 @@ async function rest() {
 	r.win.emit("focus");
 	ok("it wakes when it is used", await until(() => !r.asleep && r.isLive && !r.cover, 10000));
 	console.log("NOTE awake after " + (Date.now() - slept) + " ms");
+	if(FRONT) { ok("then the page can be seen again", await until(async() => !await red(), 4000), String(await onScreen(r))); }
 	ok("with the same tiddlers at the same place", await until(async() => await js(r, "$tw.wiki.getTiddlerList('$:/StoryList').join()") === "Note 5,Note 7,Note 9" && Math.abs(await js(r, "window.scrollY") - y) < 5, 3000) && (await sleep(1500), Math.abs(await js(r, "window.scrollY") - y) < 5), await js(r, "$tw.wiki.getTiddlerList('$:/StoryList').join() + ' ' + window.scrollY") + " was " + y);
 	ok("and nothing to save", !await js(r, "document.body.classList.contains('tc-dirty')"));
 	await add(r, "After", "sleep");
