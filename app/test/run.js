@@ -5,7 +5,7 @@ older Macs. TD_PATIENCE=<number> waits so many times longer before something cou
 */
 "use strict";
 const {spawn, execFile} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
-const ALL = ["scaled", "reports", "options", "newer", "called", "passwords", "touch", "website", "locked", "subfolders", "including", "arriving", "others", "choices", "start", "start-alone", "icons", "earlier", "sync", "sync-folders", "look", "wikilist", "lifecycle", "attachments", "attached", ...(process.platform === "linux" ? ["choosing"] : []), "tw5-old", "tw5-new", "classic", "folder", "windows", "embeds", "guard", "history", "find", "rest", "unsaved", "view", "renew", "plugins", "links", "writing", "languages"], only = process.argv.slice(2);
+const ALL = ["scaled", "reports", "options", "newer", "called", "passwords", "touch", "touch-two", "website", "locked", "subfolders", "including", "arriving", "others", "choices", "start", "start-alone", "icons", "earlier", "sync", "sync-folders", "look", "wikilist", "lifecycle", "attachments", "attached", ...(process.platform === "linux" ? ["choosing"] : []), "tw5-old", "tw5-new", "classic", "folder", "windows", "embeds", "guard", "history", "find", "rest", "unsaved", "view", "renew", "plugins", "links", "writing", "languages"], only = process.argv.slice(2);
 
 async function group(name, electron, fixtures, index) {
 	const work = fs.mkdtempSync(path.join(os.tmpdir(), "td-test-")), linux = process.platform === "linux", env = Object.assign({}, process.env, {TD_WORK: work, TD_FIXTURES: fixtures});
@@ -36,7 +36,7 @@ async function group(name, electron, fixtures, index) {
 (async() => {
 	const electron = process.env.TD_ELECTRON || require("electron"), fixtures = await require("./fixtures")();
 	// Beside the others, as it needs only one processor. It needs the same old wikis, so they have to be there.
-	const units = ["unit.js", "outside.js"].map(name => new Promise(done => execFile(process.execPath, [path.join(__dirname, name)], (e, out, err) => done({name, failed: !!e, text: out + err}))));
+	const units = ["unit.js", "outside.js", ...(process.platform === "linux" ? ["installer.js"] : [])].map(name => new Promise(done => execFile(process.execPath, [path.join(__dirname, name)], (e, out, err) => done({name, failed: !!e, text: out + err}))));
 	const wanted = ALL.filter(g => !only.length || only.includes(g)), results = wanted.map(g => [g, null]);
 	let next = 0;
 	const work = async() => { while(next < wanted.length) { const i = next++; results[i][1] = await group(wanted[i], electron, fixtures, i); } };

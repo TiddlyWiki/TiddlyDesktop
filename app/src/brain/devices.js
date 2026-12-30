@@ -149,7 +149,7 @@ module.exports = ({data, keeper, tell, name, folder, platform, times = {}, limit
 		starting = starting || (async() => {
 			// The same port always, as the others remember it. Which one it is does not matter, only that it is not one the system gives away by itself.
 			for(let i = 0; i < 20; i++) {
-				const port = store.port || 21000 + random(2).readUInt16BE(0) % 9000;
+				const port = store.port || (i ? 21000 + random(2).readUInt16BE(0) % 9000 : wire.usualPort(data));
 				try {
 					server = await wire.listen({port, keyOf, onGuest, limits: L});
 					problem = "";

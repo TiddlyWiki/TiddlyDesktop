@@ -173,7 +173,7 @@ can also be typed, for example that of a VPN: that is how it works from elsewher
 
 - **Windows** asks once whether the program may be reached in private networks. Whoever says no can not sync, and the settings explain it.
 - **Linux:** some have a firewall that needs a rule. Only the computer in the middle needs one, for the port that is named under *Devices* in the settings: TCP for the sync, and UDP
-  with the same number to be found again after its address has changed. The number is chosen once and stays. With `ufw`, for port 26000 and a home network 192.168.1.x, for both:
+  with the same number to be found again after its address has changed. The number is chosen once and stays. It comes from the folder with the settings, so that the `install.sh` of the `tar.gz` knows it before the program has run, and can open it. With `ufw`, for port 26000 and a home network 192.168.1.x, for both:
   `sudo ufw allow from 192.168.1.0/24 to any port 26000`. Nothing has to be opened on the phone or in the router.
 - **Mac:** waiting for connections needs no permission. Making one does, and so does hearing a call into the network. So a Mac in the middle works without
   a question as long as its address stays the same. Apple's note says that programs without a signature may be recognised badly there.

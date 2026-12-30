@@ -768,6 +768,26 @@ async function earlierList() {
 }
 
 // The program on a USB stick, which is found somewhere else on each computer
+// What the install.sh for Linux gets to know about the firewall
+function firewall() {
+	const {networks, portOf, active, lines} = require("../src/firewall"), {usualPort} = require("../src/brain/wire"), i = (address, netmask, bits, more) => Object.assign({address, netmask, cidr: address + "/" + bits, family: "IPv4", internal: false}, more);
+	const nets = networks({lo: [i("127.0.0.1", "255.0.0.0", 8, {internal: true})], wlan0: [i("192.168.7.9", "255.255.255.0", 24), {address: "fe80::1", family: "IPv6"}], eth0: [i("192.168.7.10", "255.255.255.0", 24)], eth1: [i("10.1.2.3", "255.255.252.0", 22)],
+		docker0: [i("172.17.0.1", "255.255.0.0", 16)], tun0: [i("10.8.0.2", "255.255.255.255", 32)], ppp0: [i("84.1.2.3", "255.255.255.0", 24)]});
+	assert.deepEqual(nets, [{name: "wlan0", net: "192.168.7.0/24"}, {name: "eth1", net: "10.1.0.0/22"}]);
+	const data = path.join(dir, "firewall"), kept = path.join(data, "sync", "devices.json"), usual = usualPort(data);
+	assert(usual >= 21000 && usual < 30000 && usualPort(data + path.sep) === usual && portOf(data) === usual);
+	fs.mkdirSync(path.dirname(kept), {recursive: true});
+	fs.writeFileSync(kept, JSON.stringify({port: 0, hub: {port: 23456}}));
+	assert.equal(portOf(data), usual, "that of another computer is not ours");
+	fs.writeFileSync(kept, JSON.stringify({port: 26000}));
+	assert.equal(portOf(data), 26000);
+	const which = (ufw, ...running) => active({read: () => { if(ufw === null) { throw new Error("no such file"); } return ufw; }, runs: name => running.includes(name)});
+	assert.deepEqual([which("# ENABLED=yes\nENABLED=yes\n"), which("# ENABLED=yes\nENABLED=no\n"), which("ENABLED=no", "firewalld", "nftables"), which(null, "nftables"), which(null)], ["ufw", "", "firewalld", "other", ""]);
+	assert.deepEqual(lines("ufw", 26000, nets.slice(0, 1)), ["name ufw", "port 26000", "network 192.168.7.0/24", "open sudo ufw allow from 192.168.7.0/24 to any port 26000", "close sudo ufw delete allow from 192.168.7.0/24 to any port 26000"]);
+	const wall = lines("firewalld", 26000, [{net: "10.1.0.0/22", zone: "home"}]);
+	assert(wall.length === 11 && wall[4] === "open sudo firewall-cmd -q --permanent --zone=home --add-rich-rule='rule family=\"ipv4\" source address=\"10.1.0.0/22\" port port=\"26000\" protocol=\"tcp\" accept'", wall[4]);
+	assert.deepEqual([lines("", 26000, nets).slice(0, 2), lines("other", 26000, []), lines("ufw", 26000, [])], [["port 26000", "network 192.168.7.0/24"], ["name other", "port 26000"], ["name ufw", "port 26000"]]);
+}
 function stick() {
 	assert.deepEqual(require("../src/brain/earlier").places({data: "d", appData: "a", portable: true}), [path.join("a", "TiddlyDesktop-Quicksilver"), path.join("a", "TiddlyDesktop")]);
 	const {folder, moves, inText, arrive} = require("../src/portable"), {createHash} = require("crypto"), idOf = target => createHash("sha256").update(target).digest("hex").slice(0, 16);
@@ -781,6 +801,8 @@ function stick() {
 	assert.equal(f("wikifile://C:\\My wikis\\a ü.html"), "wikifile://C:\\My wikis\\a ü.html", "not on the stick");
 	assert.equal(f("wikifile://E:\\Other\\a.html"), "wikifile://E:\\Other\\a.html", "nothing is there");
 	assert.equal(f("[[wikifile://E:\\TD\\gone.html]]"), "[[wikifile://F:\\TD\\gone.html]]", "in the folder of the program all the same");
+	there.add("E:\\TD\\left.html");
+	assert.equal(f("[[wikifile://E:\\TD\\left.html]]"), "[[wikifile://E:\\TD\\left.html]]", "it has not come along");
 	assert.equal(f("NOTE:\\My wikis\\a ü.html"), "NOTE:\\My wikis\\a ü.html");
 	there.add("F:\\TD\\x.html").add("F:\\x.html");
 	assert.equal(windows("E:\\", "F:\\")("wikifile://E:\\x.html"), "wikifile://F:\\x.html", "the program lies on the stick itself");
@@ -1206,6 +1228,7 @@ try {
 	await rebuilding();
 	await plugins();
 	stick();
+	firewall();
 	await earlierList();
 	await require("./sync")();
 	await require("./wire")();

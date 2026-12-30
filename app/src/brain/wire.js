@@ -8,7 +8,7 @@ Before each message: 4 bytes for its length, 1 whether it is packed, 1 for what 
 id. So it is known how much there may be before anything is unpacked.
 */
 "use strict";
-const tls = require("tls"), net = require("net"), os = require("os"), dgram = require("dgram"), crypto = require("crypto"), zlib = require("zlib"), {promisify} = require("util");
+const tls = require("tls"), net = require("net"), os = require("os"), dgram = require("dgram"), crypto = require("crypto"), zlib = require("zlib"), path = require("path"), {promisify} = require("util");
 const pack = promisify(zlib.deflateRaw), unpack = promisify(zlib.inflateRaw);
 const TLS = {minVersion: "TLSv1.2", maxVersion: "TLSv1.2", ciphers: "ECDHE-PSK-CHACHA20-POLY1305"};
 /*
@@ -164,6 +164,9 @@ const addresses = () => Object.entries(os.networkInterfaces()).flatMap(([, list]
 	// Those of virtual networks inside the computer lead nowhere for others, and most have such numbers
 	.sort((a, b) => /^172\./.test(a) - /^172\./.test(b)).slice(0, 4);
 
+// The port that a computer takes unless another program has it. The install.sh for Linux opens it in the firewall before the program has ever run.
+const usualPort = data => 21000 + crypto.createHash("sha256").update(path.resolve(data)).digest().readUInt16BE(0) % 9000;
+
 /*
 keyOf(name): the key of whoever says that this is its name, or null
 onGuest(socket, name): somebody who has the key
@@ -294,4 +297,4 @@ function call({port, key, wait = 1500, to = null}) {
 	});
 }
 
-module.exports = {Line, listen, connect, isNear, addresses, writeCode, readCode, compareAsHost, compareAsGuest, answerCalls, call, plain, LIMITS, HEAD};
+module.exports = {Line, listen, connect, isNear, addresses, usualPort, writeCode, readCode, compareAsHost, compareAsGuest, answerCalls, call, plain, LIMITS, HEAD};

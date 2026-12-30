@@ -34,7 +34,7 @@ There is no public release yet. Until then, you can [build it yourself](#develop
 | macOS 13 or newer | `mac-arm64.dmg` for Apple processors, `mac-x64.dmg` for Intel | Try to open it once, then *System Settings*, *Privacy & Security*, *Open Anyway* |
 | macOS 10.15 to 12 | `older-mac-x64.dmg` | Open it with the right mouse button |
 | Ubuntu, Debian, Mint | `linux-amd64.deb` | Install it: `sudo apt install ./` and its name |
-| Other Linux | `linux-x86_64.AppImage`, or `linux-x64.tar.gz` | Make the AppImage executable: `chmod +x` and its name |
+| Other Linux | `linux-x86_64.AppImage`, or `linux-x64.tar.gz`, also [from a USB stick](#on-a-usb-stick) | Make the AppImage executable: `chmod +x` and its name. For the `tar.gz`, [see below](#the-targz-for-linux) |
 | Android 7 or newer | `android-arm64.apk` | Allow the installation, and then the access to all files |
 
 - **Nothing else is needed.** Node.js and TiddlyWiki come with the program.
@@ -44,18 +44,35 @@ There is no public release yet. Until then, you can [build it yourself](#develop
 - **It does not update itself.** On a computer, the new version takes the place of the old one, and the list and settings stay. On Android, a preview has to be removed first, because each has a
   key of its own. That also deletes what the app keeps itself: the wiki list, the settings, earlier versions, and changes that were not saved. The wikis stay in their folder.
 
+### The tar.gz for Linux
+
+Unpack it and start `./install.sh` in a terminal. It asks what you want:
+
+- **Install it for you:** the program goes to `~/.local/share/tiddlydesktop-quicksilver`, with an entry in the menus and the command `tiddlydesktop-quicksilver` in `~/.local/bin`. HTML files can be opened with it, and links to tiddlers from other programs open in it. Its settings are in the usual place. It needs no root, apart from systems that allow the sandbox only with its help. There, it asks first.
+- **Portable:** everything stays in one folder of your choice, with the settings beside the program, [see below](#on-a-usb-stick).
+
+It then asks whether to set up your firewall for [the sync](#the-same-wikis-on-several-devices), if one is active. It knows `ufw` and `firewalld`, shows the command, and runs it if you say yes. You only type your password. Only devices in your own network get through. If you say no, `./install.sh --firewall` does it later, and removing TiddlyDesktop offers to close the firewall again.
+
+For a newer version, do the same with the new `tar.gz`: it takes the place of the old one, and wikis and settings stay. `./install.sh` also removes the installed one again. For scripts, there are `--install`, `--portable [folder]` and `--remove`. Without a terminal they ask nothing, and leave the firewall alone.
+
+You can also start `./tiddlydesktop-quicksilver` right where you have unpacked it. Its settings are then in the usual place, but there is no entry in the menus.
+
 ### On a USB stick
 
-Unpack `win-x64.zip` into a folder on the stick and start `TiddlyDesktop Quicksilver.exe` in it. In this folder there is another one called `data`. Because of it, everything the program keeps is in there: settings, wiki list, earlier versions. On the computer it leaves nothing of that.
+On Windows, unpack `win-x64.zip` into a folder on the stick and start `TiddlyDesktop Quicksilver.exe` in it. On Linux, unpack the `tar.gz`, start `./install.sh`, choose *Portable* and a folder on the stick. A program for one system does not run on the other.
 
-- **On another computer** the stick may get another letter. The program finds the wikis on it all the same, together with their earlier versions. Wikis that are on the computer are only there on that computer.
+**The format of the stick:** take exFAT, which works on both. Windows can also use FAT32, but Linux starts no programs from there, and `install.sh` says so. A new format deletes everything on the stick.
+
+In the folder of the program there is another one called `data`. Because of it, everything the program keeps is in there: settings, wiki list, earlier versions. On the computer it leaves nothing of that.
+
+- **On another computer** the stick may get another letter, or another folder on Linux. The program finds the wikis on it all the same, together with their earlier versions. Wikis that are on the computer are only there on that computer.
 - **New wikis** go into the folder of the program, unless you choose another place.
-- **Remembered passwords** do not come along, as the Windows of each computer has a key of its own. TiddlyWiki asks for them again.
-- **Links from other programs** do not open in it. For that, Windows would need an entry that stays there without the stick.
-- **A new version:** end the program and unpack the new one over the old one. The folder `data` stays as it is.
+- **Remembered passwords** do not come along, as each computer has a key of its own. TiddlyWiki asks for them again.
+- **Entries on the computer:** none, unless you want one. On Linux, `./install.sh` asks whether you want an entry in the menus. With it, HTML files and links from other programs open in the portable one, too. It is only shown while the program is there. For the links, there must be no installed one. If you answer no another time, the entry goes. On Windows, links from other programs do not open in the portable one.
+- **A new version:** end the program and unpack the new `zip` over the old one. On Linux, choose *Portable* and the same folder again. `data` and your wikis stay as they are.
 - **The list of an installed TiddlyDesktop** can be taken over, see below.
 
-If you delete the folder `data`, the program keeps its settings on the computer, like an installed one. On Linux you can make such a folder yourself, beside the program from the `tar.gz`.
+If you delete the folder `data`, the program keeps its settings on the computer, like an installed one.
 
 ## Coming from the earlier TiddlyDesktop
 
@@ -243,7 +260,7 @@ What to know:
 - **Every sync can be undone,** as both sides keep the version from before in the history.
 - **A phone syncs while TiddlyDesktop is open** there.
 - **A firewall** on the computer in the middle has to let it through. *Settings → Devices* shows the number of the port, for TCP and UDP. With `ufw` on Linux, for port 26000 and a network 192.168.1.x:
-  `sudo ufw allow from 192.168.1.0/24 to any port 26000`. Windows asks once: allow it for private networks. The phone and the router need nothing.
+  `sudo ufw allow from 192.168.1.0/24 to any port 26000`. The `install.sh` of the `tar.gz` [does this for you](#the-targz-for-linux). Windows asks once: allow it for private networks. The phone and the router need nothing.
 - **Only connect devices of your own.** A wiki can contain programs, so whoever can write into your wiki can do what a wiki can do.
 
 [`SYNC.md`](../SYNC.md) has the rules, the protection, and what has been tried.
@@ -362,7 +379,7 @@ It needs a processor with 64 bits. The code is in [`../android`](../android/READ
 |---|---|
 | Windows | `%APPDATA%\TiddlyDesktop-Quicksilver`, or with the `zip` the folder `data` beside the program |
 | macOS | `~/Library/Application Support/TiddlyDesktop-Quicksilver` |
-| Linux | `~/.config/TiddlyDesktop-Quicksilver` |
+| Linux | `~/.config/TiddlyDesktop-Quicksilver`, or the folder `data` beside a portable program |
 | Android | in the private folder of the app |
 
 This is in it:
@@ -490,7 +507,7 @@ npm run dist            # installers for this system
 - `TD_ELECTRON=<path>` tests with another Electron, such as the one for older Macs (32.3.3).
 - `node test/packaged.js <program>` starts a finished package and checks that it works.
 
-`npm run dist` makes the packages for the system it runs on. For Linux these are an AppImage, a `deb` and a `tar.gz`; `scripts/for-linux.js` and `scripts/tar.js` have what is special about them. The `zip` for Windows gets its folder `data` from `scripts/after-build.js`.
+`npm run dist` makes the packages for the system it runs on. For Linux these are an AppImage, a `deb` and a `tar.gz`; `scripts/for-linux.js` and `scripts/tar.js` have what is special about them, and `scripts/linux-install.sh` becomes the `install.sh` of the `tar.gz`. The `zip` for Windows gets its folder `data` from `scripts/after-build.js`.
 
 ### Releases and tests on GitHub
 

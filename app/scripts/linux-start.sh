@@ -11,6 +11,8 @@ allowed() {
 	command -v unshare >/dev/null 2>&1 || return 0
 	unshare -Ur true 2>/dev/null
 }
+# What install.sh asks
+if [ "${1:-}" = --can-sandbox ]; then allowed; exit; fi
 if allowed "$@"; then exec "$program" "$@"; fi
 
 # Perhaps somebody has allowed it already, so try

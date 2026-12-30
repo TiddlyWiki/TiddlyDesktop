@@ -117,6 +117,7 @@ module.exports = async() => {
 		}
 		const phoneId = await pair(pc, phone);
 		assert.deepEqual([pc.devices.now().role, phone.devices.now().role], ["middle", "device"]);
+		assert.equal(pc.devices.now().port, wire.usualPort(pc.data), "the one that the installer for Linux has opened");
 		// Never a circle
 		await assert.rejects(phone.ask("invite"), /syncs with “pc”/);
 		await assert.rejects(pc.ask("join", wire.writeCode({port: 1, name: "010203040506", key: Buffer.alloc(32), hosts: []})), /already/);

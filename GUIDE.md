@@ -13,7 +13,7 @@ None of the files is signed, so every system warns about them once.
 | Mac, macOS 13 or newer | `mac-arm64.dmg` for Apple processors, `mac-x64.dmg` for Intel | Try to open it once, then *System Settings*, *Privacy & Security*, *Open Anyway* |
 | Mac, macOS 10.15 to 12 | `older-mac-x64.dmg` | Open it with the right mouse button |
 | Ubuntu, Debian, Mint | `linux-amd64.deb` | Install it: `sudo apt install ./` and its name |
-| Other Linux | `linux-x86_64.AppImage`, or `linux-x64.tar.gz` | Make the AppImage executable: `chmod +x` and its name |
+| Other Linux | `linux-x86_64.AppImage`, or `linux-x64.tar.gz`, also from a USB stick | Make the AppImage executable: `chmod +x` and its name. Unpack the `tar.gz` and start `./install.sh` in a terminal |
 | Android 7 or newer | `android-arm64.apk` | Allow the installation, and then the access to all files: your wikis are files |
 
 The version for older Macs has an older browser in it that gets no security updates any more. Take it only if the other one does not start.
@@ -64,7 +64,7 @@ A phone syncs while TiddlyDesktop is open there.
 - They are not in the same network. Guest networks often keep devices apart.
 - **Windows** has asked whether to allow TiddlyDesktop in private networks, and the answer was no. Allow it in the settings of the Windows firewall.
 - **Linux** has a firewall. The computer from step 1 needs a rule for the number that stands under *Settings*, *Devices*, for TCP and UDP. With `ufw`, for the number 26000 and
-  a network whose addresses begin with 192.168.1: `sudo ufw allow from 192.168.1.0/24 to any port 26000`
+  a network whose addresses begin with 192.168.1: `sudo ufw allow from 192.168.1.0/24 to any port 26000`. If you have the `tar.gz`, `./install.sh --firewall` does it for you.
 - A **Mac** may ask whether TiddlyDesktop may find devices in your network. Allow it.
 
 Nothing has to be opened on the phone or in the router.

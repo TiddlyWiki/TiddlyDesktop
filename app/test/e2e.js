@@ -24,7 +24,7 @@ const DATA = path.join(WORK, "data"), TIDDLERS = path.join(DATA, "user-config-ti
 const keychain = {works: true, version: "v11"};
 // The Touch ID of a Mac. real: what this computer says itself. answer: what comes of the next finger, or a promise of it.
 const finger = {there: false, answer: true, reasons: [], real: null};
-if(["passwords", "locked", "touch"].includes(group)) {
+if(["passwords", "locked", "touch", "touch-two"].includes(group)) {
 	const {systemPreferences} = electron;
 	if(process.platform === "darwin") { finger.real = systemPreferences.canPromptTouchID(); }
 	Object.assign(systemPreferences, {canPromptTouchID: () => finger.there, promptTouchID: async reason => { finger.reasons.push(reason); if(!await finger.answer) { throw new Error("Canceled by user."); } }});
@@ -2811,6 +2811,7 @@ async function passwords() {
 }
 
 // The same on a Mac with Touch ID
+// In two parts, as it takes long: one wiki, and several
 async function touch() {
 	const [file, other] = ["Tagebuch ü.html", "Other.html"].map(name => path.join(WORK, name)), kept = (target = file) => shell.state.data.passwords[target] || "", FORM = ".tc-password-wrapper form", BOX = "document.querySelector('" + FORM + " input[type=checkbox]')", FIELD = "document.querySelector('" + FORM + " input[type=password]')", LABEL = "From now on, open with Touch ID",
 		show = target => { shell.openPaths([target]); return [...shell.windows.values()].find(r => r.path === target); }, asks = r => until(() => js(r, "!!" + BOX + " && getComputedStyle(" + BOX + ").visibility === 'visible'"), 6000), label = r => js(r, BOX + ".parentElement.textContent.trim()"),
@@ -2826,86 +2827,91 @@ async function touch() {
 		await close(r);
 	}
 	finger.there = true;
-	let r = show(file);
-	ok("the form offers Touch ID, and does not insist", await asks(r) && await label(r) === LABEL && !await js(r, BOX + ".checked"));
-	if(process.env.PICTURES) { await sleep(500); fs.writeFileSync(path.join(process.env.PICTURES, "touch.png"), (await r.win.webContents.capturePage()).toPNG()); }
-	await type(r, true);
-	ok("the password is kept if the user wants it", await isOpen(r) && await until(() => kept() !== "", 3000) && !reasons.length);
-	const before = kept();
-	shell.state.flush();
-	ok("not in a way that can be read", !/Schl/.test(fs.readFileSync(path.join(DATA, "state.json"), "utf8")) && !/Schl/.test(Buffer.from(before.replace(/^.*:/, ""), "base64").toString("latin1")));
-	await close(r);
+	if(group === "touch") {
+		let r = show(file);
+		ok("the form offers Touch ID, and does not insist", await asks(r) && await label(r) === LABEL && !await js(r, BOX + ".checked"));
+		if(process.env.PICTURES) { await sleep(500); fs.writeFileSync(path.join(process.env.PICTURES, "touch.png"), (await r.win.webContents.capturePage()).toPNG()); }
+		await type(r, true);
+		ok("the password is kept if the user wants it", await isOpen(r) && await until(() => kept() !== "", 3000) && !reasons.length);
+		const before = kept();
+		shell.state.flush();
+		ok("not in a way that can be read", !/Schl/.test(fs.readFileSync(path.join(DATA, "state.json"), "utf8")) && !/Schl/.test(Buffer.from(before.replace(/^.*:/, ""), "base64").toString("latin1")));
+		await close(r);
 
+		let answer = wait();
+		r = show(file);
+		await until(() => reasons.length);
+		await sleep(400);
+		ok("from then on, a finger is asked for", reasons.length === 1 && /^open “Tagebuch ü.*”$/.test(reasons[0]) && await js(r, "!!" + FIELD + " && !" + FIELD + ".value"), JSON.stringify(reasons));
+		ok("and the form can be seen meanwhile", await asks(r) && await label(r) === LABEL && await js(r, BOX + ".checked"));
+		answer(true);
+		ok("it opens the wiki", await isOpen(r));
+		ok("nothing in the wiki can ask for the password later on", await js(r, "tiddlydesktop.password.give()") === "" && reasons.length === 1);
+		r.win.webContents.reload();
+		await until(() => reasons.length === 2);
+		ok("a wiki that is loaded again asks for the finger again", reasons.length === 2 && await isOpen(r));
+		await close(r);
+
+		finger.answer = false;
+		r = show(file);
+		await until(() => reasons.length === 3);
+		ok("without the right finger, the password can be typed", await asks(r) && (await sleep(300), await js(r, "!!" + FIELD + " && !" + FIELD + ".value && document.activeElement === " + FIELD)));
+		await type(r, true);
+		ok("and all stays as it was", await isOpen(r) && (await sleep(300), kept() === before));
+		await close(r);
+		finger.answer = true;
+		finger.there = false;
+		r = show(file);
+		ok("so it is while the lid of the Mac is closed", await asks(r) && await label(r) === LABEL && (await sleep(300), reasons.length === 3) && await js(r, "!" + FIELD + ".value"));
+		await type(r, true);
+		ok("and Touch ID stays on", await isOpen(r) && (await sleep(300), kept() === before));
+		await close(r);
+		finger.there = true;
+
+		shell.state.password(file, before.replace(/^[^:]*:/, ""));
+		answer = wait();
+		r = show(file);
+		await until(() => reasons.length === 4);
+		await sleep(300);
+		ok("nobody gets around the finger by a change in our own files", reasons.length === 4 && await js(r, "!!" + FIELD));
+		answer(false);
+		await sleep(300);
+		ok("nor without the right one", await js(r, "!!" + FIELD + " && !" + FIELD + ".value"));
+		await close(r);
+		return;
+	}
+
+	let r;
+	for(const target of [file, other]) {
+		r = show(target);
+		await asks(r);
+		await type(r, true);
+		await isOpen(r) && await until(() => kept(target) !== "", 3000);
+		await close(r);
+	}
 	let answer = wait();
-	r = show(file);
-	await until(() => reasons.length);
-	await sleep(400);
-	ok("from then on, a finger is asked for", reasons.length === 1 && /^open “Tagebuch ü.*”$/.test(reasons[0]) && await js(r, "!!" + FIELD + " && !" + FIELD + ".value"), JSON.stringify(reasons));
-	ok("and the form can be seen meanwhile", await asks(r) && await label(r) === LABEL && await js(r, BOX + ".checked"));
-	answer(true);
-	ok("it opens the wiki", await isOpen(r));
-	ok("nothing in the wiki can ask for the password later on", await js(r, "tiddlydesktop.password.give()") === "" && reasons.length === 1);
-	r.win.webContents.reload();
-	await until(() => reasons.length === 2);
-	ok("a wiki that is loaded again asks for the finger again", reasons.length === 2 && await isOpen(r));
-	await close(r);
-
-	finger.answer = false;
-	r = show(file);
-	await until(() => reasons.length === 3);
-	ok("without the right finger, the password can be typed", await asks(r) && (await sleep(300), await js(r, "!!" + FIELD + " && !" + FIELD + ".value && document.activeElement === " + FIELD)));
-	await type(r, true);
-	ok("and all stays as it was", await isOpen(r) && (await sleep(300), kept() === before));
-	await close(r);
-	finger.answer = true;
-	finger.there = false;
-	r = show(file);
-	ok("so it is while the lid of the Mac is closed", await asks(r) && await label(r) === LABEL && (await sleep(300), reasons.length === 3) && await js(r, "!" + FIELD + ".value"));
-	await type(r, true);
-	ok("and Touch ID stays on", await isOpen(r) && (await sleep(300), kept() === before));
-	await close(r);
-	finger.there = true;
-
-	shell.state.password(file, before.replace(/^[^:]*:/, ""));
-	answer = wait();
-	r = show(file);
-	await until(() => reasons.length === 4);
-	await sleep(300);
-	ok("nobody gets around the finger by a change in our own files", reasons.length === 4 && await js(r, "!!" + FIELD));
-	answer(false);
-	await sleep(300);
-	ok("nor without the right one", await js(r, "!!" + FIELD + " && !" + FIELD + ".value"));
-	await close(r);
-	shell.state.password(file, before);
-
-	r = show(other);
-	await asks(r);
-	await type(r, true);
-	await isOpen(r) && await until(() => kept(other) !== "", 3000);
-	await close(r);
-	answer = wait();
 	const two = [show(file), show(other)];
-	await until(() => reasons.length === 5);
+	await until(() => reasons.length === 1);
 	await sleep(1200);
-	ok("two wikis ask one after the other", reasons.length === 5, JSON.stringify(reasons));
-	const first = /Tagebuch/.test(reasons[4]) ? 0 : 1;
+	ok("two wikis ask one after the other", reasons.length === 1, JSON.stringify(reasons));
+	const first = /Tagebuch/.test(reasons[0]) ? 0 : 1;
 	answer(true);
 	finger.answer = true;
-	ok("and both open", await isOpen(two[first]) && await isOpen(two[1 - first]) && reasons.length === 6 && reasons[5] !== reasons[4], JSON.stringify(reasons));
+	ok("and both open", await isOpen(two[first]) && await isOpen(two[1 - first]) && reasons.length === 2 && reasons[1] !== reasons[0], JSON.stringify(reasons));
 	await close(two[0]);
 	await close(two[1]);
 
 	answer = wait();
 	const three = [show(file), show(other)];
-	await until(() => reasons.length === 7);
-	const later = /Tagebuch/.test(reasons[6]) ? 1 : 0;
+	await until(() => reasons.length === 3);
+	const later = /Tagebuch/.test(reasons[2]) ? 1 : 0;
 	await asks(three[later]);
 	await type(three[later], true);
-	await isOpen(three[later]) && await until(() => !three[later].locked);
+	await isOpen(three[later]) && await until(() => three[later].isLive && !three[later].locked);
 	await close(three[1 - later]);
 	answer(true);
 	await sleep(500);
-	ok("no finger is asked for when the password has been typed meanwhile", reasons.length === 7, JSON.stringify(reasons));
+	ok("no finger is asked for when the password has been typed meanwhile", reasons.length === 3, JSON.stringify(reasons));
 	await close(three[later]);
 	finger.answer = true;
 
@@ -3370,7 +3376,7 @@ async function start() {
 }
 
 const GROUPS = {
-	scaled, reports, options, newer, called, passwords, touch, website, locked, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	scaled, reports, options, newer, called, passwords, touch, "touch-two": touch, website, locked, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }
