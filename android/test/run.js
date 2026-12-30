@@ -1881,6 +1881,13 @@ const groups = {
 		await phone.js(wiki, "$tw.wiki.addTiddler({title:'Video',text:" + JSON.stringify(html) + "});$tw.wiki.addTiddler({title:'$:/StoryList',list:'Video'});1");
 		await plays("TiddlyWiki 5", wiki);
 		await popup("TiddlyWiki 5", wiki);
+		// A video that is in a new window from the first moment, before Android has given the window to the app
+		const pid = phone.sh("pidof " + APP + "; true").trim(), took = await phone.js(wiki, "(()=>{const took=[];window.many=[];for(let i=0;i<6;i++){const start=performance.now(),w=window.open('','_blank');w.document.write(" + JSON.stringify(html) + ");w.document.close();many.push(w);took.push(performance.now()-start)}return took})()").catch(e => e.message);
+		await sleep(1800);
+		ok("windows that begin with a video do not end the app", phone.sh("pidof " + APP + "; true").trim() === pid, took);
+		ok("and open at once", Array.isArray(took) && took.every(ms => ms < 700), took);
+		await phone.js(wiki, "many.forEach(w=>w.close());1");
+		await until(async() => (await phone.pages()).filter(p => p.url === "about:blank").length === 0, 6000);
 		phone.back();
 		await until(() => phone.see(/^Close without saving$/i), 2500) && await phone.tap(/^Close without saving$/i);
 		await gone(five);

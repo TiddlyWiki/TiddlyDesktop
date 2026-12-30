@@ -33,6 +33,8 @@ import java.io.InputStream
 import java.io.SequenceInputStream
 import java.security.SecureRandom
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 /** A wiki that is open. */
@@ -135,6 +137,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
     private val counter = AtomicInteger()
     @Volatile private var nextName = ""
     @Volatile private var nextNumber = 0
+    /** Open once the window that the page has just asked for is one of ours */
+    @Volatile private var handing = CountDownLatch(1)
     /** Why the wiki has not been saved, when a page of ours is already asking the user about it. */
     @Volatile private var asked: String? = null
 
@@ -262,7 +266,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             "trace" -> Trace.mark(args.getString(0))
             // The page asks for the whole screen, or has had enough of it
             "whole-screen" -> if (role == "wiki") Shell.main { wholeScreen(args.getBoolean(0)) }
-            "window-name" -> { nextName = args.getString(0); nextNumber = args.getInt(1) }
+            "window-name" -> { nextName = args.getString(0); nextNumber = args.getInt(1); handing = CountDownLatch(1) }
+            "window-taken" -> handing.await(2, TimeUnit.SECONDS)
             // 0 is the page itself, everything else one of the windows it has opened
             "close-window" -> args.getInt(0).let { n -> Shell.main { Shell.windowOf(this, n)?.let { child -> Printing.afterwards(child) { Shell.closing(child) } } } }
             "print" -> args.getInt(0).let { n -> Shell.main { (if (n == 0) this else Shell.windowOf(this, n))?.let { Printing.start(it) } } }
@@ -435,6 +440,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             Shell.adopt(this@Page, child)
             (message.obj as WebView.WebViewTransport).webView = child.view
             message.sendToTarget()
+            val taken = handing
+            Shell.main { taken.countDown() } // after the message
             if (child.role == "backstage") Shell.main { child.view.loadUrl(BACKSTAGE + "backstage.html") }
             return true
         }

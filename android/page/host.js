@@ -114,6 +114,8 @@ window.open = function(url, name) {
 	try {
 		if(opened && !known.has(opened)) {
 			known.add(opened);
+			// For a moment the new window belongs to nobody. When a page puts a video into it by then, this ends the whole app. The backstage gets nothing from here, and the start does not wait for it.
+			if(role !== "list" || name !== "backstage") { call("window-taken"); }
 			const close = opened.close;
 			opened.print = () => { call("print", number); };
 			// Android does not notice when a window is closed before it is on the screen
