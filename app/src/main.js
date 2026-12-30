@@ -50,7 +50,7 @@ function createList() {
 	return win;
 }
 
-if(!app.requestSingleInstanceLock()) {
+if(!portable.alone(app, beside)) {
 	app.quit();
 } else {
 	// macOS hands files over this way, possibly before we are ready

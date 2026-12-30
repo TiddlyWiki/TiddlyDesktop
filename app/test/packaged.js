@@ -35,32 +35,31 @@ async function run(title, args, checks, start = program, place = ["--user-data-d
 }
 
 /*
-With a folder "data" beside it, the program keeps everything in there, and finds the wikis on the stick again when that has another name. On Windows this is another letter for
-the drive, on Linux another folder. A Mac has no such version, and what is installed is not for carrying around.
+With a folder "data" beside it, the program keeps everything in there, and finds the wikis again when it is somewhere else. On Windows another letter for the drive, with a wiki
+beside the program's folder. On Linux that folder gets another name, with a wiki in it. A Mac has no such version, and what is installed for everybody is not for carrying around.
 */
 async function stick() {
-	const own = path.dirname(program[0]), inside = path.join(own, "data"), windows = process.platform === "win32", name = path.basename(program[0]), app = path.basename(own), before = path.dirname(own), after = before + " elsewhere";
-	if(process.platform === "darwin" || !path.isAbsolute(program[0]) || fs.existsSync(inside)) { return; }
+	const own = path.dirname(program[0]), inside = path.join(own, "data"), windows = process.platform === "win32", name = path.basename(program[0]);
+	if(process.platform === "darwin" || !fs.existsSync(path.join(own, "resources")) || fs.existsSync(inside)) { return; }
 	try { fs.mkdirSync(inside); } catch(e) { return; }
-	const usual = windows ? path.join(process.env.APPDATA, "TiddlyDesktop-Quicksilver") : path.join(work, "config", "TiddlyDesktop-Quicksilver"), was = fs.existsSync(usual), wiki = path.join(before, "On the stick ü.html");
+	const usual = windows ? path.join(process.env.APPDATA, "TiddlyDesktop-Quicksilver") : path.join(work, "config", "TiddlyDesktop-Quicksilver"), was = fs.existsSync(usual), subst = (...args) => execFileSync("subst", args),
+		// Where the wiki is, and the folder of the program there
+		[first, second] = windows ? ["X:\\", "Y:\\"] : [own, own + " elsewhere"], folder = root => windows ? path.join(root, path.basename(own)) : root, wiki = "On the stick ü.html", listed = root => () => tiddlers(path.join(folder(root), "data", "user-config-tiddlywiki", "tiddlers")).join("\n").includes("title: wikifile://" + path.join(root, wiki));
 	Object.assign(env, windows ? {} : {XDG_CONFIG_HOME: path.join(work, "config")});
-	fs.copyFileSync(file, wiki);
-	const there = [() => windows ? "X:\\" : before, () => windows ? "Y:\\" : after], listed = root => () => tiddlers(path.join(root, app, "data", "user-config-tiddlywiki", "tiddlers")).join("\n").includes("title: wikifile://" + path.join(root, path.basename(wiki)));
-	const plug = letter => windows && execFileSync("subst", [letter, before]), pull = letter => windows && execFileSync("subst", [letter, "/d"]);
-	const [first, second] = there.map(root => root());
+	const real = path.join(windows ? path.dirname(own) : own, wiki);
+	fs.copyFileSync(file, real);
 	try {
-		plug("X:");
-		await run("on a stick", [path.join(first, path.basename(wiki)), file], {"the list is beside the program": listed(first)}, [path.join(first, app, name)], []);
-		pull("X:");
-		if(windows) { plug("Y:"); } else { fs.renameSync(before, after); }
-		await run("the stick elsewhere", [], {"the wiki is found again": listed(second), "TiddlyWiki runs in it": () => said().includes("TRACE TiddlyWiki live ")}, [path.join(second, app, name)], []);
+		if(windows) { subst("X:", path.dirname(own)); }
+		await run("on a stick", [path.join(first, wiki), file], {"the list is beside the program": listed(first), "there is no link, as most sticks can hold none": () => !fs.readdirSync(inside, {withFileTypes: true}).some(e => e.isSymbolicLink())}, [path.join(folder(first), name)], []);
+		if(windows) { subst("X:", "/d"); subst("Y:", path.dirname(own)); } else { fs.renameSync(first, second); }
+		await run("the stick elsewhere", [], {"the wiki is found again": listed(second), "TiddlyWiki runs in it": () => said().includes("TRACE TiddlyWiki live ")}, [path.join(folder(second), name)], []);
 		const clean = was || !fs.existsSync(usual);
 		if(!clean) { bad++; }
 		console.log((clean ? "PASS" : "FAIL") + " on a stick: nothing is left on the computer");
 	} finally {
-		if(windows) { try { pull("Y:"); } catch(e) { /* it was not there yet */ } } else if(fs.existsSync(after)) { fs.renameSync(after, before); }
+		if(windows) { try { subst("Y:", "/d"); } catch(e) { /* it was not there yet */ } } else if(fs.existsSync(second)) { fs.renameSync(second, first); }
 		fs.rmSync(inside, {recursive: true, force: true, maxRetries: 10, retryDelay: 200});
-		fs.rmSync(wiki, {force: true});
+		fs.rmSync(real, {force: true});
 	}
 }
 

@@ -6,7 +6,7 @@ A stick is E: on one computer and F: on the next. The wiki list and the settings
 time, `arrive` puts the new place into all of that before anything reads it.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {createHash} = require("crypto");
+const fs = require("fs"), os = require("os"), path = require("path"), {createHash} = require("crypto");
 
 const home = () => path.dirname(process.execPath);
 
@@ -26,7 +26,7 @@ const idOf = target => createHash("sha256").update(target).digest("hex").slice(0
 /*
 What has become of a path. was, now: the program's folder the last time and today. What both have at their end has stayed the same, so what lies before it is what has another
 name: from E:\Programs\TiddlyDesktop to F:\Programs\TiddlyDesktop, that is E: and F:. `there` is the new path if something is at it. What was in the program's own folder
-has come along in any case, see `along`.
+has come along in any case, see `along`, unless it is still at the old place.
 */
 function moves(was, now, {sep = path.sep, exists = fs.existsSync, windows = process.platform === "win32"} = {}) {
 	const plain = text => windows ? text.toLowerCase() : text, before = was.split(sep), after = now.split(sep), last = list => plain(list[list.length - 1]);
@@ -34,7 +34,7 @@ function moves(was, now, {sep = path.sep, exists = fs.existsSync, windows = proc
 	const [from, to, own] = [before.join(sep), after.join(sep), was].map(place => place.endsWith(sep) ? place.slice(0, -sep.length) : place), under = (target, place) => plain(target + sep).startsWith(plain(place + sep));
 	return {start: from && new RegExp((from + sep).replace(/[\\^$.*+?()[\]{}|]/g, "\\$&"), windows ? "giu" : "gu"), instead: to + sep,
 		there(target) { const there = to + target.slice(from.length); return under(target, from) && exists(there) ? there : null; },
-		along: target => under(target, own)};
+		along: ends => under(ends[0], own) && !ends.some(exists)};
 }
 
 /*
@@ -48,9 +48,9 @@ function inText(text, {start, instead, there, along}, found) {
 		done += text.slice(at, next.index);
 		at = next.index;
 		const line = /^[^\r\n]*/.exec(text.slice(at))[0], free = !/[\p{L}\p{N}]$/u.test(done.slice(-2)), // not the end of a longer path, or of a word
-			was = free && [line, line.split("]]")[0], line.split(/\s/)[0]].find(there), length = (was || next[0]).length;
+			ends = [line, line.split("]]")[0], line.split(/\s/)[0]], was = free && ends.find(there), length = (was || next[0]).length;
 		if(was) { found(was, there(was)); }
-		done += was ? there(was) : free && along(line) ? instead : text.slice(at, at + length);
+		done += was ? there(was) : free && along(ends) ? instead : text.slice(at, at + length);
 		at += length;
 	}
 	return done + text.slice(at);
@@ -92,4 +92,23 @@ function arrive(data, now = path.dirname(data)) {
 	fs.writeFileSync(file, JSON.stringify({program: now}));
 }
 
-module.exports = {folder, home, moves, inText, move, arrive};
+/*
+Is this the only one that runs with these settings? On Linux, Chromium writes that into a link in the folder with the settings. exFAT and FAT32, which most sticks have, can hold no
+links, and a stick that was pulled out too early would still say that it runs on the other computer. So a portable one has this on the computer, in a folder that goes with the session.
+*/
+function alone(app, beside) {
+	let place = null;
+	if(beside && process.platform === "linux") {
+		const own = path.join(process.env.XDG_RUNTIME_DIR || os.tmpdir(), "tiddlydesktop-" + process.getuid() + "-" + idOf(beside));
+		try {
+			fs.mkdirSync(own, {recursive: true, mode: 0o700});
+			const {uid, mode} = fs.lstatSync(own);
+			// Everybody can write into /tmp
+			if(uid === process.getuid() && (mode & 0o777) === 0o700) { place = own; }
+		} catch(e) { /* then as usual */ }
+	}
+	if(place) { app.setPath("userData", place); }
+	try { return app.requestSingleInstanceLock(); } finally { if(place) { app.setPath("userData", beside); } }
+}
+
+module.exports = {folder, alone, home, moves, inText, move, arrive};
