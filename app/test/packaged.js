@@ -1,10 +1,10 @@
 /*
 node test/packaged.js <program>: does a finished package work? Starts it with the wiki list, then with a wiki file and a wiki folder,
-the way somebody does who has just installed it. The tests in e2e.js look at everything else, but run from the source.
+the way somebody does who has just installed it. Then once more as on a USB stick, see src/portable.js. The tests in e2e.js look at everything else, but run from the source.
 */
 "use strict";
-const {spawn} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
-const program = process.argv.slice(2), work = fs.mkdtempSync(path.join(os.tmpdir(), "td-packaged-")), data = path.join(work, "data"), log = path.join(work, "log.txt"), LIMIT = 90000;
+const {spawn, execFileSync} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
+const program = process.argv.slice(2).map((part, i) => i || !/[\\/]/.test(part) ? part : path.resolve(part)), work = fs.mkdtempSync(path.join(os.tmpdir(), "td-packaged-")), data = path.join(work, "data"), log = path.join(work, "log.txt"), LIMIT = 90000;
 const file = path.join(work, "One wiki ü.html"), folder = path.join(work, "Folder"), config = path.join(data, "user-config-tiddlywiki", "tiddlers"), env = Object.assign({}, process.env);
 fs.copyFileSync(path.join(__dirname, "..", "resources", "empty.html"), file);
 fs.mkdirSync(folder);
@@ -12,9 +12,9 @@ fs.writeFileSync(path.join(folder, "tiddlywiki.info"), JSON.stringify({plugins: 
 
 const said = () => fs.readFileSync(log, "utf8"), tiddlers = dir => { try { return fs.readdirSync(dir).filter(f => f.endsWith(".tid")).map(f => fs.readFileSync(path.join(dir, f), "utf8")); } catch(e) { return []; } };
 let bad = 0;
-async function run(title, args, checks) {
+async function run(title, args, checks, start = program, place = ["--user-data-dir=" + data]) {
 	// A file, because a program with windows does not always write to a pipe on Windows
-	const out = fs.openSync(log, "w"), child = spawn(program[0], program.slice(1).concat("--user-data-dir=" + data, "--lang=en-GB", args), {env: Object.assign({}, env, {TD_TRACE: String(Date.now())}), stdio: ["ignore", out, out]});
+	const out = fs.openSync(log, "w"), child = spawn(start[0], start.slice(1).concat(place, "--lang=en-GB", args), {env: Object.assign({}, env, {TD_TRACE: String(Date.now())}), stdio: ["ignore", out, out]});
 	let ended = null;
 	child.on("error", e => { ended = e.message; });
 	const gone = new Promise(done => child.on("exit", (code, signal) => { ended = ended || "ended with " + (signal || code); done(); }));
@@ -34,6 +34,36 @@ async function run(title, args, checks) {
 	fs.closeSync(out);
 }
 
+/*
+With a folder "data" beside it, the program keeps everything in there, and finds the wikis on the stick again when that has another name. On Windows this is another letter for
+the drive, on Linux another folder. A Mac has no such version, and what is installed is not for carrying around.
+*/
+async function stick() {
+	const own = path.dirname(program[0]), inside = path.join(own, "data"), windows = process.platform === "win32", name = path.basename(program[0]), app = path.basename(own), before = path.dirname(own), after = before + " elsewhere";
+	if(process.platform === "darwin" || !path.isAbsolute(program[0]) || fs.existsSync(inside)) { return; }
+	try { fs.mkdirSync(inside); } catch(e) { return; }
+	const usual = windows ? path.join(process.env.APPDATA, "TiddlyDesktop-Quicksilver") : path.join(work, "config", "TiddlyDesktop-Quicksilver"), was = fs.existsSync(usual), wiki = path.join(before, "On the stick ü.html");
+	Object.assign(env, windows ? {} : {XDG_CONFIG_HOME: path.join(work, "config")});
+	fs.copyFileSync(file, wiki);
+	const there = [() => windows ? "X:\\" : before, () => windows ? "Y:\\" : after], listed = root => () => tiddlers(path.join(root, app, "data", "user-config-tiddlywiki", "tiddlers")).join("\n").includes("title: wikifile://" + path.join(root, path.basename(wiki)));
+	const plug = letter => windows && execFileSync("subst", [letter, before]), pull = letter => windows && execFileSync("subst", [letter, "/d"]);
+	const [first, second] = there.map(root => root());
+	try {
+		plug("X:");
+		await run("on a stick", [path.join(first, path.basename(wiki)), file], {"the list is beside the program": listed(first)}, [path.join(first, app, name)], []);
+		pull("X:");
+		if(windows) { plug("Y:"); } else { fs.renameSync(before, after); }
+		await run("the stick elsewhere", [], {"the wiki is found again": listed(second), "TiddlyWiki runs in it": () => said().includes("TRACE TiddlyWiki live ")}, [path.join(second, app, name)], []);
+		const clean = was || !fs.existsSync(usual);
+		if(!clean) { bad++; }
+		console.log((clean ? "PASS" : "FAIL") + " on a stick: nothing is left on the computer");
+	} finally {
+		if(windows) { try { pull("Y:"); } catch(e) { /* it was not there yet */ } } else if(fs.existsSync(after)) { fs.renameSync(after, before); }
+		fs.rmSync(inside, {recursive: true, force: true, maxRetries: 10, retryDelay: 200});
+		fs.rmSync(wiki, {force: true});
+	}
+}
+
 (async() => {
 	let display = null;
 	if(process.platform === "linux") {
@@ -51,6 +81,7 @@ async function run(title, args, checks) {
 		"both are in the list": () => { const all = tiddlers(config).join("\n"); return all.includes("title: wikifile://") && all.includes("title: wikifolder://"); },
 		"the folder has a server that writes": () => tiddlers(path.join(folder, "tiddlers")).some(t => t.includes("title: $:/StoryList"))
 	});
+	await stick();
 	if(display) { display.kill(); }
 	try { fs.rmSync(work, {recursive: true, force: true, maxRetries: 10, retryDelay: 200}); } catch(e) { /* only a temporary folder */ }
 	process.exit(bad ? 1 : 0);

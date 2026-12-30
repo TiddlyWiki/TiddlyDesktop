@@ -767,6 +767,53 @@ async function earlierList() {
 	assert.equal(add(own, more), false, "it is there already");
 }
 
+// The program on a USB stick, which is found somewhere else on each computer
+function stick() {
+	assert.deepEqual(require("../src/brain/earlier").places({data: "d", appData: "a", portable: true}), [path.join("a", "TiddlyDesktop-Quicksilver"), path.join("a", "TiddlyDesktop")]);
+	const {folder, moves, inText, arrive} = require("../src/portable"), {createHash} = require("crypto"), idOf = target => createHash("sha256").update(target).digest("hex").slice(0, 16);
+	// As on Windows, wherever this runs
+	const there = new Set(["F:\\My wikis\\a ü.html", "F:\\My wikis\\İ b.html", "F:\\TD\\c.html", "F:\\My"]), found = [];
+	const windows = (was, now) => { const change = moves(was, now, {sep: "\\", windows: true, exists: p => there.has(p)}); return text => inText(text, change, (from, to) => found.push([from, to])); };
+	const f = windows("E:\\TD", "F:\\TD");
+	assert.equal(f("title: wikifile://E:\\My wikis\\a ü.html\ntags: wikilist"), "title: wikifile://F:\\My wikis\\a ü.html\ntags: wikilist");
+	assert.deepEqual(found, [["E:\\My wikis\\a ü.html", "F:\\My wikis\\a ü.html"]]);
+	assert.equal(f("list: İ [[wikifile://e:\\My wikis\\İ b.html]] wikifile://E:\\TD\\c.html x"), "list: İ [[wikifile://F:\\My wikis\\İ b.html]] wikifile://F:\\TD\\c.html x");
+	assert.equal(f("wikifile://C:\\My wikis\\a ü.html"), "wikifile://C:\\My wikis\\a ü.html", "not on the stick");
+	assert.equal(f("wikifile://E:\\Other\\a.html"), "wikifile://E:\\Other\\a.html", "nothing is there");
+	assert.equal(f("[[wikifile://E:\\TD\\gone.html]]"), "[[wikifile://F:\\TD\\gone.html]]", "in the folder of the program all the same");
+	assert.equal(f("NOTE:\\My wikis\\a ü.html"), "NOTE:\\My wikis\\a ü.html");
+	there.add("F:\\TD\\x.html").add("F:\\x.html");
+	assert.equal(windows("E:\\", "F:\\")("wikifile://E:\\x.html"), "wikifile://F:\\x.html", "the program lies on the stick itself");
+	assert.equal(windows("E:\\", "F:\\TD")("wikifile://E:\\x.html"), "wikifile://F:\\TD\\x.html");
+	assert.equal(windows("E:\\TD", "F:\\")("wikifile://E:\\TD\\x.html"), "wikifile://F:\\x.html");
+	// And with everything the program keeps
+	const place = path.join(dir, "stick"), one = path.join(place, "E", "TiddlyDesktop"), two = path.join(place, "F", "TiddlyDesktop"), at = root => [path.join(root, "data"), path.join(root, "in it.html"), path.join(root, "..", "beside ü.html")], [data, inside, beside] = at(one);
+	fs.mkdirSync(one, {recursive: true});
+	assert.equal(folder(one), null, "without the folder it is like any other");
+	for(const sub of ["user-config-tiddlywiki/tiddlers", "history/" + idOf(beside), "pictures", "sync", "Partitions/wiki-" + idOf(beside)]) { fs.mkdirSync(path.join(data, sub), {recursive: true}); }
+	assert.equal(folder(one), data);
+	assert.deepEqual(fs.readdirSync(data).includes("probe.tmp"), false);
+	const elsewhere = path.join(dir, "on the computer.html"), tid = path.join("user-config-tiddlywiki", "tiddlers", "wikilist.tid"), listed = files => "title: List\nlist: " + files.map(f => "[[wikifile://" + f + "]]").join(" ") + "\n\n" + files[0];
+	for(const wiki of [inside, beside, elsewhere]) { fs.writeFileSync(wiki, "x"); }
+	fs.writeFileSync(path.join(data, tid), listed([beside, inside, elsewhere]));
+	fs.writeFileSync(path.join(data, "state.json"), JSON.stringify({bounds: {["wikifile://" + beside]: {x: 1}}, passwords: {[inside]: "p"}, settings: {backupPath: elsewhere, atStart: [{path: beside}]}}));
+	fs.writeFileSync(path.join(data, "sync", "folders.json"), JSON.stringify([beside]));
+	fs.writeFileSync(path.join(data, "sync", "list-" + idOf(beside) + ".json"), "{}");
+	fs.writeFileSync(path.join(data, "pictures", idOf(inside) + ".jpg"), "picture");
+	fs.writeFileSync(path.join(data, "wiki-list.ghost.html"), beside);
+	arrive(data);
+	assert.equal(fs.readFileSync(path.join(data, tid), "utf8"), listed([beside, inside, elsewhere]), "the first start changes nothing");
+	fs.renameSync(path.join(place, "E"), path.join(place, "F"));
+	const [data2, inside2, beside2] = at(two), json = name => JSON.parse(fs.readFileSync(path.join(data2, name), "utf8")), has = (...name) => fs.existsSync(path.join(data2, ...name));
+	arrive(data2);
+	assert.equal(fs.readFileSync(path.join(data2, tid), "utf8"), listed([beside2, inside2, elsewhere]));
+	assert.deepEqual(json("state.json"), {bounds: {["wikifile://" + beside2]: {x: 1}}, passwords: {[inside2]: "p"}, settings: {backupPath: elsewhere, atStart: [{path: beside2}]}});
+	assert.deepEqual(json("sync/folders.json"), [beside2]);
+	assert(has("history", idOf(beside2)) && has("Partitions", "wiki-" + idOf(beside2)) && has("pictures", idOf(inside2) + ".jpg") && has("sync", "list-" + idOf(beside2) + ".json"), "what is named after a path");
+	assert(!has("history", idOf(beside)) && !has("wiki-list.ghost.html"));
+	assert.equal(json("place.json").program, two);
+}
+
 // One of several tiddlers in a file is changed or deleted. TiddlyWiki deletes the file then, and the others have to be somewhere else by that time
 async function several() {
 	const {FolderServer} = require("../src/brain/folder-server"), bootPath = require.resolve("tiddlywiki/boot/boot.js"), home = path.join(dir, "several"), titles = ["One", "Two", "Three"], patience = +process.env.TD_PATIENCE || 1;
@@ -1158,6 +1205,7 @@ try {
 	versions();
 	await rebuilding();
 	await plugins();
+	stick();
 	await earlierList();
 	await require("./sync")();
 	await require("./wire")();

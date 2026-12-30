@@ -6,7 +6,7 @@ const {app, BrowserWindow, Menu, Tray, clipboard, ClipboardItem, dialog, globalS
 	crypto = require("crypto"), fs = require("fs"), path = require("path"), {hostname} = require("os"), {pathToFileURL, fileURLToPath} = require("url"),
 	{format, written} = require("./brain/address"), saving = require("./brain/save"), files = require("./brain/files"), wikis = require("./brain/wikis"),
 	{FolderServer, stopAll, release, edited} = require("./brain/folder-server"), finishSyncing = require("./shim/finish-syncing"), publish = require("./shim/publish"), askPage = require("./ask-page"),
-	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {iconAt} = require("./brain/icon"), {split} = require("./brain/links"), library = require("./brain/library"), pick = require("./pick"), earlier = require("./brain/earlier"), createView = require("./view"), outside = require("./brain/outside-links"), scheme = require("./scheme"), texts = require("./brain/texts"), {say} = texts;
+	{ask, settled, historyOf} = require("./brain/helper"), {wikiAt} = require("./brain/answers"), {iconAt} = require("./brain/icon"), {split} = require("./brain/links"), library = require("./brain/library"), pick = require("./pick"), earlier = require("./brain/earlier"), portable = require("./portable"), createView = require("./view"), outside = require("./brain/outside-links"), scheme = require("./scheme"), texts = require("./brain/texts"), {say} = texts;
 
 const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js"), EMPTY = path.join(__dirname, "..", "resources", "empty.html"),
 	ICON = path.join(__dirname, "icon.png"), BACKSTAGE_PAGE = pathToFileURL(path.join(__dirname, "backstage", "backstage.html")).href, BACKSTAGE = "backstage", LIST = "backstage://WikiListWindow",
@@ -14,7 +14,7 @@ const SCHEME = "http-wiki", TW_BOOT = require.resolve("tiddlywiki/boot/boot.js")
 	// Harmless permissions are granted. Anything that reaches the user's surroundings is asked for.
 	GRANTED = new Set(["fullscreen", "pointerLock", "clipboard-sanitized-write", "clipboard-read", "keyboardLock"]);
 
-let state, trace, createList, own, care, answers, view, newer;
+let state, trace, createList, own, isPortable, care, answers, view, newer;
 const windows = new Map(); // path of a wiki -> its record
 const byContents = new Map(); // webContents id -> the same record
 
@@ -378,7 +378,8 @@ async function choose(options, saveAs, about = "wikis") {
 	if(remembers && chosen.length) { state.set("folders", Object.assign({}, state.data.folders, {[about]: path.dirname(chosen[0])})); }
 	return chosen;
 }
-const documents = name => path.join(app.getPath("documents"), name), HTML = [{name: "TiddlyWiki", extensions: files.EXTENSIONS}];
+// Where new things go, unless the user says otherwise. Those of a program on a USB stick stay on it.
+const documents = name => path.join(isPortable ? portable.home() : app.getPath("documents"), name), HTML = [{name: "TiddlyWiki", extensions: files.EXTENSIONS}];
 
 // ---- The backstage wiki and its windows ----
 
@@ -645,8 +646,8 @@ const windowAnswers = {
 		await clipboard.write(ClipboardItem ? [new ClipboardItem({"text/plain": text, "text/html": html})] : {text, html});
 		return null;
 	},
-	// Whether links from other programs open here
-	outside: () => scheme.state(),
+	// Whether links from other programs open here. For that, Windows would need an entry which stays when the stick has gone, so there is no switch then.
+	outside: () => isPortable ? "" : scheme.state(),
 	"outside-set": async on => {
 		state.set("links", !!on);
 		return scheme.set(!!on);
@@ -670,7 +671,7 @@ const windowAnswers = {
 
 const earlierList = () => {
 	const data = app.getPath("userData");
-	return earlier.find(earlier.places({data, custom: app.commandLine.hasSwitch("user-data-dir"), appData: app.getPath("appData"), local: process.platform === "win32" && process.env.LOCALAPPDATA}), data);
+	return earlier.find(earlier.places({data, custom: app.commandLine.hasSwitch("user-data-dir"), appData: app.getPath("appData"), local: process.platform === "win32" && process.env.LOCALAPPDATA, portable: isPortable}), data);
 };
 
 // ---- Sync with other devices ----
@@ -904,7 +905,7 @@ async function leave() {
 }
 
 function start(options) {
-	({state, trace, createList, own} = options);
+	({state, trace, createList, own, portable: isPortable} = options);
 	const data = app.getPath("userData");
 	library.use({picked: state.data.settings.library});
 	answers = Object.assign(require("./brain/answers")(data, TW_BOOT), require("./brain/permissions")(state, tell, wiki => (windows.get(wiki) || {}).server), require("./brain/website")(state, wikiAt));
@@ -942,7 +943,7 @@ function start(options) {
 	// Nobody waits for the tray icon, so it comes after the window
 	setTimeout(() => { started = true; showTray(); }, 400);
 	setTimeout(hotkeys, 1000);
-	if(state.data.links) { setTimeout(() => scheme.again().catch(e => console.error(e.message)), 5000); }
+	if(state.data.links && !isPortable) { setTimeout(() => scheme.again().catch(e => console.error(e.message)), 5000); }
 	return {openPaths, showWikiList, everywhere, fromOutside};
 }
 

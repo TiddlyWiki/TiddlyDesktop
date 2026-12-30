@@ -9,7 +9,7 @@ None of the files is signed, so every system warns about them once.
 
 | System | File | At the first start |
 |---|---|---|
-| Windows 10 or newer | `win-x64.exe`, or `win-x64.zip` to run it without installing | In the blue window: *More info*, then *Run anyway* |
+| Windows 10 or newer | `win-x64.exe`, or `win-x64.zip` to run it without installing, also from a USB stick | In the blue window: *More info*, then *Run anyway* |
 | Mac, macOS 13 or newer | `mac-arm64.dmg` for Apple processors, `mac-x64.dmg` for Intel | Try to open it once, then *System Settings*, *Privacy & Security*, *Open Anyway* |
 | Mac, macOS 10.15 to 12 | `older-mac-x64.dmg` | Open it with the right mouse button |
 | Ubuntu, Debian, Mint | `linux-amd64.deb` | Install it: `sudo apt install ./` and its name |

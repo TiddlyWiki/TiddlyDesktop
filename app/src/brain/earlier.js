@@ -7,9 +7,10 @@ const fs = require("fs"), path = require("path"), LIST = "user-config-tiddlywiki
 
 /*
 Where to look. appData: where programs have their folders. local: the same for what stays on this computer, which is another place on Windows. A program that was
-started with a folder of its own for its data, `data`, has nothing to do with the list of others. An earlier one may have had the same.
+started with a folder of its own for its data, `data`, has nothing to do with the list of others. An earlier one may have had the same. portable: this one runs from a
+USB stick or the like, and may take over the list of one like it that is installed.
 */
-const places = ({data, custom, appData, local}) => custom ? [data] : [appData, local].filter(Boolean).map(p => path.join(p, "TiddlyDesktop"));
+const places = ({data, custom, appData, local, portable}) => custom ? [data] : (portable ? [path.join(appData, "TiddlyDesktop-Quicksilver")] : []).concat([appData, local].filter(Boolean).map(p => path.join(p, "TiddlyDesktop")));
 // NW.js has a "Default" in it since 0.13, on Windows in "User Data". Somebody may also choose one of the inner folders.
 const INSIDE = [".", LIST, path.join("Default", LIST), path.join("User Data", "Default", LIST)];
 const real = p => { try { return fs.realpathSync(p); } catch(e) { return path.resolve(p); } };

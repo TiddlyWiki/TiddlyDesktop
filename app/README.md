@@ -30,7 +30,7 @@ There is no public release yet. Until then, you can [build it yourself](#develop
 
 | System | File | At the first start |
 |---|---|---|
-| Windows 10 or newer | `win-x64.exe`, or `win-x64.zip` to run it without installing | In the blue window: *More info*, then *Run anyway* |
+| Windows 10 or newer | `win-x64.exe`, or `win-x64.zip` to run it without installing, also [from a USB stick](#on-a-usb-stick) | In the blue window: *More info*, then *Run anyway* |
 | macOS 13 or newer | `mac-arm64.dmg` for Apple processors, `mac-x64.dmg` for Intel | Try to open it once, then *System Settings*, *Privacy & Security*, *Open Anyway* |
 | macOS 10.15 to 12 | `older-mac-x64.dmg` | Open it with the right mouse button |
 | Ubuntu, Debian, Mint | `linux-amd64.deb` | Install it: `sudo apt install ./` and its name |
@@ -43,6 +43,19 @@ There is no public release yet. Until then, you can [build it yourself](#develop
 - **The version for older Macs** has an older browser in it (Chromium 128) that gets no security updates any more. Take it only where the other one does not start.
 - **It does not update itself.** On a computer, the new version takes the place of the old one, and the list and settings stay. On Android, a preview has to be removed first, because each has a
   key of its own. That also deletes what the app keeps itself: the wiki list, the settings, earlier versions, and changes that were not saved. The wikis stay in their folder.
+
+### On a USB stick
+
+Unpack `win-x64.zip` into a folder on the stick and start `TiddlyDesktop Quicksilver.exe` in it. In this folder there is another one called `data`. Because of it, everything the program keeps is in there: settings, wiki list, earlier versions. On the computer it leaves nothing of that.
+
+- **On another computer** the stick may get another letter. The program finds the wikis on it all the same, together with their earlier versions. Wikis that are on the computer are only there on that computer.
+- **New wikis** go into the folder of the program, unless you choose another place.
+- **Remembered passwords** do not come along, as the Windows of each computer has a key of its own. TiddlyWiki asks for them again.
+- **Links from other programs** do not open in it. For that, Windows would need an entry that stays there without the stick.
+- **A new version:** end the program and unpack the new one over the old one. The folder `data` stays as it is.
+- **The list of an installed TiddlyDesktop** can be taken over, see below.
+
+If you delete the folder `data`, the program keeps its settings on the computer, like an installed one. On Linux you can make such a folder yourself, beside the program from the `tar.gz`.
 
 ## Coming from the earlier TiddlyDesktop
 
@@ -347,7 +360,7 @@ It needs a processor with 64 bits. The code is in [`../android`](../android/READ
 
 | System | Folder |
 |---|---|
-| Windows | `%APPDATA%\TiddlyDesktop-Quicksilver` |
+| Windows | `%APPDATA%\TiddlyDesktop-Quicksilver`, or with the `zip` the folder `data` beside the program |
 | macOS | `~/Library/Application Support/TiddlyDesktop-Quicksilver` |
 | Linux | `~/.config/TiddlyDesktop-Quicksilver` |
 | Android | in the private folder of the app |
@@ -477,7 +490,7 @@ npm run dist            # installers for this system
 - `TD_ELECTRON=<path>` tests with another Electron, such as the one for older Macs (32.3.3).
 - `node test/packaged.js <program>` starts a finished package and checks that it works.
 
-`npm run dist` makes the packages for the system it runs on. For Linux these are an AppImage, a `deb` and a `tar.gz`; `scripts/for-linux.js` and `scripts/tar.js` have what is special about them.
+`npm run dist` makes the packages for the system it runs on. For Linux these are an AppImage, a `deb` and a `tar.gz`; `scripts/for-linux.js` and `scripts/tar.js` have what is special about them. The `zip` for Windows gets its folder `data` from `scripts/after-build.js`.
 
 ### Releases and tests on GitHub
 

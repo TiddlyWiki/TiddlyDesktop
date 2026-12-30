@@ -2,7 +2,7 @@
 Entry point. Does one thing first: put the window on the screen. Everything else is loaded after that.
 */
 "use strict";
-const {app, BrowserWindow, Menu, protocol} = require("electron"), path = require("path"), fs = require("fs"), {fileURLToPath} = require("url"), {State} = require("./brain/state");
+const {app, BrowserWindow, Menu, protocol} = require("electron"), path = require("path"), fs = require("fs"), {fileURLToPath} = require("url"), {State} = require("./brain/state"), portable = require("./portable");
 
 // TD_TRACE=<milliseconds since the epoch at launch> prints a timeline of the start
 const trace = process.env.TD_TRACE ? (name, at) => console.log("TRACE " + name + " " + Math.round((at || Date.now()) - process.env.TD_TRACE)) : () => {};
@@ -10,8 +10,9 @@ trace("main");
 
 // Electron would otherwise build a default menu we never show
 Menu.setApplicationMenu(null);
+const beside = app.commandLine.hasSwitch("user-data-dir") ? null : portable.folder();
 if(!app.commandLine.hasSwitch("user-data-dir")) {
-	app.setPath("userData", path.join(app.getPath("appData"), "TiddlyDesktop-Quicksilver"));
+	app.setPath("userData", beside || path.join(app.getPath("appData"), "TiddlyDesktop-Quicksilver"));
 }
 
 /*
@@ -64,6 +65,7 @@ if(!app.requestSingleInstanceLock()) {
 		trace("ready");
 		asked.push(...linksIn(process.argv));
 		if(!asked.length) { early.push(...targetsIn(process.argv, process.cwd())); }
+		if(beside) { portable.arrive(beside); }
 		state = new State(path.join(data(), "state.json"));
 		// Nothing has been remembered yet, so this is the first start
 		if(!state.data.language) { first = require("./brain/languages").pick(languages().split(",")); }
@@ -71,7 +73,7 @@ if(!app.requestSingleInstanceLock()) {
 		const atStart = early.length || asked.length ? [] : state.data.settings.atStart.filter(wiki => fs.existsSync(wiki.path));
 		if(!early.length && !(atStart.length && state.data.settings.quicksilver.ListAtStart === "no")) { list = createList(); }
 		setImmediate(() => {
-			shell = require("./shell").start({state, trace, createList, list, own: OWN, targets: early.splice(0), atStart, first});
+			shell = require("./shell").start({state, trace, createList, list, own: OWN, targets: early.splice(0), atStart, first, portable: !!beside});
 			trace("shell");
 			if(asked.length) { follow(asked.splice(0)); } else { for(const name of switches(process.argv)) { shell.everywhere[name](); } }
 		});

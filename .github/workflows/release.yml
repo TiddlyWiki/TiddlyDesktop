@@ -44,7 +44,7 @@ jobs:
 
             None of the files is signed, so every system warns about them once:
 
-            - **Windows 10 or newer:** `win-x64.exe` installs it, `win-x64.zip` runs without. In the blue window: *More info*, then *Run anyway*.
+            - **Windows 10 or newer:** `win-x64.exe` installs it, `win-x64.zip` runs without, also from a USB stick: it keeps its settings beside the program. In the blue window: *More info*, then *Run anyway*.
             - **Mac, macOS 13 or newer:** `mac-arm64.dmg` for Apple processors, `mac-x64.dmg` for Intel.
             - **Mac, macOS 10.15 to 12:** `older-mac-x64.dmg`.
               After the first try to open it: *System Settings*, *Privacy & Security*, *Open Anyway*. On older ones, open it with the right mouse button.
