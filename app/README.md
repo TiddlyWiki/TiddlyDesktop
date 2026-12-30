@@ -527,7 +527,17 @@ From the command line: `gh workflow run ci.yml --ref quicksilver -f what="Previe
 
 The button is that of `.github/workflows/ci.yml`, because GitHub offers only what is on the default branch. The work is in `release.yml` and `golden-wikis.yml`, which get buttons of their own once they are there, too.
 
-Nothing is signed. For the Mac, `identity` and `hardenedRuntime` in `package.json` say so, because a Mac does not start programs without any signature. With a certificate, both have to go.
+**Signing** depends on the secrets of the repository. Where they are missing, as in a fork, everything is built all the same, but not signed.
+
+| Secrets | What for |
+|---|---|
+| `APPLE_CERTIFICATE_BASE64`, `APPLE_CERTIFICATE_PASSWORD` | a certificate with its key, as a `.p12`. It has to be a *Developer ID Application*: the ones for the App Store do not work for downloads |
+| `APP_STORE_CONNECT_API_KEY`, `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID` | the key with which Apple is asked to have a look at the finished program (*notarization*) |
+| `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | the key of the Android app. With the same key each time, a new version is installed over the old one, and everything stays. It must never get lost |
+
+If there is a certificate and something is wrong with it, the build for Macs fails and says what, instead of making files that are not signed. `scripts/mac-keys.sh` and `scripts/for-mac.js` do this for the Mac, and `android/app/build.gradle.kts` for Android. There is nothing for Windows yet.
+
+Whoever can write to the repository can also get at its secrets, with a workflow of their own. An *environment* in the settings of the repository, with somebody who has to agree, would prevent that.
 
 ### The version of TiddlyWiki
 

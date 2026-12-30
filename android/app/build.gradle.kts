@@ -1,5 +1,14 @@
 plugins { id("com.android.application") }
 
+// One version for all systems. A release sets it before it builds
+val version = Regex("\"version\": *\"([^\"]+)\"").find(rootProject.projectDir.resolve("../app/package.json").readText())!!.groupValues[1]
+
+// What Android compares: it has to grow, or the phone keeps the old one. 0.1.0-preview.24 is 100024, and 0.1.0 is 100999, as it comes after its previews
+fun numberOf(version: String): Int {
+    val (major, minor, patch, preview) = Regex("(\\d+)\\.(\\d+)\\.(\\d+)(?:-\\D*(\\d+))?.*").matchEntire(version)!!.destructured
+    return ((major.toInt() * 100 + minor.toInt()) * 100 + patch.toInt()) * 1000 + if (preview.isEmpty()) 999 else minOf(preview.toInt(), 998)
+}
+
 val prepared = layout.buildDirectory.dir("prepared")
 
 android {
@@ -11,9 +20,19 @@ android {
         applicationId = "com.tiddlywiki.tiddlydesktop.quicksilver"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        // One version for all systems. A release sets it before it builds
-        versionName = Regex("\"version\": *\"([^\"]+)\"").find(rootProject.projectDir.resolve("../app/package.json").readText())!!.groupValues[1]
+        versionCode = numberOf(version)
+        versionName = version
+    }
+    // The key of the project, if there is one, see release.yml. Then each version can be installed over the one before. A debug build has a key that its computer has made up
+    val secret = { name: String -> providers.environmentVariable("ANDROID_$name").orNull }
+    secret("KEYSTORE_FILE")?.let { keys ->
+        signingConfigs.create("project") {
+            storeFile = file(keys)
+            storePassword = secret("KEYSTORE_PASSWORD")
+            keyAlias = secret("KEY_ALIAS")
+            keyPassword = secret("KEY_PASSWORD")
+        }
+        buildTypes.getByName("release") { signingConfig = signingConfigs.getByName("project") }
     }
     sourceSets.getByName("main") {
         assets.directories.add(prepared.get().dir("assets").asFile.path)

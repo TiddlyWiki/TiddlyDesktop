@@ -4,6 +4,9 @@
 # Both are drafts, which only people who can write to the repository can see, until somebody publishes them. A preview can also be
 # published at the end by itself, with "public", if everything has been built. Never use actions/upload-artifact here: in a public
 # repository, everybody who is signed in to GitHub can download those files.
+#
+# With the secrets below, the Mac version is signed and the Android app has the same key each time. Without them, as in a fork, both are
+# built all the same. Only the steps that sign get to see them.
 name: Release
 
 on:
@@ -18,6 +21,16 @@ on:
       public:
         type: boolean
         default: false
+    secrets:
+      ANDROID_KEYSTORE_BASE64: {required: false}
+      ANDROID_KEYSTORE_PASSWORD: {required: false}
+      ANDROID_KEY_ALIAS: {required: false}
+      ANDROID_KEY_PASSWORD: {required: false}
+      APPLE_CERTIFICATE_BASE64: {required: false}
+      APPLE_CERTIFICATE_PASSWORD: {required: false}
+      APP_STORE_CONNECT_API_KEY: {required: false}
+      APP_STORE_CONNECT_KEY_ID: {required: false}
+      APP_STORE_CONNECT_ISSUER_ID: {required: false}
 
 # What a build runs must not be able to write, only the steps that make the release and fill it
 permissions:
@@ -37,22 +50,28 @@ jobs:
         id: make
         env:
           GH_TOKEN: ${{ github.token }}
+          MAC: ${{ secrets.APPLE_CERTIFICATE_BASE64 != '' && 'signed' || 'unsigned' }}
+          PHONE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && 'signed' || 'unsigned' }}
+          # A line with [mac signed] and the like is only for that case
           NOTES: |
             The new TiddlyDesktop, which was written from scratch. [What it can do](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/app/README.md), and a [short guide](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/GUIDE.md) to begin with.
 
             It keeps its settings apart from other versions of TiddlyDesktop. **Keep a copy of your wikis somewhere else all the same.**
 
-            None of the files is signed, so every system warns about them once:
+            [mac unsigned] None of the files is signed, so every system warns about them once:
+            [mac signed] The files for Windows are not signed, so Windows warns about them once:
 
             - **Windows 10 or newer:** `win-x64.exe` installs it, `win-x64.zip` runs without, also from a USB stick: it keeps its settings beside the program. In the blue window: *More info*, then *Run anyway*.
             - **Mac, macOS 13 or newer:** `mac-arm64.dmg` for Apple processors, `mac-x64.dmg` for Intel.
             - **Mac, macOS 10.15 to 12:** `older-mac-x64.dmg`.
-              After the first try to open it: *System Settings*, *Privacy & Security*, *Open Anyway*. On older ones, open it with the right mouse button.
+            [mac unsigned]   After the first try to open it: *System Settings*, *Privacy & Security*, *Open Anyway*. On older ones, open it with the right mouse button.
             - **Linux:** on Ubuntu, Debian, Mint and the like, install the `deb`: `sudo apt install ./` and its name. Everywhere else, make the `AppImage` executable and start it, or unpack the `tar.gz` and start `./install.sh` in a terminal. It asks whether to install TiddlyDesktop or to make it portable, for a USB stick, and can set up the firewall for the sync.
-            - **Android 7 or newer:** open the `apk` on the phone and allow it to be installed. If an earlier build is installed already, remove that first, because each one has a key of its own. This also deletes what the app keeps itself: the wiki list, settings, earlier versions, and changes that were not saved. The wikis stay.
+            [phone unsigned] - **Android 7 or newer:** open the `apk` on the phone and allow it to be installed. If an earlier build is installed already, remove that first, because each one has a key of its own. This also deletes what the app keeps itself: the wiki list, settings, earlier versions, and changes that were not saved. The wikis stay.
+            [phone signed] - **Android 7 or newer:** open the `apk` on the phone and allow it to be installed. It installs over an older one with the same key, and everything stays. Only if Android refuses that, the old one has another key: remove it first. This also deletes what the app keeps itself: the wiki list, settings, earlier versions, and changes that were not saved. The wikis stay.
 
             `SHA256SUMS.txt` has the checksum of each file, to see whether a download is complete and unchanged: `sha256sum --ignore-missing -c SHA256SUMS.txt` on Linux, `shasum -a 256 <file>` on a Mac, `Get-FileHash <file>` in the PowerShell of Windows.
         run: |
+          NOTES=$(sed -e "s/^\[mac $MAC\] //; s/^\[phone $PHONE\] //" -e '/^\[\(mac\|phone\) [a-z]*\] /d' <<< "$NOTES")
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             tag="$GITHUB_REF_NAME"; version="${tag#v}"; title="TiddlyDesktop Quicksilver $version"; kind=(--verify-tag)
           else
@@ -74,7 +93,8 @@ jobs:
         # An Intel Mac, because GitHub often has none with an Apple processor to spare. It builds for both
         os: [ubuntu-latest, windows-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    # Mostly it takes six. But Apple may take its time to have a look
+    timeout-minutes: 60
     env:
       TAG: ${{ needs.draft.outputs.tag }}
       VERSION: ${{ needs.draft.outputs.version }}
@@ -119,10 +139,28 @@ jobs:
           node test/packaged.js "dist/win-unpacked/TiddlyDesktop Quicksilver.exe"
       - name: Build for Macs
         if: runner.os == 'macOS'
+        env:
+          CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
+          CSC_KEY_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          NOTARY_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY }}
+          APPLE_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
         run: |
+          source scripts/mac-keys.sh
           npm run dist -- --mac dmg --arm64 --x64 --publish never
           npm run dist -- --mac dmg --x64 --publish never -c.electronVersion=32.3.3 -c.directories.output=older \
             -c.artifactName='TiddlyDesktop-Quicksilver-${version}-older-mac-${arch}.${ext}'
+          [ -z "$CSC_LINK" ] && exit
+          rm -rf "${CSC_LINK%/*}"
+          for app in {dist/mac-arm64,dist/mac,older/mac}/*.app; do
+            codesign --verify --deep --strict "$app"
+            xcrun stapler validate "$app"
+            # What a Mac does with a program that somebody has downloaded
+            spctl --assess --type execute --verbose "$app"
+          done
+      - name: Start those for Macs
+        if: runner.os == 'macOS'
+        run: |
           # Starts what this machine can run: an Intel Mac nothing for Apple processors, one of those the rest only with Rosetta
           try() {
             if arch "-$1" /usr/bin/true; then node test/packaged.js "$2/TiddlyDesktop Quicksilver.app/Contents/MacOS/TiddlyDesktop Quicksilver"
@@ -165,12 +203,31 @@ jobs:
       - uses: actions/setup-java@v6
         with: {distribution: temurin, java-version: 21}
       - run: cd app && npm version --no-git-tag-version --allow-same-version "$VERSION" && npm pkg set releases="$GITHUB_REPOSITORY" && npm ci
-      - run: cd android && ./gradlew assembleDebug
+      - name: Build
+        env:
+          KEYS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cd android
+          if [ -z "$KEYS" ]; then
+            ./gradlew assembleDebug
+            mv app/build/outputs/apk/debug/app-arm64-v8a-debug.apk ../built.apk
+          else
+            export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.keystore"
+            (umask 077; base64 --decode <<< "$KEYS" > "$ANDROID_KEYSTORE_FILE")
+            ./gradlew --no-configuration-cache assembleRelease
+            rm "$ANDROID_KEYSTORE_FILE"
+            mv app/build/outputs/apk/release/app-arm64-v8a-release.apk ../built.apk
+          fi
+          # Fails if it has no signature. The checksum of the key is the same each time, unless it is only one for tests
+          "$ANDROID_HOME"/build-tools/37.0.0/apksigner verify --print-certs ../built.apk
       - name: Into the draft
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           file="TiddlyDesktop-Quicksilver-$VERSION-android-arm64.apk"
-          cp android/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk "$file"
+          mv built.apk "$file"
           ls -l "$file"
           for try in 1 2 3; do gh release upload "$TAG" "$file" --clobber --repo "$GITHUB_REPOSITORY" && exit; sleep $((try * 20)); done
           exit 1

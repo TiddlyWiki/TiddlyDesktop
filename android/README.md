@@ -15,6 +15,10 @@ Needs a JDK (17 or newer), Node, and the Android SDK (`ANDROID_HOME`) with platf
 The first build fetches Node for Android from the Termux project and checks it against the checksums of their
 package index. Runs on Android 7 and later, on 64-bit ARM and x86 devices.
 
+A release is signed with the key of the project, see [*Releases and tests on GitHub*](../app/README.md#releases-and-tests-on-github). To do the same here: `ANDROID_KEYSTORE_FILE`,
+`ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD` in the environment, then `./gradlew assembleRelease`. The number that Android compares, `versionCode`, comes from the version:
+`0.1.0-preview.24` is 100024, and `0.1.0` is 100999.
+
 It installs beside the preview app and beside the old one: its id is `com.tiddlywiki.tiddlydesktop.quicksilver`.
 
 | Path | What |
