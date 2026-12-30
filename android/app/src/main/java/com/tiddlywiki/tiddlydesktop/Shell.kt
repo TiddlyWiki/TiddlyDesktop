@@ -82,10 +82,11 @@ object Shell {
     /** The window has gone, and its server may go once it has written everything. */
     fun stopServer(wiki: Wiki, lost: Boolean = false) = if (wiki.kind == "folder") later { quietly { Brain.call("stop-folder", mapOf("window" to wiki.window)) } }
         else inLine { Brain.call("closed", mapOf("window" to wiki.window, "id" to wiki.id, "lost" to lost)) }
+    /** The page of a wiki is being loaded. Whatever a sync has brought, this page will have it, unless its server has to start again for that. */
+    fun upToDate(page: Page) { if (!page.restart) behind.remove(page) }
     /** The page of a file wiki is being loaded: from now on, the save guard looks after the file. */
     fun loaded(page: Page, wiki: Wiki) {
-        // Whatever a sync has brought, this page will have it
-        behind.remove(page)
+        upToDate(page)
         val lost = page.lost || page.discard
         page.lost = false
         page.brought = false

@@ -2262,6 +2262,10 @@ async function syncFolders() {
 		await writeThere([{title: "$:/SiteTitle", text: "Our garden"}]);
 		ok("a setting of the wiki needs the page to be loaded again", await until(async() => await textIn(r, "$:/SiteTitle") === "Our garden" && await js(r, "window.sameAsBefore !== true"), 15000));
 		await until(() => r.isLive && !r.cover);
+		ok("which still shows the pictures", await until(async() => String(await js(r, images)) === "40,40", 8000), String(await js(r, images)));
+		await js(r, "window.sameAsBefore = true; 1");
+		await sleep(5000);
+		ok("and is loaded only once for that", await js(r, "window.sameAsBefore === true"));
 		// As the button for plugins does it
 		await release(there);
 		await require("../src/brain/helper").ask("plugins-in-folder", {folder: there, boot: require.resolve("tiddlywiki/boot/boot.js"), add: ["$:/plugins/tiddlywiki/markdown"], remove: []});

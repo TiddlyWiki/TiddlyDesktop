@@ -319,7 +319,9 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
         }
         val first = request.isForMainFrame && request.method == "GET" && (url.path == "/" || url.path == "/backstage.html")
         val path = if (first) "/" else url.encodedPath + (url.encodedQuery?.let { "?$it" } ?: "")
-        val headers = request.requestHeaders.filterKeys { it.lowercase() !in setOf("x-td-body", "host", "origin", "referer", "connection", "content-length", "accept-encoding") }
+        if (first && role == "wiki") Shell.upToDate(this)
+        // When a page is loaded again, it asks whether a picture is still the same. Android does not let us pass a "yes" on, so it gets the picture each time.
+        val headers = request.requestHeaders.filterKeys { it.lowercase() !in setOf("x-td-body", "host", "origin", "referer", "connection", "content-length", "accept-encoding", "if-none-match", "if-modified-since") }
         val body = request.requestHeaders.entries.find { it.key.equals("x-td-body", true) }?.let { bodies.remove(it.value) }
         val reply = try { Http.send(socket(), request.method, path, headers, body) } catch (e: IOException) {
             // Android may have ended Node while the app was in the background. Then it is started again.

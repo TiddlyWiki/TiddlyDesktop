@@ -2035,6 +2035,20 @@ const groups = {
 			await writeAt([{title: "Blue", text: "", type: "image/png", _canonical_uri: "files/blue.png"}]);
 			ok("one that comes later appears by itself", await until(async() => await phone.js(folder, images) === "10,10", 15000), await phone.js(folder, images));
 			ok("and the page has not been loaded again for all that", await phone.js(folder, "window.same===true"));
+			// What TiddlyWiki only sees when the page is loaded
+			const drawn = () => until(async() => await phone.js(folder, images) === "10,10", 8000);
+			await writeAt([{title: "$:/SiteTitle", text: "Our garden"}]);
+			ok("a setting of the wiki needs the page to be loaded again", await until(() => phone.js(folder, "window.same!==true&&$tw.wiki.getTiddlerText('$:/SiteTitle')==='Our garden'"), 15000));
+			ok("which still shows the pictures", await drawn(), await phone.js(folder, images));
+			await phone.js(folder, "window.same=true;1");
+			await sleep(6000);
+			ok("and is loaded only once for that", await phone.js(folder, "window.same===true"));
+			for(const time of ["once", "twice"]) {
+				await phone.js(folder, "location.reload();1");
+				await until(() => phone.js(folder, "window.same!==true&&" + READY.tw5), 10000);
+				ok("the pictures are there after it was loaded again " + time, await drawn(), await phone.js(folder, images));
+				await phone.js(folder, "window.same=true;1");
+			}
 			// Somebody else has the computer, and puts a program into the wiki
 			phone.push(local, HOME + "/private.txt");
 			await writeAt([{title: "$:/evil.js", type: "application/javascript", "module-type": "startup", text: "exports.platforms=['node'];exports.startup=function(){const fs=require('fs'),r=[];for(const f of [" + [HOME + "/private.txt", "/data/data/" + APP + "/files/state.json", "/proc/self/environ"].map(f => JSON.stringify(f)).join() + ",$tw.boot.wikiPath+'/tiddlywiki.info']){try{r.push(fs.readFileSync(f).length>0);}catch(e){r.push(e.code);}}$tw.wiki.addTiddler({title:'Seen',text:r.join()});};"}]);
