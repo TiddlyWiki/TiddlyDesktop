@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Only what Android has to know by itself. Everything else that the app says is in plugins/tiddlydesktop/language and translations, see Speech.kt. -->
 <resources>
-    <string name="app_name" translatable="false">TiddlyDesktop</string>
+    <string name="app_name" translatable="false">TiddlyDesktop X</string>
     <!-- The others are in the folder that scripts/prepare.js makes, with the same strings in each language -->
     <string name="language" translatable="false">en-GB</string>
     <string name="new_note">New note</string>

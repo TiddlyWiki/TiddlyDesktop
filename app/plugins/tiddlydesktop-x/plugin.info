@@ -1,0 +1,9 @@
+{
+	"title": "$:/plugins/tiddlywiki/tiddlydesktop-x",
+	"name": "TiddlyDesktop X",
+	"description": "The look of the landing page, and what is new in it",
+	"author": "TiddlyDesktop X",
+	"core-version": ">=5.0.0",
+	"plugin-priority": "10",
+	"dependents": ["$:/plugins/tiddlywiki/tiddlydesktop"]
+}

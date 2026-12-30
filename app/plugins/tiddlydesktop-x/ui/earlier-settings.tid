@@ -1,0 +1,16 @@
+title: $:/TiddlyDesktop-X/ui/earlier-settings
+
+\whitespace trim
+\define say(key) <$text text={{$:/language/TiddlyDesktop/Settings/Earlier/$key$}}/>
+<p><<say Text>></p>
+<$list filter="[{$:/temp/TiddlyDesktop-X/earlier!!folder}!match[]]" variable="folder" emptyMessage="<p class='tc-muted'><<say None>></p>">
+<div class="td-folder">
+<bdi dir="ltr" class="td-folder-path"><$text text=<<folder>>/></bdi>
+<div class="tc-muted"><$text text={{$:/temp/TiddlyDesktop-X/earlier!!count}}/></div>
+<$button message="tiddlydesktop-x-earlier-again" disabled={{$:/temp/TiddlyDesktop-X/earlier!!busy}} class="td-button"><$text text={{$:/language/TiddlyDesktop/Earlier/Yes}}/></$button>
+</div>
+</$list>
+<$list filter="[{$:/temp/TiddlyDesktop-X/earlier!!done}!match[]]" variable="done"><p><strong><$text text=<<done>>/></strong></p></$list>
+<$list filter="[{$:/temp/TiddlyDesktop-X/earlier!!why}!match[]]" variable="why"><p class="td-sync-failed"><$text text=<<why>>/></p></$list>
+<div class="td-file-input-wrapper"><$button class="td-button"><<say Choose>></$button><$browse nwdirectory="yes" message="tiddlydesktop-x-earlier-folder"/></div>
+<p class="tc-muted">{{$:/language/TiddlyDesktop/Settings/Earlier/ChooseHint}}</p>

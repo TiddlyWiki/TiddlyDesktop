@@ -1,9 +1,0 @@
-title: $:/Quicksilver/stylesheet
-tags: $:/tags/Stylesheet
-
-/* In both looks: the settings must not be wider than a phone */
-.td-backstage-tiddler-window code { word-break: break-word; }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents-content { min-width: 0; }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents-content input { max-width: 100%; }
-.td-backstage-tiddler-window .tc-tabbed-table-of-contents-content iframe { max-width: 100%; height: auto; aspect-ratio: 16 / 9; }
-<$list filter="[{$:/config/Quicksilver/Look}!match[original]] :intersection[{$:/temp/Quicksilver/browser}!match[old]then{$:/config/Quicksilver/Look}]" variable="ignore" emptyMessage=".td-section { margin: 12px; } .td-row button + button { margin-left: 8px; } .td-site .td-row { padding: 0 18px; } .td-site label input { margin-inline-start: 8px; }">{{$:/Quicksilver/look/colours}}{{$:/Quicksilver/look/look.css}}</$list>

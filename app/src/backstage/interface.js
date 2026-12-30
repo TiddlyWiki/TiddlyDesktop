@@ -97,12 +97,12 @@ module.exports = function({$tw, data, isFolder, languages}) {
 	ipcRenderer.on("desktop", (event, name, value) => { if(events[name]) { events[name](value); } });
 
 	// The main process saves wikis and starts folder servers, so it keeps a copy of the settings for that
-	const SETTING = /^\$:\/(?:TiddlyDesktop\/(?:BackupPath$|Config\/(?:disable-backups|open-at-start|host|port|credentials|readers|writers)\/)|config\/Quicksilver\/)/;
+	const SETTING = /^\$:\/(?:TiddlyDesktop\/(?:BackupPath$|Config\/(?:disable-backups|open-at-start|host|port|credentials|readers|writers)\/)|config\/TiddlyDesktop-X\/)/;
 	function sendSettings() {
-		const settings = {backupPath: $tw.wiki.getTiddlerText("$:/TiddlyDesktop/BackupPath", ""), noBackups: [], atStart: [], network: {}, quicksilver: {}, library: {}};
+		const settings = {backupPath: $tw.wiki.getTiddlerText("$:/TiddlyDesktop/BackupPath", ""), noBackups: [], atStart: [], network: {}, own: {}, library: {}};
 		// Folders with more plugins and the like, one in each line
-		for(const kind of ["plugins", "themes", "languages", "editions"]) { settings.library[kind] = $tw.wiki.getTiddlerText("$:/config/Quicksilver/Folders/" + kind, "").split("\n").filter(Boolean); }
-		for(const name of ["Pictures", "Sleep", "Background", "Tray", "ListAtStart", "Spelling", "SpellingLanguages", "BackupsKept", "BackupsPause", "SearchKey", "NoteKey", "DeviceName", "SyncFolder", "Newer"]) { settings.quicksilver[name] = $tw.wiki.getTiddlerText("$:/config/Quicksilver/" + name, ""); }
+		for(const kind of ["plugins", "themes", "languages", "editions"]) { settings.library[kind] = $tw.wiki.getTiddlerText("$:/config/TiddlyDesktop-X/Folders/" + kind, "").split("\n").filter(Boolean); }
+		for(const name of ["Pictures", "Sleep", "Background", "Tray", "ListAtStart", "Spelling", "SpellingLanguages", "BackupsKept", "BackupsPause", "SearchKey", "NoteKey", "DeviceName", "SyncFolder", "Newer"]) { settings.own[name] = $tw.wiki.getTiddlerText("$:/config/TiddlyDesktop-X/" + name, ""); }
 		$tw.wiki.each((tiddler, title) => {
 			if(title.startsWith(CONFIG + "disable-backups/") && tiddler.fields.text === "yes") { settings.noBackups.push(title.slice(CONFIG.length + 16)); }
 			if(title.startsWith(CONFIG + "open-at-start/") && tiddler.fields.text === "yes") {

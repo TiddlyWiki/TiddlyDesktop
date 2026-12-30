@@ -3,7 +3,7 @@ Runs after npm install, and again before start, test and packaging when somethin
 
 1. Fetch the Electron binary if npm did not: recent versions of npm skip the install scripts of dependencies.
 2. Take the TiddlyDesktop plugin from plugins into the library folder TiddlyWiki loads it from.
-   The Quicksilver plugin goes beside it: the look of the landing page, and the parts that are new.
+   The plugin tiddlydesktop-x goes beside it: the look of the landing page, and the parts that are new.
 3. Collect the languages: which ones TiddlyWiki has, and the texts of TiddlyDesktop in them, from ../translations.
 4. Render the empty single-file wiki for new wikis, and the wiki list for the very first start, in each language. All are generated from the bundled TiddlyWiki, so they always match it.
 
@@ -18,14 +18,14 @@ if(electron && !fs.existsSync(path.join(electron, "path.txt"))) { execFileSync(p
 
 const tw = path.dirname(require.resolve("tiddlywiki/package.json")), out = path.resolve(__dirname, "..", "resources"), plugins = path.resolve(__dirname, "..", "plugins"), translations = path.resolve(__dirname, "..", "..", "translations"),
 	{version} = require("../package.json"), stamp = path.join(out, "stamp.json");
-const inputs = [path.join(plugins, "tiddlydesktop"), path.join(plugins, "quicksilver"), translations].flatMap(folder => fs.readdirSync(folder, {recursive: true}).map(f => path.join(folder, f))).concat(__filename, path.join(__dirname, "..", "src", "brain", "speak.js"), path.join(__dirname, "..", "src", "brain", "languages.js"), path.join(tw, "package.json"), path.join(__dirname, "..", "package.json"));
+const inputs = [path.join(plugins, "tiddlydesktop"), path.join(plugins, "tiddlydesktop-x"), translations].flatMap(folder => fs.readdirSync(folder, {recursive: true}).map(f => path.join(folder, f))).concat(__filename, path.join(__dirname, "..", "src", "brain", "speak.js"), path.join(__dirname, "..", "src", "brain", "languages.js"), path.join(tw, "package.json"), path.join(__dirname, "..", "package.json"));
 const now = JSON.stringify(inputs.map(f => { const s = fs.statSync(f); return [f, s.size, s.mtimeMs]; }));
 const before = fs.existsSync(stamp) ? fs.readFileSync(stamp, "utf8") : "", START = "start " + now, onlyStart = process.argv[2] === "start";
 if(before === now || onlyStart && before === START) { process.exit(0); }
 
 fs.rmSync(out, {recursive: true, force: true});
 const library = path.join(out, "plugins", "tiddlywiki"), plugin = path.join(library, "tiddlydesktop"), info = path.join(plugin, "plugin.info");
-for(const name of ["tiddlydesktop", "quicksilver"]) { fs.cpSync(path.join(plugins, name), path.join(library, name), {recursive: true}); }
+for(const name of ["tiddlydesktop", "tiddlydesktop-x"]) { fs.cpSync(path.join(plugins, name), path.join(library, name), {recursive: true}); }
 // The version number belongs to the app, and is all that is added
 fs.writeFileSync(info, JSON.stringify(Object.assign(JSON.parse(fs.readFileSync(info, "utf8")), {version}), null, "\t"));
 fs.writeFileSync(path.join(plugin, "system", "version.txt"), version);
@@ -61,7 +61,7 @@ reader.boot.boot(() => {
 
 function render(list) {
 	const $tw = TiddlyWiki();
-	$tw.boot.argv = ["++" + plugin, "++" + path.join(library, "quicksilver"), empty];
+	$tw.boot.argv = ["++" + plugin, "++" + path.join(library, "tiddlydesktop-x"), empty];
 	const {speak, current} = install($tw, {list, load: (name, whole) => ({plugin: whole ? pluginOf(name) : null, own: texts[name] || {}})});
 	$tw.boot.boot(() => {
 		const {speech, pick} = require("../src/brain/languages");

@@ -2,13 +2,13 @@ title: $:/language/TiddlyDesktop/Help/Usage/Text
 
 ! Prime passos
 
-~TiddlyDesktop es un navigator special que te permitte laborar directemente con files e dossiers de ~TiddlyWiki in tu computator.
+~TiddlyDesktop X es un navigator special que te permitte laborar directemente con files e dossiers de ~TiddlyWiki in tu computator.
 
-Le wikis se aperi in un fenestra de ~TiddlyDesktop que ha omne le capacitates de un navigator moderne, e que in plus pote salvar cambios directemente in le file.
+Le wikis se aperi in un fenestra de ~TiddlyDesktop X que ha omne le capacitates de un navigator moderne, e que in plus pote salvar cambios directemente in le file.
 
 ! Le fenestra con le lista de wikis
 
-Quando tu lo lancea, ~TiddlyDesktop monstra le lista de wikis. Illo contine omne le wikis que ~TiddlyDesktop cognosce, assi que tu pote aperir los con un sol clic.
+Quando tu lo lancea, ~TiddlyDesktop X monstra le lista de wikis. Illo contine omne le wikis que ~TiddlyDesktop X cognosce, assi que tu pote aperir los con un sol clic.
 
 Primo le lista es vacue. Tu pote adder wikis in iste manieras:
 
@@ -33,7 +33,7 @@ Le campo de cerca supra le lista cerca le titulos de tu wikis, e notas in omnes 
 * ''extensiones'' pro mitter extensiones, themas e linguas in le wiki, actualisar los e remover los. Un numero dice quante pote esser actualisate
 * ''face un dossier de isto'' e ''face un sol file de isto'' crea un altere wiki del altere typo
 
-Dossiers wiki es etiam accessibile per HTTP ab ulle navigator, durante que le wiki es aperte in ~TiddlyDesktop:
+Dossiers wiki es etiam accessibile per HTTP ab ulle navigator, durante que le wiki es aperte in ~TiddlyDesktop X:
 
 * ''Adresse'': le adresse IP al qual le wiki es accessibile. Selige `127.0.0.1` pro restringer le accesso a navigatores in le mesme computator, o `0.0.0.0` pro permitter le accesso per omne adaptatores de rete
 * ''Porto'': le porto al qual le wiki es accessibile. `8080` es un selection traditional pro le prime porto. Cata wiki aperte debe haber un altere porto
@@ -71,7 +71,7 @@ http://127.0.0.1:8080/
 
 ! Optiones del linea de commando
 
-Quando tu lancea ~TiddlyDesktop ab un terminal o con un accesso directe, tu pote dar le wikis que illo debe aperir, e iste optiones:
+Quando tu lancea ~TiddlyDesktop X ab un terminal o con un accesso directe, tu pote dar le wikis que illo debe aperir, e iste optiones:
 
 * `--search` pro cercar in omne wikis
 * `--note` pro scriber un nove annotation

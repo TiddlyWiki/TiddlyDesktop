@@ -1,0 +1,4 @@
+title: $:/TiddlyDesktop-X/ui/monogram
+
+\define title-tiddler() $:/TiddlyDesktop/Config/title/$(currentTiddler)$
+<$list filter="[{$:/config/TiddlyDesktop-X/Look}!match[original]]" variable="ignore" emptyMessage="""<$image source="$:/TiddlyDesktop/images/missing-favicon.png" width="120"/>"""><span class="td-monogram"><$text text={{{ [<title-tiddler>get[text]] ~[{$:/language/TiddlyDesktop/Row/Untitled}] +[split[]!is[blank]first[]uppercase[]] }}}/></span></$list>

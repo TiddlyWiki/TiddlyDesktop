@@ -2,13 +2,13 @@ title: $:/language/TiddlyDesktop/Help/Usage/Text
 
 ! Primers passos
 
-~TiddlyDesktop és un navegador especial que us permet treballar directament amb els fitxers i les carpetes de ~TiddlyWiki del vostre ordinador.
+~TiddlyDesktop X és un navegador especial que us permet treballar directament amb els fitxers i les carpetes de ~TiddlyWiki del vostre ordinador.
 
-Els wikis s’obren en una finestra de ~TiddlyDesktop, que té totes les capacitats d’un navegador modern i, a més, pot desar els canvis directament al fitxer.
+Els wikis s’obren en una finestra de ~TiddlyDesktop X, que té totes les capacitats d’un navegador modern i, a més, pot desar els canvis directament al fitxer.
 
 ! La finestra de la llista de wikis
 
-En iniciar-se, ~TiddlyDesktop mostra la llista de wikis. Conté tots els wikis que ~TiddlyDesktop coneix, perquè els pugueu obrir amb un sol clic.
+En iniciar-se, ~TiddlyDesktop X mostra la llista de wikis. Conté tots els wikis que ~TiddlyDesktop X coneix, perquè els pugueu obrir amb un sol clic.
 
 Al principi, la llista és buida. Podeu afegir wikis d’aquestes maneres:
 
@@ -33,7 +33,7 @@ El camp de cerca que hi ha damunt de la llista cerca als títols dels vostres wi
 * ''connectors'' per afegir connectors, temes i idiomes al wiki, actualitzar-los i treure’ls. Un número diu quants se’n poden actualitzar
 * ''fes-ne una carpeta'' i ''fes-ne un sol fitxer'' per crear un altre wiki de l’altre tipus
 
-També es pot accedir a les carpetes wiki per HTTP des de qualsevol navegador, mentre el wiki estigui obert a ~TiddlyDesktop:
+També es pot accedir a les carpetes wiki per HTTP des de qualsevol navegador, mentre el wiki estigui obert a ~TiddlyDesktop X:
 
 * ''Amfitrió'': l’adreça IP on s’ha de poder accedir al wiki. Amb `127.0.0.1` només s’hi pot accedir des de navegadors del mateix ordinador, amb `0.0.0.0` des de totes les xarxes
 * ''Port'': el port on s’ha de poder accedir al wiki. `8080` és l’opció habitual per al primer. Cada wiki obert necessita un port diferent
@@ -71,7 +71,7 @@ http://127.0.0.1:8080/
 
 ! Opcions de la línia d’ordres
 
-Quan inicieu ~TiddlyDesktop des d’un terminal o amb una drecera, podeu indicar els wikis que ha d’obrir i aquestes opcions:
+Quan inicieu ~TiddlyDesktop X des d’un terminal o amb una drecera, podeu indicar els wikis que ha d’obrir i aquestes opcions:
 
 * `--search` per cercar a tots els wikis
 * `--note` per escriure una nota nova

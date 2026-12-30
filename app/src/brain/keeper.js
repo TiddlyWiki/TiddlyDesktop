@@ -12,7 +12,7 @@ const path = require("path"), saving = require("./save"), {Guard} = require("./g
 module.exports = ({data, settings, tell, saved = () => {}, arrived = () => {}, pictures = () => {}, boot = require.resolve("tiddlywiki/boot/boot.js")}) => {
 	const drafts = require("./drafts")(path.join(data, "drafts"));
 	// How many backups the user wants to keep, and how often there is a new one
-	const limits = () => ({keep: settings().quicksilver.BackupsKept, pause: settings().quicksilver.BackupsPause});
+	const limits = () => ({keep: settings().own.BackupsKept, pause: settings().own.BackupsPause});
 	const wanted = wiki => !settings().noBackups.includes(wiki.url), folder = wiki => historyOf(data, wiki.path);
 
 	// text: what has just been written into it. Somebody else may write into the file before the helper gets round to reading it.

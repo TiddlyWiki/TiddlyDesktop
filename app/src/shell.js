@@ -127,7 +127,7 @@ function introduce(ses) {
 
 // Whether words that may be wrong are underlined. Chromium fetches its dictionary with the first window all the same.
 function spelling(ses) {
-	const {Spelling, SpellingLanguages = ""} = state.data.settings.quicksilver, known = ses.availableSpellCheckerLanguages, wanted = SpellingLanguages.split(" ").filter(l => known.includes(l));
+	const {Spelling, SpellingLanguages = ""} = state.data.settings.own, known = ses.availableSpellCheckerLanguages, wanted = SpellingLanguages.split(" ").filter(l => known.includes(l));
 	ses.setSpellCheckerEnabled(Spelling !== "no");
 	// Until somebody chooses, it is the language of the system. A Mac finds out by itself, and knows none here.
 	if(wanted.length) { ses.setSpellCheckerLanguages(wanted); }
@@ -543,7 +543,7 @@ const actions = {
 		if(first) { devices.start(); }
 	},
 	// These two are for the phone
-	"quicksilver-ready"() {}, searching() {},
+	"tiddlydesktop-x-ready"() {}, searching() {},
 	hide: name => { if(family.has(name)) { hide(name); } },
 	background: colour => state.set("background", colour)
 };
@@ -680,7 +680,7 @@ const earlierList = () => {
 let devices = null;
 function syncing() {
 	if(!devices) {
-		const options = () => state.data.settings.quicksilver;
+		const options = () => state.data.settings.own;
 		devices = require("./brain/devices")({data: app.getPath("userData"), keeper: care.keeper, tell, platform: process.platform,
 			name: () => options().DeviceName || hostname().replace(/\.(?:local|lan|home|fritz\.box)$/i, ""), folder: () => options().SyncFolder || documents("TiddlyDesktop")});
 	}
@@ -689,7 +689,7 @@ function syncing() {
 
 // ---- Search and notes from anywhere ----
 
-const NOTE = "backstage://$:/Quicksilver/Note", everywhere = {
+const NOTE = "backstage://$:/TiddlyDesktop-X/Note", everywhere = {
 	search() { showWikiList(); tell("search"); },
 	note(more) { startBackstage(); tell("open", NOTE); tell("note", more); }
 };
@@ -703,7 +703,7 @@ async function fromOutside(address) {
 let keys = "";
 // The system decides whether we get a key, so the settings say what has become of it
 function hotkeys() {
-	const {SearchKey: search, NoteKey: note} = state.data.settings.quicksilver, wanted = JSON.stringify([search, note]);
+	const {SearchKey: search, NoteKey: note} = state.data.settings.own, wanted = JSON.stringify([search, note]);
 	if(wanted === keys) { return; }
 	keys = wanted;
 	globalShortcut.unregisterAll();
@@ -834,7 +834,7 @@ let tray = null;
 function trayMenu() {
 	const open = url => () => { startBackstage(); tell("open", url); };
 	return Menu.buildFromTemplate([
-		{label: "TiddlyDesktop v" + app.getVersion(), enabled: false},
+		{label: "TiddlyDesktop X v" + app.getVersion(), enabled: false},
 		{label: say("Menu/WikiList"), click: showWikiList},
 		{label: say("Tray/Search"), click: everywhere.search},
 		{label: say("Tray/NewNote"), click: () => everywhere.note()},
@@ -851,7 +851,7 @@ function createTray() {
 	// Without a tray to go to, as on some Linux desktops, there is simply no icon
 	try {
 		tray = {icon: new Tray(image), menu};
-		tray.icon.setToolTip("TiddlyDesktop");
+		tray.icon.setToolTip("TiddlyDesktop X");
 		tray.icon.setContextMenu(menu);
 	} catch(e) { console.error("No tray icon: " + e.message); }
 	trace("tray");
@@ -859,7 +859,7 @@ function createTray() {
 // There, or not, as the user wants it. Not before the start is over: nobody waits for it.
 let started = false;
 function showTray() {
-	const wanted = state.data.settings.quicksilver.Tray !== "no";
+	const wanted = state.data.settings.own.Tray !== "no";
 	if(!started || wanted === !!tray) { return; }
 	if(wanted) { return createTray(); }
 	tray.icon.destroy();
@@ -870,7 +870,7 @@ function showTray() {
 
 function maybeQuit() {
 	// With this setting and an icon to come back with, the program stays for its keys
-	if(tray && state.data.settings.quicksilver.Background === "yes") { return; }
+	if(tray && state.data.settings.own.Background === "yes") { return; }
 	const hidden = new Set([...family.values()].filter(r => !r.shown).map(r => r.win));
 	if(process.platform !== "darwin" && !restarting && !finished && BrowserWindow.getAllWindows().every(w => hidden.has(w))) { app.quit(); }
 }
@@ -912,7 +912,7 @@ function start(options) {
 	// Before anything is said: the language of the last time, or of the system at the very first start
 	texts.use(state.data.language || require("./brain/languages").speech(options.first));
 	care = require("./care")({state, data, tell, byContents, saved: file => { if(devices) { devices.saved(file); } }});
-	newer = require("./brain/newer")({program: require("../package.json"), fetch: (url, how) => net.fetch(url, how), state, tell, on: () => state.data.settings.quicksilver.Newer !== "no"});
+	newer = require("./brain/newer")({program: require("../package.json"), fetch: (url, how) => net.fetch(url, how), state, tell, on: () => state.data.settings.own.Newer !== "no"});
 	Object.assign(answers, newer.answers);
 	view = createView(state, linking);
 	listen();

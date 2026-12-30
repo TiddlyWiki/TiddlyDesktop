@@ -96,8 +96,8 @@ function backstageFolder(data, extra = []) {
 	const folder = path.join(data, "user-config-tiddlywiki"), file = path.join(folder, "tiddlywiki.info");
 	let text = "", info = null;
 	try { info = JSON.parse(text = fs.readFileSync(file, "utf8")); } catch(e) { /* first start, or damaged */ }
-	info = info || {description: "TiddlyDesktop backstage user configuration wiki", plugins: ["tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]};
-	info.plugins = [...new Set((info.plugins || []).concat(extra, "tiddlywiki/tiddlydesktop", "tiddlywiki/quicksilver"))];
+	info = info || {description: "TiddlyDesktop X backstage user configuration wiki", plugins: ["tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]};
+	info.plugins = [...new Set((info.plugins || []).concat(extra, "tiddlywiki/tiddlydesktop", "tiddlywiki/tiddlydesktop-x"))];
 	info.includeWikis = [];
 	const wanted = JSON.stringify(info, null, 4);
 	if(wanted !== text) { writeWiki(file, wanted); }

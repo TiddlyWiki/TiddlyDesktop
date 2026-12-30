@@ -2,13 +2,13 @@ title: $:/language/TiddlyDesktop/Help/Usage/Text
 
 ! Kom igång
 
-~TiddlyDesktop är en särskild webbläsare som låter dig arbeta direkt med ~TiddlyWiki-filer och ~TiddlyWiki-mappar på din dator.
+~TiddlyDesktop X är en särskild webbläsare som låter dig arbeta direkt med ~TiddlyWiki-filer och ~TiddlyWiki-mappar på din dator.
 
-Wikier öppnas i ett ~TiddlyDesktop-fönster. Det kan allt som en modern webbläsare kan, och dessutom spara ändringar direkt i filen.
+Wikier öppnas i ett ~TiddlyDesktop X-fönster. Det kan allt som en modern webbläsare kan, och dessutom spara ändringar direkt i filen.
 
 ! Fönstret med wikilistan
 
-När ~TiddlyDesktop startar visas wikilistan. Där finns alla wikier som ~TiddlyDesktop känner till, så att du kan öppna dem med ett enda klick.
+När ~TiddlyDesktop X startar visas wikilistan. Där finns alla wikier som ~TiddlyDesktop X känner till, så att du kan öppna dem med ett enda klick.
 
 Från början är listan tom. Så här lägger du till wikier:
 
@@ -33,7 +33,7 @@ Sökfältet ovanför listan söker efter dina wikiers rubriker och efter tiddler
 * ''insticksprogram'' för att lägga insticksprogram, teman och språk i wikin, uppdatera dem och ta bort dem igen. En siffra säger hur många som kan uppdateras
 * ''gör en mapp av den'' och ''gör en enda fil av den'' gör en wiki till, av det andra slaget
 
-Wikimappar kan också öppnas över HTTP från vilken webbläsare som helst, så länge wikin är öppen i ~TiddlyDesktop:
+Wikimappar kan också öppnas över HTTP från vilken webbläsare som helst, så länge wikin är öppen i ~TiddlyDesktop X:
 
 * ''Värd'': IP-adressen där wikin ska kunna nås. Med `127.0.0.1` kan den bara nås från webbläsare på samma dator, med `0.0.0.0` på alla nätverk
 * ''Port'': porten där wikin ska kunna nås. `8080` är ett vanligt val för den första. Varje öppen wiki behöver en egen port
@@ -71,7 +71,7 @@ http://127.0.0.1:8080/
 
 ! Kommandoradsalternativ
 
-När du startar ~TiddlyDesktop från ett terminalfönster eller med en genväg kan du ange vilka wikier det ska öppna, och dessa alternativ:
+När du startar ~TiddlyDesktop X från ett terminalfönster eller med en genväg kan du ange vilka wikier det ska öppna, och dessa alternativ:
 
 * `--search` för att söka i alla wikier
 * `--note` för att skriva en ny anteckning

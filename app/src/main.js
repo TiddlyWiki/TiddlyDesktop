@@ -2,7 +2,7 @@
 Entry point. Does one thing first: put the window on the screen. Everything else is loaded after that.
 */
 "use strict";
-const {app, BrowserWindow, Menu, protocol} = require("electron"), path = require("path"), fs = require("fs"), {fileURLToPath} = require("url"), {State} = require("./brain/state"), portable = require("./portable");
+const {app, BrowserWindow, Menu, protocol} = require("electron"), path = require("path"), fs = require("fs"), {fileURLToPath} = require("url"), {State} = require("./brain/state"), portable = require("./portable"), renamed = require("./renamed");
 
 // TD_TRACE=<milliseconds since the epoch at launch> prints a timeline of the start
 const trace = process.env.TD_TRACE ? (name, at) => console.log("TRACE " + name + " " + Math.round((at || Date.now()) - process.env.TD_TRACE)) : () => {};
@@ -12,7 +12,7 @@ trace("main");
 Menu.setApplicationMenu(null);
 const beside = app.commandLine.hasSwitch("user-data-dir") ? null : portable.folder();
 if(!app.commandLine.hasSwitch("user-data-dir")) {
-	app.setPath("userData", beside || path.join(app.getPath("appData"), "TiddlyDesktop-Quicksilver"));
+	app.setPath("userData", beside || renamed.folder(app.getPath("appData")));
 }
 
 /*
@@ -42,7 +42,7 @@ const OWN = () => ({nodeIntegration: true, contextIsolation: false, sandbox: fal
 let state = null, list = null, first = "";
 function createList() {
 	const win = new BrowserWindow(Object.assign({width: 980, height: 700}, state.data.bounds[LIST], {
-		title: "TiddlyDesktop", show: true, autoHideMenuBar: true, minWidth: 420, minHeight: 320,
+		title: "TiddlyDesktop X", show: true, autoHideMenuBar: true, minWidth: 420, minHeight: 320,
 		icon: path.join(__dirname, "icon.png"), backgroundColor: state.data.background, webPreferences: Object.assign({zoomFactor: (state.data.zoom.backstage || 100) / 100}, OWN())
 	}));
 	trace("window");
@@ -66,12 +66,13 @@ if(!portable.alone(app, beside)) {
 		asked.push(...linksIn(process.argv));
 		if(!asked.length) { early.push(...targetsIn(process.argv, process.cwd())); }
 		if(beside) { portable.arrive(beside); }
+		renamed.inside(data());
 		state = new State(path.join(data(), "state.json"));
 		// Nothing has been remembered yet, so this is the first start
 		if(!state.data.language) { first = require("./brain/languages").pick(languages().split(",")); }
 		// What the user wants to have at every start, unless this one is for something else
 		const atStart = early.length || asked.length ? [] : state.data.settings.atStart.filter(wiki => fs.existsSync(wiki.path));
-		if(!early.length && !(atStart.length && state.data.settings.quicksilver.ListAtStart === "no")) { list = createList(); }
+		if(!early.length && !(atStart.length && state.data.settings.own.ListAtStart === "no")) { list = createList(); }
 		setImmediate(() => {
 			shell = require("./shell").start({state, trace, createList, list, own: OWN, targets: early.splice(0), atStart, first, portable: !!beside});
 			trace("shell");

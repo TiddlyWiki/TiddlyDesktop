@@ -45,7 +45,7 @@ Row/Advanced: 高级
 Row/Version: TiddlyWiki $1
 Row/VersionClassic: TiddlyWiki 经典版 $1
 Row/Update: 更新
-Row/UpdateHint: 将此维基更新到 TiddlyDesktop 自带的 TiddlyWiki 版本
+Row/UpdateHint: 将此维基更新到 TiddlyDesktop X 自带的 TiddlyWiki 版本
 
 Advanced/EnableBackups: 启用备份
 Advanced/RevealBackups: 显示备份
@@ -79,7 +79,7 @@ Plugins/Older: 此维基使用 TiddlyWiki $1，而这里 TiddlyWiki 自带的内
 Plugins/Apply: 应用更改（$1）
 Plugins/UpdateAll: 全部更新（$1）
 
-Newer/Available: TiddlyDesktop $1 已发布
+Newer/Available: TiddlyDesktop X $1 已发布
 Newer/See: 查看新内容
 Newer/Skip: 跳过此版本
 
@@ -223,7 +223,7 @@ Sync/Changed: 在此期间又有内容被更改。请重新查看以下条目：
 Sync/Done: 已选定。两台设备现在内容一致。
 Sync/Beside: 两台设备现在内容一致。另一个版本已在电脑上存为单独的文件：$1
 
-Settings/Window: TiddlyDesktop 设置
+Settings/Window: TiddlyDesktop X 设置
 Settings/Version: 版本 $1
 Settings/Missing: 缺少此条目。
 Settings/ResetToDefault: 恢复默认值
@@ -240,7 +240,7 @@ Settings/Devices/Add: 添加设备…
 Settings/Devices/AddHint: 这台电脑将作为中心，其他设备都与它同步。最好选用开机时间最长的电脑。
 Settings/Devices/Join: 连接到电脑…
 Settings/Devices/JoinHint: 由另一台电脑作为中心。请先在那台电脑上选择“添加设备”。
-Settings/Devices/Scan: 请用手机上的 TiddlyDesktop 扫描连接码：“设置”、“设备”、“连接到电脑”。如果要连接另一台电脑，请复制连接码并粘贴到那里。
+Settings/Devices/Scan: 请用手机上的 TiddlyDesktop X 扫描连接码：“设置”、“设备”、“连接到电脑”。如果要连接另一台电脑，请复制连接码并粘贴到那里。
 Settings/Devices/OneTime: 此连接码仅供一台设备使用，五分钟内有效。
 Settings/Devices/CopyCode: 复制连接码
 Settings/Devices/Copied: 已复制
@@ -260,7 +260,7 @@ Settings/Devices/Connected: 已连接
 Settings/Devices/LastSeen: 上次连接：$1
 Settings/Devices/Count/other: $1 个维基
 Settings/Devices/Hub: 此设备与“$1”同步。
-Settings/Devices/HubAway: 目前无法连接到“$1”。那里必须正在运行 TiddlyDesktop，并且两台设备必须在同一网络中。
+Settings/Devices/HubAway: 目前无法连接到“$1”。那里必须正在运行 TiddlyDesktop X，并且两台设备必须在同一网络中。
 Settings/Devices/HubRefused: “$1”已不再识别此设备。请断开连接，然后用新的连接码重新连接。
 Settings/Devices/How: 要同步某个维基，请在维基列表中打开''高级''，然后选择''同步''。
 Settings/Devices/Now: 立即同步
@@ -271,7 +271,7 @@ Settings/Devices/Name: 此设备的名称
 Settings/Devices/Folder: 存放其他设备的维基的文件夹
 Settings/Devices/Choose: 选择其他文件夹…
 Settings/Devices/Port: 其他设备通过端口 $1 连接到这台电脑（使用 TCP，查找电脑时使用 UDP）。如果防火墙询问，请允许在专用网络中使用。
-Settings/Devices/Phone: 在手机上，只有打开 TiddlyDesktop 时才会同步维基。
+Settings/Devices/Phone: 在手机上，只有打开 TiddlyDesktop X 时才会同步维基。
 
 Settings/Earlier: 旧版 TiddlyDesktop
 Settings/Earlier/Text: 可以导入旧版 TiddlyDesktop 的维基列表，包括标题、图片、标签和设置。这里已有的内容保持不变，旧版中也不会有任何更改。
@@ -282,7 +282,7 @@ Settings/Earlier/Added: 列表中新增：$1
 Settings/Earlier/Same: 其中没有新的维基。
 
 Settings/Flags: Chromium 标志
-Settings/Flags/Text: 这些标志用于控制 Chromium，即 ~TiddlyDesktop 内置的浏览器组件。
+Settings/Flags/Text: 这些标志用于控制 Chromium，即 ~TiddlyDesktop X 内置的浏览器组件。
 Settings/Flags/Reference: Chromium 标志参考
 Settings/Flags/Open: 打开 Chromium 标志
 
@@ -296,15 +296,15 @@ Settings/Folders/Variable: 来自 $1
 Settings/Folders/Editions: 版本范本是用来开始新维基的维基文件夹，位于“新建维基”下的模板中。
 
 Settings/Keys: 搜索与便笺
-Settings/Keys/Text: 只要 ~TiddlyDesktop 正在运行，这些快捷键在任何程序中都有效。搜索会查找列表中所有维基的条目，无论维基是否已打开。新便笺会放入维基列表的收集箱。
+Settings/Keys/Text: 只要 ~TiddlyDesktop X 正在运行，这些快捷键在任何程序中都有效。搜索会查找列表中所有维基的条目，无论维基是否已打开。新便笺会放入维基列表的收集箱。
 Settings/Keys/Search: 搜索
 Settings/Keys/Note: 新建便笺
 Settings/Keys/Taken: 此快捷键已被其他程序占用，或者此桌面环境不向程序提供快捷键。
 Settings/Keys/Unknown: 这不是有效的快捷键。
-Settings/Keys/Background: 关闭最后一个窗口后，让 TiddlyDesktop 继续在系统托盘中运行
-Settings/Keys/Linux: 某些 Linux 桌面环境（例如 Hyprland 和 Sway）的快捷键全部由其自身的设置管理。请在那里将快捷键绑定到 `tiddlydesktop-quicksilver --search` 和 `tiddlydesktop-quicksilver --note`。
+Settings/Keys/Background: 关闭最后一个窗口后，让 TiddlyDesktop X 继续在系统托盘中运行
+Settings/Keys/Linux: 某些 Linux 桌面环境（例如 Hyprland 和 Sway）的快捷键全部由其自身的设置管理。请在那里将快捷键绑定到 `tiddlydesktop-x --search` 和 `tiddlydesktop-x --note`。
 Settings/Keys/PhoneSearch: 维基列表的搜索框会查找列表中所有维基的条目，无论维基是否已打开。
-Settings/Keys/PhoneNote: 新便笺会放入维基列表的收集箱。您可以从任何应用将文本或图片分享到 ~TiddlyDesktop，将“新建便笺”小部件添加到主屏幕，或者长按 ~TiddlyDesktop 的图标。
+Settings/Keys/PhoneNote: 新便笺会放入维基列表的收集箱。您可以从任何应用将文本或图片分享到 ~TiddlyDesktop X，将“新建便笺”小部件添加到主屏幕，或者长按 ~TiddlyDesktop X 的图标。
 
 Settings/Look: 外观
 Settings/Look/OldBrowser: 此设备的浏览器引擎太旧，不支持新外观，因此您看到的是旧版外观。在 Play 商店中更新“Android System WebView”或 Chrome 后即可使用新外观。
@@ -337,14 +337,14 @@ Settings/Templates/Patterns: 来源必须符合以下格式之一：
 Settings/Templates/Examples: 示例：
 
 Settings/UserConfig: 用户配置文件夹
-Settings/UserConfig/Text: ~TiddlyDesktop 将内部配置存储在此文件夹中，其中的子文件夹 `user-config-tiddlywiki` 就是后台维基的文件夹。如果 ~TiddlyDesktop 出现问题，您可以删除整个配置文件夹，将 ~TiddlyDesktop 恢复为默认设置。
+Settings/UserConfig/Text: ~TiddlyDesktop X 将内部配置存储在此文件夹中，其中的子文件夹 `user-config-tiddlywiki` 就是后台维基的文件夹。如果 ~TiddlyDesktop X 出现问题，您可以删除整个配置文件夹，将 ~TiddlyDesktop X 恢复为默认设置。
 Settings/UserConfig/Open: 打开用户配置文件夹
 
 Settings/WikiListTitle: 维基列表窗口的标题
 
 Settings/Outside: 链接与网页
 Settings/Outside/Text: 点击找到的条目旁边的信封，可复制该条目的地址。在电子邮件、日历或任务清单中，这个地址就是一个链接，凡是列表中有同名维基的设备，都可以用它打开该条目。
-Settings/Outside/Open: 用 TiddlyDesktop 打开其他程序中的此类链接
+Settings/Outside/Open: 用 TiddlyDesktop X 打开其他程序中的此类链接
 Settings/Outside/Page: 保存网页
 Settings/Outside/PageText: 在浏览器中新建一个书签，并将此地址粘贴进去。点击该书签时，会打开一个新便笺，其中包含您正在阅读的网页以及您在网页上选中的内容。
 Settings/Outside/Copy: 复制书签的地址
@@ -358,8 +358,8 @@ Settings/Permissions/Password: 已记住其密码。
 Settings/Permissions/TakeBack: 收回
 Settings/Permissions/None: 您尚未允许任何操作。
 
-Settings/Newer: 有新版本的 TiddlyDesktop 时通知我
-Settings/NewerHint: TiddlyDesktop 每天向 GitHub 查询一次。它绝不会自行下载或安装任何东西。
+Settings/Newer: 有新版本的 TiddlyDesktop X 时通知我
+Settings/NewerHint: TiddlyDesktop X 每天向 GitHub 查询一次。它绝不会自行下载或安装任何东西。
 
 Settings/Start: 启动和系统托盘
 Settings/Start/List: 启动时打开维基的情况下，也显示维基列表
@@ -369,21 +369,21 @@ Settings/Start/Tray: 在系统托盘中显示图标，在 Mac 上则显示在菜
 Settings/Writing: 书写
 Settings/Writing/Spelling: 检查拼写
 Settings/Writing/SpellingHint: 在所有维基中，可能拼写错误的单词会带有下划线。右键点击这样的单词即可查看建议。
-Settings/Writing/Languages: 将检查这些语言的拼写。~TiddlyDesktop 中的浏览器会从 Google 获取每种语言的词典。
+Settings/Writing/Languages: 将检查这些语言的拼写。~TiddlyDesktop X 中的浏览器会从 Google 获取每种语言的词典。
 Settings/Writing/Add: 添加语言…
 Settings/Writing/Phone: 在手机上，拼写由 Android 检查。您可以在 Android 的设置中将其关闭。
 
-Help/Window: TiddlyDesktop 帮助
+Help/Window: TiddlyDesktop X 帮助
 Help/Select: 请在目录中选择一个主题。点击箭头可展开主题。
 Help/Introduction: 简介
-Help/Introduction/Version: 这是 TiddlyDesktop $1 版
+Help/Introduction/Version: 这是 TiddlyDesktop X $1 版
 Help/Usage: 使用方法
 Help/Backups: 备份
 Help/Internals: 内部原理
 Help/Development: 开发
 
-Backstage/Title: ~TiddlyDesktop 后台
-Backstage/Subtitle: ~TiddlyDesktop 的幕后
+Backstage/Title: ~TiddlyDesktop X 后台
+Backstage/Subtitle: ~TiddlyDesktop X 的幕后
 Backstage/ThisFolder: 此文件夹
 
 App/OK: 确定
@@ -494,8 +494,8 @@ App/Wiki/NotAttached: 无法将“$1”复制到此维基的“files”文件夹
 App/Wiki/StillNotSaved: 该维基未能保存。
 
 App/NoPage: 此版本没有 $1 页面
-App/NoPageHint: Chromium 的命令行开关仍然可用：启动 TiddlyDesktop 时将其加到命令行中，例如 --force-device-scale-factor=1.5
-App/NoSandbox: TiddlyDesktop 会将每个维基与您计算机的其余部分隔离开。您的系统不允许此文件夹中的程序这样做，因此 TiddlyDesktop 没有启动。请改为安装 .deb 软件包，或在终端中用下面这一行允许一次：
+App/NoPageHint: Chromium 的命令行开关仍然可用：启动 TiddlyDesktop X 时将其加到命令行中，例如 --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop X 会将每个维基与您计算机的其余部分隔离开。您的系统不允许此文件夹中的程序这样做，因此 TiddlyDesktop X 没有启动。请改为安装 .deb 软件包，或在终端中用下面这一行允许一次：
 
 App/Changed/Outside: “$1”已在此窗口之外被更改。
 App/Changed/OutsideHint: 重新加载即可查看这些更改。如果直接继续，保存时会将它们与您的更改合并。
@@ -542,7 +542,7 @@ App/Copy/Nothing: $1 中没有可复制的内容
 App/Copy/NoWiki: $1 不是 TiddlyWiki
 App/Copy/Answered: $1 返回了状态码 $2
 App/Copy/NotReached: 无法访问 $1。
-App/Copy/Offline: 无法访问 tiddlywiki.com，因此新维基使用 TiddlyDesktop 自带的 TiddlyWiki，版本 $1。
+App/Copy/Offline: 无法访问 tiddlywiki.com，因此新维基使用 TiddlyDesktop X 自带的 TiddlyWiki，版本 $1。
 App/Copy/NoWikiAt: $1 处没有维基
 App/Copy/NoList: 此文件夹中没有 TiddlyDesktop 的维基列表。
 App/Copy/NoCredentials: 凭据文件不存在：$1
@@ -569,9 +569,9 @@ App/Make/NoPlugin: 没有插件 $1
 App/Make/Stopped: TiddlyWiki 在启动时停止运行
 
 App/Phone/AccessTitle: 访问您的文件
-App/Phone/AccessText: 您的维基是此设备上的普通文件，可以放在任何位置。要在原位置打开和保存它们，TiddlyDesktop 需要访问所有文件的权限。
+App/Phone/AccessText: 您的维基是此设备上的普通文件，可以放在任何位置。要在原位置打开和保存它们，TiddlyDesktop X 需要访问所有文件的权限。
 App/Phone/AccessYes: 前往设置
-App/Phone/NoAccess: TiddlyDesktop 无权访问您的文件。
+App/Phone/NoAccess: TiddlyDesktop X 无权访问您的文件。
 App/Phone/NoPath: 此文件不在设备的本地存储中，因此无法从这里打开。请先将其复制到设备。
 App/Phone/Missing: 它已被移动、重命名或删除，或者所在的存储卡不在设备中。
 App/Phone/Closed: 此维基已关闭。
@@ -607,9 +607,9 @@ App/Phone/LinkToWiki: 链接到其他维基
 App/Phone/SearchWikis: 搜索您的其他维基
 App/Phone/LinkCopied: 链接已复制
 App/Phone/PullHint: 在维基顶部向下拉，可以查找文字或调整大小
-App/Phone/NoHelper: TiddlyDesktop 的辅助进程无法在此设备上启动。
+App/Phone/NoHelper: TiddlyDesktop X 的辅助进程无法在此设备上启动。
 App/Phone/Location: 允许“$1”查看您的位置吗？
-App/Phone/NoLocation: Android 没有向 TiddlyDesktop 提供您的位置。请在 Android 设置中打开位置信息，并允许此应用使用。
+App/Phone/NoLocation: Android 没有向 TiddlyDesktop X 提供您的位置。请在 Android 设置中打开位置信息，并允许此应用使用。
 
 App/Sync/NotUnicode: 此维基未采用 UTF-8 编码，因此无法同步。请打开它并保存一次。
 App/Sync/NotAWiki: 另一台设备发送的内容不是 TiddlyWiki。
@@ -617,7 +617,7 @@ App/Sync/PortTaken: 端口 $1 已被其他程序占用。
 App/Sync/OtherKind: 另一台设备发送的维基与此维基类型不同。未作任何更改。
 App/Sync/TooMany: 一天之内添加得太多了。另一台设备每天最多可以添加 $1 个。
 App/Sync/NoLink: 此维基已不再同步。
-App/Sync/OtherVersion: 两台设备上的 TiddlyDesktop 版本不同，彼此不兼容。请将两边都更新到最新版本。
+App/Sync/OtherVersion: 两台设备上的 TiddlyDesktop X 版本不同，彼此不兼容。请将两边都更新到最新版本。
 App/Sync/Away: 目前无法连接到“$1”。
 App/Sync/WrongThere: “$1”上出了问题。请重试。
 App/Sync/Missing: 此维基不存在。
@@ -633,7 +633,7 @@ App/Sync/TooLate: 连接码未在五分钟内使用。
 App/Sync/Broken: 连接已中断。请用新的连接码重试。
 App/Sync/Refused: 电脑未允许连接。
 App/Sync/RefusedThere: 另一台设备未允许连接。
-App/Sync/NoCode: 这不是 TiddlyDesktop 的连接码。
+App/Sync/NoCode: 这不是 TiddlyDesktop X 的连接码。
 App/Sync/CodeUsed: 此连接码已被使用或已过期。请生成新的连接码。
 App/Sync/ScanHint: 请在电脑上依次选择“设置”、“设备”、“添加设备”，然后将相机对准连接码。
-App/Sync/NoCamera: TiddlyDesktop 无法使用相机。请改为在电脑上复制连接码，发送到此设备，然后粘贴。
+App/Sync/NoCamera: TiddlyDesktop X 无法使用相机。请改为在电脑上复制连接码，发送到此设备，然后粘贴。

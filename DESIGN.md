@@ -1,6 +1,6 @@
-# TiddlyDesktop "Quicksilver": design
+# TiddlyDesktop X: design
 
-Working title and temporary branch name: `quicksilver`, cut from `master` (e5e3a08).
+The working title was *Quicksilver*, and the branch is still called `quicksilver`. It was cut from `master` (e5e3a08).
 Status: Electron is decided. The first desktop version is in `app/`. Measurements were taken on 2026-12-26 on one
 Linux machine.
 
@@ -189,7 +189,7 @@ Traps already found:
 
 ## The look
 
-The landing page keeps its original structure. A second plugin, `app/plugins/quicksilver`, is loaded beside the original one.
+The landing page keeps its original structure. A second plugin, `app/plugins/tiddlydesktop-x`, is loaded beside the original one.
 It gives the page its look and adds what is new.
 
 - **The palette and the theme of the backstage wiki decide.** All colours come from the palette, also those that some

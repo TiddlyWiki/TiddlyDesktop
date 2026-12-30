@@ -1,0 +1,13 @@
+title: $:/TiddlyDesktop-X/ui/version
+
+\whitespace trim
+<$let known={{{ [all[current]addprefix[$:/temp/TiddlyDesktop-X/version/]] }}} update={{{ [all[current]addprefix[$:/temp/TiddlyDesktop-X/update/]] }}}>
+<$list filter="[<known>is[tiddler]]" variable="ignore">
+<span class="td-wiki-version"><$let number={{{ [<known>get[text]] }}}><$text text={{{ [<known>get[kind]match[classic]then{$:/language/TiddlyDesktop/Row/VersionClassic}] :else[{$:/language/TiddlyDesktop/Row/Version}] +[split[$1]join<number>] }}}/></$let></span>
+<$list filter="[<known>get[old]match[yes]]" variable="ignore">
+<$list filter="[<update>!is[tiddler]]" variable="ignore">
+<$button class="tc-btn-invisible td-wiki-update" tooltip={{$:/language/TiddlyDesktop/Row/UpdateHint}}><$action-setfield $tiddler=<<update>> text="ask"/><$text text={{$:/language/TiddlyDesktop/Row/Update}}/></$button>
+</$list>
+</$list>
+</$list>
+</$let>

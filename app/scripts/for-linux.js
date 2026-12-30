@@ -4,4 +4,4 @@ needs the help of chrome-sandbox, Chromium takes a space in its path for the end
 */
 "use strict";
 const other = process.argv.some(a => /^(?:--(?:win|windows|mac|macos)|-[wmo]+)$/.test(a)), linux = process.argv.includes("--linux") || (process.platform === "linux" && !other);
-module.exports = linux ? {productName: "TiddlyDesktop-Quicksilver"} : {};
+module.exports = linux ? {productName: "TiddlyDesktop-X"} : {};

@@ -2,9 +2,9 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 ! Budowa
 
-~TiddlyDesktop sam też jest ~TiddlyWiki: łączy wersję dla Node.js z wersją dla przeglądarki. Inaczej niż pliki HTML ~TiddlyWiki w zwykłej przeglądarce, wiki zaplecza zapisuje swoje tiddlery przez Node.js jako osobne pliki, a zarazem wyświetla swój interfejs bezpośrednio w oknie "zaplecza".
+~TiddlyDesktop X sam też jest ~TiddlyWiki: łączy wersję dla Node.js z wersją dla przeglądarki. Inaczej niż pliki HTML ~TiddlyWiki w zwykłej przeglądarce, wiki zaplecza zapisuje swoje tiddlery przez Node.js jako osobne pliki, a zarazem wyświetla swój interfejs bezpośrednio w oknie "zaplecza".
 
-!! Program ~TiddlyDesktop
+!! Program ~TiddlyDesktop X
 
 Program jest oparty na Electronie i zaczyna się od pliku `src/main.js`. Najpierw pokazuje okno listy wiki z obrazem z poprzedniego uruchomienia i wczytuje wiki zaplecza, która potem wyświetla w tym oknie prawdziwą listę wiki.
 
@@ -16,9 +16,9 @@ Przez globalny obiekt `$tw.desktop` program udostępnia wiki zaplecza proste us�
 
 Jest też osobne okno zaplecza, które pokazuje samą wiki zaplecza.
 
-!!! Adresy w ~TiddlyDesktop
+!!! Adresy w ~TiddlyDesktop X
 
-Dla różnych rodzajów okien ~TiddlyDesktop ma własne adresy:
+Dla różnych rodzajów okien ~TiddlyDesktop X ma własne adresy:
 
 * `backstage://<title>` dla okna tiddlera zaplecza
 * `wikifile://<path>` dla okna pliku wiki
@@ -26,7 +26,7 @@ Dla różnych rodzajów okien ~TiddlyDesktop ma własne adresy:
 
 !! Wiki zaplecza
 
-Wiki zaplecza zawiera interfejs i konfigurację ~TiddlyDesktop. Na początku jest pusta, z wyjątkiem wtyczek zaplecza (zobacz niżej).
+Wiki zaplecza zawiera interfejs i konfigurację ~TiddlyDesktop X. Na początku jest pusta, z wyjątkiem wtyczek zaplecza (zobacz niżej).
 
 Do konfiguracji w wiki zaplecza należą:
 
@@ -37,7 +37,7 @@ Do konfiguracji w wiki zaplecza należą:
 
 !! Wtyczki zaplecza
 
-Wiki zaplecza zawiera wtyczkę `tiddlywiki/tiddlydesktop`, która dodaje do niej to, co niżej. Do wiki, które otwierasz w ~TiddlyDesktop, ta wtyczka nie trafia.
+Wiki zaplecza zawiera wtyczkę `tiddlywiki/tiddlydesktop`, która dodaje do niej to, co niżej. Do wiki, które otwierasz w ~TiddlyDesktop X, ta wtyczka nie trafia.
 
 * Kilka komunikatów obsługiwanych przez główny widżet:
 ** `tiddlydesktop-open-backstage-wiki` otwiera okno wiki zaplecza
@@ -45,11 +45,11 @@ Wiki zaplecza zawiera wtyczkę `tiddlywiki/tiddlydesktop`, która dodaje do niej
 ** `tiddlydesktop-add-wiki-path` dodaje plik lub folder wiki według ścieżki
 ** `tiddlydesktop-remove-wiki-url` usuwa z listy wiki o tym adresie
 ** `tiddlydesktop-reveal-backups-wiki-url` pokazuje folder z kopiami zapasowymi wiki
-** `tiddlydesktop-open-config-folder` pokazuje folder konfiguracji ~TiddlyDesktop
+** `tiddlydesktop-open-config-folder` pokazuje folder konfiguracji ~TiddlyDesktop X
 ** `tiddlydesktop-reveal-url-in-shell` pokazuje, gdzie jest plik lub folder wiki
 * Widżet `<$droplink>`, kopię podstawowego widżetu `<$dropzone>`, który zna także ścieżkę upuszczonych plików
 
-Wtyczka `tiddlywiki/quicksilver` dodaje wygląd strony startowej i to, co jest na niej nowe, na przykład wyszukiwanie, historię i skrzynkę odbiorczą.
+Wtyczka `tiddlywiki/tiddlydesktop-x` dodaje wygląd strony startowej i to, co jest na niej nowe, na przykład wyszukiwanie, historię i skrzynkę odbiorczą.
 
 !! Jak zapisana jest lista wiki
 

@@ -2,9 +2,9 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 ! Architettura
 
-~TiddlyDesktop è a sua volta un ~TiddlyWiki, a metà strada tra la configurazione per Node.js e quella per il browser. A differenza di un file HTML ~TiddlyWiki in un normale browser, il wiki Backstage usa le API di Node.js per i file per sincronizzare ogni frammento con un file su disco, e allo stesso tempo mostra la sua interfaccia direttamente nella finestra “Backstage”.
+~TiddlyDesktop X è a sua volta un ~TiddlyWiki, a metà strada tra la configurazione per Node.js e quella per il browser. A differenza di un file HTML ~TiddlyWiki in un normale browser, il wiki Backstage usa le API di Node.js per i file per sincronizzare ogni frammento con un file su disco, e allo stesso tempo mostra la sua interfaccia direttamente nella finestra “Backstage”.
 
-!! L’applicazione ~TiddlyDesktop
+!! L’applicazione ~TiddlyDesktop X
 
 L’applicazione principale è costruita con Electron e comincia dal file `src/main.js`. Mostra la finestra dell’elenco dei wiki con un’immagine dell’ultima volta e carica il wiki Backstage, che poi disegna in quella finestra il vero elenco dei wiki.
 
@@ -16,9 +16,9 @@ L’applicazione principale mette a disposizione del wiki Backstage alcuni servi
 
 C’è anche una finestra speciale, che mostra il wiki Backstage stesso.
 
-!!! Gli indirizzi di ~TiddlyDesktop
+!!! Gli indirizzi di ~TiddlyDesktop X
 
-~TiddlyDesktop ha indirizzi propri per i diversi tipi di finestra:
+~TiddlyDesktop X ha indirizzi propri per i diversi tipi di finestra:
 
 * `backstage://<title>` per una finestra di frammento Backstage
 * `wikifile://<path>` per una finestra di file wiki
@@ -26,7 +26,7 @@ C’è anche una finestra speciale, che mostra il wiki Backstage stesso.
 
 !! Il wiki Backstage
 
-Il wiki Backstage contiene l’interfaccia e la configurazione di ~TiddlyDesktop. All’inizio è vuoto, a parte i plugin Backstage (vedi sotto).
+Il wiki Backstage contiene l’interfaccia e la configurazione di ~TiddlyDesktop X. All’inizio è vuoto, a parte i plugin Backstage (vedi sotto).
 
 La configurazione nel wiki Backstage comprende:
 
@@ -37,7 +37,7 @@ La configurazione nel wiki Backstage comprende:
 
 !! I plugin Backstage
 
-Il wiki Backstage contiene il plugin `tiddlywiki/tiddlydesktop`, che gli aggiunge quanto segue. Questo plugin non viene aggiunto ai wiki che apri con ~TiddlyDesktop.
+Il wiki Backstage contiene il plugin `tiddlywiki/tiddlydesktop`, che gli aggiunge quanto segue. Questo plugin non viene aggiunto ai wiki che apri con ~TiddlyDesktop X.
 
 * Diversi messaggi, gestiti dal widget radice:
 ** `tiddlydesktop-open-backstage-wiki` apre la finestra del wiki Backstage
@@ -45,11 +45,11 @@ Il wiki Backstage contiene il plugin `tiddlywiki/tiddlydesktop`, che gli aggiung
 ** `tiddlydesktop-add-wiki-path` aggiunge un file o una cartella wiki tramite il percorso
 ** `tiddlydesktop-remove-wiki-url` rimuove dall’elenco il wiki con quell’indirizzo
 ** `tiddlydesktop-reveal-backups-wiki-url` mostra la cartella dei backup di un wiki
-** `tiddlydesktop-open-config-folder` mostra la cartella di configurazione di ~TiddlyDesktop
+** `tiddlydesktop-open-config-folder` mostra la cartella di configurazione di ~TiddlyDesktop X
 ** `tiddlydesktop-reveal-url-in-shell` mostra la posizione di un file o di una cartella wiki
 * Il widget `<$droplink>`, una copia del widget `<$dropzone>` del core, che in più conosce il percorso dei file trascinati
 
-Il plugin `tiddlywiki/quicksilver` aggiunge l’aspetto della pagina iniziale e le sue novità, come la ricerca, la cronologia e le note in arrivo.
+Il plugin `tiddlywiki/tiddlydesktop-x` aggiunge l’aspetto della pagina iniziale e le sue novità, come la ricerca, la cronologia e le note in arrivo.
 
 !! Come viene salvato l’elenco dei wiki
 

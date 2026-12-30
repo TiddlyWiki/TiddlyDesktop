@@ -1,0 +1,14 @@
+title: $:/TiddlyDesktop-X/ui/start-settings
+
+\define check(name,text,default) <$checkbox tiddler="$:/config/TiddlyDesktop-X/$name$" field="text" checked="yes" unchecked="no" default="$default$"> <$text text={{$:/language/TiddlyDesktop/Settings/$text$}}/></$checkbox>
+<<check ListAtStart Start/List yes>>
+
+<span class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Settings/Start/Hint}}/></span>
+
+<<check Tray Start/Tray yes>>
+
+<$list filter="[{$:/config/TiddlyDesktop-X/Tray}!match[no]]" variable="ignore">
+
+<<check Background Keys/Background no>>
+
+</$list>

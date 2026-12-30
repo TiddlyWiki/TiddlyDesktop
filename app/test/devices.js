@@ -20,7 +20,7 @@ function program(root, name, at = [host]) {
 		if(event === "wiki-opened") { list.set(value.url, ""); setImmediate(() => d.report()); }
 		if(event === "wiki-title") { list.set(value.url, value.title); setImmediate(() => d.report()); }
 	};
-	d.keeper = createKeeper({data, tell, settings: () => ({noBackups: [], backupPath: "", quicksilver: {}}), saved: p => d.devices.saved(p), arrived: (p, how) => arrived.push(how ? [p, how] : p), pictures: (p, places) => pictures.push(...places)});
+	d.keeper = createKeeper({data, tell, settings: () => ({noBackups: [], backupPath: "", own: {}}), saved: p => d.devices.saved(p), arrived: (p, how) => arrived.push(how ? [p, how] : p), pictures: (p, places) => pictures.push(...places)});
 	d.open = () => {
 		d.devices = createDevices({data, keeper: d.keeper, tell, name: () => name, folder: () => path.join(docs, "Synced"), platform: "test", hosts: () => at, times: {look: 200, folders: 400, fresh: 1500 * PATIENCE, again: [30, 60, 100], refused: 100, connect: 1000}});
 		d.ask = (what, ...args) => d.devices.answers["sync-" + what](...args);

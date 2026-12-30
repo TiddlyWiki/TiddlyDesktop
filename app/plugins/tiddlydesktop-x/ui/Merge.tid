@@ -1,0 +1,19 @@
+title: $:/TiddlyDesktop-X/Merge
+page-title: <$text text={{{ [{$:/language/TiddlyDesktop/Merge/Window}split[$1]join{$:/temp/TiddlyDesktop-X/merge!!wiki-title}] }}}/>
+
+\whitespace trim
+<div class="td-page">
+<h1><$text text={{$:/temp/TiddlyDesktop-X/merge!!wiki-title}}/></h1>
+<$list filter="[{$:/temp/TiddlyDesktop-X/merge}!is[blank]]" variable="message" emptyMessage="""
+<$list filter="[{$:/temp/TiddlyDesktop-X/merge!!whole}match[yes]]" variable="ignore" emptyMessage="{{||$:/TiddlyDesktop-X/ui/merge-tiddlers}}">
+<p><$text text={{$:/language/TiddlyDesktop/Merge/Whole}}/></p>
+<div class="td-row">
+<$button message="tiddlydesktop-x-merge" param="both" class="td-button td-primary"><$text text={{$:/language/TiddlyDesktop/Merge/KeepBoth}}/></$button>
+<$button message="tiddlydesktop-x-merge" param="mine"><$text text={{$:/language/TiddlyDesktop/Merge/KeepMine}}/></$button>
+</div>
+<p class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Merge/WholeHint}}/></p>
+</$list>
+""">
+<p><$text text=<<message>>/></p>
+</$list>
+</div>

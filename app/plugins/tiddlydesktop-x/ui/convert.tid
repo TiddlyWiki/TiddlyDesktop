@@ -1,0 +1,17 @@
+title: $:/TiddlyDesktop-X/ui/convert
+
+\whitespace trim
+<$list filter="[all[current]addprefix[$:/temp/TiddlyDesktop-X/convert/]is[tiddler]]" variable="ignore" emptyMessage="""
+<div class="td-wiki-toolbar-item td-file-input-wrapper td-convert">
+<$list filter="[all[current]prefix[wikifile://]]" variable="ignore">
+<$button tooltip={{$:/language/TiddlyDesktop/Advanced/ToFolderHint}} class="tc-btn-invisible td-button"><$text text={{$:/language/TiddlyDesktop/Advanced/ToFolder}}/></$button>
+<$browse message="tiddlydesktop-x-convert" param=<<currentTiddler>> nwsaveas={{{ [all[current]split[/]last[]split[.]butlast[]join[.]] }}}/>
+</$list>
+<$list filter="[all[current]prefix[wikifolder://]]" variable="ignore">
+<$button tooltip={{$:/language/TiddlyDesktop/Advanced/ToFileHint}} class="tc-btn-invisible td-button"><$text text={{$:/language/TiddlyDesktop/Advanced/ToFile}}/></$button>
+<$browse message="tiddlydesktop-x-convert" param=<<currentTiddler>> accept=".html" nwsaveas={{{ [all[current]split[/]last[]] }}}/>
+</$list>
+</div>
+""">
+<div class="td-wiki-toolbar-item tc-muted"><$text text={{$:/language/TiddlyDesktop/Advanced/Converting}}/></div>
+</$list>

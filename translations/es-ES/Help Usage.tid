@@ -2,13 +2,13 @@ title: $:/language/TiddlyDesktop/Help/Usage/Text
 
 ! Primeros pasos
 
-~TiddlyDesktop es un navegador propio con el que puedes trabajar directamente con los archivos y carpetas de ~TiddlyWiki que tienes en tu ordenador.
+~TiddlyDesktop X es un navegador propio con el que puedes trabajar directamente con los archivos y carpetas de ~TiddlyWiki que tienes en tu ordenador.
 
-Los wikis se abren en una ventana de ~TiddlyDesktop, que puede hacer todo lo que hace un navegador moderno y, además, guardar los cambios directamente en el disco.
+Los wikis se abren en una ventana de ~TiddlyDesktop X, que puede hacer todo lo que hace un navegador moderno y, además, guardar los cambios directamente en el disco.
 
 ! La ventana con la lista de wikis
 
-Al iniciarse, ~TiddlyDesktop muestra la lista de wikis. En ella están todos los wikis que has añadido a ~TiddlyDesktop, para que puedas abrirlos con un solo clic.
+Al iniciarse, ~TiddlyDesktop X muestra la lista de wikis. En ella están todos los wikis que has añadido a ~TiddlyDesktop X, para que puedas abrirlos con un solo clic.
 
 Al principio, la lista está vacía. Puedes añadir wikis de estas formas:
 
@@ -33,7 +33,7 @@ El campo de búsqueda que hay encima de la lista busca en los títulos de tus wi
 * ''complementos'' para poner complementos, temas e idiomas en el wiki, actualizarlos y volver a quitarlos. Un número indica cuántos se pueden actualizar
 * ''copiar como carpeta'' y ''copiar como archivo único'' crean otro wiki del otro tipo
 
-También se puede acceder a las carpetas wiki por HTTP desde cualquier navegador, siempre que el wiki esté abierto en ~TiddlyDesktop:
+También se puede acceder a las carpetas wiki por HTTP desde cualquier navegador, siempre que el wiki esté abierto en ~TiddlyDesktop X:
 
 * ''Host'': la dirección IP en la que debe escuchar el servidor. Elige `127.0.0.1` para que solo puedan acceder al wiki los navegadores del mismo ordenador, o `0.0.0.0` para permitir el acceso desde todas las redes
 * ''Puerto'': el puerto en el que debe escuchar el servidor. Para el primero se suele usar `8080`. Cada wiki abierto necesita un puerto distinto
@@ -71,7 +71,7 @@ http://127.0.0.1:8080/
 
 ! Opciones de la línea de comandos
 
-Si inicias ~TiddlyDesktop desde una terminal o con un acceso directo, puedes indicar los wikis que debe abrir y estas opciones:
+Si inicias ~TiddlyDesktop X desde una terminal o con un acceso directo, puedes indicar los wikis que debe abrir y estas opciones:
 
 * `--search` para buscar en todos los wikis
 * `--note` para escribir una nota nueva

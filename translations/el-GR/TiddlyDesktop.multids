@@ -45,7 +45,7 @@ Row/Advanced: προηγμένα
 Row/Version: TiddlyWiki $1
 Row/VersionClassic: TiddlyWiki Classic $1
 Row/Update: ενημέρωση
-Row/UpdateHint: Ενημέρωση αυτού του wiki στο TiddlyWiki που έχει το TiddlyDesktop
+Row/UpdateHint: Ενημέρωση αυτού του wiki στο TiddlyWiki που έχει το TiddlyDesktop X
 
 Advanced/EnableBackups: δημιουργία αντιγράφων ασφαλείας
 Advanced/RevealBackups: εμφάνιση αντιγράφων ασφαλείας
@@ -79,7 +79,7 @@ Plugins/Older: Αυτό το wiki έχει το TiddlyWiki $1, ενώ όσα σ�
 Plugins/Apply: Εφαρμογή αλλαγών ($1)
 Plugins/UpdateAll: Ενημέρωση όλων ($1)
 
-Newer/Available: Το TiddlyDesktop $1 είναι διαθέσιμο
+Newer/Available: Το TiddlyDesktop X $1 είναι διαθέσιμο
 Newer/See: Δες τι νέο υπάρχει
 Newer/Skip: Παράλειψη αυτής της έκδοσης
 
@@ -227,7 +227,7 @@ Sync/Changed: Στο μεταξύ κάτι άλλαξε. Δες ξανά αυτ�
 Sync/Done: Η επιλογή έγινε. Και οι δύο συσκευές έχουν τώρα τα ίδια.
 Sync/Beside: Και οι δύο συσκευές έχουν τώρα τα ίδια. Η άλλη έκδοση βρίσκεται στον υπολογιστή, σε ξεχωριστό αρχείο: $1
 
-Settings/Window: Ρυθμίσεις του TiddlyDesktop
+Settings/Window: Ρυθμίσεις του TiddlyDesktop X
 Settings/Version: Έκδοση $1
 Settings/Missing: Αυτό το tiddler λείπει.
 Settings/ResetToDefault: Επαναφορά προεπιλογής
@@ -244,7 +244,7 @@ Settings/Devices/Add: Προσθήκη συσκευής…
 Settings/Devices/AddHint: Αυτός ο υπολογιστής είναι στη μέση, και όλες οι άλλες συσκευές συγχρονίζονται με αυτόν. Ο πιο κατάλληλος είναι εκείνος που λειτουργεί πιο συχνά.
 Settings/Devices/Join: Σύνδεση με υπολογιστή…
 Settings/Devices/JoinHint: Ένας άλλος υπολογιστής είναι στη μέση. Επίλεξε πρώτα εκεί «Προσθήκη συσκευής».
-Settings/Devices/Scan: Σάρωσε τον κωδικό με το TiddlyDesktop στο κινητό σου: «Ρυθμίσεις», «Συσκευές», «Σύνδεση με υπολογιστή». Για άλλον υπολογιστή, αντίγραψε τον κωδικό και επικόλλησέ τον εκεί.
+Settings/Devices/Scan: Σάρωσε τον κωδικό με το TiddlyDesktop X στο κινητό σου: «Ρυθμίσεις», «Συσκευές», «Σύνδεση με υπολογιστή». Για άλλον υπολογιστή, αντίγραψε τον κωδικό και επικόλλησέ τον εκεί.
 Settings/Devices/OneTime: Ο κωδικός ισχύει για μία συσκευή και για πέντε λεπτά.
 Settings/Devices/CopyCode: Αντιγραφή κωδικού
 Settings/Devices/Copied: Αντιγράφηκε
@@ -265,7 +265,7 @@ Settings/Devices/LastSeen: τελευταία σύνδεση: $1
 Settings/Devices/Count/one: $1 wiki
 Settings/Devices/Count/other: $1 wiki
 Settings/Devices/Hub: Αυτή η συσκευή συγχρονίζεται με τον υπολογιστή «$1».
-Settings/Devices/HubAway: Ο υπολογιστής «$1» δεν είναι προσβάσιμος αυτήν τη στιγμή. Το TiddlyDesktop πρέπει να εκτελείται εκεί, και οι δύο συσκευές πρέπει να είναι στο ίδιο δίκτυο.
+Settings/Devices/HubAway: Ο υπολογιστής «$1» δεν είναι προσβάσιμος αυτήν τη στιγμή. Το TiddlyDesktop X πρέπει να εκτελείται εκεί, και οι δύο συσκευές πρέπει να είναι στο ίδιο δίκτυο.
 Settings/Devices/HubRefused: Ο υπολογιστής «$1» δεν αναγνωρίζει πια αυτήν τη συσκευή. Κάνε αποσύνδεση και συνδέσου ξανά με νέο κωδικό.
 Settings/Devices/How: Για να συγχρονίσεις ένα wiki, άνοιξε το ''προηγμένα'' στη λίστα των wiki και επίλεξε ''συγχρονισμός''.
 Settings/Devices/Now: Συγχρονισμός τώρα
@@ -276,7 +276,7 @@ Settings/Devices/Name: Όνομα αυτής της συσκευής
 Settings/Devices/Folder: Φάκελος για wiki από άλλες συσκευές
 Settings/Devices/Choose: Επιλογή άλλου φακέλου…
 Settings/Devices/Port: Οι άλλες συσκευές συνδέονται με αυτόν τον υπολογιστή στη θύρα $1 (TCP, και UDP για να τον βρίσκουν). Αν ρωτήσει κάποιο τείχος προστασίας, επίτρεψε αυτήν τη θύρα για ιδιωτικά δίκτυα.
-Settings/Devices/Phone: Στο κινητό, τα wiki συγχρονίζονται όσο είναι ανοιχτό το TiddlyDesktop.
+Settings/Devices/Phone: Στο κινητό, τα wiki συγχρονίζονται όσο είναι ανοιχτό το TiddlyDesktop X.
 
 Settings/Earlier: Παλαιότερο TiddlyDesktop
 Settings/Earlier/Text: Η λίστα των wiki ενός παλαιότερου TiddlyDesktop μπορεί να μεταφερθεί εδώ, με τίτλους, εικόνες, ετικέτες και ρυθμίσεις. Ό,τι υπάρχει ήδη εδώ μένει όπως είναι, και εκεί δεν αλλάζει τίποτα.
@@ -287,7 +287,7 @@ Settings/Earlier/Added: Νέα στη λίστα: $1
 Settings/Earlier/Same: Δεν υπήρχαν νέα wiki σε αυτήν.
 
 Settings/Flags: Διακόπτες του Chromium
-Settings/Flags/Text: Με αυτούς τους διακόπτες ρυθμίζεται το Chromium, το πρόγραμμα περιήγησης μέσα στο ~TiddlyDesktop.
+Settings/Flags/Text: Με αυτούς τους διακόπτες ρυθμίζεται το Chromium, το πρόγραμμα περιήγησης μέσα στο ~TiddlyDesktop X.
 Settings/Flags/Reference: Κατάλογος διακοπτών του Chromium
 Settings/Flags/Open: Άνοιγμα διακοπτών του Chromium
 
@@ -301,15 +301,15 @@ Settings/Folders/Variable: από $1
 Settings/Folders/Editions: Οι εκδόσεις είναι φάκελοι wiki για να ξεκινήσεις. Βρίσκονται στα πρότυπα κάτω από το «Δημιουργία νέου wiki».
 
 Settings/Keys: Αναζήτηση και σημειώσεις
-Settings/Keys/Text: Αυτές οι συντομεύσεις λειτουργούν σε κάθε πρόγραμμα όσο εκτελείται το ~TiddlyDesktop. Η αναζήτηση ψάχνει στα tiddler όλων των wiki της λίστας, ανοιχτών και μη. Μια νέα σημείωση πηγαίνει στα εισερχόμενα της λίστας των wiki.
+Settings/Keys/Text: Αυτές οι συντομεύσεις λειτουργούν σε κάθε πρόγραμμα όσο εκτελείται το ~TiddlyDesktop X. Η αναζήτηση ψάχνει στα tiddler όλων των wiki της λίστας, ανοιχτών και μη. Μια νέα σημείωση πηγαίνει στα εισερχόμενα της λίστας των wiki.
 Settings/Keys/Search: Αναζήτηση
 Settings/Keys/Note: Νέα σημείωση
 Settings/Keys/Taken: Άλλο πρόγραμμα έχει ήδη αυτήν τη συντόμευση ή αυτό το περιβάλλον εργασίας δεν δίνει συντομεύσεις σε προγράμματα.
 Settings/Keys/Unknown: Αυτή δεν είναι συντόμευση.
-Settings/Keys/Background: Το TiddlyDesktop να συνεχίζει να εκτελείται στην περιοχή ειδοποιήσεων όταν κλείνει το τελευταίο του παράθυρο
-Settings/Keys/Linux: Ορισμένα περιβάλλοντα εργασίας του Linux, όπως το Hyprland και το Sway, ορίζουν όλες τις συντομεύσεις στις δικές τους ρυθμίσεις. Εκεί, αντιστοίχισε τις συντομεύσεις στις εντολές `tiddlydesktop-quicksilver --search` και `tiddlydesktop-quicksilver --note`.
+Settings/Keys/Background: Το TiddlyDesktop X να συνεχίζει να εκτελείται στην περιοχή ειδοποιήσεων όταν κλείνει το τελευταίο του παράθυρο
+Settings/Keys/Linux: Ορισμένα περιβάλλοντα εργασίας του Linux, όπως το Hyprland και το Sway, ορίζουν όλες τις συντομεύσεις στις δικές τους ρυθμίσεις. Εκεί, αντιστοίχισε τις συντομεύσεις στις εντολές `tiddlydesktop-x --search` και `tiddlydesktop-x --note`.
 Settings/Keys/PhoneSearch: Το πεδίο αναζήτησης της λίστας των wiki ψάχνει στα tiddler όλων των wiki της λίστας, ανοιχτών και μη.
-Settings/Keys/PhoneNote: Οι νέες σημειώσεις πηγαίνουν στα εισερχόμενα της λίστας των wiki. Κοινοποίησε κείμενο ή μια εικόνα από οποιαδήποτε εφαρμογή στο ~TiddlyDesktop, βάλε το γραφικό στοιχείο «Νέα σημείωση» στην αρχική σου οθόνη ή κράτησε πατημένο για λίγο το εικονίδιο του ~TiddlyDesktop.
+Settings/Keys/PhoneNote: Οι νέες σημειώσεις πηγαίνουν στα εισερχόμενα της λίστας των wiki. Κοινοποίησε κείμενο ή μια εικόνα από οποιαδήποτε εφαρμογή στο ~TiddlyDesktop X, βάλε το γραφικό στοιχείο «Νέα σημείωση» στην αρχική σου οθόνη ή κράτησε πατημένο για λίγο το εικονίδιο του ~TiddlyDesktop X.
 
 Settings/Look: Εμφάνιση
 Settings/Look/OldBrowser: Η μηχανή περιήγησης αυτής της συσκευής είναι πολύ παλιά για τη νέα εμφάνιση, γι’ αυτό βλέπεις την εμφάνιση των παλαιότερων εκδόσεων. Μια ενημέρωση του «Android System WebView» ή του Chrome από το Play Store το αλλάζει αυτό.
@@ -342,14 +342,14 @@ Settings/Templates/Patterns: Η πηγή πρέπει να έχει μία απ�
 Settings/Templates/Examples: Παραδείγματα:
 
 Settings/UserConfig: Φάκελος ρυθμίσεων χρήστη
-Settings/UserConfig/Text: Σε αυτόν τον φάκελο το ~TiddlyDesktop αποθηκεύει τις εσωτερικές του ρυθμίσεις. Ο υποφάκελος `user-config-tiddlywiki` περιέχει το wiki των παρασκηνίων. Αν έχεις προβλήματα με το ~TiddlyDesktop, μπορείς να διαγράψεις ολόκληρο τον φάκελο ρυθμίσεων για να επιστρέψει το ~TiddlyDesktop στις προεπιλογές του.
+Settings/UserConfig/Text: Σε αυτόν τον φάκελο το ~TiddlyDesktop X αποθηκεύει τις εσωτερικές του ρυθμίσεις. Ο υποφάκελος `user-config-tiddlywiki` περιέχει το wiki των παρασκηνίων. Αν έχεις προβλήματα με το ~TiddlyDesktop X, μπορείς να διαγράψεις ολόκληρο τον φάκελο ρυθμίσεων για να επιστρέψει το ~TiddlyDesktop X στις προεπιλογές του.
 Settings/UserConfig/Open: Άνοιγμα φακέλου ρυθμίσεων χρήστη
 
 Settings/WikiListTitle: Τίτλος του παραθύρου με τη λίστα των wiki
 
 Settings/Outside: Σύνδεσμοι και ιστοσελίδες
 Settings/Outside/Text: Ο φάκελος δίπλα σε ένα tiddler που βρήκες αντιγράφει τη διεύθυνσή του. Σε ένα e-mail, ένα ημερολόγιο ή μια λίστα εργασιών, αυτή η διεύθυνση είναι σύνδεσμος που ανοίγει το tiddler, σε κάθε συσκευή που έχει στη λίστα της ένα wiki με το ίδιο όνομα.
-Settings/Outside/Open: Άνοιγμα τέτοιων συνδέσμων από άλλα προγράμματα με το TiddlyDesktop
+Settings/Outside/Open: Άνοιγμα τέτοιων συνδέσμων από άλλα προγράμματα με το TiddlyDesktop X
 Settings/Outside/Page: Αποθήκευση ιστοσελίδων
 Settings/Outside/PageText: Φτιάξε έναν νέο σελιδοδείκτη στον περιηγητή σου και επικόλλησε εκεί αυτή τη διεύθυνση. Όταν κάνεις κλικ στον σελιδοδείκτη, ανοίγει μια νέα σημείωση με τη σελίδα που διαβάζεις και ό,τι έχεις επιλέξει εκεί.
 Settings/Outside/Copy: Αντιγραφή της διεύθυνσης για τον σελιδοδείκτη
@@ -363,8 +363,8 @@ Settings/Permissions/Password: Ο κωδικός του είναι αποθηκ�
 Settings/Permissions/TakeBack: Ανάκληση
 Settings/Permissions/None: Δεν έχεις επιτρέψει τίποτα ακόμη.
 
-Settings/Newer: Να ειδοποιούμαι όταν υπάρχει νέα έκδοση του TiddlyDesktop
-Settings/NewerHint: Το TiddlyDesktop ρωτά το GitHub γι’ αυτό μία φορά την ημέρα. Δεν κατεβάζει ούτε εγκαθιστά ποτέ κάτι από μόνο του.
+Settings/Newer: Να ειδοποιούμαι όταν υπάρχει νέα έκδοση του TiddlyDesktop X
+Settings/NewerHint: Το TiddlyDesktop X ρωτά το GitHub γι’ αυτό μία φορά την ημέρα. Δεν κατεβάζει ούτε εγκαθιστά ποτέ κάτι από μόνο του.
 
 Settings/Start: Εκκίνηση και περιοχή ειδοποιήσεων
 Settings/Start/List: Να εμφανίζεται και η λίστα των wiki όταν ανοίγουν wiki κατά την εκκίνηση
@@ -374,21 +374,21 @@ Settings/Start/Tray: Εμφάνιση εικονιδίου στην περιοχ
 Settings/Writing: Γράψιμο
 Settings/Writing/Spelling: Έλεγχος ορθογραφίας
 Settings/Writing/SpellingHint: Οι λέξεις που μπορεί να είναι γραμμένες λάθος υπογραμμίζονται, σε όλα τα wiki. Κάνε δεξί κλικ σε μία για να δεις προτάσεις.
-Settings/Writing/Languages: Ελέγχεται η ορθογραφία αυτών των γλωσσών. Ο browser μέσα στο ~TiddlyDesktop κατεβάζει ένα λεξικό για καθεμία από την Google.
+Settings/Writing/Languages: Ελέγχεται η ορθογραφία αυτών των γλωσσών. Ο browser μέσα στο ~TiddlyDesktop X κατεβάζει ένα λεξικό για καθεμία από την Google.
 Settings/Writing/Add: Προσθήκη γλώσσας…
 Settings/Writing/Phone: Στο κινητό, την ορθογραφία την ελέγχει το Android. Μπορείς να το απενεργοποιήσεις στις ρυθμίσεις του.
 
-Help/Window: Βοήθεια του TiddlyDesktop
+Help/Window: Βοήθεια του TiddlyDesktop X
 Help/Select: Επίλεξε ένα θέμα στον πίνακα περιεχομένων. Κάνε κλικ στο βέλος για να το αναπτύξεις.
 Help/Introduction: Εισαγωγή
-Help/Introduction/Version: Αυτό είναι το TiddlyDesktop, έκδοση $1
+Help/Introduction/Version: Αυτό είναι το TiddlyDesktop X, έκδοση $1
 Help/Usage: Χρήση
 Help/Backups: Αντίγραφα ασφαλείας
 Help/Internals: Εσωτερική δομή
 Help/Development: Ανάπτυξη
 
-Backstage/Title: Παρασκήνια του ~TiddlyDesktop
-Backstage/Subtitle: πίσω από τη σκηνή του ~TiddlyDesktop
+Backstage/Title: Παρασκήνια του ~TiddlyDesktop X
+Backstage/Subtitle: πίσω από τη σκηνή του ~TiddlyDesktop X
 Backstage/ThisFolder: αυτόν τον φάκελο
 
 App/OK: OK
@@ -499,8 +499,8 @@ App/Wiki/NotAttached: Το «$1» δεν ήταν δυνατό να αντιγρ
 App/Wiki/StillNotSaved: Το wiki δεν αποθηκεύτηκε.
 
 App/NoPage: Αυτή η έκδοση δεν έχει σελίδα για το $1
-App/NoPageHint: Ωστόσο οι διακόπτες του Chromium λειτουργούν: πρόσθεσέ τους στη γραμμή εντολών όταν ξεκινάς το TiddlyDesktop, για παράδειγμα --force-device-scale-factor=1.5
-App/NoSandbox: Το TiddlyDesktop κρατά κάθε wiki χωριστά από τον υπόλοιπο υπολογιστή σου. Το σύστημά σου δεν το επιτρέπει σε ένα πρόγραμμα σε αυτόν τον φάκελο, γι’ αυτό το TiddlyDesktop δεν ξεκίνησε. Εγκατάστησε το πακέτο .deb ή επίτρεψέ το μία φορά με αυτή τη γραμμή σε ένα τερματικό:
+App/NoPageHint: Ωστόσο οι διακόπτες του Chromium λειτουργούν: πρόσθεσέ τους στη γραμμή εντολών όταν ξεκινάς το TiddlyDesktop X, για παράδειγμα --force-device-scale-factor=1.5
+App/NoSandbox: Το TiddlyDesktop X κρατά κάθε wiki χωριστά από τον υπόλοιπο υπολογιστή σου. Το σύστημά σου δεν το επιτρέπει σε ένα πρόγραμμα σε αυτόν τον φάκελο, γι’ αυτό το TiddlyDesktop X δεν ξεκίνησε. Εγκατάστησε το πακέτο .deb ή επίτρεψέ το μία φορά με αυτή τη γραμμή σε ένα τερματικό:
 
 App/Changed/Outside: Το «$1» άλλαξε έξω από αυτό το παράθυρο.
 App/Changed/OutsideHint: Φόρτωσέ το ξανά για να δεις τις αλλαγές. Αν συνεχίσεις χωρίς αυτές, θα συγχωνευτούν με τις δικές σου όταν αποθηκεύσεις.
@@ -547,7 +547,7 @@ App/Copy/Nothing: Δεν υπάρχει τίποτα για αντιγραφή �
 App/Copy/NoWiki: Δεν υπάρχει TiddlyWiki στο $1
 App/Copy/Answered: Η διεύθυνση $1 απάντησε με $2
 App/Copy/NotReached: Δεν ήταν δυνατή η πρόσβαση στο $1.
-App/Copy/Offline: Δεν ήταν δυνατή η πρόσβαση στο tiddlywiki.com, οπότε το νέο wiki χρησιμοποιεί το TiddlyWiki που συνοδεύει το TiddlyDesktop, έκδοση $1.
+App/Copy/Offline: Δεν ήταν δυνατή η πρόσβαση στο tiddlywiki.com, οπότε το νέο wiki χρησιμοποιεί το TiddlyWiki που συνοδεύει το TiddlyDesktop X, έκδοση $1.
 App/Copy/NoWikiAt: Δεν υπάρχει wiki στο $1
 App/Copy/NoList: Σε αυτόν τον φάκελο δεν υπάρχει λίστα wiki του TiddlyDesktop.
 App/Copy/NoCredentials: Το αρχείο με τα διαπιστευτήρια δεν υπάρχει: $1
@@ -578,9 +578,9 @@ App/Make/NoPlugin: Δεν υπάρχει πρόσθετο $1
 App/Make/Stopped: Το TiddlyWiki σταμάτησε κατά την εκκίνηση
 
 App/Phone/AccessTitle: Πρόσβαση στα αρχεία σου
-App/Phone/AccessText: Τα wiki σου είναι συνηθισμένα αρχεία σε αυτήν τη συσκευή, όπου κι αν τα φυλάς. Για να τα ανοίγει και να τα αποθηκεύει εκεί, το TiddlyDesktop χρειάζεται πρόσβαση σε όλα τα αρχεία.
+App/Phone/AccessText: Τα wiki σου είναι συνηθισμένα αρχεία σε αυτήν τη συσκευή, όπου κι αν τα φυλάς. Για να τα ανοίγει και να τα αποθηκεύει εκεί, το TiddlyDesktop X χρειάζεται πρόσβαση σε όλα τα αρχεία.
 App/Phone/AccessYes: Μετάβαση στις ρυθμίσεις
-App/Phone/NoAccess: Το TiddlyDesktop δεν έχει πρόσβαση στα αρχεία σου.
+App/Phone/NoAccess: Το TiddlyDesktop X δεν έχει πρόσβαση στα αρχεία σου.
 App/Phone/NoPath: Αυτό το αρχείο δεν είναι αποθηκευμένο στην ίδια τη συσκευή, οπότε δεν μπορεί να ανοίξει από εδώ. Αντίγραψέ το πρώτα στη συσκευή.
 App/Phone/Missing: Μετακινήθηκε, μετονομάστηκε ή διαγράφηκε, ή η κάρτα του δεν είναι στη συσκευή.
 App/Phone/Closed: Αυτό το wiki δεν είναι πια ανοιχτό.
@@ -616,9 +616,9 @@ App/Phone/LinkToWiki: Σύνδεσμος προς άλλο wiki
 App/Phone/SearchWikis: Αναζήτηση στα άλλα wiki σου
 App/Phone/LinkCopied: Ο σύνδεσμος αντιγράφηκε
 App/Phone/PullHint: Τράβηξε ένα wiki προς τα κάτω από την κορυφή του για να βρεις κείμενο ή να αλλάξεις το μέγεθός του
-App/Phone/NoHelper: Η βοηθητική διεργασία του TiddlyDesktop δεν ξεκινά σε αυτήν τη συσκευή.
+App/Phone/NoHelper: Η βοηθητική διεργασία του TiddlyDesktop X δεν ξεκινά σε αυτήν τη συσκευή.
 App/Phone/Location: Να επιτρέπεται στο «$1» να βλέπει πού βρίσκεσαι;
-App/Phone/NoLocation: Το Android δεν λέει στο TiddlyDesktop πού βρίσκεσαι. Στις ρυθμίσεις του Android, ενεργοποίησε την τοποθεσία και επίτρεψέ την για αυτήν την εφαρμογή.
+App/Phone/NoLocation: Το Android δεν λέει στο TiddlyDesktop X πού βρίσκεσαι. Στις ρυθμίσεις του Android, ενεργοποίησε την τοποθεσία και επίτρεψέ την για αυτήν την εφαρμογή.
 
 App/Sync/NotUnicode: Αυτό το wiki δεν είναι γραμμένο σε UTF-8, οπότε δεν μπορεί να συγχρονιστεί. Άνοιξέ το και αποθήκευσέ το μία φορά.
 App/Sync/NotAWiki: Αυτό που έστειλε η άλλη συσκευή δεν είναι TiddlyWiki.
@@ -626,7 +626,7 @@ App/Sync/PortTaken: Άλλο πρόγραμμα χρησιμοποιεί τη θ
 App/Sync/OtherKind: Η άλλη συσκευή έστειλε wiki άλλου είδους από αυτό. Δεν άλλαξε τίποτα.
 App/Sync/TooMany: Είναι πάρα πολλά για μία ημέρα. Η άλλη συσκευή μπορεί να προσθέσει έως $1.
 App/Sync/NoLink: Αυτό το wiki δεν συγχρονίζεται πια.
-App/Sync/OtherVersion: Οι δύο συσκευές έχουν διαφορετικές εκδόσεις του TiddlyDesktop, που δεν συνεννοούνται μεταξύ τους. Ενημέρωσε και τις δύο.
+App/Sync/OtherVersion: Οι δύο συσκευές έχουν διαφορετικές εκδόσεις του TiddlyDesktop X, που δεν συνεννοούνται μεταξύ τους. Ενημέρωσε και τις δύο.
 App/Sync/Away: Η συσκευή «$1» δεν είναι προσβάσιμη αυτήν τη στιγμή.
 App/Sync/WrongThere: Κάτι πήγε στραβά στη συσκευή «$1». Δοκίμασε ξανά.
 App/Sync/Missing: Αυτό το wiki δεν υπάρχει.
@@ -642,7 +642,7 @@ App/Sync/TooLate: Ο κωδικός δεν χρησιμοποιήθηκε μέσ
 App/Sync/Broken: Η σύνδεση χάθηκε. Δοκίμασε ξανά με νέο κωδικό.
 App/Sync/Refused: Ο υπολογιστής δεν το επέτρεψε.
 App/Sync/RefusedThere: Η άλλη συσκευή δεν το επέτρεψε.
-App/Sync/NoCode: Αυτός δεν είναι κωδικός του TiddlyDesktop.
+App/Sync/NoCode: Αυτός δεν είναι κωδικός του TiddlyDesktop X.
 App/Sync/CodeUsed: Αυτός ο κωδικός έχει ήδη χρησιμοποιηθεί ή είναι πολύ παλιός. Δημιούργησε έναν νέο.
 App/Sync/ScanHint: Στον υπολογιστή, επίλεξε «Ρυθμίσεις», «Συσκευές», «Προσθήκη συσκευής» και κράτησε την κάμερα πάνω από τον κωδικό.
-App/Sync/NoCamera: Το TiddlyDesktop δεν μπορεί να χρησιμοποιήσει την κάμερα. Αντί γι’ αυτό, αντίγραψε τον κωδικό στον υπολογιστή, στείλε τον σε αυτήν τη συσκευή και επικόλλησέ τον.
+App/Sync/NoCamera: Το TiddlyDesktop X δεν μπορεί να χρησιμοποιήσει την κάμερα. Αντί γι’ αυτό, αντίγραψε τον κωδικό στον υπολογιστή, στείλε τον σε αυτήν τη συσκευή και επικόλλησέ τον.

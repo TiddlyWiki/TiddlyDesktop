@@ -4,7 +4,7 @@ in its page and in its TiddlyWiki server.
 
 Every language that comes with TiddlyWiki is in the wiki by its name, so that it can be chosen. Only the one that is chosen is filled
 in, together with the texts of TiddlyDesktop in it: all of them would make every start slower. None of this is saved, because the sync
-filter of the Quicksilver plugin leaves out what has the field "bundled". The choice is, in $:/language, as in every TiddlyWiki.
+filter of the plugin tiddlydesktop-x leaves out what has the field "bundled". The choice is, in $:/language, as in every TiddlyWiki.
 */
 "use strict";
 const LANGUAGE = "$:/language", PLUGIN = "$:/languages/", OURS = "$:/language/TiddlyDesktop/", TEXTS = "$:/plugins/tiddlywiki/tiddlydesktop/texts", ENGLISH = "en-GB";

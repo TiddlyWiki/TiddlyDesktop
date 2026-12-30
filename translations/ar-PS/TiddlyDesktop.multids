@@ -45,7 +45,7 @@ Row/Advanced: متقدم
 Row/Version: TiddlyWiki $1
 Row/VersionClassic: TiddlyWiki Classic $1
 Row/Update: تحديث
-Row/UpdateHint: تحديث هذا الويكي إلى إصدار TiddlyWiki المرفق مع TiddlyDesktop
+Row/UpdateHint: تحديث هذا الويكي إلى إصدار TiddlyWiki المرفق مع TiddlyDesktop X
 
 Advanced/EnableBackups: تفعيل النسخ الاحتياطي
 Advanced/RevealBackups: عرض النسخ الاحتياطية
@@ -79,7 +79,7 @@ Plugins/Older: يستخدم هذا الويكي TiddlyWiki $1، أما ما يأ
 Plugins/Apply: تطبيق التغييرات ($1)
 Plugins/UpdateAll: تحديث الكل ($1)
 
-Newer/Available: يتوفر TiddlyDesktop $1
+Newer/Available: يتوفر TiddlyDesktop X $1
 Newer/See: شاهد الجديد
 Newer/Skip: تخطَّ هذا الإصدار
 
@@ -253,7 +253,7 @@ Sync/Changed: تغيّر شيء ما في هذه الأثناء. راجع هذه
 Sync/Done: تم الاختيار. أصبح الويكي متطابقًا على الجهازين.
 Sync/Beside: أصبح الويكي متطابقًا على الجهازين. الإصدار الآخر على الكمبيوتر، في ملف مستقل: $1
 
-Settings/Window: إعدادات TiddlyDesktop
+Settings/Window: إعدادات TiddlyDesktop X
 Settings/Version: الإصدار $1
 Settings/Missing: هذا التدلر مفقود.
 Settings/ResetToDefault: استعادة الإعداد الافتراضي
@@ -270,7 +270,7 @@ Settings/Devices/Add: إضافة جهاز…
 Settings/Devices/AddHint: يكون هذا الكمبيوتر في الوسط، وتتم مزامنة كل الأجهزة الأخرى معه. والأفضل اختيار الكمبيوتر الذي يعمل أكثر من غيره.
 Settings/Devices/Join: الاتصال بكمبيوتر…
 Settings/Devices/JoinHint: يكون في الوسط كمبيوتر آخر. اختر عليه أولًا «إضافة جهاز».
-Settings/Devices/Scan: امسح الرمز ضوئيًا باستخدام TiddlyDesktop على هاتفك: «الإعدادات»، ثم «الأجهزة»، ثم «الاتصال بكمبيوتر». ولإضافة كمبيوتر آخر، انسخ الرمز والصقه هناك.
+Settings/Devices/Scan: امسح الرمز ضوئيًا باستخدام TiddlyDesktop X على هاتفك: «الإعدادات»، ثم «الأجهزة»، ثم «الاتصال بكمبيوتر». ولإضافة كمبيوتر آخر، انسخ الرمز والصقه هناك.
 Settings/Devices/OneTime: الرمز صالح لجهاز واحد ولمدة خمس دقائق.
 Settings/Devices/CopyCode: نسخ الرمز
 Settings/Devices/Copied: تم النسخ
@@ -295,7 +295,7 @@ Settings/Devices/Count/few: $1 ويكيات
 Settings/Devices/Count/many: $1 ويكي
 Settings/Devices/Count/other: $1 ويكي
 Settings/Devices/Hub: تتم مزامنة هذا الجهاز مع الكمبيوتر «$1».
-Settings/Devices/HubAway: لا يمكن الوصول إلى الكمبيوتر «$1» في الوقت الحالي. يجب أن يكون TiddlyDesktop قيد التشغيل عليه، وأن يكون الجهازان على الشبكة نفسها.
+Settings/Devices/HubAway: لا يمكن الوصول إلى الكمبيوتر «$1» في الوقت الحالي. يجب أن يكون TiddlyDesktop X قيد التشغيل عليه، وأن يكون الجهازان على الشبكة نفسها.
 Settings/Devices/HubRefused: لم يعد الكمبيوتر «$1» يعرف هذا الجهاز. اقطع الاتصال، ثم اتصل به من جديد برمز جديد.
 Settings/Devices/How: لمزامنة ويكي، افتح ''متقدم'' في قائمة الويكيات واختر ''المزامنة''.
 Settings/Devices/Now: المزامنة الآن
@@ -306,7 +306,7 @@ Settings/Devices/Name: اسم هذا الجهاز
 Settings/Devices/Folder: مجلد الويكيات القادمة من أجهزة أخرى
 Settings/Devices/Choose: اختيار مجلد آخر…
 Settings/Devices/Port: تتصل الأجهزة الأخرى بهذا الكمبيوتر عبر المنفذ $1 (TCP، وكذلك UDP للعثور عليه). إذا سألك جدار حماية، فاسمح بهذا المنفذ للشبكات الخاصة.
-Settings/Devices/Phone: على الهاتف، تتم مزامنة الويكيات ما دام TiddlyDesktop مفتوحًا.
+Settings/Devices/Phone: على الهاتف، تتم مزامنة الويكيات ما دام TiddlyDesktop X مفتوحًا.
 
 Settings/Earlier: TiddlyDesktop السابق
 Settings/Earlier/Text: يمكن نقل قائمة الويكيات من TiddlyDesktop سابق مع العناوين والصور والوسوم والإعدادات. يبقى الموجود هنا كما هو، ولا يتغير شيء هناك.
@@ -317,7 +317,7 @@ Settings/Earlier/Added: الجديد في القائمة: $1
 Settings/Earlier/Same: لم تكن فيها ويكيات جديدة.
 
 Settings/Flags: خيارات Chromium
-Settings/Flags/Text: تتحكم هذه الخيارات في Chromium، وهو المتصفح الذي يعمل داخل ~TiddlyDesktop.
+Settings/Flags/Text: تتحكم هذه الخيارات في Chromium، وهو المتصفح الذي يعمل داخل ~TiddlyDesktop X.
 Settings/Flags/Reference: قائمة خيارات Chromium
 Settings/Flags/Open: فتح خيارات Chromium
 
@@ -331,15 +331,15 @@ Settings/Folders/Variable: من $1
 Settings/Folders/Editions: الإصدارات الجاهزة هي مجلدات ويكي للبدء منها، وتجدها ضمن القوالب تحت «إنشاء ويكي جديد».
 
 Settings/Keys: البحث والملاحظات
-Settings/Keys/Text: تعمل هذه الاختصارات في كل البرامج ما دام ~TiddlyDesktop قيد التشغيل. يشمل البحث تدلرز كل الويكيات في القائمة، سواء كانت مفتوحة أم لا. وتذهب الملاحظة الجديدة إلى صندوق الوارد في قائمة الويكيات.
+Settings/Keys/Text: تعمل هذه الاختصارات في كل البرامج ما دام ~TiddlyDesktop X قيد التشغيل. يشمل البحث تدلرز كل الويكيات في القائمة، سواء كانت مفتوحة أم لا. وتذهب الملاحظة الجديدة إلى صندوق الوارد في قائمة الويكيات.
 Settings/Keys/Search: بحث
 Settings/Keys/Note: ملاحظة جديدة
 Settings/Keys/Taken: يستخدم برنامج آخر هذا الاختصار، أو أن سطح المكتب هذا لا يتيح الاختصارات للبرامج.
 Settings/Keys/Unknown: هذا ليس اختصارًا.
-Settings/Keys/Background: إبقاء TiddlyDesktop قيد التشغيل في علبة النظام عند إغلاق آخر نافذة له
-Settings/Keys/Linux: بعض أسطح مكتب لينكس، مثل Hyprland وSway، تترك كل الاختصارات لإعداداتها الخاصة. اربط الاختصارات هناك بالأمرين `tiddlydesktop-quicksilver --search` و`tiddlydesktop-quicksilver --note`.
+Settings/Keys/Background: إبقاء TiddlyDesktop X قيد التشغيل في علبة النظام عند إغلاق آخر نافذة له
+Settings/Keys/Linux: بعض أسطح مكتب لينكس، مثل Hyprland وSway، تترك كل الاختصارات لإعداداتها الخاصة. اربط الاختصارات هناك بالأمرين `tiddlydesktop-x --search` و`tiddlydesktop-x --note`.
 Settings/Keys/PhoneSearch: يبحث حقل البحث في قائمة الويكيات في تدلرز كل الويكيات في القائمة، سواء كانت مفتوحة أم لا.
-Settings/Keys/PhoneNote: تذهب الملاحظات الجديدة إلى صندوق الوارد في قائمة الويكيات. شارك نصًا أو صورة من أي تطبيق مع ~TiddlyDesktop، أو ضع التطبيق المصغّر «ملاحظة جديدة» على الشاشة الرئيسية، أو اضغط مطولًا على رمز ~TiddlyDesktop.
+Settings/Keys/PhoneNote: تذهب الملاحظات الجديدة إلى صندوق الوارد في قائمة الويكيات. شارك نصًا أو صورة من أي تطبيق مع ~TiddlyDesktop X، أو ضع التطبيق المصغّر «ملاحظة جديدة» على الشاشة الرئيسية، أو اضغط مطولًا على رمز ~TiddlyDesktop X.
 
 Settings/Look: المظهر
 Settings/Look/OldBrowser: محرك المتصفح في هذا الجهاز أقدم من أن يعرض المظهر الجديد، لذلك ترى مظهر الإصدارات السابقة. لتغيير ذلك، حدّث «Android System WebView» أو Chrome من متجر Play.
@@ -372,14 +372,14 @@ Settings/Templates/Patterns: يجب أن يطابق المصدر أحد هذه �
 Settings/Templates/Examples: أمثلة:
 
 Settings/UserConfig: مجلد إعدادات المستخدم
-Settings/UserConfig/Text: هذا هو المجلد الذي يخزّن فيه ~TiddlyDesktop إعداداته الداخلية. ويحتوي المجلد الفرعي `user-config-tiddlywiki` على ويكي الكواليس. إذا واجهت مشكلات في ~TiddlyDesktop، يمكنك حذف مجلد الإعدادات بأكمله ليعود ~TiddlyDesktop إلى الإعدادات الافتراضية.
+Settings/UserConfig/Text: هذا هو المجلد الذي يخزّن فيه ~TiddlyDesktop X إعداداته الداخلية. ويحتوي المجلد الفرعي `user-config-tiddlywiki` على ويكي الكواليس. إذا واجهت مشكلات في ~TiddlyDesktop X، يمكنك حذف مجلد الإعدادات بأكمله ليعود ~TiddlyDesktop X إلى الإعدادات الافتراضية.
 Settings/UserConfig/Open: فتح مجلد إعدادات المستخدم
 
 Settings/WikiListTitle: عنوان نافذة قائمة الويكيات
 
 Settings/Outside: الروابط وصفحات الويب
 Settings/Outside/Text: يؤدي رمز الظرف بجانب التدلر الذي عثرت عليه إلى نسخ عنوانه. في رسالة بريد إلكتروني أو تقويم أو قائمة مهام، يكون هذا العنوان رابطًا يفتح التدلر على كل جهاز توجد في قائمته ويكي بالاسم نفسه.
-Settings/Outside/Open: فتح هذه الروابط من البرامج الأخرى باستخدام TiddlyDesktop
+Settings/Outside/Open: فتح هذه الروابط من البرامج الأخرى باستخدام TiddlyDesktop X
 Settings/Outside/Page: حفظ صفحات الويب
 Settings/Outside/PageText: أنشئ إشارة مرجعية جديدة في متصفحك والصق هذا العنوان فيها. عند النقر على الإشارة المرجعية، تُفتح ملاحظة جديدة فيها الصفحة التي تقرؤها وما حددته فيها.
 Settings/Outside/Copy: نسخ عنوان الإشارة المرجعية
@@ -393,8 +393,8 @@ Settings/Permissions/Password: كلمة مروره محفوظة.
 Settings/Permissions/TakeBack: سحب الإذن
 Settings/Permissions/None: لم تسمح بأي شيء بعد.
 
-Settings/Newer: أخبرني عندما يتوفر إصدار جديد من TiddlyDesktop
-Settings/NewerHint: يسأل TiddlyDesktop موقع GitHub عن ذلك مرة في اليوم. ولا ينزّل أو يثبّت أي شيء من تلقاء نفسه.
+Settings/Newer: أخبرني عندما يتوفر إصدار جديد من TiddlyDesktop X
+Settings/NewerHint: يسأل TiddlyDesktop X موقع GitHub عن ذلك مرة في اليوم. ولا ينزّل أو يثبّت أي شيء من تلقاء نفسه.
 
 Settings/Start: بدء التشغيل وعلبة النظام
 Settings/Start/List: إظهار قائمة الويكيات أيضًا عندما تُفتح ويكيات عند بدء التشغيل
@@ -404,21 +404,21 @@ Settings/Start/Tray: إظهار أيقونة في علبة النظام، أو �
 Settings/Writing: الكتابة
 Settings/Writing/Spelling: التدقيق الإملائي
 Settings/Writing/SpellingHint: يوضع خط تحت الكلمات التي قد تكون مكتوبة خطأً، في كل الويكيات. انقر بزر الفأرة الأيمن على إحداها لرؤية الاقتراحات.
-Settings/Writing/Languages: يُدقَّق الإملاء في هذه اللغات. يجلب المتصفح الموجود في ~TiddlyDesktop قاموسًا لكل منها من Google.
+Settings/Writing/Languages: يُدقَّق الإملاء في هذه اللغات. يجلب المتصفح الموجود في ~TiddlyDesktop X قاموسًا لكل منها من Google.
 Settings/Writing/Add: إضافة لغة…
 Settings/Writing/Phone: على الهاتف، يتولى Android التدقيق الإملائي، ويمكنك إيقافه من إعداداته.
 
-Help/Window: مساعدة TiddlyDesktop
+Help/Window: مساعدة TiddlyDesktop X
 Help/Select: اختر موضوعًا من جدول المحتويات. انقر على السهم لتوسيع الموضوع.
 Help/Introduction: مقدمة
-Help/Introduction/Version: هذا هو الإصدار $1 من TiddlyDesktop
+Help/Introduction/Version: هذا هو الإصدار $1 من TiddlyDesktop X
 Help/Usage: الاستخدام
 Help/Backups: النسخ الاحتياطية
 Help/Internals: البنية الداخلية
 Help/Development: التطوير
 
-Backstage/Title: كواليس ~TiddlyDesktop
-Backstage/Subtitle: ما يجري خلف الستار في ~TiddlyDesktop
+Backstage/Title: كواليس ~TiddlyDesktop X
+Backstage/Subtitle: ما يجري خلف الستار في ~TiddlyDesktop X
 Backstage/ThisFolder: هذا المجلد
 
 App/OK: موافق
@@ -529,8 +529,8 @@ App/Wiki/NotAttached: تعذّر نسخ «$1» إلى المجلد «files» ف�
 App/Wiki/StillNotSaved: لم يُحفظ الويكي.
 
 App/NoPage: لا توجد في هذا الإصدار صفحة للعنوان $1
-App/NoPageHint: ما زالت خيارات Chromium تعمل: أضفها إلى سطر الأوامر عند بدء تشغيل TiddlyDesktop، مثلًا: TiddlyDesktop --force-device-scale-factor=1.5
-App/NoSandbox: يعزل TiddlyDesktop كل ويكي عن بقية حاسوبك. نظامك لا يسمح بذلك لبرنامج موجود في هذا المجلد، ولهذا لم يبدأ TiddlyDesktop. ثبّت حزمة ‎.deb بدلًا من ذلك، أو اسمح به مرة واحدة بهذا السطر في الطرفية:
+App/NoPageHint: ما زالت خيارات Chromium تعمل: أضفها إلى سطر الأوامر عند بدء تشغيل TiddlyDesktop X، مثلًا: TiddlyDesktop X --force-device-scale-factor=1.5
+App/NoSandbox: يعزل TiddlyDesktop X كل ويكي عن بقية حاسوبك. نظامك لا يسمح بذلك لبرنامج موجود في هذا المجلد، ولهذا لم يبدأ TiddlyDesktop X. ثبّت حزمة ‎.deb بدلًا من ذلك، أو اسمح به مرة واحدة بهذا السطر في الطرفية:
 
 App/Changed/Outside: عُدِّل الويكي «$1» خارج هذه النافذة.
 App/Changed/OutsideHint: أعد تحميله لترى التغييرات. وإذا تابعت من دونها، فستُدمج مع تغييراتك عند الحفظ.
@@ -582,7 +582,7 @@ App/Copy/Nothing: لا يوجد شيء لنسخه في $1
 App/Copy/NoWiki: لا يوجد TiddlyWiki في $1
 App/Copy/Answered: ردّ $1 بالرمز $2
 App/Copy/NotReached: تعذّر الوصول إلى $1.
-App/Copy/Offline: تعذّر الوصول إلى tiddlywiki.com، لذلك يستخدم الويكي الجديد TiddlyWiki المرفق مع TiddlyDesktop، الإصدار $1.
+App/Copy/Offline: تعذّر الوصول إلى tiddlywiki.com، لذلك يستخدم الويكي الجديد TiddlyWiki المرفق مع TiddlyDesktop X، الإصدار $1.
 App/Copy/NoWikiAt: لا يوجد ويكي في $1
 App/Copy/NoList: لا توجد في هذا المجلد قائمة ويكيات خاصة بـ TiddlyDesktop.
 App/Copy/NoCredentials: ملف بيانات الدخول غير موجود: $1
@@ -629,9 +629,9 @@ App/Make/NoPlugin: لا يوجد برنامج مساعد باسم $1
 App/Make/Stopped: توقف TiddlyWiki أثناء بدء التشغيل
 
 App/Phone/AccessTitle: الوصول إلى ملفاتك
-App/Phone/AccessText: الويكيات الخاصة بك ملفات عادية على هذا الجهاز، أينما تحتفظ بها. ولفتحها وحفظها هناك، يحتاج TiddlyDesktop إلى إذن بالوصول إلى كل الملفات.
+App/Phone/AccessText: الويكيات الخاصة بك ملفات عادية على هذا الجهاز، أينما تحتفظ بها. ولفتحها وحفظها هناك، يحتاج TiddlyDesktop X إلى إذن بالوصول إلى كل الملفات.
 App/Phone/AccessYes: الانتقال إلى الإعدادات
-App/Phone/NoAccess: ليس لدى TiddlyDesktop إذن بالوصول إلى ملفاتك.
+App/Phone/NoAccess: ليس لدى TiddlyDesktop X إذن بالوصول إلى ملفاتك.
 App/Phone/NoPath: هذا الملف غير مخزّن على الجهاز نفسه، لذلك لا يمكن فتحه من هنا. انسخه إلى الجهاز أولًا.
 App/Phone/Missing: نُقل أو أُعيدت تسميته أو حُذف، أو أن بطاقة الذاكرة التي كان عليها ليست في الجهاز.
 App/Phone/Closed: لم يعد هذا الويكي مفتوحًا.
@@ -667,9 +667,9 @@ App/Phone/LinkToWiki: رابط إلى ويكي آخر
 App/Phone/SearchWikis: البحث في الويكيات الأخرى
 App/Phone/LinkCopied: تم نسخ الرابط
 App/Phone/PullHint: اسحب الويكي من أعلاه إلى الأسفل للبحث عن نص فيه أو لتغيير حجمه
-App/Phone/NoHelper: لا تبدأ العملية المساعدة الخاصة ببرنامج TiddlyDesktop على هذا الجهاز.
+App/Phone/NoHelper: لا تبدأ العملية المساعدة الخاصة ببرنامج TiddlyDesktop X على هذا الجهاز.
 App/Phone/Location: هل تسمح للويكي «$1» بمعرفة مكانك؟
-App/Phone/NoLocation: لا يخبر Android تطبيق TiddlyDesktop بمكانك. فعّل الموقع الجغرافي في إعدادات Android واسمح لهذا التطبيق باستخدامه.
+App/Phone/NoLocation: لا يخبر Android تطبيق TiddlyDesktop X بمكانك. فعّل الموقع الجغرافي في إعدادات Android واسمح لهذا التطبيق باستخدامه.
 
 App/Sync/NotUnicode: هذا الويكي غير مكتوب بترميز UTF-8، لذلك لا يمكن مزامنته. افتحه واحفظه مرة واحدة.
 App/Sync/NotAWiki: ما أرسله الجهاز الآخر ليس TiddlyWiki.
@@ -677,7 +677,7 @@ App/Sync/PortTaken: يستخدم برنامج آخر المنفذ $1.
 App/Sync/OtherKind: أرسل الجهاز الآخر ويكي من نوع مختلف عن هذا الويكي. لم يُغيَّر شيء.
 App/Sync/TooMany: هذا كثير على يوم واحد. الحد الأقصى لما يمكن للجهاز الآخر إضافته: $1.
 App/Sync/NoLink: لم يعد هذا الويكي مشمولًا بالمزامنة.
-App/Sync/OtherVersion: على الجهازين إصداران مختلفان من TiddlyDesktop لا يتوافق أحدهما مع الآخر. حدِّث كليهما.
+App/Sync/OtherVersion: على الجهازين إصداران مختلفان من TiddlyDesktop X لا يتوافق أحدهما مع الآخر. حدِّث كليهما.
 App/Sync/Away: لا يمكن الوصول إلى الجهاز «$1» في الوقت الحالي.
 App/Sync/WrongThere: حدث خطأ على الجهاز «$1». حاول مرة أخرى.
 App/Sync/Missing: هذا الويكي غير موجود.
@@ -693,7 +693,7 @@ App/Sync/TooLate: لم يُستخدم الرمز خلال خمس دقائق.
 App/Sync/Broken: انقطع الاتصال. حاول مرة أخرى برمز جديد.
 App/Sync/Refused: لم يسمح الكمبيوتر بذلك.
 App/Sync/RefusedThere: لم يسمح الجهاز الآخر بذلك.
-App/Sync/NoCode: هذا ليس رمزًا من TiddlyDesktop.
+App/Sync/NoCode: هذا ليس رمزًا من TiddlyDesktop X.
 App/Sync/CodeUsed: استُخدم هذا الرمز من قبل أو أصبح قديمًا جدًا. أنشئ رمزًا جديدًا.
 App/Sync/ScanHint: على الكمبيوتر، اختر «الإعدادات»، ثم «الأجهزة»، ثم «إضافة جهاز»، ووجّه الكاميرا نحو الرمز.
-App/Sync/NoCamera: لا يستطيع TiddlyDesktop استخدام الكاميرا. بدلًا من ذلك، انسخ الرمز على الكمبيوتر وأرسله إلى هذا الجهاز ثم الصقه.
+App/Sync/NoCamera: لا يستطيع TiddlyDesktop X استخدام الكاميرا. بدلًا من ذلك، انسخ الرمز على الكمبيوتر وأرسله إلى هذا الجهاز ثم الصقه.

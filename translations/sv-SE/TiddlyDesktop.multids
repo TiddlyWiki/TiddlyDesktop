@@ -45,7 +45,7 @@ Row/Advanced: avancerat
 Row/Version: TiddlyWiki $1
 Row/VersionClassic: TiddlyWiki Classic $1
 Row/Update: uppdatera
-Row/UpdateHint: Uppdatera denna wiki till den TiddlyWiki som följer med TiddlyDesktop
+Row/UpdateHint: Uppdatera denna wiki till den TiddlyWiki som följer med TiddlyDesktop X
 
 Advanced/EnableBackups: gör säkerhetskopior
 Advanced/RevealBackups: visa säkerhetskopior
@@ -79,7 +79,7 @@ Plugins/Older: Denna wiki har TiddlyWiki $1, och det som följer med TiddlyWiki 
 Plugins/Apply: Verkställ ändringar ($1)
 Plugins/UpdateAll: Uppdatera alla ($1)
 
-Newer/Available: TiddlyDesktop $1 finns nu
+Newer/Available: TiddlyDesktop X $1 finns nu
 Newer/See: Se vad som är nytt
 Newer/Skip: Hoppa över den här versionen
 
@@ -227,7 +227,7 @@ Sync/Changed: Något har ändrats under tiden. Titta på dessa igen:
 Sync/Done: Valet är gjort. Wikin är nu likadan på båda enheterna.
 Sync/Beside: Wikin är nu likadan på båda enheterna. Den andra versionen finns på datorn i en egen fil: $1
 
-Settings/Window: Inställningar för TiddlyDesktop
+Settings/Window: Inställningar för TiddlyDesktop X
 Settings/Version: Version $1
 Settings/Missing: Denna tiddler saknas.
 Settings/ResetToDefault: Återställ till standard
@@ -244,7 +244,7 @@ Settings/Devices/Add: Lägg till enhet…
 Settings/Devices/AddHint: Denna dator är i mitten, och alla andra enheter synkroniserar med den. Välj helst den dator som oftast är igång.
 Settings/Devices/Join: Anslut till en dator…
 Settings/Devices/JoinHint: En annan dator är i mitten. Välj först ”Lägg till enhet” på den.
-Settings/Devices/Scan: Skanna koden med TiddlyDesktop på din telefon: ”Inställningar”, ”Enheter”, ”Anslut till en dator”. För en annan dator kopierar du koden och klistrar in den där.
+Settings/Devices/Scan: Skanna koden med TiddlyDesktop X på din telefon: ”Inställningar”, ”Enheter”, ”Anslut till en dator”. För en annan dator kopierar du koden och klistrar in den där.
 Settings/Devices/OneTime: Koden gäller för en enda enhet och i fem minuter.
 Settings/Devices/CopyCode: Kopiera koden
 Settings/Devices/Copied: Kopierad
@@ -265,7 +265,7 @@ Settings/Devices/LastSeen: senast ansluten: $1
 Settings/Devices/Count/one: $1 wiki
 Settings/Devices/Count/other: $1 wikier
 Settings/Devices/Hub: Denna enhet synkroniserar med ”$1”.
-Settings/Devices/HubAway: ”$1” kan inte nås just nu. TiddlyDesktop måste vara igång där, och båda enheterna måste vara i samma nätverk.
+Settings/Devices/HubAway: ”$1” kan inte nås just nu. TiddlyDesktop X måste vara igång där, och båda enheterna måste vara i samma nätverk.
 Settings/Devices/HubRefused: ”$1” känner inte längre till denna enhet. Koppla från och anslut igen med en ny kod.
 Settings/Devices/How: För att synkronisera en wiki öppnar du ''avancerat'' i wikilistan och väljer ''synkronisera''.
 Settings/Devices/Now: Synkronisera nu
@@ -276,7 +276,7 @@ Settings/Devices/Name: Namn på denna enhet
 Settings/Devices/Folder: Mapp för wikier från andra enheter
 Settings/Devices/Choose: Välj en annan mapp…
 Settings/Devices/Port: De andra enheterna når denna dator på port $1 (TCP, och UDP för att hitta den). Om en brandvägg frågar, tillåt det för privata nätverk.
-Settings/Devices/Phone: På en telefon synkroniseras wikier så länge TiddlyDesktop är öppet.
+Settings/Devices/Phone: På en telefon synkroniseras wikier så länge TiddlyDesktop X är öppet.
 
 Settings/Earlier: Tidigare TiddlyDesktop
 Settings/Earlier/Text: Wikilistan från ett tidigare TiddlyDesktop kan tas över, med titlar, bilder, taggar och inställningar. Det som redan finns här blir kvar som det är, och där ändras ingenting.
@@ -287,7 +287,7 @@ Settings/Earlier/Added: Nytt i listan: $1
 Settings/Earlier/Same: Det fanns inga nya wikier i den.
 
 Settings/Flags: Chromium-flaggor
-Settings/Flags/Text: Med dessa flaggor styr du Chromium, webbläsaren i ~TiddlyDesktop.
+Settings/Flags/Text: Med dessa flaggor styr du Chromium, webbläsaren i ~TiddlyDesktop X.
 Settings/Flags/Reference: Lista över Chromium-flaggor
 Settings/Flags/Open: Öppna Chromium-flaggor
 
@@ -301,15 +301,15 @@ Settings/Folders/Variable: från $1
 Settings/Folders/Editions: Utgåvor är wikimappar att börja med. De finns bland mallarna under ”Skapa ny wiki”.
 
 Settings/Keys: Sökning och anteckningar
-Settings/Keys/Text: Dessa kortkommandon fungerar i alla program så länge ~TiddlyDesktop är igång. Sökningen går igenom tiddlers i alla wikier i listan, öppna eller inte. En ny anteckning hamnar i wikilistans inkorg.
+Settings/Keys/Text: Dessa kortkommandon fungerar i alla program så länge ~TiddlyDesktop X är igång. Sökningen går igenom tiddlers i alla wikier i listan, öppna eller inte. En ny anteckning hamnar i wikilistans inkorg.
 Settings/Keys/Search: Sök
 Settings/Keys/Note: Ny anteckning
 Settings/Keys/Taken: Ett annat program använder redan detta kortkommando, eller så ger denna skrivbordsmiljö inga kortkommandon till program.
 Settings/Keys/Unknown: Detta är inget kortkommando.
-Settings/Keys/Background: Låt TiddlyDesktop vara igång i meddelandefältet när det sista fönstret stängs
-Settings/Keys/Linux: En del skrivbordsmiljöer för Linux, till exempel Hyprland och Sway, sköter alla kortkommandon i sina egna inställningar. Koppla dem där till `tiddlydesktop-quicksilver --search` och `tiddlydesktop-quicksilver --note`.
+Settings/Keys/Background: Låt TiddlyDesktop X vara igång i meddelandefältet när det sista fönstret stängs
+Settings/Keys/Linux: En del skrivbordsmiljöer för Linux, till exempel Hyprland och Sway, sköter alla kortkommandon i sina egna inställningar. Koppla dem där till `tiddlydesktop-x --search` och `tiddlydesktop-x --note`.
 Settings/Keys/PhoneSearch: Sökfältet i wikilistan söker i tiddlers i alla wikier i listan, öppna eller inte.
-Settings/Keys/PhoneNote: Nya anteckningar hamnar i wikilistans inkorg. Dela text eller en bild från valfri app med ~TiddlyDesktop, lägg widgeten ”Ny anteckning” på startskärmen eller håll fingret på ikonen för ~TiddlyDesktop en stund.
+Settings/Keys/PhoneNote: Nya anteckningar hamnar i wikilistans inkorg. Dela text eller en bild från valfri app med ~TiddlyDesktop X, lägg widgeten ”Ny anteckning” på startskärmen eller håll fingret på ikonen för ~TiddlyDesktop X en stund.
 
 Settings/Look: Utseende
 Settings/Look/OldBrowser: Webbläsarmotorn på denna enhet är för gammal för det nya utseendet, så du ser utseendet från tidigare versioner. En uppdatering av ”Android System WebView” eller Chrome från Play Butik ändrar på det.
@@ -342,14 +342,14 @@ Settings/Templates/Patterns: Källan måste ha någon av dessa former:
 Settings/Templates/Examples: Exempel:
 
 Settings/UserConfig: Konfigurationsmapp
-Settings/UserConfig/Text: I denna mapp sparar ~TiddlyDesktop sin konfiguration. Undermappen `user-config-tiddlywiki` innehåller backstage-wikin. Om du har problem med ~TiddlyDesktop kan du ta bort hela konfigurationsmappen. Då börjar ~TiddlyDesktop om med standardinställningarna.
+Settings/UserConfig/Text: I denna mapp sparar ~TiddlyDesktop X sin konfiguration. Undermappen `user-config-tiddlywiki` innehåller backstage-wikin. Om du har problem med ~TiddlyDesktop X kan du ta bort hela konfigurationsmappen. Då börjar ~TiddlyDesktop X om med standardinställningarna.
 Settings/UserConfig/Open: Öppna konfigurationsmappen
 
 Settings/WikiListTitle: Rubrik på fönstret med wikilistan
 
 Settings/Outside: Länkar och webbsidor
 Settings/Outside/Text: Kuvertet bredvid en tiddler som du har hittat kopierar dess adress. I ett mejl, en kalender eller en uppgiftslista är adressen en länk som öppnar tiddlern, på varje enhet som har en wiki med samma namn i sin lista.
-Settings/Outside/Open: Öppna sådana länkar från andra program med TiddlyDesktop
+Settings/Outside/Open: Öppna sådana länkar från andra program med TiddlyDesktop X
 Settings/Outside/Page: Spara webbsidor
 Settings/Outside/PageText: Skapa ett nytt bokmärke i din webbläsare och klistra in den här adressen i det. När du klickar på bokmärket öppnas en ny anteckning med sidan du läser och det du har markerat där.
 Settings/Outside/Copy: Kopiera adressen till bokmärket
@@ -363,8 +363,8 @@ Settings/Permissions/Password: Dess lösenord är sparat.
 Settings/Permissions/TakeBack: Ta tillbaka
 Settings/Permissions/None: Du har inte tillåtit något ännu.
 
-Settings/Newer: Säg till när det finns en ny version av TiddlyDesktop
-Settings/NewerHint: TiddlyDesktop frågar GitHub om det en gång om dagen. Det hämtar eller installerar aldrig något av sig självt.
+Settings/Newer: Säg till när det finns en ny version av TiddlyDesktop X
+Settings/NewerHint: TiddlyDesktop X frågar GitHub om det en gång om dagen. Det hämtar eller installerar aldrig något av sig självt.
 
 Settings/Start: Start och meddelandefält
 Settings/Start/List: Visa även wikilistan när wikier öppnas vid start
@@ -374,21 +374,21 @@ Settings/Start/Tray: Visa en ikon i meddelandefältet, på en Mac i menyraden
 Settings/Writing: Skrivande
 Settings/Writing/Spelling: Kontrollera stavningen
 Settings/Writing/SpellingHint: Ord som kan vara felstavade stryks under, i alla wikier. Högerklicka på ett av dem för att se förslag.
-Settings/Writing/Languages: Stavningen kontrolleras på dessa språk. Webbläsaren i ~TiddlyDesktop hämtar en ordlista för vart och ett av dem från Google.
+Settings/Writing/Languages: Stavningen kontrolleras på dessa språk. Webbläsaren i ~TiddlyDesktop X hämtar en ordlista för vart och ett av dem från Google.
 Settings/Writing/Add: Lägg till ett språk…
 Settings/Writing/Phone: På en telefon är det Android som kontrollerar stavningen. Du kan stänga av det i Androids inställningar.
 
-Help/Window: Hjälp för TiddlyDesktop
+Help/Window: Hjälp för TiddlyDesktop X
 Help/Select: Välj ett ämne i innehållsförteckningen. Klicka på pilen för att fälla ut ett ämne.
 Help/Introduction: Introduktion
-Help/Introduction/Version: Detta är TiddlyDesktop version $1
+Help/Introduction/Version: Detta är TiddlyDesktop X version $1
 Help/Usage: Användning
 Help/Backups: Säkerhetskopior
 Help/Internals: Intern uppbyggnad
 Help/Development: Utveckling
 
-Backstage/Title: ~TiddlyDesktop Backstage
-Backstage/Subtitle: bakom kulisserna i ~TiddlyDesktop
+Backstage/Title: ~TiddlyDesktop X Backstage
+Backstage/Subtitle: bakom kulisserna i ~TiddlyDesktop X
 Backstage/ThisFolder: denna mapp
 
 App/OK: OK
@@ -499,8 +499,8 @@ App/Wiki/NotAttached: ”$1” kunde inte kopieras till mappen ”files” i den
 App/Wiki/StillNotSaved: Wikin har inte sparats.
 
 App/NoPage: Denna version har ingen sida för $1
-App/NoPageHint: Chromiums flaggor fungerar ändå: lägg till dem på kommandoraden när du startar TiddlyDesktop, till exempel --force-device-scale-factor=1.5
-App/NoSandbox: TiddlyDesktop håller varje wiki åtskild från resten av din dator. Ditt system tillåter inte det för ett program i denna mapp, så TiddlyDesktop har inte startat. Installera .deb-paketet i stället, eller tillåt det en gång med den här raden i en terminal:
+App/NoPageHint: Chromiums flaggor fungerar ändå: lägg till dem på kommandoraden när du startar TiddlyDesktop X, till exempel --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop X håller varje wiki åtskild från resten av din dator. Ditt system tillåter inte det för ett program i denna mapp, så TiddlyDesktop X har inte startat. Installera .deb-paketet i stället, eller tillåt det en gång med den här raden i en terminal:
 
 App/Changed/Outside: ”$1” har ändrats utanför detta fönster.
 App/Changed/OutsideHint: Ladda om wikin för att se ändringarna. Om du fortsätter utan dem slås de samman med dina när du sparar.
@@ -547,7 +547,7 @@ App/Copy/Nothing: Det finns inget att kopiera på $1
 App/Copy/NoWiki: Det finns ingen TiddlyWiki på $1
 App/Copy/Answered: $1 svarade med $2
 App/Copy/NotReached: $1 kunde inte nås.
-App/Copy/Offline: tiddlywiki.com kunde inte nås, så den nya wikin använder den TiddlyWiki som följer med TiddlyDesktop, version $1.
+App/Copy/Offline: tiddlywiki.com kunde inte nås, så den nya wikin använder den TiddlyWiki som följer med TiddlyDesktop X, version $1.
 App/Copy/NoWikiAt: Det finns ingen wiki på $1
 App/Copy/NoList: Det finns ingen wikilista från TiddlyDesktop i den här mappen.
 App/Copy/NoCredentials: Filen med inloggningsuppgifter finns inte: $1
@@ -578,9 +578,9 @@ App/Make/NoPlugin: Det finns inget insticksprogram $1
 App/Make/Stopped: TiddlyWiki avslutades under starten
 
 App/Phone/AccessTitle: Åtkomst till dina filer
-App/Phone/AccessText: Dina wikier är vanliga filer på denna enhet, var du än har dem. För att kunna öppna och spara dem där behöver TiddlyDesktop åtkomst till alla filer.
+App/Phone/AccessText: Dina wikier är vanliga filer på denna enhet, var du än har dem. För att kunna öppna och spara dem där behöver TiddlyDesktop X åtkomst till alla filer.
 App/Phone/AccessYes: Till inställningar
-App/Phone/NoAccess: TiddlyDesktop har inte åtkomst till dina filer.
+App/Phone/NoAccess: TiddlyDesktop X har inte åtkomst till dina filer.
 App/Phone/NoPath: Denna fil finns inte på själva enheten, så den kan inte öppnas härifrån. Kopiera den till enheten först.
 App/Phone/Missing: Den har flyttats, bytt namn eller tagits bort, eller så sitter minneskortet som den ligger på inte i enheten.
 App/Phone/Closed: Denna wiki är inte öppen längre.
@@ -616,9 +616,9 @@ App/Phone/LinkToWiki: Länk till annan wiki
 App/Phone/SearchWikis: Sök i dina andra wikier
 App/Phone/LinkCopied: Länk kopierad
 App/Phone/PullHint: Dra nedåt längst upp i en wiki för att söka i den eller ändra storleken
-App/Phone/NoHelper: TiddlyDesktops hjälpprocess startar inte på denna enhet.
+App/Phone/NoHelper: TiddlyDesktop X hjälpprocess startar inte på denna enhet.
 App/Phone/Location: Får ”$1” se var du är?
-App/Phone/NoLocation: Android talar inte om för TiddlyDesktop var du är. Slå på plats i Androids inställningar och tillåt den för denna app.
+App/Phone/NoLocation: Android talar inte om för TiddlyDesktop X var du är. Slå på plats i Androids inställningar och tillåt den för denna app.
 
 App/Sync/NotUnicode: Denna wiki är inte skriven i UTF-8, så den kan inte synkroniseras. Öppna den och spara den en gång.
 App/Sync/NotAWiki: Det som den andra enheten har skickat är ingen TiddlyWiki.
@@ -626,7 +626,7 @@ App/Sync/PortTaken: Ett annat program använder redan port $1.
 App/Sync/OtherKind: Den andra enheten har skickat en annan sorts wiki än denna. Inget har ändrats.
 App/Sync/TooMany: Det är för mycket för en dag. Den andra enheten får lägga till högst $1.
 App/Sync/NoLink: Denna wiki synkroniseras inte längre.
-App/Sync/OtherVersion: De två enheterna har olika versioner av TiddlyDesktop som inte förstår varandra. Uppdatera båda.
+App/Sync/OtherVersion: De två enheterna har olika versioner av TiddlyDesktop X som inte förstår varandra. Uppdatera båda.
 App/Sync/Away: ”$1” kan inte nås just nu.
 App/Sync/WrongThere: Något gick fel på ”$1”. Försök igen.
 App/Sync/Missing: Denna wiki hittades inte.
@@ -642,7 +642,7 @@ App/Sync/TooLate: Koden användes inte inom fem minuter.
 App/Sync/Broken: Anslutningen bröts. Försök igen med en ny kod.
 App/Sync/Refused: Anslutningen tilläts inte på datorn.
 App/Sync/RefusedThere: Anslutningen tilläts inte på den andra enheten.
-App/Sync/NoCode: Detta är ingen kod från TiddlyDesktop.
+App/Sync/NoCode: Detta är ingen kod från TiddlyDesktop X.
 App/Sync/CodeUsed: Denna kod har redan använts eller är för gammal. Skapa en ny.
 App/Sync/ScanHint: Välj ”Inställningar”, ”Enheter”, ”Lägg till enhet” på datorn och håll kameran över koden.
-App/Sync/NoCamera: TiddlyDesktop kan inte använda kameran. Kopiera i stället koden på datorn, skicka den till denna enhet och klistra in den här.
+App/Sync/NoCamera: TiddlyDesktop X kan inte använda kameran. Kopiera i stället koden på datorn, skicka den till denna enhet och klistra in den här.

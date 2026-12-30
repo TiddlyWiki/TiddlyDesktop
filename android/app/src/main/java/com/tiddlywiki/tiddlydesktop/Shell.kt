@@ -354,7 +354,7 @@ object Shell {
                 view.requestFocus()
                 view.post { (app.getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager).showSoftInput(view, 0) }
             }
-            "quicksilver-ready" -> Notes.deliver()
+            "tiddlydesktop-x-ready" -> Notes.deliver()
             "restart" -> restart()
             "open" -> open(from.screen, first!!, if (args.isNull(2)) null else args.getString(2))
             "drop" -> args.getJSONArray(1).let { for (i in 0 until it.length()) open(from.screen, it.getString(i)) }
@@ -375,7 +375,7 @@ object Shell {
             "link-found" -> args.getJSONObject(1).let { looking.remove(it.getInt("n"))?.invoke(it.getJSONArray("hits")) }
             "clone" -> clone(from, first!!, args.getString(2))
             "create" -> create(from, first!!, args.getString(2))
-            "settings" -> { Options.remember(args.getJSONObject(1).optJSONObject("quicksilver")); inLine { Brain.call("state", mapOf("section" to "settings", "value" to args.getJSONObject(1))) } }
+            "settings" -> { Options.remember(args.getJSONObject(1).optJSONObject("own")); inLine { Brain.call("state", mapOf("section" to "settings", "value" to args.getJSONObject(1))) } }
             // The backstage wiki has started, or speaks another language now
             "language" -> args.getJSONObject(1).let { speech -> later { Speech.use(speech); NoteWidget.refresh(app); quietly { Brain.call("language", text = speech.toString()) } } }
             // The colour of our pages, for the space around them and before they are there

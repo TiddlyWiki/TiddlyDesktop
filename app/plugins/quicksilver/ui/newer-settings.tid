@@ -1,9 +1,0 @@
-title: $:/Quicksilver/ui/newer-settings
-
-<$list filter="[{$:/temp/Quicksilver/newer!!possible}match[yes]]" variable="ignore">
-
-<$checkbox tiddler="$:/config/Quicksilver/Newer" field="text" checked="yes" unchecked="no" default="yes"> <$text text={{$:/language/TiddlyDesktop/Settings/Newer}}/></$checkbox>
-
-<span class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Settings/NewerHint}}/></span>
-
-</$list>

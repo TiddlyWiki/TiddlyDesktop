@@ -45,7 +45,7 @@ Row/Advanced: उन्नत
 Row/Version: TiddlyWiki $1
 Row/VersionClassic: TiddlyWiki Classic $1
 Row/Update: अपडेट करें
-Row/UpdateHint: इस विकि को TiddlyDesktop के TiddlyWiki पर अपडेट करें
+Row/UpdateHint: इस विकि को TiddlyDesktop X के TiddlyWiki पर अपडेट करें
 
 Advanced/EnableBackups: बैकअप चालू करें
 Advanced/RevealBackups: बैकअप दिखाएं
@@ -79,7 +79,7 @@ Plugins/Older: इस विकि में TiddlyWiki $1 है, और यह
 Plugins/Apply: बदलाव लागू करें ($1)
 Plugins/UpdateAll: सभी अपडेट करें ($1)
 
-Newer/Available: TiddlyDesktop $1 उपलब्ध है
+Newer/Available: TiddlyDesktop X $1 उपलब्ध है
 Newer/See: देखें कि नया क्या है
 Newer/Skip: यह संस्करण छोड़ें
 
@@ -227,7 +227,7 @@ Sync/Changed: इस बीच कुछ बदल गया है। इन्
 Sync/Done: आपका चुना हुआ वर्शन लागू हो गया है। अब दोनों डिवाइस पर सब कुछ एक जैसा है।
 Sync/Beside: अब दोनों डिवाइस पर सब कुछ एक जैसा है। दूसरा वर्शन कंप्यूटर पर एक अलग फ़ाइल में है: $1
 
-Settings/Window: TiddlyDesktop की सेटिंग
+Settings/Window: TiddlyDesktop X की सेटिंग
 Settings/Version: वर्शन $1
 Settings/Missing: यह tiddler मौजूद नहीं है।
 Settings/ResetToDefault: डिफ़ॉल्ट पर रीसेट करें
@@ -244,7 +244,7 @@ Settings/Devices/Add: डिवाइस जोड़ें…
 Settings/Devices/AddHint: यह कंप्यूटर बीच में रहता है और बाकी सभी डिवाइस इसी के साथ सिंक होते हैं। इसके लिए वह कंप्यूटर सबसे अच्छा है जो सबसे ज़्यादा चालू रहता है।
 Settings/Devices/Join: कंप्यूटर से कनेक्ट करें…
 Settings/Devices/JoinHint: कोई दूसरा कंप्यूटर बीच में रहता है। पहले वहां “डिवाइस जोड़ें” चुनें।
-Settings/Devices/Scan: अपने फ़ोन पर TiddlyDesktop से यह कोड स्कैन करें: “सेटिंग”, “डिवाइस”, “कंप्यूटर से कनेक्ट करें”। किसी दूसरे कंप्यूटर के लिए कोड कॉपी करें और उसे वहां चिपकाएं।
+Settings/Devices/Scan: अपने फ़ोन पर TiddlyDesktop X से यह कोड स्कैन करें: “सेटिंग”, “डिवाइस”, “कंप्यूटर से कनेक्ट करें”। किसी दूसरे कंप्यूटर के लिए कोड कॉपी करें और उसे वहां चिपकाएं।
 Settings/Devices/OneTime: यह कोड सिर्फ़ एक डिवाइस के लिए है और पांच मिनट तक काम करता है।
 Settings/Devices/CopyCode: कोड कॉपी करें
 Settings/Devices/Copied: कॉपी हो गया
@@ -265,7 +265,7 @@ Settings/Devices/LastSeen: पिछली बार कनेक्ट हु�
 Settings/Devices/Count/one: $1 विकि
 Settings/Devices/Count/other: $1 विकि
 Settings/Devices/Hub: यह डिवाइस “$1” के साथ सिंक होता है।
-Settings/Devices/HubAway: अभी “$1” तक नहीं पहुंचा जा सकता। वहां TiddlyDesktop चालू होना चाहिए और दोनों डिवाइस एक ही नेटवर्क में होने चाहिए।
+Settings/Devices/HubAway: अभी “$1” तक नहीं पहुंचा जा सकता। वहां TiddlyDesktop X चालू होना चाहिए और दोनों डिवाइस एक ही नेटवर्क में होने चाहिए।
 Settings/Devices/HubRefused: “$1” की सूची में यह डिवाइस अब नहीं है। डिसकनेक्ट करें और नए कोड से फिर से कनेक्ट करें।
 Settings/Devices/How: किसी विकि को सिंक करने के लिए, विकि सूची में ''उन्नत'' खोलें और ''सिंक करें'' चुनें।
 Settings/Devices/Now: अभी सिंक करें
@@ -276,7 +276,7 @@ Settings/Devices/Name: इस डिवाइस का नाम
 Settings/Devices/Folder: दूसरे डिवाइस से आने वाले विकियों का फ़ोल्डर
 Settings/Devices/Choose: दूसरा फ़ोल्डर चुनें…
 Settings/Devices/Port: दूसरे डिवाइस पोर्ट $1 से इस कंप्यूटर तक पहुंचते हैं (TCP, और इसे ढूंढने के लिए UDP)। अगर फ़ायरवॉल पूछे, तो निजी नेटवर्क के लिए अनुमति दें।
-Settings/Devices/Phone: फ़ोन पर विकि तभी सिंक होते हैं जब TiddlyDesktop खुला हो।
+Settings/Devices/Phone: फ़ोन पर विकि तभी सिंक होते हैं जब TiddlyDesktop X खुला हो।
 
 Settings/Earlier: पहले वाला TiddlyDesktop
 Settings/Earlier/Text: पहले वाले TiddlyDesktop की विकि सूची शीर्षक, तस्वीरों, टैग और सेटिंग के साथ यहां लाई जा सकती है। जो यहां पहले से है वह वैसा ही रहता है, और वहां कुछ नहीं बदलता।
@@ -287,7 +287,7 @@ Settings/Earlier/Added: सूची में नया: $1
 Settings/Earlier/Same: उसमें कोई नया विकि नहीं था।
 
 Settings/Flags: Chromium फ़्लैग
-Settings/Flags/Text: इन फ़्लैग से Chromium को कंट्रोल किया जाता है, जो ~TiddlyDesktop के अंदर का ब्राउज़र है।
+Settings/Flags/Text: इन फ़्लैग से Chromium को कंट्रोल किया जाता है, जो ~TiddlyDesktop X के अंदर का ब्राउज़र है।
 Settings/Flags/Reference: Chromium फ़्लैग की सूची
 Settings/Flags/Open: Chromium फ़्लैग खोलें
 
@@ -301,15 +301,15 @@ Settings/Folders/Variable: $1 से
 Settings/Folders/Editions: संस्करण शुरुआत करने के लिए बने विकि फ़ोल्डर हैं। वे “नया विकि बनाएं” के टेंप्लेट में हैं।
 
 Settings/Keys: खोज और नोट
-Settings/Keys/Text: जब तक ~TiddlyDesktop चल रहा है, ये शॉर्टकट हर प्रोग्राम में काम करते हैं। खोज, सूची के सभी विकियों के tiddlers में होती है, चाहे वे खुले हों या नहीं। नया नोट विकि सूची के इनबॉक्स में जाता है।
+Settings/Keys/Text: जब तक ~TiddlyDesktop X चल रहा है, ये शॉर्टकट हर प्रोग्राम में काम करते हैं। खोज, सूची के सभी विकियों के tiddlers में होती है, चाहे वे खुले हों या नहीं। नया नोट विकि सूची के इनबॉक्स में जाता है।
 Settings/Keys/Search: खोजें
 Settings/Keys/Note: नया नोट
 Settings/Keys/Taken: यह शॉर्टकट पहले से किसी दूसरे प्रोग्राम के पास है या यह डेस्कटॉप, प्रोग्रामों को शॉर्टकट नहीं देता।
 Settings/Keys/Unknown: यह शॉर्टकट नहीं है।
-Settings/Keys/Background: आखिरी विंडो बंद होने पर भी TiddlyDesktop को सिस्टम ट्रे में चालू रखें
-Settings/Keys/Linux: कुछ Linux डेस्कटॉप, जैसे Hyprland और Sway, सभी शॉर्टकट अपनी ही सेटिंग में रखते हैं। वहां शॉर्टकट को `tiddlydesktop-quicksilver --search` और `tiddlydesktop-quicksilver --note` से जोड़ें।
+Settings/Keys/Background: आखिरी विंडो बंद होने पर भी TiddlyDesktop X को सिस्टम ट्रे में चालू रखें
+Settings/Keys/Linux: कुछ Linux डेस्कटॉप, जैसे Hyprland और Sway, सभी शॉर्टकट अपनी ही सेटिंग में रखते हैं। वहां शॉर्टकट को `tiddlydesktop-x --search` और `tiddlydesktop-x --note` से जोड़ें।
 Settings/Keys/PhoneSearch: विकि सूची का खोज फ़ील्ड, सूची के सभी विकियों के tiddlers में खोजता है, चाहे वे खुले हों या नहीं।
-Settings/Keys/PhoneNote: नए नोट विकि सूची के इनबॉक्स में जाते हैं। किसी भी ऐप्लिकेशन से टेक्स्ट या तस्वीर ~TiddlyDesktop के साथ शेयर करें, अपनी होम स्क्रीन पर “नया नोट” विजेट लगाएं या ~TiddlyDesktop के आइकॉन को थोड़ी देर दबाकर रखें।
+Settings/Keys/PhoneNote: नए नोट विकि सूची के इनबॉक्स में जाते हैं। किसी भी ऐप्लिकेशन से टेक्स्ट या तस्वीर ~TiddlyDesktop X के साथ शेयर करें, अपनी होम स्क्रीन पर “नया नोट” विजेट लगाएं या ~TiddlyDesktop X के आइकॉन को थोड़ी देर दबाकर रखें।
 
 Settings/Look: रंग-रूप
 Settings/Look/OldBrowser: इस डिवाइस का ब्राउज़र इंजन नए रंग-रूप के लिए बहुत पुराना है, इसलिए आपको पुराने वर्शन का रंग-रूप दिख रहा है। Play Store से “Android System WebView” या Chrome को अपडेट करने पर यह बदल जाएगा।
@@ -342,14 +342,14 @@ Settings/Templates/Patterns: स्रोत इनमें से किसी
 Settings/Templates/Examples: उदाहरण:
 
 Settings/UserConfig: उपयोगकर्ता कॉन्फ़िगरेशन फ़ोल्डर
-Settings/UserConfig/Text: इस फ़ोल्डर में ~TiddlyDesktop अपना अंदरूनी कॉन्फ़िगरेशन रखता है। इसके सबफ़ोल्डर `user-config-tiddlywiki` में बैकस्टेज विकि है। अगर आपको ~TiddlyDesktop में समस्याएं आ रही हैं, तो पूरा कॉन्फ़िगरेशन फ़ोल्डर मिटाकर आप ~TiddlyDesktop को डिफ़ॉल्ट सेटिंग पर रीसेट कर सकते हैं।
+Settings/UserConfig/Text: इस फ़ोल्डर में ~TiddlyDesktop X अपना अंदरूनी कॉन्फ़िगरेशन रखता है। इसके सबफ़ोल्डर `user-config-tiddlywiki` में बैकस्टेज विकि है। अगर आपको ~TiddlyDesktop X में समस्याएं आ रही हैं, तो पूरा कॉन्फ़िगरेशन फ़ोल्डर मिटाकर आप ~TiddlyDesktop X को डिफ़ॉल्ट सेटिंग पर रीसेट कर सकते हैं।
 Settings/UserConfig/Open: उपयोगकर्ता कॉन्फ़िगरेशन फ़ोल्डर खोलें
 
 Settings/WikiListTitle: विकि सूची की विंडो का शीर्षक
 
 Settings/Outside: लिंक और वेब पेज
 Settings/Outside/Text: खोज में मिले tiddler के बगल का लिफ़ाफ़ा उसका पता कॉपी करता है। ईमेल, कैलेंडर या कार्य सूची में यह पता एक लिंक है, जो हर उस डिवाइस पर tiddler खोलता है जिसकी सूची में उसी नाम का विकि है।
-Settings/Outside/Open: दूसरे प्रोग्रामों के ऐसे लिंक TiddlyDesktop में खोलें
+Settings/Outside/Open: दूसरे प्रोग्रामों के ऐसे लिंक TiddlyDesktop X में खोलें
 Settings/Outside/Page: वेब पेज सहेजें
 Settings/Outside/PageText: अपने ब्राउज़र में नया बुकमार्क बनाएँ और उसमें यह पता चिपकाएँ। बुकमार्क पर क्लिक करने से एक नया नोट खुलता है, जिसमें वह पेज होता है जिसे आप पढ़ रहे हैं और वह भी जो आपने वहाँ चुना है।
 Settings/Outside/Copy: बुकमार्क के लिए पता कॉपी करें
@@ -363,8 +363,8 @@ Settings/Permissions/Password: इसका पासवर्ड याद र�
 Settings/Permissions/TakeBack: वापस लें
 Settings/Permissions/None: आपने अभी तक कोई अनुमति नहीं दी है।
 
-Settings/Newer: TiddlyDesktop का नया संस्करण आने पर मुझे बताएँ
-Settings/NewerHint: TiddlyDesktop इसके लिए दिन में एक बार GitHub से पूछता है। यह अपने आप कभी कुछ डाउनलोड या इंस्टॉल नहीं करता।
+Settings/Newer: TiddlyDesktop X का नया संस्करण आने पर मुझे बताएँ
+Settings/NewerHint: TiddlyDesktop X इसके लिए दिन में एक बार GitHub से पूछता है। यह अपने आप कभी कुछ डाउनलोड या इंस्टॉल नहीं करता।
 
 Settings/Start: शुरुआत और सिस्टम ट्रे
 Settings/Start/List: शुरू होने पर विकि खुलें, तब भी विकि सूची दिखाएँ
@@ -374,21 +374,21 @@ Settings/Start/Tray: सिस्टम ट्रे में, या Mac क�
 Settings/Writing: लिखना
 Settings/Writing/Spelling: वर्तनी जाँचें
 Settings/Writing/SpellingHint: सभी विकियों में उन शब्दों के नीचे रेखा दिखती है जिनकी वर्तनी ग़लत हो सकती है। सुझाव देखने के लिए ऐसे शब्द पर राइट क्लिक करें।
-Settings/Writing/Languages: इन भाषाओं की वर्तनी जाँची जाती है। ~TiddlyDesktop के अंदर का ब्राउज़र इनमें से हर एक के लिए Google से शब्दकोश लाता है।
+Settings/Writing/Languages: इन भाषाओं की वर्तनी जाँची जाती है। ~TiddlyDesktop X के अंदर का ब्राउज़र इनमें से हर एक के लिए Google से शब्दकोश लाता है।
 Settings/Writing/Add: भाषा जोड़ें…
 Settings/Writing/Phone: फ़ोन पर वर्तनी की जाँच Android करता है। आप इसे Android की सेटिंग में बंद कर सकते हैं।
 
-Help/Window: TiddlyDesktop की सहायता
+Help/Window: TiddlyDesktop X की सहायता
 Help/Select: विषय-सूची में से कोई विषय चुनें। किसी विषय को खोलने के लिए तीर पर क्लिक करें।
 Help/Introduction: परिचय
-Help/Introduction/Version: यह TiddlyDesktop का वर्शन $1 है
+Help/Introduction/Version: यह TiddlyDesktop X का वर्शन $1 है
 Help/Usage: इस्तेमाल
 Help/Backups: बैकअप
 Help/Internals: अंदरूनी जानकारी
 Help/Development: डेवलपमेंट
 
-Backstage/Title: ~TiddlyDesktop का बैकस्टेज
-Backstage/Subtitle: ~TiddlyDesktop के पर्दे के पीछे
+Backstage/Title: ~TiddlyDesktop X का बैकस्टेज
+Backstage/Subtitle: ~TiddlyDesktop X के पर्दे के पीछे
 Backstage/ThisFolder: यह फ़ोल्डर
 
 App/OK: ठीक है
@@ -499,8 +499,8 @@ App/Wiki/NotAttached: “$1” को इस विकि के “files” फ
 App/Wiki/StillNotSaved: विकि सेव नहीं हुआ है।
 
 App/NoPage: इस वर्शन में $1 के लिए कोई पेज नहीं है
-App/NoPageHint: Chromium के फ़्लैग फिर भी काम करते हैं: TiddlyDesktop शुरू करते समय उन्हें कमांड लाइन में जोड़ें, उदाहरण के लिए --force-device-scale-factor=1.5
-App/NoSandbox: TiddlyDesktop हर विकि को आपके बाकी कंप्यूटर से अलग रखता है। आपका सिस्टम इस फ़ोल्डर में रखे प्रोग्राम को इसकी अनुमति नहीं देता, इसलिए TiddlyDesktop शुरू नहीं हुआ। इसके बजाय .deb पैकेज इंस्टॉल करें, या टर्मिनल में इस लाइन से एक बार अनुमति दें:
+App/NoPageHint: Chromium के फ़्लैग फिर भी काम करते हैं: TiddlyDesktop X शुरू करते समय उन्हें कमांड लाइन में जोड़ें, उदाहरण के लिए --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop X हर विकि को आपके बाकी कंप्यूटर से अलग रखता है। आपका सिस्टम इस फ़ोल्डर में रखे प्रोग्राम को इसकी अनुमति नहीं देता, इसलिए TiddlyDesktop X शुरू नहीं हुआ। इसके बजाय .deb पैकेज इंस्टॉल करें, या टर्मिनल में इस लाइन से एक बार अनुमति दें:
 
 App/Changed/Outside: “$1” को इस विंडो के बाहर बदला गया है।
 App/Changed/OutsideHint: बदलाव देखने के लिए उसे फिर से लोड करें। अगर आप उनके बिना आगे बढ़ते हैं, तो सेव करने पर वे आपके बदलावों के साथ मिला दिए जाएंगे।
@@ -547,7 +547,7 @@ App/Copy/Nothing: $1 पर कॉपी करने के लिए कुछ
 App/Copy/NoWiki: $1 पर कोई TiddlyWiki नहीं है
 App/Copy/Answered: $1 से यह जवाब मिला: $2
 App/Copy/NotReached: $1 तक नहीं पहुंचा जा सका।
-App/Copy/Offline: tiddlywiki.com तक नहीं पहुंचा जा सका, इसलिए नए विकि में वही TiddlyWiki है जो TiddlyDesktop के साथ आता है (वर्शन $1)।
+App/Copy/Offline: tiddlywiki.com तक नहीं पहुंचा जा सका, इसलिए नए विकि में वही TiddlyWiki है जो TiddlyDesktop X के साथ आता है (वर्शन $1)।
 App/Copy/NoWikiAt: $1 पर कोई विकि नहीं है
 App/Copy/NoList: इस फ़ोल्डर में TiddlyDesktop की कोई विकि सूची नहीं है।
 App/Copy/NoCredentials: क्रेडेंशियल वाली फ़ाइल मौजूद नहीं है: $1
@@ -578,9 +578,9 @@ App/Make/NoPlugin: $1 नाम का कोई प्लगइन नहीं
 App/Make/Stopped: TiddlyWiki शुरू होते समय बंद हो गया
 
 App/Phone/AccessTitle: आपकी फ़ाइलों का ऐक्सेस
-App/Phone/AccessText: आपके विकि इस डिवाइस पर मौजूद साधारण फ़ाइलें हैं, चाहे आप उन्हें कहीं भी रखें। उन्हें वहीं खोलने और सेव करने के लिए TiddlyDesktop को सभी फ़ाइलों का ऐक्सेस चाहिए।
+App/Phone/AccessText: आपके विकि इस डिवाइस पर मौजूद साधारण फ़ाइलें हैं, चाहे आप उन्हें कहीं भी रखें। उन्हें वहीं खोलने और सेव करने के लिए TiddlyDesktop X को सभी फ़ाइलों का ऐक्सेस चाहिए।
 App/Phone/AccessYes: सेटिंग पर जाएं
-App/Phone/NoAccess: TiddlyDesktop के पास आपकी फ़ाइलों का ऐक्सेस नहीं है।
+App/Phone/NoAccess: TiddlyDesktop X के पास आपकी फ़ाइलों का ऐक्सेस नहीं है।
 App/Phone/NoPath: यह फ़ाइल इसी डिवाइस पर सेव नहीं है, इसलिए इसे यहां से नहीं खोला जा सकता। पहले इसे डिवाइस पर कॉपी करें।
 App/Phone/Missing: उसे कहीं और ले जाया गया है, उसका नाम बदल दिया गया है, उसे मिटा दिया गया है या उसका कार्ड डिवाइस में नहीं है।
 App/Phone/Closed: यह विकि अब खुला नहीं है।
@@ -616,9 +616,9 @@ App/Phone/LinkToWiki: दूसरे विकि का लिंक
 App/Phone/SearchWikis: अपने दूसरे विकियों में खोजें
 App/Phone/LinkCopied: लिंक कॉपी हो गया
 App/Phone/PullHint: विकि में टेक्स्ट ढूंढने या उसका साइज़ बदलने के लिए उसे ऊपर से नीचे की ओर खींचें
-App/Phone/NoHelper: TiddlyDesktop की सहायक प्रोसेस इस डिवाइस पर शुरू नहीं होती।
+App/Phone/NoHelper: TiddlyDesktop X की सहायक प्रोसेस इस डिवाइस पर शुरू नहीं होती।
 App/Phone/Location: क्या “$1” को यह देखने की अनुमति देनी है कि आप कहां हैं?
-App/Phone/NoLocation: Android, TiddlyDesktop को यह नहीं बता रहा है कि आप कहां हैं। Android की सेटिंग में जगह की जानकारी चालू करें और इस ऐप्लिकेशन को उसकी अनुमति दें।
+App/Phone/NoLocation: Android, TiddlyDesktop X को यह नहीं बता रहा है कि आप कहां हैं। Android की सेटिंग में जगह की जानकारी चालू करें और इस ऐप्लिकेशन को उसकी अनुमति दें।
 
 App/Sync/NotUnicode: यह विकि UTF-8 में नहीं लिखा है, इसलिए इसे सिंक नहीं किया जा सकता। इसे खोलें और एक बार सेव करें।
 App/Sync/NotAWiki: दूसरे डिवाइस ने जो भेजा है, वह TiddlyWiki नहीं है।
@@ -626,7 +626,7 @@ App/Sync/PortTaken: कोई दूसरा प्रोग्राम पो
 App/Sync/OtherKind: दूसरे डिवाइस ने इस विकि से अलग तरह का विकि भेजा है। कुछ भी नहीं बदला गया।
 App/Sync/TooMany: यह एक दिन के लिए बहुत ज़्यादा है। दूसरा डिवाइस एक दिन में ज़्यादा से ज़्यादा $1 जोड़ सकता है।
 App/Sync/NoLink: यह विकि अब सिंक नहीं होता।
-App/Sync/OtherVersion: दोनों डिवाइस पर TiddlyDesktop के अलग-अलग वर्शन हैं, जो एक-दूसरे के साथ काम नहीं करते। दोनों को सबसे नए वर्शन पर अपडेट करें।
+App/Sync/OtherVersion: दोनों डिवाइस पर TiddlyDesktop X के अलग-अलग वर्शन हैं, जो एक-दूसरे के साथ काम नहीं करते। दोनों को सबसे नए वर्शन पर अपडेट करें।
 App/Sync/Away: अभी “$1” तक नहीं पहुंचा जा सकता।
 App/Sync/WrongThere: “$1” पर कोई गड़बड़ी हुई। फिर से कोशिश करें।
 App/Sync/Missing: यह विकि मौजूद नहीं है।
@@ -642,7 +642,7 @@ App/Sync/TooLate: कोड का इस्तेमाल पांच मि�
 App/Sync/Broken: कनेक्शन टूट गया। नए कोड से फिर से कोशिश करें।
 App/Sync/Refused: कंप्यूटर पर इसकी अनुमति नहीं दी गई।
 App/Sync/RefusedThere: दूसरे डिवाइस पर इसकी अनुमति नहीं दी गई।
-App/Sync/NoCode: यह TiddlyDesktop का कोड नहीं है।
+App/Sync/NoCode: यह TiddlyDesktop X का कोड नहीं है।
 App/Sync/CodeUsed: यह कोड पहले ही इस्तेमाल हो चुका है या बहुत पुराना है। नया कोड बनाएं।
 App/Sync/ScanHint: कंप्यूटर पर “सेटिंग”, “डिवाइस”, “डिवाइस जोड़ें” चुनें और कैमरे को कोड के सामने रखें।
-App/Sync/NoCamera: TiddlyDesktop कैमरे का इस्तेमाल नहीं कर सकता। इसके बजाय कंप्यूटर पर कोड कॉपी करें, उसे इस डिवाइस पर भेजें और यहां चिपकाएं।
+App/Sync/NoCamera: TiddlyDesktop X कैमरे का इस्तेमाल नहीं कर सकता। इसके बजाय कंप्यूटर पर कोड कॉपी करें, उसे इस डिवाइस पर भेजें और यहां चिपकाएं।

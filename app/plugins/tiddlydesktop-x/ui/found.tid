@@ -1,0 +1,21 @@
+title: $:/TiddlyDesktop-X/ui/found
+
+\whitespace trim
+<$list filter="[[$:/temp/TiddlyDesktop-X/found]is[tiddler]]" variable="ignore">
+<div class="td-section">
+<h2 class="td-section-title"><$text text={{$:/language/TiddlyDesktop/Found/Title}}/> <span class="tc-muted"><$text text={{$:/temp/TiddlyDesktop-X/found}}/></span></h2>
+<div class="td-card">
+<$list filter="[prefix[$:/temp/TiddlyDesktop-X/found/]sort[title]]">
+<div class="td-found-row">
+<$button class="tc-btn-invisible td-found">
+<$action-sendmessage $message="tiddlydesktop-x-open-found" wiki={{!!wiki}} tiddler={{!!tiddler}}/>
+<span class="td-found-title"><$text text={{!!tiddler}}/></span>
+<span class="td-found-wiki"><$text text={{!!wiki-title}}/></span>
+<span class="td-found-text"><$text text={{!!before}}/><mark><$text text={{!!match}}/></mark><$text text={{!!after}}/></span>
+</$button>
+<$transclude tiddler="$:/TiddlyDesktop-X/ui/copy-link"/>
+</div>
+</$list>
+</div>
+</div>
+</$list>

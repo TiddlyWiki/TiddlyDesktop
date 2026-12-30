@@ -74,9 +74,9 @@ if(group === "start" || group === "start-alone") {
 		fs.writeFileSync(path.join(TIDDLERS, i + ".tid"), "title: " + url + "\ntags: wikilist wikifile\n\n");
 		fs.writeFileSync(path.join(TIDDLERS, i + "s.tid"), "title: $:/TiddlyDesktop/Config/open-at-start/" + url + "\n\nyes");
 	});
-	if(group === "start-alone") { fs.writeFileSync(path.join(TIDDLERS, "l.tid"), "title: $:/config/Quicksilver/ListAtStart\n\nno"); }
+	if(group === "start-alone") { fs.writeFileSync(path.join(TIDDLERS, "l.tid"), "title: $:/config/TiddlyDesktop-X/ListAtStart\n\nno"); }
 	// As the last run has left it
-	fs.writeFileSync(path.join(DATA, "state.json"), JSON.stringify({settings: {atStart: DAILY.map(file => ({path: file, url: require("../src/brain/address").format("file", file)})), quicksilver: {ListAtStart: group === "start-alone" ? "no" : "yes"}}}));
+	fs.writeFileSync(path.join(DATA, "state.json"), JSON.stringify({settings: {atStart: DAILY.map(file => ({path: file, url: require("../src/brain/address").format("file", file)})), own: {ListAtStart: group === "start-alone" ? "no" : "yes"}}}));
 }
 // What an earlier TiddlyDesktop 0.0.22 has left behind: its files, as it writes them. With a folder of its own for the data, it had it in "Default".
 const OLD = path.join(DATA, "Default", "user-config-tiddlywiki"), oldWikis = ["Tagebuch ü #1", "zwei 100%", "bild"].map(name => "wikifile://" + path.join(WORK, name + ".html")), oldFolder = "wikifolder://" + path.join(WORK, "Notizen ü");
@@ -432,7 +432,7 @@ async function look() {
 	ok("the palette can be chosen in the settings", await until(async() => (await seen())[0] === "rgb(244, 244, 244)"), (await seen())[0]);
 	win("backstage://" + settings).close();
 	// The line below the name of a wiki has the buttons beside it. It once went on below them, when a wiki was synced with two devices.
-	const far = "wikifile:///home/somebody/Documents/Wikis/Everything about the garden/Garden.html", link = n => ({title: "$:/temp/Quicksilver/sync-link/" + n, n: String(n), wiki: far, device: "d" + n, name: "Work computer " + n, short: "synced with Work computer " + n, state: "here", waiting: n === 3 ? "2" : "0", decide: "2 tiddlers to decide", asked: "no"});
+	const far = "wikifile:///home/somebody/Documents/Wikis/Everything about the garden/Garden.html", link = n => ({title: "$:/temp/TiddlyDesktop-X/sync-link/" + n, n: String(n), wiki: far, device: "d" + n, name: "Work computer " + n, short: "synced with Work computer " + n, state: "here", waiting: n === 3 ? "2" : "0", decide: "2 tiddlers to decide", asked: "no"});
 	await set({title: far, tags: "wikilist wikifile", text: ""});
 	const outside = "((l, b) => l.children.length > 3 ? [...l.children].map(e => e.getBoundingClientRect()).filter(q => q.width && (q.right > b.right + 1 || q.left < b.left - 15)).length : 'not there')(...(l => [l, l.getBoundingClientRect()])(" + rowOf("garden") + ".querySelector('.td-wiki-where')))";
 	const list = win("backstage://WikiListWindow"), [width, height] = list.getContentSize();
@@ -457,7 +457,7 @@ async function wikilist() {
 	ok("what was typed into the ghost is not lost", await until(() => page("!document.getElementById('td-ghost') && document.querySelector('.td-search input').value === 'typed early'"), 3000));
 	await page("{const i = document.querySelector('.td-search input'); i.value = ''; i.dispatchEvent(new Event('input')); 1}");
 	ok("search", await until(() => page("!!" + row(url)), 3000));
-	ok("the window has its original title", await until(() => win(LIST).getTitle() === "TiddlyDesktop – Main", 2000), win(LIST).getTitle());
+	ok("the window has its original title, with the name of this program", await until(() => win(LIST).getTitle() === "TiddlyDesktop X – Main", 2000), win(LIST).getTitle());
 	ok("wiki titles are only text", await page("!window.pwned && !document.querySelector('.td-wiki-title img')"));
 	ok("the title comes from the wiki", await until(() => page("(" + row(url) + ").querySelector('.td-wiki-title').textContent.includes('My TiddlyWiki')"), 8000));
 	const first = recordOf(seeded);
@@ -671,7 +671,7 @@ async function languages() {
 	const S = "$:/TiddlyDesktop/Settings";
 	await page("[...document.querySelectorAll('.td-toolbar button')].find(b => b.textContent.trim() === 'Einstellungen').click(); 1");
 	ok("the settings", await sees(S, "/Sicherungen/.test(document.body.innerText) && document.documentElement.lang === 'de-DE'"));
-	ok("and their title", await until(() => win("backstage://" + S).getTitle() === "TiddlyDesktop-Einstellungen", 2000), win("backstage://" + S).getTitle());
+	ok("and their title", await until(() => win("backstage://" + S).getTitle() === "TiddlyDesktop-X-Einstellungen", 2000), win("backstage://" + S).getTitle());
 	ok("the menu of the tray icon", await until(() => /Einstellungen/.test(tray()), 3000), tray());
 	await sees(S, "[...document.querySelectorAll('.tc-table-of-contents a')].find(a => a.textContent.trim() === 'Aussehen').click() || 1");
 	await sees(S, "{ const s = [...document.querySelectorAll('.td-setting select')].find(e => e.value.startsWith('$:/languages/')); s.value = '$:/languages/en-GB'; s.dispatchEvent(new Event('change', {bubbles: true})); 1 }");
@@ -686,7 +686,7 @@ async function languages() {
 	const usual = win(LIST).getContentSize(), menus = "document.querySelectorAll('.td-toolbar .tc-drop-down')", outside = [];
 	for(const [name, look] of [["fr-FR", "original"], ["fr-FR", "automatic"], ["he-IL", "original"], ["he-IL", "automatic"]]) {
 		await choose(name);
-		await back("$tw.wiki.addTiddler({title: '$:/config/Quicksilver/Look', text: '" + look + "'}); 1");
+		await back("$tw.wiki.addTiddler({title: '$:/config/TiddlyDesktop-X/Look', text: '" + look + "'}); 1");
 		await until(async() => await page("getComputedStyle(document.querySelector('.td-toolbar')).display === 'flex'") === (look !== "original"), 3000);
 		await until(async() => (await html()).startsWith(name));
 		for(const width of [980, 430]) {
@@ -752,7 +752,7 @@ async function lifecycle() {
 	ok("and stays hidden", booted && !win("backstage").isVisible());
 	ok("the wiki goes on the list", await until(() => onDisk("title: " + url), 5000));
 	const item = label => shell.tray.menu.items.find(i => i.label === label), HELP = "backstage://$:/TiddlyDesktop/Help", SETTINGS = "backstage://$:/TiddlyDesktop/Settings", up = name => until(() => shell.family.has(name) && win(name).isVisible(), 5000);
-	ok("the tray has its menu", await until(() => shell.tray, 3000) && shell.tray.menu.items.map(i => i.type === "separator" ? "-" : i.label).join("|") === "TiddlyDesktop v" + app.getVersion() + "|Wiki List|Search|New Note|Settings|-|Help|-|Quit");
+	ok("the tray has its menu", await until(() => shell.tray, 3000) && shell.tray.menu.items.map(i => i.type === "separator" ? "-" : i.label).join("|") === "TiddlyDesktop X v" + app.getVersion() + "|Wiki List|Search|New Note|Settings|-|Help|-|Quit");
 	item("Settings").click();
 	item("Help").click();
 	ok("Settings and Help open from the tray", await up(SETTINGS) && await up(HELP));
@@ -1205,7 +1205,7 @@ async function guard() {
 		await add(r, "A", "a changed here");
 		await add(r, "D", "d changed here");
 		await saveNow(r);
-		const MERGE = "$:/Quicksilver/Merge";
+		const MERGE = "$:/TiddlyDesktop-X/Merge";
 		ok(name + ": the user is asked", await until(() => win("backstage://" + MERGE).isVisible(), 5000) && await sees(MERGE, "document.querySelectorAll('.td-conflict').length === 2"));
 		ok(name + ": and nothing is written before", fs.readFileSync(file, "utf8") === there);
 		await sees(MERGE, "{const c = [...document.querySelectorAll('.td-conflict')], pick = (t, side) => c.find(x => x.querySelector('h2').textContent === t).querySelectorAll('input')[side].click(); pick('A', 0); setTimeout(() => pick('D', 1), 100); 1}");
@@ -1226,7 +1226,7 @@ async function guard() {
 
 async function history() {
 	await until(() => shell.ready);
-	const file = path.join(WORK, "Diary ü.html"), url = "wikifile://" + file, HISTORY = "$:/Quicksilver/History", dir = path.join(WORK, "Folder"), ask = (...args) => back("$tw.desktop.ask(" + args.map(a => JSON.stringify(a)).join(",") + ")");
+	const file = path.join(WORK, "Diary ü.html"), url = "wikifile://" + file, HISTORY = "$:/TiddlyDesktop-X/History", dir = path.join(WORK, "Folder"), ask = (...args) => back("$tw.desktop.ask(" + args.map(a => JSON.stringify(a)).join(",") + ")");
 	fs.copyFileSync(EMPTY, file);
 	let r = await open(file);
 	for(const text of ["one", "two", "three"]) {
@@ -1308,7 +1308,7 @@ async function find() {
 	// Notes
 	const keys = electron.globalShortcut;
 	ok("the keys are registered", await until(() => keys.isRegistered("CommandOrControl+Shift+Space") && keys.isRegistered("CommandOrControl+Alt+Space"), 4000));
-	const NOTE = "$:/Quicksilver/Note";
+	const NOTE = "$:/TiddlyDesktop-X/Note";
 	app.emit("second-instance", {}, [process.execPath, "--note"], WORK);
 	ok("--note opens an empty note", await until(() => shell.family.has("backstage://" + NOTE) && win("backstage://" + NOTE).isVisible(), 4000));
 	await sees(NOTE, "{const t = document.querySelector('textarea'); t.value = 'Remember\\nthe <i>milk</i>'; t.dispatchEvent(new Event('input')); 1}");
@@ -1319,7 +1319,7 @@ async function find() {
 	ok("it can go into any wiki", await until(() => page("document.querySelectorAll('.td-note .td-menu-item').length === 3"), 3000));
 	await page("[...document.querySelectorAll('.td-note .td-menu-item')].find(b => /Classic/.test(b.textContent) || /Classic.html/.test(b.textContent)) ? 1 : 0");
 	await js(r, "$tw.wiki.addTiddler({title: '$:/config/AutoSave', text: 'no'}); 1");
-	await back("$tw.rootWidget.dispatchEvent({type: 'quicksilver-note-put', param: $tw.wiki.getTiddlersWithTag('$:/Quicksilver/Inbox')[0], paramObject: {wiki: " + JSON.stringify("wikifile://" + one) + "}}); 1");
+	await back("$tw.rootWidget.dispatchEvent({type: 'tiddlydesktop-x-note-put', param: $tw.wiki.getTiddlersWithTag('$:/TiddlyDesktop-X/Inbox')[0], paramObject: {wiki: " + JSON.stringify("wikifile://" + one) + "}}); 1");
 	ok("where it is a tiddler", await until(async() => await textIn(r, "Remember") === "Remember\nthe <i>milk</i>", 4000));
 	ok("it stays until that wiki is saved", await until(() => page("(e => !!e && e.textContent.includes('is saved'))(document.querySelector('.td-note-tools'))"), 3000));
 	await saveNow(r);
@@ -1780,7 +1780,7 @@ async function plugins() {
 	const LISTED = "document.querySelector('.td-plugins')", item = name => "[...document.querySelectorAll('.td-plugin')].find(p => p.innerText.trim().startsWith(" + JSON.stringify(name) + "))", foot = () => page("(document.querySelector('.td-plugins-foot') || {innerText: ''}).innerText"),
 		press = what => until(() => page("(" + what + ").click(); 1"), 6000), ticked = name => page("(" + item(name) + ").querySelector('input').checked"), tick = name => press("(" + item(name) + ").querySelector('input')"),
 		badge = name => page("(b => b ? b.textContent : '')(" + rowOf(name) + ".querySelector('.td-wikilist-button-plugins .td-count'))"), apply = () => press("document.querySelector('.td-plugins-foot .td-primary')"),
-		idle = () => until(() => back("$tw.wiki.getTiddlerText('$:/temp/Quicksilver/plugins') === ''"), 15000), section = n => press("document.querySelectorAll('.td-plugins-section')[" + n + "]"),
+		idle = () => until(() => back("$tw.wiki.getTiddlerText('$:/temp/TiddlyDesktop-X/plugins') === ''"), 15000), section = n => press("document.querySelectorAll('.td-plugins-section')[" + n + "]"),
 		advanced = async(name, open = true) => { const now = () => page("!!" + rowOf(name) + ".querySelector('.td-wiki-advanced')"); if(await now() !== open) { await press(rowOf(name) + ".querySelector('.td-wikilist-button-advanced')"); await until(async() => await now() === open, 3000); } },
 		list = async name => { await page("document.body.click(); 1"); await until(() => page("!" + LISTED), 3000); await advanced(name); await press(rowOf(name) + ".querySelector('.td-wikilist-button-plugins')"); return until(() => page("document.querySelectorAll('.td-plugin').length > 5"), 15000); };
 
@@ -1789,7 +1789,7 @@ async function plugins() {
 	ok("and lists what there is", await list("Neu"), await page(LISTED + ".innerText"));
 	ok("in three parts, the one with something new first", (await page("[...document.querySelectorAll('.td-plugins-section')].map(b => b.innerText.replace(/\\s+/g, ' ').trim()).join()")) === "Plugins 1,Themes,Languages" && /^Tool/.test(await page("document.querySelector('.td-plugin').innerText.trim()")));
 	ok("from TiddlyWiki and from the folder", await page("!!" + item("Markdown") + " && !!" + item("Groundwork") + " && /1\\.2.*1\\.3/.test(" + item("Tool") + ".innerText)"));
-	ok("without what would do nothing in a file", !await page("!!" + item("TiddlyWeb") + " || !!" + item("Quicksilver")));
+	ok("without what would do nothing in a file", !await page("!!" + item("TiddlyWeb") + " || !!" + item("TiddlyDesktop X")));
 	await section(1);
 	ok("themes", await until(() => page("!!" + item("Vanilla") + " && !" + item("Markdown")), 3000) && await ticked("Vanilla"));
 	await section(2);
@@ -1835,7 +1835,7 @@ async function plugins() {
 	}
 
 	// A folder wiki only names them
-	ok("a folder wiki has the same list", await list("Ordner") && await until(() => page("!!" + item("Tool")), 5000) && await back("$tw.wiki.getTiddlerText('$:/temp/Quicksilver/plugins') === ''"));
+	ok("a folder wiki has the same list", await list("Ordner") && await until(() => page("!!" + item("Tool")), 5000) && await back("$tw.wiki.getTiddlerText('$:/temp/TiddlyDesktop-X/plugins') === ''"));
 	ok("but not what it saves with, which it has already", !await page("!!" + item("TiddlyWeb")));
 	await js(f, "$tw.wiki.addTiddler({title: 'Just now', text: 'z'}); 1");
 	await tick("Tool");
@@ -1951,7 +1951,7 @@ async function links() {
 	const row = rowOf("Cook book");
 	await until(() => page(row + ".querySelector('.td-wikilist-button-advanced').click(); 1"));
 	await until(() => page(row + ".querySelector('.td-wikilist-button-links').click(); 1"));
-	const LINKS = "$:/Quicksilver/Links";
+	const LINKS = "$:/TiddlyDesktop-X/Links";
 	ok("the list shows who links to a wiki", await until(() => win("backstage://" + LINKS).isVisible(), 6000) && await sees(LINKS, "/From Classic/.test(document.body.textContent) && /Linking/.test(document.body.textContent) && document.querySelectorAll('.td-found').length === 3"), await sees(LINKS, "document.body.innerText"));
 	await js(c, "story.closeAllTiddlers(); 1");
 	await sees(LINKS, "[...document.querySelectorAll('.td-found')].find(e => /From Classic/.test(e.textContent)).click() || 1");
@@ -2102,11 +2102,11 @@ The sync, in the windows and with a wiki that is open. The other device is anoth
 data, that talks to the program over a real connection. What can go wrong between the two is tested in devices.js.
 */
 async function sync() {
-	const {program, textsIn, arrivesAt} = require("./devices"), DECIDE = "$:/Quicksilver/Decide", SETTINGS = "$:/TiddlyDesktop/Settings", state = () => shell.devices.now(), row = name => rowOf(name);
+	const {program, textsIn, arrivesAt} = require("./devices"), DECIDE = "$:/TiddlyDesktop-X/Decide", SETTINGS = "$:/TiddlyDesktop/Settings", state = () => shell.devices.now(), row = name => rowOf(name);
 	const press = (name, code) => until(() => win(name).webContents.executeJavaScript("(e => { if(!e) { return false; } e.click(); return true; })(" + code + ")"), 6000), shown = name => win("backstage://" + name).webContents.executeJavaScript("document.body.innerText");
-	const send = (type, param) => back("$tw.rootWidget.dispatchEvent({type: 'quicksilver-" + type + "', param: " + JSON.stringify(param || "") + "}); 1"), IN_SETTINGS = "backstage://" + SETTINGS, button = text => "[...document.querySelectorAll('button')].find(b => b.innerText.trim() === " + JSON.stringify(text) + ")";
+	const send = (type, param) => back("$tw.rootWidget.dispatchEvent({type: 'tiddlydesktop-x-" + type + "', param: " + JSON.stringify(param || "") + "}); 1"), IN_SETTINGS = "backstage://" + SETTINGS, button = text => "[...document.querySelectorAll('button')].find(b => b.innerText.trim() === " + JSON.stringify(text) + ")";
 	await until(() => shell.ready);
-	await back("$tw.wiki.addTiddler({title: '$:/config/Quicksilver/SyncFolder', text: " + JSON.stringify(path.join(WORK, "Synced")) + "}); $tw.wiki.addTiddler({title: '$:/config/Quicksilver/DeviceName', text: 'Desk'}); 1");
+	await back("$tw.wiki.addTiddler({title: '$:/config/TiddlyDesktop-X/SyncFolder', text: " + JSON.stringify(path.join(WORK, "Synced")) + "}); $tw.wiki.addTiddler({title: '$:/config/TiddlyDesktop-X/DeviceName', text: 'Desk'}); 1");
 	const file = path.join(WORK, "Notes.html"), start = read(fs.readFileSync(EMPTY, "utf8")), long = Array.from({length: 200}, (_, i) => "Line " + i).join("\n\n");
 	fs.writeFileSync(file, start.build(new Map(start.tiddlers).set("Mine", {title: "Mine", text: TEXT}).set("Long", {title: "Long", text: long}).set("$:/DefaultTiddlers", {title: "$:/DefaultTiddlers", text: "Mine"})));
 	let r = await open(file);
@@ -2240,7 +2240,7 @@ async function sync() {
 		await until(async() => /Connect to a computer/.test(await shown(SETTINGS)));
 		await press(IN_SETTINGS, button("Connect to a computer…"));
 		await until(() => win(IN_SETTINGS).webContents.executeJavaScript("!!document.querySelector('.td-sync-paste')"));
-		await back("$tw.wiki.addTiddler({title: '$:/temp/Quicksilver/sync-code', text: " + JSON.stringify(code) + "}); $tw.wiki.addTiddler({title: '$:/temp/Quicksilver/sync-address', text: '127.0.0.1'}); 1");
+		await back("$tw.wiki.addTiddler({title: '$:/temp/TiddlyDesktop-X/sync-code', text: " + JSON.stringify(code) + "}); $tw.wiki.addTiddler({title: '$:/temp/TiddlyDesktop-X/sync-address', text: '127.0.0.1'}); 1");
 		await press(IN_SETTINGS, button("Connect"));
 		ok("with a code that was pasted", await until(async() => { const {pairing} = phone.devices.now(); return pairing && pairing.step === "digits" && (await shown(SETTINGS)).includes(pairing.digits); }, 6000) && /Does the computer show this number, too/.test(await shown(SETTINGS)), await shown(SETTINGS));
 		const allowed = phone.ask("allow", true);
@@ -2277,7 +2277,7 @@ async function syncFolders() {
 	const {program, pair} = {program: require("./devices").program, pair: require("./devices").tools.pair}, {release, edited} = require("../src/brain/folder-server"), state = () => shell.devices.now(), press = code => until(() => page("(e => { if(!e) { return false; } e.click(); return true; })(" + code + ")"), 6000);
 	const picture = colour => electron.nativeImage.createFromBitmap(Buffer.from(Array.from({length: 40 * 30}, () => colour).flat()), {width: 40, height: 30}).toPNG(), put = (file, data) => { fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file, data); };
 	await until(() => shell.ready && shell.devices);
-	await back("$tw.wiki.addTiddler({title: '$:/config/Quicksilver/SyncFolder', text: " + JSON.stringify(path.join(WORK, "Synced")) + "}); 1");
+	await back("$tw.wiki.addTiddler({title: '$:/config/TiddlyDesktop-X/SyncFolder', text: " + JSON.stringify(path.join(WORK, "Synced")) + "}); 1");
 	const phone = program(WORK, "Phone"), desk = {name: undefined, data: DATA, devices: shell.devices, ask: (what, ...args) => shell.devices.answers["sync-" + what](...args)};
 	desk.name = state().name;
 	// What is in the wiki on the phone, and what somebody writes there
@@ -2389,7 +2389,7 @@ async function earlier() {
 	await again();
 	ok("without an answer, it is asked again", await until(card, 5000));
 	await button(false);
-	ok("no: the question is gone", await until(async() => !await card(), 3000) && (await list()).join() === two && await until(() => onDisk("title: $:/config/Quicksilver/Earlier"), 5000));
+	ok("no: the question is gone", await until(async() => !await card(), 3000) && (await list()).join() === two && await until(() => onDisk("title: $:/config/TiddlyDesktop-X/Earlier"), 5000));
 	await again();
 	ok("and it does not come back", !await card());
 
@@ -2645,7 +2645,7 @@ async function options() {
 
 // What other programs and web pages can do with links to this one
 async function called() {
-	const NOTE = "$:/Quicksilver/Note", INBOX = "$tw.wiki.getTiddlersWithTag('$:/Quicksilver/Inbox')", from = (...args) => app.emit("second-instance", {}, [process.execPath, ...args], WORK), wiki = () => shell.windows.get(COOKBOOK),
+	const NOTE = "$:/TiddlyDesktop-X/Note", INBOX = "$tw.wiki.getTiddlersWithTag('$:/TiddlyDesktop-X/Inbox')", from = (...args) => app.emit("second-instance", {}, [process.execPath, ...args], WORK), wiki = () => shell.windows.get(COOKBOOK),
 		at = (title, ms = 8000) => until(async() => wiki() && await js(wiki(), "$tw.wiki.getTiddlerList('$:/StoryList')[0]") === title, ms), note = () => sees(NOTE, "[document.querySelector('input').value, document.querySelector('textarea').value]");
 	// The first start of all takes its time when many groups run at once
 	ok("a link starts the program, and opens the tiddler", await at("Pancakes & more", 20000), [shell.ready, !!wiki(), wiki() && wiki().isLive].join());
@@ -2702,7 +2702,7 @@ async function called() {
 	await sees(SETTINGS, "[...document.querySelectorAll('button')].find(b => /for the bookmark/.test(b.textContent)).click() || 1");
 	ok("the bookmark can be copied", await until(async() => await electron.clipboard.readText() === BOOKMARK, 3000));
 	if(process.platform === "linux" && require("child_process").spawnSync("xdg-mime", ["--version"]).status === 0) {
-		const file = path.join(WORK, "share", "applications", "tiddlydesktop-quicksilver-links.desktop");
+		const file = path.join(WORK, "share", "applications", "tiddlydesktop-x-links.desktop");
 		if(await until(() => sees(SETTINGS, "!!" + tick), 3000)) {
 			ok("nothing is changed in the system without the user", !fs.existsSync(file) && await sees(SETTINGS, "!" + tick + ".checked"));
 			await sees(SETTINGS, tick + ".click() || 1");
@@ -2957,7 +2957,7 @@ async function website() {
 	await saveNow(r);
 	await until(() => shell.ready);
 	await until(() => page("!!document.querySelector('.td-wikilist-item')"), 8000);
-	const TEMP = "$:/temp/Quicksilver/website/" + url, state = () => back("JSON.stringify(($tw.wiki.getTiddler(" + JSON.stringify(TEMP) + ") || {fields: {}}).fields)").then(JSON.parse),
+	const TEMP = "$:/temp/TiddlyDesktop-X/website/" + url, state = () => back("JSON.stringify(($tw.wiki.getTiddler(" + JSON.stringify(TEMP) + ") || {fields: {}}).fields)").then(JSON.parse),
 		row = "[...document.querySelectorAll('.td-wikilist-item')].find(e => /Rezepte 1/.test(e.textContent))", click = text => page("(b => !!b && (b.click(), true))([..." + row + ".querySelectorAll('.td-site button, .td-wikilist-button-website')].find(b => b.textContent.trim() === '" + text + "'))"),
 		done = () => until(async() => { const s = await state(); return s.text === "" && (s.why || /Ready/.test(s.said)) && s; }, 15000);
 	await page(row + ".querySelector('.td-wikilist-button-advanced').click(); 1");
@@ -2995,7 +2995,7 @@ async function website() {
 	if(process.env.PICTURES) { await sleep(400); fs.writeFileSync(path.join(process.env.PICTURES, "website-again.png"), (await win(LIST).webContents.capturePage()).toPNG()); }
 
 	// The text and the buttons begin at the same place, in the original look, too
-	const LOOK = "$:/config/Quicksilver/Look", aligned = () => page("(() => { const site = " + row + ".querySelector('.td-site'), range = document.createRange(); range.selectNodeContents(site.querySelector('p')); return Math.abs(range.getBoundingClientRect().left - site.querySelector('.td-row button').getBoundingClientRect().left); })()");
+	const LOOK = "$:/config/TiddlyDesktop-X/Look", aligned = () => page("(() => { const site = " + row + ".querySelector('.td-site'), range = document.createRange(); range.selectNodeContents(site.querySelector('p')); return Math.abs(range.getBoundingClientRect().left - site.querySelector('.td-row button').getBoundingClientRect().left); })()");
 	ok("the buttons are below the text", await aligned() <= 2, await aligned());
 	await back("$tw.wiki.addTiddler({title: '" + LOOK + "', text: 'original'}); 1");
 	ok("in the original look as well", await until(async() => await aligned() <= 2, 3000), await aligned());
@@ -3006,12 +3006,12 @@ async function website() {
 	const elsewhere = path.join(WORK, "Web");
 	fs.mkdirSync(elsewhere);
 	fs.writeFileSync(path.join(elsewhere, "mine.txt"), "x");
-	await back("$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler(" + JSON.stringify(TEMP) + "), {tag: 'Rezepte'})); $tw.rootWidget.dispatchEvent({type: 'quicksilver-website-in', param: " + JSON.stringify(url) + ", files: [{path: " + JSON.stringify(elsewhere) + "}]}); 1");
+	await back("$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler(" + JSON.stringify(TEMP) + "), {tag: 'Rezepte'})); $tw.rootWidget.dispatchEvent({type: 'tiddlydesktop-x-website-in', param: " + JSON.stringify(url) + ", files: [{path: " + JSON.stringify(elsewhere) + "}]}); 1");
 	s = await done();
 	const other = path.join(elsewhere, "Rezepte 1 website");
 	ok("in a folder with something in it, it gets one of its own", s && s.folder === other && read("mine.txt", elsewhere) === "x", JSON.stringify(s));
 	ok("with a tag, only those tiddlers are in it", read("butter.html", other) && !fs.existsSync(path.join(other, "brot-kase-2.html")) && !/\(brot\) käse/.test(read("contents.html", other)), fs.existsSync(other) && fs.readdirSync(other).join());
-	await back("$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler(" + JSON.stringify(TEMP) + "), {tag: 'Nobody'})); $tw.rootWidget.dispatchEvent({type: 'quicksilver-website', param: " + JSON.stringify(url) + "}); 1");
+	await back("$tw.wiki.addTiddler(new $tw.Tiddler($tw.wiki.getTiddler(" + JSON.stringify(TEMP) + "), {tag: 'Nobody'})); $tw.rootWidget.dispatchEvent({type: 'tiddlydesktop-x-website', param: " + JSON.stringify(url) + "}); 1");
 	s = await done();
 	ok("without any tiddlers there is no website, and the old one stays", s && /no tiddlers/.test(s.why) && read("butter.html", other), JSON.stringify(s));
 	await saveNow(r);
@@ -3041,7 +3041,7 @@ async function website() {
 	const locked = path.join(WORK, "Verschlossen.html"), lockedAt = "wikifile://" + locked;
 	fs.writeFileSync(locked, fs.readFileSync(EMPTY, "utf8").replace(/(<body[^>]*>)/, "$1<pre id=\"encryptedStoreArea\" type=\"text/plain\" style=\"display:none;\">{&quot;iv&quot;:1}</pre>"));
 	await back("$tw.wiki.addTiddler({title: " + JSON.stringify(lockedAt) + ", tags: 'wikilist wikifile'}); $tw.wiki.addTiddler({title: " + JSON.stringify("$:/TiddlyDesktop/Config/advanced/" + lockedAt) + ", text: 'yes'}); 1");
-	await until(() => back("($tw.wiki.getTiddler(" + JSON.stringify("$:/temp/Quicksilver/version/" + lockedAt) + ") || {fields: {}}).fields.encrypted === 'yes'"), 5000);
+	await until(() => back("($tw.wiki.getTiddler(" + JSON.stringify("$:/temp/TiddlyDesktop-X/version/" + lockedAt) + ") || {fields: {}}).fields.encrypted === 'yes'"), 5000);
 	await back("$tw.wiki.addTiddler({title: " + JSON.stringify("$:/state/popup/website/" + lockedAt) + ", text: '(0,0,10,10)'}); 1");
 	ok("with an encrypted wiki, the list says that its website is not", await until(() => page("[...document.querySelectorAll('.td-site-encrypted')].some(e => /its website is not/.test(e.textContent))"), 4000));
 }
@@ -3129,7 +3129,7 @@ async function locked() {
 // The wiki list says when there is a newer version of the program
 async function newer() {
 	await until(() => shell.ready);
-	const says = () => page("(e => e ? e.innerText : '')(document.querySelector('.td-newer'))"), press = n => page("document.querySelectorAll('.td-newer button')[" + n + "].click(); 1"), SETTINGS = "$:/TiddlyDesktop/Settings", put = n => releases.unshift({tag_name: "v" + n, html_url: "https://github.com/somebody/program/releases/tag/v" + n, draft: false});
+	const says = () => page("(e => e ? e.innerText : '')(document.querySelector('.td-newer'))"), press = n => page("document.querySelectorAll('.td-newer button')[" + n + "].click(); 1"), SETTINGS = "$:/TiddlyDesktop/Settings", put = n => releases.unshift({tag_name: "tiddlydesktop-x-v" + n, html_url: "https://github.com/somebody/program/releases/tag/tiddlydesktop-x-v" + n, draft: false});
 	await until(() => page("!!document.querySelector('.td-toolbar')"));
 	ok("nothing is said without news", await says() === "");
 	await shell.newer.look(true);
@@ -3137,10 +3137,10 @@ async function newer() {
 	ok("and still nothing", await says() === "");
 	put("97.0.0");
 	await shell.newer.look(true);
-	ok("a newer version is in the wiki list", await until(async() => /TiddlyDesktop 97\.0\.0 is available/.test(await says()), 3000), await says());
+	ok("a newer version is in the wiki list", await until(async() => /TiddlyDesktop X 97\.0\.0 is available/.test(await says()), 3000), await says());
 	if(process.env.PICTURES) { await sleep(400); fs.writeFileSync(path.join(process.env.PICTURES, "newer.png"), (await win(LIST).webContents.capturePage()).toPNG()); }
 	await press(0);
-	ok("a button leads to its page, and nothing is downloaded", await until(() => opened[opened.length - 1] === "https://github.com/somebody/program/releases/tag/v97.0.0", 3000), opened.join());
+	ok("a button leads to its page, and nothing is downloaded", await until(() => opened[opened.length - 1] === "https://github.com/somebody/program/releases/tag/tiddlydesktop-x-v97.0.0", 3000), opened.join());
 	await press(1);
 	ok("this version can be skipped", await until(async() => await says() === "", 3000));
 	await shell.newer.look(true);
@@ -3153,7 +3153,7 @@ async function newer() {
 	ok("the settings have a switch", await sees(SETTINGS, "/new version of TiddlyDesktop/.test(document.body.innerText) && !!document.querySelector('.tc-checkbox input:checked')"));
 	if(process.env.PICTURES) { await sleep(400); fs.writeFileSync(path.join(process.env.PICTURES, "newer-settings.png"), (await win("backstage://" + SETTINGS).webContents.capturePage()).toPNG()); }
 	await sees(SETTINGS, "document.querySelector('.tc-checkbox input').click() || 1");
-	ok("off, nothing is said", await until(async() => await says() === "", 3000) && await until(() => shell.state.data.settings.quicksilver.Newer === "no", 3000));
+	ok("off, nothing is said", await until(async() => await says() === "", 3000) && await until(() => shell.state.data.settings.own.Newer === "no", 3000));
 	const questions = opened.length;
 	await shell.newer.look(true);
 	ok("nor asked", opened.length === questions);
@@ -3257,7 +3257,7 @@ async function subfolders() {
 // Printing, the smallest window, backups, the languages of the spelling, the tray and the icons of windows
 async function choices() {
 	await until(() => shell.ready);
-	const file = path.join(WORK, "Choices.html"), SETTINGS = "backstage://$:/TiddlyDesktop/Settings", settings = code => win(SETTINGS).webContents.executeJavaScript(code), chosen = () => shell.state.data.settings.quicksilver;
+	const file = path.join(WORK, "Choices.html"), SETTINGS = "backstage://$:/TiddlyDesktop/Settings", settings = code => win(SETTINGS).webContents.executeJavaScript(code), chosen = () => shell.state.data.settings.own;
 	fs.copyFileSync(EMPTY, file);
 	let r = await open(file);
 	const item = Menu.getApplicationMenu().items.flatMap(m => m.submenu ? m.submenu.items : []).find(i => i.label === "Print…"), printed = [];
@@ -3313,7 +3313,7 @@ async function choices() {
 
 	// The tray
 	await tab("Start and tray");
-	const TRAY = "Show an icon in the tray, or in the menu bar of a Mac", STAY = "Keep TiddlyDesktop running in the tray when its last window is closed";
+	const TRAY = "Show an icon in the tray, or in the menu bar of a Mac", STAY = "Keep TiddlyDesktop X running in the tray when its last window is closed";
 	ok("the tray has its settings", await until(async() => (await labels()).includes(TRAY + "|" + STAY), 3000), await labels());
 	ok("and an icon", await until(() => shell.tray, 3000));
 	const icon = shell.tray.icon;

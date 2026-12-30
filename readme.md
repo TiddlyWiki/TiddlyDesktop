@@ -1,9 +1,9 @@
 > [!IMPORTANT]
 > **The old TiddlyDesktop is discontinued.** Its code remains in this repository, and everything below is about it.
 >
-> **The new TiddlyDesktop is in the directory [`app`](app).** It was written from scratch, for Windows, macOS, Linux and Android, and can take over your wiki list. It is a preview at the moment.
+> **The new one is TiddlyDesktop X, in the directory [`app`](app).** It was written from scratch, for Windows, macOS, Linux and Android, and can take over your wiki list. It is a preview at the moment.
 >
-> ### ➜ [Read about the new TiddlyDesktop](app/README.md)
+> ### ➜ [Read about TiddlyDesktop X](app/README.md)
 
 # TiddlyDesktop
 

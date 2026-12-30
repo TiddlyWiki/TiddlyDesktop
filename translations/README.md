@@ -1,6 +1,6 @@
-# Translating TiddlyDesktop
+# Translating TiddlyDesktop X
 
-Each folder here has the texts of TiddlyDesktop in one language, and is named like the language in TiddlyWiki:
+Each folder here has the texts of TiddlyDesktop X in one language, and is named like the language in TiddlyWiki:
 `de-DE`, `fr-FR`, `zh-Hans`. The English originals are in `app/plugins/tiddlydesktop/language`. Everything comes from
 these files: the wiki list, the settings, the help, the menus and messages of the program, and the Android app.
 
@@ -37,6 +37,6 @@ with quotation marks, `en-US` the three with British spelling, and `de-AT` has n
 
 ## Without changing the program
 
-A single text can be corrected in any TiddlyDesktop: open the backstage wiki, look for the shadow tiddler
+A single text can be corrected in any TiddlyDesktop X: open the backstage wiki, look for the shadow tiddler
 `$:/language/TiddlyDesktop/…` and edit it. A language that does not come with TiddlyWiki can be dragged into the backstage
-wiki as a plugin. If it has tiddlers with these names in it, TiddlyDesktop speaks it, too.
+wiki as a plugin. If it has tiddlers with these names in it, TiddlyDesktop X speaks it, too.

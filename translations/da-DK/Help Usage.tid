@@ -2,13 +2,13 @@ title: $:/language/TiddlyDesktop/Help/Usage/Text
 
 ! Kom godt i gang
 
-~TiddlyDesktop er en særlig browser, som du kan bruge til at arbejde direkte med ~TiddlyWiki-filer og -mapper på din computer.
+~TiddlyDesktop X er en særlig browser, som du kan bruge til at arbejde direkte med ~TiddlyWiki-filer og -mapper på din computer.
 
-Wikier åbnes i et ~TiddlyDesktop-vindue. Det kan alt det, en moderne browser kan, og det kan desuden gemme ændringer direkte i filen.
+Wikier åbnes i et ~TiddlyDesktop X-vindue. Det kan alt det, en moderne browser kan, og det kan desuden gemme ændringer direkte i filen.
 
 ! Vinduet med wikilisten
 
-Når ~TiddlyDesktop starter, viser det wikilisten. Den indeholder alle de wikier, ~TiddlyDesktop kender, så du kan åbne dem med et enkelt klik.
+Når ~TiddlyDesktop X starter, viser det wikilisten. Den indeholder alle de wikier, ~TiddlyDesktop X kender, så du kan åbne dem med et enkelt klik.
 
 Til at begynde med er listen tom. Sådan tilføjer du wikier:
 
@@ -33,7 +33,7 @@ Søgefeltet over listen søger efter titlerne på dine wikier og efter tiddlere 
 * ''udvidelser'' for at lægge udvidelser, temaer og sprog i wikien, opdatere dem og fjerne dem igen. Et tal siger, hvor mange der kan opdateres
 * ''lav en mappe ud af den'' og ''lav en enkelt fil ud af den'' laver endnu en wiki, af den anden slags
 
-Wikimapper kan også åbnes over HTTP fra enhver browser, så længe wikien er åben i ~TiddlyDesktop:
+Wikimapper kan også åbnes over HTTP fra enhver browser, så længe wikien er åben i ~TiddlyDesktop X:
 
 * ''Vært'': den IP-adresse, som wikien skal kunne nås på. Med `127.0.0.1` kan den kun nås fra browsere på samme computer, med `0.0.0.0` kan den nås på alle netværk
 * ''Port'': den port, som wikien skal kunne nås på. `8080` er et almindeligt valg til den første. Hver åben wiki skal have sin egen port
@@ -71,7 +71,7 @@ http://127.0.0.1:8080/
 
 ! Parametre på kommandolinjen
 
-Når du starter ~TiddlyDesktop fra et terminalvindue eller med en genvej, kan du angive de wikier, det skal åbne, og disse parametre:
+Når du starter ~TiddlyDesktop X fra et terminalvindue eller med en genvej, kan du angive de wikier, det skal åbne, og disse parametre:
 
 * `--search` for at søge i alle wikier
 * `--note` for at skrive en ny note

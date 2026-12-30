@@ -45,7 +45,7 @@ Row/Advanced: дополнительно
 Row/Version: TiddlyWiki $1
 Row/VersionClassic: TiddlyWiki Classic $1
 Row/Update: обновить
-Row/UpdateHint: Обновить эту вики до версии TiddlyWiki из TiddlyDesktop
+Row/UpdateHint: Обновить эту вики до версии TiddlyWiki из TiddlyDesktop X
 
 Advanced/EnableBackups: делать резервные копии
 Advanced/RevealBackups: показать резервные копии
@@ -79,7 +79,7 @@ Plugins/Older: В этой вики TiddlyWiki $1, а то, что входит 
 Plugins/Apply: Применить изменения ($1)
 Plugins/UpdateAll: Обновить всё ($1)
 
-Newer/Available: Вышла версия TiddlyDesktop $1
+Newer/Available: Вышла версия TiddlyDesktop X $1
 Newer/See: Посмотреть, что нового
 Newer/Skip: Пропустить эту версию
 
@@ -241,7 +241,7 @@ Sync/Changed: За это время что-то изменилось. Посм�
 Sync/Done: Готово. Теперь на обоих устройствах одно и то же.
 Sync/Beside: Теперь на обоих устройствах одно и то же. Другая версия — на компьютере, в отдельном файле: $1
 
-Settings/Window: Настройки TiddlyDesktop
+Settings/Window: Настройки TiddlyDesktop X
 Settings/Version: Версия $1
 Settings/Missing: Этой заметки нет.
 Settings/ResetToDefault: Вернуть значение по умолчанию
@@ -258,7 +258,7 @@ Settings/Devices/Add: Добавить устройство…
 Settings/Devices/AddHint: Этот компьютер находится в центре, и все остальные устройства синхронизируются с ним. Лучше всего подходит тот, который чаще всего включён.
 Settings/Devices/Join: Подключиться к компьютеру…
 Settings/Devices/JoinHint: В центре находится другой компьютер. Сначала выберите на нём «Добавить устройство».
-Settings/Devices/Scan: Отсканируйте код в TiddlyDesktop на телефоне: «Настройки», «Устройства», «Подключиться к компьютеру». Для другого компьютера скопируйте код и вставьте его там.
+Settings/Devices/Scan: Отсканируйте код в TiddlyDesktop X на телефоне: «Настройки», «Устройства», «Подключиться к компьютеру». Для другого компьютера скопируйте код и вставьте его там.
 Settings/Devices/OneTime: Код действует для одного устройства и только пять минут.
 Settings/Devices/CopyCode: Копировать код
 Settings/Devices/Copied: Скопировано
@@ -281,7 +281,7 @@ Settings/Devices/Count/few: $1 вики
 Settings/Devices/Count/many: $1 вики
 Settings/Devices/Count/other: $1 вики
 Settings/Devices/Hub: Это устройство синхронизируется с компьютером «$1».
-Settings/Devices/HubAway: Компьютер «$1» сейчас недоступен. На нём должен работать TiddlyDesktop, и оба устройства должны быть в одной сети.
+Settings/Devices/HubAway: Компьютер «$1» сейчас недоступен. На нём должен работать TiddlyDesktop X, и оба устройства должны быть в одной сети.
 Settings/Devices/HubRefused: Компьютер «$1» больше не знает это устройство. Отключитесь и подключитесь снова с новым кодом.
 Settings/Devices/How: Чтобы синхронизировать вики, откройте в списке вики ''дополнительно'' и выберите ''синхронизация''.
 Settings/Devices/Now: Синхронизировать сейчас
@@ -292,7 +292,7 @@ Settings/Devices/Name: Имя этого устройства
 Settings/Devices/Folder: Папка для вики с других устройств
 Settings/Devices/Choose: Выбрать другую папку…
 Settings/Devices/Port: Другие устройства подключаются к этому компьютеру через порт $1 (TCP, а также UDP, чтобы найти его). Если брандмауэр запросит разрешение, дайте его для частных сетей.
-Settings/Devices/Phone: На телефоне вики синхронизируются, пока открыт TiddlyDesktop.
+Settings/Devices/Phone: На телефоне вики синхронизируются, пока открыт TiddlyDesktop X.
 
 Settings/Earlier: Прежний TiddlyDesktop
 Settings/Earlier/Text: Список вики из прежнего TiddlyDesktop можно перенести сюда вместе с названиями, картинками, метками и настройками. Всё, что уже есть здесь, останется как есть, и там ничего не изменится.
@@ -303,7 +303,7 @@ Settings/Earlier/Added: Новое в списке: $1
 Settings/Earlier/Same: Новых вики в нём не было.
 
 Settings/Flags: Флаги Chromium
-Settings/Flags/Text: Эти флаги управляют Chromium — браузером, который встроен в ~TiddlyDesktop.
+Settings/Flags/Text: Эти флаги управляют Chromium — браузером, который встроен в ~TiddlyDesktop X.
 Settings/Flags/Reference: Справочник по флагам Chromium
 Settings/Flags/Open: Открыть флаги Chromium
 
@@ -317,15 +317,15 @@ Settings/Folders/Variable: из $1
 Settings/Folders/Editions: Редакции — это папки вики, с которых можно начать. Они находятся среди шаблонов под кнопкой «Создать новую вики».
 
 Settings/Keys: Поиск и записки
-Settings/Keys/Text: Эти сочетания клавиш действуют в любой программе, пока работает ~TiddlyDesktop. Поиск просматривает заметки всех вики из списка, открыты они или нет. Новая записка попадает во «Входящие» в списке вики.
+Settings/Keys/Text: Эти сочетания клавиш действуют в любой программе, пока работает ~TiddlyDesktop X. Поиск просматривает заметки всех вики из списка, открыты они или нет. Новая записка попадает во «Входящие» в списке вики.
 Settings/Keys/Search: Поиск
 Settings/Keys/Note: Новая записка
 Settings/Keys/Taken: Это сочетание клавиш уже занято другой программой, или рабочая среда не даёт программам назначать клавиши.
 Settings/Keys/Unknown: Такого сочетания клавиш нет.
-Settings/Keys/Background: Оставлять TiddlyDesktop работать в области уведомлений, когда закрыто последнее окно
-Settings/Keys/Linux: Некоторые рабочие среды Linux, например Hyprland и Sway, управляют всеми клавишами в собственных настройках. Назначьте там клавиши для команд `tiddlydesktop-quicksilver --search` и `tiddlydesktop-quicksilver --note`.
+Settings/Keys/Background: Оставлять TiddlyDesktop X работать в области уведомлений, когда закрыто последнее окно
+Settings/Keys/Linux: Некоторые рабочие среды Linux, например Hyprland и Sway, управляют всеми клавишами в собственных настройках. Назначьте там клавиши для команд `tiddlydesktop-x --search` и `tiddlydesktop-x --note`.
 Settings/Keys/PhoneSearch: Поле поиска в списке вики просматривает заметки всех вики из списка, открыты они или нет.
-Settings/Keys/PhoneNote: Новые записки попадают во «Входящие» в списке вики. Поделитесь текстом или изображением из любого приложения с ~TiddlyDesktop, добавьте на главный экран виджет «Новая записка» или нажмите и удерживайте значок ~TiddlyDesktop.
+Settings/Keys/PhoneNote: Новые записки попадают во «Входящие» в списке вики. Поделитесь текстом или изображением из любого приложения с ~TiddlyDesktop X, добавьте на главный экран виджет «Новая записка» или нажмите и удерживайте значок ~TiddlyDesktop X.
 
 Settings/Look: Внешний вид
 Settings/Look/OldBrowser: Браузерный движок этого устройства слишком старый для нового внешнего вида, поэтому вы видите внешний вид прежних версий. Чтобы это изменить, обновите «Android System WebView» или Chrome в Play Маркете.
@@ -358,14 +358,14 @@ Settings/Templates/Patterns: Источник должен соответств�
 Settings/Templates/Examples: Примеры:
 
 Settings/UserConfig: Папка конфигурации
-Settings/UserConfig/Text: В этой папке ~TiddlyDesktop хранит свои настройки. Во вложенной папке `user-config-tiddlywiki` находится закулисная вики. Если с ~TiddlyDesktop возникли проблемы, можно удалить всю папку конфигурации: тогда ~TiddlyDesktop вернётся к настройкам по умолчанию.
+Settings/UserConfig/Text: В этой папке ~TiddlyDesktop X хранит свои настройки. Во вложенной папке `user-config-tiddlywiki` находится закулисная вики. Если с ~TiddlyDesktop X возникли проблемы, можно удалить всю папку конфигурации: тогда ~TiddlyDesktop X вернётся к настройкам по умолчанию.
 Settings/UserConfig/Open: Открыть папку конфигурации
 
 Settings/WikiListTitle: Заголовок окна со списком вики
 
 Settings/Outside: Ссылки и веб-страницы
 Settings/Outside/Text: Конверт рядом с найденной заметкой копирует её адрес. В письме, календаре или списке задач этот адрес — ссылка, которая открывает заметку на любом устройстве, где в списке есть вики с таким же именем.
-Settings/Outside/Open: Открывать такие ссылки из других программ в TiddlyDesktop
+Settings/Outside/Open: Открывать такие ссылки из других программ в TiddlyDesktop X
 Settings/Outside/Page: Сохранение веб-страниц
 Settings/Outside/PageText: Создайте в браузере новую закладку и вставьте в неё этот адрес. При нажатии на закладку откроется новая записка со страницей, которую вы читаете, и с тем, что вы на ней выделили.
 Settings/Outside/Copy: Копировать адрес для закладки
@@ -379,8 +379,8 @@ Settings/Permissions/Password: Её пароль запомнен.
 Settings/Permissions/TakeBack: Отозвать
 Settings/Permissions/None: Вы пока ничего не разрешили.
 
-Settings/Newer: Сообщать о новой версии TiddlyDesktop
-Settings/NewerHint: TiddlyDesktop раз в день спрашивает об этом GitHub. Сам он никогда ничего не загружает и не устанавливает.
+Settings/Newer: Сообщать о новой версии TiddlyDesktop X
+Settings/NewerHint: TiddlyDesktop X раз в день спрашивает об этом GitHub. Сам он никогда ничего не загружает и не устанавливает.
 
 Settings/Start: Запуск и область уведомлений
 Settings/Start/List: Показывать список вики и тогда, когда при запуске открываются вики
@@ -390,21 +390,21 @@ Settings/Start/Tray: Показывать значок в области уве�
 Settings/Writing: Набор текста
 Settings/Writing/Spelling: Проверять орфографию
 Settings/Writing/SpellingHint: Слова, в которых могут быть ошибки, подчёркиваются во всех вики. Щёлкните такое слово правой кнопкой мыши, чтобы увидеть варианты.
-Settings/Writing/Languages: Проверяется правописание на этих языках. Браузер внутри ~TiddlyDesktop загружает для каждого из них словарь из Google.
+Settings/Writing/Languages: Проверяется правописание на этих языках. Браузер внутри ~TiddlyDesktop X загружает для каждого из них словарь из Google.
 Settings/Writing/Add: Добавить язык…
 Settings/Writing/Phone: На телефоне орфографию проверяет Android. Отключить это можно в его настройках.
 
-Help/Window: Справка TiddlyDesktop
+Help/Window: Справка TiddlyDesktop X
 Help/Select: Выберите раздел в оглавлении. Нажмите на стрелку, чтобы раскрыть раздел.
 Help/Introduction: Введение
-Help/Introduction/Version: Это TiddlyDesktop версии $1
+Help/Introduction/Version: Это TiddlyDesktop X версии $1
 Help/Usage: Использование
 Help/Backups: Резервные копии
 Help/Internals: Внутреннее устройство
 Help/Development: Разработка
 
-Backstage/Title: Закулисье ~TiddlyDesktop
-Backstage/Subtitle: за кулисами ~TiddlyDesktop
+Backstage/Title: Закулисье ~TiddlyDesktop X
+Backstage/Subtitle: за кулисами ~TiddlyDesktop X
 Backstage/ThisFolder: эту папку
 
 App/OK: ОК
@@ -515,8 +515,8 @@ App/Wiki/NotAttached: Не удалось скопировать «$1» в па�
 App/Wiki/StillNotSaved: Вики не сохранена.
 
 App/NoPage: В этой версии нет страницы для $1
-App/NoPageHint: Ключи Chromium всё равно работают: добавьте их в командную строку при запуске TiddlyDesktop, например --force-device-scale-factor=1.5
-App/NoSandbox: TiddlyDesktop держит каждую вики отдельно от остального компьютера. Ваша система не разрешает этого программе в этой папке, поэтому TiddlyDesktop не запустился. Установите вместо этого пакет .deb или разрешите это один раз такой строкой в терминале:
+App/NoPageHint: Ключи Chromium всё равно работают: добавьте их в командную строку при запуске TiddlyDesktop X, например --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop X держит каждую вики отдельно от остального компьютера. Ваша система не разрешает этого программе в этой папке, поэтому TiddlyDesktop X не запустился. Установите вместо этого пакет .deb или разрешите это один раз такой строкой в терминале:
 
 App/Changed/Outside: Вики «$1» изменена вне этого окна.
 App/Changed/OutsideHint: Загрузите её заново, чтобы увидеть изменения. Если продолжить без них, при сохранении они будут объединены с вашими.
@@ -566,7 +566,7 @@ App/Copy/Nothing: Здесь нечего копировать: $1
 App/Copy/NoWiki: Здесь нет TiddlyWiki: $1
 App/Copy/Answered: Ответ от $1: $2
 App/Copy/NotReached: Не удалось связаться с $1.
-App/Copy/Offline: Не удалось связаться с tiddlywiki.com, поэтому в новой вики будет TiddlyWiki из состава TiddlyDesktop, версия $1.
+App/Copy/Offline: Не удалось связаться с tiddlywiki.com, поэтому в новой вики будет TiddlyWiki из состава TiddlyDesktop X, версия $1.
 App/Copy/NoWikiAt: Здесь нет вики: $1
 App/Copy/NoList: В этой папке нет списка вики TiddlyDesktop.
 App/Copy/NoCredentials: Файла с учётными данными нет: $1
@@ -605,9 +605,9 @@ App/Make/NoPlugin: Нет плагина $1
 App/Make/Stopped: TiddlyWiki остановилась при запуске
 
 App/Phone/AccessTitle: Доступ к вашим файлам
-App/Phone/AccessText: Ваши вики — обычные файлы на этом устройстве, где бы вы их ни хранили. Чтобы открывать и сохранять их там, TiddlyDesktop нужен доступ ко всем файлам.
+App/Phone/AccessText: Ваши вики — обычные файлы на этом устройстве, где бы вы их ни хранили. Чтобы открывать и сохранять их там, TiddlyDesktop X нужен доступ ко всем файлам.
 App/Phone/AccessYes: Открыть настройки
-App/Phone/NoAccess: У TiddlyDesktop нет доступа к вашим файлам.
+App/Phone/NoAccess: У TiddlyDesktop X нет доступа к вашим файлам.
 App/Phone/NoPath: Этот файл хранится не на самом устройстве, поэтому отсюда его не открыть. Сначала скопируйте его на устройство.
 App/Phone/Missing: Файл перемещён, переименован или удалён, либо его карты памяти нет в устройстве.
 App/Phone/Closed: Эта вики уже закрыта.
@@ -643,9 +643,9 @@ App/Phone/LinkToWiki: Ссылка на другую вики
 App/Phone/SearchWikis: Поиск в других ваших вики
 App/Phone/LinkCopied: Ссылка скопирована
 App/Phone/PullHint: Потяните вики вниз за верхний край, чтобы найти в ней текст или изменить её размер
-App/Phone/NoHelper: Вспомогательный процесс TiddlyDesktop не запускается на этом устройстве.
+App/Phone/NoHelper: Вспомогательный процесс TiddlyDesktop X не запускается на этом устройстве.
 App/Phone/Location: Разрешить вики «$1» видеть, где вы находитесь?
-App/Phone/NoLocation: Android не сообщает TiddlyDesktop, где вы находитесь. Включите геолокацию в настройках Android и разрешите её для этого приложения.
+App/Phone/NoLocation: Android не сообщает TiddlyDesktop X, где вы находитесь. Включите геолокацию в настройках Android и разрешите её для этого приложения.
 
 App/Sync/NotUnicode: Эта вики записана не в UTF-8, поэтому синхронизировать её нельзя. Откройте её и один раз сохраните.
 App/Sync/NotAWiki: То, что прислало другое устройство, — не TiddlyWiki.
@@ -653,7 +653,7 @@ App/Sync/PortTaken: Порт $1 занят другой программой.
 App/Sync/OtherKind: Другое устройство прислало вики другого вида, чем эта. Ничего не изменено.
 App/Sync/TooMany: Это слишком много для одного дня. Другое устройство может добавить не больше $1.
 App/Sync/NoLink: Эта вики больше не синхронизируется.
-App/Sync/OtherVersion: На двух устройствах разные версии TiddlyDesktop, которые не понимают друг друга. Обновите TiddlyDesktop на обоих.
+App/Sync/OtherVersion: На двух устройствах разные версии TiddlyDesktop X, которые не понимают друг друга. Обновите TiddlyDesktop X на обоих.
 App/Sync/Away: Устройство «$1» сейчас недоступно.
 App/Sync/WrongThere: На устройстве «$1» что-то пошло не так. Попробуйте ещё раз.
 App/Sync/Missing: Этой вики нет на месте.
@@ -669,7 +669,7 @@ App/Sync/TooLate: Код не был использован в течение п
 App/Sync/Broken: Соединение прервалось. Попробуйте ещё раз с новым кодом.
 App/Sync/Refused: Компьютер не дал разрешения.
 App/Sync/RefusedThere: Другое устройство не дало разрешения.
-App/Sync/NoCode: Это не код из TiddlyDesktop.
+App/Sync/NoCode: Это не код из TiddlyDesktop X.
 App/Sync/CodeUsed: Этот код уже использован или устарел. Создайте новый.
 App/Sync/ScanHint: На компьютере выберите «Настройки», «Устройства», «Добавить устройство» и наведите камеру на код.
-App/Sync/NoCamera: TiddlyDesktop не может использовать камеру. Вместо этого скопируйте код на компьютере, отправьте его на это устройство и вставьте.
+App/Sync/NoCamera: TiddlyDesktop X не может использовать камеру. Вместо этого скопируйте код на компьютере, отправьте его на это устройство и вставьте.

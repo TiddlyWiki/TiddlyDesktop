@@ -42,7 +42,7 @@ async function stick() {
 	const own = path.dirname(program[0]), inside = path.join(own, "data"), windows = process.platform === "win32", name = path.basename(program[0]);
 	if(process.platform === "darwin" || !fs.existsSync(path.join(own, "resources")) || fs.existsSync(inside)) { return; }
 	try { fs.mkdirSync(inside); } catch(e) { return; }
-	const usual = windows ? path.join(process.env.APPDATA, "TiddlyDesktop-Quicksilver") : path.join(work, "config", "TiddlyDesktop-Quicksilver"), was = fs.existsSync(usual), subst = (...args) => execFileSync("subst", args),
+	const usual = windows ? path.join(process.env.APPDATA, "TiddlyDesktop-X") : path.join(work, "config", "TiddlyDesktop-X"), was = fs.existsSync(usual), subst = (...args) => execFileSync("subst", args),
 		// Where the wiki is, and the folder of the program there
 		[first, second] = windows ? ["X:\\", "Y:\\"] : [own, own + " elsewhere"], folder = root => windows ? path.join(root, path.basename(own)) : root, wiki = "On the stick ü.html", listed = root => () => tiddlers(path.join(folder(root), "data", "user-config-tiddlywiki", "tiddlers")).join("\n").includes("title: wikifile://" + path.join(root, wiki));
 	Object.assign(env, windows ? {} : {XDG_CONFIG_HOME: path.join(work, "config")});

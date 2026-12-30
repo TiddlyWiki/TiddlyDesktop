@@ -2,11 +2,11 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 ! Architectuur
 
-~TiddlyDesktop is zelf ook een ~TiddlyWiki, in een mengvorm van de configuratie voor Node.js en die voor de browser. Anders dan ~TiddlyWiki-HTML-bestanden in een gewone browser gebruikt de backstage-wiki de bestands-API's van Node.js om losse tiddlerbestanden met het bestandssysteem te synchroniseren, terwijl de wiki ook direct een gebruikersinterface toont in het "backstage"-venster.
+~TiddlyDesktop X is zelf ook een ~TiddlyWiki, in een mengvorm van de configuratie voor Node.js en die voor de browser. Anders dan ~TiddlyWiki-HTML-bestanden in een gewone browser gebruikt de backstage-wiki de bestands-API's van Node.js om losse tiddlerbestanden met het bestandssysteem te synchroniseren, terwijl de wiki ook direct een gebruikersinterface toont in het "backstage"-venster.
 
-!! Het programma ~TiddlyDesktop
+!! Het programma ~TiddlyDesktop X
 
-Het eigenlijke programma ~TiddlyDesktop is gebouwd met Electron en begint met het bestand `src/main.js`. Het toont het venster met de wikilijst met een afbeelding van de vorige keer, en laadt de backstage-wiki, die daarna de echte wikilijst in dat venster zet.
+Het eigenlijke programma ~TiddlyDesktop X is gebouwd met Electron en begint met het bestand `src/main.js`. Het toont het venster met de wikilijst met een afbeelding van de vorige keer, en laadt de backstage-wiki, die daarna de echte wikilijst in dat venster zet.
 
 Het programma biedt de backstage-wiki basisfuncties aan via het globale object `$tw.desktop`. Het gaat daarbij vooral om het beheer van een lijst met "wikivensters". Dat kunnen zijn:
 
@@ -16,9 +16,9 @@ Het programma biedt de backstage-wiki basisfuncties aan via het globale object `
 
 Daarnaast is er een speciaal backstage-venster, dat de backstage-wiki zelf toont.
 
-!!! De eigen adressen van ~TiddlyDesktop
+!!! De eigen adressen van ~TiddlyDesktop X
 
-Voor de verschillende soorten vensters heeft ~TiddlyDesktop eigen adressen:
+Voor de verschillende soorten vensters heeft ~TiddlyDesktop X eigen adressen:
 
 * `backstage://<title>` voor een backstage-tiddlervenster
 * `wikifile://<path>` voor een wikibestandsvenster
@@ -26,7 +26,7 @@ Voor de verschillende soorten vensters heeft ~TiddlyDesktop eigen adressen:
 
 !! De backstage-wiki
 
-De backstage-wiki bevat de gebruikersinterface en de configuratie van ~TiddlyDesktop. In het begin is deze wiki leeg, op de backstage-plugins na (zie hieronder).
+De backstage-wiki bevat de gebruikersinterface en de configuratie van ~TiddlyDesktop X. In het begin is deze wiki leeg, op de backstage-plugins na (zie hieronder).
 
 Tot de configuratie in de backstage-wiki behoren:
 
@@ -37,7 +37,7 @@ Tot de configuratie in de backstage-wiki behoren:
 
 !! De backstage-plugins
 
-De backstage-wiki bevat de plugin `tiddlywiki/tiddlydesktop`. In de wiki's die je met ~TiddlyDesktop opent, komt deze plugin niet. Hij voegt het volgende toe aan de backstage-wiki:
+De backstage-wiki bevat de plugin `tiddlywiki/tiddlydesktop`. In de wiki's die je met ~TiddlyDesktop X opent, komt deze plugin niet. Hij voegt het volgende toe aan de backstage-wiki:
 
 * Een aantal berichten die in de root-widget worden afgehandeld:
 ** `tiddlydesktop-open-backstage-wiki` opent het venster van de backstage-wiki
@@ -45,11 +45,11 @@ De backstage-wiki bevat de plugin `tiddlywiki/tiddlydesktop`. In de wiki's die j
 ** `tiddlydesktop-add-wiki-path` voegt een wikibestand of wikimap toe op basis van het pad
 ** `tiddlydesktop-remove-wiki-url` haalt de wiki met dit adres uit de lijst
 ** `tiddlydesktop-reveal-backups-wiki-url` toont de map met de back-ups van een wiki
-** `tiddlydesktop-open-config-folder` toont de configuratiemap van ~TiddlyDesktop
+** `tiddlydesktop-open-config-folder` toont de configuratiemap van ~TiddlyDesktop X
 ** `tiddlydesktop-reveal-url-in-shell` toont waar een wikibestand of wikimap staat
 * De widget `<$droplink>`, een kopie van de widget `<$dropzone>` uit de kern, die ook het pad kent van de bestanden die je erop neerzet
 
-De plugin `tiddlywiki/quicksilver` zorgt voor het uiterlijk van de startpagina en voor wat daar nieuw is, zoals het zoeken, de geschiedenis en de inbox.
+De plugin `tiddlywiki/tiddlydesktop-x` zorgt voor het uiterlijk van de startpagina en voor wat daar nieuw is, zoals het zoeken, de geschiedenis en de inbox.
 
 !! Hoe de wikilijst is opgeslagen
 

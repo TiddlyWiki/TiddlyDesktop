@@ -2,9 +2,9 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 ! Arquitectura
 
-~TiddlyDesktop mateix és un ~TiddlyWiki, a mig camí entre la configuració per a Node.js i la del navegador. A diferència d’un fitxer HTML de ~TiddlyWiki en un navegador normal, el wiki Backstage utilitza les API de fitxers de Node.js per sincronitzar cada tiddler amb un fitxer del disc, i alhora mostra la seva interfície directament a la finestra «Backstage».
+~TiddlyDesktop X mateix és un ~TiddlyWiki, a mig camí entre la configuració per a Node.js i la del navegador. A diferència d’un fitxer HTML de ~TiddlyWiki en un navegador normal, el wiki Backstage utilitza les API de fitxers de Node.js per sincronitzar cada tiddler amb un fitxer del disc, i alhora mostra la seva interfície directament a la finestra «Backstage».
 
-!! L’aplicació ~TiddlyDesktop
+!! L’aplicació ~TiddlyDesktop X
 
 L’aplicació principal està feta amb Electron i comença amb el fitxer `src/main.js`. Mostra la finestra de la llista de wikis amb una imatge de l’última vegada i carrega el wiki Backstage, que després dibuixa la llista de wikis de debò en aquesta finestra.
 
@@ -16,9 +16,9 @@ L’aplicació principal ofereix serveis bàsics al wiki Backstage mitjançant l
 
 També hi ha una finestra especial, que mostra el wiki Backstage mateix.
 
-!!! Les adreces de ~TiddlyDesktop
+!!! Les adreces de ~TiddlyDesktop X
 
-~TiddlyDesktop té adreces pròpies per als diferents tipus de finestra:
+~TiddlyDesktop X té adreces pròpies per als diferents tipus de finestra:
 
 * `backstage://<title>` per a una finestra de tiddler de Backstage
 * `wikifile://<path>` per a una finestra de fitxer wiki
@@ -26,7 +26,7 @@ També hi ha una finestra especial, que mostra el wiki Backstage mateix.
 
 !! El wiki Backstage
 
-El wiki Backstage conté la interfície i la configuració de ~TiddlyDesktop. Al principi és buit, llevat dels connectors de Backstage (vegeu més avall).
+El wiki Backstage conté la interfície i la configuració de ~TiddlyDesktop X. Al principi és buit, llevat dels connectors de Backstage (vegeu més avall).
 
 La configuració del wiki Backstage inclou:
 
@@ -37,7 +37,7 @@ La configuració del wiki Backstage inclou:
 
 !! Els connectors de Backstage
 
-El wiki Backstage conté el connector `tiddlywiki/tiddlydesktop`, que hi afegeix el que segueix. Aquest connector no s’afegeix als wikis que obriu amb ~TiddlyDesktop.
+El wiki Backstage conté el connector `tiddlywiki/tiddlydesktop`, que hi afegeix el que segueix. Aquest connector no s’afegeix als wikis que obriu amb ~TiddlyDesktop X.
 
 * Diversos missatges, que gestiona el widget arrel:
 ** `tiddlydesktop-open-backstage-wiki` obre la finestra del wiki Backstage
@@ -45,11 +45,11 @@ El wiki Backstage conté el connector `tiddlywiki/tiddlydesktop`, que hi afegeix
 ** `tiddlydesktop-add-wiki-path` afegeix un fitxer o una carpeta wiki amb el seu camí
 ** `tiddlydesktop-remove-wiki-url` treu de la llista el wiki que té aquesta adreça
 ** `tiddlydesktop-reveal-backups-wiki-url` mostra la carpeta de còpies de seguretat d’un wiki
-** `tiddlydesktop-open-config-folder` mostra la carpeta de configuració de ~TiddlyDesktop
+** `tiddlydesktop-open-config-folder` mostra la carpeta de configuració de ~TiddlyDesktop X
 ** `tiddlydesktop-reveal-url-in-shell` mostra la ubicació d’un fitxer o d’una carpeta wiki
 * El widget `<$droplink>`, una còpia del widget `<$dropzone>` del nucli, que a més coneix el camí dels fitxers que s’hi deixen anar
 
-El connector `tiddlywiki/quicksilver` hi afegeix l’aparença de la pàgina d’inici i les seves novetats, com ara la cerca, l’historial i la safata d’entrada.
+El connector `tiddlywiki/tiddlydesktop-x` hi afegeix l’aparença de la pàgina d’inici i les seves novetats, com ara la cerca, l’historial i la safata d’entrada.
 
 !! Com es desa la llista de wikis
 

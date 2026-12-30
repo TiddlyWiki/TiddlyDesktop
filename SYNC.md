@@ -13,7 +13,7 @@ other files that belong to them.
 | `app/src/brain/foreign.js` | what a wiki folder may do that another device can write into |
 | `app/src/care.js`, and `Shell.kt` on the phone | an open wiki shows what a sync has brought |
 | `Scan.kt`, `page/scan.html` on the phone | the camera reads the code. What decodes it is part of TiddlyWiki's QR code plugin |
-| `app/plugins/quicksilver` | *Devices* in the settings, *sync* in the wiki list, the window to decide in |
+| `app/plugins/tiddlydesktop-x` | *Devices* in the settings, *sync* in the wiki list, the window to decide in |
 
 ## What it is like
 
@@ -106,9 +106,9 @@ A sync opens a port, which TiddlyDesktop has avoided so far. So:
   this has to be written down there.
 - **A wiki folder that another device can write into is locked in.** A wiki folder may contain programs that run in the server, outside of any browser. As long as only you
   write into it, its server may read everything, as with TiddlyWiki itself. From the moment another device may write into it, the server may read only this wiki, its older versions,
-  TiddlyDesktop itself, and the folders with plugins that you have chosen. It can start no other programs, make no links to other places, and does not get the environment variables of
+  TiddlyDesktop X itself, and the folders with plugins that you have chosen. It can start no other programs, make no links to other places, and does not get the environment variables of
   the program, where passwords may be. This stays so after the sync has been stopped, because what has come is still in there. It has three gaps: such a program can still use the
-  network, a folder that you move or copy to another place counts as one of your own again, and it is TiddlyDesktop that locks it in: whoever starts the folder with the command
+  network, a folder that you move or copy to another place counts as one of your own again, and it is TiddlyDesktop X that locks it in: whoever starts the folder with the command
   `tiddlywiki` runs what is in it without any of this.
 - **A device gets only files that were named here.** Otherwise a stolen phone could write a tiddler that names `tax.pdf`, which is beside the wiki, and would get it. So a place that
   another device was the first to name is remembered, and what is there is given to nobody, unless the file itself came by the sync. This, too, is forgotten when the wiki is moved.

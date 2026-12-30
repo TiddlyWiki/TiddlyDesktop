@@ -45,7 +45,7 @@ Row/Advanced: پیشرفته
 Row/Version: TiddlyWiki $1
 Row/VersionClassic: TiddlyWiki Classic $1
 Row/Update: به‌روزرسانی
-Row/UpdateHint: به‌روزرسانی این ویکی به نسخه‌ی TiddlyWiki که همراه TiddlyDesktop است
+Row/UpdateHint: به‌روزرسانی این ویکی به نسخه‌ی TiddlyWiki که همراه TiddlyDesktop X است
 
 Advanced/EnableBackups: فعال کردن پشتیبان‌گیری
 Advanced/RevealBackups: نمایش نسخه‌های پشتیبان
@@ -79,7 +79,7 @@ Plugins/Older: این ویکی TiddlyWiki $1 دارد، ولی آنچه اینج
 Plugins/Apply: اعمال تغییرات ($1)
 Plugins/UpdateAll: به‌روزرسانی همه ($1)
 
-Newer/Available: TiddlyDesktop $1 در دسترس است
+Newer/Available: TiddlyDesktop X $1 در دسترس است
 Newer/See: دیدن تازه‌ها
 Newer/Skip: رد کردن این نسخه
 
@@ -227,7 +227,7 @@ Sync/Changed: در این میان چیزی تغییر کرده است. این �
 Sync/Done: انتخاب انجام شد. اکنون ویکی در هر دو دستگاه یکسان است.
 Sync/Beside: اکنون ویکی در هر دو دستگاه یکسان است. نسخه‌ی دیگر روی کامپیوتر، در فایل جداگانه‌ای است: $1
 
-Settings/Window: تنظیمات TiddlyDesktop
+Settings/Window: تنظیمات TiddlyDesktop X
 Settings/Version: نسخه‌ی $1
 Settings/Missing: این تیدلر وجود ندارد.
 Settings/ResetToDefault: برگرداندن به پیش‌فرض
@@ -244,7 +244,7 @@ Settings/Devices/Add: افزودن دستگاه…
 Settings/Devices/AddHint: این کامپیوتر در مرکز قرار می‌گیرد و همه‌ی دستگاه‌های دیگر با آن همگام می‌شوند. بهتر است کامپیوتری باشد که بیشتر از بقیه روشن است.
 Settings/Devices/Join: اتصال به کامپیوتر…
 Settings/Devices/JoinHint: کامپیوتر دیگری در مرکز قرار می‌گیرد. اول در آن «افزودن دستگاه» را انتخاب کنید.
-Settings/Devices/Scan: کد را با TiddlyDesktop روی گوشی‌تان اسکن کنید: «تنظیمات»، «دستگاه‌ها»، «اتصال به کامپیوتر». برای کامپیوتری دیگر، کد را کپی کنید و آنجا بچسبانید.
+Settings/Devices/Scan: کد را با TiddlyDesktop X روی گوشی‌تان اسکن کنید: «تنظیمات»، «دستگاه‌ها»، «اتصال به کامپیوتر». برای کامپیوتری دیگر، کد را کپی کنید و آنجا بچسبانید.
 Settings/Devices/OneTime: این کد برای یک دستگاه و تا پنج دقیقه اعتبار دارد.
 Settings/Devices/CopyCode: کپی کد
 Settings/Devices/Copied: کپی شد
@@ -265,7 +265,7 @@ Settings/Devices/LastSeen: آخرین اتصال: $1
 Settings/Devices/Count/one: $1 ویکی
 Settings/Devices/Count/other: $1 ویکی
 Settings/Devices/Hub: این دستگاه با کامپیوتر «$1» همگام می‌شود.
-Settings/Devices/HubAway: کامپیوتر «$1» در حال حاضر در دسترس نیست. TiddlyDesktop باید آنجا در حال اجرا باشد و هر دو دستگاه باید در یک شبکه باشند.
+Settings/Devices/HubAway: کامپیوتر «$1» در حال حاضر در دسترس نیست. TiddlyDesktop X باید آنجا در حال اجرا باشد و هر دو دستگاه باید در یک شبکه باشند.
 Settings/Devices/HubRefused: کامپیوتر «$1» دیگر این دستگاه را نمی‌شناسد. اتصال را قطع کنید و با یک کد جدید دوباره وصل شوید.
 Settings/Devices/How: برای همگام‌سازی یک ویکی، در فهرست ویکی‌ها ''پیشرفته'' را باز کنید و ''همگام‌سازی'' را انتخاب کنید.
 Settings/Devices/Now: اکنون همگام‌سازی شود
@@ -276,7 +276,7 @@ Settings/Devices/Name: نام این دستگاه
 Settings/Devices/Folder: پوشه‌ی ویکی‌هایی که از دستگاه‌های دیگر می‌آیند
 Settings/Devices/Choose: انتخاب پوشه‌ی دیگر…
 Settings/Devices/Port: دستگاه‌های دیگر از راه پورت $1 به این کامپیوتر وصل می‌شوند (TCP، و UDP برای پیدا کردن آن). اگر فایروال پرسید، این پورت را برای شبکه‌های خصوصی مجاز کنید.
-Settings/Devices/Phone: در گوشی، ویکی‌ها تا وقتی TiddlyDesktop باز است همگام می‌شوند.
+Settings/Devices/Phone: در گوشی، ویکی‌ها تا وقتی TiddlyDesktop X باز است همگام می‌شوند.
 
 Settings/Earlier: TiddlyDesktop قبلی
 Settings/Earlier/Text: می‌توان فهرست ویکی‌های یک TiddlyDesktop قبلی را همراه با عنوان‌ها، تصویرها، برچسب‌ها و تنظیمات به اینجا آورد. آنچه از قبل اینجا هست همان‌طور می‌ماند و آنجا چیزی تغییر نمی‌کند.
@@ -287,7 +287,7 @@ Settings/Earlier/Added: تازه در فهرست: $1
 Settings/Earlier/Same: ویکی تازه‌ای در آن نبود.
 
 Settings/Flags: گزینه‌های Chromium
-Settings/Flags/Text: این گزینه‌ها برای کنترل Chromium هستند، مرورگری که درون ~TiddlyDesktop کار می‌کند.
+Settings/Flags/Text: این گزینه‌ها برای کنترل Chromium هستند، مرورگری که درون ~TiddlyDesktop X کار می‌کند.
 Settings/Flags/Reference: فهرست گزینه‌های Chromium
 Settings/Flags/Open: باز کردن گزینه‌های Chromium
 
@@ -301,15 +301,15 @@ Settings/Folders/Variable: از $1
 Settings/Folders/Editions: ویرایش‌ها پوشه‌های ویکی برای شروع هستند. آن‌ها در میان الگوها زیر «ساختن ویکی جدید» هستند.
 
 Settings/Keys: جستجو و یادداشت‌ها
-Settings/Keys/Text: این میانبرها تا وقتی ~TiddlyDesktop در حال اجراست در همه‌ی برنامه‌ها کار می‌کنند. جستجو تیدلرهای همه‌ی ویکی‌های فهرست را می‌گردد، چه باز باشند چه نباشند. یادداشت جدید به صندوق ورودی فهرست ویکی‌ها می‌رود.
+Settings/Keys/Text: این میانبرها تا وقتی ~TiddlyDesktop X در حال اجراست در همه‌ی برنامه‌ها کار می‌کنند. جستجو تیدلرهای همه‌ی ویکی‌های فهرست را می‌گردد، چه باز باشند چه نباشند. یادداشت جدید به صندوق ورودی فهرست ویکی‌ها می‌رود.
 Settings/Keys/Search: جستجو
 Settings/Keys/Note: یادداشت جدید
 Settings/Keys/Taken: برنامه‌ی دیگری از این میانبر استفاده می‌کند، یا این میزکار به برنامه‌ها میانبر نمی‌دهد.
 Settings/Keys/Unknown: این یک میانبر نیست.
-Settings/Keys/Background: ادامه‌ی کار TiddlyDesktop در ناحیه‌ی اعلان، وقتی آخرین پنجره‌ی آن بسته می‌شود
-Settings/Keys/Linux: بعضی میزکارهای لینوکس، مانند Hyprland و Sway، همه‌ی میانبرها را به تنظیمات خودشان می‌سپارند. در آنجا میانبرها را به `tiddlydesktop-quicksilver --search` و `tiddlydesktop-quicksilver --note` اختصاص دهید.
+Settings/Keys/Background: ادامه‌ی کار TiddlyDesktop X در ناحیه‌ی اعلان، وقتی آخرین پنجره‌ی آن بسته می‌شود
+Settings/Keys/Linux: بعضی میزکارهای لینوکس، مانند Hyprland و Sway، همه‌ی میانبرها را به تنظیمات خودشان می‌سپارند. در آنجا میانبرها را به `tiddlydesktop-x --search` و `tiddlydesktop-x --note` اختصاص دهید.
 Settings/Keys/PhoneSearch: کادر جستجوی فهرست ویکی‌ها تیدلرهای همه‌ی ویکی‌های فهرست را می‌گردد، چه باز باشند چه نباشند.
-Settings/Keys/PhoneNote: یادداشت‌های جدید به صندوق ورودی فهرست ویکی‌ها می‌روند. از هر برنامه‌ای متن یا تصویری را با ~TiddlyDesktop هم‌رسانی کنید، ابزارک «یادداشت جدید» را روی صفحه‌ی اصلی بگذارید، یا انگشتتان را کمی روی نماد ~TiddlyDesktop نگه دارید.
+Settings/Keys/PhoneNote: یادداشت‌های جدید به صندوق ورودی فهرست ویکی‌ها می‌روند. از هر برنامه‌ای متن یا تصویری را با ~TiddlyDesktop X هم‌رسانی کنید، ابزارک «یادداشت جدید» را روی صفحه‌ی اصلی بگذارید، یا انگشتتان را کمی روی نماد ~TiddlyDesktop X نگه دارید.
 
 Settings/Look: ظاهر
 Settings/Look/OldBrowser: موتور مرورگر این دستگاه برای ظاهر جدید بیش از حد قدیمی است، برای همین ظاهر نسخه‌های قبلی را می‌بینید. با به‌روزرسانی «Android System WebView» یا Chrome از فروشگاه Play این وضع تغییر می‌کند.
@@ -342,14 +342,14 @@ Settings/Templates/Patterns: منبع باید به یکی از این شکل‌
 Settings/Templates/Examples: نمونه‌ها:
 
 Settings/UserConfig: پوشه‌ی پیکربندی کاربر
-Settings/UserConfig/Text: ~TiddlyDesktop پیکربندی داخلی خود را در این پوشه نگه می‌دارد. زیرپوشه‌ی `user-config-tiddlywiki` پوشه‌ی ویکی پشت صحنه است. اگر با ~TiddlyDesktop مشکلی دارید، می‌توانید کل پوشه‌ی پیکربندی را پاک کنید تا ~TiddlyDesktop به تنظیمات پیش‌فرض برگردد.
+Settings/UserConfig/Text: ~TiddlyDesktop X پیکربندی داخلی خود را در این پوشه نگه می‌دارد. زیرپوشه‌ی `user-config-tiddlywiki` پوشه‌ی ویکی پشت صحنه است. اگر با ~TiddlyDesktop X مشکلی دارید، می‌توانید کل پوشه‌ی پیکربندی را پاک کنید تا ~TiddlyDesktop X به تنظیمات پیش‌فرض برگردد.
 Settings/UserConfig/Open: باز کردن پوشه‌ی پیکربندی کاربر
 
 Settings/WikiListTitle: عنوان پنجره‌ی فهرست ویکی‌ها
 
 Settings/Outside: پیوندها و صفحه‌های وب
 Settings/Outside/Text: پاکت نامه‌ی کنار تیدلری که پیدا کرده‌اید نشانی آن را کپی می‌کند. این نشانی در ایمیل، تقویم یا فهرست کارها پیوندی است که تیدلر را باز می‌کند، روی هر دستگاهی که در فهرستش یک ویکی با همین نام دارد.
-Settings/Outside/Open: باز کردن این پیوندها از برنامه‌های دیگر با TiddlyDesktop
+Settings/Outside/Open: باز کردن این پیوندها از برنامه‌های دیگر با TiddlyDesktop X
 Settings/Outside/Page: نگه داشتن صفحه‌های وب
 Settings/Outside/PageText: در مرورگر خود یک نشانک جدید بسازید و این نشانی را در آن جای‌گذاری کنید. با کلیک روی نشانک، یادداشت جدیدی باز می‌شود با صفحه‌ای که می‌خوانید و آنچه در آن انتخاب کرده‌اید.
 Settings/Outside/Copy: کپی کردن نشانی برای نشانک
@@ -363,8 +363,8 @@ Settings/Permissions/Password: رمز آن به خاطر سپرده شده اس�
 Settings/Permissions/TakeBack: پس گرفتن
 Settings/Permissions/None: هنوز به چیزی اجازه نداده‌اید.
 
-Settings/Newer: وقتی نسخه‌ی تازه‌ای از TiddlyDesktop آمد به من خبر بده
-Settings/NewerHint: TiddlyDesktop روزی یک بار این را از GitHub می‌پرسد. هرگز چیزی را خودبه‌خود دانلود یا نصب نمی‌کند.
+Settings/Newer: وقتی نسخه‌ی تازه‌ای از TiddlyDesktop X آمد به من خبر بده
+Settings/NewerHint: TiddlyDesktop X روزی یک بار این را از GitHub می‌پرسد. هرگز چیزی را خودبه‌خود دانلود یا نصب نمی‌کند.
 
 Settings/Start: شروع و ناحیه‌ی اعلان
 Settings/Start/List: نمایش فهرست ویکی‌ها حتی وقتی هنگام شروع ویکی‌هایی باز می‌شوند
@@ -374,21 +374,21 @@ Settings/Start/Tray: نمایش نماد در ناحیه‌ی اعلان، یا 
 Settings/Writing: نوشتن
 Settings/Writing/Spelling: بررسی املا
 Settings/Writing/SpellingHint: زیر واژه‌هایی که شاید اشتباه نوشته شده باشند خط کشیده می‌شود، در همه‌ی ویکی‌ها. برای دیدن پیشنهادها روی واژه راست‌کلیک کنید.
-Settings/Writing/Languages: املای این زبان‌ها بررسی می‌شود. مرورگر درون ~TiddlyDesktop برای هر کدام یک واژه‌نامه از Google می‌گیرد.
+Settings/Writing/Languages: املای این زبان‌ها بررسی می‌شود. مرورگر درون ~TiddlyDesktop X برای هر کدام یک واژه‌نامه از Google می‌گیرد.
 Settings/Writing/Add: افزودن زبان…
 Settings/Writing/Phone: در گوشی، Android املا را بررسی می‌کند. می‌توانید آن را در تنظیمات Android خاموش کنید.
 
-Help/Window: راهنمای TiddlyDesktop
+Help/Window: راهنمای TiddlyDesktop X
 Help/Select: موضوعی را از فهرست مطالب انتخاب کنید. برای باز شدن یک موضوع، روی پیکان کلیک کنید.
 Help/Introduction: معرفی
-Help/Introduction/Version: این نسخه‌ی $1 از TiddlyDesktop است
+Help/Introduction/Version: این نسخه‌ی $1 از TiddlyDesktop X است
 Help/Usage: طرز استفاده
 Help/Backups: نسخه‌های پشتیبان
 Help/Internals: ساختار داخلی
 Help/Development: توسعه
 
-Backstage/Title: پشت صحنه‌ی ~TiddlyDesktop
-Backstage/Subtitle: آنچه پشت پرده‌ی ~TiddlyDesktop می‌گذرد
+Backstage/Title: پشت صحنه‌ی ~TiddlyDesktop X
+Backstage/Subtitle: آنچه پشت پرده‌ی ~TiddlyDesktop X می‌گذرد
 Backstage/ThisFolder: این پوشه
 
 App/OK: تأیید
@@ -499,8 +499,8 @@ App/Wiki/NotAttached: «$1» در پوشه‌ی «files» این ویکی کپی
 App/Wiki/StillNotSaved: ویکی ذخیره نشده است.
 
 App/NoPage: این نسخه صفحه‌ای برای $1 ندارد
-App/NoPageHint: گزینه‌های Chromium همچنان کار می‌کنند: هنگام اجرای TiddlyDesktop آن‌ها را به خط فرمان اضافه کنید، برای نمونه: TiddlyDesktop --force-device-scale-factor=1.5
-App/NoSandbox: ‏TiddlyDesktop هر ویکی را از بقیه‌ی رایانه‌ی شما جدا نگه می‌دارد. سیستم شما این کار را به برنامه‌ای که در این پوشه است اجازه نمی‌دهد، برای همین TiddlyDesktop اجرا نشد. به جای آن بسته‌ی ‎.deb را نصب کنید، یا یک بار با این خط در ترمینال اجازه دهید:
+App/NoPageHint: گزینه‌های Chromium همچنان کار می‌کنند: هنگام اجرای TiddlyDesktop X آن‌ها را به خط فرمان اضافه کنید، برای نمونه: TiddlyDesktop X --force-device-scale-factor=1.5
+App/NoSandbox: ‏TiddlyDesktop X هر ویکی را از بقیه‌ی رایانه‌ی شما جدا نگه می‌دارد. سیستم شما این کار را به برنامه‌ای که در این پوشه است اجازه نمی‌دهد، برای همین TiddlyDesktop X اجرا نشد. به جای آن بسته‌ی ‎.deb را نصب کنید، یا یک بار با این خط در ترمینال اجازه دهید:
 
 App/Changed/Outside: ویکی «$1» بیرون از این پنجره تغییر کرده است.
 App/Changed/OutsideHint: برای دیدن تغییرات، آن را دوباره بارگذاری کنید. اگر بدون آن‌ها ادامه دهید، هنگام ذخیره با تغییرات شما ادغام می‌شوند.
@@ -547,7 +547,7 @@ App/Copy/Nothing: چیزی برای کپی در $1 نیست
 App/Copy/NoWiki: هیچ TiddlyWiki در $1 نیست
 App/Copy/Answered: پاسخ $1 این بود: $2
 App/Copy/NotReached: دسترسی به $1 ممکن نشد.
-App/Copy/Offline: دسترسی به tiddlywiki.com ممکن نشد، برای همین ویکی جدید از TiddlyWiki همراه TiddlyDesktop استفاده می‌کند، نسخه‌ی $1.
+App/Copy/Offline: دسترسی به tiddlywiki.com ممکن نشد، برای همین ویکی جدید از TiddlyWiki همراه TiddlyDesktop X استفاده می‌کند، نسخه‌ی $1.
 App/Copy/NoWikiAt: هیچ ویکی‌ای در $1 نیست
 App/Copy/NoList: در این پوشه فهرست ویکی‌های TiddlyDesktop وجود ندارد.
 App/Copy/NoCredentials: فایل اطلاعات ورود وجود ندارد: $1
@@ -578,9 +578,9 @@ App/Make/NoPlugin: افزونه‌ی $1 وجود ندارد
 App/Make/Stopped: کار TiddlyWiki هنگام راه‌اندازی متوقف شد
 
 App/Phone/AccessTitle: دسترسی به فایل‌های شما
-App/Phone/AccessText: ویکی‌های شما فایل‌هایی معمولی روی این دستگاه هستند، هر جا که آن‌ها را نگه دارید. TiddlyDesktop برای باز کردن و ذخیره‌ی آن‌ها در همان جا، به همه‌ی فایل‌ها دسترسی لازم دارد.
+App/Phone/AccessText: ویکی‌های شما فایل‌هایی معمولی روی این دستگاه هستند، هر جا که آن‌ها را نگه دارید. TiddlyDesktop X برای باز کردن و ذخیره‌ی آن‌ها در همان جا، به همه‌ی فایل‌ها دسترسی لازم دارد.
 App/Phone/AccessYes: رفتن به تنظیمات
-App/Phone/NoAccess: برنامه‌ی TiddlyDesktop به فایل‌های شما دسترسی ندارد.
+App/Phone/NoAccess: برنامه‌ی TiddlyDesktop X به فایل‌های شما دسترسی ندارد.
 App/Phone/NoPath: این فایل روی خود دستگاه نیست، برای همین نمی‌توان آن را از اینجا باز کرد. اول آن را روی دستگاه کپی کنید.
 App/Phone/Missing: جابه‌جا شده، نامش تغییر کرده یا پاک شده است، یا کارت حافظه‌ی آن در دستگاه نیست.
 App/Phone/Closed: این ویکی دیگر باز نیست.
@@ -616,9 +616,9 @@ App/Phone/LinkToWiki: پیوند به ویکی دیگر
 App/Phone/SearchWikis: جستجو در ویکی‌های دیگر شما
 App/Phone/LinkCopied: پیوند کپی شد
 App/Phone/PullHint: برای پیدا کردن متن در ویکی یا تغییر اندازه‌ی آن، ویکی را از بالا به پایین بکشید
-App/Phone/NoHelper: فرایند کمکی TiddlyDesktop در این دستگاه راه‌اندازی نمی‌شود.
+App/Phone/NoHelper: فرایند کمکی TiddlyDesktop X در این دستگاه راه‌اندازی نمی‌شود.
 App/Phone/Location: ویکی «$1» اجازه دارد ببیند شما کجا هستید؟
-App/Phone/NoLocation: Android به TiddlyDesktop نمی‌گوید شما کجا هستید. در تنظیمات Android، مکان را روشن کنید و آن را برای این برنامه مجاز کنید.
+App/Phone/NoLocation: Android به TiddlyDesktop X نمی‌گوید شما کجا هستید. در تنظیمات Android، مکان را روشن کنید و آن را برای این برنامه مجاز کنید.
 
 App/Sync/NotUnicode: این ویکی با UTF-8 نوشته نشده است، برای همین نمی‌توان آن را همگام کرد. آن را باز کنید و یک بار ذخیره کنید.
 App/Sync/NotAWiki: آنچه دستگاه دیگر فرستاده است TiddlyWiki نیست.
@@ -626,7 +626,7 @@ App/Sync/PortTaken: برنامه‌ی دیگری از پورت $1 استفاده
 App/Sync/OtherKind: دستگاه دیگر ویکی‌ای فرستاده است که نوعش با این ویکی فرق دارد. چیزی تغییر نکرد.
 App/Sync/TooMany: این برای یک روز خیلی زیاد است. دستگاه دیگر می‌تواند تا $1 مورد اضافه کند.
 App/Sync/NoLink: این ویکی دیگر همگام نمی‌شود.
-App/Sync/OtherVersion: این دو دستگاه نسخه‌های متفاوتی از TiddlyDesktop دارند که با هم سازگار نیستند. هر دو را به‌روزرسانی کنید.
+App/Sync/OtherVersion: این دو دستگاه نسخه‌های متفاوتی از TiddlyDesktop X دارند که با هم سازگار نیستند. هر دو را به‌روزرسانی کنید.
 App/Sync/Away: دستگاه «$1» در حال حاضر در دسترس نیست.
 App/Sync/WrongThere: در دستگاه «$1» مشکلی پیش آمد. دوباره امتحان کنید.
 App/Sync/Missing: این ویکی وجود ندارد.
@@ -642,7 +642,7 @@ App/Sync/TooLate: از کد ظرف پنج دقیقه استفاده نشد.
 App/Sync/Broken: اتصال قطع شد. با یک کد جدید دوباره امتحان کنید.
 App/Sync/Refused: کامپیوتر اجازه نداد.
 App/Sync/RefusedThere: دستگاه دیگر اجازه نداد.
-App/Sync/NoCode: این کد از TiddlyDesktop نیست.
+App/Sync/NoCode: این کد از TiddlyDesktop X نیست.
 App/Sync/CodeUsed: این کد قبلاً استفاده شده یا خیلی قدیمی است. کد جدیدی بسازید.
 App/Sync/ScanHint: روی کامپیوتر «تنظیمات»، «دستگاه‌ها»، «افزودن دستگاه» را انتخاب کنید و دوربین را روی کد بگیرید.
-App/Sync/NoCamera: برنامه‌ی TiddlyDesktop نمی‌تواند از دوربین استفاده کند. به جای آن، کد را روی کامپیوتر کپی کنید، به این دستگاه بفرستید و اینجا بچسبانید.
+App/Sync/NoCamera: برنامه‌ی TiddlyDesktop X نمی‌تواند از دوربین استفاده کند. به جای آن، کد را روی کامپیوتر کپی کنید، به این دستگاه بفرستید و اینجا بچسبانید.

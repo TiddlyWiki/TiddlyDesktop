@@ -95,8 +95,8 @@ class Guard {
 	ask({rows, whole}, theirs, text) {
 		this.conflict = {rows, whole, sum: sumOf(theirs)};
 		fs.writeFileSync(this.copy + ".mine", text);
-		return whole ? "This wiki has not been saved: something else has changed its file since you opened it. TiddlyDesktop is asking you which version to keep." :
-			"This wiki has not been saved yet: " + (rows.length === 1 ? "one tiddler has" : rows.length + " tiddlers have") + " also been changed outside this window. TiddlyDesktop is asking you which version to keep.";
+		return whole ? "This wiki has not been saved: something else has changed its file since you opened it. TiddlyDesktop X is asking you which version to keep." :
+			"This wiki has not been saved yet: " + (rows.length === 1 ? "one tiddler has" : rows.length + " tiddlers have") + " also been changed outside this window. TiddlyDesktop X is asking you which version to keep.";
 	}
 	// {title: "mine" | "theirs"}, or {whole: "mine"}. The page has to save again after this.
 	decide(choices) { this.decided = Object.assign({}, this.decided, choices); }

@@ -42,7 +42,7 @@ object Printing {
     private fun print(page: Page, screen: Screen) {
         if (screen.isFinishing) return done(page)
         // Also the name of the PDF file that Android suggests
-        val name = ((if (page.role == "wiki") page.wiki?.title else page.view.title) ?: "").replace(Regex("[/\\\\:*?\"<>|\\p{Cntrl}]+"), "_").trim().take(100).ifEmpty { "TiddlyDesktop" }
+        val name = ((if (page.role == "wiki") page.wiki?.title else page.view.title) ?: "").replace(Regex("[/\\\\:*?\"<>|\\p{Cntrl}]+"), "_").trim().take(100).ifEmpty { "TiddlyDesktop X" }
         try {
             val made = page.view.createPrintDocumentAdapter(name)
             (screen.getSystemService(Context.PRINT_SERVICE) as PrintManager).print(name, object : PrintDocumentAdapter() {

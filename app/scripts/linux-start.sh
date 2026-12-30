@@ -1,8 +1,8 @@
 #!/bin/sh
-# Starts TiddlyDesktop from the folder in which it was unpacked. Each wiki runs in a sandbox. Where the system does not
+# Starts TiddlyDesktop X from the folder in which it was unpacked. Each wiki runs in a sandbox. Where the system does not
 # allow that, the program ends at once, and this says what can be done about it.
 here=$(dirname "$(readlink -f "$0")")
-program="$here/tiddlydesktop-quicksilver.bin"
+program="$here/tiddlydesktop-x.bin"
 
 allowed() {
 	case " $* " in *" --no-sandbox "*) return 0;; esac

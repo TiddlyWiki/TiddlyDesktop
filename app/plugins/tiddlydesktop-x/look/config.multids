@@ -1,0 +1,10 @@
+title: $:/config/TiddlyDesktop-X/
+
+Look: automatic
+Pictures: yes
+Sleep: 30
+Background: no
+Tray: yes
+ListAtStart: yes
+SearchKey: CommandOrControl+Shift+Space
+NoteKey: CommandOrControl+Alt+Space

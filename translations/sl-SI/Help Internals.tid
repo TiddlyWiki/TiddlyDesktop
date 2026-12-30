@@ -2,11 +2,11 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 ! Zgradba
 
-~TiddlyDesktop je tudi sam ~TiddlyWiki, mešanica oblike za Node.js in oblike za brskalnik. Drugače kot datoteke HTML ~TiddlyWiki v navadnem brskalniku zaodrni wiki prek Node.js hrani vsak tiddler kot svojo datoteko, hkrati pa prikazuje svoj uporabniški vmesnik neposredno v oknu »Zaodrje«.
+~TiddlyDesktop X je tudi sam ~TiddlyWiki, mešanica oblike za Node.js in oblike za brskalnik. Drugače kot datoteke HTML ~TiddlyWiki v navadnem brskalniku zaodrni wiki prek Node.js hrani vsak tiddler kot svojo datoteko, hkrati pa prikazuje svoj uporabniški vmesnik neposredno v oknu »Zaodrje«.
 
-!! Program ~TiddlyDesktop
+!! Program ~TiddlyDesktop X
 
-Glavni program ~TiddlyDesktop je zgrajen z Electronom in se začne z datoteko `src/main.js`. Okno s seznamom wikijev najprej pokaže s sliko od zadnjič in naloži zaodrni wiki, ki nato v to okno izriše pravi seznam.
+Glavni program ~TiddlyDesktop X je zgrajen z Electronom in se začne z datoteko `src/main.js`. Okno s seznamom wikijev najprej pokaže s sliko od zadnjič in naloži zaodrni wiki, ki nato v to okno izriše pravi seznam.
 
 Program zaodrnemu wikiju prek globalnega `$tw.desktop` ponuja osnovne storitve. Namenjene so predvsem upravljanju »oken wikijev«. Vsako od njih je lahko:
 
@@ -16,9 +16,9 @@ Program zaodrnemu wikiju prek globalnega `$tw.desktop` ponuja osnovne storitve. 
 
 Poleg tega obstaja posebno okno, ki prikazuje sam zaodrni wiki.
 
-!!! Naslovi v ~TiddlyDesktopu
+!!! Naslovi v ~TiddlyDesktopu X
 
-Za različne vrste oken ~TiddlyDesktop uporablja svoje naslove:
+Za različne vrste oken ~TiddlyDesktop X uporablja svoje naslove:
 
 * `backstage://<title>` za okno zaodrnega tiddlerja
 * `wikifile://<path>` za okno wiki datoteke
@@ -26,7 +26,7 @@ Za različne vrste oken ~TiddlyDesktop uporablja svoje naslove:
 
 !! Zaodrni wiki
 
-Zaodrni wiki vsebuje uporabniški vmesnik in konfiguracijo ~TiddlyDesktopa. Na začetku je prazen, razen zaodrnih vtičnikov (glejte spodaj).
+Zaodrni wiki vsebuje uporabniški vmesnik in konfiguracijo ~TiddlyDesktopa X. Na začetku je prazen, razen zaodrnih vtičnikov (glejte spodaj).
 
 Konfiguracija v zaodrnem wikiju obsega:
 
@@ -37,7 +37,7 @@ Konfiguracija v zaodrnem wikiju obsega:
 
 !! Zaodrni vtičniki
 
-Zaodrni wiki vsebuje vtičnik `tiddlywiki/tiddlydesktop`, ki mu doda spodaj našteto. V wikije, ki jih odpirate v ~TiddlyDesktopu, se ta vtičnik ne doda.
+Zaodrni wiki vsebuje vtičnik `tiddlywiki/tiddlydesktop`, ki mu doda spodaj našteto. V wikije, ki jih odpirate v ~TiddlyDesktopu X, se ta vtičnik ne doda.
 
 * Več sporočil, ki jih obdela korenski gradnik:
 ** `tiddlydesktop-open-backstage-wiki` odpre okno zaodrnega wikija
@@ -45,11 +45,11 @@ Zaodrni wiki vsebuje vtičnik `tiddlywiki/tiddlydesktop`, ki mu doda spodaj naš
 ** `tiddlydesktop-add-wiki-path` doda wiki datoteko ali wiki mapo z njeno potjo
 ** `tiddlydesktop-remove-wiki-url` s seznama odstrani wiki s tem naslovom URL
 ** `tiddlydesktop-reveal-backups-wiki-url` pokaže mapo z varnostnimi kopijami wikija
-** `tiddlydesktop-open-config-folder` pokaže konfiguracijsko mapo ~TiddlyDesktopa
+** `tiddlydesktop-open-config-folder` pokaže konfiguracijsko mapo ~TiddlyDesktopa X
 ** `tiddlydesktop-reveal-url-in-shell` pokaže, kje je wiki datoteka ali wiki mapa
 * Gradnik `<$droplink>`, kopijo gradnika `<$dropzone>` iz jedra, ki pozna tudi izvorno pot povlečenih datotek
 
-Vtičnik `tiddlywiki/quicksilver` doda videz začetne strani in vse, kar je na njej novega, na primer iskanje, zgodovino in nabiralnik.
+Vtičnik `tiddlywiki/tiddlydesktop-x` doda videz začetne strani in vse, kar je na njej novega, na primer iskanje, zgodovino in nabiralnik.
 
 !! Kako je shranjen seznam wikijev
 

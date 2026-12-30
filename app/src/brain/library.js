@@ -10,7 +10,7 @@ const VARIABLES = {plugins: "TIDDLYWIKI_PLUGIN_PATH", themes: "TIDDLYWIKI_THEME_
 	// Without these two, a folder wiki could not save, and in a single file they look for a server
 	SERVER = ["$:/plugins/tiddlywiki/tiddlyweb", "$:/plugins/tiddlywiki/filesystem"],
 	// The backstage wiki is made of these. They do nothing anywhere else.
-	OURS = ["$:/plugins/tiddlywiki/tiddlydesktop", "$:/plugins/tiddlywiki/quicksilver"];
+	OURS = ["$:/plugins/tiddlywiki/tiddlydesktop", "$:/plugins/tiddlywiki/tiddlydesktop-x"];
 
 // ---- The folders ----
 

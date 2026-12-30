@@ -2,13 +2,13 @@ title: $:/language/TiddlyDesktop/Help/Usage/Text
 
 ! Začíname
 
-~TiddlyDesktop je prehliadač, v ktorom môžete pracovať priamo so súbormi a priečinkami ~TiddlyWiki vo svojom počítači.
+~TiddlyDesktop X je prehliadač, v ktorom môžete pracovať priamo so súbormi a priečinkami ~TiddlyWiki vo svojom počítači.
 
-Wiki sa otvárajú v okne ~TiddlyDesktop. To dokáže všetko, čo moderný prehliadač, a navyše ukladá zmeny priamo do súboru.
+Wiki sa otvárajú v okne ~TiddlyDesktop X. To dokáže všetko, čo moderný prehliadač, a navyše ukladá zmeny priamo do súboru.
 
 ! Okno so zoznamom wiki
 
-Po spustení zobrazí ~TiddlyDesktop zoznam wiki. Sú v ňom všetky wiki, ktoré ~TiddlyDesktop pozná, aby ste ich mohli otvoriť jedným kliknutím.
+Po spustení zobrazí ~TiddlyDesktop X zoznam wiki. Sú v ňom všetky wiki, ktoré ~TiddlyDesktop X pozná, aby ste ich mohli otvoriť jedným kliknutím.
 
 Na začiatku je zoznam prázdny. Wiki pridáte takto:
 
@@ -33,7 +33,7 @@ Vyhľadávacie pole nad zoznamom prehľadáva názvy vašich wiki aj tiddlery vo
 * ''pluginy'' pridá do wiki pluginy, témy a jazyky, aktualizuje ich a zase ich odoberie. Číslo hovorí, koľko ich možno aktualizovať
 * ''urobiť z nej priečinok'' a ''urobiť z nej jeden súbor'' vytvoria ďalšiu wiki v tej druhej podobe
 
-K priečinkom wiki sa dá pristupovať aj cez HTTP z ľubovoľného prehliadača, kým je wiki otvorená v ~TiddlyDesktop:
+K priečinkom wiki sa dá pristupovať aj cez HTTP z ľubovoľného prehliadača, kým je wiki otvorená v ~TiddlyDesktop X:
 
 * ''Hostiteľ'': IP adresa, na ktorej má byť wiki dostupná. S `127.0.0.1` je dostupná iba pre prehliadače v tom istom počítači, s `0.0.0.0` vo všetkých sieťach
 * ''Port'': port, na ktorom má byť wiki dostupná. Pre prvú sa zvyčajne volí `8080`. Každá otvorená wiki musí mať iný port
@@ -71,7 +71,7 @@ http://127.0.0.1:8080/
 
 ! Možnosti príkazového riadka
 
-Keď ~TiddlyDesktop spúšťate v termináli alebo odkazom na ploche, môžete mu zadať wiki, ktoré má otvoriť, a tieto možnosti:
+Keď ~TiddlyDesktop X spúšťate v termináli alebo odkazom na ploche, môžete mu zadať wiki, ktoré má otvoriť, a tieto možnosti:
 
 * `--search` na hľadanie vo všetkých wiki
 * `--note` na napísanie novej poznámky

@@ -2,13 +2,13 @@ title: $:/language/TiddlyDesktop/Help/Usage/Text
 
 ! Primeiros passos
 
-O ~TiddlyDesktop é um navegador feito para você trabalhar diretamente com os arquivos e as pastas do ~TiddlyWiki que estão no seu computador.
+O ~TiddlyDesktop X é um navegador feito para você trabalhar diretamente com os arquivos e as pastas do ~TiddlyWiki que estão no seu computador.
 
-As wikis abrem em uma janela do ~TiddlyDesktop, que faz tudo o que um navegador moderno faz e ainda salva as alterações diretamente no disco.
+As wikis abrem em uma janela do ~TiddlyDesktop X, que faz tudo o que um navegador moderno faz e ainda salva as alterações diretamente no disco.
 
 ! A janela da lista de wikis
 
-Ao ser iniciado, o ~TiddlyDesktop mostra a lista de wikis. Nela estão todas as wikis que você adicionou ao ~TiddlyDesktop, prontas para abrir com um único clique.
+Ao ser iniciado, o ~TiddlyDesktop X mostra a lista de wikis. Nela estão todas as wikis que você adicionou ao ~TiddlyDesktop X, prontas para abrir com um único clique.
 
 No começo, a lista está vazia. Você pode adicionar wikis assim:
 
@@ -33,7 +33,7 @@ O campo de pesquisa acima da lista procura nos títulos das suas wikis e nos tid
 * ''extensões'' para colocar extensões, temas e idiomas na wiki, atualizá-los e removê-los. Um número diz quantos podem ser atualizados
 * ''copiar como pasta'' e ''copiar como arquivo único'' criam outra wiki do outro tipo
 
-Também dá para acessar pastas wiki por HTTP em qualquer navegador, desde que a wiki esteja aberta no ~TiddlyDesktop:
+Também dá para acessar pastas wiki por HTTP em qualquer navegador, desde que a wiki esteja aberta no ~TiddlyDesktop X:
 
 * ''Host'': o endereço IP em que o servidor deve escutar. Escolha `127.0.0.1` para que só navegadores do mesmo computador possam acessar a wiki, ou `0.0.0.0` para permitir o acesso por todas as redes
 * ''Porta'': a porta em que o servidor deve escutar. O mais comum é começar com `8080`. Cada wiki aberta precisa de uma porta diferente
@@ -71,7 +71,7 @@ http://127.0.0.1:8080/
 
 ! Opções da linha de comando
 
-Ao iniciar o ~TiddlyDesktop em um terminal ou por um atalho, você pode informar as wikis que ele deve abrir e estas opções:
+Ao iniciar o ~TiddlyDesktop X em um terminal ou por um atalho, você pode informar as wikis que ele deve abrir e estas opções:
 
 * `--search` para pesquisar em todas as wikis
 * `--note` para escrever uma nova nota

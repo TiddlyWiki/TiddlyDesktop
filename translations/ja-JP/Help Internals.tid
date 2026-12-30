@@ -2,11 +2,11 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 ! アーキテクチャ
 
-~TiddlyDesktop はそれ自体が ~TiddlyWiki で、Node.js 用の構成とブラウザー用の構成を組み合わせて動いています。普通のブラウザーで開く ~TiddlyWiki の HTML ファイルとは異なり、バックステージ Wiki は Node.js のファイル API を使って Tiddler を 1 つずつ個別のファイルとしてファイルシステムと同期し、同時に「バックステージ」ウィンドウにユーザーインターフェイスを直接表示します。
+~TiddlyDesktop X はそれ自体が ~TiddlyWiki で、Node.js 用の構成とブラウザー用の構成を組み合わせて動いています。普通のブラウザーで開く ~TiddlyWiki の HTML ファイルとは異なり、バックステージ Wiki は Node.js のファイル API を使って Tiddler を 1 つずつ個別のファイルとしてファイルシステムと同期し、同時に「バックステージ」ウィンドウにユーザーインターフェイスを直接表示します。
 
-!! ~TiddlyDesktop アプリケーション
+!! ~TiddlyDesktop X アプリケーション
 
-~TiddlyDesktop の本体は Electron で作られていて、ファイル `src/main.js` から始まります。まず前回のスクリーンショットを使って Wiki 一覧ウィンドウを表示し、バックステージ Wiki を読み込みます。その後、バックステージ Wiki が本物の Wiki 一覧をそのウィンドウに表示します。
+~TiddlyDesktop X の本体は Electron で作られていて、ファイル `src/main.js` から始まります。まず前回のスクリーンショットを使って Wiki 一覧ウィンドウを表示し、バックステージ Wiki を読み込みます。その後、バックステージ Wiki が本物の Wiki 一覧をそのウィンドウに表示します。
 
 アプリケーション本体は、グローバルな `$tw.desktop` を通じて、低レベルのサービスをバックステージ Wiki に提供します。その主な役割は「Wiki ウィンドウ」の一覧を管理することです。各ウィンドウは次のいずれかです:
 
@@ -16,9 +16,9 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 このほかに、バックステージ Wiki そのものを表示する特別なバックステージウィンドウもあります。
 
-!!! ~TiddlyDesktop の疑似 URL スキーム
+!!! ~TiddlyDesktop X の疑似 URL スキーム
 
-~TiddlyDesktop は、ウィンドウの種類を表す URL に疑似スキームを使います:
+~TiddlyDesktop X は、ウィンドウの種類を表す URL に疑似スキームを使います:
 
 * `backstage://<title>` はバックステージ Tiddler ウィンドウ
 * `wikifile://<path>` は Wiki ファイルウィンドウ
@@ -26,7 +26,7 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 !! バックステージ Wiki
 
-バックステージ Wiki には、~TiddlyDesktop のユーザーインターフェイスと設定データが入っています。最初は、バックステージプラグイン（下記参照）を除いて空です。
+バックステージ Wiki には、~TiddlyDesktop X のユーザーインターフェイスと設定データが入っています。最初は、バックステージプラグイン（下記参照）を除いて空です。
 
 バックステージ Wiki の設定データには、次のものがあります:
 
@@ -37,7 +37,7 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 !! バックステージプラグイン
 
-バックステージ Wiki にはプラグイン `tiddlywiki/tiddlydesktop` が含まれていて、次の機能を追加します。なお、このプラグインは ~TiddlyDesktop で開く Wiki には追加されません。
+バックステージ Wiki にはプラグイン `tiddlywiki/tiddlydesktop` が含まれていて、次の機能を追加します。なお、このプラグインは ~TiddlyDesktop X で開く Wiki には追加されません。
 
 * ルートウィジェットで処理されるいくつかのメッセージ:
 ** `tiddlydesktop-open-backstage-wiki` は、バックステージ Wiki のウィンドウを開きます
@@ -45,11 +45,11 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 ** `tiddlydesktop-add-wiki-path` は、Wiki ファイルまたはフォルダーをパスで追加します
 ** `tiddlydesktop-remove-wiki-url` は、URL で指定した Wiki を一覧から外します
 ** `tiddlydesktop-reveal-backups-wiki-url` は、Wiki のバックアップのフォルダーを表示します
-** `tiddlydesktop-open-config-folder` は、~TiddlyDesktop の設定フォルダーを表示します
+** `tiddlydesktop-open-config-folder` は、~TiddlyDesktop X の設定フォルダーを表示します
 ** `tiddlydesktop-reveal-url-in-shell` は、Wiki ファイルまたはフォルダーの場所を表示します
 * `<$droplink>` ウィジェット。コアの `<$dropzone>` ウィジェットを複製し、ドロップされたファイルの元のパスを扱えるようにしたものです
 
-プラグイン `tiddlywiki/quicksilver` は、スタートページの外観と、検索、履歴、インボックスなどの新しい機能を追加します。
+プラグイン `tiddlywiki/tiddlydesktop-x` は、スタートページの外観と、検索、履歴、インボックスなどの新しい機能を追加します。
 
 !! バックステージのアーキテクチャ
 

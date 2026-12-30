@@ -1,0 +1,12 @@
+title: $:/TiddlyDesktop-X/Note
+page-title: <$text text={{$:/language/TiddlyDesktop/Note/Window}}/>
+
+\whitespace trim
+<$keyboard key="ctrl-enter meta-enter" message="tiddlydesktop-x-note-keep" class="td-note-window">
+<$edit-text tiddler="$:/temp/TiddlyDesktop-X/note" field="caption" tag="input" placeholder={{$:/language/TiddlyDesktop/Note/Title}} class="td-note-caption"/>
+<$edit-text tiddler="$:/temp/TiddlyDesktop-X/note" field="text" tag="textarea" autoHeight="no" placeholder={{$:/language/TiddlyDesktop/Note/Text}} focus="yes" class="td-note-input"/>
+<div class="td-note-foot">
+<span class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Note/Hint}}/></span>
+<$button message="tiddlydesktop-x-note-keep" class="td-button td-primary"><$text text={{$:/language/TiddlyDesktop/Note/Keep}}/></$button>
+</div>
+</$keyboard>

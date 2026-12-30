@@ -10,7 +10,7 @@ Where to look. appData: where programs have their folders. local: the same for w
 started with a folder of its own for its data, `data`, has nothing to do with the list of others. An earlier one may have had the same. portable: this one runs from a
 USB stick or the like, and may take over the list of one like it that is installed.
 */
-const places = ({data, custom, appData, local, portable}) => custom ? [data] : (portable ? [path.join(appData, "TiddlyDesktop-Quicksilver")] : []).concat([appData, local].filter(Boolean).map(p => path.join(p, "TiddlyDesktop")));
+const places = ({data, custom, appData, local, portable}) => custom ? [data] : (portable ? [path.join(appData, "TiddlyDesktop-X")] : []).concat([appData, local].filter(Boolean).map(p => path.join(p, "TiddlyDesktop")));
 // NW.js has a "Default" in it since 0.13, on Windows in "User Data". Somebody may also choose one of the inner folders.
 const INSIDE = [".", LIST, path.join("Default", LIST), path.join("User Data", "Default", LIST)];
 const real = p => { try { return fs.realpathSync(p); } catch(e) { return path.resolve(p); } };
@@ -38,7 +38,7 @@ Everything in it that is worth taking over: {folder, wikis: how many, tiddlers: 
 added to its tiddlywiki.info. TiddlyWiki itself reads the files, but nothing that is in them runs.
 */
 async function read({folder, boot}) {
-	const $tw = await require("./rebuild").fresh(boot), info = infoOf(folder), all = new Map(), known = {plugins: ["tiddlywiki/filesystem", "tiddlywiki/tiddlydesktop", "tiddlywiki/quicksilver"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"], languages: require("./languages").list().map(l => l.name)};
+	const $tw = await require("./rebuild").fresh(boot), info = infoOf(folder), all = new Map(), known = {plugins: ["tiddlywiki/filesystem", "tiddlywiki/tiddlydesktop", "tiddlywiki/tiddlydesktop-x"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"], languages: require("./languages").list().map(l => l.name)};
 	for(const fields of $tw.loadTiddlersFromPath(path.join(folder, "tiddlers")).flatMap(file => file.tiddlers)) {
 		const kept = !fields.title || PASSING.test(fields.title) ? null : fields.title.startsWith(PICTURE) ? picture(fields) : fields;
 		if(kept) { all.set(kept.title, kept); }

@@ -41,10 +41,10 @@ Loaded once the wiki list has said which wikis there are.
 */
 let devices = null, seen = true;
 function syncing() {
-	const options = () => state.data.settings.quicksilver;
+	const options = () => state.data.settings.own;
 	return devices = devices || require("./brain/devices")({data, keeper, tell, platform: "android", name: () => options().DeviceName || called, folder: () => options().SyncFolder || path.join(documents, "TiddlyDesktop")});
 }
-Object.assign(answers, require("./brain/newer")({program: require("./program.json"), fetch, state, tell, on: () => seen && state.data.settings.quicksilver.Newer !== "no"}).answers);
+Object.assign(answers, require("./brain/newer")({program: require("./program.json"), fetch, state, tell, on: () => seen && state.data.settings.own.Newer !== "no"}).answers);
 // The installation has seen to it that links from other apps open here, see the manifest
 answers.outside = () => "installed";
 // Other programs may write into the wikis, too

@@ -1,0 +1,23 @@
+title: $:/TiddlyDesktop-X/ui/update
+
+\whitespace trim
+\define dismiss() <$action-deletetiddler $tiddler=<<update>>/>
+<$let update={{{ [all[current]addprefix[$:/temp/TiddlyDesktop-X/update/]] }}} known={{{ [all[current]addprefix[$:/temp/TiddlyDesktop-X/version/]] }}} state={{{ [<update>get[text]] }}}>
+<$list filter="[<state>!is[blank]]" variable="ignore">
+<div class={{{ td-wiki-panel [<state>addprefix[td-is-]] +[join[ ]] }}}>
+<$list filter="[<state>match[ask]]" variable="ignore">
+<p><strong><$let from={{{ [<known>get[text]] }}}><$text text={{{ [{$:/language/TiddlyDesktop/Update/Question}split[$1]join<from>split[$2]join<version>] }}}/></$let></strong><$text text=" "/><span class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Update/Hint}}/><$list filter="[<version>search:title[prerelease]]" variable="ignore"><$text text=" "/><$text text={{$:/language/TiddlyDesktop/Update/Prerelease}}/></$list></span></p>
+<div class="td-row"><$button class="td-button td-primary" message="tiddlydesktop-x-update" param=<<currentTiddler>>><$text text={{$:/language/TiddlyDesktop/Update/Yes}}/></$button><$button class="td-button" actions=<<dismiss>>><$text text={{$:/language/TiddlyDesktop/Common/Cancel}}/></$button></div>
+</$list>
+<$list filter="[<state>match[working]]" variable="ignore"><p><$text text={{$:/language/TiddlyDesktop/Update/Working}}/></p></$list>
+<$list filter="[<state>match[done]]" variable="ignore">
+<p><strong><$let to={{{ [<update>get[to]] }}}><$text text={{{ [{$:/language/TiddlyDesktop/Update/Done}split[$1]join<to>] }}}/></$let></strong><$text text=" "/><span class="tc-muted"><$list filter="[<update>get[plugins]!is[blank]]" variable="ignore"><$let names={{{ [<update>get[plugins]] }}}><$text text={{{ [{$:/language/TiddlyDesktop/Update/Plugins}split[$1]join<names>] }}}/></$let><$text text=" "/></$list><$list filter="[<update>get[own]!is[blank]]" variable="ignore"><$let names={{{ [<update>get[own]] }}}><$text text={{{ [{$:/language/TiddlyDesktop/Update/Own}split[$1]join<names>] }}}/></$let><$text text=" "/></$list><$text text={{$:/language/TiddlyDesktop/Update/Advice}}/></span></p>
+<div class="td-row"><$button class="td-button" message="tiddlydesktop-x-history" param=<<currentTiddler>>><$text text={{$:/language/TiddlyDesktop/Update/History}}/></$button><$button class="td-button" actions=<<dismiss>>><$text text={{$:/language/TiddlyDesktop/Common/OK}}/></$button></div>
+</$list>
+<$list filter="[<state>match[failed]]" variable="ignore">
+<p><strong><$text text={{$:/language/TiddlyDesktop/Update/Failed}}/></strong><$text text=" "/><span class="tc-muted"><$text text={{{ [<update>get[why]] }}}/></span></p>
+<div class="td-row"><$button class="td-button" actions=<<dismiss>>><$text text={{$:/language/TiddlyDesktop/Common/OK}}/></$button></div>
+</$list>
+</div>
+</$list>
+</$let>

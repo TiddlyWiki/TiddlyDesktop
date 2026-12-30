@@ -1,0 +1,30 @@
+title: $:/TiddlyDesktop/Settings/Writing
+caption: {{$:/language/TiddlyDesktop/Settings/Writing}}
+tags: $:/TiddlyDesktop/Settings
+
+<$list filter="[{$:/temp/TiddlyDesktop-X/platform}match[computer]]" variable="ignore">
+
+<$checkbox tiddler="$:/config/TiddlyDesktop-X/Spelling" field="text" checked="yes" unchecked="no" default="yes"> <$text text={{$:/language/TiddlyDesktop/Settings/Writing/Spelling}}/></$checkbox>
+
+{{$:/language/TiddlyDesktop/Settings/Writing/SpellingHint}}
+
+<$list filter="[{$:/config/TiddlyDesktop-X/Spelling}!match[no]then{$:/temp/TiddlyDesktop-X/spelling}match[yes]]" variable="ignore">
+
+{{$:/language/TiddlyDesktop/Settings/Writing/Languages}}
+
+<$list filter="[prefix[$:/temp/TiddlyDesktop-X/spelling/]chosen[yes]sort[name]]">
+<div class="td-folder td-line">
+<span dir="auto"><$text text={{!!name}}/></span>
+<$list filter="[prefix[$:/temp/TiddlyDesktop-X/spelling/]chosen[yes]butfirst[]limit[1]]" variable="ignore"><$button class="td-button" message="tiddlydesktop-x-spelling-remove" param={{!!code}}><$text text={{$:/language/TiddlyDesktop/Row/Remove}}/></$button></$list>
+</div>
+</$list>
+<div class="td-setting"><$select tiddler="$:/temp/TiddlyDesktop-X/spelling-new" default="" actions="""<$action-sendmessage $message="tiddlydesktop-x-spelling-add" $param={{$:/temp/TiddlyDesktop-X/spelling-new}}/>"""><option value=""><$text text={{$:/language/TiddlyDesktop/Settings/Writing/Add}}/></option><$list filter="[prefix[$:/temp/TiddlyDesktop-X/spelling/]!chosen[yes]sort[name]]"><option value={{!!code}}><$text text={{!!name}}/></option></$list></$select></div>
+
+</$list>
+
+</$list>
+<$list filter="[{$:/temp/TiddlyDesktop-X/platform}match[phone]]" variable="ignore">
+
+{{$:/language/TiddlyDesktop/Settings/Writing/Phone}}
+
+</$list>

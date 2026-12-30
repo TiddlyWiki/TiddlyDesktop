@@ -45,7 +45,7 @@ Row/Advanced: pokročilé
 Row/Version: TiddlyWiki $1
 Row/VersionClassic: TiddlyWiki Classic $1
 Row/Update: aktualizovat
-Row/UpdateHint: Aktualizovat tuto wiki na verzi TiddlyWiki, kterou má TiddlyDesktop
+Row/UpdateHint: Aktualizovat tuto wiki na verzi TiddlyWiki, kterou má TiddlyDesktop X
 
 Advanced/EnableBackups: zálohovat
 Advanced/RevealBackups: zobrazit zálohy
@@ -79,7 +79,7 @@ Plugins/Older: Tato wiki má TiddlyWiki $1, ale to, co je zde součástí Tiddly
 Plugins/Apply: Použít změny ($1)
 Plugins/UpdateAll: Aktualizovat vše ($1)
 
-Newer/Available: K dispozici je TiddlyDesktop $1
+Newer/Available: K dispozici je TiddlyDesktop X $1
 Newer/See: Zobrazit novinky
 Newer/Skip: Přeskočit tuto verzi
 
@@ -234,7 +234,7 @@ Sync/Changed: Mezitím se něco změnilo. Podívejte se znovu na tyto tiddlery:
 Sync/Done: Rozhodnuto. Obě zařízení teď mají totéž.
 Sync/Beside: Obě zařízení teď mají totéž. Druhá verze je v počítači v samostatném souboru: $1
 
-Settings/Window: Nastavení TiddlyDesktop
+Settings/Window: Nastavení TiddlyDesktop X
 Settings/Version: Verze $1
 Settings/Missing: Tento tiddler chybí.
 Settings/ResetToDefault: Obnovit výchozí
@@ -251,7 +251,7 @@ Settings/Devices/Add: Přidat zařízení…
 Settings/Devices/AddHint: Tento počítač je uprostřed a všechna ostatní zařízení se synchronizují s ním. Nejlepší je ten, který běží nejčastěji.
 Settings/Devices/Join: Připojit k počítači…
 Settings/Devices/JoinHint: Uprostřed je jiný počítač. Nejdřív v něm vyberte „Přidat zařízení“.
-Settings/Devices/Scan: Naskenujte kód pomocí TiddlyDesktop v telefonu: „Nastavení“, „Zařízení“, „Připojit k počítači“. Pro jiný počítač kód zkopírujte a vložte ho tam.
+Settings/Devices/Scan: Naskenujte kód pomocí TiddlyDesktop X v telefonu: „Nastavení“, „Zařízení“, „Připojit k počítači“. Pro jiný počítač kód zkopírujte a vložte ho tam.
 Settings/Devices/OneTime: Kód platí pro jedno zařízení a pět minut.
 Settings/Devices/CopyCode: Kopírovat kód
 Settings/Devices/Copied: Zkopírováno
@@ -273,7 +273,7 @@ Settings/Devices/Count/one: $1 wiki
 Settings/Devices/Count/few: $1 wiki
 Settings/Devices/Count/other: $1 wiki
 Settings/Devices/Hub: Toto zařízení se synchronizuje s počítačem „$1“.
-Settings/Devices/HubAway: Počítač „$1“ teď není dostupný. Musí na něm běžet TiddlyDesktop a obě zařízení musí být ve stejné síti.
+Settings/Devices/HubAway: Počítač „$1“ teď není dostupný. Musí na něm běžet TiddlyDesktop X a obě zařízení musí být ve stejné síti.
 Settings/Devices/HubRefused: Počítač „$1“ už toto zařízení nezná. Odpojte se a připojte se znovu s novým kódem.
 Settings/Devices/How: Chcete-li wiki synchronizovat, otevřete v seznamu wiki ''pokročilé'' a vyberte ''synchronizovat''.
 Settings/Devices/Now: Synchronizovat teď
@@ -284,7 +284,7 @@ Settings/Devices/Name: Název tohoto zařízení
 Settings/Devices/Folder: Složka pro wiki z jiných zařízení
 Settings/Devices/Choose: Vybrat jinou složku…
 Settings/Devices/Port: Ostatní zařízení se k tomuto počítači připojují přes port $1 (TCP a k jeho nalezení UDP). Pokud se zeptá firewall, povolte to pro privátní sítě.
-Settings/Devices/Phone: V telefonu se wiki synchronizují, dokud je TiddlyDesktop otevřený.
+Settings/Devices/Phone: V telefonu se wiki synchronizují, dokud je TiddlyDesktop X otevřený.
 
 Settings/Earlier: Dřívější TiddlyDesktop
 Settings/Earlier/Text: Seznam wiki z dřívějšího TiddlyDesktopu lze převzít i s názvy, obrázky, štítky a nastavením. Co už je zde, zůstane beze změny, a tam se také nic nezmění.
@@ -295,7 +295,7 @@ Settings/Earlier/Added: Nově v seznamu: $1
 Settings/Earlier/Same: Žádné nové wiki v něm nebyly.
 
 Settings/Flags: Přepínače Chromia
-Settings/Flags/Text: Těmito přepínači se ovládá Chromium, prohlížeč uvnitř ~TiddlyDesktop.
+Settings/Flags/Text: Těmito přepínači se ovládá Chromium, prohlížeč uvnitř ~TiddlyDesktop X.
 Settings/Flags/Reference: Přehled přepínačů Chromia
 Settings/Flags/Open: Otevřít přepínače Chromia
 
@@ -309,15 +309,15 @@ Settings/Folders/Variable: z $1
 Settings/Folders/Editions: Edice jsou složky wiki, se kterými lze začít. Najdete je mezi šablonami pod „Vytvořit novou wiki“.
 
 Settings/Keys: Hledání a poznámky
-Settings/Keys/Text: Tyto klávesové zkratky fungují v každém programu, dokud běží ~TiddlyDesktop. Hledání prochází tiddlery všech wiki v seznamu, ať jsou otevřené, nebo ne. Nová poznámka přijde do seznamu wiki mezi poznámky k zařazení.
+Settings/Keys/Text: Tyto klávesové zkratky fungují v každém programu, dokud běží ~TiddlyDesktop X. Hledání prochází tiddlery všech wiki v seznamu, ať jsou otevřené, nebo ne. Nová poznámka přijde do seznamu wiki mezi poznámky k zařazení.
 Settings/Keys/Search: Hledat
 Settings/Keys/Note: Nová poznámka
 Settings/Keys/Taken: Tuto zkratku už má jiný program, nebo toto pracovní prostředí zkratky programům nepřiděluje.
 Settings/Keys/Unknown: Tohle není klávesová zkratka.
-Settings/Keys/Background: Po zavření posledního okna nechat TiddlyDesktop běžet v oznamovací oblasti
-Settings/Keys/Linux: Některá pracovní prostředí v Linuxu, například Hyprland a Sway, spravují všechny zkratky ve vlastním nastavení. Přiřaďte je tam příkazům `tiddlydesktop-quicksilver --search` a `tiddlydesktop-quicksilver --note`.
+Settings/Keys/Background: Po zavření posledního okna nechat TiddlyDesktop X běžet v oznamovací oblasti
+Settings/Keys/Linux: Některá pracovní prostředí v Linuxu, například Hyprland a Sway, spravují všechny zkratky ve vlastním nastavení. Přiřaďte je tam příkazům `tiddlydesktop-x --search` a `tiddlydesktop-x --note`.
 Settings/Keys/PhoneSearch: Vyhledávací pole v seznamu wiki prochází tiddlery všech wiki v seznamu, ať jsou otevřené, nebo ne.
-Settings/Keys/PhoneNote: Nové poznámky přijdou do seznamu wiki mezi poznámky k zařazení. Sdílejte text nebo obrázek z libovolné aplikace do ~TiddlyDesktop, dejte si na plochu widget „Nová poznámka“, nebo chvíli podržte ikonu ~TiddlyDesktop.
+Settings/Keys/PhoneNote: Nové poznámky přijdou do seznamu wiki mezi poznámky k zařazení. Sdílejte text nebo obrázek z libovolné aplikace do ~TiddlyDesktop X, dejte si na plochu widget „Nová poznámka“, nebo chvíli podržte ikonu ~TiddlyDesktop X.
 
 Settings/Look: Vzhled
 Settings/Look/OldBrowser: Prohlížeč tohoto zařízení je na nový vzhled příliš starý, proto vidíte vzhled dřívějších verzí. Změní to aktualizace aplikace „Android System WebView“ nebo Chrome z Obchodu Play.
@@ -350,14 +350,14 @@ Settings/Templates/Patterns: Zdroj musí mít jednu z těchto podob:
 Settings/Templates/Examples: Příklady:
 
 Settings/UserConfig: Složka s konfigurací
-Settings/UserConfig/Text: Do této složky si ~TiddlyDesktop ukládá svou konfiguraci. Podsložka `user-config-tiddlywiki` obsahuje zákulisní wiki. Pokud máte s ~TiddlyDesktop potíže, můžete celou složku s konfigurací smazat. ~TiddlyDesktop pak začne znovu s výchozím nastavením.
+Settings/UserConfig/Text: Do této složky si ~TiddlyDesktop X ukládá svou konfiguraci. Podsložka `user-config-tiddlywiki` obsahuje zákulisní wiki. Pokud máte s ~TiddlyDesktop X potíže, můžete celou složku s konfigurací smazat. ~TiddlyDesktop X pak začne znovu s výchozím nastavením.
 Settings/UserConfig/Open: Otevřít složku s konfigurací
 
 Settings/WikiListTitle: Název okna se seznamem wiki
 
 Settings/Outside: Odkazy a webové stránky
 Settings/Outside/Text: Obálka vedle nalezeného tiddleru zkopíruje jeho adresu. V e-mailu, kalendáři nebo seznamu úkolů je tato adresa odkazem, který tiddler otevře, a to na každém zařízení, které má v seznamu wiki se stejným názvem.
-Settings/Outside/Open: Otevírat takové odkazy z jiných programů v TiddlyDesktopu
+Settings/Outside/Open: Otevírat takové odkazy z jiných programů v TiddlyDesktopu X
 Settings/Outside/Page: Uchovávání webových stránek
 Settings/Outside/PageText: Vytvořte v prohlížeči novou záložku a vložte do ní tuto adresu. Po kliknutí na záložku se otevře nová poznámka se stránkou, kterou právě čtete, a s tím, co jste na ní vybrali.
 Settings/Outside/Copy: Kopírovat adresu pro záložku
@@ -371,8 +371,8 @@ Settings/Permissions/Password: Její heslo je zapamatované.
 Settings/Permissions/TakeBack: Odvolat
 Settings/Permissions/None: Zatím jste nic nepovolili.
 
-Settings/Newer: Upozornit na novou verzi TiddlyDesktopu
-Settings/NewerHint: TiddlyDesktop se na to jednou denně zeptá GitHubu. Sám od sebe nikdy nic nestahuje ani neinstaluje.
+Settings/Newer: Upozornit na novou verzi TiddlyDesktopu X
+Settings/NewerHint: TiddlyDesktop X se na to jednou denně zeptá GitHubu. Sám od sebe nikdy nic nestahuje ani neinstaluje.
 
 Settings/Start: Spuštění a oznamovací oblast
 Settings/Start/List: Zobrazit i seznam wiki, když se při spuštění otevírají wiki
@@ -382,21 +382,21 @@ Settings/Start/Tray: Zobrazit ikonu v oznamovací oblasti, na Macu v řádku nab
 Settings/Writing: Psaní
 Settings/Writing/Spelling: Kontrolovat pravopis
 Settings/Writing/SpellingHint: Slova, která mohou být napsaná chybně, se podtrhávají, a to ve všech wiki. Kliknutím pravým tlačítkem na slovo zobrazíte návrhy.
-Settings/Writing/Languages: V těchto jazycích se kontroluje pravopis. Prohlížeč v ~TiddlyDesktop si pro každý z nich stáhne slovník od Googlu.
+Settings/Writing/Languages: V těchto jazycích se kontroluje pravopis. Prohlížeč v ~TiddlyDesktop X si pro každý z nich stáhne slovník od Googlu.
 Settings/Writing/Add: Přidat jazyk…
 Settings/Writing/Phone: V telefonu kontroluje pravopis Android. Vypnout to můžete v jeho nastavení.
 
-Help/Window: Nápověda k TiddlyDesktop
+Help/Window: Nápověda k TiddlyDesktop X
 Help/Select: Vyberte téma v obsahu. Kliknutím na šipku téma rozbalíte.
 Help/Introduction: Úvod
-Help/Introduction/Version: Toto je TiddlyDesktop verze $1
+Help/Introduction/Version: Toto je TiddlyDesktop X verze $1
 Help/Usage: Používání
 Help/Backups: Zálohy
 Help/Internals: Jak to funguje uvnitř
 Help/Development: Vývoj
 
-Backstage/Title: Zákulisí ~TiddlyDesktop
-Backstage/Subtitle: za oponou ~TiddlyDesktop
+Backstage/Title: Zákulisí ~TiddlyDesktop X
+Backstage/Subtitle: za oponou ~TiddlyDesktop X
 Backstage/ThisFolder: tuto složku
 
 App/OK: OK
@@ -507,8 +507,8 @@ App/Wiki/NotAttached: „$1“ se nepodařilo zkopírovat do složky „files“
 App/Wiki/StillNotSaved: Wiki nebyla uložena.
 
 App/NoPage: Tato verze nemá stránku $1
-App/NoPageHint: Přepínače Chromia fungují i tak: přidejte je na příkazový řádek, když TiddlyDesktop spouštíte, například --force-device-scale-factor=1.5
-App/NoSandbox: TiddlyDesktop drží každou wiki oddělenou od zbytku vašeho počítače. Váš systém to programu v této složce nedovoluje, a proto se TiddlyDesktop nespustil. Nainstalujte místo toho balíček .deb, nebo to jednou povolte tímto řádkem v terminálu:
+App/NoPageHint: Přepínače Chromia fungují i tak: přidejte je na příkazový řádek, když TiddlyDesktop X spouštíte, například --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop X drží každou wiki oddělenou od zbytku vašeho počítače. Váš systém to programu v této složce nedovoluje, a proto se TiddlyDesktop X nespustil. Nainstalujte místo toho balíček .deb, nebo to jednou povolte tímto řádkem v terminálu:
 
 App/Changed/Outside: Wiki „$1“ se změnila mimo toto okno.
 App/Changed/OutsideHint: Změny uvidíte, když ji načtete znovu. Pokud budete pokračovat bez nich, sloučí se s vašimi při ukládání.
@@ -557,7 +557,7 @@ App/Copy/Nothing: Není tu co kopírovat: $1
 App/Copy/NoWiki: Není tu žádná TiddlyWiki: $1
 App/Copy/Answered: Odpověď z $1: $2
 App/Copy/NotReached: Nepodařilo se spojit s $1.
-App/Copy/Offline: Nepodařilo se spojit s tiddlywiki.com, proto nová wiki používá TiddlyWiki, která je součástí TiddlyDesktop, ve verzi $1.
+App/Copy/Offline: Nepodařilo se spojit s tiddlywiki.com, proto nová wiki používá TiddlyWiki, která je součástí TiddlyDesktop X, ve verzi $1.
 App/Copy/NoWikiAt: Není tu žádná wiki: $1
 App/Copy/NoList: V této složce není žádný seznam wiki z TiddlyDesktopu.
 App/Copy/NoCredentials: Soubor s přihlašovacími údaji neexistuje: $1
@@ -592,9 +592,9 @@ App/Make/NoPlugin: Plugin $1 neexistuje
 App/Make/Stopped: TiddlyWiki se při spouštění zastavila
 
 App/Phone/AccessTitle: Přístup k vašim souborům
-App/Phone/AccessText: Vaše wiki jsou obyčejné soubory v tomto zařízení, ať je máte kdekoli. Aby je tam TiddlyDesktop mohl otevírat a ukládat, potřebuje přístup ke všem souborům.
+App/Phone/AccessText: Vaše wiki jsou obyčejné soubory v tomto zařízení, ať je máte kdekoli. Aby je tam TiddlyDesktop X mohl otevírat a ukládat, potřebuje přístup ke všem souborům.
 App/Phone/AccessYes: Přejít do nastavení
-App/Phone/NoAccess: TiddlyDesktop nemá přístup k vašim souborům.
+App/Phone/NoAccess: TiddlyDesktop X nemá přístup k vašim souborům.
 App/Phone/NoPath: Tento soubor není uložený přímo v zařízení, proto ho odtud nelze otevřít. Nejdřív ho do zařízení zkopírujte.
 App/Phone/Missing: Wiki byla přesunuta, přejmenována nebo smazána, nebo v zařízení není její paměťová karta.
 App/Phone/Closed: Tato wiki už není otevřená.
@@ -630,9 +630,9 @@ App/Phone/LinkToWiki: Odkaz na jinou wiki
 App/Phone/SearchWikis: Hledat ve vašich ostatních wiki
 App/Phone/LinkCopied: Odkaz zkopírován
 App/Phone/PullHint: Když wiki úplně nahoře stáhnete dolů, můžete v ní hledat text nebo změnit její velikost
-App/Phone/NoHelper: Pomocný proces TiddlyDesktop se v tomto zařízení nespustí.
+App/Phone/NoHelper: Pomocný proces TiddlyDesktop X se v tomto zařízení nespustí.
 App/Phone/Location: Smí wiki „$1“ vidět, kde jste?
-App/Phone/NoLocation: Android nesděluje aplikaci TiddlyDesktop, kde jste. V nastavení Androidu zapněte polohu a povolte ji pro tuto aplikaci.
+App/Phone/NoLocation: Android nesděluje aplikaci TiddlyDesktop X, kde jste. V nastavení Androidu zapněte polohu a povolte ji pro tuto aplikaci.
 
 App/Sync/NotUnicode: Tato wiki není zapsaná v UTF-8, proto ji nelze synchronizovat. Otevřete ji a jednou ji uložte.
 App/Sync/NotAWiki: To, co druhé zařízení poslalo, není TiddlyWiki.
@@ -640,7 +640,7 @@ App/Sync/PortTaken: Port $1 používá jiný program.
 App/Sync/OtherKind: Druhé zařízení poslalo jiný druh wiki, než je tato. Nic se nezměnilo.
 App/Sync/TooMany: To je na jeden den příliš mnoho. Druhé zařízení smí přidat nejvýš $1.
 App/Sync/NoLink: Tato wiki se už nesynchronizuje.
-App/Sync/OtherVersion: Obě zařízení mají různé verze TiddlyDesktop, které si navzájem nerozumějí. Aktualizujte obě.
+App/Sync/OtherVersion: Obě zařízení mají různé verze TiddlyDesktop X, které si navzájem nerozumějí. Aktualizujte obě.
 App/Sync/Away: Zařízení „$1“ teď není dostupné.
 App/Sync/WrongThere: V zařízení „$1“ se něco nepovedlo. Zkuste to znovu.
 App/Sync/Missing: Tato wiki tu není.
@@ -656,7 +656,7 @@ App/Sync/TooLate: Kód nebyl během pěti minut použit.
 App/Sync/Broken: Spojení se přerušilo. Zkuste to znovu s novým kódem.
 App/Sync/Refused: Počítač to nepovolil.
 App/Sync/RefusedThere: Druhé zařízení to nepovolilo.
-App/Sync/NoCode: Tohle není kód z TiddlyDesktop.
+App/Sync/NoCode: Tohle není kód z TiddlyDesktop X.
 App/Sync/CodeUsed: Tento kód už byl použit nebo je příliš starý. Vytvořte nový.
 App/Sync/ScanHint: V počítači vyberte „Nastavení“, „Zařízení“, „Přidat zařízení“ a namiřte fotoaparát na kód.
-App/Sync/NoCamera: TiddlyDesktop nemůže použít fotoaparát. Místo toho v počítači zkopírujte kód, pošlete ho do tohoto zařízení a vložte ho.
+App/Sync/NoCamera: TiddlyDesktop X nemůže použít fotoaparát. Místo toho v počítači zkopírujte kód, pošlete ho do tohoto zařízení a vložte ho.

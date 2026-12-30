@@ -95,7 +95,7 @@ function translations() {
 	assert.equal(say("he-IL", {a: "$1: $2"})("a", "Wiki", 3), "\u2068Wiki\u2069: 3", "a name stays together where the text goes the other way");
 
 	// Everything the pages and the program say
-	const folders = ["app/plugins/tiddlydesktop", "app/plugins/quicksilver", "app/src"], asked = new Map(), read = [];
+	const folders = ["app/plugins/tiddlydesktop", "app/plugins/tiddlydesktop-x", "app/src"], asked = new Map(), read = [];
 	for(const folder of folders) { for(const f of fs.readdirSync(path.join(root, folder), {recursive: true})) { if(/\.(?:tid|js|html|css)$/.test(f)) { read.push([path.join(folder, f), fs.readFileSync(path.join(root, folder, f), "utf8")]); } } }
 	for(const [file, text] of read) {
 		for(const m of text.matchAll(/\$:\/language\/TiddlyDesktop\/([\w/]+)(?=[\]}"'!|\s])/g)) { if(!m[1].endsWith("/")) { asked.set(m[1], file); } }
@@ -153,7 +153,7 @@ function translations() {
 async function everyLanguage() {
 	const {install} = require("../src/brain/speak"), {list, loader} = require("../src/brain/languages"), boot = require.resolve("tiddlywiki/boot/boot.js"), $tw = require(boot).TiddlyWiki(), resources = path.join(__dirname, "..", "resources", "plugins", "tiddlywiki");
 	let told = 0, rounds = 0;
-	$tw.boot.argv = ["++" + path.join(resources, "tiddlydesktop"), "++" + path.join(resources, "quicksilver"), path.join(path.dirname(boot), "..", "editions", "empty")];
+	$tw.boot.argv = ["++" + path.join(resources, "tiddlydesktop"), "++" + path.join(resources, "tiddlydesktop-x"), path.join(path.dirname(boot), "..", "editions", "empty")];
 	const {say, current} = install($tw, {list: list(), load: loader(boot, $tw), first: "de-DE", changed: () => { told++; }});
 	await new Promise(done => $tw.boot.boot(done));
 	assert.equal(say("Toolbar/Settings"), "Einstellungen");
@@ -213,23 +213,24 @@ async function fromOutside() {
 async function versions() {
 	const {newest, parse} = require("../src/brain/newer"), at = "https://github.com/a/b/releases/tag/", all = (...tags) => tags.map(tag => ({tag_name: tag, html_url: at + tag})), best = (own, ...tags) => (newest(own, all(...tags), "a/b") || {}).version;
 	assert.equal(best("0.1.0-preview.18", "v0.0.22", "v0.0.21"), undefined);
-	assert.equal(best("0.1.0-preview.9", "quicksilver-preview-10", "quicksilver-preview-8", "v0.0.23"), "0.1.0-preview.10");
-	assert.equal(best("0.1.0-preview.18", "quicksilver-preview-19", "v0.1.0"), "0.1.0", "the release comes after all of its previews");
-	assert.equal(best("0.1.0", "quicksilver-preview-19", "v0.1.0", "preview", "v1", "nonsense"), undefined, "who has a release hears of no previews");
-	assert.equal(best("0.9.0", "v0.10.0", "v0.9.9"), "0.10.0");
-	assert.equal(newest("0.1.0", [{tag_name: "v2.0.0", html_url: "https://example.org/x"}, {tag_name: "v2.0.0", html_url: at + "v2.0.0", draft: true}, null, {}], "a/b"), null, "only pages of this repository, and no drafts");
+	assert.equal(best("0.1.0-preview.9", "tiddlydesktop-x-preview-10", "tiddlydesktop-x-preview-8", "v0.0.23"), "0.1.0-preview.10");
+	assert.equal(best("0.1.0-preview.18", "tiddlydesktop-x-preview-19", "tiddlydesktop-x-v0.1.0"), "0.1.0", "the release comes after all of its previews");
+	assert.equal(best("0.1.0", "tiddlydesktop-x-preview-19", "tiddlydesktop-x-v0.1.0", "preview", "tiddlydesktop-x-v1", "nonsense"), undefined, "who has a release hears of no previews");
+	assert.equal(best("0.9.0", "tiddlydesktop-x-v0.10.0", "tiddlydesktop-x-v0.9.9"), "0.10.0");
+	assert.equal(best("0.1.0", "v0.2.0", "v1.0.0", "tiddlydesktop-v1.0.0"), undefined, "the old TiddlyDesktop is another program, whatever its number");
+	assert.equal(newest("0.1.0", [{tag_name: "tiddlydesktop-x-v2.0.0", html_url: "https://example.org/x"}, {tag_name: "tiddlydesktop-x-v2.0.0", html_url: at + "x", draft: true}, null, {}], "a/b"), null, "only pages of this repository, and no drafts");
 	assert.equal(newest("0.1.0", {message: "too many questions"}, "a/b"), null);
 	assert.equal(parse("1.2"), null);
 	// Once a day, and only if it is wanted
 	const state = {data: {}, set(name, value) { this.data[name] = value; }}, told = [], asked = [];
-	let wanted = true, there = all("v0.2.0"), works = true;
+	let wanted = true, there = all("tiddlydesktop-x-v0.2.0"), works = true;
 	const make = (version, releases = "a/b") => require("../src/brain/newer")({program: {version, releases}, state, on: () => wanted, tell: (event, value) => told.push([event, value]), fetch: async url => { asked.push(url); if(!works) { throw new Error("no network"); } return {ok: true, json: async() => there}; }});
 	let n = make("0.1.0");
 	works = false;
 	assert.equal((await n.look()).version, "");
 	works = true;
-	assert.deepEqual(await n.look(), {possible: true, version: "0.2.0", url: at + "v0.2.0"}, "after a failure it tries again");
-	assert.deepEqual(told, [["newer", {possible: true, version: "0.2.0", url: at + "v0.2.0"}]]);
+	assert.deepEqual(await n.look(), {possible: true, version: "0.2.0", url: at + "tiddlydesktop-x-v0.2.0"}, "after a failure it tries again");
+	assert.deepEqual(told, [["newer", {possible: true, version: "0.2.0", url: at + "tiddlydesktop-x-v0.2.0"}]]);
 	await n.look();
 	assert.equal(asked.length, 2);
 	state.data.newer.time -= 86500000;
@@ -237,7 +238,7 @@ async function versions() {
 	assert.equal(asked.length, 3);
 	n.answers["newer-skip"]("0.2.0");
 	assert.equal(n.now().version, "");
-	there = all("v0.3.0", "v0.2.0");
+	there = all("tiddlydesktop-x-v0.3.0", "tiddlydesktop-x-v0.2.0");
 	assert.equal((await n.look(true)).version, "0.3.0");
 	wanted = false;
 	assert.equal((await n.look(true)).version, "");
@@ -252,6 +253,43 @@ async function versions() {
 	n = make("0.1.0", "");
 	assert.deepEqual(await n.look(true), {possible: false, version: "", url: ""}, "from the source, it asks nobody");
 	n.stop();
+}
+
+// The settings of a preview that had another name
+async function renamed() {
+	const {place, folder, inside, NOW} = require("../src/renamed"), {State} = require("../src/brain/state"), root = path.join(dir, "renamed"), was = path.join(root, "TiddlyDesktop-Quicksilver"), now = path.join(root, NOW);
+	fs.mkdirSync(root);
+	assert.equal(folder(root), now, "nobody has had one");
+	const put = (name, text) => { fs.mkdirSync(path.dirname(path.join(was, name)), {recursive: true}); fs.writeFileSync(path.join(was, name), text); }, list = "user-config-tiddlywiki/", read = name => fs.readFileSync(path.join(now, name), "utf8");
+	put(list + "tiddlywiki.info", JSON.stringify({plugins: ["tiddlywiki/filesystem", "tiddlywiki/tiddlydesktop", "tiddlywiki/quicksilver", "me/own"]}, null, 4));
+	put(list + "tiddlers/look.tid", "title: $:/config/Quicksilver/Look\n\ndark");
+	put(list + "tiddlers/note.tid", "title: A note about Quicksilver/x\ntags: $:/Quicksilver/Inbox\n\nQuicksilver is $:/state/Quicksilver/y");
+	put(list + "tiddlers/other.tid", "title: other\n\nQuicksilver");
+	put(list + "tiddlers/picture.png.meta", "title: p\ntags: $:/Quicksilver/Inbox");
+	put("state.json", JSON.stringify({zoom: {a: 1}, settings: {backupPath: "b", quicksilver: {Tray: "no"}}}, null, "\t"));
+	put("sync/devices.json", JSON.stringify({port: 12345}));
+	assert.equal(place(root), was);
+	if(process.platform !== "win32") {
+		const lock = path.join(was, "SingletonLock");
+		fs.symlinkSync(os.hostname() + "-" + process.pid, lock);
+		assert.equal(folder(root), was, "it still runs");
+		fs.unlinkSync(lock);
+		fs.symlinkSync(os.hostname() + "-999999999", lock);
+	}
+	assert.equal(folder(root), now);
+	assert.ok(!fs.existsSync(was) && place(root) === now);
+	inside(now);
+	assert.deepEqual(JSON.parse(read(list + "tiddlywiki.info")).plugins, ["tiddlywiki/filesystem", "tiddlywiki/tiddlydesktop", "tiddlywiki/tiddlydesktop-x", "me/own"]);
+	assert.equal(read(list + "tiddlers/look.tid"), "title: $:/config/TiddlyDesktop-X/Look\n\ndark");
+	assert.equal(read(list + "tiddlers/note.tid"), "title: A note about Quicksilver/x\ntags: $:/TiddlyDesktop-X/Inbox\n\nQuicksilver is $:/state/TiddlyDesktop-X/y");
+	assert.equal(read(list + "tiddlers/other.tid"), "title: other\n\nQuicksilver");
+	assert.equal(read(list + "tiddlers/picture.png.meta"), "title: p\ntags: $:/TiddlyDesktop-X/Inbox");
+	assert.deepEqual(new State(path.join(now, "state.json")).data.settings, {backupPath: "b", noBackups: [], atStart: [], network: {}, own: {Tray: "no"}, library: {}});
+	const before = fs.statSync(path.join(now, "state.json")).mtimeMs;
+	inside(now);
+	assert.equal(fs.statSync(path.join(now, "state.json")).mtimeMs, before, "only once");
+	fs.mkdirSync(was);
+	assert.equal(folder(root), now, "what is there under the new name stays");
 }
 
 async function drafts() {
@@ -475,7 +513,7 @@ async function rebuilding() {
 
 // What a sync has written into the file of an open wiki, for its page
 async function arrives() {
-	const file = path.join(dir, "arrives.html"), wiki = {id: "arrives", path: file, url: "wikifile://" + file, kind: "tw5"}, options = {settings: () => ({noBackups: [], backupPath: "", quicksilver: {}}), tell() {}, data: path.join(dir, "arrives")};
+	const file = path.join(dir, "arrives.html"), wiki = {id: "arrives", path: file, url: "wikifile://" + file, kind: "tw5"}, options = {settings: () => ({noBackups: [], backupPath: "", own: {}}), tell() {}, data: path.join(dir, "arrives")};
 	const keeper = require("../src/brain/keeper")(options), outside = texts => fs.writeFileSync(file, json(texts)), titles = news => news && [news.set.map(t => t.title + "=" + t.text), news.remove];
 	outside({A: "a", B: "b", C: "c"});
 	keeper.loaded(wiki);
@@ -675,7 +713,7 @@ async function plugins() {
 			assert.equal(list.version, version);
 			assert.equal(list.older, version !== now, version);
 			assert.deepEqual([base.there, base.version, base.newer, base.fixed], ["0.1", "0.2.0", true, false], version);
-			assert.ok(list.items.length > 90 && !item(list, "$:/plugins/tiddlywiki/tiddlyweb") && !item(list, "$:/plugins/tiddlywiki/quicksilver") && !item(list, "$:/plugins/me/no"), version);
+			assert.ok(list.items.length > 90 && !item(list, "$:/plugins/tiddlywiki/tiddlyweb") && !item(list, "$:/plugins/tiddlywiki/tiddlydesktop-x") && !item(list, "$:/plugins/me/no"), version);
 			assert.deepEqual(["$:/languages/de-DE", "$:/languages/xx-XX", "$:/themes/me/dark"].map(t => item(list, t)).map(i => [i.section, i.there, i.core]), [["languages", "", true], ["languages", "", false], ["themes", "", false]]);
 			assert.deepEqual(["$:/languages/xx-XX", "$:/themes/me/dark"].map(t => item(list, t).label), ["Xish", "Dark"]);
 			assert.deepEqual(item(list, "$:/plugins/me/tool").needs, ["$:/plugins/me/base"], "only what is there");
@@ -731,7 +769,7 @@ async function earlierList() {
 	assert.deepEqual(places({data: "d", custom: false, appData: at("config"), local: false}), [at("config", "TiddlyDesktop")]);
 	assert.deepEqual(places({data: "d", custom: false, appData: at("Roaming"), local: at("Local")}), [at("Roaming", "TiddlyDesktop"), at("Local", "TiddlyDesktop")]);
 	assert.deepEqual(places({data: "d", custom: true, appData: at("config"), local: at("Local")}), ["d"], "a folder of its own for the data has nothing to do with the usual one");
-	const own = at("config", "TiddlyDesktop-Quicksilver"), look = (...folders) => find(folders, own);
+	const own = at("config", "TiddlyDesktop-X"), look = (...folders) => find(folders, own);
 	assert.equal(look(at("nowhere")), null);
 	// Where 0.0.22 has been seen to put it, on Linux and on Windows, and where the first ones did
 	for(const inside of [["linux", "Default", LIST], ["windows", "User Data", "Default", LIST], ["first", LIST]]) { assert.equal(look(at("nowhere"), at(inside[0])), null); const made = wiki(at(...inside), OF); assert.equal(look(at("nowhere"), at(inside[0])), made); }
@@ -789,7 +827,7 @@ function firewall() {
 	assert.deepEqual([lines("", 26000, nets).slice(0, 2), lines("other", 26000, []), lines("ufw", 26000, [])], [["port 26000", "network 192.168.7.0/24"], ["name other", "port 26000"], ["name ufw", "port 26000"]]);
 }
 function stick() {
-	assert.deepEqual(require("../src/brain/earlier").places({data: "d", appData: "a", portable: true}), [path.join("a", "TiddlyDesktop-Quicksilver"), path.join("a", "TiddlyDesktop")]);
+	assert.deepEqual(require("../src/brain/earlier").places({data: "d", appData: "a", portable: true}), [path.join("a", "TiddlyDesktop-X"), path.join("a", "TiddlyDesktop")]);
 	const {folder, moves, inText, arrive} = require("../src/portable"), {createHash} = require("crypto"), idOf = target => createHash("sha256").update(target).digest("hex").slice(0, 16);
 	// As on Windows, wherever this runs
 	const there = new Set(["F:\\My wikis\\a ü.html", "F:\\My wikis\\İ b.html", "F:\\TD\\c.html", "F:\\My"]), found = [];
@@ -1221,6 +1259,7 @@ try {
 	timeMachine();
 	await fromOutside();
 	await versions();
+	await renamed();
 	await drafts();
 	links();
 	await attachments();

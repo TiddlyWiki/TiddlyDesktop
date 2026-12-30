@@ -6,7 +6,7 @@ Links/HintComputer: So machst du einen Link: Klicke mit der rechten Maustaste in
 Links/HintPhone: So machst du einen Link: Halte den Finger auf den Text, den du gerade schreibst, und tippe auf «Link zu anderem Wiki». Oder ziehe ein Wiki ganz oben nach unten, tippe auf «Link kopieren» und füge ihn in einen Tiddler eines anderen Wikis ein. Ein Link richtet sich nach dem Namen des Wikis. Er funktioniert also auch dann noch, wenn beide verschoben wurden oder auf einem anderen Computer oder Handy sind.
 Merge/WholeHint: «Beide behalten» legt deine Version in eine neue Datei neben dem Wiki, und das Fenster zeigt die andere. «Nur meine behalten» überschreibt die andere, die in den Sicherungen bleibt.
 Settings/Folders/Editions: Editionen sind Wiki-Ordner für den Anfang. Sie sind Vorlagen unter «Neues Wiki erstellen».
-Settings/Keys/PhoneNote: Neue Notizen kommen in den Eingang der Wiki-Liste. Teile Text oder ein Bild aus einer beliebigen App mit ~TiddlyDesktop, lege das Widget «Neue Notiz» auf deinen Startbildschirm, oder halte das Symbol von ~TiddlyDesktop einen Moment gedrückt.
+Settings/Keys/PhoneNote: Neue Notizen kommen in den Eingang der Wiki-Liste. Teile Text oder ein Bild aus einer beliebigen App mit ~TiddlyDesktop X, lege das Widget «Neue Notiz» auf deinen Startbildschirm, oder halte das Symbol von ~TiddlyDesktop X einen Moment gedrückt.
 Settings/Look/OldBrowser: Der Browser dieses Geräts ist zu alt für das neue Aussehen, deshalb siehst du das der früheren Versionen. Eine Aktualisierung von «Android System WebView» oder Chrome im Play Store ändert das.
 Settings/Permissions/Text: Das hast du deinen Wikis ausserhalb ihrer eigenen Ordner erlaubt. Wenn du etwas zurücknimmst, wirst du wieder gefragt, sobald du das Wiki das nächste Mal öffnest und es das braucht.
 Settings/Start/Hint: Welche das sind, wählst du in der Wiki-Liste: «beim Start öffnen», unter «erweitert».
@@ -60,10 +60,10 @@ Sync/Whole: Dieses Wiki wurde hier und auf «$1» geändert, während die beiden
 Sync/UseBothHint: Mit «Beide behalten» gilt die Version des Computers, und die andere bekommt auf dem Computer eine eigene Datei.
 
 Settings/Devices/JoinHint: Ein anderer Computer ist in der Mitte. Wähle dort zuerst «Gerät hinzufügen».
-Settings/Devices/Scan: Scanne den Code mit TiddlyDesktop auf deinem Handy: «Einstellungen», «Geräte», «Mit einem Computer verbinden». Für einen anderen Computer kopierst du den Code und fügst ihn dort ein.
+Settings/Devices/Scan: Scanne den Code mit TiddlyDesktop X auf deinem Handy: «Einstellungen», «Geräte», «Mit einem Computer verbinden». Für einen anderen Computer kopierst du den Code und fügst ihn dort ein.
 Settings/Devices/Compare: «$1» möchte mit diesem Computer synchronisieren. Zeigt es auch diese Zahl?
 Settings/Devices/Hub: Dieses Gerät synchronisiert mit «$1».
-Settings/Devices/HubAway: «$1» ist gerade nicht erreichbar. TiddlyDesktop muss dort laufen, und beide müssen im selben Netzwerk sein.
+Settings/Devices/HubAway: «$1» ist gerade nicht erreichbar. TiddlyDesktop X muss dort laufen, und beide müssen im selben Netzwerk sein.
 Settings/Devices/HubRefused: «$1» kennt dieses Gerät nicht mehr. Trenne die Verbindung und verbinde dich mit einem neuen Code noch einmal.
 
 App/Sync/Away: «$1» ist gerade nicht erreichbar.

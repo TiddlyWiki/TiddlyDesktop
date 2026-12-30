@@ -45,7 +45,7 @@ Row/Advanced: 詳細
 Row/Version: TiddlyWiki $1
 Row/VersionClassic: TiddlyWiki Classic $1
 Row/Update: 更新
-Row/UpdateHint: この Wiki を TiddlyDesktop に付属の TiddlyWiki に更新します
+Row/UpdateHint: この Wiki を TiddlyDesktop X に付属の TiddlyWiki に更新します
 
 Advanced/EnableBackups: バックアップする
 Advanced/RevealBackups: バックアップを表示
@@ -79,7 +79,7 @@ Plugins/Older: この Wiki は TiddlyWiki $1 ですが、ここにある TiddlyW
 Plugins/Apply: 変更を適用（$1）
 Plugins/UpdateAll: すべて更新（$1）
 
-Newer/Available: TiddlyDesktop $1 が公開されました
+Newer/Available: TiddlyDesktop X $1 が公開されました
 Newer/See: 新しい点を見る
 Newer/Skip: このバージョンをスキップ
 
@@ -223,7 +223,7 @@ Sync/Changed: その間に変更がありました。次の Tiddler をもう一
 Sync/Done: 選択を反映しました。両方のデバイスが同じ内容になりました。
 Sync/Beside: 両方のデバイスが同じ内容になりました。もう一方のバージョンは、コンピューターに別のファイルとして保存されています: $1
 
-Settings/Window: TiddlyDesktop の設定
+Settings/Window: TiddlyDesktop X の設定
 Settings/Version: バージョン $1
 Settings/Missing: この Tiddler はありません。
 Settings/ResetToDefault: デフォルトに戻す
@@ -240,7 +240,7 @@ Settings/Devices/Add: デバイスを追加…
 Settings/Devices/AddHint: このコンピューターが中心になり、他のデバイスはすべてこのコンピューターと同期します。動いている時間がいちばん長いコンピューターが適しています。
 Settings/Devices/Join: コンピューターに接続…
 Settings/Devices/JoinHint: 別のコンピューターが中心になります。先にそのコンピューターで「デバイスを追加」を選んでください。
-Settings/Devices/Scan: スマートフォンの TiddlyDesktop で「設定」、「デバイス」、「コンピューターに接続」の順に選び、コードをスキャンしてください。別のコンピューターを接続する場合は、コードをコピーして、そのコンピューターで貼り付けてください。
+Settings/Devices/Scan: スマートフォンの TiddlyDesktop X で「設定」、「デバイス」、「コンピューターに接続」の順に選び、コードをスキャンしてください。別のコンピューターを接続する場合は、コードをコピーして、そのコンピューターで貼り付けてください。
 Settings/Devices/OneTime: このコードを使えるのは 1 台のデバイスだけで、有効期間は 5 分です。
 Settings/Devices/CopyCode: コードをコピー
 Settings/Devices/Copied: コピーしました
@@ -260,7 +260,7 @@ Settings/Devices/Connected: 接続済み
 Settings/Devices/LastSeen: 最後の接続: $1
 Settings/Devices/Count/other: $1 個の Wiki
 Settings/Devices/Hub: このデバイスは「$1」と同期しています。
-Settings/Devices/HubAway: 現在「$1」に接続できません。接続先で TiddlyDesktop が実行されていて、両方のデバイスが同じネットワークにある必要があります。
+Settings/Devices/HubAway: 現在「$1」に接続できません。接続先で TiddlyDesktop X が実行されていて、両方のデバイスが同じネットワークにある必要があります。
 Settings/Devices/HubRefused: 「$1」には、このデバイスがもう登録されていません。接続を解除してから、新しいコードでもう一度接続してください。
 Settings/Devices/How: Wiki を同期するには、Wiki 一覧で''詳細''を開き、''同期''を選びます。
 Settings/Devices/Now: 今すぐ同期
@@ -271,7 +271,7 @@ Settings/Devices/Name: このデバイスの名前
 Settings/Devices/Folder: 他のデバイスの Wiki を入れるフォルダー
 Settings/Devices/Choose: 別のフォルダーを選択…
 Settings/Devices/Port: 他のデバイスは、ポート $1 でこのコンピューターに接続します（TCP。コンピューターを見つけるときは UDP）。ファイアウォールの確認が表示されたら、プライベートネットワークでの使用を許可してください。
-Settings/Devices/Phone: スマートフォンでは、TiddlyDesktop を開いている間に Wiki が同期されます。
+Settings/Devices/Phone: スマートフォンでは、TiddlyDesktop X を開いている間に Wiki が同期されます。
 
 Settings/Earlier: 以前の TiddlyDesktop
 Settings/Earlier/Text: 以前の TiddlyDesktop の Wiki 一覧を、タイトル、画像、タグ、設定とともに引き継ぐことができます。すでにここにあるものはそのまま残り、以前の側は何も変更されません。
@@ -282,7 +282,7 @@ Settings/Earlier/Added: 一覧に追加: $1
 Settings/Earlier/Same: 新しい Wiki はありませんでした。
 
 Settings/Flags: Chromium フラグ
-Settings/Flags/Text: これらのフラグは、~TiddlyDesktop に組み込まれているブラウザー Chromium を制御します。
+Settings/Flags/Text: これらのフラグは、~TiddlyDesktop X に組み込まれているブラウザー Chromium を制御します。
 Settings/Flags/Reference: Chromium フラグの一覧
 Settings/Flags/Open: Chromium フラグを開く
 
@@ -296,15 +296,15 @@ Settings/Folders/Variable: $1 から
 Settings/Folders/Editions: エディションは、新しい Wiki の元になる Wiki フォルダーです。「新しい Wiki を作成」のテンプレートに表示されます。
 
 Settings/Keys: 検索とメモ
-Settings/Keys/Text: これらのショートカットキーは、~TiddlyDesktop の実行中、どのプログラムでも使えます。検索では、開いているかどうかにかかわらず、一覧にあるすべての Wiki の Tiddler を探します。新しいメモは Wiki 一覧のインボックスに入ります。
+Settings/Keys/Text: これらのショートカットキーは、~TiddlyDesktop X の実行中、どのプログラムでも使えます。検索では、開いているかどうかにかかわらず、一覧にあるすべての Wiki の Tiddler を探します。新しいメモは Wiki 一覧のインボックスに入ります。
 Settings/Keys/Search: 検索
 Settings/Keys/Note: 新しいメモ
 Settings/Keys/Taken: このショートカットキーは他のプログラムですでに使われているか、このデスクトップではプログラムがショートカットキーを使えません。
 Settings/Keys/Unknown: 有効なショートカットキーではありません。
-Settings/Keys/Background: 最後のウィンドウを閉じても、TiddlyDesktop を通知領域で実行し続ける
-Settings/Keys/Linux: Hyprland や Sway など一部の Linux デスクトップでは、ショートカットキーはすべてデスクトップ側の設定で管理されます。その設定で `tiddlydesktop-quicksilver --search` と `tiddlydesktop-quicksilver --note` にキーを割り当ててください。
+Settings/Keys/Background: 最後のウィンドウを閉じても、TiddlyDesktop X を通知領域で実行し続ける
+Settings/Keys/Linux: Hyprland や Sway など一部の Linux デスクトップでは、ショートカットキーはすべてデスクトップ側の設定で管理されます。その設定で `tiddlydesktop-x --search` と `tiddlydesktop-x --note` にキーを割り当ててください。
 Settings/Keys/PhoneSearch: Wiki 一覧の検索欄では、開いているかどうかにかかわらず、一覧にあるすべての Wiki の Tiddler を探します。
-Settings/Keys/PhoneNote: 新しいメモは Wiki 一覧のインボックスに入ります。メモを作るには、アプリからテキストや画像を ~TiddlyDesktop に共有するか、「新しいメモ」ウィジェットをホーム画面に置くか、~TiddlyDesktop のアイコンを長押しします。
+Settings/Keys/PhoneNote: 新しいメモは Wiki 一覧のインボックスに入ります。メモを作るには、アプリからテキストや画像を ~TiddlyDesktop X に共有するか、「新しいメモ」ウィジェットをホーム画面に置くか、~TiddlyDesktop X のアイコンを長押しします。
 
 Settings/Look: 外観
 Settings/Look/OldBrowser: このデバイスのブラウザーエンジンは古く、新しい外観に対応していないため、以前のバージョンの外観で表示されています。Play ストアで「Android System WebView」または Chrome を更新すると、新しい外観になります。
@@ -337,14 +337,14 @@ Settings/Templates/Patterns: ソースは次のいずれかの形式で指定し
 Settings/Templates/Examples: 例:
 
 Settings/UserConfig: ユーザー設定フォルダー
-Settings/UserConfig/Text: ~TiddlyDesktop が内部の設定を保存するフォルダーです。サブフォルダー `user-config-tiddlywiki` が、バックステージ Wiki のフォルダーです。~TiddlyDesktop に問題がある場合は、設定フォルダーをまるごと削除すると、~TiddlyDesktop をデフォルトの設定に戻せます。
+Settings/UserConfig/Text: ~TiddlyDesktop X が内部の設定を保存するフォルダーです。サブフォルダー `user-config-tiddlywiki` が、バックステージ Wiki のフォルダーです。~TiddlyDesktop X に問題がある場合は、設定フォルダーをまるごと削除すると、~TiddlyDesktop X をデフォルトの設定に戻せます。
 Settings/UserConfig/Open: ユーザー設定フォルダーを開く
 
 Settings/WikiListTitle: Wiki 一覧ウィンドウのタイトル
 
 Settings/Outside: リンクと Web ページ
 Settings/Outside/Text: 検索で見つかった Tiddler の横にある封筒は、そのアドレスをコピーします。メール、カレンダー、タスクリストの中では、このアドレスは Tiddler を開くリンクになります。同じ名前の Wiki が一覧にある端末なら、どれでも開けます。
-Settings/Outside/Open: 他のプログラムにあるこのようなリンクを TiddlyDesktop で開く
+Settings/Outside/Open: 他のプログラムにあるこのようなリンクを TiddlyDesktop X で開く
 Settings/Outside/Page: Web ページを残す
 Settings/Outside/PageText: ブラウザーで新しいブックマークを作り、このアドレスを貼り付けてください。ブックマークをクリックすると、読んでいるページとそこで選択した部分が入った新しいメモが開きます。
 Settings/Outside/Copy: ブックマーク用のアドレスをコピー
@@ -358,8 +358,8 @@ Settings/Permissions/Password: パスワードを記憶しています。
 Settings/Permissions/TakeBack: 取り消す
 Settings/Permissions/None: まだ何も許可していません。
 
-Settings/Newer: TiddlyDesktop の新しいバージョンが出たら知らせる
-Settings/NewerHint: TiddlyDesktop は 1 日に 1 回 GitHub に確認します。自動でダウンロードやインストールをすることはありません。
+Settings/Newer: TiddlyDesktop X の新しいバージョンが出たら知らせる
+Settings/NewerHint: TiddlyDesktop X は 1 日に 1 回 GitHub に確認します。自動でダウンロードやインストールをすることはありません。
 
 Settings/Start: 起動と通知領域
 Settings/Start/List: 起動時に Wiki を開くときも Wiki 一覧を表示する
@@ -369,21 +369,21 @@ Settings/Start/Tray: 通知領域（Mac ではメニューバー）にアイコ�
 Settings/Writing: 入力
 Settings/Writing/Spelling: スペルをチェックする
 Settings/Writing/SpellingHint: つづりが間違っている可能性のある単語に、すべての Wiki で下線を付けます。その単語を右クリックすると候補が表示されます。
-Settings/Writing/Languages: これらの言語のつづりを確認します。~TiddlyDesktop に含まれるブラウザーが、それぞれの辞書を Google から取得します。
+Settings/Writing/Languages: これらの言語のつづりを確認します。~TiddlyDesktop X に含まれるブラウザーが、それぞれの辞書を Google から取得します。
 Settings/Writing/Add: 言語を追加…
 Settings/Writing/Phone: スマートフォンでは Android がスペルをチェックします。Android の設定でオフにできます。
 
-Help/Window: TiddlyDesktop ヘルプ
+Help/Window: TiddlyDesktop X ヘルプ
 Help/Select: 目次からトピックを選んでください。矢印をクリックするとトピックが展開されます。
 Help/Introduction: はじめに
-Help/Introduction/Version: TiddlyDesktop バージョン $1
+Help/Introduction/Version: TiddlyDesktop X バージョン $1
 Help/Usage: 使い方
 Help/Backups: バックアップ
 Help/Internals: 内部のしくみ
 Help/Development: 開発
 
-Backstage/Title: ~TiddlyDesktop バックステージ
-Backstage/Subtitle: ~TiddlyDesktop の舞台裏
+Backstage/Title: ~TiddlyDesktop X バックステージ
+Backstage/Subtitle: ~TiddlyDesktop X の舞台裏
 Backstage/ThisFolder: このフォルダー
 
 App/OK: OK
@@ -494,8 +494,8 @@ App/Wiki/NotAttached: 「$1」をこの Wiki の「files」フォルダーにコ
 App/Wiki/StillNotSaved: Wiki は保存されていません。
 
 App/NoPage: このバージョンには $1 のページがありません
-App/NoPageHint: Chromium のコマンドラインスイッチは引き続き使えます。TiddlyDesktop を起動するときにコマンドラインに追加してください。例: --force-device-scale-factor=1.5
-App/NoSandbox: TiddlyDesktop は、それぞれの Wiki をコンピューターのほかの部分から切り離して動かします。お使いのシステムは、このフォルダーにあるプログラムにそれを許可していないため、TiddlyDesktop は起動しませんでした。代わりに .deb パッケージをインストールするか、ターミナルで次の行を一度だけ実行して許可してください:
+App/NoPageHint: Chromium のコマンドラインスイッチは引き続き使えます。TiddlyDesktop X を起動するときにコマンドラインに追加してください。例: --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop X は、それぞれの Wiki をコンピューターのほかの部分から切り離して動かします。お使いのシステムは、このフォルダーにあるプログラムにそれを許可していないため、TiddlyDesktop X は起動しませんでした。代わりに .deb パッケージをインストールするか、ターミナルで次の行を一度だけ実行して許可してください:
 
 App/Changed/Outside: 「$1」がこのウィンドウの外で変更されました。
 App/Changed/OutsideHint: 変更を見るには、再読み込みしてください。このまま続けると、保存するときにあなたの変更と統合されます。
@@ -542,7 +542,7 @@ App/Copy/Nothing: $1 にはコピーできるものがありません
 App/Copy/NoWiki: $1 に TiddlyWiki はありません
 App/Copy/Answered: $1 からステータス $2 が返されました
 App/Copy/NotReached: $1 に接続できませんでした。
-App/Copy/Offline: tiddlywiki.com に接続できなかったため、新しい Wiki には TiddlyDesktop に付属の TiddlyWiki（バージョン $1）を使います。
+App/Copy/Offline: tiddlywiki.com に接続できなかったため、新しい Wiki には TiddlyDesktop X に付属の TiddlyWiki（バージョン $1）を使います。
 App/Copy/NoWikiAt: $1 に Wiki はありません
 App/Copy/NoList: このフォルダーに TiddlyDesktop の Wiki 一覧はありません。
 App/Copy/NoCredentials: 認証情報のファイルが存在しません: $1
@@ -569,9 +569,9 @@ App/Make/NoPlugin: プラグイン $1 はありません
 App/Make/Stopped: TiddlyWiki が起動中に停止しました
 
 App/Phone/AccessTitle: ファイルへのアクセス
-App/Phone/AccessText: Wiki はこのデバイス上の普通のファイルで、好きな場所に置けます。その場所で開いて保存するために、TiddlyDesktop にはすべてのファイルへのアクセス権が必要です。
+App/Phone/AccessText: Wiki はこのデバイス上の普通のファイルで、好きな場所に置けます。その場所で開いて保存するために、TiddlyDesktop X にはすべてのファイルへのアクセス権が必要です。
 App/Phone/AccessYes: 設定に移動
-App/Phone/NoAccess: TiddlyDesktop にはファイルへのアクセス権がありません。
+App/Phone/NoAccess: TiddlyDesktop X にはファイルへのアクセス権がありません。
 App/Phone/NoPath: このファイルはデバイス本体に保存されていないため、ここからは開けません。先にデバイスにコピーしてください。
 App/Phone/Missing: 移動、名前の変更、または削除が行われたか、カードがデバイスに入っていません。
 App/Phone/Closed: この Wiki はもう開いていません。
@@ -607,9 +607,9 @@ App/Phone/LinkToWiki: 他の Wiki へのリンク
 App/Phone/SearchWikis: 他の Wiki を検索
 App/Phone/LinkCopied: リンクをコピーしました
 App/Phone/PullHint: Wiki の上端を下に引くと、テキストの検索や文字の大きさの変更ができます
-App/Phone/NoHelper: TiddlyDesktop の補助プロセスがこのデバイスで起動しません。
+App/Phone/NoHelper: TiddlyDesktop X の補助プロセスがこのデバイスで起動しません。
 App/Phone/Location: 「$1」に現在地の取得を許可しますか？
-App/Phone/NoLocation: Android が TiddlyDesktop に現在地を知らせていません。Android の設定で位置情報をオンにし、このアプリに許可してください。
+App/Phone/NoLocation: Android が TiddlyDesktop X に現在地を知らせていません。Android の設定で位置情報をオンにし、このアプリに許可してください。
 
 App/Sync/NotUnicode: この Wiki は UTF-8 で書かれていないため、同期できません。一度開いて保存してください。
 App/Sync/NotAWiki: もう一方のデバイスから届いたものは TiddlyWiki ではありません。
@@ -617,7 +617,7 @@ App/Sync/PortTaken: ポート $1 は別のプログラムが使用していま�
 App/Sync/OtherKind: もう一方のデバイスから、この Wiki とは種類の異なる Wiki が届きました。何も変更していません。
 App/Sync/TooMany: 1 日に追加できる数を超えています。もう一方のデバイスが追加できるのは、1 日に $1 個までです。
 App/Sync/NoLink: この Wiki はもう同期されていません。
-App/Sync/OtherVersion: 2 台のデバイスの TiddlyDesktop はバージョンが異なり、互換性がありません。両方を最新のバージョンに更新してください。
+App/Sync/OtherVersion: 2 台のデバイスの TiddlyDesktop X はバージョンが異なり、互換性がありません。両方を最新のバージョンに更新してください。
 App/Sync/Away: 現在「$1」に接続できません。
 App/Sync/WrongThere: 「$1」で問題が発生しました。もう一度お試しください。
 App/Sync/Missing: この Wiki はありません。
@@ -633,7 +633,7 @@ App/Sync/TooLate: コードが 5 分以内に使用されませんでした。
 App/Sync/Broken: 接続が切れました。新しいコードでもう一度お試しください。
 App/Sync/Refused: コンピューターで許可されませんでした。
 App/Sync/RefusedThere: もう一方のデバイスで許可されませんでした。
-App/Sync/NoCode: これは TiddlyDesktop のコードではありません。
+App/Sync/NoCode: これは TiddlyDesktop X のコードではありません。
 App/Sync/CodeUsed: このコードはすでに使用されているか、有効期限が切れています。新しいコードを作成してください。
 App/Sync/ScanHint: コンピューターで「設定」、「デバイス」、「デバイスを追加」の順に選び、カメラをコードに向けてください。
-App/Sync/NoCamera: TiddlyDesktop はカメラを使用できません。代わりに、コンピューターでコードをコピーしてこのデバイスに送り、貼り付けてください。
+App/Sync/NoCamera: TiddlyDesktop X はカメラを使用できません。代わりに、コンピューターでコードをコピーしてこのデバイスに送り、貼り付けてください。

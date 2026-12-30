@@ -1,0 +1,29 @@
+title: $:/TiddlyDesktop-X/Links
+page-title: <$text text={{{ [{$:/language/TiddlyDesktop/Links/Window}split[$1]join{$:/temp/TiddlyDesktop-X/links!!wiki-title}] }}}/>
+
+\whitespace trim
+\define links(side,heading,empty)
+<div class="td-section">
+<h2 class="td-section-title"><$text text={{$:/language/TiddlyDesktop/Links/$heading$}}/></h2>
+<div class="td-card">
+<$list filter="[prefix[$:/temp/TiddlyDesktop-X/links/$side$/]sort[title]]" emptyMessage="""<p class="tc-muted td-links-none"><$text text={{$:/language/TiddlyDesktop/Links/$empty$}}/></p>""">
+<$button class="tc-btn-invisible td-found">
+<$action-sendmessage $message="tiddlydesktop-x-open-link" wiki={{!!wiki}} tiddler={{!!there}}/>
+<span class="td-found-title"><$text text={{!!name}}/></span>
+<span class="td-found-wiki"><$text text={{!!wiki-title}}/></span>
+<span class="td-found-text"><$text text={{!!note}}/></span>
+</$button>
+</$list>
+</div>
+</div>
+\end
+<$let tiddler={{$:/temp/TiddlyDesktop-X/links!!tiddler}}>
+<div class="td-page">
+<h1><$text text={{{ [<tiddler>!is[blank]] :else[{$:/temp/TiddlyDesktop-X/links!!wiki-title}] }}}/></h1>
+<$list filter="[<tiddler>is[blank]]" variable="ignore" emptyMessage="""<<links in In NoneToTiddler>>""">
+<<links in In NoneToWiki>>
+<<links out Out NoneOut>>
+</$list>
+<p class="tc-muted"><$text text={{{ [{$:/temp/TiddlyDesktop-X/platform}match[phone]then{$:/language/TiddlyDesktop/Links/HintPhone}] :else[{$:/language/TiddlyDesktop/Links/HintComputer}] }}}/></p>
+</div>
+</$let>

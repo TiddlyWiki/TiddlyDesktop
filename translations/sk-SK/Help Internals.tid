@@ -2,9 +2,9 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 ! Architektúra
 
-~TiddlyDesktop je sám tiež ~TiddlyWiki: spája verziu pre Node.js s verziou pre prehliadač. Na rozdiel od súborov HTML s ~TiddlyWiki v bežnom prehliadači ukladá zákulisná wiki svoje tiddlery cez Node.js ako samostatné súbory a zároveň zobrazuje svoje rozhranie priamo v okne "zákulisia".
+~TiddlyDesktop X je sám tiež ~TiddlyWiki: spája verziu pre Node.js s verziou pre prehliadač. Na rozdiel od súborov HTML s ~TiddlyWiki v bežnom prehliadači ukladá zákulisná wiki svoje tiddlery cez Node.js ako samostatné súbory a zároveň zobrazuje svoje rozhranie priamo v okne "zákulisia".
 
-!! Program ~TiddlyDesktop
+!! Program ~TiddlyDesktop X
 
 Program je postavený na Electrone a začína súborom `src/main.js`. Najprv ukáže okno so zoznamom wiki s obrázkom z predchádzajúceho spustenia a načíta zákulisnú wiki, ktorá potom do tohto okna vykreslí skutočný zoznam wiki.
 
@@ -16,9 +16,9 @@ Cez globálny objekt `$tw.desktop` ponúka program zákulisnej wiki jednoduché 
 
 Okrem toho existuje ešte okno zákulisia, ktoré zobrazuje samotnú zákulisnú wiki.
 
-!!! Adresy v ~TiddlyDesktop
+!!! Adresy v ~TiddlyDesktop X
 
-Pre rôzne druhy okien má ~TiddlyDesktop vlastné adresy:
+Pre rôzne druhy okien má ~TiddlyDesktop X vlastné adresy:
 
 * `backstage://<title>` pre okno zákulisného tiddlera
 * `wikifile://<path>` pre okno súboru wiki
@@ -26,7 +26,7 @@ Pre rôzne druhy okien má ~TiddlyDesktop vlastné adresy:
 
 !! Zákulisná wiki
 
-Zákulisná wiki obsahuje rozhranie a konfiguráciu ~TiddlyDesktop. Na začiatku sú v nej iba zákulisné pluginy (pozrite nižšie).
+Zákulisná wiki obsahuje rozhranie a konfiguráciu ~TiddlyDesktop X. Na začiatku sú v nej iba zákulisné pluginy (pozrite nižšie).
 
 Ku konfigurácii v zákulisnej wiki patria:
 
@@ -37,7 +37,7 @@ Ku konfigurácii v zákulisnej wiki patria:
 
 !! Zákulisné pluginy
 
-Zákulisná wiki obsahuje plugin `tiddlywiki/tiddlydesktop`, ktorý do nej pridáva to, čo je uvedené nižšie. Do wiki, ktoré v ~TiddlyDesktop otvárate, sa tento plugin nepridáva.
+Zákulisná wiki obsahuje plugin `tiddlywiki/tiddlydesktop`, ktorý do nej pridáva to, čo je uvedené nižšie. Do wiki, ktoré v ~TiddlyDesktop X otvárate, sa tento plugin nepridáva.
 
 * Niekoľko správ, ktoré spracúva koreňový widget:
 ** `tiddlydesktop-open-backstage-wiki` otvorí okno zákulisnej wiki
@@ -45,11 +45,11 @@ Zákulisná wiki obsahuje plugin `tiddlywiki/tiddlydesktop`, ktorý do nej prid�
 ** `tiddlydesktop-add-wiki-path` pridá súbor alebo priečinok wiki podľa cesty
 ** `tiddlydesktop-remove-wiki-url` odoberie zo zoznamu wiki s touto adresou
 ** `tiddlydesktop-reveal-backups-wiki-url` zobrazí priečinok so zálohami wiki
-** `tiddlydesktop-open-config-folder` zobrazí priečinok s konfiguráciou ~TiddlyDesktop
+** `tiddlydesktop-open-config-folder` zobrazí priečinok s konfiguráciou ~TiddlyDesktop X
 ** `tiddlydesktop-reveal-url-in-shell` zobrazí, kde je súbor alebo priečinok wiki
 * Widget `<$droplink>`, kópiu základného widgetu `<$dropzone>`, ktorá navyše pozná cestu k presunutým súborom
 
-Plugin `tiddlywiki/quicksilver` pridáva vzhľad úvodnej stránky a to, čo je na nej nové, napríklad hľadanie, históriu a poznámky na zaradenie.
+Plugin `tiddlywiki/tiddlydesktop-x` pridáva vzhľad úvodnej stránky a to, čo je na nej nové, napríklad hľadanie, históriu a poznámky na zaradenie.
 
 !! Ako je uložený zoznam wiki
 

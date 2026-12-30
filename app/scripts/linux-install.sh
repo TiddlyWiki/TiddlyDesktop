@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs TiddlyDesktop for you, or makes it portable. Asks what to do, unless you say so:
+# Installs TiddlyDesktop X for you, or makes it portable. Asks what to do, unless you say so:
 #
 #   ./install.sh --install             into your home folder, with an entry in the menus
 #   ./install.sh --portable [folder]   with its settings beside the program, here or in that folder
@@ -8,11 +8,11 @@
 #
 # The first two also bring one that is there already up to date. Wikis and settings always stay.
 
-name=tiddlydesktop-quicksilver title="TiddlyDesktop Quicksilver"
+name=tiddlydesktop-x title="TiddlyDesktop X"
 here=$(dirname "$(readlink -f "$0")")
 share=${XDG_DATA_HOME:-$HOME/.local/share}
 installed=$share/$name entries=$share/applications link=$HOME/.local/bin/$name
-settings=${XDG_CONFIG_HOME:-$HOME/.config}/TiddlyDesktop-Quicksilver
+settings=${XDG_CONFIG_HOME:-$HOME/.config}/TiddlyDesktop-X
 # What belongs to the program, one name in each line. Everything else in its folder is somebody's.
 list=resources/program-files.txt
 # What closes the firewall again
@@ -51,8 +51,8 @@ is_running() {
 }
 wait_for_its_end() {
 	while is_running "$1"; do
-		asking || fail "TiddlyDesktop is running from $1. Quit it first."
-		ask "TiddlyDesktop is running from $1. Quit it, then press Enter." "" >/dev/null || exit 1
+		asking || fail "TiddlyDesktop X is running from $1. Quit it first."
+		ask "TiddlyDesktop X is running from $1. Quit it, then press Enter." "" >/dev/null || exit 1
 	done
 }
 
@@ -145,12 +145,12 @@ allow_sandbox() {
 	[ -u "$helper" ] && [ "$(stat -c %u "$helper")" = 0 ] && return
 	case ,$(findmnt -no OPTIONS -T "$1" 2>/dev/null), in *,nosuid,*) say "" "This system does not allow the sandbox in which each wiki runs to a program on this drive. It can be allowed for one in your home folder."; return;; esac
 	# Chromium does not find it there
-	case $1 in *[[:space:]]*) say "" "This system does not allow the sandbox in which each wiki runs. TiddlyDesktop says at its start what can be done."; return;; esac
+	case $1 in *[[:space:]]*) say "" "This system does not allow the sandbox in which each wiki runs. TiddlyDesktop X says at its start what can be done."; return;; esac
 	commands="sudo chown root '$helper' && sudo chmod 4755 '$helper'"
 	say "" "Each wiki runs in a sandbox. This system only allows it after:"
 	show "$commands"
 	if command -v sudo >/dev/null 2>&1 && yes_to "Do that now? It asks for your password."; then
-		run "$commands" || say "That did not work. TiddlyDesktop says at its start what can be done."
+		run "$commands" || say "That did not work. TiddlyDesktop X says at its start what can be done."
 	fi
 }
 
@@ -168,11 +168,11 @@ open_firewall() {
 		return
 	fi
 	if is_open "$1"; then say "" "The firewall lets the sync with other devices through already."; return; fi
-	say "" "TiddlyDesktop can keep your wikis the same on several devices. One of them is in the middle. If it is this computer, its firewall ($(part name)) has to let the others through. This does so for your own network only:"
+	say "" "TiddlyDesktop X can keep your wikis the same on several devices. One of them is in the middle. If it is this computer, its firewall ($(part name)) has to let the others through. This does so for your own network only:"
 	show "$commands"
 	if ! command -v sudo >/dev/null 2>&1; then say "There is no sudo here. Run this as root, without the word sudo."; return; fi
 	either "Do you want to set up your firewall for the sync? It asks for your password." || return 0
-	if ! run "$commands"; then say "That did not work. TiddlyDesktop runs without it, only the sync does not."; return 1; fi
+	if ! run "$commands"; then say "That did not work. TiddlyDesktop X runs without it, only the sync does not."; return 1; fi
 	say "The firewall lets the sync through now."
 	# For --remove, and so that a newer version does not ask again
 	[ "$1" != "$installed" ] || say "$closing" >> "$1/$opened"
@@ -194,7 +194,7 @@ start_it() {
 }
 
 install_it() {
-	[ "$(id -u)" != 0 ] || fail "This installs TiddlyDesktop for one user. Run it as that user, without sudo."
+	[ "$(id -u)" != 0 ] || fail "This installs TiddlyDesktop X for one user. Run it as that user, without sudo."
 	[ "$here" != "$installed" ] || fail "This is the installed one. For a newer version, run the install.sh that comes with it."
 	[ ! -e "$installed" ] || is_ours "$installed" || is_empty "$installed" || fail "There is something else in $installed."
 	wait_for_its_end "$installed"
@@ -225,7 +225,7 @@ make_portable() {
 	[ ! -d "$place" ] || place=$(readlink -f "$place")
 	[ "$place" != "$installed" ] || fail "The installed one is there. Choose another folder."
 	if [ "$place" != "$here" ]; then
-		[ ! -e "$place" ] || is_ours "$place" || is_empty "$place" || fail "There are other things in $place. Choose a new folder, or one with TiddlyDesktop in it."
+		[ ! -e "$place" ] || is_ours "$place" || is_empty "$place" || fail "There are other things in $place. Choose a new folder, or one with TiddlyDesktop X in it."
 		wait_for_its_end "$place"
 		say "Copying to $place ..."
 		put_into "$place"

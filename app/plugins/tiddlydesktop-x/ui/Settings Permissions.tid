@@ -1,0 +1,24 @@
+title: $:/TiddlyDesktop/Settings/Permissions
+caption: {{$:/language/TiddlyDesktop/Settings/Permissions}}
+tags: $:/TiddlyDesktop/Settings
+
+\define say(key) <$text text={{$:/language/TiddlyDesktop/Settings/Permissions/$key$}}/>
+{{$:/language/TiddlyDesktop/Settings/Permissions/Text}}
+
+<$list filter="[prefix[$:/temp/TiddlyDesktop-X/allowed/]each[where]sort[name]]" variable="one" emptyMessage="<p class='tc-muted'><<say None>></p>">
+<$let where={{{ [<one>get[where]] }}}>
+<div class="td-allowed-wiki">
+<strong><bdi><$text text={{{ [<one>get[name]] }}}/></bdi></strong>
+<div class="tc-muted"><bdi dir="ltr" class="td-folder-path"><$text text=<<where>>/></bdi></div>
+</div>
+<$list filter="[prefix[$:/temp/TiddlyDesktop-X/allowed/]field:where<where>sort[title]]">
+<div class={{{ [{!!how}match[Files]] [{!!how}match[Password]] +[limit[1]then[td-folder td-allowed td-line]] :else[[td-folder td-allowed]] }}}>
+<$list filter="[{!!how}!match[Files]!match[Password]]" variable="ignore" emptyMessage="<span><$text text={{{ [[$:/language/TiddlyDesktop/Settings/Permissions/]addsuffix{!!how}get[text]split[$1]join{!!files}] }}}/></span>">
+<bdi dir="ltr" class="td-folder-path"><$text text={{!!folder}}/></bdi>
+<div class="tc-muted"><$text text={{{ [[$:/language/TiddlyDesktop/Settings/Permissions/]addsuffix{!!how}get[text]] }}}/></div>
+</$list>
+<$button class="td-button"><$action-sendmessage $message="tiddlydesktop-x-take-back" $param={{!!how}} wiki=<<where>> folder={{!!folder}}/><<say TakeBack>></$button>
+</div>
+</$list>
+</$let>
+</$list>

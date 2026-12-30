@@ -10,7 +10,7 @@ module.exports = ({outDir, platformToTargets}) => {
 	if(![...platformToTargets.keys()].some(platform => platform.nodeName === "linux")) { return []; }
 	const {name, version} = require("../package.json"), made = [];
 	for(const [folder, arch] of [["linux-unpacked", "x64"], ["linux-arm64-unpacked", "arm64"]]) {
-		const from = path.join(outDir, folder), title = "TiddlyDesktop-Quicksilver-" + version + "-linux-" + arch, to = path.join(outDir, title), file = to + ".tar.gz";
+		const from = path.join(outDir, folder), title = "TiddlyDesktop-X-" + version + "-linux-" + arch, to = path.join(outDir, title), file = to + ".tar.gz";
 		if(!fs.existsSync(from)) { continue; }
 		fs.rmSync(to, {recursive: true, force: true});
 		fs.cpSync(from, to, {recursive: true, mode: fs.constants.COPYFILE_FICLONE});

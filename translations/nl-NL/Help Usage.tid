@@ -2,13 +2,13 @@ title: $:/language/TiddlyDesktop/Help/Usage/Text
 
 ! Aan de slag
 
-~TiddlyDesktop is een aangepaste browser waarmee je rechtstreeks kunt werken met ~TiddlyWiki-bestanden en -mappen op je computer.
+~TiddlyDesktop X is een aangepaste browser waarmee je rechtstreeks kunt werken met ~TiddlyWiki-bestanden en -mappen op je computer.
 
-Wiki's worden geopend in een venster van ~TiddlyDesktop. Dat kan alles wat een moderne browser kan en kan bovendien wijzigingen rechtstreeks in het bestand opslaan.
+Wiki's worden geopend in een venster van ~TiddlyDesktop X. Dat kan alles wat een moderne browser kan en kan bovendien wijzigingen rechtstreeks in het bestand opslaan.
 
 ! Het venster met de wikilijst
 
-Bij het starten toont ~TiddlyDesktop de wikilijst. Daarin staan alle wiki's die ~TiddlyDesktop kent, zodat je ze met één klik kunt openen.
+Bij het starten toont ~TiddlyDesktop X de wikilijst. Daarin staan alle wiki's die ~TiddlyDesktop X kent, zodat je ze met één klik kunt openen.
 
 In het begin is de lijst leeg. Zo voeg je wiki's toe:
 
@@ -33,7 +33,7 @@ Het zoekveld boven de lijst zoekt naar de titels van je wiki's, en naar tiddlers
 * ''plugins'' om plugins, thema's en talen in de wiki te zetten, ze bij te werken en ze er weer uit te halen. Een getal zegt hoeveel er bijgewerkt kunnen worden
 * ''er een map van maken'' en ''er één bestand van maken'' maken er nog een wiki van, in de andere vorm
 
-Wikimappen zijn ook via HTTP te openen in elke andere browser, zolang de wiki in ~TiddlyDesktop open is:
+Wikimappen zijn ook via HTTP te openen in elke andere browser, zolang de wiki in ~TiddlyDesktop X open is:
 
 * ''Host'': het IP-adres waarop de wiki bereikbaar moet zijn. Met `127.0.0.1` is dat alleen voor browsers op dezelfde computer, met `0.0.0.0` op alle netwerken
 * ''Poort'': de poort waarop de wiki bereikbaar moet zijn. `8080` is gebruikelijk voor de eerste. Elke open wiki heeft een andere poort nodig
@@ -71,7 +71,7 @@ http://127.0.0.1:8080/
 
 ! Opties voor de opdrachtregel
 
-Als je ~TiddlyDesktop start vanuit een terminalvenster of met een snelkoppeling, kun je de wiki's opgeven die geopend moeten worden, en deze opties:
+Als je ~TiddlyDesktop X start vanuit een terminalvenster of met een snelkoppeling, kun je de wiki's opgeven die geopend moeten worden, en deze opties:
 
 * `--search` om in alle wiki's te zoeken
 * `--note` om een nieuwe notitie te schrijven

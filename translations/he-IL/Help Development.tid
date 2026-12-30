@@ -2,10 +2,10 @@ title: $:/language/TiddlyDesktop/Help/Development/Text
 
 ! ~GitHub
 
-הפיתוח של ~TiddlyDesktop מתבצע ב־~GitHub:
+הפיתוח של ~TiddlyDesktop X מתבצע ב־~GitHub:
 
 https://github.com/TiddlyWiki/TiddlyDesktop
 
 ! שימוש ב־~DevTools של Chromium
 
-המקש F12 פותח את ~DevTools של Chromium בכל חלון של ~TiddlyDesktop.
+המקש F12 פותח את ~DevTools של Chromium בכל חלון של ~TiddlyDesktop X.

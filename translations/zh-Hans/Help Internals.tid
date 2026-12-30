@@ -2,11 +2,11 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 ! 架构
 
-~TiddlyDesktop 本身就是一个 ~TiddlyWiki，其配置融合了 Node.js 和浏览器两种运行方式。与普通浏览器中的 ~TiddlyWiki HTML 文件不同，后台维基使用 Node.js 的文件接口，将每个条目作为单独的文件与文件系统同步，同时直接在“后台”窗口中显示用户界面。
+~TiddlyDesktop X 本身就是一个 ~TiddlyWiki，其配置融合了 Node.js 和浏览器两种运行方式。与普通浏览器中的 ~TiddlyWiki HTML 文件不同，后台维基使用 Node.js 的文件接口，将每个条目作为单独的文件与文件系统同步，同时直接在“后台”窗口中显示用户界面。
 
-!! ~TiddlyDesktop 应用程序
+!! ~TiddlyDesktop X 应用程序
 
-~TiddlyDesktop 的主程序基于 Electron 构建，从文件 `src/main.js` 开始运行。它先用上次的截图显示维基列表窗口，再加载后台维基，然后由后台维基在该窗口中显示真正的维基列表。
+~TiddlyDesktop X 的主程序基于 Electron 构建，从文件 `src/main.js` 开始运行。它先用上次的截图显示维基列表窗口，再加载后台维基，然后由后台维基在该窗口中显示真正的维基列表。
 
 主程序通过全局对象 `$tw.desktop` 向后台维基提供底层服务，主要用于管理一系列“维基窗口”。每个维基窗口可以是以下之一：
 
@@ -16,9 +16,9 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 此外还有一个特殊的后台窗口，显示后台维基本身。
 
-!!! ~TiddlyDesktop 的伪 URL 协议
+!!! ~TiddlyDesktop X 的伪 URL 协议
 
-~TiddlyDesktop 使用伪协议创建 URL，用来表示不同类型的窗口：
+~TiddlyDesktop X 使用伪协议创建 URL，用来表示不同类型的窗口：
 
 * `backstage://<title>` 表示后台条目窗口
 * `wikifile://<path>` 表示维基文件窗口
@@ -26,7 +26,7 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 !! 后台维基
 
-后台维基包含 ~TiddlyDesktop 的用户界面和配置数据。最初它是空的，只有后台插件（见下文）。
+后台维基包含 ~TiddlyDesktop X 的用户界面和配置数据。最初它是空的，只有后台插件（见下文）。
 
 后台维基中的配置数据包括：
 
@@ -37,7 +37,7 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 !! 后台插件
 
-后台维基包含插件 `tiddlywiki/tiddlydesktop`，它为后台维基添加以下功能。请注意，此插件不会添加到您用 ~TiddlyDesktop 打开的维基中。
+后台维基包含插件 `tiddlywiki/tiddlydesktop`，它为后台维基添加以下功能。请注意，此插件不会添加到您用 ~TiddlyDesktop X 打开的维基中。
 
 * 由根小部件处理的几种消息：
 ** `tiddlydesktop-open-backstage-wiki` 打开后台维基窗口
@@ -45,11 +45,11 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 ** `tiddlydesktop-add-wiki-path` 按路径添加维基文件或文件夹
 ** `tiddlydesktop-remove-wiki-url` 按 URL 从列表中移除维基
 ** `tiddlydesktop-reveal-backups-wiki-url` 显示维基的备份文件夹
-** `tiddlydesktop-open-config-folder` 显示 ~TiddlyDesktop 的配置文件夹
+** `tiddlydesktop-open-config-folder` 显示 ~TiddlyDesktop X 的配置文件夹
 ** `tiddlydesktop-reveal-url-in-shell` 显示维基文件或文件夹的位置
 * `<$droplink>` 小部件，它是核心小部件 `<$dropzone>` 的副本，另外还能处理拖放文件的来源路径
 
-插件 `tiddlywiki/quicksilver` 提供起始页的外观以及其中的新功能，例如搜索、历史记录和收集箱。
+插件 `tiddlywiki/tiddlydesktop-x` 提供起始页的外观以及其中的新功能，例如搜索、历史记录和收集箱。
 
 !! 后台架构
 

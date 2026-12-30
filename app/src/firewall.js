@@ -4,7 +4,7 @@ Says one thing in each line: "name ufw", "port 26000", "network 192.168.1.0/24",
 with sudo. Only computers in the same network get through. No name: no firewall is active. "other": one that we do not know.
 */
 "use strict";
-const fs = require("fs"), os = require("os"), path = require("path"), {spawnSync} = require("child_process"), {isNear, usualPort} = require("./brain/wire");
+const fs = require("fs"), os = require("os"), path = require("path"), {spawnSync} = require("child_process"), {isNear, usualPort} = require("./brain/wire"), renamed = require("./renamed");
 
 // The networks this computer is in, {name of the interface, its network}. Not those of containers and the like, which are inside of it, and not a single address, as a VPN has it.
 function networks(all = os.networkInterfaces()) {
@@ -16,7 +16,8 @@ function networks(all = os.networkInterfaces()) {
 
 // The one the sync has, or will have
 function portOf(data) {
-	try { return JSON.parse(fs.readFileSync(path.join(data, "sync", "devices.json"), "utf8")).port || usualPort(data); } catch(e) { return usualPort(data); }
+	const now = path.basename(data) === renamed.NOW ? renamed.place(path.dirname(data)) : data;
+	try { return JSON.parse(fs.readFileSync(path.join(now, "sync", "devices.json"), "utf8")).port || usualPort(data); } catch(e) { return usualPort(data); }
 }
 
 const KINDS = {

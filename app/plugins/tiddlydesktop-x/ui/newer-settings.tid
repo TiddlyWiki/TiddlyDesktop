@@ -1,0 +1,9 @@
+title: $:/TiddlyDesktop-X/ui/newer-settings
+
+<$list filter="[{$:/temp/TiddlyDesktop-X/newer!!possible}match[yes]]" variable="ignore">
+
+<$checkbox tiddler="$:/config/TiddlyDesktop-X/Newer" field="text" checked="yes" unchecked="no" default="yes"> <$text text={{$:/language/TiddlyDesktop/Settings/Newer}}/></$checkbox>
+
+<span class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Settings/NewerHint}}/></span>
+
+</$list>

@@ -45,7 +45,7 @@ Row/Advanced: avantiate
 Row/Version: TiddlyWiki $1
 Row/VersionClassic: TiddlyWiki Classic $1
 Row/Update: actualisa
-Row/UpdateHint: Actualisa iste wiki al TiddlyWiki de TiddlyDesktop
+Row/UpdateHint: Actualisa iste wiki al TiddlyWiki de TiddlyDesktop X
 
 Advanced/EnableBackups: activa copias de securitate
 Advanced/RevealBackups: monstra copias de securitate
@@ -79,7 +79,7 @@ Plugins/Older: Iste wiki ha TiddlyWiki $1, e lo que veni hic con TiddlyWiki es f
 Plugins/Apply: Applica le modificationes ($1)
 Plugins/UpdateAll: Actualisa toto ($1)
 
-Newer/Available: TiddlyDesktop $1 es disponibile
+Newer/Available: TiddlyDesktop X $1 es disponibile
 Newer/See: Vider lo que es nove
 Newer/Skip: Saltar iste version
 
@@ -227,7 +227,7 @@ Sync/Changed: Alique ha essite cambiate intertanto. Reguarda de novo iste notas:
 Sync/Done: Decidite. Ambe apparatos ha ora le mesme contento.
 Sync/Beside: Ambe apparatos ha ora le mesme contento. Le altere version es in le computator, in un file separate: $1
 
-Settings/Window: Preferentias de TiddlyDesktop
+Settings/Window: Preferentias de TiddlyDesktop X
 Settings/Version: Version $1
 Settings/Missing: Iste nota manca.
 Settings/ResetToDefault: Restaura le standard
@@ -244,7 +244,7 @@ Settings/Devices/Add: Adde un apparato…
 Settings/Devices/AddHint: Iste computator es alora in le centro, e omne altere apparatos se synchronisa con illo. Le melior es seliger illo que es active le plus sovente.
 Settings/Devices/Join: Connecte con un computator…
 Settings/Devices/JoinHint: Un altere computator es in le centro. Selige primo “Adde un apparato” ibi.
-Settings/Devices/Scan: Scanna le codice con TiddlyDesktop in tu telephono: “Preferentias”, “Apparatos”, “Connecte con un computator”. Pro un altere computator, copia le codice e colla lo ibi.
+Settings/Devices/Scan: Scanna le codice con TiddlyDesktop X in tu telephono: “Preferentias”, “Apparatos”, “Connecte con un computator”. Pro un altere computator, copia le codice e colla lo ibi.
 Settings/Devices/OneTime: Le codice vale pro un sol apparato e durante cinque minutas.
 Settings/Devices/CopyCode: Copia codice
 Settings/Devices/Copied: Copiate
@@ -265,7 +265,7 @@ Settings/Devices/LastSeen: ultime connexion: $1
 Settings/Devices/Count/one: $1 wiki
 Settings/Devices/Count/other: $1 wikis
 Settings/Devices/Hub: Iste apparato se synchronisa con “$1”.
-Settings/Devices/HubAway: “$1” non es accessibile al momento. TiddlyDesktop debe esser aperte ibi, e ambe apparatos debe esser in le mesme rete.
+Settings/Devices/HubAway: “$1” non es accessibile al momento. TiddlyDesktop X debe esser aperte ibi, e ambe apparatos debe esser in le mesme rete.
 Settings/Devices/HubRefused: “$1” non cognosce plus iste apparato. Disconnecte, e connecte de novo con un nove codice.
 Settings/Devices/How: Pro synchronisar un wiki, aperi ''avantiate'' in le lista de wikis e selige ''synchronisa''.
 Settings/Devices/Now: Synchronisa ora
@@ -276,7 +276,7 @@ Settings/Devices/Name: Nomine de iste apparato
 Settings/Devices/Folder: Dossier pro wikis de altere apparatos
 Settings/Devices/Choose: Selige un altere dossier…
 Settings/Devices/Port: Le altere apparatos attinge iste computator per le porto $1 (TCP, e UDP pro trovar lo). Si un firewall demanda un permission, da lo pro retes private.
-Settings/Devices/Phone: In un telephono, le wikis es synchronisate durante que TiddlyDesktop es aperte.
+Settings/Devices/Phone: In un telephono, le wikis es synchronisate durante que TiddlyDesktop X es aperte.
 
 Settings/Earlier: TiddlyDesktop anterior
 Settings/Earlier/Text: Le lista de wikis de un TiddlyDesktop anterior pote esser transferite hic, con titulos, imagines, etiquettas e preferentias. Lo que es jam hic remane como illo es, e nihil es cambiate ibi.
@@ -287,7 +287,7 @@ Settings/Earlier/Added: Nove in le lista: $1
 Settings/Earlier/Same: Il non habeva nove wikis in illo.
 
 Settings/Flags: Parametros de Chromium
-Settings/Flags/Text: Iste parametros controla Chromium, le navigator intra ~TiddlyDesktop.
+Settings/Flags/Text: Iste parametros controla Chromium, le navigator intra ~TiddlyDesktop X.
 Settings/Flags/Reference: Lista del parametros de Chromium
 Settings/Flags/Open: Aperi le parametros de Chromium
 
@@ -301,15 +301,15 @@ Settings/Folders/Variable: de $1
 Settings/Folders/Editions: Le editiones es dossiers de wiki pro comenciar. Illos es inter le modellos sub “Crea nove wiki”.
 
 Settings/Keys: Cerca e annotationes
-Settings/Keys/Text: Iste claves functiona in omne programma durante que ~TiddlyDesktop es active. Le cerca percurre le notas de omne wikis in le lista, aperte o non. Un nove annotation va al cassa de entrata del lista de wikis.
+Settings/Keys/Text: Iste claves functiona in omne programma durante que ~TiddlyDesktop X es active. Le cerca percurre le notas de omne wikis in le lista, aperte o non. Un nove annotation va al cassa de entrata del lista de wikis.
 Settings/Keys/Search: Cerca
 Settings/Keys/Note: Nove annotation
 Settings/Keys/Taken: Un altere programma ha jam iste clave, o iste scriptorio non da claves a programmas.
 Settings/Keys/Unknown: Isto non es un clave.
-Settings/Keys/Background: Lassa TiddlyDesktop active in le area de notification quando su ultime fenestra es claudite
-Settings/Keys/Linux: Alcun scriptorios de Linux, como Hyprland e Sway, reserva omne claves pro lor proprie preferentias. Associa los ibi a `tiddlydesktop-quicksilver --search` e `tiddlydesktop-quicksilver --note`.
+Settings/Keys/Background: Lassa TiddlyDesktop X active in le area de notification quando su ultime fenestra es claudite
+Settings/Keys/Linux: Alcun scriptorios de Linux, como Hyprland e Sway, reserva omne claves pro lor proprie preferentias. Associa los ibi a `tiddlydesktop-x --search` e `tiddlydesktop-x --note`.
 Settings/Keys/PhoneSearch: Le campo de cerca del lista de wikis percurre le notas de omne wikis in le lista, aperte o non.
-Settings/Keys/PhoneNote: Nove annotationes va al cassa de entrata del lista de wikis. Comparti texto o un imagine ab ulle application con ~TiddlyDesktop, pone le widget “Nove annotation” sur tu schermo initial, o preme le icone de ~TiddlyDesktop durante un momento.
+Settings/Keys/PhoneNote: Nove annotationes va al cassa de entrata del lista de wikis. Comparti texto o un imagine ab ulle application con ~TiddlyDesktop X, pone le widget “Nove annotation” sur tu schermo initial, o preme le icone de ~TiddlyDesktop X durante un momento.
 
 Settings/Look: Apparentia
 Settings/Look/OldBrowser: Le motor de navigation de iste apparato es troppo vetere pro le nove apparentia, dunque tu vide le apparentia de versiones anterior. Un actualisation de “Android System WebView” o Chrome ab le Play Store cambia isto.
@@ -342,14 +342,14 @@ Settings/Templates/Patterns: Le fonte debe haber un de iste formas:
 Settings/Templates/Examples: Exemplos:
 
 Settings/UserConfig: Dossier de configuration del usator
-Settings/UserConfig/Text: In iste dossier ~TiddlyDesktop conserva su configuration interne. Le subdossier `user-config-tiddlywiki` contine le wiki Backstage. Si tu ha problemas con ~TiddlyDesktop, tu pote deler tote le dossier de configuration pro restaurar le preferentias standard de ~TiddlyDesktop.
+Settings/UserConfig/Text: In iste dossier ~TiddlyDesktop X conserva su configuration interne. Le subdossier `user-config-tiddlywiki` contine le wiki Backstage. Si tu ha problemas con ~TiddlyDesktop X, tu pote deler tote le dossier de configuration pro restaurar le preferentias standard de ~TiddlyDesktop X.
 Settings/UserConfig/Open: Aperi le dossier de configuration del usator
 
 Settings/WikiListTitle: Titulo del fenestra con le lista de wikis
 
 Settings/Outside: Ligamines e paginas web
 Settings/Outside/Text: Le inveloppe al latere de un nota trovate copia su adresse. In un e-mail, un calendario o un lista de cargas, iste adresse es un ligamine que aperi le nota, in omne apparato que ha un wiki del mesme nomine in su lista.
-Settings/Outside/Open: Aperir tal ligamines de altere programmas con TiddlyDesktop
+Settings/Outside/Open: Aperir tal ligamines de altere programmas con TiddlyDesktop X
 Settings/Outside/Page: Guardar paginas web
 Settings/Outside/PageText: Crea un nove marcapaginas in tu navigator e colla iste adresse in illo. Quando tu clicca super le marcapaginas, un nove annotation se aperi con le pagina que tu lege e lo que tu ha seligite in illo.
 Settings/Outside/Copy: Copiar le adresse pro le marcapaginas
@@ -363,8 +363,8 @@ Settings/Permissions/Password: Su contrasigno es memorate.
 Settings/Permissions/TakeBack: Retirar
 Settings/Permissions/None: Tu non ha ancora permittite alique.
 
-Settings/Newer: Informar me quando il ha un nove version de TiddlyDesktop
-Settings/NewerHint: TiddlyDesktop demanda isto a GitHub un vice per die. Illo nunquam discarga o installa alique per se mesme.
+Settings/Newer: Informar me quando il ha un nove version de TiddlyDesktop X
+Settings/NewerHint: TiddlyDesktop X demanda isto a GitHub un vice per die. Illo nunquam discarga o installa alique per se mesme.
 
 Settings/Start: Initio e area de notification
 Settings/Start/List: Monstrar anque le lista de wikis quando wikis se aperi al initio
@@ -374,21 +374,21 @@ Settings/Start/Tray: Monstrar un icone in le area de notification, o in le barra
 Settings/Writing: Scriber
 Settings/Writing/Spelling: Verificar le orthographia
 Settings/Writing/SpellingHint: Le parolas que pote esser mal scribite es sublineate, in omne wikis. Clicca a dextere sur un de illos pro vider suggestiones.
-Settings/Writing/Languages: Le orthographia de iste linguas es verificate. Le navigator in ~TiddlyDesktop obtene de Google un dictionario pro cata un.
+Settings/Writing/Languages: Le orthographia de iste linguas es verificate. Le navigator in ~TiddlyDesktop X obtene de Google un dictionario pro cata un.
 Settings/Writing/Add: Adder un lingua…
 Settings/Writing/Phone: In un telephono, Android verifica le orthographia. Tu pote disactivar isto in su configuration.
 
-Help/Window: Adjuta de TiddlyDesktop
+Help/Window: Adjuta de TiddlyDesktop X
 Help/Select: Selige un topico in le tabula de contento. Clicca sur le flecha pro displicar un topico.
 Help/Introduction: Introduction
-Help/Introduction/Version: Isto es TiddlyDesktop version $1
+Help/Introduction/Version: Isto es TiddlyDesktop X version $1
 Help/Usage: Uso
 Help/Backups: Copias de securitate
 Help/Internals: Functionamento interne
 Help/Development: Disveloppamento
 
-Backstage/Title: ~TiddlyDesktop Backstage
-Backstage/Subtitle: detra le coulisses de ~TiddlyDesktop
+Backstage/Title: ~TiddlyDesktop X Backstage
+Backstage/Subtitle: detra le coulisses de ~TiddlyDesktop X
 Backstage/ThisFolder: iste dossier
 
 App/OK: OK
@@ -499,8 +499,8 @@ App/Wiki/NotAttached: “$1” non poteva esser copiate al dossier “files” d
 App/Wiki/StillNotSaved: Le wiki non ha essite salvate.
 
 App/NoPage: Iste version non ha un pagina pro $1
-App/NoPageHint: Le parametros de Chromium functiona totevia: adde los al linea de commando quando tu lancea TiddlyDesktop, per exemplo --force-device-scale-factor=1.5
-App/NoSandbox: TiddlyDesktop tene cata wiki separate del resto de tu computator. Tu systema non permitte isto a un programma in iste dossier, e pro isto TiddlyDesktop non ha comenciate. Installa le pacchetto .deb in vice de isto, o permitte lo un vice con iste linea in un terminal:
+App/NoPageHint: Le parametros de Chromium functiona totevia: adde los al linea de commando quando tu lancea TiddlyDesktop X, per exemplo --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop X tene cata wiki separate del resto de tu computator. Tu systema non permitte isto a un programma in iste dossier, e pro isto TiddlyDesktop X non ha comenciate. Installa le pacchetto .deb in vice de isto, o permitte lo un vice con iste linea in un terminal:
 
 App/Changed/Outside: “$1” ha essite cambiate foras de iste fenestra.
 App/Changed/OutsideHint: Recarga lo pro vider le cambios. Si tu continua sin illos, illos essera fusionate con le tues quando tu salva.
@@ -547,7 +547,7 @@ App/Copy/Nothing: Il ha nihil a copiar in $1
 App/Copy/NoWiki: Il non ha un TiddlyWiki in $1
 App/Copy/Answered: $1 ha respondite con $2
 App/Copy/NotReached: $1 non poteva esser attingite.
-App/Copy/Offline: tiddlywiki.com non poteva esser attingite, dunque le nove wiki usa le TiddlyWiki que veni con TiddlyDesktop, version $1.
+App/Copy/Offline: tiddlywiki.com non poteva esser attingite, dunque le nove wiki usa le TiddlyWiki que veni con TiddlyDesktop X, version $1.
 App/Copy/NoWikiAt: Il non ha un wiki in $1
 App/Copy/NoList: Il non ha un lista de wikis de TiddlyDesktop in iste dossier.
 App/Copy/NoCredentials: Le file con le credentiales non existe: $1
@@ -578,9 +578,9 @@ App/Make/NoPlugin: Il non ha un extension $1
 App/Make/Stopped: TiddlyWiki ha cessate de functionar durante le lanceamento
 
 App/Phone/AccessTitle: Accesso a tu files
-App/Phone/AccessText: Tu wikis es files ordinari in iste apparato, ubicunque tu los conserva. Pro aperir e salvar los ibi, TiddlyDesktop ha besonio de accesso a omne files.
+App/Phone/AccessText: Tu wikis es files ordinari in iste apparato, ubicunque tu los conserva. Pro aperir e salvar los ibi, TiddlyDesktop X ha besonio de accesso a omne files.
 App/Phone/AccessYes: Va al preferentias
-App/Phone/NoAccess: TiddlyDesktop non ha accesso a tu files.
+App/Phone/NoAccess: TiddlyDesktop X non ha accesso a tu files.
 App/Phone/NoPath: Iste file non es conservate in le apparato mesme, dunque illo non pote esser aperite ab ci. Copia lo primo al apparato.
 App/Phone/Missing: Illo ha essite displaciate, renominate o delite, o su carta non es in le apparato.
 App/Phone/Closed: Iste wiki non es plus aperte.
@@ -616,9 +616,9 @@ App/Phone/LinkToWiki: Ligamine a altere wiki
 App/Phone/SearchWikis: Cerca in tu altere wikis
 App/Phone/LinkCopied: Ligamine copiate
 App/Phone/PullHint: Tira un wiki a basso ab su parte superior pro trovar texto in illo, o pro cambiar su dimension
-App/Phone/NoHelper: Le processo auxiliar de TiddlyDesktop non se lancea in iste apparato.
+App/Phone/NoHelper: Le processo auxiliar de TiddlyDesktop X non se lancea in iste apparato.
 App/Phone/Location: Permitter a “$1” vider ubi tu es?
-App/Phone/NoLocation: Android non dice a TiddlyDesktop ubi tu es. In le configuration de Android, activa le location e permitte lo pro iste application.
+App/Phone/NoLocation: Android non dice a TiddlyDesktop X ubi tu es. In le configuration de Android, activa le location e permitte lo pro iste application.
 
 App/Sync/NotUnicode: Iste wiki non es scribite in UTF-8, dunque illo non pote esser synchronisate. Aperi lo e salva lo un vice.
 App/Sync/NotAWiki: Lo que le altere apparato ha inviate non es un TiddlyWiki.
@@ -626,7 +626,7 @@ App/Sync/PortTaken: Un altere programma usa le porto $1.
 App/Sync/OtherKind: Le altere apparato ha inviate un wiki de un altere typo que iste. Nihil ha essite cambiate.
 App/Sync/TooMany: Isto es troppo pro un sol die. Le altere apparato pote adder $1.
 App/Sync/NoLink: Iste wiki non es plus synchronisate.
-App/Sync/OtherVersion: Le duo apparatos ha differente versiones de TiddlyDesktop, que non se comprende. Actualisa TiddlyDesktop in ambes.
+App/Sync/OtherVersion: Le duo apparatos ha differente versiones de TiddlyDesktop X, que non se comprende. Actualisa TiddlyDesktop X in ambes.
 App/Sync/Away: “$1” non es accessibile al momento.
 App/Sync/WrongThere: Alique ha fallite in “$1”. Essaya de novo.
 App/Sync/Missing: Iste wiki non ha essite trovate.
@@ -642,7 +642,7 @@ App/Sync/TooLate: Le codice non ha essite usate intra cinque minutas.
 App/Sync/Broken: Le connexion ha essite perdite. Essaya de novo con un nove codice.
 App/Sync/Refused: Le computator non lo ha permittite.
 App/Sync/RefusedThere: Le altere apparato non lo ha permittite.
-App/Sync/NoCode: Isto non es un codice de TiddlyDesktop.
+App/Sync/NoCode: Isto non es un codice de TiddlyDesktop X.
 App/Sync/CodeUsed: Iste codice ha jam essite usate o es troppo vetere. Crea un nove.
 App/Sync/ScanHint: In le computator, selige “Preferentias”, “Apparatos”, “Adde un apparato”, e dirige le camera al codice.
-App/Sync/NoCamera: TiddlyDesktop non pote usar le camera. In vice, copia le codice in le computator, invia lo a iste apparato, e colla lo ci.
+App/Sync/NoCamera: TiddlyDesktop X non pote usar le camera. In vice, copia le codice in le computator, invia lo a iste apparato, e colla lo ci.

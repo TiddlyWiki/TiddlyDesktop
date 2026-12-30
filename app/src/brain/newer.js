@@ -1,5 +1,5 @@
 /*
-Is there a newer TiddlyDesktop? Asks GitHub for the list of releases, once a day while the program runs, and never downloads or installs anything. The question says nothing about the user or
+Is there a newer TiddlyDesktop X? Asks GitHub for the list of releases, once a day while the program runs, and never downloads or installs anything. The question says nothing about the user or
 their wikis. GitHub sees the address of the computer, as with every web page there. It can be switched off, and a program that runs from its source does not ask.
 
 Where to ask is written into the program when it is built, see release.yml: a build of a copy of the repository looks there and not in the original one.
@@ -7,10 +7,11 @@ Where to ask is written into the program when it is built, see release.yml: a bu
 "use strict";
 const DAY = 86400000, TIMES = {first: 60000, look: 3600000, every: DAY};
 
-// "v1.2.3" and "quicksilver-preview-7", as in release.yml. The releases of the program that came before this one begin with v0.0 and are always older.
+// "tiddlydesktop-x-v1.2.3" and "tiddlydesktop-x-preview-7", as in release.yml. The old TiddlyDesktop has its releases in the same list, "v0.0.23", and they are not for us.
+const TAG = "tiddlydesktop-x-";
 function versionOf(tag) {
-	const preview = /^quicksilver-preview-(\d+)$/.exec(tag);
-	return parse(preview ? "0.1.0-preview." + preview[1] : String(tag).replace(/^v/, ""));
+	const [, kind, version] = /^tiddlydesktop-x-(v|preview-)(.+)$/.exec(tag) || [];
+	return kind ? parse(kind === "v" ? version : "0.1.0-preview." + version) : null;
 }
 function parse(version) {
 	const m = /^(\d{1,9})\.(\d{1,9})\.(\d{1,9})(?:-preview\.(\d{1,9}))?$/.exec(version);
@@ -37,7 +38,7 @@ module.exports = ({program, fetch, state, on, tell, times}) => {
 	const now = () => {
 		const {version, url, skip} = known();
 		// It may have been installed meanwhile
-		const isNews = on() && !!repository && !!version && version !== skip && !!newest(program.version, [{html_url: url, tag_name: "v" + version}], repository);
+		const isNews = on() && !!repository && !!version && version !== skip && !!newest(program.version, [{html_url: url, tag_name: TAG + "v" + version}], repository);
 		return {possible: !!repository, version: isNews ? version : "", url: isNews ? url : ""};
 	};
 	let asking = false;

@@ -2,13 +2,13 @@ title: $:/language/TiddlyDesktop/Help/Usage/Text
 
 ! Erste Schritte
 
-~TiddlyDesktop ist ein eigener Browser, mit dem du direkt mit ~TiddlyWiki-Dateien und ‑Ordnern auf deinem Computer arbeiten kannst.
+~TiddlyDesktop X ist ein eigener Browser, mit dem du direkt mit ~TiddlyWiki-Dateien und ‑Ordnern auf deinem Computer arbeiten kannst.
 
-Wikis öffnen sich in einem Fenster von ~TiddlyDesktop. Es kann alles, was ein moderner Browser kann, und ausserdem Änderungen direkt in die Datei speichern.
+Wikis öffnen sich in einem Fenster von ~TiddlyDesktop X. Es kann alles, was ein moderner Browser kann, und ausserdem Änderungen direkt in die Datei speichern.
 
 ! Das Fenster mit der Wiki-Liste
 
-Beim Start zeigt ~TiddlyDesktop die Wiki-Liste. Sie enthält alle Wikis, die ~TiddlyDesktop kennt, damit du sie mit einem Klick öffnen kannst.
+Beim Start zeigt ~TiddlyDesktop X die Wiki-Liste. Sie enthält alle Wikis, die ~TiddlyDesktop X kennt, damit du sie mit einem Klick öffnen kannst.
 
 Am Anfang ist die Liste leer. So fügst du Wikis hinzu:
 
@@ -33,7 +33,7 @@ Das Suchfeld über der Liste sucht nach den Titeln deiner Wikis und nach Tiddler
 * ''Plugins'' fügt dem Wiki Plugins, Themes und Sprachen hinzu, aktualisiert sie und nimmt sie wieder heraus. Eine Zahl sagt, wie viele aktualisiert werden können
 * ''einen Ordner daraus machen'' und ''eine einzelne Datei daraus machen'' machen ein weiteres Wiki der anderen Art
 
-Auf Wiki-Ordner kannst du auch mit jedem anderen Browser über HTTP zugreifen, solange das Wiki in ~TiddlyDesktop offen ist:
+Auf Wiki-Ordner kannst du auch mit jedem anderen Browser über HTTP zugreifen, solange das Wiki in ~TiddlyDesktop X offen ist:
 
 * ''Host'': die IP-Adresse, unter der das Wiki erreichbar sein soll. Mit `127.0.0.1` ist es nur für Browser auf demselben Computer erreichbar, mit `0.0.0.0` in allen Netzwerken
 * ''Port'': der Port, unter dem das Wiki erreichbar sein soll. Üblich ist `8080` für das erste. Jedes offene Wiki braucht einen anderen Port
@@ -71,7 +71,7 @@ http://127.0.0.1:8080/
 
 ! Optionen für die Befehlszeile
 
-Wenn du ~TiddlyDesktop in einem Terminal oder mit einer Verknüpfung startest, kannst du die Wikis angeben, die es öffnen soll, und diese Optionen:
+Wenn du ~TiddlyDesktop X in einem Terminal oder mit einer Verknüpfung startest, kannst du die Wikis angeben, die es öffnen soll, und diese Optionen:
 
 * `--search`, um in allen Wikis zu suchen
 * `--note`, um eine neue Notiz zu schreiben

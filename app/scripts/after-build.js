@@ -5,14 +5,14 @@ What the installer puts on a computer is the same program without this folder.
 "use strict";
 const fs = require("fs"), os = require("os"), path = require("path"), {execFileSync} = require("child_process");
 
-const TEXT = `TiddlyDesktop keeps its settings, the wiki list and the earlier versions of your
-wikis in this folder, because it lies beside the program. So you can put the whole
+const TEXT = `TiddlyDesktop X keeps its settings, the wiki list and the earlier versions of
+your wikis in this folder, because it lies beside the program. So you can put the whole
 folder of the program on a USB stick and go on with it on another computer.
 
 A new version: end the program and unpack the new one over the old one. This folder
 stays as it is.
 
-Without this folder, TiddlyDesktop keeps its settings on the computer.
+Without this folder, TiddlyDesktop X keeps its settings on the computer.
 `;
 
 module.exports = async build => {

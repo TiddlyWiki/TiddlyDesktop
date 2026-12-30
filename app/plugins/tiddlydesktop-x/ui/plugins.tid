@@ -1,0 +1,69 @@
+title: $:/TiddlyDesktop-X/ui/plugins
+
+\whitespace trim
+\define badge(number) <$list filter="[<__number__>!match[]!match[0]]" variable="ignore"><span class="td-count"><$text text=<<__number__>>/></span></$list>
+\define plugin()
+<div class="td-plugin">
+<$checkbox field="chosen" checked="yes" unchecked="no" disabled={{{ [<busy>match[yes]] :else[{!!fixed}] }}}>
+<$text text={{!!label}}/>
+<span class="tc-muted td-plugin-text"><$text text={{!!text}}/></span>
+<$list filter="[{!!fixed}match[yes]]" variable="ignore"><span class="tc-muted td-plugin-text"><$text text={{$:/language/TiddlyDesktop/Plugins/Own}}/></span></$list>
+<$list filter="[{!!needed-by}!match[]]" variable="names"><span class="td-plugin-text td-plugin-needed"><$text text={{{ [{$:/language/TiddlyDesktop/Plugins/NeededBy}split[$1]join<names>] }}}/></span></$list>
+</$checkbox>
+<bdi dir="ltr" class="tc-muted td-plugin-version"><$list filter="[{!!newer}match[yes]]" variable="ignore"><$text text={{!!there}}/> → </$list><$text text={{!!version}}/></bdi>
+<$list filter="[all[current]field:newer[yes]field:later[no]]" variable="ignore">
+<$button message="tiddlydesktop-x-plugin-update" param={{!!plugin}} disabled=<<busy>> class="tc-btn-invisible td-wiki-update"><$text text={{$:/language/TiddlyDesktop/Row/Update}}/></$button>
+</$list>
+</div>
+\end
+\define section-button(name,caption)
+<$button set="$:/state/TiddlyDesktop-X/plugins" setTo="$name$" default="plugins" class="tc-btn-invisible td-plugins-section" selectedClass="td-selected">
+<$text text={{$:/language/TiddlyDesktop/Plugins/$caption$}}/>
+<$macrocall $name="badge" number={{{ [prefix[$:/temp/TiddlyDesktop-X/plugins/]field:section[$name$]field:newer[yes]count[]] }}}/>
+</$button>
+\end
+\define section(name,caption)
+<$list filter="[prefix[$:/temp/TiddlyDesktop-X/plugins/]field:section[$name$]search:search:literal<query>limit[1]]" variable="ignore"><h3><$text text={{$:/language/TiddlyDesktop/Plugins/$caption$}}/></h3></$list>
+<$list filter="[prefix[$:/temp/TiddlyDesktop-X/plugins/]field:section[$name$]search:search:literal<query>sort[order]]"><<plugin>></$list>
+\end
+\define list-of-plugins()
+<$let busy={{{ [{$:/temp/TiddlyDesktop-X/plugins}match[working]then[yes]] :else[[no]] }}} query={{{ [{$:/temp/TiddlyDesktop-X/plugins-search}trim[]lowercase[]] }}} updates={{{ [prefix[$:/temp/TiddlyDesktop-X/plugins/]field:newer[yes]field:later[no]count[]] }}} changes={{{ [prefix[$:/temp/TiddlyDesktop-X/plugins/]] :filter[{!!chosen}!match{!!installed}] +[count[]] }}}>
+<$list filter="[{$:/temp/TiddlyDesktop-X/plugins!!older}match[yes]]" variable="ignore">
+<div class="td-plugins-note"><$let old={{$:/temp/TiddlyDesktop-X/plugins!!version}} new={{$:/temp/TiddlyDesktop-X/plugins!!app}}><$text text={{{ [{$:/language/TiddlyDesktop/Plugins/Older}split[$1]join<old>split[$2]join<new>] }}}/></$let><$text text=" "/><$button message="tiddlydesktop-x-ask-update" param={{$:/temp/TiddlyDesktop-X/plugins!!wiki}} class="tc-btn-invisible td-wiki-update"><$text text={{$:/language/TiddlyDesktop/Row/Update}}/></$button></div>
+</$list>
+<div class="td-plugins-head">
+<<section-button plugins Plugins>><<section-button themes Themes>><<section-button languages Languages>>
+<$edit-text tiddler="$:/temp/TiddlyDesktop-X/plugins-search" tag="input" type="search" default="" placeholder={{$:/language/TiddlyDesktop/List/SearchPlaceholder}}/>
+</div>
+<div class="td-plugins-list">
+<$list filter="[<query>match[]]" variable="ignore">
+<$list filter="[prefix[$:/temp/TiddlyDesktop-X/plugins/]field:section{$:/state/TiddlyDesktop-X/plugins}sort[order]]" emptyMessage="""<$list filter="[prefix[$:/temp/TiddlyDesktop-X/plugins/]field:section[plugins]sort[order]]"><<plugin>></$list>"""><<plugin>></$list>
+</$list>
+<$list filter="[<query>!match[]]" variable="ignore">
+<<section plugins Plugins>><<section themes Themes>><<section languages Languages>>
+<$list filter="[prefix[$:/temp/TiddlyDesktop-X/plugins/]search:search:literal<query>count[]match[0]]" variable="ignore"><p class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Plugins/NoneFound}}/></p></$list>
+</$list>
+</div>
+<$list filter="[<busy>match[yes]] [<changes>!match[0]] [<updates>!match[0]] +[limit[1]]" variable="ignore">
+<div class="td-plugins-foot">
+<$list filter="[<busy>match[yes]]" variable="ignore"><span class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Plugins/Working}}/></span></$list>
+<$list filter="[<busy>match[no]] :filter[<changes>!match[0]]" variable="ignore"><$button message="tiddlydesktop-x-plugin-apply" class="tc-btn-invisible td-button td-primary"><$text text={{{ [{$:/language/TiddlyDesktop/Plugins/Apply}split[$1]join<changes>] }}}/></$button><$button message="tiddlydesktop-x-plugin-cancel" class="tc-btn-invisible td-button"><$text text={{$:/language/TiddlyDesktop/Common/Cancel}}/></$button></$list>
+<$list filter="[<busy>match[no]] :filter[<updates>!match[0]]" variable="ignore"><$button message="tiddlydesktop-x-plugin-update" class="tc-btn-invisible td-button td-plugins-all"><$text text={{{ [{$:/language/TiddlyDesktop/Plugins/UpdateAll}split[$1]join<updates>] }}}/></$button></$list>
+</div>
+</$list>
+</$let>
+\end
+<$let kind={{{ [all[current]addprefix[$:/temp/TiddlyDesktop-X/version/]get[kind]] }}} open={{{ [all[current]addprefix[$:/state/popup/plugins/]] }}} count={{{ [all[current]addprefix[$:/temp/TiddlyDesktop-X/updates/]get[text]] }}}>
+<$list filter="[<kind>!match[classic]]" variable="ignore">
+<div class="td-wiki-toolbar-item">
+<$button popup=<<open>> tooltip={{$:/language/TiddlyDesktop/Advanced/PluginsHint}} class="tc-btn-invisible td-button td-wikilist-button-plugins"><$text text={{$:/language/TiddlyDesktop/Advanced/Plugins}}/><$macrocall $name="badge" number=<<count>>/></$button>
+</div>
+<$reveal type="popup" state=<<open>> class="td-plugins-popup">
+<div class="tc-drop-down td-plugins">
+<$list filter="[{$:/temp/TiddlyDesktop-X/plugins}match[looking]]" variable="ignore"><p class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Plugins/Looking}}/></p></$list>
+<$list filter="[{$:/temp/TiddlyDesktop-X/plugins}match[failed]]" variable="ignore"><p class="td-plugins-failed"><$text text={{$:/temp/TiddlyDesktop-X/plugins!!why}}/></p></$list>
+<$list filter="[prefix[$:/temp/TiddlyDesktop-X/plugins/]limit[1]]" variable="ignore"><<list-of-plugins>></$list>
+</div>
+</$reveal>
+</$list>
+</$let>

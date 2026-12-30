@@ -1,0 +1,38 @@
+title: $:/TiddlyDesktop-X/ui/inbox
+
+\whitespace trim
+<$list filter="[all[tiddlers]tag[$:/TiddlyDesktop-X/Inbox]limit[1]]" variable="ignore">
+<div class="td-section td-inbox">
+<h2 class="td-section-title"><$text text={{$:/language/TiddlyDesktop/Inbox/Title}}/></h2>
+<div class="td-card">
+<$list filter="[all[tiddlers]tag[$:/TiddlyDesktop-X/Inbox]!sort[created]]">
+<div class="td-note">
+<div class="td-note-text">
+<$list filter="[all[current]get[caption]!is[blank]]" variable="caption"><strong><$text text=<<caption>>/></strong></$list>
+<$list filter="[all[current]get[type]prefix[image/]]" variable="ignore" emptyMessage="<p><$text text={{!!text}}/></p>"><$image source=<<currentTiddler>> class="td-note-image"/></$list>
+</div>
+<div class="td-note-tools">
+<$list filter="[all[current]get[waits-for]]" variable="wiki" emptyMessage="""
+<$button popup=<<qualify "$:/state/popup/tiddlydesktop-x-note">> class="td-button"><$text text={{$:/language/TiddlyDesktop/Inbox/Put}}/></$button>
+""">
+<span class="tc-muted"><$text text={{{ [{$:/language/TiddlyDesktop/Inbox/Waiting}split[$1]join<wiki>] }}}/></span>
+</$list>
+<$button class="tc-btn-invisible td-note-delete" tooltip={{$:/language/TiddlyDesktop/Inbox/Delete}} aria-label={{$:/language/TiddlyDesktop/Inbox/Delete}}><$action-deletetiddler $tiddler=<<currentTiddler>>/>{{$:/core/images/delete-button}}</$button>
+<$reveal state=<<qualify "$:/state/popup/tiddlydesktop-x-note">> type="popup" position="belowleft">
+<div class="tc-drop-down">
+<$let note=<<currentTiddler>>>
+<$list filter="[list[wikilist]tag[wikilist]] [all[tiddlers]tag[wikilist]] +[unique[]]" emptyMessage="<$text text={{$:/language/TiddlyDesktop/Inbox/NoWiki}}/>">
+<$button class="tc-btn-invisible td-menu-item">
+<$action-sendmessage $message="tiddlydesktop-x-note-put" $param=<<note>> wiki=<<currentTiddler>>/>
+<$view tiddler={{{ [<currentTiddler>addprefix[$:/TiddlyDesktop/Config/title/]] }}} field="text"><$view field="title"/></$view>
+</$button>
+</$list>
+</$let>
+</div>
+</$reveal>
+</div>
+</div>
+</$list>
+</div>
+</div>
+</$list>

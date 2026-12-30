@@ -1,8 +1,8 @@
 // The install.sh of the tar.gz, with a small stand-in for the program and a home folder of its own. Beside the other tests, only on Linux.
 "use strict";
 const assert = require("assert"), fs = require("fs"), os = require("os"), path = require("path"), {spawnSync, spawn} = require("child_process"), build = require("../scripts/tar");
-const NAME = "tiddlydesktop-quicksilver", root = fs.mkdtempSync(path.join(os.tmpdir(), "td-installer-")), home = path.join(root, "home of ü"), tools = path.join(root, "tools");
-const share = path.join(home, ".local", "share"), installed = path.join(share, NAME), entry = path.join(share, "applications", NAME + ".desktop"), link = path.join(home, ".local", "bin", NAME), settings = path.join(home, ".config", "TiddlyDesktop-Quicksilver", "state.json");
+const NAME = "tiddlydesktop-x", root = fs.mkdtempSync(path.join(os.tmpdir(), "td-installer-")), home = path.join(root, "home of ü"), tools = path.join(root, "tools");
+const share = path.join(home, ".local", "share"), installed = path.join(share, NAME), entry = path.join(share, "applications", NAME + ".desktop"), link = path.join(home, ".local", "bin", NAME), settings = path.join(home, ".config", "TiddlyDesktop-X", "state.json");
 const has = (...parts) => fs.existsSync(path.join(...parts)), read = (...parts) => fs.readFileSync(path.join(...parts), "utf8"), write = (file, text, mode) => { fs.mkdirSync(path.dirname(file), {recursive: true}); fs.writeFileSync(file, text, {mode}); };
 
 // What comes out of the tar.gz. extra: a file that only this version has
@@ -110,7 +110,7 @@ const typed = (folder, answers, more) => new Promise(done => {
 		const menu = path.join(share, "applications", NAME + "-portable.desktop"), valid = file => { const r = spawnSync("desktop-file-validate", [file], {encoding: "utf8"}); assert(r.error || r.status === 0, r.stdout + r.stderr); };
 		assert(!has(menu), "nobody has wanted one yet");
 		r = await typed(one, ["2", "", "y", "y"]);
-		assert(read(menu).includes("\nName=TiddlyDesktop Quicksilver (portable)\nTryExec=" + one + "/" + NAME + "\nExec=" + one + "/" + NAME + " %U\n") && read(menu).includes("\nMimeType=text/html;\n"), read(menu));
+		assert(read(menu).includes("\nName=TiddlyDesktop X (portable)\nTryExec=" + one + "/" + NAME + "\nExec=" + one + "/" + NAME + " %U\n") && read(menu).includes("\nMimeType=text/html;\n"), read(menu));
 		valid(menu);
 		assert.equal(read(env.ASKED).trim().split("\n").pop(), path.join(one, "data"));
 		assert(has(one, "data") && /is portable now/.test(r.text) && read(one, "my wiki.html") === "wiki", r.text);

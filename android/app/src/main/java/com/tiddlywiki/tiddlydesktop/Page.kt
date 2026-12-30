@@ -452,7 +452,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             return true
         }
 
-        private fun title() = wiki?.title ?: "TiddlyDesktop"
+        private fun title() = wiki?.title ?: "TiddlyDesktop X"
         override fun onJsAlert(view: WebView, url: String, message: String, result: JsResult): Boolean {
             // While a wiki shows a message, all pages stand still, and with them the one that asks
             if (asked?.let { message.contains(it) } == true) { asked = null; result.confirm(); return true }

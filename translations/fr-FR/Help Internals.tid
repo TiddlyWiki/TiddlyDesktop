@@ -2,9 +2,9 @@ title: $:/language/TiddlyDesktop/Help/Internals/Text
 
 ! Architecture
 
-~TiddlyDesktop est lui-même un ~TiddlyWiki, à mi-chemin entre la configuration pour Node.js et celle pour le navigateur. Contrairement à un fichier HTML ~TiddlyWiki dans un navigateur ordinaire, le wiki des coulisses utilise les API de fichiers de Node.js pour synchroniser chaque tiddler avec un fichier du disque, tout en affichant son interface directement dans la fenêtre des coulisses.
+~TiddlyDesktop X est lui-même un ~TiddlyWiki, à mi-chemin entre la configuration pour Node.js et celle pour le navigateur. Contrairement à un fichier HTML ~TiddlyWiki dans un navigateur ordinaire, le wiki des coulisses utilise les API de fichiers de Node.js pour synchroniser chaque tiddler avec un fichier du disque, tout en affichant son interface directement dans la fenêtre des coulisses.
 
-!! L’application ~TiddlyDesktop
+!! L’application ~TiddlyDesktop X
 
 L’application principale est construite avec Electron et commence par le fichier `src/main.js`. Elle affiche la fenêtre de la liste des wikis avec une image prise la dernière fois, puis charge le wiki des coulisses, qui dessine alors la vraie liste des wikis dans cette fenêtre.
 
@@ -16,9 +16,9 @@ L’application principale met des services de base à la disposition du wiki de
 
 Il y a aussi une fenêtre spéciale, qui affiche le wiki des coulisses lui-même.
 
-!!! Les adresses de ~TiddlyDesktop
+!!! Les adresses de ~TiddlyDesktop X
 
-~TiddlyDesktop a ses propres adresses pour les différents types de fenêtres :
+~TiddlyDesktop X a ses propres adresses pour les différents types de fenêtres :
 
 * `backstage://<title>` pour une fenêtre de tiddler des coulisses
 * `wikifile://<path>` pour une fenêtre de fichier wiki
@@ -26,7 +26,7 @@ Il y a aussi une fenêtre spéciale, qui affiche le wiki des coulisses lui-même
 
 !! Le wiki des coulisses
 
-Le wiki des coulisses contient l’interface et la configuration de ~TiddlyDesktop. Au départ, il est vide, à part les plugins des coulisses (voir plus bas).
+Le wiki des coulisses contient l’interface et la configuration de ~TiddlyDesktop X. Au départ, il est vide, à part les plugins des coulisses (voir plus bas).
 
 La configuration contenue dans le wiki des coulisses comprend :
 
@@ -37,7 +37,7 @@ La configuration contenue dans le wiki des coulisses comprend :
 
 !! Les plugins des coulisses
 
-Le wiki des coulisses contient le plugin `tiddlywiki/tiddlydesktop`, qui lui ajoute ce qui suit. Ce plugin n’est pas ajouté aux wikis que vous ouvrez avec ~TiddlyDesktop.
+Le wiki des coulisses contient le plugin `tiddlywiki/tiddlydesktop`, qui lui ajoute ce qui suit. Ce plugin n’est pas ajouté aux wikis que vous ouvrez avec ~TiddlyDesktop X.
 
 * Plusieurs messages, traités par le widget racine :
 ** `tiddlydesktop-open-backstage-wiki` ouvre la fenêtre du wiki des coulisses
@@ -45,11 +45,11 @@ Le wiki des coulisses contient le plugin `tiddlywiki/tiddlydesktop`, qui lui ajo
 ** `tiddlydesktop-add-wiki-path` ajoute un fichier ou un dossier wiki par son chemin
 ** `tiddlydesktop-remove-wiki-url` retire de la liste le wiki qui a cette adresse
 ** `tiddlydesktop-reveal-backups-wiki-url` affiche le dossier des sauvegardes d’un wiki
-** `tiddlydesktop-open-config-folder` affiche le dossier de configuration de ~TiddlyDesktop
+** `tiddlydesktop-open-config-folder` affiche le dossier de configuration de ~TiddlyDesktop X
 ** `tiddlydesktop-reveal-url-in-shell` affiche l’emplacement d’un fichier ou d’un dossier wiki
 * Le widget `<$droplink>`, une copie du widget `<$dropzone>` du noyau, qui connaît en plus le chemin des fichiers déposés
 
-Le plugin `tiddlywiki/quicksilver` apporte l’apparence de la page d’accueil et ses nouveautés, comme la recherche, l’historique et la boîte de réception.
+Le plugin `tiddlywiki/tiddlydesktop-x` apporte l’apparence de la page d’accueil et ses nouveautés, comme la recherche, l’historique et la boîte de réception.
 
 !! Comment la liste des wikis est enregistrée
 

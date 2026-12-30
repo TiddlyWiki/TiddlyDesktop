@@ -45,7 +45,7 @@ Row/Advanced: avancé
 Row/Version: TiddlyWiki $1
 Row/VersionClassic: TiddlyWiki Classic $1
 Row/Update: mettre à jour
-Row/UpdateHint: Mettre ce wiki à jour avec le TiddlyWiki de TiddlyDesktop
+Row/UpdateHint: Mettre ce wiki à jour avec le TiddlyWiki de TiddlyDesktop X
 
 Advanced/EnableBackups: activer les sauvegardes
 Advanced/RevealBackups: afficher les sauvegardes
@@ -79,7 +79,7 @@ Plugins/Older: Ce wiki utilise TiddlyWiki $1, et ce qui est fourni ici avec Tidd
 Plugins/Apply: Appliquer les modifications ($1)
 Plugins/UpdateAll: Tout mettre à jour ($1)
 
-Newer/Available: TiddlyDesktop $1 est disponible
+Newer/Available: TiddlyDesktop X $1 est disponible
 Newer/See: Voir les nouveautés
 Newer/Skip: Ignorer cette version
 
@@ -228,7 +228,7 @@ Sync/Changed: Quelque chose a été modifié entre-temps. Regardez à nouveau ce
 Sync/Done: C’est décidé. Les deux appareils ont maintenant le même contenu.
 Sync/Beside: Les deux appareils ont maintenant le même contenu. L’autre version est sur l’ordinateur, dans un fichier à part : $1
 
-Settings/Window: Paramètres de TiddlyDesktop
+Settings/Window: Paramètres de TiddlyDesktop X
 Settings/Version: Version $1
 Settings/Missing: Tiddler manquant.
 Settings/ResetToDefault: Rétablir la valeur par défaut
@@ -245,7 +245,7 @@ Settings/Devices/Add: Ajouter un appareil…
 Settings/Devices/AddHint: Cet ordinateur est alors au centre, et tous les autres appareils se synchronisent avec lui. Le mieux est de prendre celui qui est allumé le plus souvent.
 Settings/Devices/Join: Se connecter à un ordinateur…
 Settings/Devices/JoinHint: Un autre ordinateur est au centre. Choisissez-y d’abord « Ajouter un appareil ».
-Settings/Devices/Scan: Scannez le code avec TiddlyDesktop sur votre téléphone : « Paramètres », « Appareils », « Se connecter à un ordinateur ». Pour un autre ordinateur, copiez le code et collez-le là-bas.
+Settings/Devices/Scan: Scannez le code avec TiddlyDesktop X sur votre téléphone : « Paramètres », « Appareils », « Se connecter à un ordinateur ». Pour un autre ordinateur, copiez le code et collez-le là-bas.
 Settings/Devices/OneTime: Le code est valable pour un seul appareil et pendant cinq minutes.
 Settings/Devices/CopyCode: Copier le code
 Settings/Devices/Copied: Copié
@@ -266,7 +266,7 @@ Settings/Devices/LastSeen: dernière connexion : $1
 Settings/Devices/Count/one: $1 wiki
 Settings/Devices/Count/other: $1 wikis
 Settings/Devices/Hub: Cet appareil se synchronise avec « $1 ».
-Settings/Devices/HubAway: Impossible de joindre « $1 » pour le moment. TiddlyDesktop doit y être ouvert, et les deux appareils doivent être sur le même réseau.
+Settings/Devices/HubAway: Impossible de joindre « $1 » pour le moment. TiddlyDesktop X doit y être ouvert, et les deux appareils doivent être sur le même réseau.
 Settings/Devices/HubRefused: « $1 » ne connaît plus cet appareil. Déconnectez-vous, puis reconnectez-vous avec un nouveau code.
 Settings/Devices/How: Pour synchroniser un wiki, ouvrez ''avancé'' dans la liste des wikis et choisissez ''synchroniser''.
 Settings/Devices/Now: Synchroniser maintenant
@@ -277,7 +277,7 @@ Settings/Devices/Name: Nom de cet appareil
 Settings/Devices/Folder: Dossier pour les wikis venant d’autres appareils
 Settings/Devices/Choose: Choisir un autre dossier…
 Settings/Devices/Port: Les autres appareils joignent cet ordinateur par le port $1 (TCP, et UDP pour le trouver). Si un pare-feu demande une autorisation, accordez-la pour les réseaux privés.
-Settings/Devices/Phone: Sur un téléphone, les wikis sont synchronisés tant que TiddlyDesktop est ouvert.
+Settings/Devices/Phone: Sur un téléphone, les wikis sont synchronisés tant que TiddlyDesktop X est ouvert.
 
 Settings/Earlier: TiddlyDesktop précédent
 Settings/Earlier/Text: La liste des wikis d’un TiddlyDesktop précédent peut être reprise ici, avec titres, images, tags et paramètres. Ce qui se trouve déjà ici reste tel quel, et rien n’est modifié là-bas.
@@ -288,7 +288,7 @@ Settings/Earlier/Added: Nouveau dans la liste : $1
 Settings/Earlier/Same: Elle ne contenait aucun nouveau wiki.
 
 Settings/Flags: Options de Chromium
-Settings/Flags/Text: Ces options permettent de régler Chromium, le navigateur intégré à ~TiddlyDesktop.
+Settings/Flags/Text: Ces options permettent de régler Chromium, le navigateur intégré à ~TiddlyDesktop X.
 Settings/Flags/Reference: Liste des options de Chromium
 Settings/Flags/Open: Ouvrir les options de Chromium
 
@@ -302,15 +302,15 @@ Settings/Folders/Variable: de $1
 Settings/Folders/Editions: Les éditions sont des dossiers wiki pour commencer. Elles sont parmi les modèles sous « Créer un nouveau wiki ».
 
 Settings/Keys: Recherche et notes
-Settings/Keys/Text: Ces raccourcis fonctionnent dans tous les programmes tant que ~TiddlyDesktop est ouvert. La recherche parcourt les tiddlers de tous les wikis de la liste, ouverts ou non. Une nouvelle note arrive dans la boîte de réception de la liste des wikis.
+Settings/Keys/Text: Ces raccourcis fonctionnent dans tous les programmes tant que ~TiddlyDesktop X est ouvert. La recherche parcourt les tiddlers de tous les wikis de la liste, ouverts ou non. Une nouvelle note arrive dans la boîte de réception de la liste des wikis.
 Settings/Keys/Search: Rechercher
 Settings/Keys/Note: Nouvelle note
 Settings/Keys/Taken: Un autre programme utilise déjà ce raccourci, ou cet environnement de bureau n’en accorde pas aux programmes.
 Settings/Keys/Unknown: Ce n’est pas un raccourci.
-Settings/Keys/Background: Laisser TiddlyDesktop ouvert dans la zone de notification quand sa dernière fenêtre est fermée
-Settings/Keys/Linux: Certains environnements de bureau Linux, comme Hyprland et Sway, gèrent tous les raccourcis dans leurs propres paramètres. Associez-y vos raccourcis à `tiddlydesktop-quicksilver --search` et à `tiddlydesktop-quicksilver --note`.
+Settings/Keys/Background: Laisser TiddlyDesktop X ouvert dans la zone de notification quand sa dernière fenêtre est fermée
+Settings/Keys/Linux: Certains environnements de bureau Linux, comme Hyprland et Sway, gèrent tous les raccourcis dans leurs propres paramètres. Associez-y vos raccourcis à `tiddlydesktop-x --search` et à `tiddlydesktop-x --note`.
 Settings/Keys/PhoneSearch: Le champ de recherche de la liste des wikis parcourt les tiddlers de tous les wikis de la liste, ouverts ou non.
-Settings/Keys/PhoneNote: Les nouvelles notes arrivent dans la boîte de réception de la liste des wikis. Partagez du texte ou une image avec ~TiddlyDesktop depuis n’importe quelle application, placez le widget « Nouvelle note » sur votre écran d’accueil, ou appuyez longuement sur l’icône de ~TiddlyDesktop.
+Settings/Keys/PhoneNote: Les nouvelles notes arrivent dans la boîte de réception de la liste des wikis. Partagez du texte ou une image avec ~TiddlyDesktop X depuis n’importe quelle application, placez le widget « Nouvelle note » sur votre écran d’accueil, ou appuyez longuement sur l’icône de ~TiddlyDesktop X.
 
 Settings/Look: Apparence
 Settings/Look/OldBrowser: Le moteur web de cet appareil est trop ancien pour la nouvelle apparence, vous voyez donc celle des versions précédentes. Une mise à jour de « Android System WebView » ou de Chrome depuis le Play Store y remédie.
@@ -343,14 +343,14 @@ Settings/Templates/Patterns: La source doit avoir l’une de ces formes :
 Settings/Templates/Examples: Exemples :
 
 Settings/UserConfig: Dossier de configuration
-Settings/UserConfig/Text: C’est dans ce dossier que ~TiddlyDesktop enregistre sa configuration. Le sous-dossier `user-config-tiddlywiki` contient le wiki des coulisses. Si vous rencontrez des problèmes avec ~TiddlyDesktop, vous pouvez supprimer tout le dossier de configuration : ~TiddlyDesktop repart alors avec ses paramètres par défaut.
+Settings/UserConfig/Text: C’est dans ce dossier que ~TiddlyDesktop X enregistre sa configuration. Le sous-dossier `user-config-tiddlywiki` contient le wiki des coulisses. Si vous rencontrez des problèmes avec ~TiddlyDesktop X, vous pouvez supprimer tout le dossier de configuration : ~TiddlyDesktop X repart alors avec ses paramètres par défaut.
 Settings/UserConfig/Open: Ouvrir le dossier de configuration
 
 Settings/WikiListTitle: Titre de la fenêtre de la liste des wikis
 
 Settings/Outside: Liens et pages web
 Settings/Outside/Text: L’enveloppe à côté d’un tiddler trouvé copie son adresse. Dans un e-mail, un calendrier ou une liste de tâches, cette adresse est un lien qui ouvre le tiddler, sur chaque appareil dont la liste contient un wiki du même nom.
-Settings/Outside/Open: Ouvrir ces liens avec TiddlyDesktop depuis les autres programmes
+Settings/Outside/Open: Ouvrir ces liens avec TiddlyDesktop X depuis les autres programmes
 Settings/Outside/Page: Garder des pages web
 Settings/Outside/PageText: Créez un nouveau marque-page dans votre navigateur et collez-y cette adresse. Quand vous cliquez sur le marque-page, une nouvelle note s’ouvre avec la page que vous lisez et ce que vous y avez sélectionné.
 Settings/Outside/Copy: Copier l’adresse pour le marque-page
@@ -364,8 +364,8 @@ Settings/Permissions/Password: Son mot de passe est mémorisé.
 Settings/Permissions/TakeBack: Retirer
 Settings/Permissions/None: Vous n’avez encore rien autorisé.
 
-Settings/Newer: Me prévenir quand une nouvelle version de TiddlyDesktop est disponible
-Settings/NewerHint: TiddlyDesktop interroge GitHub une fois par jour. Il ne télécharge et n’installe jamais rien de lui-même.
+Settings/Newer: Me prévenir quand une nouvelle version de TiddlyDesktop X est disponible
+Settings/NewerHint: TiddlyDesktop X interroge GitHub une fois par jour. Il ne télécharge et n’installe jamais rien de lui-même.
 
 Settings/Start: Démarrage et zone de notification
 Settings/Start/List: Afficher aussi la liste des wikis quand des wikis s’ouvrent au démarrage
@@ -375,21 +375,21 @@ Settings/Start/Tray: Afficher une icône dans la zone de notification, ou dans l
 Settings/Writing: Écriture
 Settings/Writing/Spelling: Vérifier l’orthographe
 Settings/Writing/SpellingHint: Les mots qui sont peut-être mal orthographiés sont soulignés, dans tous les wikis. Faites un clic droit sur l’un d’eux pour voir des suggestions.
-Settings/Writing/Languages: L’orthographe est vérifiée dans ces langues. Le navigateur de ~TiddlyDesktop récupère un dictionnaire pour chacune auprès de Google.
+Settings/Writing/Languages: L’orthographe est vérifiée dans ces langues. Le navigateur de ~TiddlyDesktop X récupère un dictionnaire pour chacune auprès de Google.
 Settings/Writing/Add: Ajouter une langue…
 Settings/Writing/Phone: Sur un téléphone, c’est Android qui vérifie l’orthographe. Vous pouvez désactiver cela dans ses paramètres.
 
-Help/Window: Aide de TiddlyDesktop
+Help/Window: Aide de TiddlyDesktop X
 Help/Select: Choisissez un sujet dans la table des matières. Cliquez sur la flèche pour déplier un sujet.
 Help/Introduction: Introduction
-Help/Introduction/Version: Vous utilisez TiddlyDesktop, version $1
+Help/Introduction/Version: Vous utilisez TiddlyDesktop X, version $1
 Help/Usage: Utilisation
 Help/Backups: Sauvegardes
 Help/Internals: Fonctionnement interne
 Help/Development: Développement
 
-Backstage/Title: Coulisses de ~TiddlyDesktop
-Backstage/Subtitle: l’envers du décor de ~TiddlyDesktop
+Backstage/Title: Coulisses de ~TiddlyDesktop X
+Backstage/Subtitle: l’envers du décor de ~TiddlyDesktop X
 Backstage/ThisFolder: ce dossier
 
 App/OK: OK
@@ -500,8 +500,8 @@ App/Wiki/NotAttached: « $1 » n’a pas pu être copié dans le dossier « file
 App/Wiki/StillNotSaved: Le wiki n’a pas été enregistré.
 
 App/NoPage: Cette version n’a pas de page pour $1
-App/NoPageHint: Les options de Chromium fonctionnent quand même : ajoutez-les à la ligne de commande au démarrage de TiddlyDesktop, par exemple --force-device-scale-factor=1.5
-App/NoSandbox: TiddlyDesktop tient chaque wiki à l’écart du reste de votre ordinateur. Votre système ne le permet pas à un programme placé dans ce dossier, et TiddlyDesktop n’a donc pas démarré. Installez plutôt le paquet .deb, ou autorisez-le une fois pour toutes avec cette ligne dans un terminal :
+App/NoPageHint: Les options de Chromium fonctionnent quand même : ajoutez-les à la ligne de commande au démarrage de TiddlyDesktop X, par exemple --force-device-scale-factor=1.5
+App/NoSandbox: TiddlyDesktop X tient chaque wiki à l’écart du reste de votre ordinateur. Votre système ne le permet pas à un programme placé dans ce dossier, et TiddlyDesktop X n’a donc pas démarré. Installez plutôt le paquet .deb, ou autorisez-le une fois pour toutes avec cette ligne dans un terminal :
 
 App/Changed/Outside: « $1 » a été modifié en dehors de cette fenêtre.
 App/Changed/OutsideHint: Rechargez-le pour voir les modifications. Si vous continuez sans elles, elles seront fusionnées avec les vôtres à l’enregistrement.
@@ -549,7 +549,7 @@ App/Copy/Nothing: Il n’y a rien à copier à cet emplacement : $1
 App/Copy/NoWiki: Il n’y a pas de TiddlyWiki à cet emplacement : $1
 App/Copy/Answered: $1 a répondu : $2
 App/Copy/NotReached: Impossible de joindre $1.
-App/Copy/Offline: Impossible de joindre tiddlywiki.com. Le nouveau wiki utilise donc le TiddlyWiki fourni avec TiddlyDesktop, version $1.
+App/Copy/Offline: Impossible de joindre tiddlywiki.com. Le nouveau wiki utilise donc le TiddlyWiki fourni avec TiddlyDesktop X, version $1.
 App/Copy/NoWikiAt: Il n’y a pas de wiki à cet emplacement : $1
 App/Copy/NoList: Il n’y a pas de liste de wikis de TiddlyDesktop dans ce dossier.
 App/Copy/NoCredentials: Le fichier des identifiants n’existe pas : $1
@@ -580,9 +580,9 @@ App/Make/NoPlugin: Il n’y a pas de plugin $1
 App/Make/Stopped: TiddlyWiki s’est arrêté au démarrage
 
 App/Phone/AccessTitle: Accès à vos fichiers
-App/Phone/AccessText: Vos wikis sont des fichiers ordinaires sur cet appareil, où que vous les gardiez. Pour les ouvrir et les enregistrer à cet endroit, TiddlyDesktop a besoin d’accéder à tous les fichiers.
+App/Phone/AccessText: Vos wikis sont des fichiers ordinaires sur cet appareil, où que vous les gardiez. Pour les ouvrir et les enregistrer à cet endroit, TiddlyDesktop X a besoin d’accéder à tous les fichiers.
 App/Phone/AccessYes: Ouvrir les paramètres
-App/Phone/NoAccess: TiddlyDesktop n’a pas accès à vos fichiers.
+App/Phone/NoAccess: TiddlyDesktop X n’a pas accès à vos fichiers.
 App/Phone/NoPath: Ce fichier n’est pas stocké sur l’appareil lui-même et ne peut donc pas être ouvert d’ici. Copiez-le d’abord sur l’appareil.
 App/Phone/Missing: Il a été déplacé, renommé ou supprimé, ou sa carte mémoire n’est pas dans l’appareil.
 App/Phone/Closed: Ce wiki n’est plus ouvert.
@@ -618,9 +618,9 @@ App/Phone/LinkToWiki: Lien vers un autre wiki
 App/Phone/SearchWikis: Rechercher dans vos autres wikis
 App/Phone/LinkCopied: Lien copié
 App/Phone/PullHint: Tirez un wiki vers le bas depuis son bord supérieur pour y rechercher du texte ou changer sa taille
-App/Phone/NoHelper: Le processus auxiliaire de TiddlyDesktop ne démarre pas sur cet appareil.
+App/Phone/NoHelper: Le processus auxiliaire de TiddlyDesktop X ne démarre pas sur cet appareil.
 App/Phone/Location: Autoriser « $1 » à voir où vous êtes ?
-App/Phone/NoLocation: Android n’indique pas à TiddlyDesktop où vous êtes. Dans les paramètres d’Android, activez la localisation et autorisez-la pour cette application.
+App/Phone/NoLocation: Android n’indique pas à TiddlyDesktop X où vous êtes. Dans les paramètres d’Android, activez la localisation et autorisez-la pour cette application.
 
 App/Sync/NotUnicode: Ce wiki n’est pas écrit en UTF-8 et ne peut donc pas être synchronisé. Ouvrez-le et enregistrez-le une fois.
 App/Sync/NotAWiki: Ce que l’autre appareil a envoyé n’est pas un TiddlyWiki.
@@ -628,7 +628,7 @@ App/Sync/PortTaken: Un autre programme utilise le port $1.
 App/Sync/OtherKind: L’autre appareil a envoyé un wiki d’un autre type que celui-ci. Rien n’a été modifié.
 App/Sync/TooMany: C’est trop pour une seule journée. L’autre appareil peut en ajouter $1.
 App/Sync/NoLink: Ce wiki n’est plus synchronisé.
-App/Sync/OtherVersion: Les deux appareils ont des versions différentes de TiddlyDesktop, qui ne se comprennent pas. Mettez TiddlyDesktop à jour sur les deux.
+App/Sync/OtherVersion: Les deux appareils ont des versions différentes de TiddlyDesktop X, qui ne se comprennent pas. Mettez TiddlyDesktop X à jour sur les deux.
 App/Sync/Away: Impossible de joindre « $1 » pour le moment.
 App/Sync/WrongThere: Un problème est survenu sur « $1 ». Réessayez.
 App/Sync/Missing: Ce wiki est introuvable.
@@ -644,7 +644,7 @@ App/Sync/TooLate: Le code n’a pas été utilisé dans les cinq minutes.
 App/Sync/Broken: La connexion a été perdue. Réessayez avec un nouveau code.
 App/Sync/Refused: L’ordinateur ne l’a pas autorisé.
 App/Sync/RefusedThere: L’autre appareil ne l’a pas autorisé.
-App/Sync/NoCode: Ce n’est pas un code de TiddlyDesktop.
+App/Sync/NoCode: Ce n’est pas un code de TiddlyDesktop X.
 App/Sync/CodeUsed: Ce code a déjà été utilisé ou est trop ancien. Créez-en un nouveau.
 App/Sync/ScanHint: Sur l’ordinateur, choisissez « Paramètres », « Appareils », « Ajouter un appareil », puis pointez la caméra vers le code.
-App/Sync/NoCamera: TiddlyDesktop ne peut pas utiliser la caméra. À la place, copiez le code sur l’ordinateur, envoyez-le à cet appareil et collez-le ici.
+App/Sync/NoCamera: TiddlyDesktop X ne peut pas utiliser la caméra. À la place, copiez le code sur l’ordinateur, envoyez-le à cet appareil et collez-le ici.

@@ -45,7 +45,7 @@ Row/Advanced: מתקדם
 Row/Version: TiddlyWiki $1
 Row/VersionClassic: TiddlyWiki Classic $1
 Row/Update: עדכון
-Row/UpdateHint: עדכון הוויקי הזה לגרסת TiddlyWiki שמגיעה עם TiddlyDesktop
+Row/UpdateHint: עדכון הוויקי הזה לגרסת TiddlyWiki שמגיעה עם TiddlyDesktop X
 
 Advanced/EnableBackups: הפעלת גיבויים
 Advanced/RevealBackups: הצגת הגיבויים
@@ -79,7 +79,7 @@ Plugins/Older: בוויקי הזה יש TiddlyWiki $1, ומה שמגיע כאן 
 Plugins/Apply: החלת השינויים ($1)
 Plugins/UpdateAll: עדכון הכול ($1)
 
-Newer/Available: ‏TiddlyDesktop $1 זמין
+Newer/Available: ‏TiddlyDesktop X $1 זמין
 Newer/See: מה חדש
 Newer/Skip: דילוג על הגרסה הזאת
 
@@ -235,7 +235,7 @@ Sync/Changed: משהו השתנה בינתיים. צריך לעבור שוב ע�
 Sync/Done: הבחירה בוצעה. עכשיו הוויקי זהה בשני המכשירים.
 Sync/Beside: עכשיו הוויקי זהה בשני המכשירים. הגרסה האחרת נמצאת במחשב, בקובץ נפרד: $1
 
-Settings/Window: ההגדרות של TiddlyDesktop
+Settings/Window: ההגדרות של TiddlyDesktop X
 Settings/Version: גרסה $1
 Settings/Missing: הטידלר הזה חסר.
 Settings/ResetToDefault: איפוס לברירת המחדל
@@ -252,7 +252,7 @@ Settings/Devices/Add: הוספת מכשיר…
 Settings/Devices/AddHint: המחשב הזה נמצא במרכז, וכל המכשירים האחרים מסתנכרנים איתו. הכי כדאי לבחור במחשב שפועל רוב הזמן.
 Settings/Devices/Join: התחברות למחשב…
 Settings/Devices/JoinHint: מחשב אחר נמצא במרכז. קודם צריך לבחור בו ״הוספת מכשיר״.
-Settings/Devices/Scan: סורקים את הקוד עם TiddlyDesktop בטלפון: ״הגדרות״, ״מכשירים״, ״התחברות למחשב״. כדי לחבר מחשב אחר, מעתיקים את הקוד ומדביקים אותו שם.
+Settings/Devices/Scan: סורקים את הקוד עם TiddlyDesktop X בטלפון: ״הגדרות״, ״מכשירים״, ״התחברות למחשב״. כדי לחבר מחשב אחר, מעתיקים את הקוד ומדביקים אותו שם.
 Settings/Devices/OneTime: הקוד תקף למכשיר אחד ולמשך חמש דקות.
 Settings/Devices/CopyCode: העתקת הקוד
 Settings/Devices/Copied: הועתק
@@ -274,7 +274,7 @@ Settings/Devices/Count/one: ויקי אחד
 Settings/Devices/Count/two: שני ויקים
 Settings/Devices/Count/other: $1 ויקים
 Settings/Devices/Hub: המכשיר הזה מסתנכרן עם המחשב ״$1״.
-Settings/Devices/HubAway: כרגע אי אפשר להגיע למחשב ״$1״. TiddlyDesktop צריך לפעול בו, ושני המכשירים צריכים להיות באותה רשת.
+Settings/Devices/HubAway: כרגע אי אפשר להגיע למחשב ״$1״. TiddlyDesktop X צריך לפעול בו, ושני המכשירים צריכים להיות באותה רשת.
 Settings/Devices/HubRefused: המחשב ״$1״ כבר לא מכיר את המכשיר הזה. צריך לנתק את החיבור ולהתחבר שוב עם קוד חדש.
 Settings/Devices/How: כדי לסנכרן ויקי, פותחים את ''מתקדם'' ברשימת הוויקים ובוחרים ''סנכרון''.
 Settings/Devices/Now: סנכרון עכשיו
@@ -285,7 +285,7 @@ Settings/Devices/Name: שם המכשיר הזה
 Settings/Devices/Folder: תיקייה לוויקים ממכשירים אחרים
 Settings/Devices/Choose: בחירת תיקייה אחרת…
 Settings/Devices/Port: המכשירים האחרים מתחברים למחשב הזה דרך פורט $1 (TCP, וגם UDP כדי למצוא אותו). אם חומת אש שואלת, צריך לאפשר את הפורט הזה ברשתות פרטיות.
-Settings/Devices/Phone: בטלפון, הוויקים מסתנכרנים כל עוד TiddlyDesktop פתוח.
+Settings/Devices/Phone: בטלפון, הוויקים מסתנכרנים כל עוד TiddlyDesktop X פתוח.
 
 Settings/Earlier: TiddlyDesktop קודם
 Settings/Earlier/Text: אפשר להעביר לכאן את רשימת הוויקים של TiddlyDesktop קודם, עם כותרות, תמונות, תגים והגדרות. מה שכבר נמצא כאן נשאר כפי שהוא, ושם שום דבר לא משתנה.
@@ -296,7 +296,7 @@ Settings/Earlier/Added: חדש ברשימה: $1
 Settings/Earlier/Same: לא היו בה ויקים חדשים.
 
 Settings/Flags: אפשרויות Chromium
-Settings/Flags/Text: האפשרויות האלה שולטות ב־Chromium, הדפדפן שפועל בתוך ~TiddlyDesktop.
+Settings/Flags/Text: האפשרויות האלה שולטות ב־Chromium, הדפדפן שפועל בתוך ~TiddlyDesktop X.
 Settings/Flags/Reference: רשימת האפשרויות של Chromium
 Settings/Flags/Open: פתיחת האפשרויות של Chromium
 
@@ -310,15 +310,15 @@ Settings/Folders/Variable: מתוך $1
 Settings/Folders/Editions: מהדורות הן תיקיות ויקי להתחיל מהן. הן נמצאות בין התבניות תחת ״יצירת ויקי חדש״.
 
 Settings/Keys: חיפוש ופתקים
-Settings/Keys/Text: הקיצורים האלה פועלים בכל תוכנה כל עוד ~TiddlyDesktop פועל. החיפוש עובר על הטידלרים של כל הוויקים ברשימה, גם אם הם לא פתוחים. פתק חדש נכנס לתיבת הפתקים שברשימת הוויקים.
+Settings/Keys/Text: הקיצורים האלה פועלים בכל תוכנה כל עוד ~TiddlyDesktop X פועל. החיפוש עובר על הטידלרים של כל הוויקים ברשימה, גם אם הם לא פתוחים. פתק חדש נכנס לתיבת הפתקים שברשימת הוויקים.
 Settings/Keys/Search: חיפוש
 Settings/Keys/Note: פתק חדש
 Settings/Keys/Taken: תוכנה אחרת כבר משתמשת בקיצור הזה, או ששולחן העבודה הזה לא מאפשר לתוכנות להשתמש בקיצורים.
 Settings/Keys/Unknown: זה לא קיצור מקשים.
-Settings/Keys/Background: להשאיר את TiddlyDesktop פועל במגש המערכת אחרי שהחלון האחרון שלו נסגר
-Settings/Keys/Linux: יש שולחנות עבודה של לינוקס, כמו Hyprland ו־Sway, שמשאירים את כל הקיצורים להגדרות שלהם. שם צריך לשייך את הקיצורים לפקודות `tiddlydesktop-quicksilver --search` ו־`tiddlydesktop-quicksilver --note`.
+Settings/Keys/Background: להשאיר את TiddlyDesktop X פועל במגש המערכת אחרי שהחלון האחרון שלו נסגר
+Settings/Keys/Linux: יש שולחנות עבודה של לינוקס, כמו Hyprland ו־Sway, שמשאירים את כל הקיצורים להגדרות שלהם. שם צריך לשייך את הקיצורים לפקודות `tiddlydesktop-x --search` ו־`tiddlydesktop-x --note`.
 Settings/Keys/PhoneSearch: שדה החיפוש של רשימת הוויקים עובר על הטידלרים של כל הוויקים ברשימה, גם אם הם לא פתוחים.
-Settings/Keys/PhoneNote: פתקים חדשים נכנסים לתיבת הפתקים שברשימת הוויקים. אפשר לשתף טקסט או תמונה מכל אפליקציה עם ~TiddlyDesktop, להוסיף את הווידג׳ט ״פתק חדש״ למסך הבית, או ללחוץ לחיצה ארוכה על הסמל של ~TiddlyDesktop.
+Settings/Keys/PhoneNote: פתקים חדשים נכנסים לתיבת הפתקים שברשימת הוויקים. אפשר לשתף טקסט או תמונה מכל אפליקציה עם ~TiddlyDesktop X, להוסיף את הווידג׳ט ״פתק חדש״ למסך הבית, או ללחוץ לחיצה ארוכה על הסמל של ~TiddlyDesktop X.
 
 Settings/Look: מראה
 Settings/Look/OldBrowser: מנוע הדפדפן במכשיר הזה ישן מדי בשביל המראה החדש, ולכן מוצג המראה של גרסאות קודמות. עדכון של ״Android System WebView״ או של Chrome מחנות Play ישנה את זה.
@@ -351,14 +351,14 @@ Settings/Templates/Patterns: המקור צריך להתאים לאחד מהדפ�
 Settings/Templates/Examples: דוגמאות:
 
 Settings/UserConfig: תיקיית התצורה
-Settings/UserConfig/Text: זו התיקייה שבה ~TiddlyDesktop שומר את התצורה הפנימית שלו. תיקיית המשנה `user-config-tiddlywiki` מכילה את הוויקי שמאחורי הקלעים. אם יש בעיות עם ~TiddlyDesktop, אפשר למחוק את כל תיקיית התצורה כדי להחזיר את ~TiddlyDesktop להגדרות ברירת המחדל.
+Settings/UserConfig/Text: זו התיקייה שבה ~TiddlyDesktop X שומר את התצורה הפנימית שלו. תיקיית המשנה `user-config-tiddlywiki` מכילה את הוויקי שמאחורי הקלעים. אם יש בעיות עם ~TiddlyDesktop X, אפשר למחוק את כל תיקיית התצורה כדי להחזיר את ~TiddlyDesktop X להגדרות ברירת המחדל.
 Settings/UserConfig/Open: פתיחת תיקיית התצורה
 
 Settings/WikiListTitle: כותרת החלון של רשימת הוויקים
 
 Settings/Outside: קישורים ודפי אינטרנט
 Settings/Outside/Text: המעטפה שליד טידלר שנמצא בחיפוש מעתיקה את הכתובת שלו. בהודעת דוא״ל, ביומן או ברשימת משימות הכתובת הזאת היא קישור שפותח את הטידלר, בכל מכשיר שיש ברשימה שלו ויקי באותו שם.
-Settings/Outside/Open: פתיחת קישורים כאלה מתוכנות אחרות ב־TiddlyDesktop
+Settings/Outside/Open: פתיחת קישורים כאלה מתוכנות אחרות ב־TiddlyDesktop X
 Settings/Outside/Page: שמירת דפי אינטרנט
 Settings/Outside/PageText: צרו בדפדפן סימנייה חדשה והדביקו בה את הכתובת הזאת. לחיצה על הסימנייה פותחת פתק חדש עם הדף שאתם קוראים ועם מה שסימנתם בו.
 Settings/Outside/Copy: העתקת הכתובת לסימנייה
@@ -372,8 +372,8 @@ Settings/Permissions/Password: הסיסמה שלו שמורה.
 Settings/Permissions/TakeBack: ביטול ההרשאה
 Settings/Permissions/None: עדיין לא הותר דבר.
 
-Settings/Newer: להודיע לי כשיש גרסה חדשה של TiddlyDesktop
-Settings/NewerHint: ‏TiddlyDesktop שואל על כך את GitHub פעם ביום. הוא אף פעם לא מוריד או מתקין משהו מעצמו.
+Settings/Newer: להודיע לי כשיש גרסה חדשה של TiddlyDesktop X
+Settings/NewerHint: ‏TiddlyDesktop X שואל על כך את GitHub פעם ביום. הוא אף פעם לא מוריד או מתקין משהו מעצמו.
 
 Settings/Start: הפעלה ומגש המערכת
 Settings/Start/List: להציג גם את רשימת הוויקים כשוויקים נפתחים עם ההפעלה
@@ -383,21 +383,21 @@ Settings/Start/Tray: להציג סמל במגש המערכת, או בשורת ה
 Settings/Writing: כתיבה
 Settings/Writing/Spelling: בדיקת איות
 Settings/Writing/SpellingHint: מילים שאולי כתובות בשגיאה מסומנות בקו מתחתיהן, בכל הוויקים. לחיצה ימנית על מילה כזאת מציגה הצעות.
-Settings/Writing/Languages: האיות נבדק בשפות האלה. הדפדפן שבתוך ~TiddlyDesktop מביא מ־Google מילון לכל אחת מהן.
+Settings/Writing/Languages: האיות נבדק בשפות האלה. הדפדפן שבתוך ~TiddlyDesktop X מביא מ־Google מילון לכל אחת מהן.
 Settings/Writing/Add: הוספת שפה…
 Settings/Writing/Phone: בטלפון, Android בודק את האיות. אפשר לכבות את זה בהגדרות של Android.
 
-Help/Window: העזרה של TiddlyDesktop
+Help/Window: העזרה של TiddlyDesktop X
 Help/Select: יש לבחור נושא מתוכן העניינים. לחיצה על החץ פותחת את תת־הנושאים.
 Help/Introduction: מבוא
-Help/Introduction/Version: זהו TiddlyDesktop גרסה $1
+Help/Introduction/Version: זהו TiddlyDesktop X גרסה $1
 Help/Usage: שימוש
 Help/Backups: גיבויים
 Help/Internals: המבנה הפנימי
 Help/Development: פיתוח
 
-Backstage/Title: מאחורי הקלעים של ~TiddlyDesktop
-Backstage/Subtitle: החלק של ~TiddlyDesktop שבדרך כלל לא רואים
+Backstage/Title: מאחורי הקלעים של ~TiddlyDesktop X
+Backstage/Subtitle: החלק של ~TiddlyDesktop X שבדרך כלל לא רואים
 Backstage/ThisFolder: התיקייה הזאת
 
 App/OK: אישור
@@ -508,8 +508,8 @@ App/Wiki/NotAttached: לא ניתן היה להעתיק את ״$1״ לתיקיי
 App/Wiki/StillNotSaved: הוויקי לא נשמר.
 
 App/NoPage: בגרסה הזאת אין דף עבור $1
-App/NoPageHint: האפשרויות של Chromium עדיין פועלות: אפשר להוסיף אותן לשורת הפקודה שמפעילה את TiddlyDesktop, למשל: TiddlyDesktop --force-device-scale-factor=1.5
-App/NoSandbox: ‏TiddlyDesktop מפריד כל ויקי משאר המחשב. המערכת שלך לא מתירה זאת לתוכנה שנמצאת בתיקייה הזאת, ולכן TiddlyDesktop לא הופעל. אפשר להתקין במקום זאת את חבילת ה־‎.deb, או להתיר זאת פעם אחת בעזרת השורה הזאת במסוף:
+App/NoPageHint: האפשרויות של Chromium עדיין פועלות: אפשר להוסיף אותן לשורת הפקודה שמפעילה את TiddlyDesktop X, למשל: TiddlyDesktop X --force-device-scale-factor=1.5
+App/NoSandbox: ‏TiddlyDesktop X מפריד כל ויקי משאר המחשב. המערכת שלך לא מתירה זאת לתוכנה שנמצאת בתיקייה הזאת, ולכן TiddlyDesktop X לא הופעל. אפשר להתקין במקום זאת את חבילת ה־‎.deb, או להתיר זאת פעם אחת בעזרת השורה הזאת במסוף:
 
 App/Changed/Outside: הוויקי ״$1״ השתנה מחוץ לחלון הזה.
 App/Changed/OutsideHint: כדי לראות את השינויים צריך לטעון אותו מחדש. אם ממשיכים בלעדיהם, הם ימוזגו עם השינויים שלך בזמן השמירה.
@@ -558,7 +558,7 @@ App/Copy/Nothing: אין מה להעתיק מ־$1
 App/Copy/NoWiki: אין TiddlyWiki ב־$1
 App/Copy/Answered: התשובה של $1 הייתה $2
 App/Copy/NotReached: לא ניתן היה להגיע אל $1.
-App/Copy/Offline: לא ניתן היה להגיע אל tiddlywiki.com, ולכן הוויקי החדש משתמש ב־TiddlyWiki שמגיע עם TiddlyDesktop, גרסה $1.
+App/Copy/Offline: לא ניתן היה להגיע אל tiddlywiki.com, ולכן הוויקי החדש משתמש ב־TiddlyWiki שמגיע עם TiddlyDesktop X, גרסה $1.
 App/Copy/NoWikiAt: אין ויקי ב־$1
 App/Copy/NoList: אין בתיקייה הזאת רשימת ויקים של TiddlyDesktop.
 App/Copy/NoCredentials: הקובץ עם פרטי ההתחברות לא קיים: $1
@@ -593,9 +593,9 @@ App/Make/NoPlugin: אין פלאגין בשם $1
 App/Make/Stopped: ההפעלה של TiddlyWiki נעצרה באמצע
 
 App/Phone/AccessTitle: גישה לקבצים שלך
-App/Phone/AccessText: הוויקים שלך הם קבצים רגילים במכשיר הזה, בכל מקום שבו הם שמורים. כדי לפתוח ולשמור אותם שם, TiddlyDesktop צריך גישה לכל הקבצים.
+App/Phone/AccessText: הוויקים שלך הם קבצים רגילים במכשיר הזה, בכל מקום שבו הם שמורים. כדי לפתוח ולשמור אותם שם, TiddlyDesktop X צריך גישה לכל הקבצים.
 App/Phone/AccessYes: מעבר להגדרות
-App/Phone/NoAccess: אין ל־TiddlyDesktop גישה לקבצים שלך.
+App/Phone/NoAccess: אין ל־TiddlyDesktop X גישה לקבצים שלך.
 App/Phone/NoPath: הקובץ הזה לא שמור במכשיר עצמו, ולכן אי אפשר לפתוח אותו מכאן. קודם צריך להעתיק אותו למכשיר.
 App/Phone/Missing: הוא הועבר למקום אחר, קיבל שם אחר או נמחק, או שכרטיס הזיכרון שלו לא נמצא במכשיר.
 App/Phone/Closed: הוויקי הזה כבר לא פתוח.
@@ -631,9 +631,9 @@ App/Phone/LinkToWiki: קישור לוויקי אחר
 App/Phone/SearchWikis: חיפוש בוויקים האחרים שלך
 App/Phone/LinkCopied: הקישור הועתק
 App/Phone/PullHint: מושכים ויקי מלמעלה למטה כדי לחפש בו טקסט או לשנות את הגודל שלו
-App/Phone/NoHelper: תהליך העזר של TiddlyDesktop לא עולה במכשיר הזה.
+App/Phone/NoHelper: תהליך העזר של TiddlyDesktop X לא עולה במכשיר הזה.
 App/Phone/Location: לאפשר לוויקי ״$1״ לראות איפה המכשיר נמצא?
-App/Phone/NoLocation: מערכת Android לא מוסרת ל־TiddlyDesktop איפה המכשיר נמצא. בהגדרות של Android אפשר להפעיל את המיקום ולאשר אותו לאפליקציה הזאת.
+App/Phone/NoLocation: מערכת Android לא מוסרת ל־TiddlyDesktop X איפה המכשיר נמצא. בהגדרות של Android אפשר להפעיל את המיקום ולאשר אותו לאפליקציה הזאת.
 
 App/Sync/NotUnicode: הוויקי הזה לא כתוב ב־UTF-8, ולכן אי אפשר לסנכרן אותו. צריך לפתוח אותו ולשמור אותו פעם אחת.
 App/Sync/NotAWiki: מה שהמכשיר האחר שלח הוא לא TiddlyWiki.
@@ -641,7 +641,7 @@ App/Sync/PortTaken: תוכנה אחרת משתמשת בפורט $1.
 App/Sync/OtherKind: המכשיר האחר שלח ויקי מסוג אחר מזה של הוויקי הזה. דבר לא השתנה.
 App/Sync/TooMany: זה יותר מדי ליום אחד. המכשיר האחר יכול להוסיף עד $1.
 App/Sync/NoLink: הוויקי הזה כבר לא מסונכרן.
-App/Sync/OtherVersion: בשני המכשירים יש גרסאות שונות של TiddlyDesktop שלא מבינות זו את זו. צריך לעדכן את שתיהן.
+App/Sync/OtherVersion: בשני המכשירים יש גרסאות שונות של TiddlyDesktop X שלא מבינות זו את זו. צריך לעדכן את שתיהן.
 App/Sync/Away: כרגע אי אפשר להגיע למכשיר ״$1״.
 App/Sync/WrongThere: משהו השתבש במכשיר ״$1״. אפשר לנסות שוב.
 App/Sync/Missing: הוויקי הזה לא קיים.
@@ -657,7 +657,7 @@ App/Sync/TooLate: הקוד לא נוצל תוך חמש דקות.
 App/Sync/Broken: החיבור נותק. אפשר לנסות שוב עם קוד חדש.
 App/Sync/Refused: המחשב לא אישר את זה.
 App/Sync/RefusedThere: המכשיר האחר לא אישר את זה.
-App/Sync/NoCode: זה לא קוד של TiddlyDesktop.
+App/Sync/NoCode: זה לא קוד של TiddlyDesktop X.
 App/Sync/CodeUsed: הקוד הזה כבר נוצל או שהוא ישן מדי. צריך ליצור קוד חדש.
 App/Sync/ScanHint: במחשב בוחרים ״הגדרות״, ״מכשירים״, ״הוספת מכשיר״, ומחזיקים את המצלמה מול הקוד.
-App/Sync/NoCamera: אין ל־TiddlyDesktop אפשרות להשתמש במצלמה. במקום זאת אפשר להעתיק את הקוד במחשב, לשלוח אותו למכשיר הזה ולהדביק אותו.
+App/Sync/NoCamera: אין ל־TiddlyDesktop X אפשרות להשתמש במצלמה. במקום זאת אפשר להעתיק את הקוד במחשב, לשלוח אותו למכשיר הזה ולהדביק אותו.

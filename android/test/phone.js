@@ -4,7 +4,7 @@ Chrome's debugging protocol for what is inside the pages (debug builds only).
 */
 "use strict";
 const {execFileSync, execFile} = require("child_process"), path = require("path"), os = require("os");
-const APP = "com.tiddlywiki.tiddlydesktop.quicksilver", ADB = path.join(process.env.ANDROID_HOME || path.join(os.homedir(), "Android", "Sdk"), "platform-tools", "adb"), sleep = ms => new Promise(r => setTimeout(r, ms));
+const APP = "com.tiddlywiki.tiddlydesktop.x", ADB = path.join(process.env.ANDROID_HOME || path.join(os.homedir(), "Android", "Sdk"), "platform-tools", "adb"), sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // TD_PATIENCE=<number> waits so many times longer, for slow machines
 async function until(test, ms = 8000) {

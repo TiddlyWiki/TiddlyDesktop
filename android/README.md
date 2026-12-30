@@ -1,6 +1,6 @@
-# TiddlyDesktop Quicksilver for Android
+# TiddlyDesktop X for Android
 
-The same TiddlyDesktop as in [`../app`](../app/README.md): the original landing page, booted by the backstage
+The same program as in [`../app`](../app/README.md): the original landing page, booted by the backstage
 wiki on Node, with the same code for saving, backups and folder wikis. Why it is built this way:
 [`../DESIGN.md`](../DESIGN.md#android).
 
@@ -19,7 +19,7 @@ A release is signed with the key of the project, see [*Releases and tests on Git
 `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD` in the environment, then `./gradlew assembleRelease`. The number that Android compares, `versionCode`, comes from the version:
 `0.1.0-preview.24` is 100024, and `0.1.0` is 100999.
 
-It installs beside the preview app and beside the old one: its id is `com.tiddlywiki.tiddlydesktop.quicksilver`.
+It installs beside the preview app and beside the old one: its id is `com.tiddlywiki.tiddlydesktop.x`.
 
 | Path | What |
 |---|---|

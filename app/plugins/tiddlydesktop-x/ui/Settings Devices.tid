@@ -1,0 +1,97 @@
+title: $:/TiddlyDesktop/Settings/Devices
+caption: {{$:/language/TiddlyDesktop/Settings/Devices}}
+tags: $:/TiddlyDesktop/Settings
+
+\whitespace trim
+\define say(key) <$text text={{$:/language/TiddlyDesktop/Settings/Devices/$key$}}/>
+\define named(key,name) <$text text={{{ [{$:/language/TiddlyDesktop/Settings/Devices/$key$}split[$1]join<__name__>] }}}/>
+\define join-actions() <$action-sendmessage $message="tiddlydesktop-x-sync-join" address={{$:/temp/TiddlyDesktop-X/sync-address}}/>
+\define address()
+<p class="td-sync-field"><label><<say Address>><$edit-text tiddler="$:/temp/TiddlyDesktop-X/sync-address" tag="input" type="text" default=""/></label><span class="tc-muted"><<say AddressHint>></span></p>
+\end
+\define pairing()
+<$list filter="[<step>match[starting]] [<step>match[connecting]] [<step>match[finishing]]" variable="ignore"><p class="tc-muted"><<say Connecting>></p></$list>
+<$list filter="[<step>match[code]]" variable="ignore">
+<p><<say Scan>></p>
+<div class="td-sync-code"><$image source="$:/temp/TiddlyDesktop-X/sync-picture"/></div>
+<div class="td-row"><$button message="tiddlydesktop-x-sync-copy" class="td-button"><$list filter="[[$:/temp/TiddlyDesktop-X/sync-copied]is[tiddler]]" variable="ignore" emptyMessage="<<say CopyCode>>"><<say Copied>></$list></$button><$button message="tiddlydesktop-x-sync-cancel" class="td-button"><$text text={{$:/language/TiddlyDesktop/Common/Cancel}}/></$button></div>
+<p class="tc-muted"><<say OneTime>></p>
+</$list>
+<$list filter="[<step>match[digits]]" variable="ignore">
+<p><$macrocall $name="named" key="Compare" name={{$:/temp/TiddlyDesktop-X/sync-pairing!!name}}/></p>
+<div class="td-sync-digits"><$text text={{$:/temp/TiddlyDesktop-X/sync-pairing!!digits}}/></div>
+<div class="td-row"><$button message="tiddlydesktop-x-sync-allow" param="yes" class="td-button td-primary"><<say Yes>></$button><$button message="tiddlydesktop-x-sync-allow" param="no" class="td-button"><<say No>></$button></div>
+<p class="tc-muted"><<say Own>></p>
+</$list>
+<$list filter="[<step>match[compare]]" variable="ignore">
+<p><<say CompareThere>></p>
+<div class="td-sync-digits"><$text text={{$:/temp/TiddlyDesktop-X/sync-pairing!!digits}}/></div>
+<div class="td-row"><$button message="tiddlydesktop-x-sync-allow" param="yes" class="td-button td-primary"><<say Same>></$button><$button message="tiddlydesktop-x-sync-allow" param="no" class="td-button"><<say No>></$button></div>
+<p class="tc-muted"><<say Own>></p>
+</$list>
+<$list filter="[<step>match[agreed]] [<step>match[there]]" variable="ignore">
+<p><<say AllowThere>></p>
+<div class="td-sync-digits"><$text text={{$:/temp/TiddlyDesktop-X/sync-pairing!!digits}}/></div>
+<div class="td-row"><$button message="tiddlydesktop-x-sync-cancel" class="td-button"><$text text={{$:/language/TiddlyDesktop/Common/Cancel}}/></$button></div>
+</$list>
+<$list filter="[<step>match[failed]]" variable="ignore">
+<p class="td-sync-failed"><$text text={{$:/temp/TiddlyDesktop-X/sync-pairing!!why}}/></p>
+<div class="td-row"><$button message="tiddlydesktop-x-sync-cancel" class="td-button"><$text text={{$:/language/TiddlyDesktop/Common/OK}}/></$button></div>
+</$list>
+\end
+\define add-button() <$button message="tiddlydesktop-x-sync-invite" class="td-button"><<say Add>></$button>
+\define begin()
+<div class="td-sync-choices">
+<$list filter="[{$:/temp/TiddlyDesktop-X/platform}match[computer]]" variable="ignore">
+<div class="td-sync-choice"><<add-button>><span class="tc-muted"><<say AddHint>></span></div>
+</$list>
+<div class="td-sync-choice"><$button message="tiddlydesktop-x-sync-joining" class="td-button"><<say Join>></$button><span class="tc-muted"><<say JoinHint>></span></div>
+</div>
+<$list filter="[{$:/temp/TiddlyDesktop-X/sync-joining}match[yes]]" variable="ignore">
+<div class="td-sync-join">
+<$list filter="[{$:/temp/TiddlyDesktop-X/platform}match[phone]]" variable="ignore" emptyMessage="""<$keyboard key="enter" actions=<<join-actions>>><$edit-text tiddler="$:/temp/TiddlyDesktop-X/sync-code" tag="input" type="text" default="" focus="yes" class="td-sync-paste" placeholder={{$:/language/TiddlyDesktop/Settings/Devices/Paste}}/></$keyboard>""">
+<p><$button message="tiddlydesktop-x-sync-scan" class="td-button td-primary"><<say ScanCode>></$button></p>
+<$edit-text tiddler="$:/temp/TiddlyDesktop-X/sync-code" tag="input" type="text" default="" class="td-sync-paste" placeholder={{$:/language/TiddlyDesktop/Settings/Devices/PasteInstead}}/>
+</$list>
+<$button class="td-button td-primary" actions=<<join-actions>>><<say Connect>></$button>
+<<address>>
+</div>
+</$list>
+\end
+\define middle()
+<$list filter="[{$:/temp/TiddlyDesktop-X/sync!!problem}!match[]]" variable="problem"><p class="td-sync-failed"><$text text=<<problem>>/></p></$list>
+<$list filter="[prefix[$:/temp/TiddlyDesktop-X/sync-device/]sort[name]]">
+<div class="td-folder">
+<div><strong><$text text={{!!name}}/></strong></div>
+<div class="tc-muted"><$text text={{!!text}}/></div>
+<$button message="tiddlydesktop-x-sync-forget" param={{!!id}} class="td-button"><$text text={{$:/language/TiddlyDesktop/Row/Remove}}/></$button>
+</div>
+</$list>
+<p>{{$:/language/TiddlyDesktop/Settings/Devices/How}}</p>
+<<add-button>>
+<p class="tc-muted"><$macrocall $name="named" key="Port" name={{$:/temp/TiddlyDesktop-X/sync!!port}}/></p>
+\end
+\define device()
+<p><strong><$macrocall $name="named" key="Hub" name={{$:/temp/TiddlyDesktop-X/sync!!hub}}/></strong><$text text=" "/><span class="tc-muted"><$text text={{$:/temp/TiddlyDesktop-X/sync!!hub-text}}/></span></p>
+<$list filter="[{$:/temp/TiddlyDesktop-X/sync!!hub-state}match[refused]]" variable="ignore"><p class="td-sync-failed"><$macrocall $name="named" key="HubRefused" name={{$:/temp/TiddlyDesktop-X/sync!!hub}}/></p></$list>
+<$list filter="[{$:/temp/TiddlyDesktop-X/sync!!hub-state}match[away]]" variable="ignore"><p><$macrocall $name="named" key="HubAway" name={{$:/temp/TiddlyDesktop-X/sync!!hub}}/></p></$list>
+<p>{{$:/language/TiddlyDesktop/Settings/Devices/How}}</p>
+<div class="td-row"><$button message="tiddlydesktop-x-sync-now" class="td-button"><<say Now>></$button><$button message="tiddlydesktop-x-sync-leave" class="td-button"><<say Leave>></$button></div>
+<p class="td-sync-field"><label><<say Address>><$edit-text tiddler="$:/config/TiddlyDesktop-X/SyncAddress" tag="input" type="text" default=""/></label><span class="tc-muted"><<say AddressHint>></span></p>
+\end
+<$let step={{$:/temp/TiddlyDesktop-X/sync-pairing!!step}} role={{$:/temp/TiddlyDesktop-X/sync!!role}}>
+<p><<say Text>></p>
+<$list filter="[<step>!match[]]" variable="ignore"><div class="td-sync-pairing"><<pairing>></div></$list>
+<$list filter="[<step>match[]]" variable="ignore">
+<$list filter="[<role>match[]]" variable="ignore"><<begin>></$list>
+<$list filter="[<role>match[middle]]" variable="ignore"><<middle>></$list>
+<$list filter="[<role>match[device]]" variable="ignore"><<device>></$list>
+</$list>
+<$list filter="[{$:/temp/TiddlyDesktop-X/platform}match[phone]]" variable="ignore"><p class="tc-muted"><<say Phone>></p></$list>
+<p class="td-sync-field"><label><<say Name>><$edit-text tiddler="$:/config/TiddlyDesktop-X/DeviceName" tag="input" type="text" default="" placeholder={{$:/temp/TiddlyDesktop-X/sync!!name}}/></label></p>
+<div class="td-sync-field"><<say Folder>></div>
+<div class="td-folder">
+<bdi dir="ltr" class="td-folder-path"><$text text={{$:/temp/TiddlyDesktop-X/sync!!folder}}/></bdi>
+</div>
+<div class="td-file-input-wrapper"><$button class="td-button"><<say Choose>></$button><$browse nwdirectory="yes" message="tiddlydesktop-x-sync-folder"/></div>
+</$let>

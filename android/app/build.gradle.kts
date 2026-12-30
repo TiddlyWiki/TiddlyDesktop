@@ -17,7 +17,7 @@ android {
     buildToolsVersion = "37.0.0"
     defaultConfig {
         // An id of its own, so that it can be installed beside the preview
-        applicationId = "com.tiddlywiki.tiddlydesktop.quicksilver"
+        applicationId = "com.tiddlywiki.tiddlydesktop.x"
         minSdk = 24
         targetSdk = 36
         versionCode = numberOf(version)
