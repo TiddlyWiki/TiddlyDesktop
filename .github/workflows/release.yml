@@ -1,5 +1,5 @@
-# Builds the new TiddlyDesktop for all systems and puts the files into a release. See ci.yml for what starts it:
-# - a tag such as v0.1.0 makes the release of that version
+# Builds TiddlyDesktop X for all systems and puts the files into a release. See ci.yml for what starts it, and for the old TiddlyDesktop:
+# - a tag such as tiddlydesktop-x-v0.1.0 makes the release of that version
 # - by hand it makes a preview, with a number of its own
 # Both are drafts, which only people who can write to the repository can see, until somebody publishes them. A preview can also be
 # published at the end by itself, with "public", if everything has been built. Never use actions/upload-artifact here: in a public
@@ -54,9 +54,9 @@ jobs:
           PHONE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && 'signed' || 'unsigned' }}
           # A line with [mac signed] and the like is only for that case
           NOTES: |
-            The new TiddlyDesktop, which was written from scratch. [What it can do](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/app/README.md), and a [short guide](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/GUIDE.md) to begin with.
+            TiddlyDesktop X is the new TiddlyDesktop, written from scratch. [What it can do](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/app/README.md), and a [short guide](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/GUIDE.md) to begin with.
 
-            It keeps its settings apart from other versions of TiddlyDesktop. **Keep a copy of your wikis somewhere else all the same.**
+            It has settings of its own and leaves an installed TiddlyDesktop alone. **Keep a copy of your wikis somewhere else all the same.**
 
             [mac unsigned] None of the files is signed, so every system warns about them once:
             [mac signed] The files for Windows are not signed, so Windows warns about them once:
@@ -65,7 +65,7 @@ jobs:
             - **Mac, macOS 13 or newer:** `mac-arm64.dmg` for Apple processors, `mac-x64.dmg` for Intel.
             - **Mac, macOS 10.15 to 12:** `older-mac-x64.dmg`.
             [mac unsigned]   After the first try to open it: *System Settings*, *Privacy & Security*, *Open Anyway*. On older ones, open it with the right mouse button.
-            - **Linux:** on Ubuntu, Debian, Mint and the like, install the `deb`: `sudo apt install ./` and its name. Everywhere else, make the `AppImage` executable and start it, or unpack the `tar.gz` and start `./install.sh` in a terminal. It asks whether to install TiddlyDesktop or to make it portable, for a USB stick, and can set up the firewall for the sync.
+            - **Linux:** on Ubuntu, Debian, Mint and the like, install the `deb`: `sudo apt install ./` and its name. Everywhere else, make the `AppImage` executable and start it, or unpack the `tar.gz` and start `./install.sh` in a terminal. It asks whether to install TiddlyDesktop X or to make it portable, for a USB stick, and can set up the firewall for the sync.
             [phone unsigned] - **Android 7 or newer:** open the `apk` on the phone and allow it to be installed. If an earlier build is installed already, remove that first, because each one has a key of its own. This also deletes what the app keeps itself: the wiki list, settings, earlier versions, and changes that were not saved. The wikis stay.
             [phone signed] - **Android 7 or newer:** open the `apk` on the phone and allow it to be installed. It installs over an older one with the same key, and everything stays. Only if Android refuses that, the old one has another key: remove it first. This also deletes what the app keeps itself: the wiki list, settings, earlier versions, and changes that were not saved. The wikis stay.
 
@@ -73,12 +73,12 @@ jobs:
         run: |
           NOTES=$(sed -e "s/^\[mac $MAC\] //; s/^\[phone $PHONE\] //" -e '/^\[\(mac\|phone\) [a-z]*\] /d' <<< "$NOTES")
           if [ "$GITHUB_EVENT_NAME" = push ]; then
-            tag="$GITHUB_REF_NAME"; version="${tag#v}"; title="TiddlyDesktop Quicksilver $version"; kind=(--verify-tag)
+            tag="$GITHUB_REF_NAME"; version="${tag#tiddlydesktop-x-v}"; title="TiddlyDesktop X $version"; kind=(--verify-tag)
           else
-            # One more than the last one here. A number of the run would not do, as each workflow counts for itself
-            last=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' | sed -n 's/^quicksilver-\(preview\|test\)-\([0-9]\{1,\}\)$/\2/p' | sort -n | tail -1)
+            # One more than the last one here. A number of the run would not do, as each workflow counts for itself. The first ones were called quicksilver
+            last=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' | sed -n 's/^\(quicksilver\|tiddlydesktop-x\)-\(preview\|test\)-\([0-9]\{1,\}\)$/\3/p' | sort -n | tail -1)
             n=$((${last:-0} + 1))
-            tag="quicksilver-preview-$n"; version="0.1.0-preview.$n"; title="Quicksilver preview $n"; kind=(--prerelease --target "$GITHUB_SHA")
+            tag="tiddlydesktop-x-preview-$n"; version="0.1.0-preview.$n"; title="TiddlyDesktop X preview $n"; kind=(--prerelease --target "$GITHUB_SHA")
           fi
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft "${kind[@]}" --title "$title" --notes "$NOTES" >/dev/null
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
@@ -123,20 +123,20 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           npm run dist -- --linux --x64 --publish never
-          node test/packaged.js dist/linux-unpacked/tiddlydesktop-quicksilver
+          node test/packaged.js dist/linux-unpacked/tiddlydesktop-x
           mkdir unpacked && tar -xzf dist/*.tar.gz -C unpacked --strip-components=1
           unpacked/install.sh --install
-          node test/packaged.js ~/.local/share/tiddlydesktop-quicksilver/tiddlydesktop-quicksilver
-          ~/.local/share/tiddlydesktop-quicksilver/install.sh --remove
+          node test/packaged.js ~/.local/share/tiddlydesktop-x/tiddlydesktop-x
+          ~/.local/share/tiddlydesktop-x/install.sh --remove
           # As somebody would install it, with Ubuntu's rule that only programs it knows get a sandbox. It was switched off above
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1
           sudo apt-get install -y ./dist/*.deb
-          node test/packaged.js /usr/bin/tiddlydesktop-quicksilver
+          node test/packaged.js /usr/bin/tiddlydesktop-x
       - name: Build for Windows
         if: runner.os == 'Windows'
         run: |
           npm run dist -- --win --x64 --publish never
-          node test/packaged.js "dist/win-unpacked/TiddlyDesktop Quicksilver.exe"
+          node test/packaged.js dist/win-unpacked/tiddlydesktop-x.exe
       - name: Build for Macs
         if: runner.os == 'macOS'
         env:
@@ -149,7 +149,7 @@ jobs:
           source scripts/mac-keys.sh
           npm run dist -- --mac dmg --arm64 --x64 --publish never
           npm run dist -- --mac dmg --x64 --publish never -c.electronVersion=32.3.3 -c.directories.output=older \
-            -c.artifactName='TiddlyDesktop-Quicksilver-${version}-older-mac-${arch}.${ext}'
+            -c.artifactName='TiddlyDesktop-X-${version}-older-mac-${arch}.${ext}'
           [ -z "$CSC_LINK" ] && exit
           rm -rf "${CSC_LINK%/*}"
           for app in {dist/mac-arm64,dist/mac,older/mac}/*.app; do
@@ -163,7 +163,7 @@ jobs:
         run: |
           # Starts what this machine can run: an Intel Mac nothing for Apple processors, one of those the rest only with Rosetta
           try() {
-            if arch "-$1" /usr/bin/true; then node test/packaged.js "$2/TiddlyDesktop Quicksilver.app/Contents/MacOS/TiddlyDesktop Quicksilver"
+            if arch "-$1" /usr/bin/true; then node test/packaged.js "$2/TiddlyDesktop X.app/Contents/MacOS/TiddlyDesktop X"
             else echo "::warning::$2 has been built, but not started"; fi
           }
           try arm64 dist/mac-arm64
@@ -174,7 +174,7 @@ jobs:
         run: |
           shopt -s nullglob
           files=()
-          for f in {dist,older}/TiddlyDesktop-Quicksilver-*; do case "$f" in *.AppImage|*.deb|*.tar.gz|*.exe|*.zip|*.dmg) files+=("$f");; esac; done
+          for f in {dist,older}/TiddlyDesktop-X-*; do case "$f" in *.AppImage|*.deb|*.tar.gz|*.exe|*.zip|*.dmg) files+=("$f");; esac; done
           ls -l "${files[@]}"
           # Each on its own and up to three times, as GitHub sometimes breaks off in the middle of a large file
           for f in "${files[@]}"; do
@@ -226,7 +226,7 @@ jobs:
       - name: Into the draft
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          file="TiddlyDesktop-Quicksilver-$VERSION-android-arm64.apk"
+          file="TiddlyDesktop-X-$VERSION-android-arm64.apk"
           mv built.apk "$file"
           ls -l "$file"
           for try in 1 2 3; do gh release upload "$TAG" "$file" --clobber --repo "$GITHUB_REPOSITORY" && exit; sleep $((try * 20)); done
@@ -248,7 +248,7 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           mkdir files && cd files
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "TiddlyDesktop-Quicksilver-*"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "TiddlyDesktop-X-*"
           sha256sum -- * > ../SHA256SUMS.txt
           cat ../SHA256SUMS.txt
           for try in 1 2 3; do gh release upload "$TAG" ../SHA256SUMS.txt --clobber --repo "$GITHUB_REPOSITORY" && exit; sleep $((try * 20)); done

@@ -1,10 +1,13 @@
 name: Build and package TiddlyDesktop
 
 on:
-  # A tag such as v0.1.0 makes a release of the new app. Nothing else starts by itself
+  # Two programs, and a tag makes a release of one of them. Nothing else starts by itself
   push:
     tags:
+      # TiddlyDesktop, the old one: v0.0.23
       - 'v[0-9]+.[0-9]+.[0-9]+'
+      # TiddlyDesktop X, the new one: tiddlydesktop-x-v0.1.0
+      - 'tiddlydesktop-x-v[0-9]+.[0-9]+.[0-9]+'
   # By hand: "Run workflow" under Actions. GitHub shows that button only for workflows that are on the default branch, as this one is, and
   # then takes them from the branch that is chosen there. So everything that can be started by hand on this branch is behind it.
   workflow_dispatch:
@@ -13,8 +16,8 @@ on:
         description: What to do
         type: choice
         options:
-          - Preview release of the new app
-          - Tests of the new app
+          - Preview release of TiddlyDesktop X
+          - Tests of TiddlyDesktop X
           - Packages of the old TiddlyDesktop
       public:
         description: "Preview release: everybody may see it. Otherwise it is a draft, only for people who can write to this repository"
@@ -22,9 +25,9 @@ on:
         default: false
 
 jobs:
-  # The new app, in the folder app
-  new-app:
-    if: ${{ github.event_name == 'push' || inputs.what == 'Preview release of the new app' }}
+  # TiddlyDesktop X, in the folder app
+  tiddlydesktop-x:
+    if: ${{ (github.event_name == 'push' && startsWith(github.ref_name, 'tiddlydesktop-x-')) || inputs.what == 'Preview release of TiddlyDesktop X' }}
     permissions:
       contents: write
     uses: ./.github/workflows/release.yml
@@ -43,14 +46,14 @@ jobs:
       APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
 
   tests:
-    if: ${{ inputs.what == 'Tests of the new app' }}
+    if: ${{ inputs.what == 'Tests of TiddlyDesktop X' }}
     permissions:
       contents: read
     uses: ./.github/workflows/golden-wikis.yml
 
-  # The old TiddlyDesktop. The packages are among the artifacts of the run
+  # The old TiddlyDesktop, in the main directory. The packages are among the artifacts of the run
   build-and-package:
-    if: ${{ inputs.what == 'Packages of the old TiddlyDesktop' }}
+    if: ${{ (github.event_name == 'push' && startsWith(github.ref_name, 'v')) || inputs.what == 'Packages of the old TiddlyDesktop' }}
     strategy:
       matrix:
         include:
@@ -139,3 +142,28 @@ jobs:
           path: output/tiddlydesktop-${{ matrix.platform-for-pkg }}-v${{ steps.td-version.outputs.version }}.AppImage
     outputs:
       td-version: ${{ steps.td-version.outputs.version }}
+
+  release:
+    # Run only if a tag was pushed, and not by hand
+    if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v') }}
+    permissions:
+      contents: write
+    # Run only after build-and-package job completes
+    needs: build-and-package
+    # This job does *not* have a matrix so it runs only a single copy
+    runs-on: ubuntu-latest
+    steps:
+      - name: "📥 Downloading packages..."
+        uses: actions/download-artifact@v4
+        with:
+          # merge-multiple: true means that all built files will end up in the workspace directory
+          # If it was false, they would all be given their own separate directories, which is not convenient for the release step
+          merge-multiple: true
+      - name: "🚀 Creating release..."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.build-and-package.outputs.td-version }}
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "TiddlyDesktop $VERSION" --notes ""
+          gh release upload "$TAG" tiddlydesktop-*-v"$VERSION".zip tiddlydesktop-*-v"$VERSION".AppImage --clobber --repo "$GITHUB_REPOSITORY"

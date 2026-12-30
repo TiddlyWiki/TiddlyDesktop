@@ -1,9 +1,9 @@
-# TiddlyDesktop
+# TiddlyDesktop X
 
 A home for your [TiddlyWikis](https://tiddlywiki.com) on Windows, macOS, Linux and Android. It lists them, opens them, saves them, and looks
 after them: TiddlyWiki 5 and TiddlyWiki Classic, as single files and as wiki folders.
 
-This is the new TiddlyDesktop, written from scratch. Its working title is *Quicksilver*. The wiki list is still the one you know from the earlier
+TiddlyDesktop X is the new TiddlyDesktop, written from scratch. It has releases and settings of its own, and leaves an installed TiddlyDesktop alone. The wiki list is still the one you know from the earlier
 TiddlyDesktop: a real TiddlyWiki, which you can style and change. What is underneath is new.
 
 > [!WARNING]
@@ -48,18 +48,18 @@ There is no public release yet. Until then, you can [build it yourself](#develop
 
 Unpack it and start `./install.sh` in a terminal. It asks what you want:
 
-- **Install it for you:** the program goes to `~/.local/share/tiddlydesktop-quicksilver`, with an entry in the menus and the command `tiddlydesktop-quicksilver` in `~/.local/bin`. HTML files can be opened with it, and links to tiddlers from other programs open in it. Its settings are in the usual place. It needs no root, apart from systems that allow the sandbox only with its help. There, it asks first.
+- **Install it for you:** the program goes to `~/.local/share/tiddlydesktop-x`, with an entry in the menus and the command `tiddlydesktop-x` in `~/.local/bin`. HTML files can be opened with it, and links to tiddlers from other programs open in it. Its settings are in the usual place. It needs no root, apart from systems that allow the sandbox only with its help. There, it asks first.
 - **Portable:** everything stays in one folder of your choice, with the settings beside the program, [see below](#on-a-usb-stick).
 
-It then asks whether to set up your firewall for [the sync](#the-same-wikis-on-several-devices), if one is active. It knows `ufw` and `firewalld`, shows the command, and runs it if you say yes. You only type your password. Only devices in your own network get through. If you say no, `./install.sh --firewall` does it later, and removing TiddlyDesktop offers to close the firewall again.
+It then asks whether to set up your firewall for [the sync](#the-same-wikis-on-several-devices), if one is active. It knows `ufw` and `firewalld`, shows the command, and runs it if you say yes. You only type your password. Only devices in your own network get through. If you say no, `./install.sh --firewall` does it later, and removing TiddlyDesktop X offers to close the firewall again.
 
 For a newer version, do the same with the new `tar.gz`: it takes the place of the old one, and wikis and settings stay. `./install.sh` also removes the installed one again. For scripts, there are `--install`, `--portable [folder]` and `--remove`. Without a terminal they ask nothing, and leave the firewall alone.
 
-You can also start `./tiddlydesktop-quicksilver` right where you have unpacked it. Its settings are then in the usual place, but there is no entry in the menus.
+You can also start `./tiddlydesktop-x` right where you have unpacked it. Its settings are then in the usual place, but there is no entry in the menus.
 
 ### On a USB stick
 
-On Windows, unpack `win-x64.zip` into a folder on the stick and start `TiddlyDesktop Quicksilver.exe` in it. On Linux, unpack the `tar.gz`, start `./install.sh`, choose *Portable* and a folder on the stick. A program for one system does not run on the other.
+On Windows, unpack `win-x64.zip` into a folder on the stick and start `tiddlydesktop-x.exe` in it. On Linux, unpack the `tar.gz`, start `./install.sh`, choose *Portable* and a folder on the stick. A program for one system does not run on the other.
 
 **The format of the stick:** take exFAT, which works on both. Windows can also use FAT32, but Linux starts no programs from there, and `install.sh` says so. A new format deletes everything on the stick.
 
@@ -153,7 +153,7 @@ command line, or in your file manager with *Open with*.
 | | |
 |---|---|
 | *enable backups*, *reveal backups* | whether each save makes a copy, and where these are (for files) |
-| *open at the start* | opens this wiki whenever TiddlyDesktop starts (on a computer) |
+| *open at the start* | opens this wiki whenever TiddlyDesktop X starts (on a computer) |
 | *links* | which wikis link to this one, and to which it links |
 | *plugins* | plugins, themes and languages for this wiki. A number says how many can be updated |
 | *sync* | keeps it the same on several devices |
@@ -189,10 +189,10 @@ whole network. *Credentials* names a file with users and passwords. Without a po
 **Search** looks through the tiddlers of all wikis on the list, open or not, files, folders and Classic. A click opens the wiki at that tiddler. The key Ctrl+Shift+Space brings up the search from any program.
 Encrypted wikis can not be searched.
 
-**Notes.** Ctrl+Alt+Space opens a small window from any program. On a phone, share a text or a picture with TiddlyDesktop. Notes wait in the *inbox* above the wiki list until you give each a wiki, and they stay there until
+**Notes.** Ctrl+Alt+Space opens a small window from any program. On a phone, share a text or a picture with TiddlyDesktop X. Notes wait in the *inbox* above the wiki list until you give each a wiki, and they stay there until
 that wiki has been saved.
 
-Both keys can be changed in the settings (on a Mac they begin with Cmd). They only work while TiddlyDesktop runs. *Settings → Start and tray* can keep it running in the tray.
+Both keys can be changed in the settings (on a Mac they begin with Cmd). They only work while TiddlyDesktop X runs. *Settings → Start and tray* can keep it running in the tray.
 
 ## Links between wikis
 
@@ -213,12 +213,12 @@ You need not write this by hand:
 
 ### Links from other programs
 
-The same address works in an e-mail, a calendar or a task list. The envelope beside a tiddler that the search has found copies it. A link opens the tiddler, and starts TiddlyDesktop if need be, on every device that has a wiki of this name in its list.
+The same address works in an e-mail, a calendar or a task list. The envelope beside a tiddler that the search has found copies it. A link opens the tiddler, and starts TiddlyDesktop X if need be, on every device that has a wiki of this name in its list.
 
 After an installation on Windows, macOS or Android, or of the `.deb`, your system knows such links already. For the AppImage and what is only unpacked, switch it on in *Settings → Links and web pages*.
 
 **Keep a web page.** *Settings → Links and web pages* has the address for a bookmark in your browser. A click on it opens a new note with the title and the address of the page, and what you have selected there. You keep it or not. On a phone, share the page with
-TiddlyDesktop instead.
+TiddlyDesktop X instead.
 
 The bookmark uses an address that other programs and scripts can use as well: `tiddlydesktop://note?title=…&text=…&url=…`
 
@@ -258,7 +258,7 @@ What to know:
 - **In an open wiki,** what you have written on the other device appears by itself, and the page stays as it is. If you have unsaved changes, it comes when you save. If a plugin or a setting of the wiki has changed, and in Classic, the wiki is loaded again at the same place.
 - **It takes** files, wiki folders, and the pictures, sounds, videos and PDFs that belong to them.
 - **Every sync can be undone,** as both sides keep the version from before in the history.
-- **A phone syncs while TiddlyDesktop is open** there.
+- **A phone syncs while TiddlyDesktop X is open** there.
 - **A firewall** on the computer in the middle has to let it through. *Settings → Devices* shows the number of the port, for TCP and UDP. With `ufw` on Linux, for port 26000 and a network 192.168.1.x:
   `sudo ufw allow from 192.168.1.0/24 to any port 26000`. The `install.sh` of the `tar.gz` [does this for you](#the-targz-for-linux). Windows asks once: allow it for private networks. The phone and the router need nothing.
 - **Only connect devices of your own.** A wiki can contain programs, so whoever can write into your wiki can do what a wiki can do.
@@ -273,7 +273,7 @@ read them and follow the links between them, and nobody can change anything.
 - **What is in it:** all tiddlers, or only those with a tag that you give. Never drafts, and never tiddlers whose names begin with `$:/`. Links to tiddlers that are not in it become plain text. But they keep their names, so a tiddler that is not in it can still be mentioned.
 - **How it looks:** as in the wiki, with its palette and theme, and with the date and the name of whoever changed a tiddler last if the wiki shows them. Buttons are left out, and fields and checkboxes can only be looked at, as they need TiddlyWiki to work.
 - **Pictures** in the wiki come along, and so do pictures, sound, videos and PDFs from the wiki's own folder. Other files stay at home, and you are told which.
-- **Where it is:** in a new folder beside the wiki, or wherever you choose. TiddlyDesktop never writes into a folder with other things in it, but makes a new one there.
+- **Where it is:** in a new folder beside the wiki, or wherever you choose. TiddlyDesktop X never writes into a folder with other things in it, but makes a new one there.
 - **Later,** *Bring it up to date* writes only what is different, and takes away the pages of tiddlers that are gone. The other pages keep their addresses. What you have put into the folder yourself stays, such as a `CNAME` file.
 
 An encrypted wiki that is not open asks for its password first, and the website is made once it is right. The website of an encrypted wiki is not encrypted.
@@ -346,18 +346,18 @@ The icon in the **tray** leads to the wiki list, the search, a new note, the set
 From the **command line**, or in a shortcut:
 
 ```
-tiddlydesktop-quicksilver "My Wiki.html" Notes     # opens these wikis, files or folders
-tiddlydesktop-quicksilver --search                 # brings up the search
-tiddlydesktop-quicksilver --note                   # opens an empty note
-tiddlydesktop-quicksilver "tiddlydesktop:Cookbook.html#Pancakes"    # opens this tiddler
-tiddlydesktop-quicksilver --user-data-dir=<folder> # a separate TiddlyDesktop with its own list and settings
+tiddlydesktop-x "My Wiki.html" Notes     # opens these wikis, files or folders
+tiddlydesktop-x --search                 # brings up the search
+tiddlydesktop-x --note                   # opens an empty note
+tiddlydesktop-x "tiddlydesktop:Cookbook.html#Pancakes"    # opens this tiddler
+tiddlydesktop-x --user-data-dir=<folder> # a separate one with its own list and settings
 ```
 
-This is the name on Linux. On Windows the program is called `TiddlyDesktop Quicksilver.exe`. If it is running already, all but the last go to the running program. Some Linux desktops, such as Hyprland and Sway, let no program have keys of its own. There, bind `--search` and `--note` to keys in the settings of the desktop.
+On Windows the program is called `tiddlydesktop-x.exe`. If it is running already, all but the last go to the running program. Some Linux desktops, such as Hyprland and Sway, let no program have keys of its own. There, bind `--search` and `--note` to keys in the settings of the desktop.
 
 ## On Android
 
-The app is the same TiddlyDesktop, with the same wiki list and the same code for saving, history, search, plugins and sync. It is not a copy with fewer functions. What is different on a phone:
+The app is the same program, with the same wiki list and the same code for saving, history, search, plugins and sync. It is not a copy with fewer functions. What is different on a phone:
 
 - **Your wikis are ordinary files,** wherever you keep them. Therefore the app asks for access to all files. New ones from other devices go to `Documents/TiddlyDesktop`.
 - **Every wiki is a card of its own** among the recent apps.
@@ -368,7 +368,7 @@ The app is the same TiddlyDesktop, with the same wiki list and the same code for
 - **Links to files:** texts and pictures are shown in a window of the app. A PDF or another document opens in the app that you have for it, which can read this one file and no other.
 - **Fingerprint or face:** an encrypted wiki can open with that, if you tick it where the wiki asks for its password. It needs Android 9 or newer, and a finger or face in Android's settings that Android takes to be safe enough for keys.
 - **Attachments:** a photo is referred to where it is. A file from a cloud, which has no path, gets a copy in the folder `files` beside the wiki. Wiki folders get a copy of every file, in their own `files`.
-- **Where you are:** TiddlyWiki's *Geospatial* plugin can ask the phone for the location. TiddlyDesktop asks you first, for each wiki, and forgets the answer when the wiki is closed. Android asks as well, the first time.
+- **Where you are:** TiddlyWiki's *Geospatial* plugin can ask the phone for the location. TiddlyDesktop X asks you first, for each wiki, and forgets the answer when the wiki is closed. Android asks as well, the first time.
 - **Android may end an app at any time.** What was not saved is offered when the wiki is opened again.
 
 It needs a processor with 64 bits. The code is in [`../android`](../android/README.md).
@@ -377,9 +377,9 @@ It needs a processor with 64 bits. The code is in [`../android`](../android/READ
 
 | System | Folder |
 |---|---|
-| Windows | `%APPDATA%\TiddlyDesktop-Quicksilver`, or with the `zip` the folder `data` beside the program |
-| macOS | `~/Library/Application Support/TiddlyDesktop-Quicksilver` |
-| Linux | `~/.config/TiddlyDesktop-Quicksilver`, or the folder `data` beside a portable program |
+| Windows | `%APPDATA%\TiddlyDesktop-X`, or with the `zip` the folder `data` beside the program |
+| macOS | `~/Library/Application Support/TiddlyDesktop-X` |
+| Linux | `~/.config/TiddlyDesktop-X`, or the folder `data` beside a portable program |
 | Android | in the private folder of the app |
 
 This is in it:
@@ -401,7 +401,7 @@ Everything else in it is Chromium's. To begin anew, end the program and delete t
 can read what is in its own folder, also other wikis there, and what you have dropped into it or allowed. A wiki from somebody you do not know belongs in a folder of its own.
 
 **Other folders.** If a wiki folder takes a part of itself from other folders, you are asked before it may save there, see [Which wikis it can open](#which-wikis-it-can-open). The question shows where these folders really are, also behind a link with a harmless name.
-The folder in which TiddlyDesktop keeps its own data is never among them.
+The folder in which TiddlyDesktop X keeps its own data is never among them.
 
 **Taking it back.** *Settings → Permissions* lists what you have allowed each wiki outside of its folder: showing files, and saving. *Take back* works at once, also while the wiki is open. What it changes after that is kept in the wiki itself, and you are asked again when you open it the next time. (Only a
 wiki that has no place of its own for changes goes on until it is closed.)
@@ -422,7 +422,7 @@ Once another device can write into a wiki folder, its server is locked in: it ca
 - to tiddlywiki.com, when you make a wiki from one of its templates, or use the plugin library in the backstage wiki
 - to Google, for the dictionaries of the spell checker, one for each language. Chromium does this when the first window opens. Not on Android
 - to YouTube, when you open the help, as its introduction has a video
-- to whatever your wikis themselves show, such as videos. The site of the video learns that it is shown in TiddlyDesktop, but nothing about the wiki
+- to whatever your wikis themselves show, such as videos. The site of the video learns that it is shown in TiddlyDesktop X, but nothing about the wiki
 
 ## What does not work yet
 
@@ -494,7 +494,7 @@ npm run dist            # installers for this system
 | `scripts/prepare.js` | Makes `resources/`: the plugins, the languages, the empty wiki. Runs by itself when it is needed |
 | `test/` | `unit.js` and its parts for the brain, `outside.js` for changes by other programs, `e2e.js` for the whole program |
 | `plugins/tiddlydesktop/` | The wiki list itself: a copy of the plugin of the earlier TiddlyDesktop, changed only so that it can be translated |
-| `plugins/quicksilver/` | Its look, and everything that is new in it |
+| `plugins/tiddlydesktop-x/` | Its look, and everything that is new in it |
 | [`../translations/`](../translations) | The texts in all languages |
 | [`../android/`](../android) | The Android app |
 
@@ -511,19 +511,26 @@ npm run dist            # installers for this system
 
 ### Releases and tests on GitHub
 
-**A release** starts with a tag, and with nothing else: `git tag v0.1.0`, then push that tag. The version is the one in the tag. It builds for all systems, starts what it has built, and puts the files with their checksums into a draft. Look at it, and publish it on its page.
+This repository has two programs, and each has releases of its own. **A release** starts with a tag, and with nothing else: `git tag` and one of these, then push that tag.
+
+| Tag | Release |
+|---|---|
+| `tiddlydesktop-x-v0.1.0` | TiddlyDesktop X. The version is the one in the tag |
+| `v0.0.23` | the old TiddlyDesktop, as it always was. Its version is in the `package.json` of the main directory and has to be changed there first |
+
+Both end as a draft with the files in it. Look at it, and publish it on its page. For TiddlyDesktop X, everything has been started once before it gets there, and there are checksums.
 
 **Everything else** starts only by hand: *Actions*, *Build and package TiddlyDesktop*, *Run workflow*, choose the branch, and then what to do:
 
 | | |
 |---|---|
-| Preview release of the new app | the same as a release, but with a number of its own such as `0.1.0-preview.14`, and marked as a preview |
-| Tests of the new app | all desktop tests on Linux, Windows and macOS, also with the Electron for older Macs, and most of the Android tests in an emulator |
-| Packages of the old TiddlyDesktop | as before. They are among the artifacts of the run |
+| Preview release of TiddlyDesktop X | the same as a release, but with a number of its own such as `0.1.0-preview.14`, and marked as a preview |
+| Tests of TiddlyDesktop X | all desktop tests on Linux, Windows and macOS, also with the Electron for older Macs, and most of the Android tests in an emulator |
+| Packages of the old TiddlyDesktop | without a release. They are among the artifacts of the run |
 
 Only people who can write to the repository see a draft. With *everybody may see it*, a preview is published by itself, but only when all of it has been built.
 
-From the command line: `gh workflow run ci.yml --ref quicksilver -f what="Preview release of the new app" -f public=false`.
+From the command line: `gh workflow run ci.yml --ref quicksilver -f what="Preview release of TiddlyDesktop X" -f public=false`.
 
 The button is that of `.github/workflows/ci.yml`, because GitHub offers only what is on the default branch. The work is in `release.yml` and `golden-wikis.yml`, which get buttons of their own once they are there, too.
 
@@ -545,7 +552,7 @@ At the moment it is a commit of TiddlyWiki's `master`, 5.5.0-prerelease. When 5.
 
 ## Translating
 
-If something sounds wrong in your language, it probably is. [`translations/README.md`](../translations/README.md) explains the files. You can also correct a text in your own TiddlyDesktop at once: open the *Backstage*,
+If something sounds wrong in your language, it probably is. [`translations/README.md`](../translations/README.md) explains the files. You can also correct a text in your own TiddlyDesktop X at once: open the *Backstage*,
 look for `$:/language/TiddlyDesktop/`, and change the tiddler.
 
 ## License
