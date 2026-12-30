@@ -399,7 +399,7 @@ landing page is the original plugin, booted by the backstage wiki, exactly as on
 - **Every wiki is a card of its own** among the recent apps. Leaving one with unsaved changes asks. A folder wiki finishes
   saving instead.
 - **Videos** play in every window. Pages at a web address say who they are by themselves. For what a single-file wiki
-  embeds, the app fetches the player's page itself and adds the `Referer` YouTube asks for.
+  or the help embeds, the app fetches the player's page itself and adds the `Referer` YouTube asks for.
 - **Android ends things.** Node may go, the pages may go, or the whole app. Each comes back by itself, and a wiki offers what
   it had not saved.
 - **Notes** are written to a file of their own first, because the backstage may not be running, and are deleted once they

@@ -310,7 +310,7 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
         val url = request.url
         if (url.scheme == "file") return file(request)
         val host = url.host ?: return null
-        if (!host.endsWith(DOMAIN)) return if (atFile && !request.isForMainFrame) introduced(request) else null
+        if (!host.endsWith(DOMAIN)) return if ((atFile || role == "part") && !request.isForMainFrame) introduced(request) else null
         if (role == "list" && url.path == "/wiki-list.html") return html(200, "OK", withScript(Shell.app.assets.open("wiki-list.html")))
         val socket: () -> String = when {
             role == "backstage" && url.toString().startsWith(BACKSTAGE) -> Shell::backstageSocket
@@ -338,8 +338,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
     }
 
     /**
-     * YouTube and others play only for a page that says who it is. Pages at a web address of ours do, those at file:// can not.
-     * So for what such a wiki embeds, the app asks for the player's page itself and says that it is TiddlyDesktop, in the form
+     * YouTube and others play only for a page that says who it is. Pages at a web address of ours do. Those at file:// can not, nor
+     * can a window like the help, which has no address at all. So for what these embed, the app asks for the player's page itself and says that it is TiddlyDesktop, in the form
      * YouTube wants: https://developers.google.com/youtube/terms/required-minimum-functionality
      */
     private fun introduced(request: WebResourceRequest): WebResourceResponse? {

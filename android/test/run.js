@@ -1693,11 +1693,17 @@ const groups = {
 				await sleep(500);
 				await ask(wiki);
 			}, 40000),
-			question = name => until(() => phone.see(new RegExp("^Let “" + name + "[^”]*” see where you are\\?$")), 8000), noQuestion = async() => { await sleep(1500); return !phone.see(/see where you are/); };
+			question = name => until(() => phone.see(new RegExp("^Let “" + name + "[^”]*” see where you are\\?$")), 8000), named = async(file, kind, name) => {
+				// The question has the name of the wiki, and TiddlyWiki only gives itself that one a moment after it has started
+				const wiki = await open(file, kind);
+				await until(() => phone.js(wiki, "document.title.startsWith(" + JSON.stringify(name) + ")"), 8000);
+				await sleep(300);
+				return wiki;
+			}, noQuestion = async() => { await sleep(1500); return !phone.see(/see where you are/); };
 		try {
 			turn(3); stand(48.2082, 16.3738);
 			phone.start(); await live();
-			let wiki = await open(first, "tw5");
+			let wiki = await named(first, "tw5", "Reise");
 			await ask(wiki);
 			ok("the app asks for the wiki", !!await question("Reise"), phone.screen().map(i => i.text).filter(Boolean).join("|"));
 			ok("and the wiki waits", await answer(wiki) === "");
@@ -1719,18 +1725,18 @@ const groups = {
 			turn(3);
 			phone.back();
 			ok("it closes", await gone(first));
-			wiki = await open(second, "tw5");
+			wiki = await named(second, "tw5", "Garten");
 			await ask(wiki);
 			ok("another wiki has to ask for itself, although both are files", !!await question("Garten"));
 			await phone.tap(/^Allow$/i);
 			ok("Android has said yes already", await learns(wiki, -33.8568, 151.2153), await answer(wiki));
 			phone.back(); await gone(second);
-			wiki = await open(first, "tw5");
+			wiki = await named(first, "tw5", "Reise");
 			await ask(wiki);
 			ok("a yes is for as long as the wiki is open", !!await question("Reise"));
 			await phone.tap(/^Don.t allow$/i);
 			phone.back(); await gone(first);
-			wiki = await open(folder, "folder");
+			wiki = await named(folder, "folder", "Karte");
 			await ask(wiki);
 			ok("a wiki folder asks, too", !!await question("Karte"));
 			await phone.tap(/^Allow$/i);
@@ -1851,12 +1857,30 @@ const groups = {
 		await page("document.body.insertAdjacentHTML('afterbegin'," + JSON.stringify(html) + ");1");
 		await plays("wiki list", await list());
 		await page("document.querySelector('iframe').remove();1");
+		// A window that another page fills has no address of its own. The help has a video from the start, and it is this one that has to play.
+		await back("$tw.wiki.addTiddler({title:'$:/temp/help/toc/selectedTiddler',text:'$:/TiddlyDesktop/Help/Introduction'});$tw.desktop.windowList.openTiddler('$:/TiddlyDesktop/Help');1");
+		const inHelp = code => back("(d=>!!d&&(" + code + "))(($tw.desktop.windowList.windows.get('$:/TiddlyDesktop/Help')||{}).doc)");
+		ok("the help has a video", await until(() => inHelp("!!d.querySelector('iframe[src*=youtube]')"), 6000));
+		await inHelp("(i=>{i.allow='autoplay';i.src+='?autoplay=1&mute=1';return 1})(d.querySelector('iframe[src*=youtube]'))");
+		await plays("help", await phone.page(/Help/));
+		const wide = await inHelp("[d.querySelector('iframe').getBoundingClientRect().right,d.documentElement.scrollWidth,d.defaultView.screen.width]");
+		ok("and is not wider than the phone", wide[0] <= wide[2] && wide[1] <= wide[2], wide);
+		phone.back();
+		await until(() => back("!$tw.desktop.windowList.windows.get('$:/TiddlyDesktop/Help')"), 4000);
+		// The windows that a wiki opens for a tiddler
+		const popup = async(name, wiki) => {
+			await phone.js(wiki, "$tw.wiki.addTiddler({title:'Pop-up',text:" + JSON.stringify(html) + "});$tw.rootWidget.dispatchEvent({type:'tm-open-window',param:'Pop-up',event:{}});1");
+			await plays("window of a " + name, await phone.page(/Pop-up/));
+			phone.back();
+			await until(() => phone.js(wiki, "!Object.keys($tw.windows).length"), 4000);
+		};
 		const five = HOME + "/video.html", old = HOME + "/video classic.html";
 		phone.push(EMPTY, five);
 		phone.push(path.join(FIX, "classic-2.6.5.html"), old);
 		let wiki = await open(five, "tw5");
 		await phone.js(wiki, "$tw.wiki.addTiddler({title:'Video',text:" + JSON.stringify(html) + "});$tw.wiki.addTiddler({title:'$:/StoryList',list:'Video'});1");
 		await plays("TiddlyWiki 5", wiki);
+		await popup("TiddlyWiki 5", wiki);
 		phone.back();
 		await until(() => phone.see(/^Close without saving$/i), 2500) && await phone.tap(/^Close without saving$/i);
 		await gone(five);
@@ -1872,6 +1896,8 @@ const groups = {
 		wiki = await open(dir, "folder");
 		await phone.js(wiki, "document.body.insertAdjacentHTML('afterbegin'," + JSON.stringify(html) + ");1");
 		await plays("folder wiki", wiki);
+		await phone.js(wiki, "document.querySelector('iframe').remove();1");
+		await popup("folder wiki", wiki);
 		phone.back();
 		await gone(dir);
 	},
