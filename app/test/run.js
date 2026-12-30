@@ -5,12 +5,12 @@ older Macs. TD_PATIENCE=<number> waits so many times longer before something cou
 */
 "use strict";
 const {spawn, execFile} = require("child_process"), fs = require("fs"), os = require("os"), path = require("path");
-const ALL = ["reports", "options", "newer", "called", "passwords", "touch", "website", "locked", "subfolders", "including", "arriving", "others", "choices", "start", "start-alone", "icons", "earlier", "sync", "sync-folders", "look", "wikilist", "lifecycle", "attachments", "attached", ...(process.platform === "linux" ? ["choosing"] : []), "tw5-old", "tw5-new", "classic", "folder", "windows", "embeds", "guard", "history", "find", "rest", "unsaved", "view", "renew", "plugins", "links", "writing", "languages"], only = process.argv.slice(2);
+const ALL = ["scaled", "reports", "options", "newer", "called", "passwords", "touch", "website", "locked", "subfolders", "including", "arriving", "others", "choices", "start", "start-alone", "icons", "earlier", "sync", "sync-folders", "look", "wikilist", "lifecycle", "attachments", "attached", ...(process.platform === "linux" ? ["choosing"] : []), "tw5-old", "tw5-new", "classic", "folder", "windows", "embeds", "guard", "history", "find", "rest", "unsaved", "view", "renew", "plugins", "links", "writing", "languages"], only = process.argv.slice(2);
 
 async function group(name, electron, fixtures, index) {
 	const work = fs.mkdtempSync(path.join(os.tmpdir(), "td-test-")), linux = process.platform === "linux", env = Object.assign({}, process.env, {TD_WORK: work, TD_FIXTURES: fixtures});
 	// Windows and macOS have one screen for all groups. A window that those of another group cover would get no input and paint nothing.
-	let args = [path.join(__dirname, "e2e.js"), "--group=" + name, "--user-data-dir=" + path.join(work, "data"), "--lang=" + (name === "languages" ? "de" : "en-GB"), "--disable-backgrounding-occluded-windows"], command = electron;
+	let args = [path.join(__dirname, "e2e.js"), "--group=" + name, "--user-data-dir=" + path.join(work, "data"), "--lang=" + (name === "languages" ? "de" : "en-GB"), "--disable-backgrounding-occluded-windows", ...(name === "scaled" ? ["--force-device-scale-factor=1.5"] : [])], command = electron;
 	if(linux) {
 		delete env.WAYLAND_DISPLAY;
 		env.XDG_SESSION_TYPE = "x11";

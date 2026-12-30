@@ -3,7 +3,7 @@ Looks after the windows with wikis: the save guard, their versions, the pictures
 still starting, and putting wikis to sleep that nobody has used for a while.
 */
 "use strict";
-const electron = require("electron"), {dialog, nativeImage, ipcMain} = electron, fs = require("fs"), path = require("path"),
+const electron = require("electron"), {dialog, nativeImage, ipcMain, screen} = electron, fs = require("fs"), path = require("path"),
 	createKeeper = require("./brain/keeper"), files = require("./brain/files"), tasks = require("./shim/page-tasks"), askPage = require("./ask-page"), finishSyncing = require("./shim/finish-syncing"), texts = require("./brain/texts"), {say} = texts;
 // An Electron that has nothing to show a picture with: there, wikis start without one and stay awake
 const {ImageView} = electron;
@@ -17,20 +17,38 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 
 	// ---- A picture in front of the page ----
 
+	/*
+	Electron gives us the picture of a page in the pixels of the screen, but takes them for those of the page. Where the system makes everything larger, by 150 % for example, the picture would be shown
+	that much larger than the page. As the system rounds, the factor of a screen is taken where one fits: only then nothing is blurred.
+	*/
+	function sized(image, across) {
+		const {width, height} = image.getSize(), factors = screen.getAllDisplays().map(d => d.scaleFactor).filter(f => Math.abs(width / f - across) < 1), scaleFactor = factors.length ? factors[0] : width / across;
+		return scaleFactor === 1 ? image : nativeImage.createFromBitmap(image.toBitmap(), {width, height, scaleFactor});
+	}
 	function cover(record, image) {
 		uncover(record);
-		const view = record.cover = new ImageView(), fit = () => { const {width, height} = record.win.getContentBounds(); view.setBounds({x: 0, y: 0, width, height}); };
-		view.setImage(image);
+		const {win} = record, {width, height} = win.getContentBounds(), view = record.cover = new ImageView();
+		view.setImage(sized(image, width));
 		// Blurs nothing. But without it, Electron paints the picture behind the page, whatever the order is, and it is only seen where there is no page. The Electron for older Macs can not do it.
 		if(view.setBackgroundBlur) { view.setBackgroundBlur(0); }
-		record.win.contentView.addChildView(view);
-		fit();
-		view.fit = fit;
-		record.win.on("resize", fit);
+		win.contentView.addChildView(view);
+		// It keeps this size, and so its place at the top left, when the window gets another one. Electron would put it into the middle.
+		view.setBounds({x: 0, y: 0, width, height});
+		// Only the wiki itself can fill a window of another size. Without anybody at it, it goes to sleep again after that.
+		let timer = null;
+		view.resized = () => {
+			clearTimeout(timer);
+			timer = setTimeout(() => {
+				if(record.cover !== view || !record.asleep || win.isDestroyed() || !win.isVisible() || win.isMinimized()) { return; }
+				const now = win.getContentBounds();
+				if(now.width !== width || now.height !== height) { wake(record).catch(() => { /* the window has been closed meanwhile */ }); }
+			}, 200);
+		};
+		win.on("resize", view.resized);
 	}
 	function uncover(record) {
 		if(!record.cover || record.win.isDestroyed()) { return; }
-		record.win.off("resize", record.cover.fit);
+		record.win.off("resize", record.cover.resized);
 		record.win.contentView.removeChildView(record.cover);
 		record.cover = null;
 	}

@@ -1449,6 +1449,61 @@ async function rest() {
 	r.win.destroy();
 }
 
+// On a system that makes everything half as large again, see run.js. There, a picture of a page has more pixels than the page.
+async function scaled() {
+	await until(() => shell.ready);
+	const {care} = shell, file = path.join(WORK, "Large.html"), {ImageView} = electron, real = ImageView.prototype.setImage, shown = [];
+	fs.copyFileSync(EMPTY, file);
+	elsewhere(file, t => { t.set("Long", {title: "Long", text: "Some words to read. ".repeat(400)}); t.set("$:/DefaultTiddlers", {title: "$:/DefaultTiddlers", text: "Long"}); });
+	ImageView.prototype.setImage = function(image) { shown.push(image); return real.call(this, image); };
+	const fits = r => { const {width, height} = r.win.getContentBounds(), size = shown.length ? shown[shown.length - 1].getSize() : {}; return Math.abs(size.width - width) <= 1 && Math.abs(size.height - height) <= 1 ? "" : JSON.stringify([size, width, height]); };
+	let r = await open(file);
+	const {scaleFactor} = electron.screen.getDisplayMatching(r.win.getBounds());
+	ok("the system makes everything larger", scaleFactor === 1.5, scaleFactor);
+	// What the window looks like on the screen, in its real pixels
+	const FRONT = process.platform === "linux" && "setBackgroundBlur" in new ImageView(), look = async() => {
+		const {size} = electron.screen.getPrimaryDisplay(), all = {width: Math.floor(size.width * scaleFactor), height: Math.floor(size.height * scaleFactor)}, [{thumbnail}] = await electron.desktopCapturer.getSources({types: ["screen"], thumbnailSize: all}), at = r.win.getContentBounds();
+		return thumbnail.crop({x: Math.ceil(at.x * scaleFactor), y: Math.ceil(at.y * scaleFactor), width: Math.floor(at.width * scaleFactor) - 2, height: Math.floor(at.height * scaleFactor) - 2}).toBitmap();
+	};
+	// How many of a thousand pixels are not the same
+	const differs = (a, b) => { let n = 0; for(let i = 0; i < a.length; i += 4) { if(Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 60) { n++; } } return a.length === b.length ? Math.round(n * 4000 / a.length) : 1000; };
+	const nap = async(name, width, height) => {
+		r.win.setBounds({x: 10, y: 10, width, height});
+		await until(() => js(r, "innerWidth === " + r.win.getContentBounds().width), 4000);
+		await sleep(800);
+		const before = FRONT ? await look() : null;
+		ok(name + ": it goes to sleep", await until(() => care.sleep(r), 5000) && !!r.cover);
+		ok(name + ": its picture is as large as the window", !fits(r), fits(r));
+		if(FRONT) {
+			await sleep(400);
+			const n = differs(before, await look());
+			ok(name + ": and looks exactly as the page did", n < 3, n + " of 1000 pixels are different");
+		}
+	};
+	await nap("a wiki", 600, 420);
+	r.win.setBounds({x: 10, y: 10, width: 451, height: 383});
+	ok("in a window of another size it wakes", await until(() => !r.asleep && r.isLive && !r.cover, 10000));
+	ok("and fills it", await until(async() => await js(r, "innerWidth") === r.win.getContentBounds().width, 3000), await js(r, "innerWidth"));
+	await nap("an odd size", 451, 383);
+	r.win.emit("resize");
+	await sleep(700);
+	ok("it sleeps on when its size is still the same", !!r.asleep && !r.waking);
+	await care.wake(r);
+	await close(r);
+	// The picture for the start is taken a moment after the wiki has been opened, and only fits a window of the size it had then
+	const picture = path.join(DATA, "pictures", r.id + ".jpg");
+	fs.rmSync(picture, {force: true});
+	r = await open(file);
+	await until(() => fs.existsSync(picture), 8000);
+	await close(r);
+	shell.openPaths([file]);
+	r = recordOf(file);
+	ok("at the start the picture has the right size, too", !!r.cover && !fits(r), !!r.cover + " " + fits(r));
+	await until(() => r.isLive && !r.cover, 10000);
+	ImageView.prototype.setImage = real;
+	r.win.destroy();
+}
+
 const fixture = v => path.join(FIX, "tw5-" + v + ".html");
 // ---- What was not saved ----
 
@@ -3311,7 +3366,7 @@ async function start() {
 }
 
 const GROUPS = {
-	reports, options, newer, called, passwords, touch, website, locked, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	scaled, reports, options, newer, called, passwords, touch, website, locked, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }
