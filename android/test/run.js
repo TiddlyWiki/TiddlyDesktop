@@ -1858,7 +1858,7 @@ const groups = {
 		await plays("wiki list", await list());
 		await page("document.querySelector('iframe').remove();1");
 		// A window that another page fills has no address of its own. The help has a video from the start, and it is this one that has to play.
-		await back("$tw.wiki.addTiddler({title:'$:/temp/help/toc/selectedTiddler',text:'$:/TiddlyDesktop/Help/Introduction'});$tw.desktop.windowList.openTiddler('$:/TiddlyDesktop/Help');1");
+		await back("$tw.desktop.windowList.openTiddler('$:/TiddlyDesktop/Help');1");
 		const inHelp = code => back("(d=>!!d&&(" + code + "))(($tw.desktop.windowList.windows.get('$:/TiddlyDesktop/Help')||{}).doc)");
 		ok("the help has a video", await until(() => inHelp("!!d.querySelector('iframe[src*=youtube]')"), 6000));
 		await inHelp("(i=>{i.allow='autoplay';i.src+='?autoplay=1&mute=1';return 1})(d.querySelector('iframe[src*=youtube]'))");

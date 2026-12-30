@@ -391,6 +391,7 @@ Once another device can write into a wiki folder, its server is locked in: it ca
 - to GitHub, once a day, for the list of releases, to tell you when there is a new version. *Settings* has a switch for it. A program that you have built yourself does not ask
 - to tiddlywiki.com, when you make a wiki from one of its templates, or use the plugin library in the backstage wiki
 - to Google, for the dictionaries of the spell checker, one for each language. Chromium does this when the first window opens. Not on Android
+- to YouTube, when you open the help, as its introduction has a video
 - to whatever your wikis themselves show, such as videos. The site of the video learns that it is shown in TiddlyDesktop, but nothing about the wiki
 
 ## What does not work yet

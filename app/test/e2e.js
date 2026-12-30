@@ -629,6 +629,10 @@ async function wikilist() {
 	ok("it can come back", await until(() => checked() === "true,true", 3000), checked());
 	await press("Help");
 	ok("Help", await until(() => shell.family.has("backstage://$:/TiddlyDesktop/Help") && win("backstage://$:/TiddlyDesktop/Help").webContents.executeJavaScript("/Introduction/.test(document.body.innerText)"), 4000));
+	const help = code => win("backstage://$:/TiddlyDesktop/Help").webContents.executeJavaScript("(t => " + code + ")(document.querySelector('.tc-tabbed-table-of-contents-content'))"), chosen = "document.querySelector('.tc-tabbed-table-of-contents .toc-item-selected').textContent.trim()";
+	ok("it starts with the introduction", await until(() => help("!!t.querySelector('iframe[src*=youtube]')"), 2000) && await help(chosen) === "Introduction", await help("t.innerText"));
+	await help("[...document.querySelectorAll('.tc-tabbed-table-of-contents .tc-table-of-contents a')].find(a => a.textContent.trim() === 'Internals').click()");
+	ok("and goes on to another topic", await until(() => help("!t.querySelector('iframe') && t.innerText.length > 100"), 2000) && await help(chosen) === "Internals", await help("t.innerText"));
 	await press("Backstage");
 	ok("Backstage", await until(() => win("backstage").isVisible() && back("!!document.querySelector('.tc-sidebar-header') && /behind the scenes/.test(document.body.innerText)"), 4000));
 	win("backstage").close();
