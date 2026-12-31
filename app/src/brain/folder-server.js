@@ -45,7 +45,11 @@ function makeCache(data, bootPath) {
 		fs.mkdirSync(folder, {recursive: true});
 		fs.writeFileSync(path.join(folder, "tiddlywiki.info"), JSON.stringify({plugins: ["tiddlywiki/tiddlyweb", "tiddlywiki/filesystem"], themes: ["tiddlywiki/vanilla", "tiddlywiki/snowwhite"]}));
 	} catch(e) { return console.error("The compiled code could not be kept: " + e.message); }
-	const child = spawn(process.execPath, [path.join(__dirname, "compile-cache-maker.js"), bootPath, folder, file], {env: asNode({}), stdio: "ignore", windowsHide: true});
+	const maker = path.join(__dirname, "compile-cache-maker.js"), args = [bootPath, folder, file];
+	// Where Android translates Node for another processor, as on many Chromebooks and in the emulator, a new process now and then hangs before
+	// it has begun, and this one waits for it for good. For something that is only nice to have, a thread will do.
+	const child = process.platform === "android" ? new (require("worker_threads").Worker)(maker, {argv: args, stdout: true, stderr: true}) :
+		spawn(process.execPath, [maker, ...args], {env: asNode({}), stdio: "ignore", windowsHide: true});
 	child.on("error", () => { /* it works without */ });
 	child.unref();
 }
@@ -105,7 +109,7 @@ class FolderServer {
 			stdio: ["ignore", "pipe", "pipe", "ipc"], windowsHide: true
 		});
 		running.add(this);
-		let timer = null;
+		let timer = null, alive = false;
 		const within = (ms, what) => {
 			clearInterval(timer);
 			timer = after(ms, () => this.hang(child, "before it was " + what));
@@ -116,6 +120,8 @@ class FolderServer {
 		child.stderr.on("data", note);
 		this.exited = new Promise(resolve => child.once("exit", (code, signal) => {
 			// It is started again when it is needed, so without this nobody would ever learn why
+			// On Android, the app ends one that hangs before it has begun, see Brain.kt
+			if(signal && !alive && !this.stopping) { this.hung = true; }
 			if(!this.stopping) { console.error("The server of " + this.folder + " has ended (" + (signal || code) + ") " + this.log.trim()); }
 			// Nor what it has written
 			if(code !== 0) { setImmediate(edited, this.folder); }
@@ -137,7 +143,7 @@ class FolderServer {
 			let elsewhere = null;
 			child.on("message", m => {
 				this.heard++;
-				if(m.alive) { within(this.limits.ready, "ready"); }
+				if(m.alive) { alive = true; within(this.limits.ready, "ready"); }
 				if(m.started) { within(this.limits.silent, "listening"); elsewhere = m.outside; this.bound = !!elsewhere && elsewhere.bound; }
 				if(m.ready && elsewhere && elsewhere.folders.length) {
 					clearInterval(timer);

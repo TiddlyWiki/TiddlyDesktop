@@ -434,6 +434,14 @@ async function servers() {
 		assert.equal((await ask(hanging, "PUT", "After it hung", "x")).status, 204);
 		assert.ok(fs.existsSync(path.join(hanging.folder, "hung")));
 		await hanging.stop();
+		// One that is ended before it has begun, as the app for Android does with one that hangs there
+		const early = make("early", real), begun = early.start();
+		for(let n = 0; n < 500 && !early.child; n++) { await new Promise(done => setTimeout(done, 1)); }
+		const ended = early.child;
+		ended.kill("SIGKILL");
+		await begun;
+		assert.notEqual(early.child, ended);
+		await early.stop();
 		// One that hangs later, and one that is only slow
 		start("const {existsSync, writeFileSync} = require('fs'), end = Date.now(); setInterval(() => { const at = t => process.argv[3] + '/tiddlers/' + t + '.tid'; if(existsSync(at('Hang')) && !existsSync(flag)) { writeFileSync(flag, ''); for(;;); } if(existsSync(at('Slow')) && !existsSync(flag + '2')) { writeFileSync(flag + '2', ''); const t = Date.now(); while(Date.now() - t < " + 700 * patience + ") {} } }, 10);");
 		const later = make("later", fake, {silent: 1500 * patience}), seen = async name => { for(let i = 0; i < 500 * patience && !fs.existsSync(path.join(later.folder, name)); i++) { await new Promise(done => setTimeout(done, 10)); } };

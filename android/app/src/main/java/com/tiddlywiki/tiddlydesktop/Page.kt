@@ -445,7 +445,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             if (child.role == "backstage") Shell.main { child.view.loadUrl(BACKSTAGE + "backstage.html") }
             return true
         }
-        override fun onCloseWindow(window: WebView) = Printing.afterwards(this@Page) { Shell.closing(this@Page) }
+        /** In its turn: this can overtake what the page has asked for just before, such as to print the window. */
+        override fun onCloseWindow(window: WebView) = Shell.main { Printing.afterwards(this@Page) { Shell.closing(this@Page) } }
 
         override fun onShowFileChooser(view: WebView, answer: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
             Chooser.files(this@Page, params) { answer.onReceiveValue(it) }

@@ -33,6 +33,37 @@ object Brain {
     fun prepare(context: Context) {
         this.context = context
         data = context.filesDir
+        Thread(::watch, "node-watch").apply { isDaemon = true }.start()
+    }
+
+    // How many calls wait for an answer
+    private var waiting = 0
+    private val change = Object()
+    private fun waits(more: Int) = synchronized(change) { waiting += more; if (waiting > 0) change.notifyAll() }
+
+    /**
+     * Where Android translates Node for another processor, as on many Chromebooks and in the emulator, a process that Node starts now and then
+     * hangs before it has become a program of its own, and Node waits for it for good. Until then, it is a copy of Node with the same command line, normally for a
+     * few thousandths of a second. One that still is after seconds is ended here. Node goes on then, and starts the server of a wiki once more.
+     */
+    private fun watch() {
+        var before = emptySet<Int>()
+        while (true) {
+            synchronized(change) { while (waiting == 0) { before = emptySet(); change.wait() } }
+            Thread.sleep(2000)
+            if (synchronized(change) { waiting == 0 }) continue
+            val now = copies()
+            for (copy in now) if (copy in before) { Log.w("TiddlyDesktop", "Node waits for a process that hangs: $copy"); android.os.Process.killProcess(copy) }
+            before = now
+        }
+    }
+    /** Copies of our Node that it has made itself. An earlier Node that is still writing the last of its wikis is none. */
+    private fun copies(): Set<Int> {
+        val parents = HashMap<Int, Int>()
+        for (folder in File("/proc").listFiles { f -> f.name[0].isDigit() } ?: return emptySet()) try {
+            if (File(folder, "cmdline").readText().trimEnd('\u0000').endsWith("/main.js")) parents[folder.name.toInt()] = File(folder, "stat").readText().substringAfterLast(") ").split(" ")[1].toInt()
+        } catch (e: Exception) { /* it has gone meanwhile */ }
+        return parents.keys.filterTo(HashSet()) { parents[parents[it]] == android.os.Process.myPid() }
     }
 
     @Synchronized
@@ -88,6 +119,10 @@ object Brain {
 
     /** What the call returns: null, true, a string, or a JSONObject. Throws [Problem] with a message for the user. */
     fun call(name: String, args: Map<String, Any?> = emptyMap(), text: String? = null): Any? {
+        waits(1)
+        try { return ask(name, args, text) } finally { waits(-1) }
+    }
+    private fun ask(name: String, args: Map<String, Any?>, text: String?): Any? {
         val headers = mapOf("x-args" to Uri.encode(JSONObject(args).toString()))
         val body = text?.toByteArray()
         for (attempt in 0..1) {

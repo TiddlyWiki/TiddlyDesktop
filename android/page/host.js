@@ -190,6 +190,26 @@ function wholeScreen() {
 	for(const name of ["fullscreen", "webkitIsFullScreen"]) { getter(name, function() { return !!which.call(this); }); }
 }
 
+/*
+Of what a page puts into a drag, Android hands back the plain text only, even within the page. TiddlyWiki then takes the text for the name of a
+tiddler, but there it is a list, "[[Two words]]". So a page gets back here what it has put in itself, as it does on the desktop: when something is dropped.
+*/
+function keepDragged() {
+	const {setData, getData, clearData} = window.DataTransfer.prototype, kind = type => (k => k === "text" ? "text/plain" : k === "url" ? "text/uri-list" : k)(String(type).toLowerCase());
+	let own = null, dropped = false;
+	window.addEventListener("dragstart", () => { own = new Map(); }, true);
+	window.addEventListener("dragend", () => { own = null; }, true);
+	window.addEventListener("drop", () => { dropped = true; setTimeout(() => { dropped = false; }); }, true);
+	window.DataTransfer.prototype.setData = function(type, data) { if(own) { own.set(kind(type), String(data)); } return setData.apply(this, arguments); };
+	window.DataTransfer.prototype.clearData = function(type) { if(own) { if(arguments.length) { own.delete(kind(type)); } else { own.clear(); } } return clearData.apply(this, arguments); };
+	window.DataTransfer.prototype.getData = function(type) {
+		const given = getData.apply(this, arguments);
+		// The end of an earlier drag may have been missed, so the text has to be the same
+		return given === "" && dropped && own && own.has(kind(type)) && getData.call(this, "text/plain") === (own.get("text/plain") || "") ? own.get(kind(type)) : given;
+	};
+}
+keepDragged();
+
 if(role === "wiki") {
 	allowPinch();
 	wholeScreen();
