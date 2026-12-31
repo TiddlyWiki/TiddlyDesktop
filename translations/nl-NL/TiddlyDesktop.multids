@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: Wikibestand toevoegen
 Toolbar/AddWikiFileHint: Eén HTML-bestand dat een TiddlyWiki is
 Toolbar/AddWikiFolder: Wikimap toevoegen
 Toolbar/AddWikiFolderHint: Een map waarin een bestand tiddlywiki.info staat
+Toolbar/NewGroup: Nieuwe groep
+Toolbar/NewGroupHint: Wiki's in een groep kun je inklappen
 Toolbar/CreateWiki: Nieuwe wiki maken
 Toolbar/CreateWikiFile: Nieuw wikibestand maken
 Toolbar/CreateWikiFileHint: Eén HTML-bestand, met TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: ongebruikte labels verwijderen
 List/Empty: Voeg een TiddlyWiki-bestand of -map toe om te beginnen. Klik op een van de knoppen hierboven, of sleep het bestand of de map hierheen vanuit je bestandsbeheerder.
 List/NoneFound: Geen enkele wiki heeft dit in de titel.
 List/Drop: Laat je TiddlyWiki-bestanden hier los om ze toe te voegen
+
+Group/Name: Naam van de groep
+Group/Choose: wiki's kiezen
+Group/Rename: naam wijzigen
+Group/RemoveHint: De wiki's blijven in de lijst.
+Group/Empty: Sleep wiki's hierheen, of kies ze.
+Group/Button: groep
+Group/ButtonHint: Deze wiki in een groep zetten
+Group/None: Geen groep
 
 Earlier/Question: Je wikilijst van de eerdere TiddlyDesktop is gevonden. Overnemen?
 Earlier/Hint: $1, met titels, afbeeldingen en tags, en je instellingen. De eerdere TiddlyDesktop houdt zijn lijst. Je kunt dit ook later doen bij de instellingen.

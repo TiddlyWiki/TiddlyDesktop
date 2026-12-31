@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: Добавить вики-файл
 Toolbar/AddWikiFileHint: Один HTML-файл с TiddlyWiki
 Toolbar/AddWikiFolder: Добавить вики-папку
 Toolbar/AddWikiFolderHint: Папка, в которой есть файл tiddlywiki.info
+Toolbar/NewGroup: Новая группа
+Toolbar/NewGroupHint: Вики в группе можно свернуть
 Toolbar/CreateWiki: Создать новую вики
 Toolbar/CreateWikiFile: Создать новый вики-файл
 Toolbar/CreateWikiFileHint: Один HTML-файл с TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: удалить неиспользуемые метки
 List/Empty: Для начала добавьте файл или папку TiddlyWiki. Нажмите одну из кнопок выше или перетащите файл или папку сюда из файлового менеджера.
 List/NoneFound: Ни в одном названии вики этого нет.
 List/Drop: Перетащите сюда файлы TiddlyWiki, чтобы добавить их
+
+Group/Name: Название группы
+Group/Choose: выбрать вики
+Group/Rename: переименовать
+Group/RemoveHint: Вики останутся в списке.
+Group/Empty: Перетащите сюда вики или выберите их.
+Group/Button: группа
+Group/ButtonHint: Поместить эту вики в группу
+Group/None: Без группы
 
 Earlier/Question: Найден список вики из прежнего TiddlyDesktop. Перенести его сюда?
 Earlier/Hint: $1, с названиями, картинками и метками, а также ваши настройки. Прежний TiddlyDesktop сохранит свой список. Это можно сделать и позже в настройках.

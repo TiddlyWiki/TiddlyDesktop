@@ -1,0 +1,20 @@
+title: $:/TiddlyDesktop-X/ui/group
+
+\whitespace trim
+\define say(key) <$text text={{$:/language/TiddlyDesktop/Group/$key$}}/>
+<$let wiki=<<currentTiddler>> open={{{ [all[current]addprefix[$:/state/popup/in-group/]] }}} now={{{ [all[current]addprefix[$:/TiddlyDesktop/Config/group/]get[text]] :filter[<currentTiddler>tag[$:/tags/TiddlyDesktop-X/Group]] }}}>
+<div class="td-wiki-toolbar-item">
+<$button popup=<<open>> tooltip={{$:/language/TiddlyDesktop/Group/ButtonHint}} class="tc-btn-invisible td-button td-wikilist-button-group"><<say Button>></$button>
+</div>
+<$reveal type="popup" state=<<open>> class="td-group-popup">
+<div class="tc-drop-down td-group-menu">
+<$list filter="[all[tiddlers]tag[$:/tags/TiddlyDesktop-X/Group]]" variable="group">
+<$button class={{{ tc-btn-invisible [<group>match<now>then[td-selected]] +[join[ ]] }}}><$action-sendmessage $message="tiddlydesktop-x-group-menu" $param=<<wiki>> into=<<group>>/><bdi><$text text={{{ [<group>get[caption]!is[blank]] :else[{$:/language/TiddlyDesktop/Toolbar/NewGroup}] }}}/></bdi></$button>
+</$list>
+<$list filter="[<now>!match[]]" variable="ignore">
+<$button class="tc-btn-invisible"><$action-sendmessage $message="tiddlydesktop-x-group-menu" $param=<<wiki>>/><<say None>></$button>
+</$list>
+<$button message="tiddlydesktop-x-group-new" param=<<wiki>> class="tc-btn-invisible td-group-add">{{$:/core/images/new-button}}<$text text={{$:/language/TiddlyDesktop/Toolbar/NewGroup}}/></$button>
+</div>
+</$reveal>
+</$let>

@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: Přidat soubor wiki
 Toolbar/AddWikiFileHint: Jeden soubor HTML, který je TiddlyWiki
 Toolbar/AddWikiFolder: Přidat složku wiki
 Toolbar/AddWikiFolderHint: Složka, která obsahuje soubor tiddlywiki.info
+Toolbar/NewGroup: Nová skupina
+Toolbar/NewGroupHint: Wiki ve skupině lze sbalit
 Toolbar/CreateWiki: Vytvořit novou wiki
 Toolbar/CreateWikiFile: Vytvořit nový soubor wiki
 Toolbar/CreateWikiFileHint: Jeden soubor HTML s TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: smazat nepoužité štítky
 List/Empty: Začněte tím, že přidáte soubor nebo složku TiddlyWiki. Klikněte na některé z tlačítek nahoře, nebo sem soubor či složku přetáhněte ze správce souborů.
 List/NoneFound: Žádná wiki tohle nemá v názvu.
 List/Drop: Pusťte sem soubory TiddlyWiki a přidají se do seznamu
+
+Group/Name: Název skupiny
+Group/Choose: vybrat wiki
+Group/Rename: přejmenovat
+Group/RemoveHint: Wiki zůstanou v seznamu.
+Group/Empty: Přetáhněte sem wiki, nebo je vyberte.
+Group/Button: skupina
+Group/ButtonHint: Zařadit tuto wiki do skupiny
+Group/None: Žádná skupina
 
 Earlier/Question: Byl nalezen seznam wiki z dřívějšího TiddlyDesktopu. Převzít ho?
 Earlier/Hint: $1, s názvy, obrázky a štítky, a také vaše nastavení. Dřívější TiddlyDesktop si svůj seznam ponechá. Můžete to udělat i později v nastavení.

@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: Lägg till wikifil
 Toolbar/AddWikiFileHint: En enda HTML-fil som är en TiddlyWiki
 Toolbar/AddWikiFolder: Lägg till wikimapp
 Toolbar/AddWikiFolderHint: En mapp som innehåller en tiddlywiki.info-fil
+Toolbar/NewGroup: Ny grupp
+Toolbar/NewGroupHint: Wikier i en grupp kan fällas ihop
 Toolbar/CreateWiki: Skapa ny wiki
 Toolbar/CreateWikiFile: Skapa ny wikifil
 Toolbar/CreateWikiFileHint: En enda HTML-fil, med TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: ta bort oanvända taggar
 List/Empty: Lägg till en TiddlyWiki-fil eller en TiddlyWiki-mapp för att komma igång. Klicka på någon av knapparna ovan, eller dra hit filen eller mappen från din filhanterare.
 List/NoneFound: Ingen wiki har detta i rubriken.
 List/Drop: Släpp dina TiddlyWiki-filer här för att lägga till dem
+
+Group/Name: Gruppens namn
+Group/Choose: välj wikier
+Group/Rename: byt namn
+Group/RemoveHint: Wikierna är kvar i listan.
+Group/Empty: Dra wikier hit eller välj dem.
+Group/Button: grupp
+Group/ButtonHint: Lägg denna wiki i en grupp
+Group/None: Ingen grupp
 
 Earlier/Question: Din wikilista från det tidigare TiddlyDesktop hittades. Vill du ta över den?
 Earlier/Hint: $1, med titlar, bilder och taggar, och dina inställningar. Det tidigare TiddlyDesktop behåller sin lista. Du kan också göra det senare i inställningarna.

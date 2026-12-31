@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: Tilføj wikifil
 Toolbar/AddWikiFileHint: Én HTML-fil, som er en TiddlyWiki
 Toolbar/AddWikiFolder: Tilføj wikimappe
 Toolbar/AddWikiFolderHint: En mappe, der indeholder en tiddlywiki.info-fil
+Toolbar/NewGroup: Ny gruppe
+Toolbar/NewGroupHint: Wikier i en gruppe kan foldes sammen
 Toolbar/CreateWiki: Opret ny wiki
 Toolbar/CreateWikiFile: Opret ny wikifil
 Toolbar/CreateWikiFileHint: Én HTML-fil med TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: slet ubrugte tags
 List/Empty: Tilføj en TiddlyWiki-fil eller -mappe for at komme i gang. Klik på en af knapperne ovenfor, eller træk filen eller mappen hertil fra din filhåndtering.
 List/NoneFound: Ingen wiki har dette i titlen.
 List/Drop: Slip dine TiddlyWiki-filer her for at tilføje dem
+
+Group/Name: Gruppens navn
+Group/Choose: vælg wikier
+Group/Rename: omdøb
+Group/RemoveHint: Wikierne bliver på listen.
+Group/Empty: Træk wikier hertil, eller vælg dem.
+Group/Button: gruppe
+Group/ButtonHint: Læg denne wiki i en gruppe
+Group/None: Ingen gruppe
 
 Earlier/Question: Din wikiliste fra det tidligere TiddlyDesktop blev fundet. Vil du overtage den?
 Earlier/Hint: $1, med titler, billeder og tags, og dine indstillinger. Det tidligere TiddlyDesktop beholder sin liste. Du kan også gøre det senere i indstillingerne.

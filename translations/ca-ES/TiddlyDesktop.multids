@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: Afegeix un fitxer wiki
 Toolbar/AddWikiFileHint: Un fitxer HTML que és un TiddlyWiki
 Toolbar/AddWikiFolder: Afegeix una carpeta wiki
 Toolbar/AddWikiFolderHint: Una carpeta que conté un fitxer tiddlywiki.info
+Toolbar/NewGroup: Grup nou
+Toolbar/NewGroupHint: Els wikis d’un grup es poden plegar
 Toolbar/CreateWiki: Crea un wiki nou
 Toolbar/CreateWikiFile: Crea un fitxer wiki nou
 Toolbar/CreateWikiFileHint: Un fitxer HTML, amb TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: suprimeix les etiquetes no utilitzades
 List/Empty: Per començar, afegiu un fitxer o una carpeta de TiddlyWiki. Feu clic a un dels botons de dalt, o arrossegueu el fitxer o la carpeta fins aquí des del gestor de fitxers.
 List/NoneFound: Cap wiki no té aquest text al títol.
 List/Drop: Deixeu anar aquí els vostres fitxers de TiddlyWiki per afegir-los
+
+Group/Name: Nom del grup
+Group/Choose: tria wikis
+Group/Rename: canvia el nom
+Group/RemoveHint: Els wikis es queden a la llista.
+Group/Empty: Arrossegueu wikis aquí, o trieu-los.
+Group/Button: grup
+Group/ButtonHint: Posa aquest wiki en un grup
+Group/None: Cap grup
 
 Earlier/Question: S’ha trobat la llista de wikis del TiddlyDesktop anterior. La vols incorporar?
 Earlier/Hint: $1, amb títols, imatges i etiquetes, i els teus paràmetres. El TiddlyDesktop anterior conserva la seva llista. També ho pots fer més tard als paràmetres.

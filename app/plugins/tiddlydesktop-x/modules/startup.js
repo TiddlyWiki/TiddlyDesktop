@@ -62,6 +62,50 @@ exports.startup = function() {
 	}
 	for(const message of ["tiddlydesktop-x-create", "tiddlydesktop-x-edition-file", "tiddlydesktop-x-edition-folder", "tiddlydesktop-clone-wiki"]) { $tw.rootWidget.addEventListener(message, () => { $tw.popup.cancel(0); }); }
 
+	// ---- Groups in the wiki list ----
+
+	/*
+	A group is a tiddler with the tag GROUPS. Its caption is its name, and `folded` is "yes" while its wikis are not shown. Each wiki says itself which group it is in, beside its other settings, so it
+	can not be in two. The order of all wikis is still the one of the list.
+	*/
+	const GROUPS = "$:/tags/TiddlyDesktop-X/Group", IN_GROUP = CONFIG + "group/", NAMING = TEMP + "group-name/", REMOVING = TEMP + "group-remove/", tagged = (title, tag) => wiki.getTiddlersWithTag(tag).includes(title);
+	const putInto = (url, group) => { if(tagged(group, GROUPS)) { put({title: IN_GROUP + url, text: group}); } else { wiki.deleteTiddler(IN_GROUP + url); } };
+	// Before the other one, or to the end
+	const move = (tag, title, other) => {
+		const list = wiki.getTiddlersWithTag(tag).filter(t => t !== title), at = list.indexOf(other), {fields} = wiki.getTiddler(tag) || {};
+		list.splice(at < 0 ? list.length : at, 0, title);
+		put(Object.assign({}, fields, {title: tag, list}));
+	};
+	on("group-drop", (title, {into = "", before = "", place = ""}) => {
+		if(title === before || title === place) { return; }
+		if(tagged(title, "wikilist")) { putInto(title, into); move("wikilist", title, before); } else if(place && tagged(title, GROUPS)) { move(GROUPS, title, place); }
+	});
+	on("group-put", (url, {into = ""}) => putInto(url, into));
+	on("group-menu", (url, {into = ""}) => { $tw.popup.cancel(0); putInto(url, into); });
+	on("group-new", url => {
+		const title = "$:/TiddlyDesktop-X/Group/" + Date.now().toString(36);
+		$tw.popup.cancel(0);
+		put({title, tags: [GROUPS], caption: ""});
+		move(GROUPS, title, "");
+		if(url) { putInto(url, title); }
+		// A search shows no groups
+		for(const search of wiki.allTitles().filter(t => t.startsWith(SEARCH))) { wiki.deleteTiddler(search); }
+		put({title: NAMING + title, text: ""});
+		setTimeout(() => listed(".td-group-naming"), 100);
+	});
+	on("group-named", group => {
+		put(Object.assign({}, wiki.getTiddler(group).fields, {caption: wiki.getTiddlerText(NAMING + group, "").trim()}));
+		wiki.deleteTiddler(NAMING + group);
+	});
+	// Only one without wikis is gone at once
+	on("group-remove", group => {
+		const inside = wiki.allTitles().filter(t => t.startsWith(IN_GROUP) && wiki.getTiddlerText(t) === group);
+		if(!wiki.tiddlerExists(REMOVING + group) && inside.some(t => tagged(t.slice(IN_GROUP.length), "wikilist"))) { return put({title: REMOVING + group, text: "ask"}); }
+		for(const title of [...inside, group, NAMING + group, REMOVING + group]) { wiki.deleteTiddler(title); }
+		const {fields} = wiki.getTiddler(GROUPS) || {fields: {}};
+		if(fields.list) { put(Object.assign({}, fields, {list: fields.list.filter(t => t !== group)})); }
+	});
+
 	// ---- Which TiddlyWiki a wiki has, and giving it the one of the app ----
 
 	const VERSION = TEMP + "version/", UPDATE = TEMP + "update/", isFile = url => url.startsWith("wikifile://");

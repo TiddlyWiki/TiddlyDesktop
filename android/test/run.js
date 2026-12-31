@@ -79,6 +79,12 @@ async function twoWikis() {
 	await back("$tw.wiki.addTiddler({title:'wikifile://'+" + JSON.stringify(book) + ",tags:['wikilist','wikifile'],text:''});1");
 	return {book, notes, all, shot, pull, typed, w: +w, h: +h};
 }
+// Holds a finger on one place of the screen and moves it to another. Android 10 has no command for that.
+const fingers = () => +phone.sh("getprop ro.build.version.sdk") >= 30;
+function drag(from, to) {
+	const finger = (what, part) => "input motionevent " + what + " " + Math.round(from.x + (to.x - from.x) * part) + " " + Math.round(from.y + (to.y - from.y) * part);
+	phone.sh([finger("DOWN", 0), "sleep 1.5", ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => finger("MOVE", n / 8) + ";sleep 0.05"), "sleep 0.5", finger("UP", 1)].join(";"));
+}
 // The text of the first tiddler, in TiddlyWiki's own editor
 async function editor(wiki) {
 	const FIELD = "document.querySelector('.tc-tiddler-edit-frame iframe').contentDocument.querySelector('textarea')";
@@ -1446,6 +1452,64 @@ const groups = {
 	},
 	async wholewriting() { await writes(true); },
 	// TiddlyWiki's button for printing. Android's own screen for it can make a PDF file, which shows what would be on the paper.
+	// Groups in the wiki list, with fingers. What they do is tested on the desktop.
+	async groups() {
+		phone.fresh();
+		phone.start();
+		await live();
+		const shot = name => { if(process.env.PICTURES) { phone.picture(process.env.PICTURES + "/groups-" + name + ".png"); } }, CONFIG = "$:/TiddlyDesktop/Config/title/";
+		await back(JSON.stringify(["Brot", "Reisen", "Suppe"].map(name => [name, "wikifile://" + HOME + "/" + name + ".html"])) + ".forEach(([name,url])=>{$tw.wiki.addTiddler({title:url,tags:['wikilist','wikifile'],text:''});$tw.wiki.addTiddler({title:'" + CONFIG + "'+url,text:name})});1");
+		const list = () => page("[...document.querySelectorAll('.td-group,.td-wikilist-item')].map(e=>e.matches('.td-group')?'['+(e.querySelector('.td-group-name')||{textContent:'…'}).textContent+(e.querySelector('.td-group-count')||{textContent:''}).textContent.padStart(2)+']':(e.closest('.td-group')?' ':'')+e.querySelector('.td-wiki-title').textContent.trim()).join()"),
+			is = async(name, wanted) => ok(name, await until(async() => await list() === wanted, 6000), await list());
+		await is("the wikis are there", "Brot,Reisen,Suppe");
+		await phone.tap(/^Add wiki$/);
+		shot("menu");
+		await phone.tap(/^New group/);
+		ok("a new group asks for its name", await until(() => page("document.activeElement===document.querySelector('.td-group-naming input')"), 5000));
+		phone.sh("input text Essen");
+		await until(() => page("document.querySelector('.td-group-naming input').value==='Essen'"), 5000);
+		shot("naming");
+		phone.sh("input keyevent ENTER");
+		await is("the key of the keyboard is enough", "[Essen 0],Brot,Reisen,Suppe");
+		await phone.tap(/^choose wikis$/);
+		for(const name of ["Brot", "Suppe"]) {
+			const box = await until(() => phone.screen().find(i => /CheckBox/.test(i.kind) && (i.text + i.name).includes(name)), 6000);
+			if(box) { phone.tapAt(box.x, box.y); }
+			await until(() => page("[...document.querySelectorAll('.td-group .td-wiki-title')].some(e=>e.textContent.trim()==='" + name + "')"), 4000);
+		}
+		await is("wikis can be ticked", "[Essen 2], Brot, Suppe,Reisen");
+		shot("choosing");
+		// Beside the settings, where nothing is
+		const beside = phone.see(/^Settings$/);
+		phone.tapAt(beside.x / 2, beside.y);
+		ok("a tap elsewhere closes the list", await until(() => page("!document.querySelector('.td-group-wikis')"), 4000));
+		await sleep(700);
+		const put = name => "$tw.rootWidget.dispatchEvent({type:'tiddlydesktop-x-group-" + name + "',param:$tw.wiki.filterTiddlers('[tag[wikilist]suffix[Reisen.html]]')[0],paramObject:{into:$tw.wiki.getTiddlersWithTag('$:/tags/TiddlyDesktop-X/Group')[0]}});1";
+		if(fingers()) { drag(phone.see(/^Reisen$/), phone.see(/^Essen/)); } else { await page(put("put")); }
+		await is("a wiki can be dragged into it", "[Essen 3], Brot, Suppe, Reisen");
+		shot("dragged");
+		const name = phone.see(/^Essen/);
+		phone.tapAt(name.x, name.y);
+		await is("a tap folds the group", "[Essen 3]");
+		shot("folded");
+		ok("all of it is on the disk", await until(() => /folded: yes/.test(phone.own("cat files/user-config-tiddlywiki/tiddlers/*")), 6000),
+			await back("(s=>JSON.stringify({dirty:s.isDirty(),busy:s.numTasksInProgress,waits:!!s.taskTimerId,log:($tw.utils.getLoggerBuffer?'':'')+Object.keys(s.titlesInProgress||{})}))($tw.syncer)").catch(e => e.message));
+		phone.sh("am force-stop " + APP);
+		phone.start();
+		await live();
+		await is("the next start has it as it was", "[Essen 3]");
+		if(!fingers()) { return; }
+		// The same inside a wiki. Names with a space are what goes wrong when only the text of a drag arrives.
+		const file = HOME + "/Ziehen.html", w = require("../../app/src/brain/tiddlers").read(fs.readFileSync(EMPTY, "utf8")), all = new Map(w.tiddlers), tmp = "/tmp/td-drag-" + process.pid;
+		for(const t of [{title: "Liste", list: "[[Erste Sache]] [[Zweite Sache]]", text: "<<list-links-draggable tiddler:Liste>>"}, {title: "$:/DefaultTiddlers", text: "Liste"}]) { all.set(t.title, t); }
+		fs.writeFileSync(tmp, w.build(all));
+		phone.push(tmp, file);
+		fs.unlinkSync(tmp);
+		const wiki = await open(file, "tw5"), sorted = () => phone.js(wiki, "$tw.wiki.getTiddler('Liste').fields.list.join()");
+		await until(() => phone.see(/^Zweite Sache$/));
+		drag(phone.see(/^Zweite Sache$/), phone.see(/^Erste Sache$/));
+		ok("and tiddlers inside a wiki", await until(async() => await sorted() === "Zweite Sache,Erste Sache", 5000), await sorted());
+	},
 	async printing() {
 		const {notes, all, w} = await twoWikis(), wiki = await open(notes, "tw5"), SPOOLER = "com.android.printspooler", asks = () => until(() => phone.focus().includes(SPOOLER), 10000), over = () => until(() => phone.focus().startsWith(APP), 8000);
 		const pdfs = () => phone.sh("find /storage/emulated/0 -name '*.pdf' 2>/dev/null").trim().split("\n").filter(Boolean);

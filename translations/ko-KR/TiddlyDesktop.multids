@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: 위키 파일 추가
 Toolbar/AddWikiFileHint: TiddlyWiki가 담긴 HTML 파일 하나
 Toolbar/AddWikiFolder: 위키 폴더 추가
 Toolbar/AddWikiFolderHint: tiddlywiki.info 파일이 들어 있는 폴더
+Toolbar/NewGroup: 새 그룹
+Toolbar/NewGroupHint: 그룹에 있는 위키는 접어 둘 수 있습니다
 Toolbar/CreateWiki: 새 위키 만들기
 Toolbar/CreateWikiFile: 새 위키 파일 만들기
 Toolbar/CreateWikiFileHint: HTML 파일 하나, TiddlyWiki $1 버전
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: 사용하지 않는 태그 삭제
 List/Empty: 먼저 TiddlyWiki 파일이나 폴더를 추가하세요. 위의 버튼을 클릭해 찾아보거나, 파일 관리자에서 여기로 끌어다 놓으면 됩니다.
 List/NoneFound: 제목에 이 내용이 있는 위키가 없습니다.
 List/Drop: TiddlyWiki 파일을 여기에 놓으면 추가됩니다
+
+Group/Name: 그룹 이름
+Group/Choose: 위키 선택
+Group/Rename: 이름 바꾸기
+Group/RemoveHint: 위키는 목록에 그대로 남습니다.
+Group/Empty: 위키를 여기로 끌어오거나 선택하세요.
+Group/Button: 그룹
+Group/ButtonHint: 이 위키를 그룹에 넣기
+Group/None: 그룹 없음
 
 Earlier/Question: 이전 TiddlyDesktop의 위키 목록을 찾았습니다. 가져올까요?
 Earlier/Hint: $1(제목, 그림, 태그 포함)와 설정을 가져옵니다. 이전 TiddlyDesktop의 목록은 그대로 남습니다. 나중에 설정에서 가져올 수도 있습니다.

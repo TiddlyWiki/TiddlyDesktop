@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: הוספת קובץ ויקי
 Toolbar/AddWikiFileHint: קובץ HTML אחד שהוא TiddlyWiki
 Toolbar/AddWikiFolder: הוספת תיקיית ויקי
 Toolbar/AddWikiFolderHint: תיקייה שיש בה קובץ tiddlywiki.info
+Toolbar/NewGroup: קבוצה חדשה
+Toolbar/NewGroupHint: אפשר לקפל את הוויקי שבקבוצה
 Toolbar/CreateWiki: יצירת ויקי חדש
 Toolbar/CreateWikiFile: יצירת קובץ ויקי חדש
 Toolbar/CreateWikiFileHint: קובץ HTML אחד, עם TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: מחיקת תגים שאינם בשימוש
 List/Empty: כדי להתחיל, צריך להוסיף קובץ או תיקייה של TiddlyWiki. אפשר לבחור אותם בעזרת הכפתורים שלמעלה, או לגרור אותם לכאן ממנהל הקבצים.
 List/NoneFound: אין ויקי שהטקסט הזה מופיע בכותרת שלו.
 List/Drop: שחרור קובצי TiddlyWiki כאן יוסיף אותם
+
+Group/Name: שם הקבוצה
+Group/Choose: בחירת ויקי
+Group/Rename: שינוי שם
+Group/RemoveHint: הוויקי נשארים ברשימה.
+Group/Empty: אפשר לגרור לכאן ויקי, או לבחור אותם.
+Group/Button: קבוצה
+Group/ButtonHint: הכנסת הוויקי הזה לקבוצה
+Group/None: ללא קבוצה
 
 Earlier/Question: נמצאה רשימת הוויקים שלך מ־TiddlyDesktop הקודם. להעביר אותה לכאן?
 Earlier/Hint: $1, עם כותרות, תמונות ותגים, וגם ההגדרות שלך. TiddlyDesktop הקודם שומר על הרשימה שלו. אפשר לעשות זאת גם אחר כך בהגדרות.

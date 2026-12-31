@@ -26,5 +26,14 @@ tags: toolbar
 	<div class="tc-drop-down td-create-wiki-dropdown td-add-wiki-dropdown">
 		<<add "$:/core/images/file" AddWikiFile>>
 		<<add "$:/core/images/folder" AddWikiFolder nwdirectory>>
+		<div class="td-file-input-wrapper td-create-new td-new-group">
+			<$button message="tiddlydesktop-x-group-new" class="tc-btn-invisible">
+				{{$:/core/images/new-button}}
+				<span class="td-create-new-text">
+					<$text text={{$:/language/TiddlyDesktop/Toolbar/NewGroup}}/>
+					<div class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Toolbar/NewGroupHint}}/></div>
+				</span>
+			</$button>
+		</div>
 	</div>
 </$reveal>

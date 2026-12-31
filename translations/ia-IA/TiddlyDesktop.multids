@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: Adde file wiki
 Toolbar/AddWikiFileHint: Un file HTML que es un TiddlyWiki
 Toolbar/AddWikiFolder: Adde dossier wiki
 Toolbar/AddWikiFolderHint: Un dossier que contine un file tiddlywiki.info
+Toolbar/NewGroup: Nove gruppo
+Toolbar/NewGroupHint: Le wikis de un gruppo pote esser plicate
 Toolbar/CreateWiki: Crea nove wiki
 Toolbar/CreateWikiFile: Crea nove file wiki
 Toolbar/CreateWikiFileHint: Un file HTML, con TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: dele etiquettas non usate
 List/Empty: Adde un file o dossier de TiddlyWiki pro comenciar. Clicca sur un del buttones in alto, o trahe le file o dossier ab tu gestor de files e lassa lo cader ci.
 List/NoneFound: Nulle wiki ha isto in su titulo.
 List/Drop: Lassa cader ci tu files de TiddlyWiki pro adder los
+
+Group/Name: Nomine del gruppo
+Group/Choose: selige wikis
+Group/Rename: renomina
+Group/RemoveHint: Le wikis resta in le lista.
+Group/Empty: Trahe wikis a hic, o selige los.
+Group/Button: gruppo
+Group/ButtonHint: Pone iste wiki in un gruppo
+Group/None: Nulle gruppo
 
 Earlier/Question: Le lista de wikis de tu TiddlyDesktop anterior ha essite trovate. Transferer lo hic?
 Earlier/Hint: $1, con titulos, imagines e etiquettas, e tu preferentias. Le TiddlyDesktop anterior retene su lista. Tu pote facer lo etiam plus tarde in le preferentias.

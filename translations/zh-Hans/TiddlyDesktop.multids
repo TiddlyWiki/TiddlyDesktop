@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: 添加维基文件
 Toolbar/AddWikiFileHint: 单个 HTML 文件形式的 TiddlyWiki
 Toolbar/AddWikiFolder: 添加维基文件夹
 Toolbar/AddWikiFolderHint: 包含 tiddlywiki.info 文件的文件夹
+Toolbar/NewGroup: 新建分组
+Toolbar/NewGroupHint: 分组中的维基可以折叠起来
 Toolbar/CreateWiki: 新建维基
 Toolbar/CreateWikiFile: 新建维基文件
 Toolbar/CreateWikiFileHint: 单个 HTML 文件，使用 TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: 删除未使用的标签
 List/Empty: 请先添加 TiddlyWiki 文件或文件夹。点击上方的按钮进行选择，或者从文件管理器拖放到这里。
 List/NoneFound: 没有标题包含此内容的维基。
 List/Drop: 将 TiddlyWiki 文件拖放到这里即可添加
+
+Group/Name: 分组名称
+Group/Choose: 选择维基
+Group/Rename: 重命名
+Group/RemoveHint: 维基仍保留在列表中。
+Group/Empty: 将维基拖到这里，或选择它们。
+Group/Button: 分组
+Group/ButtonHint: 将此维基放入分组
+Group/None: 无分组
 
 Earlier/Question: 找到了旧版 TiddlyDesktop 的维基列表。要导入吗？
 Earlier/Hint: $1，包括标题、图片和标签，以及您的设置。旧版 TiddlyDesktop 会保留自己的列表。您也可以稍后在设置中导入。

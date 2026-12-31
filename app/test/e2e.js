@@ -64,6 +64,19 @@ if(group === "called") {
 	process.env.XDG_DATA_HOME = path.join(WORK, "share");
 	process.argv.push("tiddlydesktop:Kochbuch%20%C3%BC.html#Pancakes%20%26%20more", SECRET);
 }
+// Two of them in a group that was folded the last time. The last one is in a group that is gone.
+const GROUPED = ["Brot", "Suppe", "Tagebuch", "Reisen", "Ideen"].map(name => "wikifile://" + path.join(WORK, name + ".html"));
+if(group === "groups") {
+	fs.mkdirSync(TIDDLERS, {recursive: true});
+	GROUPED.forEach((url, i) => {
+		fs.copyFileSync(EMPTY, url.slice(11));
+		fs.writeFileSync(path.join(TIDDLERS, i + ".tid"), "title: " + url + "\ntags: wikilist wikifile\n\n");
+		fs.writeFileSync(path.join(TIDDLERS, i + "t.tid"), "title: $:/TiddlyDesktop/Config/title/" + url + "\n\n" + path.basename(url, ".html"));
+		if(i < 2 || i === 4) { fs.writeFileSync(path.join(TIDDLERS, i + "g.tid"), "title: $:/TiddlyDesktop/Config/group/" + url + "\n\n$:/TiddlyDesktop-X/Group/" + (i < 2 ? "one" : "gone")); }
+	});
+	fs.writeFileSync(path.join(TIDDLERS, "o.tid"), "title: wikilist\nlist: " + GROUPED.map(url => "[[" + url + "]]").join(" ") + "\n\n");
+	fs.writeFileSync(path.join(TIDDLERS, "g.tid"), "title: $:/TiddlyDesktop-X/Group/one\ntags: $:/tags/TiddlyDesktop-X/Group\ncaption: Küche\nfolded: yes\n\n");
+}
 // Two wikis that open at the start, and one that is not there any more
 const DAILY = ["Täglich", "Auch", "Weg"].map(name => path.join(WORK, name + ".html"));
 if(group === "start" || group === "start-alone") {
@@ -3255,6 +3268,127 @@ async function subfolders() {
 }
 
 // Printing, the smallest window, backups, the languages of the spelling, the tray and the icons of windows
+async function groups() {
+	await until(() => shell.ready);
+	// The files in the list, those in a group with a space before them, and the groups in brackets
+	const list = () => page("[...document.querySelectorAll('.td-group, .td-wikilist-item')].map(e => e.matches('.td-group') ? '[' + (e.querySelector('.td-group-name') || {textContent: '…'}).textContent + (e.querySelector('.td-group-count') || {textContent: ''}).textContent.padStart(2) + ']' : (e.closest('.td-group') ? ' ' : '') + e.querySelector('.td-wiki-path').textContent.split(/[\\\\/]/).pop().replace('.html', '')).join()"),
+		is = async(name, wanted) => ok(name, await until(async() => await list() === wanted, 4000), await list());
+	const headOf = name => "[...document.querySelectorAll('.td-group')].find(g => (g.querySelector('.td-group-name') || {}).textContent === " + JSON.stringify(name) + ")", click = async code => { await until(() => page("!!" + code), 4000); await page(code + ".click(); 1"); },
+		// The way TiddlyWiki's own widgets hear of it
+		drag = async(from, to) => { await page("(async() => { const [a, b] = [" + from + ", " + to + "], dataTransfer = new DataTransfer(), fire = (type, node) => node.dispatchEvent(new DragEvent(type, {dataTransfer, bubbles: true, cancelable: true})); fire('dragstart', a); await new Promise(d => setTimeout(d, 30)); fire('dragenter', b); fire('dragover', b); fire('drop', b); fire('dragend', a); return 1; })()"); },
+		rowDrag = (name, to) => drag(rowOf(name), to), title = name => rowOf(name) + ".querySelector('.td-wiki-title')", head = name => headOf(name) + ".querySelector('.td-group-head')";
+	const named = async(name, key = "Enter") => {
+		await until(() => page("document.activeElement === document.querySelector('.td-group-naming input')"), 4000);
+		await win(LIST).webContents.insertText(name);
+		await until(() => page("document.querySelector('.td-group-naming input').value.endsWith(" + JSON.stringify(name) + ")"), 3000);
+		await page("document.querySelector('.td-group-naming input').dispatchEvent(new KeyboardEvent('keydown', {key: '" + key + "', keyCode: " + (key === "Enter" ? 13 : 27) + ", bubbles: true, cancelable: true})); 1");
+		return until(() => page("!document.querySelector('.td-group-naming')"), 3000);
+	};
+	await is("a folded group shows its name and how many wikis are in it, and those of a group that is gone are below", "[Küche 2],Tagebuch,Reisen,Ideen");
+	await click(headOf("Küche") + ".querySelector('.td-group-fold')");
+	await is("a click unfolds it", "[Küche 2], Brot, Suppe,Tagebuch,Reisen,Ideen");
+	ok("which is remembered", await until(() => onDisk("folded: no"), 5000));
+	ok("the next start begins with this picture", await until(() => /td-group-name[\s\S]*Brot/.test(fs.readFileSync(path.join(DATA, "wiki-list.ghost.html"), "utf8")), 5000));
+
+	// A new one
+	await click("[...document.querySelectorAll('.td-toolbar button')].find(b => b.textContent.trim() === 'Add wiki')");
+	await click("document.querySelector('.td-new-group button')");
+	ok("a new group asks for its name", await named("Unterwegs"));
+	await is("and comes after the others", "[Küche 2], Brot, Suppe,[Unterwegs 0],Tagebuch,Reisen,Ideen");
+	ok("an empty one says what to do", await page(headOf("Unterwegs") + ".querySelector('.td-group-empty').textContent") === "Drag wikis here, or choose them.");
+	await click(headOf("Unterwegs") + ".querySelector('.td-group-choose')");
+	const boxes = "[...document.querySelectorAll('.td-group-wikis .td-plugin')]";
+	ok("its wikis can be chosen from all of them", await until(() => page(boxes + ".map(b => b.querySelector('bdi').textContent + (b.querySelector('.td-plugin-version') ? ' in ' + b.querySelector('.td-plugin-version').textContent : '')).join()").then(t => t === "Brot in Küche,Ideen,Reisen,Suppe in Küche,Tagebuch"), 4000), await page(boxes + ".map(b => b.textContent).join()"));
+	for(const name of ["Reisen", "Suppe"]) { await click(boxes + ".find(b => b.querySelector('bdi').textContent === '" + name + "').querySelector('input')"); await sleep(60); }
+	await is("a wiki is in one group at the most", "[Küche 1], Brot,[Unterwegs 2], Suppe, Reisen,Tagebuch,Ideen");
+	await click(boxes + ".find(b => b.querySelector('bdi').textContent === 'Suppe').querySelector('input')");
+	await is("and out of it again", "[Küche 1], Brot,[Unterwegs 1], Reisen,Suppe,Tagebuch,Ideen");
+	ok("the list to choose from stays while one chooses", await page(boxes + ".length") === 5);
+	await page("{const i = document.querySelector('.td-group-wikis input[type=search]'); i.value = 'tAge'; i.dispatchEvent(new Event('input', {bubbles: true})); 1}");
+	ok("and can be searched", await until(async() => await page(boxes + ".map(b => b.querySelector('bdi').textContent).join()") === "Tagebuch", 3000));
+	await page("document.querySelector('.td-toolbar').click(); 1");
+	ok("a click elsewhere closes it", await until(() => page("!document.querySelector('.td-group-wikis')"), 3000));
+
+	// Dragging
+	await rowDrag("Suppe", head("Küche"));
+	await is("a wiki dropped on a group goes into it", "[Küche 2], Brot, Suppe,[Unterwegs 1], Reisen,Tagebuch,Ideen");
+	await rowDrag("Ideen", title("Brot"));
+	await is("and before the wiki that it is dropped on", "[Küche 3], Ideen, Brot, Suppe,[Unterwegs 1], Reisen,Tagebuch");
+	await rowDrag("Ideen", title("Tagebuch"));
+	await is("also out of a group", "[Küche 2], Brot, Suppe,[Unterwegs 1], Reisen,Ideen,Tagebuch");
+	await drag(head("Unterwegs"), head("Küche"));
+	await is("groups have an order, too", "[Unterwegs 1], Reisen,[Küche 2], Brot, Suppe,Ideen,Tagebuch");
+	await drag(head("Unterwegs"), title("Tagebuch"));
+	await page("(() => { const dataTransfer = new DataTransfer(); dataTransfer.setData('text/plain', 'Some text'); " + title("Brot") + ".dispatchEvent(new DragEvent('drop', {dataTransfer, bubbles: true, cancelable: true})); return 1; })()");
+	await sleep(150);
+	await is("a group on a wiki, or a text, changes nothing", "[Unterwegs 1], Reisen,[Küche 2], Brot, Suppe,Ideen,Tagebuch");
+	ok("nor does it leave anything behind", await back("$tw.wiki.getTiddlersWithTag('wikilist').length") === 5 && !await page("!!document.querySelector('.tc-dragover')"));
+	await drag(head("Unterwegs"), "document.querySelector('.td-group:last-of-type + .tc-droppable, .td-group ~ .tc-droppable')");
+	await is("a group can go to the end", "[Küche 2], Brot, Suppe,[Unterwegs 1], Reisen,Ideen,Tagebuch");
+
+	// The menu of a wiki, for those who do not drag
+	const menu = async(name, entry) => {
+		await click(rowOf(name) + ".querySelector('.td-wikilist-button-advanced')");
+		await click(rowOf(name) + ".querySelector('.td-wikilist-button-group')");
+		await until(() => page("!!document.querySelector('.td-group-menu')"), 3000);
+		const entries = await page("[...document.querySelectorAll('.td-group-menu button')].map(b => b.textContent.trim() + (b.matches('.td-selected') ? '*' : '')).join()");
+		await click("[...document.querySelectorAll('.td-group-menu button')].find(b => b.textContent.trim() === '" + entry + "')");
+		return entries;
+	};
+	const [outside, inside] = [await menu("Ideen", "Küche"), await menu("Brot", "No group")];
+	ok("the menu of a wiki has all groups", outside === "Küche,Unterwegs,New group" && inside === "Küche*,Unterwegs,No group,New group", outside + " | " + inside);
+	await is("and puts it there, where it was in the order of the list", "[Küche 2], Ideen, Suppe,[Unterwegs 1], Reisen,Brot,Tagebuch");
+	await menu("Brot", "New group");
+	ok("or into a new one", await named("Bäckerei"));
+	await is("which has it at once", "[Küche 2], Ideen, Suppe,[Unterwegs 1], Reisen,[Bäckerei 1], Brot,Tagebuch");
+
+	// Its name
+	await click(headOf("Bäckerei") + ".querySelector('.td-group-rename')");
+	await until(() => page("document.querySelector('.td-group-naming input').value === 'Bäckerei'"), 3000);
+	await named("Etwas anderes", "Escape");
+	ok("Escape leaves the name as it was", await until(() => page("!!" + headOf("Bäckerei")), 3000));
+	await click(headOf("Bäckerei") + ".querySelector('.td-group-rename')");
+	await until(() => page("document.querySelector('.td-group-naming input').value === 'Bäckerei'"), 3000);
+	// All of the old name is selected
+	await named("Bäckerei <b>&</b> $1");
+	ok("a name is only text", await until(() => page("!!" + headOf("Bäckerei <b>&</b> $1")), 3000));
+
+	// Searching goes past the groups
+	const search = text => page("{const i = document.querySelector('.td-search input'); i.value = '" + text + "'; i.dispatchEvent(new Event('input', {bubbles: true})); 1}");
+	await click(headOf("Küche") + ".querySelector('.td-group-fold')");
+	await is("folding hides the wikis", "[Küche 2],[Unterwegs 1], Reisen,[Bäckerei <b>&</b> $1 1], Brot,Tagebuch");
+	await search("Sup");
+	await is("a search finds what is in a folded group", "Suppe");
+	await search("küche");
+	await is("and all that is in a group with this name", "Ideen,Suppe");
+	await search("");
+	await is("then the groups are back", "[Küche 2],[Unterwegs 1], Reisen,[Bäckerei <b>&</b> $1 1], Brot,Tagebuch");
+
+	// A question must not wait in there
+	await back("$tw.wiki.addTiddler({title: '$:/temp/TiddlyDesktop-X/sync-link/7', wiki: " + JSON.stringify(GROUPED[1]) + ", asked: 'yes', n: '7', waiting: '0', name: 'Phone', text: 'Phone wants to sync'}); 1");
+	await is("a wiki with a question is shown in a folded group", "[Küche 2], Suppe,[Unterwegs 1], Reisen,[Bäckerei <b>&</b> $1 1], Brot,Tagebuch");
+	ok("with the question", await page("document.querySelector('.td-sync-asks').textContent.includes('Phone wants to sync')"));
+	await back("$tw.wiki.deleteTiddler('$:/temp/TiddlyDesktop-X/sync-link/7'); 1");
+	await is("until it is answered", "[Küche 2],[Unterwegs 1], Reisen,[Bäckerei <b>&</b> $1 1], Brot,Tagebuch");
+
+	// A wiki that is taken off the list and comes back
+	await click(rowOf("Reisen") + ".querySelector('.td-wikilist-button-remove')");
+	await is("a wiki can be taken off the list", "[Küche 2],[Unterwegs 0],[Bäckerei <b>&</b> $1 1], Brot,Tagebuch");
+	app.emit("second-instance", {}, [process.execPath, ".", GROUPED[3].slice(11)], WORK);
+	await is("and is in its group when it comes back", "[Küche 2],[Unterwegs 1], Reisen,[Bäckerei <b>&</b> $1 1], Brot,Tagebuch");
+
+	// Without the group
+	await click(headOf("Küche") + ".querySelector('.td-group-remove')");
+	ok("a group with wikis asks before it goes", await until(() => page("(e => !!e && e.textContent.includes('The wikis stay on the list.'))(" + headOf("Küche") + ".querySelector('.td-group-asks'))"), 3000));
+	await click("[..." + headOf("Küche") + ".querySelectorAll('button')].find(b => b.textContent === 'Cancel')");
+	ok("and stays", await until(() => page("!" + headOf("Küche") + ".querySelector('.td-group-asks')"), 3000));
+	for(let i = 0; i < 2; i++) { await click(headOf("Küche") + ".querySelector('.td-group-remove')"); await sleep(80); }
+	await is("its wikis stay on the list", "[Unterwegs 1], Reisen,[Bäckerei <b>&</b> $1 1], Brot,Ideen,Tagebuch,Suppe");
+	ok("nothing of it is left", await until(() => !onDisk("$:/TiddlyDesktop-X/Group/one"), 5000));
+	const lost = asked.filter(a => a[0] !== "close");
+	ok("without any errors", !lost.length && !await page("!!document.querySelector('.tc-alerts').children.length"), JSON.stringify(lost));
+}
+
 async function choices() {
 	await until(() => shell.ready);
 	const file = path.join(WORK, "Choices.html"), SETTINGS = "backstage://$:/TiddlyDesktop/Settings", settings = code => win(SETTINGS).webContents.executeJavaScript(code), chosen = () => shell.state.data.settings.own;
@@ -3376,7 +3510,7 @@ async function start() {
 }
 
 const GROUPS = {
-	scaled, reports, options, newer, called, passwords, touch, "touch-two": touch, website, locked, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
+	scaled, reports, options, newer, called, passwords, touch, "touch-two": touch, website, locked, subfolders, including, arriving, others, choices, start, "start-alone": start, icons, earlier, sync, "sync-folders": syncFolders, look, wikilist, groups, lifecycle, attachments, attached, choosing, folder, windows, embeds, guard, history, find, rest, unsaved, view, renew, plugins, links, writing, languages,
 	"tw5-old": async() => { for(const v of ["5.1.0", "5.1.11", "5.1.17", "5.1.22"]) { await tw5(v, fixture(v)); } },
 	"tw5-new": async() => { for(const v of ["5.1.23", "5.2.7", "5.3.6"]) { await tw5(v, fixture(v)); } await tw5("current", EMPTY); },
 	classic: async() => { for(const v of ["2.3.0", "2.4.1", "2.6.5", "2.10.2"]) { await classic(v); } }

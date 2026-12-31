@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: Додај вики-фајл
 Toolbar/AddWikiFileHint: Еден HTML-фајл што е TiddlyWiki
 Toolbar/AddWikiFolder: Додај вики-папка
 Toolbar/AddWikiFolderHint: Папка во која има фајл tiddlywiki.info
+Toolbar/NewGroup: Нова група
+Toolbar/NewGroupHint: Викијата во група може да се соберат
 Toolbar/CreateWiki: Креирај ново вики
 Toolbar/CreateWikiFile: Креирај нов вики-фајл
 Toolbar/CreateWikiFileHint: Еден HTML-фајл со TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: избриши ги неупотребените озна
 List/Empty: За почеток, додајте фајл или папка на TiddlyWiki. Кликнете на некое од копчињата погоре, или довлечете го фајлот или папката тука од вашиот менаџер за фајлови.
 List/NoneFound: Ова го нема во насловот на ниедно вики.
 List/Drop: Пуштете ги тука вашите фајлови на TiddlyWiki за да ги додадете
+
+Group/Name: Име на групата
+Group/Choose: избери викија
+Group/Rename: преименувај
+Group/RemoveHint: Викијата остануваат на списокот.
+Group/Empty: Повлечете викија тука или изберете ги.
+Group/Button: група
+Group/ButtonHint: Стави го ова вики во група
+Group/None: Без група
 
 Earlier/Question: Пронајдена е листата со викија од претходниот TiddlyDesktop. Да се преземе?
 Earlier/Hint: $1, со наслови, слики и ознаки, и вашите поставки. Претходниот TiddlyDesktop ја задржува својата листа. Ова може да се направи и подоцна во поставките.

@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: Προσθήκη αρχείου wiki
 Toolbar/AddWikiFileHint: Ένα αρχείο HTML που είναι TiddlyWiki
 Toolbar/AddWikiFolder: Προσθήκη φακέλου wiki
 Toolbar/AddWikiFolderHint: Ένας φάκελος που περιέχει ένα αρχείο tiddlywiki.info
+Toolbar/NewGroup: Νέα ομάδα
+Toolbar/NewGroupHint: Τα wiki μιας ομάδας μπορούν να συμπτυχθούν
 Toolbar/CreateWiki: Δημιουργία νέου wiki
 Toolbar/CreateWikiFile: Δημιουργία νέου αρχείου wiki
 Toolbar/CreateWikiFileHint: Ένα αρχείο HTML, με TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: διαγραφή αχρησιμοποίητων ετικ�
 List/Empty: Για να ξεκινήσεις, πρόσθεσε ένα αρχείο ή έναν φάκελο TiddlyWiki. Πάτησε ένα από τα κουμπιά παραπάνω ή σύρε εδώ το αρχείο ή τον φάκελο από τον διαχειριστή αρχείων σου.
 List/NoneFound: Κανένα wiki δεν το έχει αυτό στον τίτλο του.
 List/Drop: Άφησε εδώ τα αρχεία TiddlyWiki σου για να τα προσθέσεις
+
+Group/Name: Όνομα της ομάδας
+Group/Choose: επιλογή wiki
+Group/Rename: μετονομασία
+Group/RemoveHint: Τα wiki μένουν στη λίστα.
+Group/Empty: Σύρε wiki εδώ ή επίλεξέ τα.
+Group/Button: ομάδα
+Group/ButtonHint: Τοποθέτηση αυτού του wiki σε ομάδα
+Group/None: Καμία ομάδα
 
 Earlier/Question: Βρέθηκε η λίστα των wiki από το παλαιότερο TiddlyDesktop. Να μεταφερθεί εδώ;
 Earlier/Hint: $1, με τίτλους, εικόνες και ετικέτες, μαζί με τις ρυθμίσεις σας. Το παλαιότερο TiddlyDesktop κρατά τη λίστα του. Μπορείτε να το κάνετε και αργότερα από τις ρυθμίσεις.

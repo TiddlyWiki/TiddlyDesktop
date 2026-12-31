@@ -132,7 +132,7 @@ class BackstageWindow {
 		clearTimeout(this.timer);
 		this.timer = setTimeout(() => {
 			const search = this.container.querySelector(".td-search input"), alerts = this.container.querySelector(".tc-alerts");
-			const open = [...this.container.querySelectorAll(".tc-drop-down, .tc-block-dropdown")].some(e => e.getClientRects().length);
+			const open = [...this.container.querySelectorAll(".tc-drop-down, .tc-block-dropdown, .td-group-naming")].some(e => e.getClientRects().length);
 			if((search && search.value) || (alerts && alerts.children.length) || open) { return; }
 			// The question at the first start comes a moment later. In the picture, it would be in the way of a click on something else.
 			let {container} = this;

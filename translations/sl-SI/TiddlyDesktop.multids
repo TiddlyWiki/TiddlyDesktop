@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: Dodaj wiki datoteko
 Toolbar/AddWikiFileHint: Ena datoteka HTML, ki je TiddlyWiki
 Toolbar/AddWikiFolder: Dodaj wiki mapo
 Toolbar/AddWikiFolderHint: Mapa, v kateri je datoteka tiddlywiki.info
+Toolbar/NewGroup: Nova skupina
+Toolbar/NewGroupHint: Wikije v skupini lahko strnete
 Toolbar/CreateWiki: Ustvari nov wiki
 Toolbar/CreateWikiFile: Ustvari novo wiki datoteko
 Toolbar/CreateWikiFileHint: Ena datoteka HTML s TiddlyWikijem $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: izbriši neuporabljene oznake
 List/Empty: Za začetek dodajte datoteko ali mapo TiddlyWiki. Kliknite enega od gumbov zgoraj ali pa datoteko ali mapo povlecite sem iz upravitelja datotek.
 List/NoneFound: Noben wiki nima tega v naslovu.
 List/Drop: Spustite datoteke TiddlyWiki sem, da jih dodate
+
+Group/Name: Ime skupine
+Group/Choose: izberi wikije
+Group/Rename: preimenuj
+Group/RemoveHint: Wikiji ostanejo na seznamu.
+Group/Empty: Povlecite wikije sem ali jih izberite.
+Group/Button: skupina
+Group/ButtonHint: Daj ta wiki v skupino
+Group/None: Brez skupine
 
 Earlier/Question: Najden je bil seznam wikijev iz prejšnjega TiddlyDesktopa. Ga želite prevzeti?
 Earlier/Hint: $1, z naslovi, slikami in oznakami, ter vaše nastavitve. Prejšnji TiddlyDesktop svoj seznam obdrži. To lahko storite tudi pozneje v nastavitvah.

@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: افزودن فایل ویکی
 Toolbar/AddWikiFileHint: یک فایل HTML که خودش یک TiddlyWiki است
 Toolbar/AddWikiFolder: افزودن پوشه‌ی ویکی
 Toolbar/AddWikiFolderHint: پوشه‌ای که فایل tiddlywiki.info در آن است
+Toolbar/NewGroup: گروه جدید
+Toolbar/NewGroupHint: ویکی‌های یک گروه را می‌توان جمع کرد
 Toolbar/CreateWiki: ساختن ویکی جدید
 Toolbar/CreateWikiFile: ساختن فایل ویکی جدید
 Toolbar/CreateWikiFileHint: یک فایل HTML با TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: پاک کردن برچسب‌های بی‌استفاده
 List/Empty: برای شروع، یک فایل یا پوشه‌ی TiddlyWiki اضافه کنید. با دکمه‌های بالا آن را انتخاب کنید، یا آن را از مدیر فایل بکشید و اینجا رها کنید.
 List/NoneFound: این متن در عنوان هیچ ویکی‌ای نیست.
 List/Drop: فایل‌های TiddlyWiki را اینجا رها کنید تا اضافه شوند
+
+Group/Name: نام گروه
+Group/Choose: انتخاب ویکی‌ها
+Group/Rename: تغییر نام
+Group/RemoveHint: ویکی‌ها در فهرست می‌مانند.
+Group/Empty: ویکی‌ها را به اینجا بکشید یا انتخابشان کنید.
+Group/Button: گروه
+Group/ButtonHint: گذاشتن این ویکی در یک گروه
+Group/None: بدون گروه
 
 Earlier/Question: فهرست ویکی‌های شما از TiddlyDesktop قبلی پیدا شد. به اینجا آورده شود؟
 Earlier/Hint: $1، همراه با عنوان‌ها، تصویرها و برچسب‌ها، و تنظیمات شما. TiddlyDesktop قبلی فهرست خود را نگه می‌دارد. بعداً هم می‌توانید این کار را در تنظیمات انجام دهید.

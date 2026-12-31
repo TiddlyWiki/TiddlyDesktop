@@ -41,6 +41,7 @@ Wikis that are not on a list yet: *Add wiki*, or drag the files into the window.
 
 ## What is new
 
+- **Groups** in the wiki list: *Add wiki*, *New group*. Drag wikis onto its name, or tick them under *choose wikis*. A click on the name folds the group.
 - **Search** in the wiki list looks through the tiddlers of all your wikis, open or not.
 - **History**, on every wiki: see what has changed, and bring back a tiddler or the whole wiki.
 - **Notes** from any program with Ctrl+Alt+Space (on a Mac Cmd+Alt+Space). On the phone, share a text or a picture with TiddlyDesktop X. They wait in the inbox.

@@ -26,7 +26,7 @@ color:#333333;"><<tag>></$button>
 
 <$let
 input={{{ [<qualify '$:/temp/WikiList/search'>get[text]] }}}
-textsearch="[prefix[$:/TiddlyDesktop/Config/title/]search<input>removeprefix[$:/TiddlyDesktop/Config/title/]]"
+textsearch="[all[tiddlers]tag[wikilist]] :filter[<currentTiddler>addprefix[$:/TiddlyDesktop/Config/group/]get[text]search:caption<input>] [prefix[$:/TiddlyDesktop/Config/title/]search<input>removeprefix[$:/TiddlyDesktop/Config/title/]]"
 filtersearch="[all[tiddlers]subfilter<input>removeprefix[$:/TiddlyDesktop/Config/wiki-tags/]tag[wikilist]] ~[all[tiddlers]subfilter<input>tag[wikilist]]"
 beginfilter="["
 filter={{{ [<input>minlength[3]]:map[search<beginfilter>then<filtersearch>else<textsearch>]~"[all[tiddlers]tag[wikilist]]" }}}
@@ -34,7 +34,10 @@ empty={{{ [all[tiddlers]tag[wikilist]limit[1]then{$:/language/TiddlyDesktop/List
 >
 
 <div class={{{ td-wikilist [<input>!is[blank]then[td-searching]] +[join[ ]] }}}>
+<!-- What a search finds is one list, wherever it is -->
+<$list filter="[<input>minlength[3]]" variable="ignore" emptyMessage="{{$:/TiddlyDesktop-X/ui/groups}}">
 <$macrocall $name="list-tagged-draggable" tag="wikilist" subFilter="all[tiddlers]subfilter<filter>unique[]" itemTemplate="WikiListRow" emptyMessage="<$text text=<<empty>>/>"/>
+</$list>
 </div>
 
 {{$:/TiddlyDesktop-X/ui/found}}

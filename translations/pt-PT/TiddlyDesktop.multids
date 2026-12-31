@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: Adicionar ficheiro wiki
 Toolbar/AddWikiFileHint: Um ficheiro HTML que é uma TiddlyWiki
 Toolbar/AddWikiFolder: Adicionar pasta wiki
 Toolbar/AddWikiFolderHint: Uma pasta que contém um ficheiro tiddlywiki.info
+Toolbar/NewGroup: Novo grupo
+Toolbar/NewGroupHint: As wikis de um grupo podem ser recolhidas
 Toolbar/CreateWiki: Criar nova wiki
 Toolbar/CreateWikiFile: Criar novo ficheiro wiki
 Toolbar/CreateWikiFileHint: Um ficheiro HTML com a TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: eliminar etiquetas não usadas
 List/Empty: Para começar, adicione um ficheiro ou uma pasta TiddlyWiki. Use os botões acima, ou arraste o ficheiro ou a pasta para aqui a partir do explorador de ficheiros ou do Finder.
 List/NoneFound: Nenhuma wiki tem isto no título.
 List/Drop: Largue aqui os seus ficheiros TiddlyWiki para os adicionar
+
+Group/Name: Nome do grupo
+Group/Choose: escolher wikis
+Group/Rename: mudar o nome
+Group/RemoveHint: As wikis ficam na lista.
+Group/Empty: Arraste wikis para aqui ou escolha-as.
+Group/Button: grupo
+Group/ButtonHint: Pôr esta wiki num grupo
+Group/None: Nenhum grupo
 
 Earlier/Question: Foi encontrada a sua lista de wikis do TiddlyDesktop anterior. Trazê-la para aqui?
 Earlier/Hint: $1, com títulos, imagens e etiquetas, e as suas definições. O TiddlyDesktop anterior mantém a lista dele. Também pode fazer isto mais tarde nas definições.

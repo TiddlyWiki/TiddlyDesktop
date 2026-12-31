@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: 加入維基檔案
 Toolbar/AddWikiFileHint: 單一 HTML 檔案形式的 TiddlyWiki
 Toolbar/AddWikiFolder: 加入維基資料夾
 Toolbar/AddWikiFolderHint: 內含 tiddlywiki.info 檔案的資料夾
+Toolbar/NewGroup: 新增群組
+Toolbar/NewGroupHint: 群組中的維基可以摺疊起來
 Toolbar/CreateWiki: 建立新維基
 Toolbar/CreateWikiFile: 建立新維基檔案
 Toolbar/CreateWikiFileHint: 單一 HTML 檔案，使用 TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: 刪除未使用的標籤
 List/Empty: 請先加入 TiddlyWiki 檔案或資料夾。點擊上方的按鈕來選取，或從檔案管理員拖放到這裡。
 List/NoneFound: 沒有標題包含此內容的維基。
 List/Drop: 將 TiddlyWiki 檔案拖放到這裡即可加入
+
+Group/Name: 群組名稱
+Group/Choose: 選擇維基
+Group/Rename: 重新命名
+Group/RemoveHint: 維基仍會留在清單中。
+Group/Empty: 將維基拖到這裡，或選擇它們。
+Group/Button: 群組
+Group/ButtonHint: 將此維基放入群組
+Group/None: 無群組
 
 Earlier/Question: 找到了舊版 TiddlyDesktop 的維基列表。要匯入嗎？
 Earlier/Hint: $1，包括標題、圖片和標籤，以及您的設定。舊版 TiddlyDesktop 會保留自己的列表。您也可以稍後在設定中匯入。

@@ -154,6 +154,7 @@ command line, or in your file manager with *Open with*.
 |---|---|
 | *enable backups*, *reveal backups* | whether each save makes a copy, and where these are (for files) |
 | *open at the start* | opens this wiki whenever TiddlyDesktop X starts (on a computer) |
+| *group* | the group this wiki is in, or a new one |
 | *links* | which wikis link to this one, and to which it links |
 | *plugins* | plugins, themes and languages for this wiki. A number says how many can be updated |
 | *sync* | keeps it the same on several devices |
@@ -161,7 +162,14 @@ command line, or in your file manager with *Open with*.
 | *website* | makes web pages of the wiki, see [A website from a wiki](#a-website-from-a-wiki). Not for Classic |
 | Host, Port, Credentials, Readers, Writers | lets browsers on other devices use this wiki folder, see below |
 
-Drag the wikis to put them in another order. The search field finds wikis by their title and also takes a [filter](https://tiddlywiki.com/#Filters), such as `[tag[Work]]`. Below the list it shows
+**Groups.** *Add wiki → New group* puts wikis together under a name. A click on the name folds the group, so that a long list becomes a short one.
+
+- **Putting wikis in:** drag them onto the group, tick them under *choose wikis*, or use *advanced → group* of a wiki. Each wiki is in one group at the most. For everything else there are tags.
+- **The order:** groups come first, and can be dragged like wikis. Below them are the wikis that are in no group.
+- **A folded group** still shows a wiki that has a question for you, such as another device that wants to sync it.
+- **Removing a group** leaves its wikis on the list.
+
+Drag the wikis to put them in another order. The search field finds wikis by their title, or by the name of their group, and also takes a [filter](https://tiddlywiki.com/#Filters), such as `[tag[Work]]`. Below the list it shows
 what it has found in the tiddlers.
 
 **A wiki folder for other devices.** As long as a wiki folder is open, any browser can use it if you give it a *Port*. `127.0.0.1` as the *Host* is only for this computer, `0.0.0.0` for the
@@ -364,6 +372,7 @@ The app is the same program, with the same wiki list and the same code for savin
 - **Pull a wiki down at its top** for the panel: find, size, links to tiddlers. It has no button, so that the wiki has the whole screen.
 - **Notes:** share a text or a picture from any app, use the *New note* widget, or press the icon of the app for a moment.
 - **While writing,** hold your finger on the text to link to another wiki.
+- **To drag something,** such as a wiki in the list or a tiddler in a sorted list, hold your finger on it for a moment and then move it.
 - **Fullscreen** covers the whole screen, also the bar with the clock.
 - **Links to files:** texts and pictures are shown in a window of the app. A PDF or another document opens in the app that you have for it, which can read this one file and no other.
 - **Fingerprint or face:** an encrypted wiki can open with that, if you tick it where the wiki asks for its password. It needs Android 9 or newer, and a finger or face in Android's settings that Android takes to be safe enough for keys.

@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: إضافة ملف ويكي
 Toolbar/AddWikiFileHint: ملف HTML واحد هو TiddlyWiki
 Toolbar/AddWikiFolder: إضافة مجلد ويكي
 Toolbar/AddWikiFolderHint: مجلد يحتوي على ملف tiddlywiki.info
+Toolbar/NewGroup: مجموعة جديدة
+Toolbar/NewGroupHint: يمكن طي الويكيات الموجودة في مجموعة
 Toolbar/CreateWiki: إنشاء ويكي جديد
 Toolbar/CreateWikiFile: إنشاء ملف ويكي جديد
 Toolbar/CreateWikiFileHint: ملف HTML واحد، مع TiddlyWiki $1
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: حذف الوسوم غير المستخدمة
 List/Empty: للبدء، أضف ملف TiddlyWiki أو مجلد TiddlyWiki. انقر على الأزرار أعلاه لاختياره، أو اسحبه من مدير الملفات وأفلته هنا.
 List/NoneFound: لا يوجد ويكي يحتوي عنوانه على هذا النص.
 List/Drop: أفلت ملفات TiddlyWiki هنا لإضافتها
+
+Group/Name: اسم المجموعة
+Group/Choose: اختيار الويكيات
+Group/Rename: إعادة التسمية
+Group/RemoveHint: تبقى الويكيات في القائمة.
+Group/Empty: اسحب الويكيات إلى هنا، أو اخترها.
+Group/Button: المجموعة
+Group/ButtonHint: وضع هذا الويكي في مجموعة
+Group/None: بلا مجموعة
 
 Earlier/Question: عُثر على قائمة الويكيات من TiddlyDesktop السابق. هل تريد نقلها إلى هنا؟
 Earlier/Hint: $1، مع العناوين والصور والوسوم وإعداداتك. يحتفظ TiddlyDesktop السابق بقائمته. يمكنك أيضًا فعل ذلك لاحقًا من الإعدادات.

@@ -12,6 +12,8 @@ Toolbar/AddWikiFile: Add wiki file
 Toolbar/AddWikiFileHint: One HTML file that is a TiddlyWiki
 Toolbar/AddWikiFolder: Add wiki folder
 Toolbar/AddWikiFolderHint: A folder that contains a tiddlywiki.info file
+Toolbar/NewGroup: New group
+Toolbar/NewGroupHint: Wikis in a group can be folded away
 Toolbar/CreateWiki: Create new wiki
 Toolbar/CreateWikiFile: Create new wiki file
 Toolbar/CreateWikiFileHint: One HTML file, with TiddlyWiki $1
@@ -33,6 +35,15 @@ List/DeleteUnusedTags: delete unused tags
 List/Empty: Add a TiddlyWiki file or folder to get started. Click the buttons above to browse, or drag and drop from your file Explorer/Finder
 List/NoneFound: No wiki has this in its title.
 List/Drop: Drop your TiddlyWiki files here to add them
+
+Group/Name: Name of the group
+Group/Choose: choose wikis
+Group/Rename: rename
+Group/RemoveHint: The wikis stay on the list.
+Group/Empty: Drag wikis here, or choose them.
+Group/Button: group
+Group/ButtonHint: Put this wiki into a group
+Group/None: No group
 
 Earlier/Question: Your wiki list from the earlier TiddlyDesktop was found. Take it over?
 Earlier/Hint: $1, with titles, pictures and tags, and your settings. The earlier TiddlyDesktop keeps its list. You can also do this later in the settings.

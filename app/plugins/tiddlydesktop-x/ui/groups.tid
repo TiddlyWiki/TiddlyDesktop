@@ -1,0 +1,125 @@
+title: $:/TiddlyDesktop-X/ui/groups
+
+\whitespace trim
+\function td.group-of(wiki) [<wiki>addprefix[$:/TiddlyDesktop/Config/group/]get[text]tag[$:/tags/TiddlyDesktop-X/Group]]
+\function td.in-group(group) [all[tiddlers]tag[wikilist]] :filter[<currentTiddler>addprefix[$:/TiddlyDesktop/Config/group/]get[text]match<group>]
+\function td.without-group() [all[tiddlers]tag[wikilist]] :filter[function[td.group-of],<currentTiddler>count[]match[0]]
+<!-- Wikis that have a question are shown in a folded group, too -->
+\function td.asking() [all[tiddlers]prefix[$:/temp/TiddlyDesktop-X/sync-link/]field:asked[yes]get[wiki]] [all[tiddlers]prefix[$:/temp/TiddlyDesktop-X/sync-link/]has[waiting]!field:waiting[0]get[wiki]] [all[tiddlers]prefix[$:/temp/TiddlyDesktop-X/update/]removeprefix[$:/temp/TiddlyDesktop-X/update/]]
+\function td.asking-inside() [enlist<inside>] :intersection[enlist<asking>]
+\function td.shown() [enlist<inside>] :filter[<folded>!match[yes]] :else[function[td.asking-inside]]
+\function td.title-of(wiki) [<wiki>addprefix[$:/TiddlyDesktop/Config/title/]get[text]] :else[<wiki>split[/]last[]]
+\define say(key) <$text text={{$:/language/TiddlyDesktop/Group/$key$}}/>
+\function td.matches(wiki,query) [<query>match[]] :else[function[td.title-of],<wiki>addsuffix[ ]addsuffix<wiki>lowercase[]search:title:literal<query>]
+<!-- What is dropped is a wiki, or another group -->
+\procedure drop-on-wiki() <$action-sendmessage $message="tiddlydesktop-x-group-drop" $param=<<actionTiddler>> into=<<group>> before=<<currentTiddler>>/>
+\procedure drop-on-group() <$action-sendmessage $message="tiddlydesktop-x-group-drop" $param=<<actionTiddler>> into=<<group>> place=<<group>>/>
+\procedure drop-at-end() <$action-sendmessage $message="tiddlydesktop-x-group-drop" $param=<<actionTiddler>> into=<<group>>/>
+\procedure drop-after-groups() <$action-sendmessage $message="tiddlydesktop-x-group-drop" $param=<<actionTiddler>> into="" place="last"/>
+\procedure group-name(group) <$text text={{{ [<group>get[caption]!is[blank]] :else[{$:/language/TiddlyDesktop/Toolbar/NewGroup}] }}}/>
+
+\procedure rows(filter)
+<$list filter=<<filter>>>
+<div class="tc-menu-list-item">
+<$droppable actions=<<drop-on-wiki>>>
+<div class="tc-droppable-placeholder"/>
+<div><$transclude tiddler="WikiListRow"/></div>
+</$droppable>
+</div>
+</$list>
+\end
+
+\procedure end(actions)
+<$droppable actions=<<actions>>>
+<div class="tc-droppable-placeholder"/>
+<div class="td-end"/>
+</$droppable>
+\end
+
+\procedure choose()
+<$let query={{{ [{$:/temp/TiddlyDesktop-X/group-search}trim[]lowercase[]] }}}>
+<div class="tc-drop-down td-plugins td-group-wikis tc-popup-keep">
+<div class="td-plugins-head"><$edit-text tiddler="$:/temp/TiddlyDesktop-X/group-search" tag="input" type="search" default="" placeholder={{$:/language/TiddlyDesktop/List/SearchPlaceholder}}/></div>
+<div class="td-plugins-list">
+<$list filter="[all[tiddlers]tag[wikilist]] :filter[function[td.matches],<currentTiddler>,<query>] :sort:string[function[td.title-of],<currentTiddler>]">
+<div class="td-plugin">
+<$checkbox filter="[function[td.group-of],<currentTiddler>match<group>]" checkactions="""<$action-sendmessage $message="tiddlydesktop-x-group-put" $param=<<currentTiddler>> into=<<group>>/>""" uncheckactions="""<$action-sendmessage $message="tiddlydesktop-x-group-put" $param=<<currentTiddler>>/>""">
+<bdi><$text text={{{ [function[td.title-of],<currentTiddler>] }}}/></bdi>
+<span class="tc-muted td-plugin-text"><bdi dir="ltr"><$text text={{{ [<currentTiddler>split[://]butfirst[]join[://]] }}}/></bdi></span>
+</$checkbox>
+<$list filter="[function[td.group-of],<currentTiddler>!match<group>]" variable="other"><span class="tc-muted td-plugin-version"><$transclude $variable="group-name" group=<<other>>/></span></$list>
+</div>
+</$list>
+</div>
+</div>
+</$let>
+\end
+
+\procedure name-it()
+\define done() <$action-sendmessage $message="tiddlydesktop-x-group-named" $param=<<group>>/>
+\define cancel() <$action-deletetiddler $tiddler=<<naming>>/>
+<div class="td-group-head td-group-naming">
+<$keyboard key="enter" actions=<<done>>><$keyboard key="escape" actions=<<cancel>>>
+<$edit-text tiddler=<<naming>> tag="input" default="" focus="yes" placeholder={{$:/language/TiddlyDesktop/Group/Name}}/>
+</$keyboard></$keyboard>
+<$button actions=<<done>> class="td-button td-primary"><$text text={{$:/language/TiddlyDesktop/Common/OK}}/></$button>
+<$button actions=<<cancel>> class="td-button"><$text text={{$:/language/TiddlyDesktop/Common/Cancel}}/></$button>
+</div>
+\end
+
+\procedure head()
+<$draggable tiddler=<<group>> class="td-group-head">
+<$button class="tc-btn-invisible td-group-fold">
+<$action-setfield $tiddler=<<group>> folded={{{ [<folded>match[yes]then[no]else[yes]] }}} $timestamp="no"/>
+<span class="td-group-arrow">{{$:/core/images/down-arrow}}</span>
+<bdi class="td-group-name"><$transclude $variable="group-name" group=<<group>>/></bdi>
+<span class="td-group-count"><$count filter="[enlist<inside>]"/></span>
+</$button>
+<$list filter="[<removing>is[tiddler]]" variable="ignore" emptyMessage="""
+<div class="td-group-tools">
+<$button popup=<<choosing>> class="tc-btn-invisible td-button td-group-choose"><<say Choose>></$button>
+<$button class="tc-btn-invisible td-button td-group-rename"><$action-setfield $tiddler=<<naming>> text={{{ [<group>get[caption]] }}}/><<say Rename>></$button>
+<$button message="tiddlydesktop-x-group-remove" param=<<group>> tooltip={{$:/language/TiddlyDesktop/Group/RemoveHint}} class="tc-btn-invisible td-button td-group-remove"><$text text={{$:/language/TiddlyDesktop/Row/Remove}}/></$button>
+</div>
+""">
+<div class="td-group-tools td-group-asks">
+<span class="tc-muted"><<say RemoveHint>></span>
+<$button message="tiddlydesktop-x-group-remove" param=<<group>> class="tc-btn-invisible td-button td-group-remove"><$text text={{$:/language/TiddlyDesktop/Row/Remove}}/></$button>
+<$button class="tc-btn-invisible td-button"><$action-deletetiddler $tiddler=<<removing>>/><$text text={{$:/language/TiddlyDesktop/Common/Cancel}}/></$button>
+</div>
+</$list>
+</$draggable>
+\end
+
+<div class="tc-tagged-draggable-list">
+<$set name="asking" filter="[function[td.asking]]">
+<$list filter="[all[tiddlers]tag[$:/tags/TiddlyDesktop-X/Group]]" variable="group">
+<$set name="inside" filter="[function[td.in-group],<group>]">
+<$let folded={{{ [<group>get[folded]] }}} naming={{{ [<group>addprefix[$:/temp/TiddlyDesktop-X/group-name/]] }}} removing={{{ [<group>addprefix[$:/temp/TiddlyDesktop-X/group-remove/]] }}} choosing={{{ [<group>addprefix[$:/state/popup/group/]] }}}>
+<div class={{{ td-group [<folded>match[yes]then[td-folded]] +[join[ ]] }}}>
+<$droppable class="td-group-drop" actions=<<drop-on-group>>>
+<div class="tc-droppable-placeholder"/>
+<$list filter="[<naming>is[tiddler]]" variable="ignore" emptyMessage="<<head>>"><<name-it>></$list>
+</$droppable>
+<$reveal type="popup" state=<<choosing>> class="td-plugins-popup td-group-popup"><<choose>></$reveal>
+<div class="td-group-wikilist">
+<$transclude $variable="rows" filter="[function[td.shown]]"/>
+<$list filter="[<folded>!match[yes]]" variable="ignore">
+<$list filter="[enlist<inside>count[]match[0]]" variable="ignore"><div class="td-group-empty tc-muted"><<say Empty>></div></$list>
+<$transclude $variable="end" actions=<<drop-at-end>>/>
+</$list>
+</div>
+</div>
+</$let>
+</$set>
+</$list>
+</$set>
+<$list filter="[all[tiddlers]tag[$:/tags/TiddlyDesktop-X/Group]limit[1]]" variable="ignore">
+<$transclude $variable="end" actions=<<drop-after-groups>>/>
+</$list>
+<$let group="">
+<$transclude $variable="rows" filter="[function[td.without-group]]"/>
+<$list filter="[all[tiddlers]tag[wikilist]count[]match[0]]" variable="ignore"><$text text=<<empty>>/></$list>
+<$transclude $variable="end" actions=<<drop-at-end>>/>
+</$let>
+</div>

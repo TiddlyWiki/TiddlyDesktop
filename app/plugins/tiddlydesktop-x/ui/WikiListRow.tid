@@ -85,6 +85,7 @@ title: WikiListRow
 <$checkbox tiddler="""$:/TiddlyDesktop/Config/open-at-start/$(currentTiddler)$""" field="text" checked="yes" unchecked="no" default="no"> <$text text={{$:/language/TiddlyDesktop/Advanced/AtStart}}/></$checkbox>
 </div>
 </$list>
+{{||$:/TiddlyDesktop-X/ui/group}}
 <div class="td-wiki-toolbar-item">
 <$button message="tiddlydesktop-x-links" param=<<currentTiddler>> tooltip={{$:/language/TiddlyDesktop/Advanced/LinksHint}} class="tc-btn-invisible td-button td-wikilist-button-links">
 <$text text={{$:/language/TiddlyDesktop/Advanced/Links}}/>

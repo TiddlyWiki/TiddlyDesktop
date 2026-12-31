@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: Wiki ファイルを追加
 Toolbar/AddWikiFileHint: 1 つの HTML ファイルになっている TiddlyWiki
 Toolbar/AddWikiFolder: Wiki フォルダーを追加
 Toolbar/AddWikiFolderHint: tiddlywiki.info ファイルを含むフォルダー
+Toolbar/NewGroup: 新しいグループ
+Toolbar/NewGroupHint: グループ内の Wiki は折りたためます
 Toolbar/CreateWiki: 新しい Wiki を作成
 Toolbar/CreateWikiFile: 新しい Wiki ファイルを作成
 Toolbar/CreateWikiFileHint: 1 つの HTML ファイル（TiddlyWiki $1）
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: 使われていないタグを削除
 List/Empty: まず TiddlyWiki のファイルかフォルダーを追加してください。上のボタンから選ぶか、ファイルマネージャーからここにドラッグ＆ドロップします。
 List/NoneFound: この文字列をタイトルに含む Wiki はありません。
 List/Drop: TiddlyWiki ファイルをここにドロップすると追加されます
+
+Group/Name: グループの名前
+Group/Choose: Wiki を選ぶ
+Group/Rename: 名前を変更
+Group/RemoveHint: Wiki は一覧に残ります。
+Group/Empty: ここに Wiki をドラッグするか、選んでください。
+Group/Button: グループ
+Group/ButtonHint: この Wiki をグループに入れる
+Group/None: グループなし
 
 Earlier/Question: 以前の TiddlyDesktop の Wiki 一覧が見つかりました。引き継ぎますか?
 Earlier/Hint: $1 (タイトル、画像、タグを含む) と設定を引き継ぎます。以前の TiddlyDesktop の一覧はそのまま残ります。後から設定で引き継ぐこともできます。

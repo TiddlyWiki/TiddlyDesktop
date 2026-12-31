@@ -8,6 +8,8 @@ Toolbar/AddWikiFile: ਵਿਕੀ ਫ਼ਾਈਲ ਸ਼ਾਮਲ ਕਰੋ
 Toolbar/AddWikiFileHint: ਇੱਕ HTML ਫ਼ਾਈਲ, ਜੋ TiddlyWiki ਹੈ
 Toolbar/AddWikiFolder: ਵਿਕੀ ਫੋਲਡਰ ਸ਼ਾਮਲ ਕਰੋ
 Toolbar/AddWikiFolderHint: ਇੱਕ ਫੋਲਡਰ, ਜਿਸ ਵਿੱਚ tiddlywiki.info ਫ਼ਾਈਲ ਹੈ
+Toolbar/NewGroup: ਨਵਾਂ ਸਮੂਹ
+Toolbar/NewGroupHint: ਸਮੂਹ ਦੀਆਂ ਵਿਕੀਆਂ ਸਮੇਟੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ
 Toolbar/CreateWiki: ਨਵੀਂ ਵਿਕੀ ਬਣਾਓ
 Toolbar/CreateWikiFile: ਨਵੀਂ ਵਿਕੀ ਫ਼ਾਈਲ ਬਣਾਓ
 Toolbar/CreateWikiFileHint: ਇੱਕ HTML ਫ਼ਾਈਲ, TiddlyWiki $1 ਨਾਲ
@@ -29,6 +31,15 @@ List/DeleteUnusedTags: ਅਣਵਰਤੇ ਟੈਗ ਮਿਟਾਓ
 List/Empty: ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੋਈ TiddlyWiki ਫ਼ਾਈਲ ਜਾਂ ਫੋਲਡਰ ਸ਼ਾਮਲ ਕਰੋ। ਉੱਪਰ ਦਿੱਤੇ ਕਿਸੇ ਬਟਨ ’ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਉਸਨੂੰ ਚੁਣੋ ਜਾਂ ਆਪਣੇ ਫ਼ਾਈਲ ਪ੍ਰਬੰਧਕ ਤੋਂ ਘਸੀਟ ਕੇ ਇੱਥੇ ਛੱਡੋ।
 List/NoneFound: ਕਿਸੇ ਵੀ ਵਿਕੀ ਦੇ ਸਿਰਲੇਖ ਵਿੱਚ ਇਹ ਨਹੀਂ ਹੈ।
 List/Drop: ਆਪਣੀਆਂ TiddlyWiki ਫ਼ਾਈਲਾਂ ਸ਼ਾਮਲ ਕਰਨ ਲਈ ਉਹਨਾਂ ਨੂੰ ਇੱਥੇ ਛੱਡੋ
+
+Group/Name: ਸਮੂਹ ਦਾ ਨਾਂ
+Group/Choose: ਵਿਕੀਆਂ ਚੁਣੋ
+Group/Rename: ਨਾਂ ਬਦਲੋ
+Group/RemoveHint: ਵਿਕੀਆਂ ਸੂਚੀ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ।
+Group/Empty: ਵਿਕੀਆਂ ਇੱਥੇ ਖਿੱਚੋ, ਜਾਂ ਉਹਨਾਂ ਨੂੰ ਚੁਣੋ।
+Group/Button: ਸਮੂਹ
+Group/ButtonHint: ਇਸ ਵਿਕੀ ਨੂੰ ਕਿਸੇ ਸਮੂਹ ਵਿੱਚ ਰੱਖੋ
+Group/None: ਕੋਈ ਸਮੂਹ ਨਹੀਂ
 
 Earlier/Question: ਪਹਿਲਾਂ ਵਾਲੇ TiddlyDesktop ਦੀ ਤੁਹਾਡੀ ਵਿਕੀ ਸੂਚੀ ਮਿਲੀ ਹੈ। ਕੀ ਇਸ ਨੂੰ ਇੱਥੇ ਲਿਆਉਣਾ ਹੈ?
 Earlier/Hint: $1, ਸਿਰਲੇਖਾਂ, ਤਸਵੀਰਾਂ ਅਤੇ ਟੈਗਾਂ ਸਮੇਤ, ਅਤੇ ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ। ਪਹਿਲਾਂ ਵਾਲੇ TiddlyDesktop ਦੀ ਸੂਚੀ ਉੱਥੇ ਹੀ ਰਹਿੰਦੀ ਹੈ। ਇਹ ਬਾਅਦ ਵਿੱਚ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਵੀ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।
