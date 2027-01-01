@@ -25,7 +25,7 @@
     "tiddlywiki": "github:TiddlyWiki/TiddlyWiki5#04a672b134675a054a9c87b0b6e19ef9662fe4ed"
   },
   "devDependencies": {
-    "electron": "45.8.2",
+    "electron": "45.8.3",
     "electron-builder": "^26.0.0"
   },
   "build": {
