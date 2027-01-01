@@ -187,7 +187,7 @@ exports.startup = function() {
 	const badge = (url, {updates}) => updates ? put({title: UPDATES + url, text: String(updates)}) : wiki.deleteTiddler(UPDATES + url);
 	let listing = 0;
 	async function listPlugins(url, why = "") {
-		const id = ++listing, same = fieldsOf(PLUGINS).wiki === url, waiting = new Map(same ? items().filter(f => f.chosen !== f.installed).map(f => [f.plugin, f.chosen]) : []);
+		const id = ++listing, same = fieldsOf(PLUGINS).wiki === url, waiting = new Map(same && isOpen(OPEN, url) ? items().filter(f => f.chosen !== f.installed).map(f => [f.plugin, f.chosen]) : []);
 		if(!same) {
 			clear("plugins");
 			put({title: PLUGINS, wiki: url, text: "looking"});
@@ -237,13 +237,16 @@ exports.startup = function() {
 	const countOpen = () => Promise.all(openIn(ADVANCED).map(countPlugins));
 	on("plugin-update", title => changePlugins(title ? [title] : items().filter(f => f.newer === "yes" && f.later === "no").map(f => f.plugin), []));
 	on("plugin-apply", () => changePlugins(items().filter(f => f.chosen === "yes" && f.installed === "no").map(f => f.plugin), items().filter(f => f.chosen === "no" && f.installed === "yes").map(f => f.plugin)));
-	on("plugin-cancel", () => { items().filter(f => f.chosen !== f.installed).forEach(f => put(Object.assign({}, f, {chosen: f.installed}))); needed(); });
+	const callOff = () => { items().filter(f => f.chosen !== f.installed).forEach(f => put(Object.assign({}, f, {chosen: f.installed}))); needed(); };
+	on("plugin-cancel", callOff);
 	// The question is above the list of plugins
 	on("ask-update", url => { put({title: UPDATE + url, text: "ask"}); $tw.popup.cancel(1); setTimeout(() => listed(".td-wiki-panel"), 100); });
 	wiki.addEventListener("change", changes => {
 		const titles = Object.keys(changes), opened = prefix => titles.filter(t => t.startsWith(prefix) && wiki.getTiddlerText(t)).map(t => t.slice(prefix.length));
 		for(const url of opened(OPEN)) { listPlugins(url).then(() => setTimeout(() => listed(".td-plugins"), 50)); }
 		opened(ADVANCED).forEach(countPlugins);
+		// Closing the list calls off what has been chosen in it, just as its button does
+		if(titles.some(t => t.startsWith(OPEN) && !wiki.getTiddlerText(t) && t.slice(OPEN.length) === fieldsOf(PLUGINS).wiki) && fieldsOf(PLUGINS).text !== "working") { callOff(); }
 		const chosen = titles.filter(t => t.startsWith(ITEM));
 		if(chosen.length && fieldsOf(PLUGINS).text === "") { needed(chosen); }
 	});

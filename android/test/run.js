@@ -1330,6 +1330,11 @@ const groups = {
 		await idle();
 		await press("(" + item("Markdown") + ").querySelector('input')");
 		await until(async() => /\(1\)/.test(await foot()), 4000);
+		await press("document.body");
+		await until(() => page("!" + LISTED), 3000);
+		ok("closing the list calls off what was chosen", await choosing(url) && await idle() && !await page("(" + item("Markdown") + ").querySelector('input').checked") && await foot() === "", await foot());
+		await press("(" + item("Markdown") + ").querySelector('input')");
+		await until(async() => /\(1\)/.test(await foot()), 4000);
 		await press("document.querySelector('.td-plugins-foot .td-primary')");
 		ok("and another one put in", await until(() => !!of(one).get("$:/plugins/tiddlywiki/markdown"), 40000), await foot());
 		await idle();

@@ -585,6 +585,20 @@ async function wikilist() {
 		const TAGS = "$:/TiddlyDesktop/Config/wiki-tags/", cloud = () => page("[...document.querySelectorAll('.td-tags .tc-tag-label')].map(e => e.textContent.trim()).join()");
 		await back("$tw.wiki.addTiddler({title: '" + TAGS + "a', tags: ['Zebra', 'birne']}); $tw.wiki.addTiddler({title: '" + TAGS + "b', tags: ['Ärmel', 'Zebra', 'Apfel']}); 1");
 		ok("the tags below the search field are in the order of their names", await until(async() => await cloud() === "Apfel,Ärmel,birne,Zebra", 2000), await cloud());
+		// Coloured as TiddlyWiki colours them everywhere: by the tiddler of that name, with a text that can be read on it
+		const colours = (name, where = ".td-tags") => page("(e => { if(!e) { return ''; } const s = getComputedStyle(e); return [s.backgroundColor, s.color, s.fill].join(' ').replace(/rgb/g, ''); })([...document.querySelectorAll('" + where + " .tc-tag-label')].find(e => e.textContent.trim() === '" + name + "'))"),
+			coloured = async(what, name, wanted, where) => ok(what, await until(async() => await colours(name, where) === wanted, 2000), await colours(name, where));
+		await coloured("a tag without a tiddler has the colour of the palette", "Apfel", "(238, 204, 102) (51, 51, 51) (51, 51, 51)");
+		await back("$tw.wiki.addTiddler({title: 'Zebra', color: '#102040'}); $tw.wiki.addTiddler({title: 'Ärmel', color: 'lightyellow'}); $tw.wiki.addTiddler({title: 'birne', text: 'no colour'}); 1");
+		await coloured("a tag with a tiddler has the colour of that, and a light text on a dark one", "Zebra", "(16, 32, 64) (255, 255, 255) (255, 255, 255)");
+		await coloured("and a dark text on a light one", "Ärmel", "(255, 255, 224) (51, 51, 51) (51, 51, 51)");
+		await coloured("without a colour it stays as it is", "birne", "(238, 204, 102) (51, 51, 51) (51, 51, 51)");
+		await back("$tw.wiki.addTiddler({title: '$:/TiddlyDesktop/Config/wiki-tags/' + " + JSON.stringify(url) + ", tags: ['Zebra']}); 1");
+		await coloured("the same as at the entry of a wiki", "Zebra", "(16, 32, 64) (255, 255, 255) (255, 255, 255)", ".td-wikilist .tc-edit-tags");
+		await back("$tw.wiki.addTiddler({title: 'Zebra', color: '#f0f0f0'}); $tw.wiki.addTiddler({title: 'probe-palette', type: 'application/x-tiddler-dictionary', text: 'foreground: #eeeeee\\nbackground: #222222\\ntag-background: #553300'}); $tw.wiki.addTiddler({title: '$:/palette', text: 'probe-palette'}); 1");
+		await coloured("another colour is there at once, and in a dark palette the text is its dark one", "Zebra", "(240, 240, 240) (34, 34, 34) (34, 34, 34)");
+		await coloured("there the others are light on dark", "Apfel", "(85, 51, 0) (238, 238, 238) (238, 238, 238)");
+		await back("for(const t of ['Zebra', 'Ärmel', 'birne', 'probe-palette', '$:/palette', '$:/TiddlyDesktop/Config/wiki-tags/' + " + JSON.stringify(url) + "]) { $tw.wiki.deleteTiddler(t); } 1");
 		await back("for(const t of ['a', 'b']) { $tw.wiki.deleteTiddler('" + TAGS + "' + t); } 1");
 		ok("without tags in the list there is no arrow to choose one", !await seesArrow());
 		await back("$tw.wiki.addTiddler({title: '$:/TiddlyDesktop/Config/wiki-tags/wikifile://" + JSON.stringify(three).slice(1, -1) + "', tags: ['Garten', 'Arbeit']}); 1");
@@ -1095,7 +1109,7 @@ async function arriving() {
 	ok("nor one that somebody is writing", await textIn(r, "A") === "a 3" && await same(r));
 	await js(r, "$tw.wiki.deleteTiddler(\"Draft of 'A'\"); $tw.wiki.addTiddler({title: '$:/StoryList', list: ['A', 'C']}); 1");
 	await saveNow(r);
-	ok("until that is over", await wait(r, "A", "a 4") && await same(r));
+	ok("until that is over", await wait(r, "A", "a 4") && await same(r), JSON.stringify([await textIn(r, "A"), await same(r), await dirty(r), r.guard.stale]));
 	ok("all of it without a question", asked.length === said, JSON.stringify(asked.slice(said)));
 	// Settings and plugins
 	await until(async() => !await dirty(r) && !r.guard.stale, 4000);
@@ -1840,6 +1854,24 @@ async function plugins() {
 	ok("and says how much is going to change", await until(async() => /Apply changes \((?:[2-9])\)/.test(await foot()), 3000), await foot());
 	await press("[...document.querySelectorAll('.td-plugins-foot button')][1]");
 	ok("which can be called off", await until(async() => await foot() === "" && !await ticked("CodeMirror Close Brackets"), 4000), await foot());
+	// Opened again, nothing of it is left, however it was called off. With a real mouse, as what is under it is what closes the list.
+	const mouse = async what => {
+		const at = await page("(e => { e.scrollIntoView({block: 'center'}); const b = e.getBoundingClientRect(); return {x: Math.round(b.left + Math.min(b.width, 40) / 2), y: Math.round(b.top + b.height / 2)}; })(" + what + ")");
+		for(const type of ["mouseDown", "mouseUp"]) { win(LIST).webContents.sendInputEvent(Object.assign({type, button: "left", clickCount: 1}, at)); }
+	};
+	const PLUGINS = rowOf("Neu") + ".querySelector('.td-wikilist-button-plugins')", chosen = () => page("[...document.querySelectorAll('.td-plugin')].filter(p => /^(Markdown|CodeMirror)/.test(p.innerText.trim()) && p.querySelector('input').checked).length"), closed = () => until(() => page("!" + LISTED), 3000);
+	for(const [how, leave] of [["with the button", () => mouse("[...document.querySelectorAll('.td-plugins-foot button')][1]")], ["by a click beside the list", () => mouse("document.querySelector('.td-wikilist-button-open, .td-wikilist h2, .td-title, body')")], ["with the button of the list", () => mouse(PLUGINS)]]) {
+		for(const name of ["Markdown", "CodeMirror Close Brackets"]) { await mouse("(" + item(name) + ").querySelector('input')"); await until(() => ticked(name), 3000); }
+		const before = await chosen();
+		await leave();
+		await sleep(300);
+		if(await page("!!" + LISTED)) { await mouse(PLUGINS); await closed(); }
+		await advanced("Neu");
+		await mouse(PLUGINS);
+		await until(() => page("document.querySelectorAll('.td-plugin').length > 5"), 15000);
+		await idle();
+		ok("nothing is left of it after it was opened again, called off " + how, before >= 3 && await until(async() => await chosen() === 0, 1500) && await foot() === "", before + ", " + await chosen() + ", " + await foot());
+	}
 	await tick("Groundwork");
 	ok("taking out what another one needs says so", await until(() => page("/Needed by Tool/.test(" + item("Groundwork") + ".innerText)"), 4000), await page(item("Groundwork") + ".innerText"));
 	await tick("Tool");
@@ -2230,6 +2262,14 @@ async function suggesting() {
 	key(n, "Enter");
 	ok("a link of the wrong kind becomes the right one", await gone(n) && await text() === "[ext[so|tiddlydesktop:Cook%20book.html#Pancakes]]", await text());
 	await clear();
+	// A field that shows its text counts as what it shows, and not as what has been typed there before something else emptied it
+	type(n, "[[so|tiddlydesktop:cook#pan");
+	await until(async() => (await rows(n)).includes("Pancakes"), 5000);
+	await clear();
+	type(n, "c");
+	await sleep(700);
+	ok("a field that has been emptied has no list for what was in it", !bar(n) && await text() === "c", await rows(n));
+	await clear();
 	type(n, "tiddlydesktop:cook#$:/");
 	ok("system tiddlers only for somebody who asks for them", await until(async() => (await rows(n)).includes("$:/state/pan"), 4000), await rows(n));
 	key(n, "Escape");
@@ -2313,8 +2353,15 @@ async function suggesting() {
 	key(m, "Enter");
 	type(m, "See tiddlydesktop:cook");
 	ok("CodeMirror: the wikis are offered", await shows(m, "My recipes"), await rows(m));
-	const spot = bar(m).view.getBounds(), caret = await js(m, "(c => ({x: c.charCoords({line: 1, ch: 4}, 'window').left, y: c.cursorCoords(null, 'window').bottom, top: c.cursorCoords(null, 'window').top}))(document.querySelector('.CodeMirror').CodeMirror)");
-	ok("CodeMirror: beside the line", Math.abs(spot.x - caret.x) < 20 && (Math.abs(spot.y - caret.y) < 20 || Math.abs(spot.y + spot.height - caret.top) < 20), JSON.stringify([spot, caret]));
+	// The editor can move without any event, for example while the page is still being built. The list follows within half a second.
+	const caret = () => js(m, "(c => ({x: c.charCoords({line: 1, ch: 4}, 'window').left, y: c.cursorCoords(null, 'window').bottom, top: c.cursorCoords(null, 'window').top}))(document.querySelector('.CodeMirror').CodeMirror)");
+	let last = null;
+	const beside = async() => { const line = await caret(), spot = bar(m).view.getBounds(); last = [spot, line]; return Math.abs(spot.x - line.x) < 20 && (Math.abs(spot.y - line.y) < 20 || Math.abs(spot.y + spot.height - line.top) < 20); };
+	ok("CodeMirror: beside the line", await until(beside, 1500), JSON.stringify(last));
+	const before = await caret();
+	await js(m, "document.body.style.paddingTop = '60px'; 1");
+	ok("CodeMirror: and it follows when the page moves", await until(async() => Math.abs((await caret()).y - before.y) > 30, 1000) && await until(beside, 1500), JSON.stringify([before, last]));
+	await js(m, "document.body.style.paddingTop = ''; 1");
 	key(m, "Enter");
 	await gone(m);
 	type(m, "#panc");
