@@ -29,6 +29,8 @@ List/SearchPlaceholder: חיפוש
 List/ClearSearch: ניקוי החיפוש
 List/DeleteUnusedTags: מחיקת תגים שאינם בשימוש
 List/Empty: כדי להתחיל, צריך להוסיף קובץ או תיקייה של TiddlyWiki. אפשר לבחור אותם בעזרת הכפתורים שלמעלה, או לגרור אותם לכאן ממנהל הקבצים.
+List/EmptyTitle: עדיין אין ויקי
+List/EmptyPhone: מקישים על ״הוספת ויקי״ כדי לבחור קובץ או תיקייה של TiddlyWiki, או על ״יצירת ויקי חדש״ כדי להתחיל עם ויקי חדש.
 List/NoneFound: אין ויקי שהטקסט הזה מופיע בכותרת שלו.
 List/Drop: שחרור קובצי TiddlyWiki כאן יוסיף אותם
 

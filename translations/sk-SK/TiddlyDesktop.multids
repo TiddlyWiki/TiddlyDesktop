@@ -29,6 +29,8 @@ List/SearchPlaceholder: hľadať
 List/ClearSearch: Vymazať hľadanie
 List/DeleteUnusedTags: vymazať nepoužité štítky
 List/Empty: Začnite tým, že pridáte súbor alebo priečinok TiddlyWiki. Kliknite na niektoré z tlačidiel hore alebo sem súbor či priečinok presuňte zo správcu súborov.
+List/EmptyTitle: Zatiaľ žiadne wiki
+List/EmptyPhone: Klepnite na „Pridať wiki“ a vyberte súbor alebo priečinok TiddlyWiki, alebo začnite s novou klepnutím na „Vytvoriť novú wiki“.
 List/NoneFound: Žiadna wiki toto nemá v názve.
 List/Drop: Pustite sem súbory TiddlyWiki a pridajú sa do zoznamu
 

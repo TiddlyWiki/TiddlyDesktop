@@ -29,6 +29,8 @@ List/SearchPlaceholder: søg
 List/ClearSearch: Ryd søgning
 List/DeleteUnusedTags: slet ubrugte tags
 List/Empty: Tilføj en TiddlyWiki-fil eller -mappe for at komme i gang. Klik på en af knapperne ovenfor, eller træk filen eller mappen hertil fra din filhåndtering.
+List/EmptyTitle: Ingen wikier endnu
+List/EmptyPhone: Tryk på »Tilføj wiki« for at vælge en TiddlyWiki-fil eller -mappe, eller på »Opret ny wiki« for at begynde med en ny.
 List/NoneFound: Ingen wiki har dette i titlen.
 List/Drop: Slip dine TiddlyWiki-filer her for at tilføje dem
 

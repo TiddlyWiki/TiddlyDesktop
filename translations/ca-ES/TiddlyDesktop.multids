@@ -29,6 +29,8 @@ List/SearchPlaceholder: cerca
 List/ClearSearch: Neteja la cerca
 List/DeleteUnusedTags: suprimeix les etiquetes no utilitzades
 List/Empty: Per començar, afegiu un fitxer o una carpeta de TiddlyWiki. Feu clic a un dels botons de dalt, o arrossegueu el fitxer o la carpeta fins aquí des del gestor de fitxers.
+List/EmptyTitle: Encara no hi ha cap wiki
+List/EmptyPhone: Toqueu «Afegeix un wiki» per triar un fitxer o una carpeta de TiddlyWiki, o «Crea un wiki nou» per començar-ne un de nou.
 List/NoneFound: Cap wiki no té aquest text al títol.
 List/Drop: Deixeu anar aquí els vostres fitxers de TiddlyWiki per afegir-los
 

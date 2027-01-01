@@ -1516,6 +1516,19 @@ const groups = {
 		phone.start();
 		await live();
 		const shot = name => { if(process.env.PICTURES) { phone.picture(process.env.PICTURES + "/groups-" + name + ".png"); } }, CONFIG = "$:/TiddlyDesktop/Config/title/";
+		// In German, where the words are longer
+		const inside = () => page("(r=>[...document.querySelectorAll('.td-wikilist *')].filter(e=>{const b=e.getBoundingClientRect();return b.width&&!e.closest('bdi')&&(b.right>r.right+1||b.left<r.left-1)}).map(e=>e.className||e.tagName).join())(document.querySelector('.td-wikilist').getBoundingClientRect())");
+		await back("$tw.wiki.addTiddler({title:'$:/TiddlyDesktop-X/Group/probe',tags:['$:/tags/TiddlyDesktop-X/Group'],caption:'Küche'});$tw.wiki.addTiddler({title:'$:/language',text:'$:/languages/de-DE'});1");
+		ok("without wikis, a notice below the group says which buttons to tap", await until(() => page("/Noch keine Wikis.*„Wiki hinzufügen“.*„Neues Wiki erstellen“/s.test((document.querySelector('.td-group ~ * .td-no-wikis,.td-no-wikis')||{}).textContent)&&!!document.querySelector('.td-group')"), 8000), await page("document.querySelector('.td-wikilist').textContent"));
+		await sleep(500);
+		shot("none");
+		await back("$tw.wiki.addTiddler({title:'wikifile:///probe.html',tags:['wikilist','wikifile'],text:''});1");
+		await until(() => page("!!document.querySelector('.td-group-choose')"), 5000);
+		ok("nothing of a group is wider than the list", await inside() === "" && await page("document.querySelector('.td-group-choose').textContent") === "Wikis auswählen", await inside());
+		await sleep(500);
+		shot("german");
+		await back("$tw.wiki.addTiddler({title:'$:/language',text:'$:/languages/en-GB'});for(const t of ['wikifile:///probe.html','$:/TiddlyDesktop-X/Group/probe'])$tw.wiki.deleteTiddler(t);1");
+		await until(() => phone.see(/^Add wiki$/), 8000);
 		await back(JSON.stringify(["Brot", "Reisen", "Suppe"].map(name => [name, "wikifile://" + HOME + "/" + name + ".html"])) + ".forEach(([name,url])=>{$tw.wiki.addTiddler({title:url,tags:['wikilist','wikifile'],text:''});$tw.wiki.addTiddler({title:'" + CONFIG + "'+url,text:name})});1");
 		const list = () => page("[...document.querySelectorAll('.td-group,.td-wikilist-item')].map(e=>e.matches('.td-group')?'['+(e.querySelector('.td-group-name')||{textContent:'…'}).textContent+(e.querySelector('.td-group-count')||{textContent:''}).textContent.padStart(2)+']':(e.closest('.td-group')?' ':'')+e.querySelector('.td-wiki-title').textContent.trim()).join()"),
 			is = async(name, wanted) => ok(name, await until(async() => await list() === wanted, 6000), await list());

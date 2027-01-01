@@ -29,6 +29,8 @@ List/SearchPlaceholder: 搜索
 List/ClearSearch: 清除搜索
 List/DeleteUnusedTags: 删除未使用的标签
 List/Empty: 请先添加 TiddlyWiki 文件或文件夹。点击上方的按钮进行选择，或者从文件管理器拖放到这里。
+List/EmptyTitle: 还没有维基
+List/EmptyPhone: 点按“添加维基”选择 TiddlyWiki 文件或文件夹，或者点按“新建维基”从新的维基开始。
 List/NoneFound: 没有标题包含此内容的维基。
 List/Drop: 将 TiddlyWiki 文件拖放到这里即可添加
 

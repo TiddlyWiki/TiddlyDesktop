@@ -1,0 +1,9 @@
+title: $:/TiddlyDesktop-X/ui/no-wikis
+
+\whitespace trim
+<!-- There is not a single wiki in the list. There may be groups above this. -->
+<div class={{{ td-no-wikis [{$:/temp/TiddlyDesktop-X/platform}match[phone]then[td-tap]else[td-drop]] +[join[ ]] }}}>
+<span class="td-no-wikis-picture"/>
+<h2><$text text={{$:/language/TiddlyDesktop/List/EmptyTitle}}/></h2>
+<p><$text text={{{ [{$:/temp/TiddlyDesktop-X/platform}match[phone]then{$:/language/TiddlyDesktop/List/EmptyPhone}] :else[{$:/language/TiddlyDesktop/List/Empty}] }}}/></p>
+</div>

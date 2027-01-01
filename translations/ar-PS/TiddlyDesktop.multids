@@ -29,6 +29,8 @@ List/SearchPlaceholder: بحث
 List/ClearSearch: مسح البحث
 List/DeleteUnusedTags: حذف الوسوم غير المستخدمة
 List/Empty: للبدء، أضف ملف TiddlyWiki أو مجلد TiddlyWiki. انقر على الأزرار أعلاه لاختياره، أو اسحبه من مدير الملفات وأفلته هنا.
+List/EmptyTitle: لا توجد ويكيات بعد
+List/EmptyPhone: انقر على «إضافة ويكي» لاختيار ملف أو مجلد TiddlyWiki، أو على «إنشاء ويكي جديد» للبدء بويكي جديد.
 List/NoneFound: لا يوجد ويكي يحتوي عنوانه على هذا النص.
 List/Drop: أفلت ملفات TiddlyWiki هنا لإضافتها
 

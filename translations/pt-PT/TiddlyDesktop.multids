@@ -29,6 +29,8 @@ List/SearchPlaceholder: pesquisar
 List/ClearSearch: Limpar pesquisa
 List/DeleteUnusedTags: eliminar etiquetas não usadas
 List/Empty: Para começar, adicione um ficheiro ou uma pasta TiddlyWiki. Use os botões acima, ou arraste o ficheiro ou a pasta para aqui a partir do explorador de ficheiros ou do Finder.
+List/EmptyTitle: Ainda não há wikis
+List/EmptyPhone: Toque em «Adicionar wiki» para escolher um ficheiro ou uma pasta TiddlyWiki, ou em «Criar nova wiki» para começar com uma nova.
 List/NoneFound: Nenhuma wiki tem isto no título.
 List/Drop: Largue aqui os seus ficheiros TiddlyWiki para os adicionar
 

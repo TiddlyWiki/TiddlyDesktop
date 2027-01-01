@@ -32,7 +32,9 @@ Toolbar/Backstage: Backstage
 List/SearchPlaceholder: search
 List/ClearSearch: Clear search
 List/DeleteUnusedTags: delete unused tags
-List/Empty: Add a TiddlyWiki file or folder to get started. Click the buttons above to browse, or drag and drop from your file Explorer/Finder
+List/Empty: Add a TiddlyWiki file or folder to get started. Click the buttons above to browse, or drag and drop from your file Explorer/Finder.
+List/EmptyTitle: No wikis yet
+List/EmptyPhone: Tap “Add wiki” to choose a TiddlyWiki file or folder, or “Create new wiki” to start with a new one.
 List/NoneFound: No wiki has this in its title.
 List/Drop: Drop your TiddlyWiki files here to add them
 

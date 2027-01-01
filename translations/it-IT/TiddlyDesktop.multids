@@ -29,6 +29,8 @@ List/SearchPlaceholder: Cerca
 List/ClearSearch: Cancella la ricerca
 List/DeleteUnusedTags: Elimina le etichette non usate
 List/Empty: Per iniziare, aggiungi un file o una cartella TiddlyWiki. Fai clic su uno dei pulsanti qui sopra, oppure trascina qui il file o la cartella dal tuo gestore di file.
+List/EmptyTitle: Ancora nessun wiki
+List/EmptyPhone: Tocca “Aggiungi wiki” per scegliere un file o una cartella TiddlyWiki, oppure “Crea nuovo wiki” per iniziare con uno nuovo.
 List/NoneFound: Nessun wiki ha questo testo nel titolo.
 List/Drop: Rilascia qui i tuoi file TiddlyWiki per aggiungerli
 

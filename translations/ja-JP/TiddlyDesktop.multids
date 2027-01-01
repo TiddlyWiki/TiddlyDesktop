@@ -29,6 +29,8 @@ List/SearchPlaceholder: 検索
 List/ClearSearch: 検索をクリア
 List/DeleteUnusedTags: 使われていないタグを削除
 List/Empty: まず TiddlyWiki のファイルかフォルダーを追加してください。上のボタンから選ぶか、ファイルマネージャーからここにドラッグ＆ドロップします。
+List/EmptyTitle: まだ Wiki がありません
+List/EmptyPhone: 「Wiki を追加」をタップして TiddlyWiki のファイルかフォルダーを選ぶか、「新しい Wiki を作成」をタップして新しく始めます。
 List/NoneFound: この文字列をタイトルに含む Wiki はありません。
 List/Drop: TiddlyWiki ファイルをここにドロップすると追加されます
 

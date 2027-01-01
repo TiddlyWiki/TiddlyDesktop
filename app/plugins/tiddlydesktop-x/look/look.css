@@ -186,7 +186,8 @@ body.td-backstage-tiddler-window {
 .td-backstage-tiddler-window .td-group-naming > :first-child { flex: 0 1 340px; min-width: 0; }
 .td-backstage-tiddler-window .td-group-naming input { box-sizing: border-box; width: 100%; padding: 6px 10px; font-weight: 600; }
 .td-backstage-tiddler-window .td-group-wikilist { margin-inline-start: 22px; padding-inline-start: 6px; border-inline-start: 2px solid var(--line); }
-.td-backstage-tiddler-window .td-group:not(.td-folded) .td-group-wikilist { margin-bottom: 8px; }
+.td-backstage-tiddler-window .td-group:not(.td-folded) .td-group-wikilist:has(.td-wikilist-item, .td-group-empty) { margin-bottom: 8px; }
+.td-backstage-tiddler-window .td-group-wikilist:not(:has(.td-wikilist-item, .td-group-empty)) { border-color: transparent; }
 .td-backstage-tiddler-window .td-group-empty { padding: 6px 30px 10px; font-size: calc(var(--size) * 0.933); }
 .td-backstage-tiddler-window .td-end { height: .5em; }
 /* A wiki goes into the group, and another group comes before it */
@@ -304,8 +305,17 @@ body.td-backstage-tiddler-window {
 }
 
 /* No wikis yet */
-.td-backstage-tiddler-window .td-wikilist:not(:has(.td-wikilist-item, .td-group)) { padding: 52px max(24px, 14%); text-align: center; text-wrap: balance; color: var(--muted); }
-.td-backstage-tiddler-window .td-wikilist.td-searching:not(:has(.td-wikilist-item)) { padding: 18px 24px; font-size: calc(var(--size) * 0.933); }
+.td-backstage-tiddler-window .td-no-wikis { margin: 14px 14px 6px; padding: 34px max(18px, 12%) 38px; border-radius: 10px; text-align: center; text-wrap: balance; color: var(--muted); }
+/* Files can be dropped here */
+.td-backstage-tiddler-window .td-no-wikis.td-drop { border: 1.5px dashed var(--line-strong); }
+.td-backstage-tiddler-window .td-no-wikis-picture { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--hover); }
+.td-backstage-tiddler-window .td-no-wikis-picture::before {
+	content: ""; width: 26px; height: 26px; background: var(--muted);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.200' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12.500 7.500v-2.300l-3.500-3.500h-5.500v12.600h4.500M9 1.700v3.500h3.500M12 10v4.600M9.700 12.300h4.600'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.td-backstage-tiddler-window .td-no-wikis h2 { margin: 0 0 6px; padding: 0; font-size: calc(var(--size) * 1.2); font-weight: 600; line-height: 1.35; color: var(--title); }
+.td-backstage-tiddler-window .td-no-wikis p { max-width: 36em; margin: 0 auto; line-height: 1.5; }
+.td-backstage-tiddler-window .td-none-found { padding: 18px 24px; text-align: center; text-wrap: balance; color: var(--muted); font-size: calc(var(--size) * 0.933); }
 
 /* Files held over the window */
 .td-backstage-tiddler-window .tc-droplink.tc-dragover::before {
@@ -363,7 +373,11 @@ body.td-backstage-tiddler-window {
 	.td-backstage-tiddler-window .td-group-head { flex-wrap: wrap; padding-inline: 14px; }
 	.td-backstage-tiddler-window .td-group-head button.td-group-fold { flex-basis: 100%; }
 	.td-backstage-tiddler-window .td-folded .td-group-tools:not(.td-group-asks) { display: none; }
-	.td-backstage-tiddler-window .td-group-tools { flex-wrap: wrap; margin-inline-start: 50px; }
+	/* Below the name, from the same edge as the buttons of a wiki, as wide as the line and no wider */
+	.td-backstage-tiddler-window .td-group-tools { flex: 1 1 100%; flex-wrap: wrap; gap: 0 2px; min-width: 0; }
+	.td-backstage-tiddler-window .td-group-tools button.td-button { padding: 0 8px; }
+	.td-backstage-tiddler-window .td-group-asks { gap: 4px 8px; padding-inline-start: 8px; }
+	.td-backstage-tiddler-window .td-no-wikis { padding: 28px 16px 32px; }
 	.td-backstage-tiddler-window .td-group-naming { padding-inline-start: 14px; }
 	.td-backstage-tiddler-window .td-group-naming > :first-child { flex: 1 1 100%; }
 	.td-backstage-tiddler-window .td-group-wikilist { margin-inline-start: 6px; padding-inline-start: 0; }

@@ -77,7 +77,7 @@ title: $:/TiddlyDesktop-X/ui/groups
 </$button>
 <$list filter="[<removing>is[tiddler]]" variable="ignore" emptyMessage="""
 <div class="td-group-tools">
-<$button popup=<<choosing>> class="tc-btn-invisible td-button td-group-choose"><<say Choose>></$button>
+<$list filter="[all[tiddlers]tag[wikilist]limit[1]]" variable="ignore"><$button popup=<<choosing>> class="tc-btn-invisible td-button td-group-choose"><<say Choose>></$button></$list>
 <$button class="tc-btn-invisible td-button td-group-rename"><$action-setfield $tiddler=<<naming>> text={{{ [<group>get[caption]] }}}/><<say Rename>></$button>
 <$button message="tiddlydesktop-x-group-remove" param=<<group>> tooltip={{$:/language/TiddlyDesktop/Group/RemoveHint}} class="tc-btn-invisible td-button td-group-remove"><$text text={{$:/language/TiddlyDesktop/Row/Remove}}/></$button>
 </div>
@@ -105,7 +105,8 @@ title: $:/TiddlyDesktop-X/ui/groups
 <div class="td-group-wikilist">
 <$transclude $variable="rows" filter="[function[td.shown]]"/>
 <$list filter="[<folded>!match[yes]]" variable="ignore">
-<$list filter="[enlist<inside>count[]match[0]]" variable="ignore"><div class="td-group-empty tc-muted"><<say Empty>></div></$list>
+<!-- Without any wiki at all, there is nothing to drag or to choose -->
+<$list filter="[enlist<inside>count[]match[0]]" variable="ignore"><$list filter="[all[tiddlers]tag[wikilist]limit[1]]" variable="ignore"><div class="td-group-empty tc-muted"><<say Empty>></div></$list></$list>
 <$transclude $variable="end" actions=<<drop-at-end>>/>
 </$list>
 </div>
@@ -119,7 +120,7 @@ title: $:/TiddlyDesktop-X/ui/groups
 </$list>
 <$let group="">
 <$transclude $variable="rows" filter="[function[td.without-group]]"/>
-<$list filter="[all[tiddlers]tag[wikilist]count[]match[0]]" variable="ignore"><$text text=<<empty>>/></$list>
+<$list filter="[all[tiddlers]tag[wikilist]count[]match[0]]" variable="ignore">{{$:/TiddlyDesktop-X/ui/no-wikis}}</$list>
 <$transclude $variable="end" actions=<<drop-at-end>>/>
 </$let>
 </div>

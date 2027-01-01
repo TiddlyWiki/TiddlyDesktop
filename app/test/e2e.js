@@ -3609,6 +3609,26 @@ async function groups() {
 	for(let i = 0; i < 2; i++) { await click(headOf("Küche") + ".querySelector('.td-group-remove')"); await sleep(80); }
 	await is("its wikis stay on the list", "[Unterwegs 1], Reisen,[Bäckerei <b>&</b> $1 1], Brot,Ideen,Tagebuch,Suppe");
 	ok("nothing of it is left", await until(() => !onDisk("$:/TiddlyDesktop-X/Group/one"), 5000));
+
+	// In a narrow window, in a language with longer words. Long paths are cut off.
+	const w = win(LIST), OUTSIDE = "(r => [...document.querySelectorAll('.td-wikilist *')].filter(e => { const b = e.getBoundingClientRect(); return b.width && !e.closest('bdi') && (b.right > r.right + 1 || b.left < r.left - 1); }).map(e => e.className || e.tagName).join())(document.querySelector('.td-wikilist').getBoundingClientRect())";
+	w.setMinimumSize(200, 200);
+	w.setContentSize(380, 640);
+	await back("$tw.wiki.addTiddler({title: '$:/language', text: '$:/languages/de-DE'}); 1");
+	ok("a narrow window has its buttons below the name", await until(() => page("innerWidth < 500 && (g => g.querySelector('.td-group-choose').textContent === 'Wikis auswählen' && g.querySelector('.td-group-tools').getBoundingClientRect().top >= g.querySelector('.td-group-name').getBoundingClientRect().bottom)(document.querySelector('.td-group'))"), 6000), await page("innerWidth + ' ' + document.querySelector('.td-group').textContent"));
+	ok("and nothing is wider than the list", await page(OUTSIDE) === "", await page(OUTSIDE));
+	await back("$tw.wiki.addTiddler({title: '$:/language', text: '$:/languages/en-GB'}); 1");
+	w.setContentSize(900, 640);
+
+	// Without any wikis, the same notice with a group above it and without one
+	const notice = () => page("(n => !n ? '' : [...n.querySelectorAll('h2, p')].map(e => e.textContent).join('|'))(document.querySelector('.td-no-wikis'))"), NOTICE = /^No wikis yet\|Add a TiddlyWiki file or folder to get started\./;
+	ok("as long as there are wikis, no notice says how to add one", await notice() === "");
+	await back("$tw.wiki.getTiddlersWithTag('wikilist').forEach(t => $tw.wiki.deleteTiddler(t)); 1");
+	ok("without wikis there is one, also below groups", NOTICE.test(await until(notice, 4000)) && await page("!!document.querySelector('.td-group')"), await notice());
+	ok("with some space around it", await page("(() => { const a = document.querySelector('.td-no-wikis p').getBoundingClientRect(), b = document.querySelector('.td-wikilist').getBoundingClientRect(); return a.left - b.left > 20 && b.right - a.right > 20 && b.bottom - a.bottom > 20; })()"));
+	ok("and the groups do not offer what is not there", await page("!document.querySelector('.td-group-choose, .td-group-empty') && !!document.querySelector('.td-group-rename')"));
+	await back("$tw.wiki.getTiddlersWithTag('$:/tags/TiddlyDesktop-X/Group').forEach(t => $tw.wiki.deleteTiddler(t)); 1");
+	ok("it is the same without them", await until(() => page("!document.querySelector('.td-group')"), 4000) && NOTICE.test(await notice()), await notice());
 	const lost = asked.filter(a => a[0] !== "close");
 	ok("without any errors", !lost.length && !await page("!!document.querySelector('.tc-alerts').children.length"), JSON.stringify(lost));
 }

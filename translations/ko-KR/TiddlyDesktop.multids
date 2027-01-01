@@ -29,6 +29,8 @@ List/SearchPlaceholder: 검색
 List/ClearSearch: 검색 지우기
 List/DeleteUnusedTags: 사용하지 않는 태그 삭제
 List/Empty: 먼저 TiddlyWiki 파일이나 폴더를 추가하세요. 위의 버튼을 클릭해 찾아보거나, 파일 관리자에서 여기로 끌어다 놓으면 됩니다.
+List/EmptyTitle: 아직 위키가 없습니다
+List/EmptyPhone: “위키 추가”를 탭해 TiddlyWiki 파일이나 폴더를 선택하거나, “새 위키 만들기”를 탭해 새로 시작하세요.
 List/NoneFound: 제목에 이 내용이 있는 위키가 없습니다.
 List/Drop: TiddlyWiki 파일을 여기에 놓으면 추가됩니다
 

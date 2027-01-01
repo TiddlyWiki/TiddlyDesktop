@@ -29,6 +29,8 @@ List/SearchPlaceholder: szukaj
 List/ClearSearch: Wyczyść wyszukiwanie
 List/DeleteUnusedTags: usuń nieużywane tagi
 List/Empty: Na początek dodaj plik lub folder TiddlyWiki. Kliknij jeden z przycisków powyżej albo przeciągnij tu plik lub folder z menedżera plików.
+List/EmptyTitle: Nie ma jeszcze żadnej wiki
+List/EmptyPhone: Dotknij „Dodaj wiki”, aby wybrać plik lub folder TiddlyWiki, albo „Utwórz nową wiki”, aby zacząć od nowej.
 List/NoneFound: Żadna wiki nie ma tego w tytule.
 List/Drop: Upuść tu pliki TiddlyWiki, aby je dodać
 

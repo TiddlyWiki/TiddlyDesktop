@@ -29,6 +29,8 @@ List/SearchPlaceholder: zoeken
 List/ClearSearch: Zoekopdracht wissen
 List/DeleteUnusedTags: ongebruikte labels verwijderen
 List/Empty: Voeg een TiddlyWiki-bestand of -map toe om te beginnen. Klik op een van de knoppen hierboven, of sleep het bestand of de map hierheen vanuit je bestandsbeheerder.
+List/EmptyTitle: Nog geen wiki's
+List/EmptyPhone: Tik op “Wiki toevoegen” om een TiddlyWiki-bestand of -map te kiezen, of op “Nieuwe wiki maken” om met een nieuwe te beginnen.
 List/NoneFound: Geen enkele wiki heeft dit in de titel.
 List/Drop: Laat je TiddlyWiki-bestanden hier los om ze toe te voegen
 

@@ -29,6 +29,8 @@ List/SearchPlaceholder: iskanje
 List/ClearSearch: Počisti iskanje
 List/DeleteUnusedTags: izbriši neuporabljene oznake
 List/Empty: Za začetek dodajte datoteko ali mapo TiddlyWiki. Kliknite enega od gumbov zgoraj ali pa datoteko ali mapo povlecite sem iz upravitelja datotek.
+List/EmptyTitle: Ni še nobenega wikija
+List/EmptyPhone: Dotaknite se »Dodaj wiki«, da izberete datoteko ali mapo TiddlyWiki, ali »Ustvari nov wiki«, da začnete z novim.
 List/NoneFound: Noben wiki nima tega v naslovu.
 List/Drop: Spustite datoteke TiddlyWiki sem, da jih dodate
 
