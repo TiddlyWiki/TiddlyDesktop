@@ -473,6 +473,15 @@ async function wikilist() {
 	ok("the window has its original title, with the name of this program", await until(() => win(LIST).getTitle() === "TiddlyDesktop X – Main", 2000), win(LIST).getTitle());
 	ok("wiki titles are only text", await page("!window.pwned && !document.querySelector('.td-wiki-title img')"));
 	ok("the title comes from the wiki", await until(() => page("(" + row(url) + ").querySelector('.td-wiki-title').textContent.includes('My TiddlyWiki')"), 8000));
+	{
+		const look = text => page("{const i = document.querySelector('.td-search input'); i.value = " + JSON.stringify(text) + "; i.dispatchEvent(new Event('input')); 1}"), names = () => page("[...document.querySelectorAll('.td-wikilist-item .td-wiki-title')].map(e => e.textContent.trim()).join()");
+		await back("for(const [url, name] of [[" + JSON.stringify(url) + ", 'Quitten eins'], ['wikifile:///gone/Gone.html', 'Quitten zwei']]) { $tw.wiki.addTiddler({title: '$:/TiddlyDesktop/Config/title/' + url, text: name}); } 1");
+		await look("Quitten");
+		ok("a search finds no wiki that was taken off the list", await until(async() => await names() === "Quitten eins", 3000), await names());
+		await look("");
+		await until(() => page("!!" + row(url)), 3000);
+		await back("$tw.wiki.addTiddler({title: '$:/TiddlyDesktop/Config/title/' + " + JSON.stringify(url) + ", text: 'My TiddlyWiki'}); $tw.wiki.deleteTiddler('$:/TiddlyDesktop/Config/title/wikifile:///gone/Gone.html'); 1");
+	}
 	const first = recordOf(seeded);
 	await until(() => js(first, READY.tw5));
 	await js(first, "{const l = document.getElementById('faviconLink') || document.head.appendChild(Object.assign(document.createElement('link'), {rel: 'icon'})); l.href = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='; 1}");
@@ -573,6 +582,10 @@ async function wikilist() {
 		c.debugger.attach("1.3");
 		await c.debugger.sendCommand("Emulation.setFocusEmulationEnabled", {enabled: true});
 		await page("(" + row(url) + ").scrollIntoView({block: 'center'}); 1");
+		const TAGS = "$:/TiddlyDesktop/Config/wiki-tags/", cloud = () => page("[...document.querySelectorAll('.td-tags .tc-tag-label')].map(e => e.textContent.trim()).join()");
+		await back("$tw.wiki.addTiddler({title: '" + TAGS + "a', tags: ['Zebra', 'birne']}); $tw.wiki.addTiddler({title: '" + TAGS + "b', tags: ['Ärmel', 'Zebra', 'Apfel']}); 1");
+		ok("the tags below the search field are in the order of their names", await until(async() => await cloud() === "Apfel,Ärmel,birne,Zebra", 2000), await cloud());
+		await back("for(const t of ['a', 'b']) { $tw.wiki.deleteTiddler('" + TAGS + "' + t); } 1");
 		ok("without tags in the list there is no arrow to choose one", !await seesArrow());
 		await back("$tw.wiki.addTiddler({title: '$:/TiddlyDesktop/Config/wiki-tags/wikifile://" + JSON.stringify(three).slice(1, -1) + "', tags: ['Garten', 'Arbeit']}); 1");
 		ok("the arrow is there before anybody types", await until(seesArrow, 2000));

@@ -9,7 +9,7 @@ title: WikiList
 </p>
     
 <p class="td-tags">
-<$list filter="[prefix[$:/TiddlyDesktop/Config/wiki-tags/]tags[]]" variable="tag">
+<$list filter="[prefix[$:/TiddlyDesktop/Config/wiki-tags/]tags[]sort[]]" variable="tag">
 <$button set=<<qualify '$:/temp/WikiList/search'>> setTo={{{ "[tag["[<tag>]"]]"+[join[]] }}} class="tc-tag-label tc-btn-invisible" style="background-color:;
 fill:#333333;
 color:#333333;"><<tag>></$button>
@@ -34,9 +34,9 @@ empty={{{ [all[tiddlers]tag[wikilist]limit[1]then{$:/language/TiddlyDesktop/List
 >
 
 <div class={{{ td-wikilist [<input>!is[blank]then[td-searching]] +[join[ ]] }}}>
-<!-- What a search finds is one list, wherever it is -->
+<!-- What a search finds is one list, wherever it is. The title of a wiki is remembered when it is taken off the list, but it is not found any more. -->
 <$list filter="[<input>minlength[3]]" variable="ignore" emptyMessage="{{$:/TiddlyDesktop-X/ui/groups}}">
-<$macrocall $name="list-tagged-draggable" tag="wikilist" subFilter="all[tiddlers]subfilter<filter>unique[]" itemTemplate="WikiListRow" emptyMessage="<$text text=<<empty>>/>"/>
+<$macrocall $name="list-tagged-draggable" tag="wikilist" subFilter="all[tiddlers]subfilter<filter>unique[]tag[wikilist]" itemTemplate="WikiListRow" emptyMessage="<$text text=<<empty>>/>"/>
 </$list>
 </div>
 
