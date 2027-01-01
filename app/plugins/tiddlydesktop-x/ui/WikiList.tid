@@ -9,11 +9,16 @@ title: WikiList
 </p>
     
 <p class="td-tags">
+<!-- Coloured by TiddlyWiki's own rule: by the field color of the tiddler with that name, and with a text that can be read on it -->
+<$let plain={{{ [{$:/palette}getindex[tag-background]!is[blank]] ~[[$:/palettes/Vanilla]getindex[tag-background]] }}} one={{{ [{$:/palette}getindex[foreground]] }}} other={{{ [{$:/palette}getindex[background]] }}}>
 <$list filter="[prefix[$:/TiddlyDesktop/Config/wiki-tags/]tags[]sort[]]" variable="tag">
-<$button set=<<qualify '$:/temp/WikiList/search'>> setTo={{{ "[tag["[<tag>]"]]"+[join[]] }}} class="tc-tag-label tc-btn-invisible" style="background-color:;
-fill:#333333;
-color:#333333;"><<tag>></$button>
+<$let ground={{{ [<tag>] :cascade[all[shadows+tiddlers]tag[$:/tags/TiddlerColourFilter]!is[draft]get[text]] }}}>
+<$let ink=<<contrastcolour target=<<ground>> fallbackTarget=<<plain>> colourA=<<one>> colourB=<<other>> >>>
+<$button set=<<qualify '$:/temp/WikiList/search'>> setTo={{{ "[tag["[<tag>]"]]"+[join[]] }}} class="tc-tag-label tc-btn-invisible" style=`background-color:$(ground)$;fill:$(ink)$;color:$(ink)$;`><<tag>></$button>
+</$let>
+</$let>
 </$list>
+</$let>
 
 {{WikiList/ui/Buttons/DeleteUnusedTags}}
 </p>

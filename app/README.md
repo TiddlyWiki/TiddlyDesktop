@@ -146,7 +146,7 @@ command line, or in your file manager with *Open with*.
 | *reveal* | shows it in the file manager |
 | *history* | its earlier versions |
 | *remove* | takes it off the list. The wiki stays where it is |
-| tags | your own. A click on one above the list shows only the wikis that have it |
+| tags | your own. A click on one above the list shows only the wikis that have it. For a colour, make a tiddler with the name of the tag in the backstage wiki and give it a field `color` |
 
 **Under *advanced*:**
 

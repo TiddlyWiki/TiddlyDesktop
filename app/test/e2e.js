@@ -585,6 +585,20 @@ async function wikilist() {
 		const TAGS = "$:/TiddlyDesktop/Config/wiki-tags/", cloud = () => page("[...document.querySelectorAll('.td-tags .tc-tag-label')].map(e => e.textContent.trim()).join()");
 		await back("$tw.wiki.addTiddler({title: '" + TAGS + "a', tags: ['Zebra', 'birne']}); $tw.wiki.addTiddler({title: '" + TAGS + "b', tags: ['Ärmel', 'Zebra', 'Apfel']}); 1");
 		ok("the tags below the search field are in the order of their names", await until(async() => await cloud() === "Apfel,Ärmel,birne,Zebra", 2000), await cloud());
+		// Coloured as TiddlyWiki colours them everywhere: by the tiddler of that name, with a text that can be read on it
+		const colours = (name, where = ".td-tags") => page("(e => { if(!e) { return ''; } const s = getComputedStyle(e); return [s.backgroundColor, s.color, s.fill].join(' ').replace(/rgb/g, ''); })([...document.querySelectorAll('" + where + " .tc-tag-label')].find(e => e.textContent.trim() === '" + name + "'))"),
+			coloured = async(what, name, wanted, where) => ok(what, await until(async() => await colours(name, where) === wanted, 2000), await colours(name, where));
+		await coloured("a tag without a tiddler has the colour of the palette", "Apfel", "(238, 204, 102) (51, 51, 51) (51, 51, 51)");
+		await back("$tw.wiki.addTiddler({title: 'Zebra', color: '#102040'}); $tw.wiki.addTiddler({title: 'Ärmel', color: 'lightyellow'}); $tw.wiki.addTiddler({title: 'birne', text: 'no colour'}); 1");
+		await coloured("a tag with a tiddler has the colour of that, and a light text on a dark one", "Zebra", "(16, 32, 64) (255, 255, 255) (255, 255, 255)");
+		await coloured("and a dark text on a light one", "Ärmel", "(255, 255, 224) (51, 51, 51) (51, 51, 51)");
+		await coloured("without a colour it stays as it is", "birne", "(238, 204, 102) (51, 51, 51) (51, 51, 51)");
+		await back("$tw.wiki.addTiddler({title: '$:/TiddlyDesktop/Config/wiki-tags/' + " + JSON.stringify(url) + ", tags: ['Zebra']}); 1");
+		await coloured("the same as at the entry of a wiki", "Zebra", "(16, 32, 64) (255, 255, 255) (255, 255, 255)", ".td-wikilist .tc-edit-tags");
+		await back("$tw.wiki.addTiddler({title: 'Zebra', color: '#f0f0f0'}); $tw.wiki.addTiddler({title: 'probe-palette', type: 'application/x-tiddler-dictionary', text: 'foreground: #eeeeee\\nbackground: #222222\\ntag-background: #553300'}); $tw.wiki.addTiddler({title: '$:/palette', text: 'probe-palette'}); 1");
+		await coloured("another colour is there at once, and in a dark palette the text is its dark one", "Zebra", "(240, 240, 240) (34, 34, 34) (34, 34, 34)");
+		await coloured("there the others are light on dark", "Apfel", "(85, 51, 0) (238, 238, 238) (238, 238, 238)");
+		await back("for(const t of ['Zebra', 'Ärmel', 'birne', 'probe-palette', '$:/palette', '$:/TiddlyDesktop/Config/wiki-tags/' + " + JSON.stringify(url) + "]) { $tw.wiki.deleteTiddler(t); } 1");
 		await back("for(const t of ['a', 'b']) { $tw.wiki.deleteTiddler('" + TAGS + "' + t); } 1");
 		ok("without tags in the list there is no arrow to choose one", !await seesArrow());
 		await back("$tw.wiki.addTiddler({title: '$:/TiddlyDesktop/Config/wiki-tags/wikifile://" + JSON.stringify(three).slice(1, -1) + "', tags: ['Garten', 'Arbeit']}); 1");
