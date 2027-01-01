@@ -2262,6 +2262,14 @@ async function suggesting() {
 	key(n, "Enter");
 	ok("a link of the wrong kind becomes the right one", await gone(n) && await text() === "[ext[so|tiddlydesktop:Cook%20book.html#Pancakes]]", await text());
 	await clear();
+	// A field that shows its text counts as what it shows, and not as what has been typed there before something else emptied it
+	type(n, "[[so|tiddlydesktop:cook#pan");
+	await until(async() => (await rows(n)).includes("Pancakes"), 5000);
+	await clear();
+	type(n, "c");
+	await sleep(700);
+	ok("a field that has been emptied has no list for what was in it", !bar(n) && await text() === "c", await rows(n));
+	await clear();
 	type(n, "tiddlydesktop:cook#$:/");
 	ok("system tiddlers only for somebody who asks for them", await until(async() => (await rows(n)).includes("$:/state/pan"), 4000), await rows(n));
 	key(n, "Escape");
@@ -2345,8 +2353,15 @@ async function suggesting() {
 	key(m, "Enter");
 	type(m, "See tiddlydesktop:cook");
 	ok("CodeMirror: the wikis are offered", await shows(m, "My recipes"), await rows(m));
-	const spot = bar(m).view.getBounds(), caret = await js(m, "(c => ({x: c.charCoords({line: 1, ch: 4}, 'window').left, y: c.cursorCoords(null, 'window').bottom, top: c.cursorCoords(null, 'window').top}))(document.querySelector('.CodeMirror').CodeMirror)");
-	ok("CodeMirror: beside the line", Math.abs(spot.x - caret.x) < 20 && (Math.abs(spot.y - caret.y) < 20 || Math.abs(spot.y + spot.height - caret.top) < 20), JSON.stringify([spot, caret]));
+	// The editor can move without any event, for example while the page is still being built. The list follows within half a second.
+	const caret = () => js(m, "(c => ({x: c.charCoords({line: 1, ch: 4}, 'window').left, y: c.cursorCoords(null, 'window').bottom, top: c.cursorCoords(null, 'window').top}))(document.querySelector('.CodeMirror').CodeMirror)");
+	let last = null;
+	const beside = async() => { const line = await caret(), spot = bar(m).view.getBounds(); last = [spot, line]; return Math.abs(spot.x - line.x) < 20 && (Math.abs(spot.y - line.y) < 20 || Math.abs(spot.y + spot.height - line.top) < 20); };
+	ok("CodeMirror: beside the line", await until(beside, 1500), JSON.stringify(last));
+	const before = await caret();
+	await js(m, "document.body.style.paddingTop = '60px'; 1");
+	ok("CodeMirror: and it follows when the page moves", await until(async() => Math.abs((await caret()).y - before.y) > 30, 1000) && await until(beside, 1500), JSON.stringify([before, last]));
+	await js(m, "document.body.style.paddingTop = ''; 1");
 	key(m, "Enter");
 	await gone(m);
 	type(m, "#panc");

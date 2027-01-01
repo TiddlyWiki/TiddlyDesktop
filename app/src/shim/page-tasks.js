@@ -484,6 +484,13 @@ module.exports = {
 		const {left, top, bottom} = at.getBoundingClientRect();
 		return {before: text, after: "", row: 0, single: false, blind: true, spot: () => ({left, top, bottom: Math.min(bottom, top + 24)})};
 	},
+	// Whether this is an editor that shows what is typed there, and not only has a letter or two until it has dealt with them. It is
+	// remembered, because something else may empty it, and then what has been typed there before says nothing about it.
+	shows({before}) {
+		const SHOWS = Symbol.for("tiddlydesktop-shows"), at = this.active(), last = before.slice(-8);
+		if(last.length === 8 && (window[Symbol.for("tiddlydesktop-typed")] || "").endsWith(last)) { at[SHOWS] = true; }
+		return !!at[SHOWS];
+	},
 	/*
 	The address of another wiki that somebody is writing, for brain/suggest.js and for the list of what it may become. Null if that is not
 	what they are writing. kind: whether it is to become a whole "link", or there is one around it and only the "address" is missing, with
@@ -491,7 +498,7 @@ module.exports = {
 	*/
 	address() {
 		// The keyboard of a phone likes to begin with a capital letter
-		const begins = text => Math.max(-1, ...Array.from(text.matchAll(/tiddlydesktop:|file:\/\/\//gi), m => m.index)), seen = this.line(), line = seen && begins(seen.before) >= 0 ? seen : this.typed(), {before, after} = line || {before: ""}, start = begins(before), address = before.slice(start), lead = before.slice(0, Math.max(start, 0));
+		const begins = text => Math.max(-1, ...Array.from(text.matchAll(/tiddlydesktop:|file:\/\/\//gi), m => m.index)), seen = this.line(), line = seen && (begins(seen.before) >= 0 || this.shows(seen)) ? seen : this.typed(), {before, after} = line || {before: ""}, start = begins(before), address = before.slice(start), lead = before.slice(0, Math.max(start, 0));
 		if(start < 0 || address.length > 300 || /\w$/.test(lead) || /[\]|<>"]/.test(address) || (/'$/.test(lead) && /'/.test(address))) { return null; }
 		const {how} = this.writing(), markdown = how === "markdown", mark = /\[\[(?:([^\]|]*)\|)?$/.exec(lead), whole = /\[(?:ext|img[^[\]]*)\[(?:[^\]|]*\|)?$/i.test(lead);
 		if(markdown && /\]\(<?$/.test(lead) && /\)/.test(address)) { return null; }
