@@ -1095,7 +1095,7 @@ async function arriving() {
 	ok("nor one that somebody is writing", await textIn(r, "A") === "a 3" && await same(r));
 	await js(r, "$tw.wiki.deleteTiddler(\"Draft of 'A'\"); $tw.wiki.addTiddler({title: '$:/StoryList', list: ['A', 'C']}); 1");
 	await saveNow(r);
-	ok("until that is over", await wait(r, "A", "a 4") && await same(r));
+	ok("until that is over", await wait(r, "A", "a 4") && await same(r), JSON.stringify([await textIn(r, "A"), await same(r), await dirty(r), r.guard.stale]));
 	ok("all of it without a question", asked.length === said, JSON.stringify(asked.slice(said)));
 	// Settings and plugins
 	await until(async() => !await dirty(r) && !r.guard.stale, 4000);
@@ -1840,6 +1840,24 @@ async function plugins() {
 	ok("and says how much is going to change", await until(async() => /Apply changes \((?:[2-9])\)/.test(await foot()), 3000), await foot());
 	await press("[...document.querySelectorAll('.td-plugins-foot button')][1]");
 	ok("which can be called off", await until(async() => await foot() === "" && !await ticked("CodeMirror Close Brackets"), 4000), await foot());
+	// Opened again, nothing of it is left, however it was called off. With a real mouse, as what is under it is what closes the list.
+	const mouse = async what => {
+		const at = await page("(e => { e.scrollIntoView({block: 'center'}); const b = e.getBoundingClientRect(); return {x: Math.round(b.left + Math.min(b.width, 40) / 2), y: Math.round(b.top + b.height / 2)}; })(" + what + ")");
+		for(const type of ["mouseDown", "mouseUp"]) { win(LIST).webContents.sendInputEvent(Object.assign({type, button: "left", clickCount: 1}, at)); }
+	};
+	const PLUGINS = rowOf("Neu") + ".querySelector('.td-wikilist-button-plugins')", chosen = () => page("[...document.querySelectorAll('.td-plugin')].filter(p => /^(Markdown|CodeMirror)/.test(p.innerText.trim()) && p.querySelector('input').checked).length"), closed = () => until(() => page("!" + LISTED), 3000);
+	for(const [how, leave] of [["with the button", () => mouse("[...document.querySelectorAll('.td-plugins-foot button')][1]")], ["by a click beside the list", () => mouse("document.querySelector('.td-wikilist-button-open, .td-wikilist h2, .td-title, body')")], ["with the button of the list", () => mouse(PLUGINS)]]) {
+		for(const name of ["Markdown", "CodeMirror Close Brackets"]) { await mouse("(" + item(name) + ").querySelector('input')"); await until(() => ticked(name), 3000); }
+		const before = await chosen();
+		await leave();
+		await sleep(300);
+		if(await page("!!" + LISTED)) { await mouse(PLUGINS); await closed(); }
+		await advanced("Neu");
+		await mouse(PLUGINS);
+		await until(() => page("document.querySelectorAll('.td-plugin').length > 5"), 15000);
+		await idle();
+		ok("nothing is left of it after it was opened again, called off " + how, before >= 3 && await until(async() => await chosen() === 0, 1500) && await foot() === "", before + ", " + await chosen() + ", " + await foot());
+	}
 	await tick("Groundwork");
 	ok("taking out what another one needs says so", await until(() => page("/Needed by Tool/.test(" + item("Groundwork") + ".innerText)"), 4000), await page(item("Groundwork") + ".innerText"));
 	await tick("Tool");
