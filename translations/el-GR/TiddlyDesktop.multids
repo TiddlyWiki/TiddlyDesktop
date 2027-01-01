@@ -462,6 +462,7 @@ App/Page/SaveImage: Αποθήκευση εικόνας ως…
 App/Page/Link: Σύνδεσμος προς tiddler σε άλλο wiki…
 App/Page/CopyLinkTo: Αντιγραφή συνδέσμου προς το «$1»
 App/Page/Links: Σύνδεσμοι προς τα εδώ από άλλα wiki
+App/Page/Inspect: Έλεγχος στοιχείου
 
 App/Bar/Find: Εύρεση στη σελίδα
 App/Bar/Previous: Προηγούμενο (Shift+Enter)

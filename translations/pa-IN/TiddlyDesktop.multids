@@ -462,6 +462,7 @@ App/Page/SaveImage: ਤਸਵੀਰ ਇਸ ਵਜੋਂ ਸੰਭਾਲੋ…
 App/Page/Link: ਕਿਸੇ ਹੋਰ ਵਿਕੀ ਦੇ tiddler ਦਾ ਲਿੰਕ…
 App/Page/CopyLinkTo: “$1” ਦਾ ਲਿੰਕ ਕਾਪੀ ਕਰੋ
 App/Page/Links: ਹੋਰ ਵਿਕੀਆਂ ਤੋਂ ਇੱਥੇ ਆਉਣ ਵਾਲੇ ਲਿੰਕ
+App/Page/Inspect: ਐਲੀਮੈਂਟ ਦੀ ਜਾਂਚ ਕਰੋ
 
 App/Bar/Find: ਪੰਨੇ ਵਿੱਚ ਲੱਭੋ
 App/Bar/Previous: ਪਿਛਲਾ (Shift+Enter)

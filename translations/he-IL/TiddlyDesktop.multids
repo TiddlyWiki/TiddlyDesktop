@@ -471,6 +471,7 @@ App/Page/SaveImage: שמירת תמונה בשם…
 App/Page/Link: קישור לטידלר בוויקי אחר…
 App/Page/CopyLinkTo: העתקת קישור אל ״$1״
 App/Page/Links: קישורים אליו מוויקים אחרים
+App/Page/Inspect: בדיקת הרכיב
 
 App/Bar/Find: חיפוש בדף
 App/Bar/Previous: הקודם (Shift+Enter)

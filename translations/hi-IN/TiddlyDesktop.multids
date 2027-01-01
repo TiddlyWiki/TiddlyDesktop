@@ -462,6 +462,7 @@ App/Page/SaveImage: इमेज इस रूप में सेव करे�
 App/Page/Link: दूसरे विकि के tiddler का लिंक…
 App/Page/CopyLinkTo: “$1” का लिंक कॉपी करें
 App/Page/Links: दूसरे विकियों से यहां आने वाले लिंक
+App/Page/Inspect: एलिमेंट की जाँच करें
 
 App/Bar/Find: पेज में ढूंढें
 App/Bar/Previous: पिछला (Shift+Enter)

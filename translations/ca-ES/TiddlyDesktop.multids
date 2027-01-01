@@ -462,6 +462,7 @@ App/Page/SaveImage: Anomena i desa la imatge…
 App/Page/Link: Enllaç a un tiddler d’un altre wiki…
 App/Page/CopyLinkTo: Copia l’enllaç a «$1»
 App/Page/Links: Enllaços des d’altres wikis
+App/Page/Inspect: Inspecciona l’element
 
 App/Bar/Find: Cerca a la pàgina
 App/Bar/Previous: Anterior (Maj+Retorn)

@@ -478,6 +478,7 @@ App/Page/SaveImage: Shrani sliko kot…
 App/Page/Link: Povezava do tiddlerja v drugem wikiju…
 App/Page/CopyLinkTo: Kopiraj povezavo do »$1«
 App/Page/Links: Povezave do njega iz drugih wikijev
+App/Page/Inspect: Preglej element
 
 App/Bar/Find: Najdi na strani
 App/Bar/Previous: Prejšnje (Shift+Enter)

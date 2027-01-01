@@ -346,6 +346,8 @@ async function contextMenu(contents, p, record) {
 		add(say("Page/CopyLinkTo", name), () => clipboard.writeText(written(record.path, title, record.kind === "classic")));
 		add(say("Page/Links"), () => { startBackstage(); tell("links", {url: record.url, title}); });
 	}
+	items.push({type: "separator"});
+	add(say("Page/Inspect"), () => contents.inspectElement(p.x, p.y));
 	if(contents.isDestroyed()) { return; }
 	Menu.buildFromTemplate(items).popup({window: BrowserWindow.fromWebContents(contents)});
 }

@@ -478,6 +478,7 @@ App/Page/SaveImage: Сохранить изображение как…
 App/Page/Link: Ссылка на заметку в другой вики…
 App/Page/CopyLinkTo: Копировать ссылку на «$1»
 App/Page/Links: Ссылки на неё из других вики
+App/Page/Inspect: Исследовать элемент
 
 App/Bar/Find: Найти на странице
 App/Bar/Previous: Назад (Shift+Enter)

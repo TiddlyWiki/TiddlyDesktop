@@ -462,6 +462,7 @@ App/Page/SaveImage: Salvar imagine como…
 App/Page/Link: Ligamine a un nota in un altere wiki…
 App/Page/CopyLinkTo: Copiar ligamine a “$1”
 App/Page/Links: Ligamines ab altere wikis a isto
+App/Page/Inspect: Inspectar le elemento
 
 App/Bar/Find: Trova in le pagina
 App/Bar/Previous: Precedente (Shift+Enter)

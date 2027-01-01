@@ -464,6 +464,7 @@ App/Page/SaveImage: Зачувај ја сликата како…
 App/Page/Link: Линк до запис во друго вики…
 App/Page/CopyLinkTo: Копирај линк до „$1“
 App/Page/Links: Линкови до него од други викија
+App/Page/Inspect: Провери елемент
 
 App/Bar/Find: Најди на страницата
 App/Bar/Previous: Претходно (Shift+Enter)

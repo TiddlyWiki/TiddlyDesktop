@@ -457,6 +457,7 @@ App/Page/SaveImage: 另存圖片…
 App/Page/Link: 連結到其他維基中的條目…
 App/Page/CopyLinkTo: 複製「$1」的連結
 App/Page/Links: 來自其他維基的連結
+App/Page/Inspect: 檢查元素
 
 App/Bar/Find: 在頁面中尋找
 App/Bar/Previous: 上一個 (Shift+Enter)

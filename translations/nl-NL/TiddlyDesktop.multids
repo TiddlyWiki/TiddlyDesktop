@@ -462,6 +462,7 @@ App/Page/SaveImage: Afbeelding opslaan als…
 App/Page/Link: Link naar een tiddler in een andere wiki…
 App/Page/CopyLinkTo: Link naar “$1” kopiëren
 App/Page/Links: Links hierheen vanuit andere wiki's
+App/Page/Inspect: Element inspecteren
 
 App/Bar/Find: Zoeken op pagina
 App/Bar/Previous: Vorige (Shift+Enter)

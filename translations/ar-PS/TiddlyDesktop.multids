@@ -492,6 +492,7 @@ App/Page/SaveImage: حفظ الصورة باسم…
 App/Page/Link: رابط إلى تدلر في ويكي آخر…
 App/Page/CopyLinkTo: نسخ الرابط إلى «$1»
 App/Page/Links: روابط إليه من ويكيات أخرى
+App/Page/Inspect: فحص العنصر
 
 App/Bar/Find: البحث في الصفحة
 App/Bar/Previous: السابق (Shift+Enter)

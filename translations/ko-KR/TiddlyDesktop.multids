@@ -457,6 +457,7 @@ App/Page/SaveImage: 이미지를 다른 이름으로 저장…
 App/Page/Link: 다른 위키의 티들러로 링크…
 App/Page/CopyLinkTo: “$1” 링크 복사
 App/Page/Links: 다른 위키에서 오는 링크
+App/Page/Inspect: 요소 검사
 
 App/Bar/Find: 페이지에서 찾기
 App/Bar/Previous: 이전 (Shift+Enter)

@@ -1952,6 +1952,14 @@ async function links() {
 	if(copy) { copy.click(); }
 	const link = await electron.clipboard.readText();
 	ok("written the way TiddlyWiki writes it", /^\[ext\[Pan \[cakes {4}100% \(süß\)\|tiddlydesktop:Cook%20book%20ü\.html#Pan%20%5Bcakes%5D/.test(link) || link.startsWith("[ext["), link);
+	// The tools open at the element itself
+	const wc = b.win.webContents, inspect = items.find(i => i.label === "Inspect element"), chosen = [], real = wc.inspectElement;
+	wc.inspectElement = (...place) => { chosen.push(place.join()); return real.apply(wc, place); };
+	ok("and to look at the element itself, at the very end", !!inspect && inspect === items[items.length - 1]);
+	if(inspect) { inspect.click(); }
+	ok("which opens the developer tools there", chosen.join() === at.x + "," + at.y && await until(() => wc.isDevToolsOpened(), 8000), chosen.join());
+	wc.closeDevTools();
+	await until(() => !wc.isDevToolsOpened(), 4000);
 	await close(b);
 	make(notes, {Linking: "See " + link + " and [[Plain|./Cook%20book%20ü.html#Plain]] and [ext[lost|tiddlydesktop:Nowhere.html#X]]", "$:/DefaultTiddlers": "Linking"});
 	const n = await open(notes), click = async i => { n.win.focus(); await js(n, "document.querySelectorAll('.tc-tiddler-body a')[" + i + "].click(); 1"); };

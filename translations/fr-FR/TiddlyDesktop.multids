@@ -463,6 +463,7 @@ App/Page/SaveImage: Enregistrer l’image sous…
 App/Page/Link: Lien vers un tiddler d’un autre wiki…
 App/Page/CopyLinkTo: Copier le lien vers « $1 »
 App/Page/Links: Liens venant d’autres wikis
+App/Page/Inspect: Inspecter l’élément
 
 App/Bar/Find: Rechercher dans la page
 App/Bar/Previous: Précédent (Maj+Entrée)

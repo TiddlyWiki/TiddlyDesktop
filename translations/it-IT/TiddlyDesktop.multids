@@ -463,6 +463,7 @@ App/Page/SaveImage: Salva immagine con nome…
 App/Page/Link: Link a un frammento di un altro wiki…
 App/Page/CopyLinkTo: Copia link a “$1”
 App/Page/Links: Link da altri wiki
+App/Page/Inspect: Ispeziona elemento
 
 App/Bar/Find: Trova nella pagina
 App/Bar/Previous: Precedente (Maiusc+Invio)

@@ -457,6 +457,7 @@ App/Page/SaveImage: 名前を付けて画像を保存…
 App/Page/Link: 他の Wiki の Tiddler へのリンク…
 App/Page/CopyLinkTo: 「$1」へのリンクをコピー
 App/Page/Links: 他の Wiki からのリンク
+App/Page/Inspect: 要素を検証
 
 App/Bar/Find: ページ内を検索
 App/Bar/Previous: 前へ (Shift+Enter)

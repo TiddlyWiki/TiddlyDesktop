@@ -462,6 +462,7 @@ App/Page/SaveImage: Gem billede som…
 App/Page/Link: Link til en tiddler i en anden wiki…
 App/Page/CopyLinkTo: Kopier link til »$1«
 App/Page/Links: Links hertil fra andre wikier
+App/Page/Inspect: Undersøg element
 
 App/Bar/Find: Find på siden
 App/Bar/Previous: Forrige (Skift+Enter)

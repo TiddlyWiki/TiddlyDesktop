@@ -462,6 +462,7 @@ App/Page/SaveImage: ذخیره‌ی تصویر با نام…
 App/Page/Link: پیوند به تیدلری در ویکی دیگر…
 App/Page/CopyLinkTo: کپی پیوند به «$1»
 App/Page/Links: پیوندهای ویکی‌های دیگر به آن
+App/Page/Inspect: بازرسی عنصر
 
 App/Bar/Find: پیدا کردن در صفحه
 App/Bar/Previous: قبلی (Shift+Enter)

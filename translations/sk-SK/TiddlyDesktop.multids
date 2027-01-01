@@ -470,6 +470,7 @@ App/Page/SaveImage: Uložiť obrázok ako…
 App/Page/Link: Odkaz na tiddler v inej wiki…
 App/Page/CopyLinkTo: Kopírovať odkaz na „$1“
 App/Page/Links: Odkazy z iných wiki
+App/Page/Inspect: Preskúmať prvok
 
 App/Bar/Find: Nájsť na stránke
 App/Bar/Previous: Predchádzajúce (Shift+Enter)

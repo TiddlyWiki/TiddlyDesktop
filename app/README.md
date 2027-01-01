@@ -347,6 +347,8 @@ wiki list. It is the same as in the earlier TiddlyDesktop. *Help → Internals* 
 | Load the wiki again | F5 | F5 |
 | Chromium's developer tools | F12 | F12 |
 
+A right click and *Inspect element* opens the developer tools at what is under the mouse, in wikis and in the wiki list.
+
 The icon in the **tray** leads to the wiki list, the search, a new note, the settings and the help. *Settings → Start and tray* can hide it. On Windows and Linux the program ends with its last window, unless the settings say otherwise. On a Mac it stays in the Dock.
 
 **When it starts,** it shows the wiki list and opens the wikis that have *open at the start*. If it is started with a wiki, for example by a double click on one, only that one opens.
