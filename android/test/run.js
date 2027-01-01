@@ -1395,6 +1395,64 @@ const groups = {
 	},
 	// Making a link where somebody is writing
 	async writing() { await writes(false); },
+	// What the address of another wiki may become, while somebody writes it: the list beside the line
+	async suggesting() {
+		const {notes, all, shot, typed, w} = await twoWikis(), wiki = await open(notes, "tw5"), {FIELD, text, reset} = await editor(wiki), q = t => t.replace(/[#|[\]&;()<>$*]/g, "\\$&"), is = wanted => until(async() => await text() === wanted, 6000), key = name => phone.sh("input keyevent KEYCODE_" + name), ENTRY = /^Pflaumen kuchen$/;
+		const list = () => phone.screen().filter(i => /^(?:Pflaumen kuchen|Mehl und Zucker|Anfang|Koch buch\.html)$/.test(i.text)), keyboard = () => /mInputShown=true/.test(phone.sh("dumpsys input_method"));
+		// A real tap, which brings the keyboard
+		await tapOn(wiki, "document.querySelector('.tc-tiddler-edit-frame iframe')", w);
+		await until(keyboard, 6000);
+		await sleep(600);
+		await reset("Es gab ");
+		typed(q("tiddlydesktop:"));
+		ok("the other wikis are offered", !!await until(() => phone.see(/^Koch buch\.html$/), 12000), all());
+		await sleep(600);
+		shot("suggest-wikis");
+		const first = phone.see(/^Koch buch\.html$/), view = phone.screen().find(i => i.kind === "android.webkit.WebView"), line = await phone.js(wiki, "(f=>{const t=f.contentDocument.querySelector('textarea').getBoundingClientRect(),b=f.getBoundingClientRect(),v=visualViewport,k=v.scale*" + w + "/innerWidth;return [(b.top+t.top-v.offsetTop)*k,(b.top+t.top+24-v.offsetTop)*k]})(document.querySelector('.tc-tiddler-edit-frame iframe'))");
+		ok("beside the line, not over it", !!first && (first.top > view.top + line[0] || first.bottom < view.top + line[1]), JSON.stringify([first, view, line]));
+		ok("while the keyboard stays", keyboard());
+		await phone.tap(/^Koch buch\.html$/);
+		ok("a tap writes the name of one", await is("Es gab tiddlydesktop:Koch%20buch.html"), await text());
+		typed(q("#pfl"));
+		ok("# leads to its tiddlers", !!await until(() => phone.see(ENTRY), 8000) && !phone.see(/^Anfang$/), all());
+		shot("suggest-tiddlers");
+		await phone.tap(ENTRY);
+		ok("and a tap makes the link", await is("Es gab [ext[Pflaumen kuchen" + LINKED), await text());
+		ok("TiddlyWiki has noticed", await until(() => phone.js(wiki, "$tw.wiki.getTiddlerText(\"Draft of 'Zettel'\").includes('Pflaumen')"), 4000));
+		await sleep(300);
+		typed("!");
+		ok("and the writing goes on after it", await until(async() => (await text()).endsWith("]]!"), 4000) && keyboard(), await text());
+
+		await reset("");
+		// As the keyboard writes it at the beginning of a text
+		typed(q("Tiddlydesktop:zucker"));
+		ok("what is written is looked for in all wikis, and the place in the text is shown", !!await until(() => phone.see(ENTRY), 12000) && !!phone.see(/Mehl und Zucker/), all());
+		shot("suggest-everywhere");
+		// On the screen Enter is for the text, until one is chosen. With keys, it takes the first.
+		key("ESCAPE");
+		ok("Escape takes the list away", await until(() => !phone.see(ENTRY), 5000) && /^tiddlydesktop:zucker$/i.test(await text()), await text());
+		typed("x");
+		await sleep(700);
+		ok("and it stays away", !list().length, all());
+		await reset("");
+		typed(q("[ext[so|tiddlydesktop:koch#pfl"));
+		await until(() => phone.see(ENTRY), 8000);
+		if(!/keyboard=QWERTY|qwerty/i.test(phone.sh("am get-config")) || /keyshidden/.test(phone.sh("am get-config"))) { key("DPAD_DOWN"); }
+		key("ENTER");
+		ok("with keys it works as well, and within a link only the address is missing", await is("[ext[so" + LINKED), await text());
+		await reset("");
+		typed(q("tiddlydesktop:koch"));
+		await until(() => phone.see(/^Koch buch\.html$/), 8000);
+		if(keyboard()) { phone.back(); await until(() => !keyboard(), 4000); }
+		await until(() => phone.see(/^Koch buch\.html$/), 4000);
+		phone.back();
+		ok("Back takes the list away, and nothing else", await until(() => !phone.see(/^Koch buch\.html$/), 5000) && !!phone.see(/^Draft of 'Zettel'$/) && /koch$/.test(await text()), all());
+		await reset("");
+		typed(q("tiddlydesktop:koch"));
+		await until(() => phone.see(/^Koch buch\.html$/), 8000);
+		await phone.js(wiki, FIELD + ".blur();document.activeElement.blur();1");
+		ok("the list goes with the cursor", await until(() => !phone.see(/^Koch buch\.html$/), 6000), all());
+	},
 	// TiddlyWiki's button for the whole screen. Everything has to work there as it does with the bars.
 	async whole() {
 		// With a camera in the screen, as most phones have it, and Android can pretend to

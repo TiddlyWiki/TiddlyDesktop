@@ -25,5 +25,6 @@ page-title: <$text text={{{ [{$:/language/TiddlyDesktop/Links/Window}split[$1]jo
 <<links out Out NoneOut>>
 </$list>
 <p class="tc-muted"><$text text={{{ [{$:/temp/TiddlyDesktop-X/platform}match[phone]then{$:/language/TiddlyDesktop/Links/HintPhone}] :else[{$:/language/TiddlyDesktop/Links/HintComputer}] }}}/></p>
+<p class="tc-muted"><$text text={{$:/language/TiddlyDesktop/Links/HintWriting}}/></p>
 </div>
 </$let>

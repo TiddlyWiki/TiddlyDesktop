@@ -3,7 +3,7 @@ What the backstage wiki can ask that has nothing to do with windows. The same on
 Wikis are named by their address in the wiki list. boot: where TiddlyWiki's boot.js is.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {parse, linkTo} = require("./address"), {ask, historyOf} = require("./helper"), {target, addressOf} = require("./links"), {versionOf} = require("./files"), library = require("./library"), {written, compose, nameOf} = require("./address"), {say} = require("./texts");
+const fs = require("fs"), path = require("path"), {parse, linkTo} = require("./address"), {ask, historyOf} = require("./helper"), {target, addressOf} = require("./links"), {versionOf} = require("./files"), library = require("./library"), suggest = require("./suggest"), {written, compose, nameOf} = require("./address"), {say} = require("./texts");
 const isFolder = p => { try { return fs.statSync(p).isDirectory(); } catch(e) { return false; } };
 const wikiAt = url => { const a = parse(url, isFolder); return a && a.pathname ? {path: path.resolve(a.pathname), kind: a.type, url} : null; };
 
@@ -35,6 +35,8 @@ module.exports = (data, boot) => {
 			// The wiki itself comes first only if that is what somebody has written
 			return [...exact.map(w => ({url: w.url, title: ""})), ...hits, ...wikis.filter(w => !exact.includes(w)).map(w => ({url: w.url, title: ""}))].map(row);
 		},
+		// What an address that somebody is writing may become, see suggest.js. wikis: [{url, title}]
+		"link-suggest": (at, wikis, from, all) => suggest(at, wikis.map(({url, title}) => { const w = wikiAt(url); return w && Object.assign(w, {title}); }).filter(Boolean), (wikiAt(from) || {path: ""}).path, {titles: (query, wiki) => ask("titles", {query, wiki}), search: (query, list) => ask("search", {query, wikis: list, limit: 300})}, all),
 		"history-list": url => ask("list", {folder: folder(url)}),
 		"history-tiddler": (url, n, title) => ask("tiddler", {folder: folder(url), n, title}),
 		"history-text": (url, n) => ask("text", {folder: folder(url), n}),

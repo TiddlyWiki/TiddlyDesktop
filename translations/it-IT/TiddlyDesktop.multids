@@ -162,6 +162,7 @@ Links/LeadsToWiki: porta al wiki stesso
 Links/From: da “$1”
 Links/HintComputer: Per creare un link, fai clic con il tasto destro nel testo che stai scrivendo e scegli “Link a un frammento di un altro wiki”. Oppure fai clic con il tasto destro su un frammento, scegli “Copia link” e incollalo in un frammento di un altro wiki. Un link si basa sul nome del wiki, quindi funziona anche quando entrambi sono stati spostati o si trovano su un altro computer o su un telefono.
 Links/HintPhone: Per creare un link, tieni il dito premuto sul testo che stai scrivendo e tocca “Link a un altro wiki”. Oppure trascina un wiki verso il basso dal suo bordo superiore, tocca “Copia link” e incollalo in un frammento di un altro wiki. Un link si basa sul nome del wiki, quindi funziona anche quando entrambi sono stati spostati o si trovano su un altro computer o su un telefono.
+Links/HintWriting: Ancora più veloce: scrivi “tiddlydesktop:” mentre modifichi un frammento e scegli dall’elenco.
 Links/Copy: Copia link
 Links/CopyHint: Copia un link a questo frammento, per un altro wiki
 

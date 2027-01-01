@@ -10,9 +10,12 @@ import android.text.TextWatcher
 import android.view.ActionMode
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
+import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
+import android.view.inputmethod.InputConnectionWrapper
 import android.view.inputmethod.InputMethodManager
 import android.webkit.WebView
 import android.widget.EditText
@@ -29,6 +32,7 @@ class PageView(context: Context) : WebView(context) {
     var onPulled: () -> Unit = {}
     /** Somebody wants a link where they are writing. Ends the mode when it knows where that is. */
     var onLink: ((ActionMode) -> Unit)? = null
+    var suggestions: Suggestions? = null
     private val dp = resources.displayMetrics.density
     /** Where the finger has to get to, or -1 */
     private var goal = -1f
@@ -40,6 +44,24 @@ class PageView(context: Context) : WebView(context) {
         if (clampedY && y == 0) over = true
     }
     override fun startActionMode(callback: ActionMode.Callback, type: Int): ActionMode? = super.startActionMode(onLink?.let { LinkMenu(callback, context, it) } ?: callback, type)
+    private var writing: InputConnection? = null
+    /** Writes this at the cursor the way a keyboard does. Every editor for phones knows that one. */
+    fun write(text: String): Boolean {
+        val to = writing ?: return false
+        val go = Runnable { to.finishComposingText(); to.commitText(text, 1) }
+        return to.handler?.post(go) ?: run { go.run(); true }
+    }
+    /** An app for the keyboard keeps some keys to itself, also those of one with real keys, and hands them to the page without asking anybody */
+    override fun onCreateInputConnection(info: EditorInfo): InputConnection? = super.onCreateInputConnection(info).also { writing = it }?.let {
+        object : InputConnectionWrapper(it, true) {
+            override fun sendKeyEvent(event: KeyEvent) = suggestions?.key(event) == true || super.sendKeyEvent(event)
+            override fun commitText(text: CharSequence?, at: Int): Boolean {
+                val list = suggestions?.takeIf { text?.toString() == "\n" && it.takes } ?: return super.commitText(text, at)
+                Shell.main { list.take() }
+                return true
+            }
+        }
+    }
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         when (event.actionMasked) {

@@ -160,6 +160,7 @@ Links/LeadsToWiki: リンク先: Wiki 自体
 Links/From: リンク元:「$1」
 Links/HintComputer: リンクを作るには、入力中のテキストを右クリックして「他の Wiki の Tiddler へのリンク」を選びます。または、Tiddler を右クリックして「リンクをコピー」を選び、別の Wiki の Tiddler に貼り付けます。リンクは Wiki の名前をもとにたどるので、両方の Wiki を移動しても、別のコンピューターやスマートフォンに移しても使えます。
 Links/HintPhone: リンクを作るには、入力中のテキストを長押しして「他の Wiki へのリンク」をタップします。または、Wiki の上端を下に引いて「リンクをコピー」をタップし、別の Wiki の Tiddler に貼り付けます。リンクは Wiki の名前をもとにたどるので、両方の Wiki を移動しても、別のコンピューターやスマートフォンに移しても使えます。
+Links/HintWriting: もっと速い方法: Tiddler の編集中に「tiddlydesktop:」と入力し、リストから選びます。
 Links/Copy: リンクをコピー
 Links/CopyHint: 他の Wiki で使えるように、この Tiddler へのリンクをコピーします
 

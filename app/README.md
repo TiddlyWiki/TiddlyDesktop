@@ -214,10 +214,27 @@ It goes by the name of the wiki, not by its folder. So it still works when both 
 
 You need not write this by hand:
 
+- **By typing its beginning:** write `tiddlydesktop:`, and a list beside the line shows where the link can go. See below.
 - **While writing:** right-click the text, or press Ctrl+K, and look for a tiddler in all your other wikis. What you have selected becomes the text of the link.
 - **From the other side:** right-click a tiddler, choose *Copy link to…*, and paste it into another wiki.
 
 *links*, under *advanced* in the wiki list, shows which wikis link to one.
+
+### The list while you type
+
+| You write | The list has |
+|---|---|
+| `tiddlydesktop:` | your other wikis |
+| `tiddlydesktop:pan` | wikis with *pan* in their name, then tiddlers with *pan* from all of them |
+| `tiddlydesktop:#pan` | only tiddlers, from all wikis |
+| `tiddlydesktop:Cookbook.html#pan` | only tiddlers of this wiki |
+
+It looks in the titles, the tags and the texts. Choose with the arrow keys and Enter or Tab, or with a click. That writes the whole link, with the title as its text. Within a link that you have begun, such as
+`[ext[my text|tiddlydesktop:pan`, it writes only the address. Choosing a wiki without a tiddler writes its name, and `#` leads on to its tiddlers. Escape puts the list away. On a phone, tap an entry.
+
+This works in the fields and editors of TiddlyWiki 5 and Classic, in CodeMirror, and in editors that other plugins bring along. In a few of them, such as Ace, you write the closing brackets yourself.
+
+Of an encrypted wiki, the list has only the wiki itself. The wiki you write in is not in it.
 
 ### Links from other programs
 

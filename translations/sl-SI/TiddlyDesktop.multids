@@ -169,6 +169,7 @@ Links/LeadsToWiki: vodi do samega wikija
 Links/From: iz »$1«
 Links/HintComputer: Povezavo ustvarite tako, da z desnim gumbom miške kliknete besedilo, ki ga pišete, in izberete »Povezava do tiddlerja v drugem wikiju«. Lahko pa z desnim gumbom miške kliknete tiddler, izberete »Kopiraj povezavo« in jo prilepite v tiddler drugega wikija. Povezava najde wiki po imenu, zato deluje tudi, če sta oba wikija premaknjena ali sta v drugem računalniku ali telefonu.
 Links/HintPhone: Povezavo ustvarite tako, da pridržite prst na besedilu, ki ga pišete, in se dotaknete možnosti »Povezava do drugega wikija«. Lahko pa wiki na vrhu povlečete navzdol, se dotaknete možnosti »Kopiraj povezavo« in jo prilepite v tiddler drugega wikija. Povezava najde wiki po imenu, zato deluje tudi, če sta oba wikija premaknjena ali sta v drugem računalniku ali telefonu.
+Links/HintWriting: Še hitreje: med urejanjem tiddlerja napišite »tiddlydesktop:« in izberite s seznama.
 Links/Copy: Kopiraj povezavo
 Links/CopyHint: Kopiraj povezavo do tega tiddlerja za drug wiki
 

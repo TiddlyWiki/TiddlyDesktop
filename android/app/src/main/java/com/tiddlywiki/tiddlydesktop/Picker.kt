@@ -23,43 +23,30 @@ import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
 
-/** One of many: a field to search in, and what has been found. `find` gets what is in the field, and answers on the main thread. */
-class Picker(private val screen: Screen, title: String, hint: String, private val nothing: String, private val find: (String, (List<Row>) -> Unit) -> Unit, private val chosen: (Row) -> Unit) {
-    /** beside: in small letters at its right, text: in small letters under it */
-    class Row(val title: String, val beside: String, val text: String, val value: String)
-
-    private val dp = screen.resources.displayMetrics.density
-    private val builder = AlertDialog.Builder(screen).setTitle(say(title)).setNegativeButton(say("Cancel"), null)
-    private val context: Context = builder.context
-    private val field = EditText(context)
-    private val list = ListView(context)
-    private val empty = TextView(context)
-    private var rows = emptyList<Row>()
-    private var asked = 0
-    /** Whether the rows are for what is in the field now, and whether the first of them has been asked for before they were there */
-    private var current = false
-    private var wanted = false
-    private var dialog: AlertDialog? = null
-    private val look = Runnable { look() }
-
+/** The rows of a list, `side` dp away from its edges. marked: the one that Enter would take, or -1 */
+class Rows(private val context: Context, private val side: Int, private val least: Int = 52) : BaseAdapter() {
+    var all = emptyList<Picker.Row>()
+        set(value) { field = value; marked = -1 }
+    var marked = -1
+        set(value) { field = value; notifyDataSetChanged() }
+    private val dp = context.resources.displayMetrics.density
     private fun px(n: Int) = (n * dp).toInt()
-    private fun colour(attribute: Int) = context.obtainStyledAttributes(intArrayOf(attribute)).let { a -> a.getColorStateList(0).also { a.recycle() } }
+    fun colour(attribute: Int) = context.obtainStyledAttributes(intArrayOf(attribute)).let { a -> a.getColorStateList(0).also { a.recycle() } }
 
-    private val adapter = object : BaseAdapter() {
-        override fun getCount() = rows.size
-        override fun getItem(i: Int) = rows[i]
-        override fun getItemId(i: Int) = i.toLong()
-        override fun getView(i: Int, old: View?, parent: ViewGroup): View {
-            val view = old ?: row()
-            val (title, beside, text) = view.tag as Array<*>
-            val row = rows[i]
-            (title as TextView).text = row.title
-            (beside as TextView).text = row.beside
-            beside.visibility = if (row.beside.isEmpty()) View.GONE else View.VISIBLE
-            (text as TextView).text = row.text
-            text.visibility = if (row.text.isEmpty()) View.GONE else View.VISIBLE
-            return view
-        }
+    override fun getCount() = all.size
+    override fun getItem(i: Int) = all[i]
+    override fun getItemId(i: Int) = i.toLong()
+    override fun getView(i: Int, old: View?, parent: ViewGroup): View {
+        val view = old ?: row()
+        val (title, beside, text) = view.tag as Array<*>
+        val row = all[i]
+        (title as TextView).text = row.title
+        (beside as TextView).text = row.beside
+        beside.visibility = if (row.beside.isEmpty()) View.GONE else View.VISIBLE
+        (text as TextView).text = row.text
+        text.visibility = if (row.text.isEmpty()) View.GONE else View.VISIBLE
+        view.setBackgroundColor(if (i == marked) 0x28808080 else 0)
+        return view
     }
     private fun line(size: Float, muted: Boolean) = TextView(context).also {
         it.textSize = size
@@ -81,13 +68,38 @@ class Picker(private val screen: Screen, title: String, hint: String, private va
         return LinearLayout(context).also {
             it.orientation = LinearLayout.VERTICAL
             it.gravity = Gravity.CENTER_VERTICAL
-            it.minimumHeight = px(52)
-            it.setPadding(px(24), px(7), px(24), px(7))
+            it.minimumHeight = px(least)
+            it.setPadding(px(side), px(7), px(side), px(7))
             it.addView(first)
             it.addView(text)
             it.tag = arrayOf(title, beside, text)
         }
     }
+}
+
+/** One of many: a field to search in, and what has been found. `find` gets what is in the field, and answers on the main thread. */
+class Picker(private val screen: Screen, title: String, hint: String, private val nothing: String, private val find: (String, (List<Row>) -> Unit) -> Unit, private val chosen: (Row) -> Unit) {
+    /** beside: in small letters at its right, text: in small letters under it */
+    class Row(val title: String, val beside: String, val text: String, val value: String)
+
+    private val dp = screen.resources.displayMetrics.density
+    private val builder = AlertDialog.Builder(screen).setTitle(say(title)).setNegativeButton(say("Cancel"), null)
+    private val context: Context = builder.context
+    private val field = EditText(context)
+    private val list = ListView(context)
+    private val empty = TextView(context)
+    private val rows get() = adapter.all
+    private var asked = 0
+    /** Whether the rows are for what is in the field now, and whether the first of them has been asked for before they were there */
+    private var current = false
+    private var wanted = false
+    private var dialog: AlertDialog? = null
+    private val look = Runnable { look() }
+
+    private fun px(n: Int) = (n * dp).toInt()
+    private fun colour(attribute: Int) = context.obtainStyledAttributes(intArrayOf(attribute)).let { a -> a.getColorStateList(0).also { a.recycle() } }
+
+    private val adapter = Rows(context, 24)
 
     init {
         field.hint = say(hint)
@@ -130,9 +142,8 @@ class Picker(private val screen: Screen, title: String, hint: String, private va
         val text = field.text.toString().trim()
         find(text) { found ->
             if (n != asked || dialog?.isShowing != true) return@find
-            rows = found
+            adapter.all = found
             current = !field.text.toString().trim().let { it != text }
-            adapter.notifyDataSetChanged()
             list.setSelection(0)
             empty.text = if (rows.isEmpty() && text.isNotEmpty()) say(nothing) else ""
             empty.visibility = if (empty.text.isEmpty()) View.GONE else View.VISIBLE

@@ -31,6 +31,8 @@ contextBridge.exposeInMainWorld("tiddlydesktop", {
 		const found = webUtils.getPathForFile(file);
 		return found ? ipcRenderer.invoke("wiki-attach", found) : Promise.resolve(null);
 	},
+	// The address of another wiki that somebody is writing, and where, see page-tasks.js
+	writing: at => ipcRenderer.send("wiki-writing", at),
 	notSaved: () => ipcRenderer.sendSync("wiki-not-saved"),
 	prompt: (message, value) => ipcRenderer.sendSync("wiki-prompt", String(message === undefined ? "" : message), String(value === undefined || value === null ? "" : value))
 });

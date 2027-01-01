@@ -429,6 +429,11 @@ exports.startup = function() {
 		const hits = await desktop.ask("link-search", query, urls, whole, from, writing).catch(e => { logger.log(e.message); return []; });
 		desktop.send("link-found", {n, hits: hits.map(hit => Object.assign(hit, {wiki: titleOf(hit.url)}))});
 	});
+	// For the address of one, which somebody writes by hand
+	desktop.on("link-suggest", async({n, at, from, all}) => {
+		const found = await desktop.ask("link-suggest", at, wiki.getTiddlersWithTag("wikilist").map(url => ({url, title: titleOf(url)})), from, all).catch(e => { logger.log(e.message); return {hits: []}; });
+		desktop.send("link-found", Object.assign({n}, found));
+	});
 
 	// ---- Search ----
 

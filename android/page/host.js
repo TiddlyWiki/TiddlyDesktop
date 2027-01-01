@@ -53,7 +53,8 @@ const provided = {
 		webUtils: {getPathForFile: file => call("path-of", file.name, file.size, !!(window.$tw && window.$tw.wiki && window.$tw.wiki.getTiddlerText && window.$tw.wiki.getTiddlerText("$:/config/ExternalAttachments/Enable") === "yes")) || ""},
 		ipcRenderer: {
 			on: (channel, listener) => { listeners[channel] = listener; },
-			send: (channel, ...args) => { call(channel, ...args); },
+			// Android counts in the pixels of the screen, so it has to know how many of ours that is
+			send: (channel, ...args) => { call(channel, ...(channel === "wiki-writing" && args[0] ? [Object.assign({wide: window.innerWidth}, args[0])] : args)); },
 			sendSync: (channel, ...args) => (synchronous[channel] || ((...a) => call(channel, ...a)))(...args),
 			invoke: (channel, ...args) => new Promise(done => { waiting.set(++counter, done); call(channel, counter, ...args); })
 		}
@@ -218,6 +219,7 @@ if(role === "wiki") {
 	document.addEventListener("DOMContentLoaded", () => {
 		if(config.kind !== "folder") { load("page-tasks").unsaved("watch"); load("page-tasks").unlock(); } else { load("page-tasks").attach(); }
 		load("page-tasks").icon();
+		load("page-tasks").suggest();
 	});
 	// Android reports a download without the name the page has given it
 	const note = link => { if(link && link.hasAttribute("download")) { downloading = link.getAttribute("download"); } }, click = window.HTMLAnchorElement.prototype.click;

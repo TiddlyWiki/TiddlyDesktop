@@ -378,6 +378,7 @@ module.exports = ({state, data, tell, byContents, saved}) => {
 			if(record.guard && record.guard.encrypted) { inPage(record, "unlock").catch(() => { /* the page has gone */ }); } else if(record.guard) { state.password(record.path, null); }
 			if(record.kind !== "folder") { inPage(record, "unsaved", "watch").catch(() => { /* the page has gone */ }); } else { inPage(record, "attach").catch(() => { /* the page has gone */ }); }
 			inPage(record, "icon").catch(() => { /* the page has gone */ });
+			inPage(record, "suggest").catch(() => { /* the page has gone */ });
 		});
 		contents.on("render-process-gone", (event, {reason}) => { setImmediate(() => revive(record, reason).catch(() => { /* the window has been closed */ })); });
 		contents.on("input-event", (event, input) => { if(input.type !== "mouseMove") { record.input = Date.now(); } if(/Down|gesture.*Tap/i.test(input.type) || input.type === "mouseWheel") { record.touched = true; } });

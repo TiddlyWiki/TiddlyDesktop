@@ -3,7 +3,7 @@ Finds words in the tiddlers of all wikis, open or not. Reads the files themselve
 for as long as this module's process or thread lives.
 */
 "use strict";
-const fs = require("fs"), path = require("path"), {read} = require("./tiddlers"), {find, inText} = require("./links");
+const fs = require("fs"), path = require("path"), {read, isEncrypted} = require("./tiddlers"), {find, inText} = require("./links");
 const known = new Map(); // file -> {stamp, tiddlers}
 const NO_TEXT = /^(?:image|audio|video|font)\/|^application\/(?:pdf|octet|zip|x-tiddler-dictionary)/;
 
@@ -11,15 +11,20 @@ function remember(file, stat, load) {
 	const stamp = stat.mtimeMs + " " + stat.size;
 	let entry = known.get(file);
 	if(!entry || entry.stamp !== stamp) {
-		let list = [];
-		try { list = load(fs.readFileSync(file, "utf8")); } catch(e) { /* gone, damaged or no permission: nothing to find */ }
-		entry = {stamp, tiddlers: list.filter(t => t && t.title && !t.title.startsWith("$:/") && !t["draft.of"]).map(t => {
+		let list = [], encrypted = false;
+		try {
+			const text = fs.readFileSync(file, "utf8");
+			encrypted = isEncrypted(text);
+			list = load(text);
+		} catch(e) { /* gone, damaged or no permission: nothing to find */ }
+		// Of the system tiddlers, only the names are of interest, and only when somebody asks for them
+		entry = {stamp, encrypted, system: list.filter(t => t && typeof t.title === "string" && t.title.startsWith("$:/") && !t["draft.of"]).map(t => t.title), tiddlers: list.filter(t => t && t.title && !t.title.startsWith("$:/") && !t["draft.of"]).map(t => {
 			const text = NO_TEXT.test(t.type || "") ? "" : String(t.text || ""), tags = Array.isArray(t.tags) ? t.tags.join(" ") : String(t.tags || "");
 			return {title: t.title, tags, text, modified: String(t.modified || ""), low: [t.title, tags, text].map(s => s.toLowerCase())};
 		})};
 		known.set(file, entry);
 	}
-	return entry.tiddlers;
+	return entry;
 }
 
 // The files that TiddlyWiki's own server writes: name: value, an empty line, and the text
@@ -32,20 +37,36 @@ function fromTid(text) {
 	return [fields];
 }
 
-function tiddlersOf({path: target, kind}) {
+// What is known of the files of a wiki, as above: one, or one for each of its tiddlers
+function entriesOf({path: target, kind}) {
 	if(kind !== "folder") {
 		const stat = fs.statSync(target);
-		return remember(target, stat, text => { const wiki = read(text); return wiki ? [...wiki.tiddlers.values()] : []; });
+		return [remember(target, stat, text => { const wiki = read(text); return wiki ? [...wiki.tiddlers.values()] : []; })];
 	}
 	const found = [];
 	(function walk(folder) {
 		for(const entry of fs.readdirSync(folder, {withFileTypes: true})) {
 			const file = path.join(folder, entry.name), load = entry.isFile() && {".tid": fromTid, ".json": text => [].concat(JSON.parse(text))}[path.extname(entry.name)];
 			if(entry.isDirectory()) { walk(file); }
-			if(load) { found.push(...remember(file, fs.statSync(file), load)); }
+			if(load) { found.push(remember(file, fs.statSync(file), load)); }
 		}
 	})(path.join(target, "tiddlers"));
 	return found;
+}
+const tiddlersOf = wiki => entriesOf(wiki).flatMap(entry => entry.tiddlers);
+
+/*
+The titles in one wiki that have every one of these words in them, the best first. Without words, what was changed last. System tiddlers
+only for somebody who begins with a $. Returns {titles, encrypted}: nobody can read the titles in an encrypted wiki.
+*/
+function titles(query, wiki, limit = 50) {
+	const whole = query.trim().toLowerCase(), words = whole.split(/\s+/).filter(Boolean);
+	let entries = [];
+	try { entries = entriesOf(wiki); } catch(e) { /* gone or no permission */ }
+	const all = entries.flatMap(entry => entry.tiddlers.map(t => ({title: t.title, low: t.low[0], modified: t.modified})).concat(whole.startsWith("$") ? entry.system.map(title => ({title, low: title.toLowerCase(), modified: ""})) : []));
+	const rank = low => low === whole ? 0 : low.startsWith(whole) ? 1 : words.every(w => (" " + low).includes(" " + w)) ? 2 : 3, by = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+	const found = words.length ? all.filter(t => words.every(w => t.low.includes(w))).sort((a, b) => rank(a.low) - rank(b.low) || by(a.low, b.low)) : all.sort((a, b) => by(b.modified, a.modified) || by(a.low, b.low));
+	return {titles: found.slice(0, limit).map(t => t.title), encrypted: entries.some(entry => entry.encrypted)};
 }
 
 /*
@@ -92,4 +113,4 @@ function links(wikis) {
 	return found;
 }
 
-module.exports = {search, links, fromTid};
+module.exports = {search, titles, links, fromTid};

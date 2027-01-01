@@ -161,6 +161,7 @@ Links/LeadsToWiki: leva à própria wiki
 Links/From: de «$1»
 Links/HintComputer: Para criar uma ligação, clique com o botão direito do rato no texto que está a escrever e escolha «Ligação para um tiddler de outra wiki». Ou clique com o botão direito do rato num tiddler, escolha «Copiar ligação» e cole-a num tiddler de outra wiki. As ligações guiam-se pelo nome da wiki, por isso continuam a funcionar mesmo que as duas wikis mudem de sítio ou estejam noutro computador ou num telemóvel.
 Links/HintPhone: Para criar uma ligação, mantenha o dedo sobre o texto que está a escrever e toque em «Ligação para outra wiki». Ou puxe uma wiki para baixo a partir do topo, toque em «Copiar ligação» e cole-a num tiddler de outra wiki. As ligações guiam-se pelo nome da wiki, por isso continuam a funcionar mesmo que as duas wikis mudem de sítio ou estejam noutro computador ou num telemóvel.
+Links/HintWriting: Ainda mais rápido: escreva «tiddlydesktop:» enquanto edita um tiddler e escolha na lista.
 Links/Copy: Copiar ligação
 Links/CopyHint: Copiar uma ligação para este tiddler, para usar noutra wiki
 

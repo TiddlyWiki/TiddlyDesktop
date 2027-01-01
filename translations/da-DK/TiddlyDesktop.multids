@@ -161,6 +161,7 @@ Links/LeadsToWiki: fører til selve wikien
 Links/From: fra »$1«
 Links/HintComputer: Sådan laver du et link: Højreklik i den tekst, du er ved at skrive, og vælg »Link til en tiddler i en anden wiki«. Eller højreklik på en tiddler, vælg »Kopier link«, og sæt linket ind i en tiddler i en anden wiki. Et link går efter wikiens navn, så det virker stadig, når begge wikier er blevet flyttet eller ligger på en anden computer eller en telefon.
 Links/HintPhone: Sådan laver du et link: Hold fingeren på den tekst, du er ved at skrive, og tryk på »Link til anden wiki«. Eller træk ned øverst i en wiki, tryk på »Kopier link«, og sæt linket ind i en tiddler i en anden wiki. Et link går efter wikiens navn, så det virker stadig, når begge wikier er blevet flyttet eller ligger på en anden computer eller en telefon.
+Links/HintWriting: Endnu hurtigere: Skriv »tiddlydesktop:«, mens du redigerer en tiddler, og vælg fra listen.
 Links/Copy: Kopier link
 Links/CopyHint: Kopier et link til denne tiddler, til brug i en anden wiki
 

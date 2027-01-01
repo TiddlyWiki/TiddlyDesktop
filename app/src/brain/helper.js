@@ -45,7 +45,7 @@ if(isMainThread) {
 	const settled = async() => { while(waiting.size) { await new Promise(done => setTimeout(done, 20)); } };
 	module.exports = {ask, settled, historyOf};
 } else {
-	const {History} = require("./history"), {search, links} = require("./search"), {versionOf, older} = require("./files"), rebuild = require("./rebuild"), library = require("./library"), {writeWiki} = require("./save");
+	const {History} = require("./history"), {search, titles, links} = require("./search"), {versionOf, older} = require("./files"), rebuild = require("./rebuild"), library = require("./library"), {writeWiki} = require("./save");
 	let open = null; // the history that was used last
 	const history = folder => {
 		// A folder wiki's own process may have added to it
@@ -93,6 +93,7 @@ if(isMainThread) {
 		// The addresses of files that tiddlers name, see attachments.js
 		"sync-uris": ({file}) => urisIn(current(file).text),
 		search: ({query, wikis, limit}) => search(query, wikis, limit),
+		titles: ({query, wiki, limit}) => titles(query, wiki, limit),
 		links: ({wikis}) => links(wikis),
 		versions: ({files, app}) => files.map(versionOf).map(v => v && Object.assign(v, {old: v.kind === "tw5" && older(v.version, app)})),
 		// With the TiddlyWiki that comes with the app, whose boot.js is at `boot`

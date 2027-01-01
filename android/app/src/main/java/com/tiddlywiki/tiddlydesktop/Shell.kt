@@ -372,7 +372,7 @@ object Shell {
             "wikis" -> { wikis = args.getJSONArray(1); inLine { Brain.call("wikis", mapOf("list" to wikis)) } }
             // A link to a wiki that is not in the list
             "no-wiki" -> tellUser(say("Wiki/NotInList", args.getJSONObject(1).getString("name")), say("Phone/NotInListHint"))
-            "link-found" -> args.getJSONObject(1).let { looking.remove(it.getInt("n"))?.invoke(it.getJSONArray("hits")) }
+            "link-found" -> args.getJSONObject(1).let { looking.remove(it.getInt("n"))?.invoke(it) }
             "clone" -> clone(from, first!!, args.getString(2))
             "create" -> create(from, first!!, args.getString(2))
             "settings" -> { Options.remember(args.getJSONObject(1).optJSONObject("own")); inLine { Brain.call("state", mapOf("section" to "settings", "value" to args.getJSONObject(1))) } }
@@ -539,13 +539,20 @@ object Shell {
     }
 
     /** Tiddlers in the other wikis, for a link that is being written. The backstage wiki knows which wikis there are, and what they are called. */
-    private val looking = HashMap<Int, (JSONArray) -> Unit>()
+    private val looking = HashMap<Int, (JSONObject) -> Unit>()
     private var looked = 0
     fun lookUp(query: String, from: String, writing: JSONObject, then: (JSONArray) -> Unit) {
         val n = ++looked
-        looking[n] = then
+        looking[n] = { then(it.getJSONArray("hits")) }
         startBackstage()
         tell("link-search", mapOf("n" to n, "query" to query, "from" to from, "writing" to writing))
+    }
+    /** What the address may become that somebody is writing, see app/src/brain/suggest.js. all: also the tiddlers of all wikis */
+    fun suggest(at: JSONObject, from: String, all: Boolean, then: (JSONObject) -> Unit) {
+        val n = ++looked
+        looking[n] = then
+        startBackstage()
+        tell("link-suggest", mapOf("n" to n, "at" to at, "from" to from, "all" to all))
     }
 
     /** The page of a wiki in the list, opened if need be, once it can be worked with. Not for the main thread. */

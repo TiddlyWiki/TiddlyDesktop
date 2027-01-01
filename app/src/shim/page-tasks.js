@@ -383,10 +383,15 @@ module.exports = {
 		return title && !/^Draft (?:\d+ )?of '/.test(title) ? title : null;
 	},
 
+	// What has the cursor, also within a frame or a web component
+	active() {
+		let at = document.activeElement;
+		for(let next = at; next; next = at.tagName === "IFRAME" ? at.contentDocument && at.contentDocument.activeElement : at.shadowRoot && at.shadowRoot.activeElement) { at = next; }
+		return at;
+	},
 	// The text with the cursor, also within the frame that TiddlyWiki 5 has for its editor. Not where one searches: TiddlyWiki starts there.
 	field() {
-		let at = document.activeElement;
-		while(at && at.tagName === "IFRAME" && at.contentDocument) { at = at.contentDocument.activeElement; }
+		const at = this.active();
 		const text = at && (at.tagName === "TEXTAREA" || (at.tagName === "INPUT" && at.type === "text" && !at.classList.contains("searchField")));
 		return at && (text ? !at.readOnly && !at.disabled : at.isContentEditable) ? at : null;
 	},
@@ -401,6 +406,221 @@ module.exports = {
 		return {field: true, how, selected: short, start, end: start + short.length};
 	},
 	focused: () => document.hasFocus(),
+
+	/*
+	The line with the cursor, whatever the editor is. Null if something is selected, or if the editor does not show its text to anybody.
+	{before, after: the text on both sides of the cursor, row: where the line begins, single: there is only this one,
+	spot(n): where its nth letter is in its window, put(from, to, text): writes this there, as if it had been typed}
+	A field of the page, CodeMirror 5 and CodeMirror 6 have a put(). For any other editor, the app presses the keys that a person would.
+	*/
+	line() {
+		const at = this.field(), old = at && at.closest(".CodeMirror"), root = at && at.closest(".cm-editor");
+		if(!at) { return null; }
+		if(old && old.CodeMirror) {
+			const cm = old.CodeMirror, {line, ch} = cm.getCursor(), text = cm.getLine(line);
+			if(cm.somethingSelected() || cm.getOption("readOnly")) { return null; }
+			return {before: text.slice(0, ch), after: text.slice(ch), row: line, single: false, spot: n => cm.charCoords({line, ch: n}, "window"),
+				put(from, to, text) { cm.replaceRange(text, {line, ch: from}, {line, ch: to}, "+input"); return true; }};
+		}
+		if(root) {
+			const view = this.six(root);
+			if(!view || view.state.readOnly || view.state.selection.ranges.length > 1 || !view.state.selection.main.empty) { return null; }
+			const {head} = view.state.selection.main, {from: row, text} = view.state.doc.lineAt(head);
+			return {before: text.slice(0, head - row), after: text.slice(head - row), row, single: !!root.closest(".tc-editor-codemirror6-input"), spot: n => view.coordsAtPos(row + n),
+				put(from, to, text) { view.dispatch({changes: {from: row + from, to: row + to, insert: text}, selection: {anchor: row + from + text.length}, scrollIntoView: true, userEvent: "input.complete"}); return true; }};
+		}
+		if(typeof at.selectionStart !== "number") { return this.shown(at); }
+		const {value, selectionStart: caret} = at, row = value.slice(0, caret).lastIndexOf("\n") + 1, single = at.tagName === "INPUT", box = at.getBoundingClientRect();
+		// Some editors have a small field that nobody sees, only to get what is typed
+		if(caret !== at.selectionEnd || box.width < 20 || box.height < 8 || at.ownerDocument.defaultView.getComputedStyle(at).opacity === "0") { return null; }
+		// A field does not tell where a letter is. So the text is laid out once more in the same way, where nobody sees it.
+		const spot = n => {
+			const doc = at.ownerDocument, style = doc.defaultView.getComputedStyle(at), copy = doc.createElement("div"), mark = doc.createElement("span");
+			for(const name of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "fontStretch", "fontVariant", "fontFeatureSettings", "letterSpacing", "wordSpacing", "lineHeight", "textIndent", "textTransform", "textAlign", "direction", "tabSize", "wordBreak", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft"]) { copy.style[name] = style[name]; }
+			Object.assign(copy.style, {position: "fixed", top: "0", left: "0", visibility: "hidden", boxSizing: "border-box", width: single ? "max-content" : at.clientWidth + "px", whiteSpace: single ? "pre" : "pre-wrap", overflowWrap: "break-word"});
+			copy.append(value.slice(0, row + n), mark, value.slice(row + n, row + n + 200) || ".");
+			doc.body.appendChild(copy);
+			const from = copy.getBoundingClientRect(), there = mark.getBoundingClientRect(), x = box.left + at.clientLeft - at.scrollLeft + there.left - from.left, y = box.top + at.clientTop - at.scrollTop + there.top - from.top;
+			copy.remove();
+			return single ? {left: x, top: box.top, bottom: box.bottom} : {left: x, top: y, bottom: y + there.height};
+		};
+		return {before: value.slice(row, caret), after: value.slice(caret).split("\n", 1)[0], row, single, spot,
+			put(from, to, text) { at.setSelectionRange(row + from, row + to); return at.ownerDocument.execCommand("insertText", false, text); }};
+	},
+	// The same for an editor of which we know nothing but what it shows: a part of the page in which one can write
+	shown(at) {
+		const doc = at.ownerDocument, place = at.getRootNode(), {focusNode, focusOffset, isCollapsed} = (place.getSelection ? place : doc).getSelection();
+		if(!focusNode || !isCollapsed || focusNode.nodeType !== 3 || !at.contains(focusNode)) { return null; }
+		let block = focusNode.parentElement;
+		while(block !== at && /^(?:inline|contents)/.test(doc.defaultView.getComputedStyle(block).display)) { block = block.parentElement; }
+		// Its pieces of text, from the last break of the line to the next one
+		const walker = doc.createTreeWalker(block, 5, node => node.nodeType === 3 || node.tagName === "BR" ? 1 : 3), pieces = [];
+		for(let node, here = false; (node = walker.nextNode());) {
+			if(node === focusNode) { here = true; }
+			if(node.nodeType === 3) { pieces.push(node); } else if(here) { break; } else { pieces.length = 0; }
+		}
+		const text = pieces.map(p => p.data).join("").replace(/\u00a0/g, " "), caret = pieces.slice(0, pieces.indexOf(focusNode)).reduce((n, p) => n + p.data.length, focusOffset);
+		const spot = n => {
+			const range = doc.createRange(), last = n >= text.length;
+			let rest = last ? text.length - 1 : n;
+			for(const p of pieces) {
+				if(rest < p.data.length) { range.setStart(p, rest); range.setEnd(p, rest + 1); break; }
+				rest -= p.data.length;
+			}
+			const {left, right, top, bottom} = range.getBoundingClientRect();
+			return {left: last ? right : left, top, bottom};
+		};
+		return {before: text.slice(0, caret), after: text.slice(caret), row: 0, single: false, spot};
+	},
+	/*
+	And for one that does not even do that: what has been typed in one go, see suggest(). Such editors have the field for it at the cursor.
+	Instead of a field, it can have an EditContext. That knows the text around the cursor. What it has after the cursor may be out of date.
+	*/
+	typed() {
+		const at = this.active(), context = at && at.editContext;
+		if(context && context.selectionStart !== context.selectionEnd) { return null; }
+		const text = context ? context.text.slice(0, context.selectionStart).split("\n").pop() : window[Symbol.for("tiddlydesktop-typed")];
+		if(!at || at === document.body || !text || at.type === "password" || at.type === "search") { return null; }
+		const {left, top, bottom} = at.getBoundingClientRect();
+		return {before: text, after: "", row: 0, single: false, blind: true, spot: () => ({left, top, bottom: Math.min(bottom, top + 24)})};
+	},
+	/*
+	The address of another wiki that somebody is writing, for brain/suggest.js and for the list of what it may become. Null if that is not
+	what they are writing. kind: whether it is to become a whole "link", or there is one around it and only the "address" is missing, with
+	`closing` after it. start, end: the address in its line. from, to: all that is replaced in the end, also brackets that are there already. x, top, bottom: where it is in the window.
+	*/
+	address() {
+		// The keyboard of a phone likes to begin with a capital letter
+		const begins = text => Math.max(-1, ...Array.from(text.matchAll(/tiddlydesktop:|file:\/\/\//gi), m => m.index)), seen = this.line(), line = seen && begins(seen.before) >= 0 ? seen : this.typed(), {before, after} = line || {before: ""}, start = begins(before), address = before.slice(start), lead = before.slice(0, Math.max(start, 0));
+		if(start < 0 || address.length > 300 || /\w$/.test(lead) || /[\]|<>"]/.test(address) || (/'$/.test(lead) && /'/.test(address))) { return null; }
+		const {how} = this.writing(), markdown = how === "markdown", mark = /\[\[(?:([^\]|]*)\|)?$/.exec(lead), whole = /\[(?:ext|img[^[\]]*)\[(?:[^\]|]*\|)?$/i.test(lead);
+		if(markdown && /\]\(<?$/.test(lead) && /\)/.test(address)) { return null; }
+		const put = {address, how, kind: "link", label: "", closing: "", row: line.row, start, end: before.length, from: start, to: before.length};
+		// Nobody knows what follows there. Many editors write the closing brackets by themselves.
+		const close = text => { put.kind = "address"; if(!line.blind) { put.closing = text; put.to += after.startsWith(text) ? text.length : 0; } };
+		if(line.single) { close(""); } else if(markdown) {
+			if(/\]\(<?$/.test(lead)) { close(/<$/.test(lead) ? ">)" : ")"); } else if(/<$/.test(lead)) { close(">"); }
+		} else if(whole || (mark && mark[1] !== undefined && how === "classic")) { close("]]"); } else if(mark && line.blind) { close(""); } else if(mark) {
+			// In TiddlyWiki 5, such a link leads to a tiddler of the same wiki. So it gets the brackets it needs.
+			Object.assign(put, {label: mark[1] || "", from: mark.index, to: before.length + (after.startsWith("]]") ? 2 : 0)});
+		} else if(/(?:=\s*["']?|<[<$\w][^>]*)$/.test(lead)) { close(""); }
+		const at = this.active(), here = line.spot(before.length), first = line.spot(start) || here, {offsetLeft = 0, offsetTop = 0, scale = 1} = window.visualViewport || {};
+		if(!here) { return null; }
+		let x = first.left, y = 0;
+		for(let win = at.ownerDocument.defaultView; win !== window; win = win.parent) {
+			const box = win.frameElement.getBoundingClientRect();
+			x += box.left + win.frameElement.clientLeft;
+			y += box.top + win.frameElement.clientTop;
+		}
+		return Object.assign(put, {x: (x - offsetLeft) * scale, top: (here.top + y - offsetTop) * scale, bottom: (here.bottom + y - offsetTop) * scale});
+	},
+	/*
+	Tells the app each time somebody has written on such an address, and when they are somewhere else. It knows then what to show, see view.js.
+	The editor may be in a frame, which has events of its own.
+	*/
+	suggest() {
+		const host = window.tiddlydesktop, TYPES = ["keyup", "pointerup", "scroll"], TYPED = Symbol.for("tiddlydesktop-typed");
+		let told = "null", timer = null, pause = null;
+		const look = () => {
+			clearTimeout(timer);
+			clearTimeout(pause);
+			timer = null;
+			settle();
+			let at = null;
+			try { at = this.address(); } catch(e) { console.error(e); }
+			const now = JSON.stringify(at);
+			if(now !== told) { told = now; host.writing(at); }
+			// The editor may close or move without any event
+			if(at) { pause = setTimeout(look, 400); }
+		};
+		// Once the editor itself has dealt with it
+		const soon = () => { if(!timer) { timer = setTimeout(look); } }, moved = () => { if(told !== "null") { soon(); } };
+		const inside = frame => { try { if(frame.contentDocument) { listen(frame.contentWindow); } } catch(e) { /* not a page of this wiki */ } };
+		const framed = ({target}) => { if(target && target.tagName === "IFRAME") { inside(target); } };
+		/*
+		What has been typed in one go, for editors that do not show their text. Most get an event for what is to be written. Some only look at
+		the keys. An input method writes its word anew each time, so there is what was there `before` it.
+		*/
+		let key = null, before = "", place = null;
+		const type = text => { window[TYPED] = text.slice(-400); }, typed = () => window[TYPED] || "";
+		// A key that no event has followed by now: the editor has kept it to itself
+		const settle = () => { if(key && !key.counted) { type(key.what === "Backspace" ? typed().slice(0, -1) : typed() + key.what); before = typed(); key.counted = true; } };
+		// It tells of its text only itself
+		const contexts = new WeakSet(), known = () => {
+			const at = this.active(), context = at && at.editContext;
+			if(context && !contexts.has(context)) { contexts.add(context); context.addEventListener("textupdate", soon); }
+		};
+		// TiddlyWiki hands the keys of its framed editor to the page once more, as events with only a few properties. They have been here before.
+		const pressed = event => {
+			if(!event.isTrusted) { return; }
+			known();
+			if(event.isComposing || event.key === "Process" || event.key === "Unidentified") { return; }
+			const command = (event.ctrlKey || event.metaKey || event.altKey) && !event.getModifierState("AltGraph");
+			settle();
+			if(!command && (event.key.length === 1 || event.key === "Backspace")) { key = {what: event.key, counted: false}; soon(); } else if(!/^(?:Shift|Control|Alt|AltGraph|Meta|CapsLock|Dead|Escape)$/.test(event.key)) { type(""); }
+		};
+		const writes = event => {
+			if(!event.isTrusted) { return; }
+			const same = key && key.what === (event.inputType === "deleteContentBackward" ? "Backspace" : event.data), counted = same && key.counted;
+			if(!same) { settle(); }
+			key = null;
+			// On a slow computer, the event may come when its key has been counted
+			if(counted) { return soon(); }
+			if(event.inputType === "insertCompositionText") { type(before + (event.data || "")); } else if(event.inputType === "deleteContentBackward") { type(typed().slice(0, -1)); } else if(/^insert(?:Text|FromPaste|FromComposition|ReplacementText)$/.test(event.inputType) && event.data) { type(typed() + event.data); } else { type(""); }
+			if(event.inputType !== "insertCompositionText") { before = typed(); }
+			soon();
+		};
+		const begins = () => { before = typed(); }, elsewhere = () => { type(""); };
+		// The cursor is where it was when only the window has been left for a while
+		const enters = ({target}) => { if(target !== place) { elsewhere(); } place = target; };
+		// A frame that is written anew forgets who has been listening. Nobody listens twice.
+		function listen(win) {
+			for(const [name, f] of [["input", soon], ["keydown", pressed], ["beforeinput", writes], ["compositionstart", begins], ["pointerdown", elsewhere], ["focusin", enters]]) { win.addEventListener(name, f, true); }
+			for(const type of TYPES) { win.addEventListener(type, moved, true); }
+			win.addEventListener("load", framed, true);
+			win.addEventListener("blur", entered);
+			for(const frame of win.document.querySelectorAll("iframe")) { inside(frame); }
+		}
+		function entered() { const at = this.document && this.document.activeElement; if(at && at.tagName === "IFRAME") { inside(at); } }
+		listen(window);
+		window.addEventListener("resize", moved);
+	},
+	// The CodeMirror 6 of this part of the page: as it is meant to be found, or else where it keeps itself
+	six(root) {
+		try { return window.$tw.modules.execute("$:/plugins/tiddlywiki/codemirror-6/lib/codemirror-view.js").EditorView.findFromDOM(root); } catch(e) {
+			const at = root.querySelector(".cm-content"), tile = at && (at.cmTile || at.cmView), top = tile && (tile.root || tile.rootView);
+			return top ? top.view : null;
+		}
+	},
+	// While the app shows its list, that of the editor would only be in the way: CodeMirror 6 knows an emoji for many a word behind a colon
+	quiet(on) {
+		const ID = "tiddlydesktop-quiet", at = this.active();
+		for(const doc of new Set([document, at ? at.ownerDocument : document])) {
+			const old = doc.getElementById(ID);
+			if(old) { old.remove(); }
+			if(on) { doc.head.appendChild(Object.assign(doc.createElement("style"), {id: ID, textContent: ".cm-tooltip-autocomplete, .CodeMirror-hints, .ace_autocomplete, .suggest-widget { visibility: hidden !important; }"})); }
+		}
+		// It was about what is a link by now, or about what somebody wants no list for
+		const root = !on && at && at.closest(".cm-editor");
+		if(root) { try { window.$tw.modules.execute("$:/plugins/tiddlywiki/codemirror-6/lib/codemirror-autocomplete.js").closeCompletion(this.six(root)); } catch(e) { /* it has none */ } }
+	},
+	// On Android, the app can not write by itself where the cursor is
+	insert(text) { const at = this.active(); return !!at && at.ownerDocument.execCommand("insertText", false, text); },
+	// The app has written this for an editor that does not show its text. Not all of them tell.
+	wrote(text) {
+		const TYPED = Symbol.for("tiddlydesktop-typed"), typed = window[TYPED] || "";
+		if(!typed.endsWith(text)) { window[TYPED] = typed + text; }
+	},
+	/*
+	Write this in the place of the address, or of the `whole` that is replaced in the end. Only if it is still what the app knows of. Resolves with whether it
+	is done, or with {back, ahead}: how many letters before and after the cursor have to go, when only keys can do that.
+	*/
+	complete(text, known, whole) {
+		const now = this.address(), line = now && this.line();
+		if(!now || ["address", "row", "start", "from", "to"].some(k => now[k] !== known[k])) { return false; }
+		const [from, to] = whole ? [now.from, now.to] : [now.start, now.end];
+		return line && line.put ? line.put(from, to, text) : {back: now.end - from, ahead: to - now.end};
+	},
 	// Write the link there, as if it had been typed. It takes the place of what is its text now, and of nothing else.
 	// Some editors, such as CodeMirror, notice that only while the page has the focus.
 	type(link, {selected, start, end}) {

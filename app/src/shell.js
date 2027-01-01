@@ -298,6 +298,32 @@ const linking = {
 		startBackstage();
 		tell("link-search", {n, query, from, writing});
 	}),
+	// What the address may become that somebody is writing. at: see page-tasks.js. all: also the tiddlers of all wikis, see brain/suggest.js
+	suggest: (at, from, all) => new Promise(done => {
+		const n = ++looked;
+		looking.set(n, (hits, {encrypted, more}) => done({hits, encrypted, more}));
+		startBackstage();
+		tell("link-suggest", {n, at, from, all});
+	}),
+	quiet: (contents, on) => care.inPage({win: {webContents: contents}}, "quiet", on).catch(() => { /* the page has gone */ }),
+	/*
+	And write it there. Editors that the page can not write in get the keys that somebody would press: those that take the address away, and
+	once it has gone, the link as if it had been typed.
+	*/
+	async complete(contents, link, at, whole) {
+		const page = {win: {webContents: contents}}, press = (keyCode, n) => { for(; n > 0; n--) { for(const type of ["keyDown", "keyUp"]) { contents.sendInputEvent({type, keyCode}); } } };
+		contents.focus();
+		try {
+			const todo = await care.inPage(page, "complete", link, at, whole);
+			if(typeof todo === "boolean") { return todo; }
+			press("Delete", todo.ahead);
+			press("Backspace", todo.back);
+			for(const end = Date.now() + 2000; await care.inPage(page, "address") && Date.now() < end;) { await new Promise(done => setTimeout(done, 10)); }
+			await contents.insertText(link);
+			await care.inPage(page, "wrote", link);
+			return true;
+		} catch(e) { return false; }
+	},
 	async type(contents, link, writing) {
 		const page = {win: {webContents: contents}};
 		contents.focus();
@@ -533,10 +559,10 @@ const actions = {
 		const [file] = await choose(files.isPage(name) ? {properties: ["openFile"], filters: HTML} : {properties: ["openDirectory"]});
 		if(file) { openAt(file, title); }
 	},
-	"link-found"({n, hits}) {
+	"link-found"({n, hits, encrypted, more}) {
 		const done = looking.get(n);
 		looking.delete(n);
-		if(done) { done(hits); }
+		if(done) { done(hits, {encrypted: !!encrypted, more: !!more}); }
 	},
 	// The wikis in the list, each time it has changed
 	wikis(list) {
@@ -785,6 +811,11 @@ function listen() {
 	for(const name of ["offer", "give", "keep"]) {
 		ipcMain.handle("wiki-password-" + name, (event, text) => { const r = mine(event); return r && r.guard && r.guard.encrypted ? passwords[name](r, text) : name === "offer" ? {} : ""; });
 	}
+	// The address of another wiki that somebody is writing, and where in the window. It comes from the page, so nothing in it is taken for granted.
+	ipcMain.on("wiki-writing", (event, at) => {
+		const r = mine(event), texts = ["address", "how", "kind", "label", "closing"], numbers = ["row", "start", "end", "from", "to", "x", "top", "bottom"];
+		if(r && (at === null || (typeof at === "object" && texts.every(k => typeof at[k] === "string" && at[k].length <= 1000) && numbers.every(k => Number.isFinite(at[k]))))) { view.suggest(event.sender, at).catch(() => { /* the window has been closed */ }); }
+	});
 	ipcMain.on("wiki-not-saved", event => { event.returnValue = say("Wiki/NotSaved"); });
 	ipcMain.on("wiki-prompt", (event, message, value) => {
 		const box = new BrowserWindow({parent: BrowserWindow.fromWebContents(event.sender), modal: true, width: 420, height: 170, useContentSize: true, resizable: false, minimizable: false, title: "",

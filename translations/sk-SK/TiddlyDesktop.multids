@@ -165,6 +165,7 @@ Links/LeadsToWiki: vedie na samotnú wiki
 Links/From: z tiddlera „$1“
 Links/HintComputer: Odkaz vytvoríte tak, že kliknete pravým tlačidlom myši na text, ktorý práve píšete, a vyberiete „Odkaz na tiddler v inej wiki“. Alebo kliknite pravým tlačidlom na tiddler, vyberte „Kopírovať odkaz“ a prilepte ho do tiddlera v inej wiki. Odkaz hľadá wiki podľa mena, takže funguje aj vtedy, keď sa obe presunú alebo sú v inom počítači či telefóne.
 Links/HintPhone: Odkaz vytvoríte tak, že podržíte prst na texte, ktorý práve píšete, a klepnete na „Odkaz na inú wiki“. Alebo wiki úplne hore potiahnite nadol, klepnite na „Kopírovať odkaz“ a prilepte ho do tiddlera v inej wiki. Odkaz hľadá wiki podľa mena, takže funguje aj vtedy, keď sa obe presunú alebo sú v inom počítači či telefóne.
+Links/HintWriting: Ešte rýchlejšie: pri úprave tiddlera napíšte „tiddlydesktop:“ a vyberte zo zoznamu.
 Links/Copy: Kopírovať odkaz
 Links/CopyHint: Kopírovať odkaz na tento tiddler, aby ste ho mohli prilepiť do inej wiki
 

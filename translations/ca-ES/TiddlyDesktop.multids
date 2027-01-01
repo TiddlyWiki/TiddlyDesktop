@@ -161,6 +161,7 @@ Links/LeadsToWiki: porta al wiki mateix
 Links/From: des de «$1»
 Links/HintComputer: Per fer un enllaç, feu clic amb el botó dret al text que esteu escrivint i trieu «Enllaç a un tiddler d’un altre wiki». O bé feu clic amb el botó dret en un tiddler, trieu «Copia l’enllaç» i enganxeu-lo en un tiddler d’un altre wiki. Un enllaç es guia pel nom del wiki, i per això continua funcionant quan tots dos s’han mogut de lloc o són en un altre ordinador o en un telèfon.
 Links/HintPhone: Per fer un enllaç, mantingueu el dit sobre el text que esteu escrivint i toqueu «Enllaç a un altre wiki». O bé estireu un wiki cap avall des de la part superior, toqueu «Copia l’enllaç» i enganxeu-lo en un tiddler d’un altre wiki. Un enllaç es guia pel nom del wiki, i per això continua funcionant quan tots dos s’han mogut de lloc o són en un altre ordinador o en un telèfon.
+Links/HintWriting: Encara més ràpid: escriviu «tiddlydesktop:» mentre editeu un tiddler i trieu de la llista.
 Links/Copy: Copia l’enllaç
 Links/CopyHint: Copia un enllaç a aquest tiddler, per a un altre wiki
 

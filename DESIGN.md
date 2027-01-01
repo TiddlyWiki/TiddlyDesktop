@@ -278,6 +278,11 @@ All of these are on the desktop and on Android.
 6. **Links between wikis** (`brain/links.js`). `tiddlydesktop:<file name>#<tiddler>` opens that tiddler in the wiki of this name: the one
    beside the wiki with the link, or else one in the list. So links survive a move of the whole folder and mean the
    same on a phone. *Links* in the list shows which wikis link to one. `file:` links with a tiddler work as well.
+   **By typing its beginning** (`brain/suggest.js`): after `tiddlydesktop:` a list beside the line has the other wikis, and what follows is
+   looked for in their names and in the tiddlers of all of them. After `#` there are only tiddlers. The page only says what is
+   written at the cursor and where that is (`address()` in `shim/page-tasks.js`). The program finds, draws the list over the page and catches its keys,
+   so a wiki never learns which others there are. It works in fields, CodeMirror 5 and 6, everything that is `contenteditable`,
+   and editors that only have a hidden field or an `EditContext`. Those get the keys a person would press.
    **Making one while writing:** Ctrl+K, or a right click on the text, looks for a tiddler in all other wikis and writes the link at
    the cursor, the way TiddlyWiki 5, Classic or Markdown need it. What was selected becomes its text. If two wikis have the same file
    name, it gets the whole address. On Android the menu for a text that is held down has it, and the panel while somebody writes.

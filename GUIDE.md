@@ -45,7 +45,7 @@ Wikis that are not on a list yet: *Add wiki*, or drag the files into the window.
 - **Search** in the wiki list looks through the tiddlers of all your wikis, open or not.
 - **History**, on every wiki: see what has changed, and bring back a tiddler or the whole wiki.
 - **Notes** from any program with Ctrl+Alt+Space (on a Mac Cmd+Alt+Space). On the phone, share a text or a picture with TiddlyDesktop X. They wait in the inbox.
-- **Links to a tiddler in another wiki**: right-click the text you are writing. On the phone, hold your finger on it.
+- **Links to a tiddler in another wiki**: write `tiddlydesktop:`, and a list shows where the link can go. Or right-click the text you are writing. On the phone, hold your finger on it.
 - **Plugins, themes, languages** and new versions of TiddlyWiki, under *advanced* on every wiki.
 - If a wiki has been changed somewhere else in the meantime, saving **brings both together** and does not overwrite anything.
 

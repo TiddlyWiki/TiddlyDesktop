@@ -320,6 +320,57 @@ async function drafts() {
 	assert.deepEqual(make().earlier("x"), []);
 }
 
+// What the address of another wiki may become while somebody writes it
+async function suggestions() {
+	const suggest = require("../src/brain/suggest"), {titles, search} = require("../src/brain/search"), at = (...p) => path.join(dir, "suggest", ...p), file = (name, tiddlers) => { fs.mkdirSync(path.dirname(name), {recursive: true}); fs.writeFileSync(name, "<script class=\"tiddlywiki-tiddler-store\" type=\"application/json\">" + JSON.stringify(tiddlers).replace(/</g, "\\u003C") + "</script>"); };
+	const day = n => "202701" + String(n).padStart(2, "0") + "000000000";
+	file(at("Notes.html"), [{title: "Mine", text: ""}]);
+	file(at("Cook book.html"), [{title: "Apple pie", text: "", modified: day(3)}, {title: "Pancakes", text: "apple", modified: day(9)}, {title: "My pan", text: "", modified: day(1)}, {title: "Japan", text: ""}, {title: "$:/config/pan", text: ""}, {title: "Draft of 'Pan'", "draft.of": "Pan", text: ""}]);
+	file(at("other", "Notes.html"), [{title: "A: twin", text: ""}]);
+	fs.mkdirSync(at("Folder", "tiddlers", "deep"), {recursive: true});
+	fs.writeFileSync(at("Folder", "tiddlers", "deep", "Quince.tid"), "title: Quince jam\nmodified: " + day(2) + "\n\nSugar");
+	fs.writeFileSync(at("Secret.html"), "<pre id=\"encryptedStoreArea\" type=\"text/plain\" style=\"display:none;\">{&quot;iv&quot;:1}</pre>");
+	const wikis = [["Notes.html", "Notes"], ["Cook book.html", "My recipes"], [path.join("other", "Notes.html"), "Notes of old"], ["Folder", "Folder"], ["Secret.html", "Diary"]].map(([p, title]) => ({path: at(p), kind: p === "Folder" ? "folder" : "file", url: p, title}));
+	const ask = (address, more, all = false) => suggest(Object.assign({address, how: "tw5", kind: "link", label: "", closing: ""}, more), wikis, at("Notes.html"), {titles: async(query, wiki) => titles(query, wiki), search: async(query, list) => search(query, list, 300)}, all), names = async(address, all) => (await ask(address, {}, all)).hits.map(h => h.title || h.wiki).join("~");
+	assert.equal(await names("tiddlydesktop:"), "My recipes~Notes of old~Folder~Diary", "all but the one somebody is writing in");
+	assert.equal(await names("tiddlydesktop:cook"), "My recipes", "by the name of its file");
+	assert.equal(await names("tiddlydesktop:rec"), "My recipes", "or by its title");
+	assert.equal(await names("tiddlydesktop:f"), "Folder~Notes of old", "those that begin with it come first");
+	assert.equal(await names("tiddlydesktop:nowhere"), "");
+	assert.equal(await names("tiddlydesktop:Cook%20book.html"), "", "nothing is left to choose");
+	assert.deepEqual((await ask("tiddlydesktop:cook")).hits, [{title: "", wiki: "My recipes", file: "Cook book.html", link: "tiddlydesktop:Cook%20book.html", whole: false}]);
+	assert.equal(await names("tiddlydesktop:Cook%20book.html#"), "My recipes~Pancakes~Apple pie~My pan~Japan", "the wiki itself, then what was changed last");
+	for(const wiki of ["Cook%20book.html", "Cook book.html", "cook book", "recip"]) { assert.equal(await names("tiddlydesktop:" + wiki + "#pan"), "Pancakes~My pan~Japan", wiki); }
+	assert.equal(await names("tiddlydesktop:Cook book#$:/"), "$:/config/pan");
+	assert.equal(await names("tiddlydesktop:Cook book#pie%20app"), "Apple pie");
+	assert.equal(await names("tiddlydesktop:Folder#q"), "Quince jam");
+	// Everywhere: first the wikis of that name, then the tiddlers, those of one wiki together, by title before by text
+	assert.deepEqual([(await ask("tiddlydesktop:a")).more, (await ask("tiddlydesktop:")).more, (await ask("tiddlydesktop:cook#a")).more, (await ask("tiddlydesktop:#a")).more, (await ask("tiddlydesktop:a", {}, true)).more], [true, false, false, true, false]);
+	assert.equal(await names("tiddlydesktop:pan", true), "Pancakes~My pan~Japan");
+	assert.equal(await names("tiddlydesktop:o", true), "My recipes~Notes of old~Folder");
+	assert.equal(await names("tiddlydesktop:apple", true), "Apple pie~Pancakes");
+	assert.equal(await names("tiddlydesktop:#apple", true), "Apple pie~Pancakes");
+	assert.equal(await names("tiddlydesktop:#sugar", true), "Quince jam");
+	assert.equal(await names("tiddlydesktop:#", true), "");
+	assert.equal(await names("tiddlydesktop:diary", true), "Diary", "and no tiddler when none has it");
+	assert.equal(await names("tiddlydesktop:mine", true), "", "nothing from the wiki somebody is writing in");
+	const text = (await ask("tiddlydesktop:apple", {}, true)).hits;
+	assert.deepEqual([text[0].match, text[1].match, text[1].link, text[1].whole], [undefined, "apple", "[ext[Pancakes|tiddlydesktop:Cook%20book.html#Pancakes]]", true]);
+	const link = async(address, more) => { const {hits} = await ask(address, more); return [hits[0].link, hits[0].whole]; };
+	assert.deepEqual(await link("tiddlydesktop:cook#apple"), ["[ext[Apple pie|tiddlydesktop:Cook%20book.html#Apple%20pie]]", true]);
+	assert.deepEqual(await link("tiddlydesktop:cook#apple", {label: "this one"}), ["[ext[this one|tiddlydesktop:Cook%20book.html#Apple%20pie]]", true]);
+	assert.deepEqual(await link("tiddlydesktop:cook#"), ["[ext[Cook book|tiddlydesktop:Cook%20book.html]]", true]);
+	assert.deepEqual(await link("tiddlydesktop:cook#apple", {how: "classic"}), ["[[Apple pie|tiddlydesktop:Cook%20book.html#Apple%20pie]]", true]);
+	assert.deepEqual(await link("tiddlydesktop:cook#apple", {how: "markdown"}), ["[Apple pie](tiddlydesktop:Cook%20book.html#Apple%20pie)", true]);
+	assert.deepEqual(await link("tiddlydesktop:cook#apple", {kind: "address", closing: "]]"}), ["tiddlydesktop:Cook%20book.html#Apple%20pie]]", true]);
+	// Its name alone would lead to the wiki somebody is writing in. Its whole address goes on working as what has been written.
+	const [twin] = (await ask("tiddlydesktop:old")).hits;
+	assert.ok(twin.link.startsWith("file:///") && (await names(twin.link + "#")) === "Notes of old~A: twin", twin.link);
+	assert.deepEqual((await ask("tiddlydesktop:other")).hits, []);
+	const secret = await ask("tiddlydesktop:Secret#");
+	assert.deepEqual([secret.encrypted, secret.hits.map(h => h.wiki + h.title)], [true, ["Diary"]], "of an encrypted wiki nothing but itself");
+}
+
 function links() {
 	const {linkTo, written, compose} = require("../src/brain/address"), {find, addressOf, split, target, inText} = require("../src/brain/links"), {links} = require("../src/brain/search");
 	assert.equal(linkTo("/a/My cook book.html", "Pan [cakes] | 100% (süß)"), "tiddlydesktop:My%20cook%20book.html#Pan%20%5Bcakes%5D%20%7C%20100%25%20%28süß%29");
@@ -1270,6 +1321,7 @@ try {
 	await renamed();
 	await drafts();
 	links();
+	await suggestions();
 	await attachments();
 	versions();
 	await rebuilding();

@@ -7,9 +7,9 @@ window.addEventListener("DOMContentLoaded", () => {
 	let words = {};
 	const say = (word, ...values) => (words[word] || "").replace(/\$(\d)/g, (all, n) => n > 0 && n <= values.length ? String(values[n - 1]) : all);
 	// hits: what the list shows. current: whether that is for what is in the field now. wanted: Enter came before the answer did.
-	let hits = [], at = 0, current = true, wanted = false, timer = null, hint = "";
+	let hits = [], at = 0, listed = false, current = true, wanted = false, timer = null, hint = "";
 	const fit = () => tell("height", $("link").offsetHeight + 20);
-	const pick = () => { if(hits[at]) { tell("pick", hits[at].link); } };
+	const pick = () => { if(hits[at]) { tell("pick", listed ? at : hits[at].link); } };
 	const select = n => {
 		at = n;
 		[...list.children].forEach((li, i) => li.setAttribute("aria-selected", String(i === at)));
@@ -45,6 +45,20 @@ window.addEventListener("DOMContentLoaded", () => {
 			$("percent").textContent = percent + " %";
 			$("reset").disabled = percent === 100;
 		},
+		// What an address may become that somebody writes in the page. The page has the cursor, and the keys come from there. why: there are no more. room: how high this may get. more: this is the same list with more at its end
+		suggest(found, why, room, more) {
+			const was = at;
+			document.body.className = "link suggest";
+			listed = true;
+			hint = why;
+			list.style.maxHeight = room - 32 - (why ? 56 : 0) + "px";
+			show.hits(found, false);
+			if(more) { select(was); }
+		},
+		down() { show.step(1); },
+		up() { show.step(hits.length - 1); },
+		step(n) { if(hits.length) { select((at + n) % hits.length); } },
+		choose: () => pick(),
 		link(text, field) {
 			document.body.className = "link";
 			hint = field ? "" : say("NoCursor");
@@ -62,7 +76,8 @@ window.addEventListener("DOMContentLoaded", () => {
 				Object.assign(li, {id: "hit-" + i, title: (title ? title + "\n" : "") + wiki + "\n" + file});
 				li.setAttribute("role", "option");
 				text.append(...title ? [before, part("mark", match), after] : [say("WikiItself", file)]);
-				li.append(part("b", title || wiki), part("i", title ? wiki : ""), text);
+				// A list has one line for each, and another one only if what was written is in the text. The name of its file tells a wiki from others.
+				if(listed) { li.append(part("b", title || wiki), part("i", title ? wiki : file), ...match ? [text] : []); } else { li.append(part("b", title || wiki), part("i", title ? wiki : ""), text); }
 				li.addEventListener("mousemove", () => { if(at !== i) { select(i); } });
 				li.addEventListener("click", () => { at = i; pick(); });
 				return li;
@@ -92,8 +107,10 @@ window.addEventListener("DOMContentLoaded", () => {
 		// Not the Enter and the arrows that choose among the words of an input method
 		if(event.target !== query || event.isComposing) { return; }
 		if(event.key === "Enter") { event.preventDefault(); if(current) { pick(); } else { wanted = true; } }
-		if(/^Arrow(?:Up|Down)$/.test(event.key) && hits.length) { event.preventDefault(); select((at + (event.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length); }
+		if(/^Arrow(?:Up|Down)$/.test(event.key) && hits.length) { event.preventDefault(); show.step(event.key === "ArrowDown" ? 1 : hits.length - 1); }
 	});
+	// After the bar at the side has been moved, for example
+	document.addEventListener("pointerup", () => { if(listed) { tell("back"); } });
 	document.addEventListener("mouseenter", () => tell("hold"));
 	document.addEventListener("mouseleave", () => tell("leave"));
 });

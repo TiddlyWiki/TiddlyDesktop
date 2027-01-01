@@ -289,6 +289,8 @@ class Page(val role: String, val wiki: Wiki?, val name: String = "") {
             "wiki-password-offer" -> args.getInt(0).let { id -> if (atFile) Fingers.offer(wiki!!) { Shell.main { answered(id, it) } } else Shell.main { answered(id, emptyMap<String, Any?>()) } }
             "wiki-password-give" -> args.getInt(0).let { id -> if (atFile) Fingers.give(this, wiki!!) { Shell.main { answered(id, it) } } else Shell.main { answered(id, "") } }
             "wiki-password-keep" -> { val typed = text(1); if (atFile) Fingers.keep(this, wiki!!, typed); args.getInt(0).let { id -> Shell.main { answered(id, null) } } }
+            // The address of another wiki that somebody is writing, or null when it is over
+            "wiki-writing" -> { val at = args.optJSONObject(0); Shell.main { (place as? WikiActivity)?.suggestions?.write(at) } }
             "wiki-icon" -> if (wiki != null) { val address = text(0) ?: ""; Shell.icon(wiki, address) }
         }
         return null

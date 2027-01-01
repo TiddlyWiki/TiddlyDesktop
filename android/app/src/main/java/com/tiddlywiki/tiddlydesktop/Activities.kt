@@ -80,6 +80,8 @@ class WikiActivity : Screen() {
     private var again = false
     private var picture: android.widget.ImageView? = null
     private var touched = false
+    var suggestions: Suggestions? = null
+        private set
     /** Made anew once the app speaks another language */
     var panel: Panel? = null
         get() { if (field?.outdated == true) field = Panel(this, page!!); return field }
@@ -117,6 +119,7 @@ class WikiActivity : Screen() {
             fresh.view.loadUrl(wiki.address)
             show(fresh)
             panel = Panel(this, fresh)
+            suggestions = Suggestions(this, fresh).also { fresh.view.suggestions = it }
             fresh.view.onPulled = { panel?.open(false) }
             fresh.view.onLink = { mode -> link { mode.finish() } }
             if (found.optBoolean("encrypted")) { Pictures.forget(wiki); uncover() } else picture?.bringToFront()
@@ -219,10 +222,13 @@ class WikiActivity : Screen() {
         return true
     }
     override fun onKeyDown(code: Int, event: android.view.KeyEvent) = shortcut(event) || super.onKeyDown(code, event)
+    // Before the page gets them, which would write a new line
+    override fun dispatchKeyEvent(event: android.view.KeyEvent) = suggestions?.key(event) == true || super.dispatchKeyEvent(event)
 
     override fun back() {
         val page = page ?: return finishAndRemoveTask()
         if (panel?.shown == true) return panel!!.close()
+        if (suggestions?.shown == true) return suggestions!!.refuse()
         if (wide) return page.wholeScreen(false)
         if (page.view.canGoBack()) page.view.goBack() else leave()
     }
